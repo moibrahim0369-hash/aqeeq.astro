@@ -15,6 +15,21 @@
 .sg-grid.sg-small .bg-card{height:140px}
 .sg-grid.sg-small .bg-card{min-height:118px}
 .sg-grid.sg-small .bg-body strong{font-size:12px}
+#signsGrid .bg-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:14px 14px 0;grid-auto-rows:132px}
+#signsGrid .bg-grid .bg-card{height:100%;min-height:0;aspect-ratio:auto;border-radius:20px}
+#signsGrid .bg-grid .m-w{grid-column:span 4}
+#signsGrid .bg-grid .m-s{grid-column:span 2}
+#signsGrid .bg-rowwrap{padding:0}
+#signsGrid .bg-row{display:flex;gap:10px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+#signsGrid .bg-row::-webkit-scrollbar{display:none}
+#signsGrid .bg-row .bg-card{flex:0 0 150px;height:200px;border-radius:16px}
+#signsGrid .bg-row .bg-body strong{font-size:12px;line-height:1.5}
+#signsGrid .bg-row .bg-tag,#signsGrid .bg-row .bg-more{display:none}
+@media(max-width:699px){
+#signsGrid .bg-grid{grid-template-columns:repeat(2,1fr);gap:10px;grid-auto-rows:190px;padding:12px 14px 0}
+#signsGrid .bg-grid .m-w{grid-column:1/-1}
+#signsGrid .bg-row .bg-card{flex:0 0 132px;height:176px}
+}
 .sg-view{padding:0 14px 40px}
 .sg-view .sg-back{display:inline-flex;align-items:center;gap:6px;margin:14px 0 8px;border:1px solid rgba(200,150,58,.45);background:#fff;color:#6b4a2a;border-radius:999px;padding:7px 14px;font:800 12px Cairo,sans-serif;cursor:pointer}
 .sg-view h2{font-family:Amiri,serif;color:#70263F;font-size:1.5rem;margin:6px 0 2px}
