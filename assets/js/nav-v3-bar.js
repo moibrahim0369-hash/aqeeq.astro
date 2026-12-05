@@ -99,6 +99,8 @@
   var todayTries = 0;
   function fillToday() {
     if (!today || today.getAttribute('data-filled') === '1') return;
+    /* الزائر عنده بوابة دخول من gate-v1 بتملأ الشاشة، فمش بنحط كارت ورا البوابة. */
+    if (!(window.AqSession && window.AqSession.user)) return;
     var src = document.querySelector('.dfx-card.dfx-daily') || document.getElementById('fc-now');
     if (!src) {
       /* الكارت في الرئيسية بيتحمّل بعد الشريط، فبنحاول كام مرة بدل ما نسيب البلاسهولدر */
