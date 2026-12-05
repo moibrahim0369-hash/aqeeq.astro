@@ -86,6 +86,7 @@
   lib().PH = waitMap(WAIT);
 
   /* 3) نداء واحد مجمّع لكل النصوص، والشيم بيتصرف في القفل والتوكن */
+  function load() {
   fetch(PATH, { credentials: 'omit' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
@@ -104,6 +105,30 @@
     .catch(function () {
       /* فشل الشبكة: نسيب حالة الانتظار بدل undefined */
     });
+  }
+  load();
+
+  /* تسجيل الخروج: الكاش والنص الكامل بيتفضّوا، والزائر بياخد الطعم.
+     من غير كده النصوص الكاملة تفضل في sessionStorage والذاكرة بعد الخروج. */
+  function clearAll() {
+    try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {}
+    loaded = null;
+    done = false;
+    lib().PH = waitMap(WAIT);
+  }
+  var wasIn = null;
+  function watchAuth() {
+    var sb = window.aqeeqSupabase;
+    if (!sb || !sb.auth || !sb.auth.onAuthStateChange) return setTimeout(watchAuth, 300);
+    sb.auth.onAuthStateChange(function (evt, session) {
+      var nowIn = !!session;
+      if (wasIn === nowIn) return;          /* بنتحرك بس لما الحالة تتغيّر */
+      wasIn = nowIn;
+      if (nowIn) { if (!done) load(); return; }   /* دخل: نجيب النص الكامل لو لسه ما وصلناش */
+      clearAll(); load();                          /* خرج: نمسح الكاش والذاكرة ونجيب الطعم */
+    });
+  }
+  watchAuth();
 
   /* لما الصفحة ترجع من الكاش الخلفي، منعملش نداء تاني */
   window.addEventListener('pageshow', function () {
