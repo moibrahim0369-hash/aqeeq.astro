@@ -518,6 +518,11 @@
   document.addEventListener('aqeeq:natal-ready',renderControls);
   window.addEventListener('hashchange',()=>{if(location.hash==='#astro-maps'&&content.querySelector('.eam-invite'))renderControls();});
 
+  /* منيو الحساب بيفتح أداة محددة: #astro-maps/<mode> — بدل ما كل بند يرمي المستخدم على أول الصفحة. */
+  function modeFromHash(){var m=(location.hash||'').match(/^#astro-maps\/([a-z]+)/);return m?m[1]:null;}
+  (function(){var m=modeFromHash();if(m&&m!==mode)setMode(m);})();
+  window.addEventListener('hashchange',function(){var m=modeFromHash();if(m&&m!==mode)setMode(m);});
+
   /* نموذج بيانات الميلاد داخل البانر: يفتح الخريطة المختارة فوراً بنفس الصفحة */
   (function(){
     const form=$('#eam-form'),city=$('#eam-b-city'),err=$('#eam-b-err'),ok=$('#eam-b-ok');
