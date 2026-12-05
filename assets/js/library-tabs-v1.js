@@ -102,14 +102,39 @@
       b.setAttribute('aria-pressed', 'false');
       b.innerHTML = '<span class="fc-chip-i" aria-hidden="true">' + ICO + '</span>' + esc(t[0]);
       filters.appendChild(b);
+      styleChips();
     });
     return true;
+  }
+
+
+  function styleChips() {
+    var chips = document.querySelectorAll('#fc-filters .fc-chip');
+    for (var i = 0; i < chips.length; i++) {
+      var c = chips[i], on = c.getAttribute('aria-pressed') === 'true', st = c.style;
+      st.setProperty('background', on ? '#0B0908' : '#171310', 'important');
+      st.setProperty('color', '#F6EFE4', 'important');
+      st.setProperty('border', '1px solid ' + (on ? '#C5A059' : '#171310'), 'important');
+      st.setProperty('border-radius', '10px', 'important');
+      st.setProperty('min-height', '38px', 'important');
+      st.setProperty('height', '38px', 'important');
+      st.setProperty('padding', '0 13px', 'important');
+      st.setProperty('display', 'inline-flex', 'important');
+      st.setProperty('align-items', 'center', 'important');
+      st.setProperty('gap', '6px', 'important');
+      st.setProperty('font', '700 12.5px/1 Cairo,sans-serif', 'important');
+      st.setProperty('box-shadow', 'none', 'important');
+      st.setProperty('white-space', 'nowrap', 'important');
+      var ic = c.querySelector('.fc-chip-i');
+      if (ic) { ic.style.setProperty('color', on ? '#F0D79A' : '#C5A059', 'important'); ic.style.setProperty('width', '15px', 'important'); ic.style.setProperty('height', '15px', 'important'); }
+    }
   }
 
   function sync() {
     var grid = document.getElementById('fc-grid');
     if (!grid) return;
     wireMixed();
+    styleChips();
     var cat = activeCat();
     if (cat === 'الكل') {
       if (grid.getAttribute('data-mode') !== 'mixed') renderMixed();
@@ -134,11 +159,11 @@
       new MutationObserver(function () {
         if (pend) return;
         pend = true;
-        setTimeout(function () { pend = false; extendRow(); sync(); }, 120);
+        setTimeout(function () { pend = false; extendRow(); styleChips(); sync(); }, 120);
       }).observe(host, { childList: true, subtree: true });
     }
     document.addEventListener('click', function (e) {
-      if (e.target.closest('.fc-chip')) { state.page = 1; setTimeout(sync, 80); }
+      if (e.target.closest('.fc-chip')) { state.page = 1; setTimeout(function(){ styleChips(); sync(); }, 80); }
     }, true);
     if (timer) clearInterval(timer);
     timer = setInterval(function () { state.seed = Math.floor(Math.random() * 1e9) + 1; try { sessionStorage.setItem('aq-mix-seed', String(state.seed)); } catch (e) {} state.page = 1; if (activeCat() === 'الكل') sync(); }, 10 * 60 * 1000);
