@@ -10,9 +10,6 @@
 #aqg p{margin:0 0 20px;color:#6d5d52;line-height:2;font-size:.95rem}
 #aqg .g-btn{display:block;width:100%;padding:15px;border-radius:999px;border:1px solid rgba(200,150,58,.6);background:linear-gradient(135deg,#ead7a6,#cfae6a);color:#3a2a22;font:800 1rem Cairo,sans-serif;box-shadow:0 8px 18px rgba(170,130,60,.28);cursor:pointer;text-decoration:none}
 /* البوابة شغالة على كل المقاسات (الديسكتوب زي الموبايل) — استثناء 1100px اتشال 2026-12-05 */
-#aql-cta{position:fixed;inset-inline:12px;bottom:84px;z-index:1140;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:18px;background:rgba(255,252,246,.96);border:1px solid rgba(200,150,58,.45);box-shadow:0 10px 26px rgba(150,110,50,.18);font:700 .85rem Cairo,sans-serif;color:#3a2a22}
-#aql-cta a{padding:8px 14px;border-radius:999px;border:1px solid rgba(200,150,58,.6);background:linear-gradient(135deg,#ead7a6,#cfae6a);color:#3a2a22;text-decoration:none;font-weight:800;white-space:nowrap}
-@media (min-width:1100px){#aql-cta{bottom:24px;inset-inline:auto;right:24px;left:auto;min-width:280px}}
 /* التوافق بعد الدخول: بياناتك معبّأة، الطرف الآخر فقط */
 .aqg-me{display:none}
 body.aqg-cmp-in .aqg-me{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid rgba(200,150,58,.35)}

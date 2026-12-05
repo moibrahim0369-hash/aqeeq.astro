@@ -89,5 +89,6 @@
     fetch(SRC).then(function (r) { return r.json(); }).then(function (d) { D = d; show(); }).catch(function () { });
   }
   function close() { panel.classList.remove('is-open'); fab.setAttribute('aria-expanded', 'false'); setTimeout(function () { panel.hidden = true; }, 200); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  /* زر «رفيق عقيق» العايم اتشال من الموقع بقرار محمد — 2026-12-05.
+     الكود باقي هنا لو رجع الزر تاني، لكنه مش بيتركّب ولا بيظهر في الصفحة. */
 })();

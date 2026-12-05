@@ -257,23 +257,16 @@
     });
   }
 
-  /* رسالة واضحة بدل السقوط الصامت على الطعم */
+  /* الشريط العايم «قراءة مختصرة» اتشال من الموقع بقرار محمد — 2026-12-05.
+     الحالة بتتسجّل في served.short للقياس بس، ومفيش أي عنصر بيتحط في الصفحة. */
   function noteError(f) {
     var msg;
-    if (f.code === 'birth_locked') msg = 'تاريخ ميلادك مختلف عن المحفوظ في حسابك. حدّث تاريخ ميلادك من صفحة حسابك ليكمل النص.';
-    else if (f.status === 429) msg = 'الخدمة مشغولة دلوقتي. جرّب تحديث الصفحة بعد لحظات.';
-    else if (f.code === 'birth_required') msg = 'أضف تاريخ ميلادك من صفحتك ليكمل النص.';
-    else msg = 'تعذر تحميل النص. جرّب تحديث الصفحة.';
-    try { console.warn('[astro-lock]', f.status, f.code); } catch (e) {}
+    if (f.code === 'birth_locked') msg = 'birth_locked';
+    else if (f.status === 429) msg = 'busy';
+    else if (f.code === 'birth_required') msg = 'birth_required';
+    else msg = 'error';
+    try { console.warn('[astro-lock]', f.status, f.code, msg); } catch (e) {}
     served.short = true;
-    if (!document.body) return;
-    var el = document.getElementById('aql-cta');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'aql-cta';
-      document.body.appendChild(el);
-    }
-    el.innerHTML = '<span>قراءة مختصرة</span><a href="#account">' + msg + '</a>';
   }
 
   function hideShort() {
@@ -284,16 +277,6 @@
 
   function noteShort() {
     served.short = true;
-    if (ctaShown || !document.body) return;
-    if (document.getElementById('aql-cta')) return;
-    ctaShown = true;
-    var bar = document.createElement('div');
-    bar.id = 'aql-cta';
-    /* الشريط كان بيفترض دايمًا إن السبب نقص تاريخ الميلاد. دلوقتي بيقول السبب الصح:
-       زائر → تسجيل دخول، مسجّل بلا تاريخ → إضافة التاريخ، مسجّل وعنده تاريخ → عرض مختصر بس. */
-    var msg = !signedIn ? 'سجّل دخول تكمل' : (hasBirth ? 'النص الكامل مش متاح دلوقتي' : 'أضف تاريخ ميلادك لتكمل');
-    bar.innerHTML = '<span>قراءة مختصرة</span><a href="#account">' + msg + '</a>';
-    document.body.appendChild(bar);
   }
 
   /* واجهة صغيرة لبقية سكربتات المحتوى: تطلب مسار من نفس الراوت المقفول
