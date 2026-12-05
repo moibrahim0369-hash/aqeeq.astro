@@ -17,7 +17,7 @@
     { id: 'day', n: 'يومك', i: 'day', h: '#today' },
     { id: 'disc', n: 'اكتشف', i: 'disc', h: '#featured-content' },
     { id: 'home', n: 'الرئيسية', i: 'home', mid: 1, h: '#home' },
-    { id: 'bond', n: 'الروابط', i: 'bond', h: '#compat' },
+    { id: 'bond', n: 'الروابط', i: 'bond', h: '#relationships' },
     { id: 'you', n: 'أنت', i: 'you', h: '#for-you' }
   ];
 
