@@ -24,8 +24,16 @@
     set('#account #aq-lib-grid p', '#55463f');
     set('#account #aq-lib-grid .aq-section-pill', '#6B2640');
   }
-  function later() { pad(); contrast(); setTimeout(pad, 600); setTimeout(contrast, 600); setTimeout(pad, 1800); setTimeout(contrast, 1800); setTimeout(pad, 3500); setTimeout(contrast, 3500); }
+  /* المكتبة بتترسم بعد التحميل وبعد أي hashchange، فبنعيد اللون على فترات قصيرة */
+  function pulse() {
+    var n = 0;
+    var t = setInterval(function () {
+      pad(); contrast(); n++;
+      if (n > 22) clearInterval(t);
+    }, 400);
+  }
+  function later() { pulse(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
-  window.addEventListener('hashchange', function () { setTimeout(pad, 300); setTimeout(contrast, 900); });
+  window.addEventListener('hashchange', function () { setTimeout(pad, 300); setTimeout(contrast, 900); setTimeout(contrast, 2000); });
   window.addEventListener('resize', function () { setTimeout(pad, 200); });
 })();
