@@ -7489,6 +7489,8 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   'use strict';
   var SRC = 'assets/data/featured-content.json', CK = 'aq-fc-cache', PAGE = 8;
   var CATS = ['الكل', 'الأبراج', 'الكواكب', 'القمر', 'العبور', 'التراجعات', 'مصفوفة القدر', 'مسار الحياة', 'العلاقات', 'الرموز'];
+  /* big categories get their own chips - preview with chips=1 until approved */
+  if (/[?&]chips=1/.test(location.search)) CATS = CATS.concat(['الحب والعلاقات', 'يوميات وهوية', 'العائلة والأصدقاء', 'حياة وأسرار', 'الروح والطاقة', 'الشخصية والسمات', 'أساسيات الأبراج', 'المال والجذب', 'التوقعات والمواسم']);
   var list = document.getElementById('featured-content'), reader = document.getElementById('featured-reader');
   if (!list || !reader) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
