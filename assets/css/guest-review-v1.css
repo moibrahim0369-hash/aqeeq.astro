@@ -23,3 +23,17 @@ html body .aq-lang-switch { min-height: 36px; min-width: 36px; }
 html body .aqh-menu .sheet-x,
 html body .aqh-menu [data-aqh-close],
 html body .aqn-sheet [data-aqn-close] { min-height: 36px; min-width: 36px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* 1ب) تباين المكتبة على خلفية الزائر الكريمية: النصوص كانت بيضاء على كريمي */
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) .aq-library-title span {
+  color: #6B2640 !important;
+}
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) .aq-library-header > span {
+  color: #7a6a5e !important;
+}
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) #aq-lib-grid p {
+  color: #55463f !important;
+}
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) #aq-lib-grid .aq-section-pill {
+  color: #6B2640 !important;
+}
