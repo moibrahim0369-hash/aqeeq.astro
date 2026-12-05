@@ -36,6 +36,9 @@
     var u = src(path);
     return fetch(u, { credentials: 'omit' }).then(function (r) {
       if (r.status === 401) return { locked: true };
+      /* الملف مش في المستودع العام (اتشال وقت نقل النصوص للسيرفر): الزائر يشوف دعوة الدخول
+         بدل رسالة «تعذّر التحميل»، والمسجّل يشوف الخطأ الحقيقي. */
+      if (r.status === 404 && !(window.AqSession && window.AqSession.user)) return { locked: true };
       if (!r.ok) return null;
       return r.json();
     }).catch(function () { return null; });
