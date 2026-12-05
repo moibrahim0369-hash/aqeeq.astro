@@ -1,7 +1,7 @@
-/* aqeeq: highlight planet-card arrows + glossy maroon buttons - preview ?skycta=1 */
+/* aqeeq: highlight planet-card arrows + glossy maroon buttons - live for all visitors (approved 2026-12-05). ?skycta=0 restores the old look. */
 (function () {
   'use strict';
-  if (!/[?&]skycta=1/.test(location.search)) return;
+  if (/[?&]skycta=0/.test(location.search)) return;
   var css = ''
     + '.swc-pc .swc-pc-go{width:20px!important;height:20px!important;min-width:20px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:0!important;border:0!important;'
     + 'background:none!important;box-shadow:none!important;border:0!important;'
