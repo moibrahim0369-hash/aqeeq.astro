@@ -46,6 +46,8 @@
     bar.innerHTML = '<div class="lt-track">' + TABS.map(function (t) {
       return '<button type="button" class="lt-tab" role="tab" data-key="' + esc(t[1]) + '" aria-selected="false">' + esc(t[0]) + '</button>';
     }).join('') + '</div>';
+    filters.setAttribute('data-lt-hidden', '1');
+    filters.style.display = 'none';
     var tools = filters.closest('.fc-tools') || filters.parentElement;
     tools.parentNode.insertBefore(bar, tools);
 
