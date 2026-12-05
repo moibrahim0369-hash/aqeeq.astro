@@ -25,13 +25,15 @@
     '#sky-panel .swp-deg .swp-dot{background:#B08A3E!important;border-color:#fff!important}',
     '#sky-panel .swp-deg p{font:700 13px/1.75 Cairo,sans-serif!important;color:#14110f!important;-webkit-text-fill-color:#14110f!important}',
     '#sky-panel .swp-deg p b{color:#14110f!important;-webkit-text-fill-color:#14110f!important}',
-    '.swp-glass{position:relative;margin:0 0 16px;padding:16px 15px 12px;border-radius:22px;isolation:isolate;',
+    '.swp-glass{position:relative;margin:0 0 6px;padding:0;border-radius:0;background:transparent;border:0;box-shadow:none}',
+    '.swp-banner{position:relative;margin:0 0 14px;padding:16px 15px 12px;border-radius:22px;isolation:isolate;',
     'background:linear-gradient(158deg,rgba(252,249,243,.97) 0%,rgba(243,236,224,.88) 100%);',
     '-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);',
     'border:1px solid rgba(176,138,62,.22);box-shadow:0 16px 36px rgba(96,74,42,.12),inset 0 1px 0 rgba(255,255,255,.9)}',
-    '.swp-glass .trm-ring{margin:2px 0 0!important;padding:10px 12px!important;border-radius:16px!important;background:rgba(255,255,255,.66)!important;border:1px solid rgba(20,17,15,.06)!important;display:flex!important;align-items:center!important;gap:12px!important}',
-    '.swp-glass .trm-ring-t b{font:700 15px/1.45 Cairo,sans-serif!important;color:#14110f!important;-webkit-text-fill-color:#14110f!important}',
-    '.swp-glass .trm-ring-t small{font:400 11.5px/1.6 Cairo,sans-serif!important;color:#6f665c!important;-webkit-text-fill-color:#6f665c!important}',
+    '.swp-banner .swp-hero{margin:0 0 12px!important}',
+    '.swp-banner .trm-ring{margin:2px 0 0!important;padding:10px 12px!important;border-radius:16px!important;background:rgba(255,255,255,.66)!important;border:1px solid rgba(20,17,15,.06)!important;display:flex!important;align-items:center!important;gap:12px!important}',
+    '.swp-banner .trm-ring-t b{font:700 15px/1.45 Cairo,sans-serif!important;color:#14110f!important;-webkit-text-fill-color:#14110f!important}',
+    '.swp-banner .trm-ring-t small{font:400 11.5px/1.6 Cairo,sans-serif!important;color:#6f665c!important;-webkit-text-fill-color:#6f665c!important}',
     '#sky-panel .trm-lead,#sky-panel .trm-tz,#sky-panel .swp-read{color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 15px/1.95 Cairo,sans-serif!important}',
     '#sky-panel .trm-lead{font-weight:700!important;margin:0 0 12px!important}',
     '#sky-panel .trm-tl p,#sky-panel .trm-full p,#sky-panel .swp-full p,#sky-panel .swp-full{color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 14.5px/1.95 Cairo,sans-serif!important}',
@@ -115,11 +117,17 @@
       glass.className = 'swp-glass';
       panel.insertBefore(glass, hero);
     }
+    var banner = glass.querySelector('.swp-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.className = 'swp-banner';
+      glass.appendChild(banner);
+    }
     paint(hero);
     paintMoon(hero);
-    if (hero.parentNode !== glass) glass.appendChild(hero);
-    if (deg && deg.parentNode !== glass) glass.appendChild(deg);
-    if (ring && ring.parentNode !== glass) glass.appendChild(ring);
+    if (hero.parentNode !== banner) banner.appendChild(hero);
+    if (deg && deg.parentNode !== banner) banner.appendChild(deg);
+    if (ring && ring.parentNode !== banner) banner.appendChild(ring);
     /* النص التفسيري كله تحت البنر: محتوى الطية يخرج من البنر */
     /* explanatory text must sit below the banner, never inside it */
     ['trm-lead','trm-tl','trm-tz','trm-full','swp-read','swp-ingwrap','swp-full'].forEach(function (cls) {
