@@ -167,8 +167,25 @@
     try { return !!(el.closest && el.closest(SKIP_SELECTOR)); } catch (e) { return false; }
   }
 
+  /* An element that carries its own English copy (data-i18n-en) is translated as a
+     whole: the dictionary walk would otherwise translate its inner text nodes one by
+     one, which splits a sentence that the Arabic original breaks across a <strong>. */
+  function applyTagged(root) {
+    var list = [];
+    if (root.nodeType === 1 && root.hasAttribute && root.hasAttribute('data-i18n-en')) list.push(root);
+    if (root.querySelectorAll) list = list.concat([].slice.call(root.querySelectorAll('[data-i18n-en]')));
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i], en = el.getAttribute('data-i18n-en');
+      if (!en || !el.textContent.replace(/\s+/g, ' ').trim()) continue;
+      if (el.getAttribute('data-i18n-done') === en) continue;
+      el.textContent = en;
+      el.setAttribute('data-i18n-done', en);
+    }
+  }
+
   function walk(root) {
     if (!root) return;
+    applyTagged(root);
     if (root.nodeType === 3) {
       if (!skipped(root.parentElement)) translateText(root);
       return;
