@@ -129,8 +129,9 @@
     if (on) fillToday(); else todayTries = 0;
     today.classList.toggle('is-on', on);
     today.setAttribute('aria-hidden', on ? 'false' : 'true');
-    /* قواعد CSS تانية بتخفّي الشيت بـdisplay:none حتى مع .is-on، فبنفرض العرض inline */
-    if (on) today.style.setProperty('display', 'block', 'important'); else today.style.removeProperty('display');
+    /* الشيت مظبوط على الموبايل بس (CSS جوه ميديا <1100px). على الديسكتوب نخليه مخفي زي الأصل. */
+    var mobile = !!(window.matchMedia && window.matchMedia('(max-width:1099.98px)').matches);
+    if (on && mobile) today.style.setProperty('display', 'flex', 'important'); else today.style.removeProperty('display');
   }
 
   function go(h) {
