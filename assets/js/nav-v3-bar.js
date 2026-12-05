@@ -115,7 +115,13 @@
     }
     var wrap = document.createElement('div');
     wrap.className = 'n3-today-body';
-    wrap.appendChild(src.cloneNode(true));
+    var clone = src.cloneNode(true);
+    /* الرسمة الكبيرة في الكارت بتاخد ألوانها من CSS الرئيسية، وجوه الشيت بتطلع سودة.
+       بنشيلها هنا (زخرفة) والنص بيفضل زي ما هو. */
+    Array.prototype.forEach.call(clone.querySelectorAll('svg'), function (sv) {
+      if (sv.getBoundingClientRect().width > 120) sv.parentNode && sv.parentNode.removeChild(sv);
+    });
+    wrap.appendChild(clone);
     today.innerHTML = '';
     today.appendChild(wrap);
     today.setAttribute('data-filled', '1');
