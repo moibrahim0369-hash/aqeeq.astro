@@ -96,10 +96,15 @@
 
   /* تاب «يومك» بياخد كارت اليوم الموجود في الرئيسية بدل ما يفضل بلاسهولدر.
      مش بنبني نظام جديد: بننسخ نفس الكارت (clone) جوّه الأوفيرلاي. */
+  var todayTries = 0;
   function fillToday() {
     if (!today || today.getAttribute('data-filled') === '1') return;
     var src = document.querySelector('.dfx-card.dfx-daily') || document.getElementById('fc-now');
-    if (!src) return;
+    if (!src) {
+      /* الكارت في الرئيسية بيتحمّل بعد الشريط، فبنحاول كام مرة بدل ما نسيب البلاسهولدر */
+      if (todayTries++ < 12) setTimeout(function () { if (today.classList.contains('is-on')) fillToday(); }, 400);
+      return;
+    }
     var wrap = document.createElement('div');
     wrap.className = 'n3-today-body';
     wrap.appendChild(src.cloneNode(true));
@@ -113,7 +118,7 @@
     var t = tabFor(location.hash);
     if (t) setActive(t);
     var on = (location.hash || '').toLowerCase().indexOf('#today') === 0;
-    if (on) fillToday();
+    if (on) fillToday(); else todayTries = 0;
     today.classList.toggle('is-on', on);
     today.setAttribute('aria-hidden', on ? 'false' : 'true');
   }
