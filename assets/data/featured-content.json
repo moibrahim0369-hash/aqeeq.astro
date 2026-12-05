@@ -24698,6 +24698,196 @@
    "featured": false,
    "bodyUrl": "assets/data/articles-20261205b/sleep-limb.json",
    "readingTime": 5
+  },
+  {
+   "id": "article-wake-bakers",
+   "slug": "wake-bakers",
+   "title": "الخبّازون أول من يرى المدينة",
+   "category": "اليقظة",
+   "excerpt": "دقيقة قبل الفجر في فرن صغير: من يستيقظون قبلنا، وما تعلمه الساعات الأولى لمن يعمل فيها.",
+   "keywords": [
+    "الاستيقاظ المبكر",
+    "الخبز",
+    "الفجر"
+   ],
+   "coverAlt": "أشعة ذهبية ناعمة",
+   "coverImage": "assets/images/daily/goldrays.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-bakers.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-only-awake",
+   "slug": "wake-only-awake",
+   "title": "حين تكون الوحيد المستيقظ في البيت",
+   "category": "اليقظة",
+   "excerpt": "الحارس الذي لم يطلب هذا الدور: ما يدور في رأس من يسهر والبيت نائم، ومتى يصير السهر عبئًا.",
+   "keywords": [
+    "السهر",
+    "الليل",
+    "القلق"
+   ],
+   "coverAlt": "ضوء هادئ في سماء ليلية",
+   "coverImage": "assets/images/transits/tr-spare-886a3e59.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-only-awake.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-same-hour",
+   "slug": "wake-same-hour",
+   "title": "لماذا تستيقظ في الثالثة كل ليلة",
+   "category": "اليقظة",
+   "excerpt": "ما يحدث في الجسد عند الثالثة فجرًا، وما يزيد الأمر سوءًا، وتجربة أسبوع واحد.",
+   "keywords": [
+    "الاستيقاظ الليلي",
+    "الكورتيزول",
+    "النوم"
+   ],
+   "coverAlt": "سماء بألوان هادئة",
+   "coverImage": "assets/images/transits/tr-spare-e9a50bac.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-same-hour.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-second-before-alarm",
+   "slug": "wake-second-before-alarm",
+   "title": "الثانية التي تسبق المنبه",
+   "category": "اليقظة",
+   "excerpt": "كيف يعرف جسدك الموعد قبل الساعة، ومتى تنفعك هذه القدرة ومتى تنقلب عليك.",
+   "keywords": [
+    "المنبه",
+    "الإيقاع اليومي",
+    "النية"
+   ],
+   "coverAlt": "ألوان ناعمة في سماء الفجر",
+   "coverImage": "assets/images/transits/tr-spare-8074a98a.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-second-before-alarm.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-vigil-news",
+   "slug": "wake-vigil-news",
+   "title": "السهر على خبر لم يصل بعد",
+   "category": "اليقظة",
+   "excerpt": "الزمن الذي يتمدد عند الانتظار، وما يفعله الجسد والناس، وما يخفف الليلة الطويلة.",
+   "keywords": [
+    "الانتظار",
+    "القلق",
+    "السهر"
+   ],
+   "coverAlt": "غيم وردي رقيق",
+   "coverImage": "assets/images/daily/ref-pinkhaze-card.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-vigil-news.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-city-before-dawn",
+   "slug": "wake-city-before-dawn",
+   "title": "المدينة في الساعة التي لا تراها",
+   "category": "اليقظة",
+   "excerpt": "ما يحدث في الشوارع قبل الفجر ومن يعيش هذه الساعة وماذا تقوله لمن يصغي.",
+   "keywords": [
+    "الفجر",
+    "المدينة",
+    "الصباح"
+   ],
+   "coverAlt": "مشهد ضبابي قبل الشروق",
+   "coverImage": "assets/images/articles/release-20261124/astrology-and-mental-health.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-city-before-dawn.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-jetlag-self",
+   "slug": "wake-jetlag-self",
+   "title": "الجسد الذي وصل قبل صاحبه",
+   "category": "اليقظة",
+   "excerpt": "لماذا يتمسك الجسد بتوقيت بعيد، وما يفعله الضوء والطعام، وما يكشفه فارق التوقيت عن اليقظة.",
+   "keywords": [
+    "اضطراب الرحلات",
+    "الساعة البيولوجية",
+    "الضوء"
+   ],
+   "coverAlt": "خلفية ضوئية ملونة ناعمة",
+   "coverImage": "assets/images/transits/tr-spare-6c4895bf.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-jetlag-self.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-senses",
+   "slug": "wake-senses",
+   "title": "حواس لم تكن نائمة بل غائبة",
+   "category": "اليقظة",
+   "excerpt": "كم من الأصوات والروائح تمر عليك كل صباح دون أن تنتبه، وكيف تعيد حواسك إلى مكانها بدقيقة.",
+   "keywords": [
+    "الحواس",
+    "الانتباه",
+    "الحاضر"
+   ],
+   "coverAlt": "ضوء بوكيه ناعم",
+   "coverImage": "assets/images/daily/ref-bokehflw-card.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-senses.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-night-shift",
+   "slug": "wake-night-shift",
+   "title": "من يحرس الساعة التي ينام فيها الجميع",
+   "category": "اليقظة",
+   "excerpt": "الحضيض عند الرابعة، وثمن العمل الليلي، وما تتعلمه ممرضة من تسع سنوات من المناوبات.",
+   "keywords": [
+    "العمل الليلي",
+    "المناوبة",
+    "النوم"
+   ],
+   "coverAlt": "كوكب أحمر في سماء داكنة",
+   "coverImage": "assets/images/transits/tr-mars.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-night-shift.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-wake-dawn-prayer",
+   "slug": "wake-dawn-prayer",
+   "title": "قبل أن ينادي المؤذن",
+   "category": "اليقظة",
+   "excerpt": "شيخ يمشي إلى المسجد في العتمة: كيف يتعلم الجسد موعد الفجر وماذا يمنح الصباح الأول.",
+   "keywords": [
+    "الفجر",
+    "الصلاة",
+    "الاستيقاظ"
+   ],
+   "coverAlt": "أفق أحمر مع بدايات الضوء",
+   "coverImage": "assets/images/daily/redcomet.jpg",
+   "hook": "ما يبدو عادة في الصباح قد يكون أقدم ما فيك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/wake-dawn-prayer.json",
+   "readingTime": 5
   }
  ]
 }
