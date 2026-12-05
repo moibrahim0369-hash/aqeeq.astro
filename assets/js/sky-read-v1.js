@@ -16,7 +16,7 @@
     '#sky-panel .swp-ht small{font:700 12.5px/1.5 Cairo,sans-serif!important;letter-spacing:.02em!important;color:#F7E4C4!important;-webkit-text-fill-color:#F7E4C4!important;text-shadow:none!important}',
     '#sky-panel .swp-ht h3{font:700 22px/1.35 Cairo,sans-serif!important;color:#fff!important;-webkit-text-fill-color:#fff!important;letter-spacing:0!important;white-space:nowrap!important;text-shadow:none!important;margin:2px 0 6px!important}',
     '#sky-panel .swp-ht{display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;gap:0!important}',
-    '#sky-panel .swp-hero{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;align-items:center!important;column-gap:10px!important;row-gap:0!important}',
+    '#sky-panel .swp-hero{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;align-items:center!important;column-gap:10px!important;row-gap:0!important}',
     '#sky-panel .swp-med{justify-self:end!important;align-self:center!important;flex:none!important}',
     '#sky-panel .swp-pills{display:flex!important;flex-wrap:wrap!important;gap:6px!important;max-width:100%!important}',
     '#sky-panel .swp-pill{max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}',
