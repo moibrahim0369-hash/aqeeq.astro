@@ -24888,6 +24888,196 @@
    "featured": false,
    "bodyUrl": "assets/data/articles-20261205b/wake-dawn-prayer.json",
    "readingTime": 5
+  },
+  {
+   "id": "article-dream-teeth",
+   "slug": "dream-teeth",
+   "title": "أسنانك تتساقط في الحلم",
+   "category": "الأحلام",
+   "excerpt": "ما يقوله الجسد قبل الغيب عن حلم سقوط الأسنان: الفك والضغط ومواعيد المواجهة، وتجربة أسبوعين.",
+   "keywords": [
+    "الأحلام",
+    "الأسنان",
+    "الضغط"
+   ],
+   "coverAlt": "ضوء جمر دافئ",
+   "coverImage": "assets/images/daily/emberface.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-teeth.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-nightmare-function",
+   "slug": "dream-nightmare-function",
+   "title": "الكابوس حارسك الليلي",
+   "category": "الأحلام",
+   "excerpt": "لماذا يصنع الدماغ كوابيس، وكيف تعيد كتابة النهاية، ومتى يحتاج الأمر إلى مختص.",
+   "keywords": [
+    "الكابوس",
+    "الأحلام",
+    "القلق"
+   ],
+   "coverAlt": "سماء داكنة بضوء خافت",
+   "coverImage": "assets/images/transits/tr-spare-5a2acc04.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-nightmare-function.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-faces",
+   "slug": "dream-faces",
+   "title": "الوجوه في أحلامك",
+   "category": "الأحلام",
+   "excerpt": "لماذا تعرف وجهًا في الحلم ولا تستطيع وصفه، ومن يحضر ومن يغيب، وتجربة دفتر الصباح.",
+   "keywords": [
+    "الأحلام",
+    "الوجوه",
+    "الذاكرة"
+   ],
+   "coverAlt": "ضباب نحاسي ناعم",
+   "coverImage": "assets/images/daily/ref-copperblur-card.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-faces.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-old-people",
+   "slug": "dream-old-people",
+   "title": "لماذا يزورك من لم تره منذ عشرين عامًا",
+   "category": "الأحلام",
+   "excerpt": "كيف تعيد الذاكرة من الماضي في الحلم، وما الذي يحرك الشبكات القديمة، وماذا تفعل بعد الحلم.",
+   "keywords": [
+    "الأحلام",
+    "الذاكرة",
+    "الحنين"
+   ],
+   "coverAlt": "ضباب برتقالي دافئ",
+   "coverImage": "assets/images/daily/ref-orangeblur-card.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-old-people.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-blind",
+   "slug": "dream-blind",
+   "title": "كيف يحلم من وُلد لا يبصر",
+   "category": "الأحلام",
+   "excerpt": "ماذا وجدت المختبرات في أحلام المكفوفين: أصوات وروائح وحركة، وما يعلمه ذلك عن الحلم.",
+   "keywords": [
+    "الأحلام",
+    "العمى",
+    "الحواس"
+   ],
+   "coverAlt": "ضوء ناعم",
+   "coverImage": "assets/images/forecast/t11.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-blind.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-time",
+   "slug": "dream-time",
+   "title": "يوم كامل في دقائق",
+   "category": "الأحلام",
+   "excerpt": "لماذا تبدو الأحلام أطول من الوقت الذي تستغرقه، وماذا قاس المختبر، وكيف تجرب ذلك.",
+   "keywords": [
+    "الأحلام",
+    "الزمن",
+    "النوم"
+   ],
+   "coverAlt": "طيات زرقاء ناعمة",
+   "coverImage": "assets/images/daily/ref-bluefold-card.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-time.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-series",
+   "slug": "dream-series",
+   "title": "الحلم الذي يعود ليكمل حلقة قديمة",
+   "category": "الأحلام",
+   "excerpt": "الأحلام المتسلسلة وما لم ينتهِ في اليقظة، وكيف تكتب النهاية لحلم يتكرر.",
+   "keywords": [
+    "الأحلام",
+    "الأحلام المتكررة",
+    "الحزن"
+   ],
+   "coverAlt": "قمر في سماء ليلية",
+   "coverImage": "assets/images/vedic/lunar.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-series.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-false-awakening",
+   "slug": "dream-false-awakening",
+   "title": "الاستيقاظ الكاذب",
+   "category": "الأحلام",
+   "excerpt": "أن تستيقظ داخل الحلم وأنت تظن أنك صحوت: لماذا يحدث، وكيف تختبر الواقع.",
+   "keywords": [
+    "الأحلام",
+    "الاستيقاظ الكاذب",
+    "النوم"
+   ],
+   "coverAlt": "ألوان ناعمة في الفجر",
+   "coverImage": "assets/images/transits/tr-spare-b19262b8.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-false-awakening.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-childhood-start",
+   "slug": "dream-childhood-start",
+   "title": "متى يبدأ الطفل بالحلم",
+   "category": "الأحلام",
+   "excerpt": "ماذا نعرف عن أحلام الرضع والأطفال، وكيف تنمو مع العقل، وكيف تسأل طفلك عن حلمه.",
+   "keywords": [
+    "الأحلام",
+    "الأطفال",
+    "النمو"
+   ],
+   "coverAlt": "ضوء طفولي ناعم",
+   "coverImage": "assets/images/forecast/t10.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-childhood-start.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-dream-black-white",
+   "slug": "dream-black-white",
+   "title": "من يحلم بالأبيض والأسود",
+   "category": "الأحلام",
+   "excerpt": "لماذا قال أجدادنا إن أحلامهم بلا ألوان، وماذا تغيّر في الأحلام أو في ما نتذكره منها.",
+   "keywords": [
+    "الأحلام",
+    "الألوان",
+    "الذاكرة"
+   ],
+   "coverAlt": "ضوء رمادي ناعم",
+   "coverImage": "assets/images/forecast/in3.jpg",
+   "hook": "ما نراه في الليل يتشكل بما عشناه في النهار أكثر مما نظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/dream-black-white.json",
+   "readingTime": 5
   }
  ]
 }
