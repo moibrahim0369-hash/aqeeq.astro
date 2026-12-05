@@ -24298,6 +24298,206 @@
    "featured": false,
    "bodyUrl": "assets/data/articles-20261205b/names-nickname.json",
    "readingTime": 5
+  },
+  {
+   "id": "article-sound-recorded-voice",
+   "slug": "sound-recorded-voice",
+   "title": "لماذا تكره صوتك في التسجيل",
+   "category": "الأصوات",
+   "excerpt": "صوتك في رأسك غير صوتك في الهواء. كيف يصل الصوت إلى أذنك من طريقين، ولماذا تبدو النسخة المسجلة غريبة، وكيف يسمعك من يحبك فعلًا.",
+   "keywords": [
+    "الصوت المسجل",
+    "الأذن",
+    "التوتر",
+    "الثقة"
+   ],
+   "coverAlt": "سطح داكن بخيوط ضوء خافتة ناعمة.",
+   "coverImage": "assets/images/transits/tr-spare-f124a3fc.jpg",
+   "hook": "صوتك في أذن من يحبك أجمل مما تتخيل.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-recorded-voice.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-womb",
+   "slug": "sound-womb",
+   "title": "أول ما سمعت في حياتك",
+   "category": "الأصوات",
+   "excerpt": "قبل الضوء والكلمات كان نبض قلب. ما يسمعه الجنين في الرحم، وكيف يتعرف الوليد على صوت أمه، ولماذا نحتاج إلى الهمهمة لننام.",
+   "keywords": [
+    "الجنين",
+    "الصوت الأول",
+    "نبض القلب",
+    "الطفولة"
+   ],
+   "coverAlt": "قمر شاحب في سماء زرقاء داكنة.",
+   "coverImage": "assets/images/transits/tr-moon.jpg",
+   "hook": "أول ما سمعته في حياتك لم يكن كلامًا بل حضورًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-womb.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-shell-sea",
+   "slug": "sound-shell-sea",
+   "title": "البحر في الصدفة",
+   "category": "الأصوات",
+   "excerpt": "الصدفة لا تخزن البحر. كيف تصنع أذنك ودمك والضجيج المحيط صوتًا يشبه الموج، وماذا يخبرنا ذلك عن الطريقة التي نسمع بها كل شيء.",
+   "keywords": [
+    "الصدفة",
+    "البحر",
+    "الإدراك",
+    "الذاكرة"
+   ],
+   "coverAlt": "سطح رملي وضوء ناعم بألوان دافئة.",
+   "coverImage": "assets/images/forecast/t8.jpg",
+   "hook": "الأذن تصنع المعنى حيث لا معنى، وتسميه بحرًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-shell-sea.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-epidaurus",
+   "slug": "sound-epidaurus",
+   "title": "المسرح الذي تسمع فيه همسة من الصف الأخير",
+   "category": "الأصوات",
+   "excerpt": "مسرح حجري عمره ثلاثة وعشرون قرنًا ينقل الهمسة إلى ستين مترًا بلا مكبرات. كيف يرشّح الحجر الصوت وماذا يعلمنا عن الوضوح.",
+   "keywords": [
+    "مسرح إبيداوروس",
+    "الصوت",
+    "الهندسة",
+    "الصدى"
+   ],
+   "coverAlt": "ضوء دافئ على حجر قديم وظل طويل.",
+   "coverImage": "assets/images/forecast/in2.jpg",
+   "hook": "الهمسة النقية تصل أبعد من صراخ مشوش.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-epidaurus.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-footsteps",
+   "slug": "sound-footsteps",
+   "title": "خطوات من تحب",
+   "category": "الأصوات",
+   "excerpt": "تعرف خطوات زوجك من خلف الباب قبل أن يظهر. كيف يحفظ الدماغ توقيع المشي، ولماذا نسمع خطوات من رحلوا، وماذا تقول خطواتك عنك.",
+   "keywords": [
+    "الخطوات",
+    "الذاكرة",
+    "الأسرة",
+    "السمع"
+   ],
+   "coverAlt": "ممر خافت الإضاءة بظلال ناعمة.",
+   "coverImage": "assets/images/forecast/t4.jpg",
+   "hook": "الخطوة وعد، والطفل يفهم الوعود قبل الكلمات.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-footsteps.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-azan-bells",
+   "slug": "sound-azan-bells",
+   "title": "الصوت الذي ينظم يوم المدينة",
+   "category": "الأصوات",
+   "excerpt": "قبل الساعات الشخصية كان صوت واحد يقول للمدينة كلها: الآن. الأذان والأجراس وأصوات الباعة، وما فقدناه حين صار لكل إنسان جدوله.",
+   "keywords": [
+    "الأذان",
+    "الأجراس",
+    "الوقت",
+    "المدينة"
+   ],
+   "coverAlt": "شمس ذهبية خلف أفق مدينة هادئة.",
+   "coverImage": "assets/images/transits/tr-sun.jpg",
+   "hook": "الأيام التي لها صوت تُحس، والأيام التي بلا صوت تمر.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-azan-bells.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-after-rain",
+   "slug": "sound-after-rain",
+   "title": "الصمت الذي يتبع المطر",
+   "category": "الأصوات",
+   "excerpt": "لماذا تبدو المدينة أهدأ بعد المطر، وما يفعله ذلك الهدوء بنا، ولماذا يأتي معه حنين غامض.",
+   "keywords": [
+    "المطر",
+    "الصمت",
+    "الهدوء",
+    "الذاكرة"
+   ],
+   "coverAlt": "سطح مبلل بانعكاسات ضوء رمادية.",
+   "coverImage": "assets/images/forecast/t5.jpg",
+   "hook": "الصمت بعد المطر يترك للقلب مكانًا ليتكلم.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-after-rain.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-white-noise",
+   "slug": "sound-white-noise",
+   "title": "الضوضاء البيضاء",
+   "category": "الأصوات",
+   "excerpt": "صوت لا يقول شيئًا ينوّم الرضع والكبار. كيف يعمل، ومتى ينفع، ومتى يتحول إلى عكاز، ولماذا نشتري الضجيج لنجد الهدوء.",
+   "keywords": [
+    "الضوضاء البيضاء",
+    "النوم",
+    "التركيز",
+    "السمع"
+   ],
+   "coverAlt": "سطح رمادي ناعم يشبه ضبابًا كثيفًا.",
+   "coverImage": "assets/images/transits/tr-spare-e81004e0.jpg",
+   "hook": "نحن لا نبحث عن الضجيج، بل عن شيء لا يريد منا شيئًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-white-noise.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-teacher",
+   "slug": "sound-teacher",
+   "title": "صوت معلمتك في الابتدائية",
+   "category": "الأصوات",
+   "excerpt": "جملة قالتها معلمة في لحظة تعب قد تبقى في رأس طفل أربعين سنة. لماذا يعيش هذا الصوت في الجسد، وكيف صار صوتك الداخلي.",
+   "keywords": [
+    "المعلمة",
+    "الطفولة",
+    "الصوت الداخلي",
+    "الذاكرة"
+   ],
+   "coverAlt": "دوامة ألوان ناعمة بدرجات خضراء رمادية.",
+   "coverImage": "assets/images/daily/sageswirl.jpg",
+   "hook": "حين تنتقد نفسك، اسأل: هذا صوت من؟",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-teacher.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sound-asmr",
+   "slug": "sound-asmr",
+   "title": "همس يقشعر له الجسد",
+   "category": "الأصوات",
+   "excerpt": "وخز بارد لطيف يصيب بعض الناس عند سماع همس ونقر وحفيف. ما يقوله العلم عنه، ولماذا لا يشعر به الجميع، ومتى يتحول إلى عكاز.",
+   "keywords": [
+    "ASMR",
+    "الهمس",
+    "الاسترخاء",
+    "النوم"
+   ],
+   "coverAlt": "سطح مضيء ناعم بلمعان خافت.",
+   "coverImage": "assets/images/transits/tr-spare-c938f5a1.jpg",
+   "hook": "حاجة قديمة إلى الحنان الصوتي وجدت في الشاشة مكانًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sound-asmr.json",
+   "readingTime": 5
   }
  ]
 }
