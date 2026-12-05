@@ -1,23 +1,47 @@
 /* إبقاء مسار الشاشة في العنوان (#library / #account / #saved / #my-reports).
    الموقع بيعرض الأقسام بالـ:target، يعني الشاشة اللي بتظهر هي اللي اسمها = الهاش.
-   فبنفتح القسم باسمه الحقيقي (عشان كل قواعد التصميم تشتغل زي ما هي)، وبعدها
-   نرجّع الاسم اللي المستخدم شايفه في العنوان. لو المتصفح فقد الـ:target بعد
-   الإرجاع، بنرجع فورًا للاسم الحقيقي — يعني أسوأ حالة = السلوك القديم بالظبط. */
+   هنا بنفتح الشاشة الحقيقية، وبعدها نرجّع الاسم اللي المستخدم شايفه في العنوان، وبنعلّم
+   الشاشة الحقيقية بكلاس .aq-route-on اللي بياخد نفس قواعد :target بالحرف
+   (assets/css/route-alias.css). من غير الكلاس ده، أي اسم مالوش عنصر (#library) مش هيعرض حاجة.
+   أسوأ حالة: لو حصل أي خطأ بنرجع للاسم الحقيقي، يعني السلوك القديم بالظبط. */
 (function () {
   'use strict';
   if (window.AqKeepRoute) return;
+  var ALIASES = ['#library', '#saved', '#my-reports', '#account'];
   function h(x) { return '#' + String(x || '').replace(/^#/, ''); }
+  function user() { return (window.AqSession && window.AqSession.user) || null; }
+  /* نفس اللي بتعمله you-page.js عشان شاشة «أنت» تفضل بشكلها الكامل */
+  function appSync() {
+    try { document.body.classList.toggle('yp-app', !!user() && /^#for-you/.test(location.hash)); } catch (e) {}
+  }
+  function clear() {
+    document.documentElement.removeAttribute('data-aq-route');
+    var on = document.querySelectorAll('.sec.aq-route-on');
+    for (var i = 0; i < on.length; i++) on[i].classList.remove('aq-route-on');
+    appSync();
+  }
+  function show(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    clear();
+    document.documentElement.setAttribute('data-aq-route', id);
+    el.classList.add('aq-route-on');
+    if (id === 'for-you' && user()) { try { document.body.classList.add('yp-app'); } catch (e) {} }
+    return true;
+  }
   window.AqKeepRoute = function (alias, canonical) {
     var a = h(alias), c = h(canonical);
     try { if (location.hash !== c) location.replace(c); } catch (e) { return; }
     setTimeout(function () {
-      var back = false;
       try {
         history.replaceState(history.state, '', a);
-        var t = document.querySelector(':target');
-        if (!t || t.id !== c.slice(1)) back = true;
-      } catch (e) { back = true; }
-      if (back) { try { location.replace(c); } catch (e2) {} }
+        if (!show(c.slice(1))) { try { location.replace(c); } catch (e3) {} }
+      } catch (e) { try { location.replace(c); } catch (e2) {} }
     }, 90);
   };
+  /* أي انتقال لمسار عادي بيرجّع الشاشة الطبيعية، عشان ما يفضلش فيه شاشة مفروضة */
+  window.addEventListener('hashchange', function () {
+    if (ALIASES.indexOf(location.hash) === -1) clear();
+  });
+  document.addEventListener('aq:session', function () { if (document.documentElement.getAttribute('data-aq-route') === 'for-you') appSync(); });
 })();
