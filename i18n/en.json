@@ -4,7 +4,7 @@
   "sourceLang": "ar",
   "generated": "2026-12-05",
   "scope": "Static UI and page copy: home, charts, readings, buttons, menus, forms, account, payment",
-  "count": 1757
+  "count": 1759
  },
  "strings": {
   "عقيق أسترو": "Aqeeq Astro",
@@ -101,7 +101,7 @@
   "أعمق من": "Deeper than",
   "أقسام السماء": "Sky sections",
   "أقسام السماء الآن": "Sky sections now",
-  "أكثر من توقعات .. رحلة إلى ذاتك": "More than a forecast .. a journey to yourself",
+  "أكثر من توقعات .. رحلة إلى ذاتك": "More than a forecast… a journey to yourself",
   "أنت": "You",
   "أنت بعمق أكبر": "You, in more depth",
   "أنت لست كائناً عشوائياً هبط في زمان ومكان مجهولين؛ مصفوفة قدرك هي البصمة الهندسية المقدسة التي توثق عقد روحك، وتكشف كيف تتشابك طاقاتك الموروثة مع مسارات المال والحب والكارما لتصنع واقعك الحالي.": "You didn't land in a random time and place. Your Destiny Matrix is the sacred geometric fingerprint that records your soul's contract, showing how inherited energies weave with money, love and karma to build the life you have now.",
@@ -1763,6 +1763,8 @@
   "هو يقرأ الطبع والمجالات والميول. لا يعد بشيء، والقرار لك.": "It reads temperament, areas and leanings. It doesn't promise anything, and the decision is yours.",
   "ما الفرق بينه وبين الخريطة الفلكية؟": "What's the difference from the birth chart?",
   "زي وي يعتمد التقويم القمري الصيني ونجومه، والخريطة الفلكية تعتمد مواضع الكواكب الفعلية.": "Zi Wei uses the Chinese lunar calendar and its stars; the birth chart uses the actual positions of the planets.",
-  "نعم، لأن البيوت تتغير بتغير الساعة.": "Yes, because the houses change with the hour."
+  "نعم، لأن البيوت تتغير بتغير الساعة.": "Yes, because the houses change with the hour.",
+  "الروابط": "Links",
+  "نحن": "We"
  }
 }
