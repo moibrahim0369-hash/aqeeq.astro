@@ -22,6 +22,14 @@
     '#sky-panel .swp-pill{max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}',
     '#sky-panel .swp-pill{font:700 13.5px/1.45 Cairo,sans-serif!important;padding:6px 13px!important;border-radius:999px!important;background:#fff!important;border:1px solid #E7C98E!important;color:#3F0A1B!important;-webkit-text-fill-color:#3F0A1B!important;opacity:1!important;text-shadow:none!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}',
     '#sky-panel .swp-pill *{color:inherit!important;-webkit-text-fill-color:inherit!important;opacity:1!important}',
+    '#sky-panel .swp-pills{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important}',
+    '#sky-panel .swp-pill{flex:1 1 0!important;min-width:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:32px!important;padding:0 10px!important;box-sizing:border-box!important}',
+    '#sky-panel .aqr-block .swp-deg{padding:12px 14px!important;border-radius:14px!important}',
+    '#sky-panel .aqr-block .swp-ing{padding:12px 14px!important;border-radius:14px!important;border:1px solid rgba(210,174,108,.55)!important;background:#fff!important}',
+    '#sky-panel .trm-ring{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px 14px!important;border-radius:14px!important}',
+    '#sky-panel .trm-ring-t{width:100%!important}',
+    '#sky-panel .trm-ring .swp-pdeg{background:transparent!important;border:0!important;margin:0!important;padding:0!important}',
+    '#sky-panel .swp-pdeg .swp-scale{justify-content:space-between!important}',
     '#sky-panel .swp-pill.is-retro{background:#8E2620!important;border-color:#8E2620!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
     '#sky-panel .swp-pill.is-direct{background:#24512F!important;border-color:#24512F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
     '#sky-panel .aqr-block [style*="opacity"]{opacity:1!important}',
@@ -164,7 +172,31 @@
     }
   }
 
-  function build() { group(); swatches(); harden(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
+  function arDigits(v) { return String(v).replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); }); }
+  function progress() {
+    var p = document.getElementById('sky-panel'); if (!p) return;
+    var rings = p.querySelectorAll('.trm-ring');
+    for (var i = 0; i < rings.length; i++) {
+      var r = rings[i];
+      if (r.getAttribute('data-pbar') === '1') continue;
+      var small = r.querySelector('.trm-ring-t small');
+      var pct = null, m = small ? arDigits(small.textContent).match(/(\d{1,3})\s*[%\u066a]/) : null;
+      if (m) pct = Math.max(0, Math.min(100, parseInt(m[1], 10)));
+      if (pct === null) {
+        var done = r.querySelector('.trm-done');
+        if (done) { var da = parseFloat(done.getAttribute('stroke-dasharray')) || 0; pct = Math.round(da / (2 * Math.PI * 24) * 100); }
+      }
+      if (pct === null) pct = 0;
+      var dial = r.querySelector('.trm-dial'); if (dial && dial.parentNode) dial.parentNode.removeChild(dial);
+      var bar = document.createElement('div');
+      bar.className = 'swp-deg swp-pdeg';
+      bar.innerHTML = '<div class="swp-track"><span class="swp-dot" style="--p:' + pct + '%"></span></div><div class="swp-scale"><span>\u0627\u0644\u0628\u062f\u0627\u064a\u0629</span><span>\u0627\u0644\u0622\u0646</span><span>\u0627\u0644\u0627\u0646\u062a\u0642\u0627\u0644</span></div>';
+      var t = r.querySelector('.trm-ring-t');
+      if (t && t.nextSibling) r.insertBefore(bar, t.nextSibling); else r.appendChild(bar);
+      r.setAttribute('data-pbar', '1');
+    }
+  }
+  function build() { group(); swatches(); harden(); progress(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
 
   function boot() {
     inject(); build();
