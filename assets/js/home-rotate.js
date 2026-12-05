@@ -40,7 +40,8 @@
     return true;
   }
   function all() { featured(); bold(); }
-  var tries = 0, w = setInterval(function () { tries++; var a = featured(), b = bold(); if ((a && b) || tries > 60) clearInterval(w); }, 500);
+  /* fix: each row rotates once on first readiness (previously featured() re-ran every 500ms until bold() was ready) */
+  var doneF = false, doneB = false, tries = 0, w = setInterval(function () { tries++; if (!doneF) doneF = featured(); if (!doneB) doneB = bold(); if ((doneF && doneB) || tries > 120) clearInterval(w); }, 500);
   setInterval(function () { if (!document.hidden) all(); }, EVERY);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - (window.__aqRotLast || 0) > EVERY) { window.__aqRotLast = Date.now(); all(); } });
   window.__aqRotLast = Date.now();
