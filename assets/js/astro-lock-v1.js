@@ -226,6 +226,12 @@
     document.body.appendChild(bar);
   }
 
+  /* واجهة صغيرة لبقية سكربتات المحتوى: تطلب مسار من نفس الراوت المقفول
+     (نفس الجلسة، نفس الطابور، نفس إعادة المحاولة) بدل ما تروح للمسار العام. */
+  window.AqLockFile = function (path) {
+    return serve(path).then(function (r) { return r ? r.json() : null; });
+  };
+
   var _fetch = window.fetch ? window.fetch.bind(window) : null;
   if (!_fetch) return;
   window.fetch = function (input, init) {

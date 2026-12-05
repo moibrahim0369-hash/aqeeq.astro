@@ -43,6 +43,12 @@
       return r.json();
     }).catch(function () { return null; });
   }
+  /* طبقة بيوت التوافق بقت على السيرفر المقفول: بنطلبها من نفس الراوت اللي بيخدم
+     باقي النصوص (عبر AqLockFile) مش من مسار عام، فالزائر يشوف دعوة دخول والمسجّل يشوف النص. */
+  function loadOverlay() {
+    if (window.AqLockFile) return window.AqLockFile('synastry/overlay.json').catch(function () { return null; });
+    return fetchGated('data/synastry/overlay.json');
+  }
   function index(name) {
     var key = '__ix_' + name;
     if (memo[key]) return memo[key];
@@ -312,12 +318,17 @@
     box.className = 'axt-ov';
     box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-note">نجهّز نصوص طبقة البيوت…</p>');
     place('ov', host, box);
-    fetchGated('data/synastry/overlay.json').then(function (res) {
+    loadOverlay().then(function (res) {
       if (res && res.locked) {
         box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.</p>');
         return;
       }
       var list = Array.isArray(res) ? res : null;
+      /* نسخة الـhook (زائر) بترجع بدون status: دي دعوة دخول مش نص كامل */
+      if (list && list.length && !list.some(function (x) { return x && x.status; })) {
+        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.</p>');
+        return;
+      }
       if (!list || !list.length) { box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">تعذّر تحميل نصوص طبقة البيوت الآن.</p>'); return; }
       var byId = {};
       list.forEach(function (x) { if (x && x.status === 'approved') byId[x.id] = x; });
