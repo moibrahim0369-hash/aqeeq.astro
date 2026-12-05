@@ -111,7 +111,7 @@
       var Y = yp.branch, aniName = yp.branchInfo.animal, polar = yp.stemInfo.yang ? "يانغ" : "يين";
       var early = r.gy && r.gy !== r.sajuYear ? '<p class="sj-p">وُلدت قبل بداية السنة الساجوية (ليتشون، حوالي 4 فبراير)، فبرجك هو حيوان سنة ' + r.sajuYear + ' وليس سنة ' + r.gy + '.</p>' : "";
       out += item("برجك الصيني",
-        '<p class="sj-p">عمود سنتك ' + yp.stemInfo.han + yp.branchInfo.han + '، وحيوانك هو <strong>' + aniName + '</strong>، وعنصر سنتك <strong>' + S.ELEMENTS[yp.stemInfo.el] + ' ' + polar + '</strong>.</p>' + early +
+        '<p class="sj-p">عمود سنتك ' + yp.stemInfo.ar + ' ' + yp.branchInfo.animal + '، وحيوانك هو <strong>' + aniName + '</strong>، وعنصر سنتك <strong>' + S.ELEMENTS[yp.stemInfo.el] + ' ' + polar + '</strong>.</p>' + early +
         '<p class="sj-p">يرتبط ' + aniName + ' بـ' + ANI[Y] + ' ويضيف عنصر ' + S.ELEMENTS[yp.stemInfo.el] + ' ' + YEL[yp.stemInfo.el] + '</p>');
       out += item("الحيوانات المتوافقة معك", what("التحالف الثلاثي: ثلاثة حيوانات بينها انسجام في الدائرة الصينية. الاقتران السداسي: حيوان واحد بيتجمع معاك في زوج. المقابل: الحيوان اللي على الجهة المعاكسة في الدائرة، يعني على بُعد ستة حيوانات منك.") + compat(Y) +
         '<p class="sj-p">هذه علاقات بين فروع السنوات في الجداول التقليدية. السنوات المذكورة سنوات ساجوية من 1972 إلى 2031، وكل واحدة تبدأ عند ليتشون (حوالي 4 فبراير) وتنتهي عند ليتشون التالي.</p>' +
@@ -125,11 +125,11 @@
       ks.forEach(function (k) {
         var p = P[k]; if (!p) return;
         var parts = [];
-        if (k === "day") parts.push("الجذع الظاهر " + p.stemInfo.han + ": سيد يومك (مرجع القياس)");
-        if (k !== "day") { var g0 = god(dm, p.stemInfo); cnt[g0.fam]++; seen[g0.g[1]] = g0.g; parts.push("الجذع الظاهر " + p.stemInfo.han + ": " + g0.g[0] + " (" + g0.g[1] + ")"); }
-        var hs = HID[p.branch].map(function (si, j) { var st = S.STEMS[si], g1 = god(dm, st); cnt[g1.fam]++; seen[g1.g[1]] = g1.g; return st.han + " = " + g1.g[0] + " (" + g1.g[1] + ")" + (j === 0 ? " [رئيسي]" : ""); });
-        parts.push("المخفي في " + p.branchInfo.han + ": " + hs.join("، "));
-        body += '<h4 class="sj-h4">عمود ' + POSN[k] + ': ' + p.stemInfo.han + p.branchInfo.han + '</h4><p class="sj-p">' + parts.join(". ") + '.</p>';
+        if (k === "day") parts.push("الجذع الظاهر " + p.stemInfo.ar + ": سيد يومك (مرجع القياس)");
+        if (k !== "day") { var g0 = god(dm, p.stemInfo); cnt[g0.fam]++; seen[g0.g[1]] = g0.g; parts.push("الجذع الظاهر " + p.stemInfo.ar + ": " + g0.g[0]); }
+        var hs = HID[p.branch].map(function (si, j) { var st = S.STEMS[si], g1 = god(dm, st); cnt[g1.fam]++; seen[g1.g[1]] = g1.g; return st.ar + " = " + g1.g[0] + (j === 0 ? " [رئيسي]" : ""); });
+        parts.push("المخفي في " + p.branchInfo.animal + ": " + hs.join("، "));
+        body += '<h4 class="sj-h4">عمود ' + POSN[k] + ': ' + p.stemInfo.ar + ' ' + p.branchInfo.animal + '</h4><p class="sj-p">' + parts.join(". ") + '.</p>';
       });
       var mx = Math.max.apply(null, cnt), gh = '<div class="sj-bars">' + cnt.map(function (c, i) {
         return '<div class="sj-bar"><span>' + FAM[i] + '</span><i><u style="width:' + Math.round(c / (mx || 1) * 100) + '%;background:#c9a55c"></u></i><b>' + c + '</b></div>';
@@ -181,7 +181,7 @@
     }
     /* 6) الخلاصة */
     if (!amb.year) {
-      var sum = '<p class="sj-p">حيوانك ' + yp.branchInfo.animal + '، وعنصر سنتك ' + S.ELEMENTS[yp.stemInfo.el] + ' ' + (yp.stemInfo.yang ? "يانغ" : "يين") + '، وسيد يومك ' + dmx.n + ' (' + dm.han + ').</p>';
+      var sum = '<p class="sj-p">حيوانك ' + yp.branchInfo.animal + '، وعنصر سنتك ' + S.ELEMENTS[yp.stemInfo.el] + ' ' + (yp.stemInfo.yang ? "يانغ" : "يين") + '، وسيد يومك ' + dmx.n + ' (' + dm.ar + ').</p>';
       out += item("الخلاصة", sum);
     }
     return out.replace(/[\u4e00-\u9fff]+/g, "<bdi>$&</bdi>");
@@ -194,8 +194,8 @@
       var p = P[k], lab = { year: "السنة", month: "الشهر", day: "اليوم", hour: "الساعة" }[k];
       if (!p) return '<div class="sj-col sj-col-empty"><span>' + lab + '</span><b>\u2014</b><small>تحتاج إلى وقت الميلاد</small></div>';
       return '<div class="sj-col' + (k === "day" ? " is-day" : "") + '"><span>' + lab + '</span>' +
-        '<b class="sj-han sj-' + ELCLS[p.stemInfo.el] + '">' + p.stemInfo.han + '</b><small>' + S.ELEMENTS[p.stemInfo.el] + (p.stemInfo.yang ? " يانغ" : " يين") + '</small>' +
-        '<b class="sj-han sj-' + ELCLS[p.branchInfo.el] + '">' + p.branchInfo.han + '</b><small>' + p.branchInfo.animal + ' \u00b7 ' + S.ELEMENTS[p.branchInfo.el] + '</small></div>';
+        '<b class="sj-han sj-' + ELCLS[p.stemInfo.el] + '">' + p.stemInfo.ar + '</b><small>' + S.ELEMENTS[p.stemInfo.el] + (p.stemInfo.yang ? " يانغ" : " يين") + '</small>' +
+        '<b class="sj-han sj-' + ELCLS[p.branchInfo.el] + '">' + p.branchInfo.animal + '</b><small>' + p.branchInfo.animal + ' \u00b7 ' + S.ELEMENTS[p.branchInfo.el] + '</small></div>';
     }).join("");
     var diagram = '<div class="sj-board"><div class="sj-cols">' + cols + '</div><p class="sj-board-note">تقرأ الأعمدة من اليمين إلى اليسار: السنة ثم الشهر ثم اليوم ثم الساعة. في كل عمود جذع سماوي فوق وفرع أرضي تحته. السنة الساجوية عندك: ' + r.sajuYear + '، وهي تبدأ عند ليتشون (حوالي 4 فبراير) وليس عند 1 يناير.</p></div>';
     var timeNote = r.hasTime ? "" : '<p class="sj-p">لم تُدخل وقت الميلاد، فظهر ثلاثة أعمدة وستة حروف. أضف الساعة لتكتمل الأعمدة الأربعة.</p>';
@@ -205,7 +205,7 @@
     var pin = "";
     PIL.forEach(function (x) {
       var p = P[x[0]]; if (!p) return;
-      pin += '<h4 class="sj-h4">عمود ' + x[1] + ': ' + p.stemInfo.han + p.branchInfo.han + '</h4><p class="sj-p">' +
+      pin += '<h4 class="sj-h4">عمود ' + x[1] + ': ' + p.stemInfo.ar + ' ' + p.branchInfo.animal + '</h4><p class="sj-p">' +
         S.ELEMENTS[p.stemInfo.el] + (p.stemInfo.yang ? " يانغ" : " يين") + ' فوق ' + S.ELEMENTS[p.branchInfo.el] + ' (' + p.branchInfo.animal + '). ' + x[2] + '.</p>' + '<p class="sj-p">' + PLAIN[x[0]] + '</p>';
     });
     /* سيد اليوم */
