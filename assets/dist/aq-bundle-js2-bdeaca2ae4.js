@@ -2302,7 +2302,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
         </div>
       </div>`;
       return returnHomeBtn + summaryCard + `<div class="cp-res">
-        <header class="cp-result-head"><div><span class="cp-result-kicker">قراءة توافق</span><h3>${esc(P1.name)} <span aria-hidden="true">×</span> ${esc(P2.name)}</h3><p class="cp-meta">${P1.date} · ${P1.placeName} <span aria-hidden="true">|</span> ${P2.date} · ${P2.placeName}</p><p class="cp-gender-meta">صيغة المخاطبة: الطرف الأول ${P1.gender === "female" ? "أنثى" : "ذكر"} · الطرف الثاني ${P2.gender === "female" ? "أنثى" : "ذكر"}</p></div><span class="cp-result-mark" aria-hidden="true">☉</span></header>
+        <header class="cp-result-head"><div><span class="cp-result-kicker">قراءة توافق</span><h3>${esc(P1.name)} <span aria-hidden="true">×</span> ${esc(P2.name)}</h3><p class="cp-meta">${P1.date} · ${P1.placeName} <span aria-hidden="true">|</span> ${P2.date} · ${P2.placeName}</p><p class="cp-gender-meta">صيغة المخاطبة: الطرف الأول ${P1.gender === "female" ? "أنثى" : P1.gender === "male" ? "ذكر" : "بدون تحديد"} · الطرف الثاني ${P2.gender === "female" ? "أنثى" : P2.gender === "male" ? "ذكر" : "بدون تحديد"}</p></div><span class="cp-result-mark" aria-hidden="true">☉</span></header>
         ${unknownNote}${fallbackNote}
         <section class="cp-overview">
           <div class="cp-overview-copy"><span class="cp-result-kicker">الصورة العامة</span><p>${overall}</p></div>
