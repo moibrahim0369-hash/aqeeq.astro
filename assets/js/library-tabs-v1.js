@@ -23,7 +23,7 @@
   function hideFilters() {
     document.querySelectorAll('#featured-content .fc-filters').forEach(function (f) {
       f.setAttribute('data-lt-hidden', '1');
-      f.style.display = 'none';
+      f.style.setProperty('display', 'none', 'important');
     });
   }
   function build() {
