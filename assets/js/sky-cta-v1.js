@@ -3,10 +3,10 @@
   'use strict';
   if (!/[?&]skycta=1/.test(location.search)) return;
   var css = ''
-    + '.swc-pc .swc-pc-go{width:14px!important;height:14px!important;min-width:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:0!important;border:0!important;'
+    + '.swc-pc .swc-pc-go{width:12px!important;height:12px!important;min-width:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:0!important;border:0!important;'
     + 'background:none!important;box-shadow:none!important;'
     + 'color:#c2ac86!important;opacity:.85!important;transform:none!important;margin-inline-start:auto!important}'
-    + '.swc-pc .swc-pc-go svg{width:12px!important;height:12px!important;stroke:#c2ac86!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}'
+    + '.swc-pc .swc-pc-go svg{width:10px!important;height:10px!important;stroke:#c2ac86!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}'
     + '.swc-pc:hover .swc-pc-go,.swc-pc:focus-visible .swc-pc-go{background:none!important;opacity:1!important;color:#a8905f!important}'
     + '.aq-shine{background-image:linear-gradient(165deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 32%,rgba(0,0,0,.06) 62%,rgba(0,0,0,.16) 100%)!important;'
     + 'background-color:#7E2340!important;box-shadow:0 4px 12px rgba(92,21,48,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.20)!important;'
@@ -21,9 +21,9 @@
     if (el.getAttribute('data-cta') === '1') return;
     el.setAttribute('data-cta', '1');
     var S = el.style;
-    S.setProperty('width', '14px', 'important');
-    S.setProperty('height', '14px', 'important');
-    S.setProperty('min-width', '14px', 'important');
+    S.setProperty('width', '12px', 'important');
+    S.setProperty('height', '12px', 'important');
+    S.setProperty('min-width', '12px', 'important');
     S.setProperty('display', 'inline-flex', 'important');
     S.setProperty('align-items', 'center', 'important');
     S.setProperty('justify-content', 'center', 'important');
@@ -45,8 +45,8 @@
     S.setProperty('color', '#c2ac86', 'important');
     var svg = el.querySelector('svg');
     if (svg) {
-      svg.style.setProperty('width', '12px', 'important');
-      svg.style.setProperty('height', '12px', 'important');
+      svg.style.setProperty('width', '10px', 'important');
+      svg.style.setProperty('height', '10px', 'important');
       svg.style.setProperty('stroke', '#c2ac86', 'important');
       svg.style.setProperty('stroke-width', '2', 'important');
       svg.style.setProperty('fill', 'none', 'important');
