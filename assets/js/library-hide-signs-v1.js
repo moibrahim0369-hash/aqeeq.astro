@@ -9,6 +9,9 @@
   function hidden(a) {
     if (!a || !a.slug) return false;
     if (a.category === 'أساسيات الأبراج') return true;
+    if (a.category === 'الكواكب') return true;
+    if (a.category === 'العبور') return true;
+    if (a.category === 'التراجعات') return true;
     if (SHARED.indexOf(a.slug) > -1) return true;
     return MYTH.test(a.slug);
   }
