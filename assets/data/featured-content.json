@@ -23548,6 +23548,216 @@
    "featured": false,
    "bodyUrl": "assets/data/articles-20261205b/secret-prayer-whisper.json",
    "readingTime": 5
+  },
+  {
+   "id": "article-vib-tacoma",
+   "slug": "vib-tacoma",
+   "title": "الجسر الذي رقص مع الريح",
+   "category": "الذبذبة والترددات",
+   "excerpt": "في صباح نوفمبر 1940 انهار جسر ضخم في أمريكا وهو يلتوي كشريط، رغم أن الريح كانت أضعف من أن تهدم جسرًا. القصة كلها في كلمة واحدة: التردد. كيف يصبح التوافق أخطر من القوة.",
+   "keywords": [
+    "الجسر الملتوي",
+    "التردد الطبيعي",
+    "الرياح",
+    "الرنين",
+    "الهندسة"
+   ],
+   "coverAlt": "جسر معلق طويل يختفي طرفاه في ضباب رمادي فوق ماء هادئ.",
+   "coverImage": "assets/images/transits/tr-spare-4d9640d0.jpg",
+   "hook": "الكارثة لم تكن في قوة الريح، بل في أن الجسر كان يوافقها على الإيقاع.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-tacoma.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-vib-glass-break",
+   "slug": "vib-glass-break",
+   "title": "الصوت الذي يكسر الزجاج",
+   "category": "الذبذبة والترددات",
+   "excerpt": "مغنٍّ يصل إلى نغمة معينة فينفجر كأس على الطاولة. ليس سحرًا، بل شرط واحد: أن تتطابق نغمة الصوت مع تردد الكأس. وما يحدث في الزجاج يحدث في أشياء أخرى من حياتك.",
+   "keywords": [
+    "كسر الزجاج",
+    "الرنين",
+    "الصوت",
+    "التردد",
+    "التوافق"
+   ],
+   "coverAlt": "كأس زجاجي رقيق على طاولة خشبية معتمة، وضوء بارد من جانبه.",
+   "coverImage": "assets/images/transits/tr-spare-003b48fc.jpg",
+   "hook": "أعلى صوت قد لا يحرك شيئًا، وأدق نغمة قد تهدم جدارًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-glass-break.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-vib-pendulum-sync",
+   "slug": "vib-pendulum-sync",
+   "title": "البندولات التي تتفق في الظلام",
+   "category": "الذبذبة والترددات",
+   "excerpt": "ساعات معلقة على حائط واحد تبدأ في التمايل بأوقات مختلفة، ثم تتفق وحدها في النهاية. ظاهرة لاحظها عالم في القرن السابع عشر، وتشرح أشياء كثيرة عن القرب والخلاف.",
+   "keywords": [
+    "تزامن",
+    "البندول",
+    "هويجنس",
+    "الإيقاع",
+    "العلاقات"
+   ],
+   "coverAlt": "بندولات نحاسية معلقة في صف على جدار داكن.",
+   "coverImage": "assets/images/vedic/dasha.jpg",
+   "hook": "التزامن لا يحتاج اتفاقًا، يحتاج فقط أن يكون هناك ما يربط.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-pendulum-sync.json",
+   "readingTime": 6
+  },
+  {
+   "id": "article-vib-natural-frequency",
+   "slug": "vib-natural-frequency",
+   "title": "لكل شيء نغمة: اهتزاز السيارة عند سرعة معينة",
+   "category": "الذبذبة والترددات",
+   "excerpt": "تزيد سرعتك قليلًا فيهتز المقود، تزيد أكثر فيهدأ كل شيء. تلك السرعة ليست عطلًا، بل ترددك الطبيعي. ولكل شيء في حياتك سرعة يهتز فيها، وسرعة يستقر فيها.",
+   "keywords": [
+    "التردد الطبيعي",
+    "الرنين",
+    "السيارة",
+    "الاهتزاز",
+    "التغيير"
+   ],
+   "coverAlt": "طريق صحراوي مستقيم عند الغروب، ولوحة سيارة مضاءة جزئيًا.",
+   "coverImage": "assets/images/forecast/t3.jpg",
+   "hook": "لا تسأل كم أبذل من قوة، بل هل أضع قوتي على التردد الصحيح.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-natural-frequency.json",
+   "readingTime": 6
+  },
+  {
+   "id": "article-vib-whale",
+   "slug": "vib-whale",
+   "title": "الحوت الذي يغني عبر محيط كامل",
+   "category": "الذبذبة والترددات",
+   "excerpt": "في الماء، الصوت يسافر مئات الكيلومترات. لذلك يستطيع حوت أن ينادي حوتًا آخر من مسافة تعادل بلدًا كاملًا، ويغني جملة تتغير كل عام. ما يفعله الضجيج بهذا العالم هو القصة الحقيقية.",
+   "keywords": [
+    "الحوت",
+    "الصوت تحت الماء",
+    "المحيط",
+    "التردد المنخفض",
+    "التواصل"
+   ],
+   "coverAlt": "ماء أزرق داكن واسع، وسطحه مضاء بضوء شاحب من الأعلى.",
+   "coverImage": "assets/images/forecast/in1.jpg",
+   "hook": "يغني لأن الغناء طريقته في أن يقول: أنا هنا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-whale.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-vib-maqam",
+   "slug": "vib-maqam",
+   "title": "لماذا يبكي المقام ويفرح",
+   "category": "الذبذبة والترددات",
+   "excerpt": "الفرق بين مقام يبكيك ومقام يفرحك ليس في النغمات، بل في المسافات بينها. فيزياء الاحتكاك بين نغمتين قريبتين تشرح ما يحدث في صدرك حين يعزف العود جملة معينة.",
+   "keywords": [
+    "المقام",
+    "الموسيقى العربية",
+    "الطرب",
+    "العود",
+    "التردد"
+   ],
+   "coverAlt": "آلة عود على كرسي خشبي في ضوء دافئ خافت.",
+   "coverImage": "assets/images/forecast/t1.jpg",
+   "hook": "الحزن ليس في النغمة، بل في المسافة بين نغمتين.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-maqam.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-vib-heart-sync",
+   "slug": "vib-heart-sync",
+   "title": "قلبان في غرفة واحدة",
+   "category": "الذبذبة والترددات",
+   "excerpt": "شخصان يجلسان في غرفة واحدة بهدوء، فتتقارب ضربات قلبهما وتنتظم أنفاسهما دون أن يقصدا. ما يفعله القرب بالجسد، وما يفعله الجسد بالخلافات قبل أن تصل الكلمات.",
+   "keywords": [
+    "ضربات القلب",
+    "التزامن",
+    "القرب",
+    "الجهاز العصبي",
+    "العلاقات"
+   ],
+   "coverAlt": "غرفة نوم هادئة بضوء خافت، وستائر مغلقة على نافذة صغيرة.",
+   "coverImage": "assets/images/daily/ref-redglow-card.jpg",
+   "hook": "بعد اللقاء، اسأل نفسك: هل امتلأت أم أُفرغت؟",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-heart-sync.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-vib-phantom",
+   "slug": "vib-phantom",
+   "title": "الهاتف الذي يهتز في جيبك وهو ساكت",
+   "category": "الذبذبة والترددات",
+   "excerpt": "تمد يدك إلى جيبك لأنك أحسست باهتزاز، وتجد الشاشة خالية. هذه ليست هلوسة، بل عادة تدرب عليها جهازك العصبي. والسبب الحقيقي أعمق من الهاتف.",
+   "keywords": [
+    "الاهتزاز الوهمي",
+    "الهاتف",
+    "القلق",
+    "الانتباه",
+    "الإشعارات"
+   ],
+   "coverAlt": "هاتف مقلوب على سطح داكن، وشاشته مطفأة.",
+   "coverImage": "assets/images/transits/tr-spare-899c8983.jpg",
+   "hook": "الاهتزاز الوهمي ليس عطلًا في الهاتف، بل إشارة إلى عطل في الجدول.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-phantom.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-vib-bell-founders",
+   "slug": "vib-bell-founders",
+   "title": "صُنّاع الأجراس: معدن مضبوط على نغمة لقرون",
+   "category": "الذبذبة والترددات",
+   "excerpt": "خليط من نحاس وقصدير بنسبة محسوبة، وقالب من الطين، ويد تبرد المعدن أيامًا حتى تضبط النغمة. كيف كان جرس واحد ينظم يوم بلدة كاملة قبل أن تُخترع الساعات.",
+   "keywords": [
+    "الأجراس",
+    "البرونز",
+    "الصنعة",
+    "الضبط",
+    "الوقت"
+   ],
+   "coverAlt": "برج حجري قديم يظهر منه جرس نحاسي داكن في ضوء غائم.",
+   "coverImage": "assets/images/transits/tr-neptune.jpg",
+   "hook": "خلف كل صوت يبدو عاديًا، هناك أحد عمل سنوات لكي يبدو عاديًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-bell-founders.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-vib-tuning-fork",
+   "slug": "vib-tuning-fork",
+   "title": "الشوكة الرنانة وحروب معيار 440",
+   "category": "الذبذبة والترددات",
+   "excerpt": "قطعة معدنية صغيرة على شكل حرف U، تصدر نغمة لا تتغير. بها تُضبط الآلات، وبسببها وقعت خلافات بين مدن ودول. وسؤالها الحقيقي: ما شوكتك أنت؟",
+   "keywords": [
+    "الشوكة الرنانة",
+    "معيار 440",
+    "الضبط",
+    "الموسيقى",
+    "المرجع"
+   ],
+   "coverAlt": "شوكتان رنانتان معدنيتان على سطح خشبي في ضوء جانبي.",
+   "coverImage": "assets/images/transits/tr-spare-e7b052b6.jpg",
+   "hook": "المرجع وظيفته أن يعيدك، لا أن يحطمك.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/vib-tuning-fork.json",
+   "readingTime": 5
   }
  ]
 }
