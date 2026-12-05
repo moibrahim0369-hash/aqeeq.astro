@@ -15,3 +15,5 @@
 #fc-filters .fc-chip .fc-chip-i{display:inline-flex;width:15px;height:15px;color:#C5A059}
 #fc-filters .fc-chip[aria-pressed="true"] .fc-chip-i{color:#F0D79A}
 #fc-filters .fc-chip::after{display:none!important}
+/* شيل شريط التمرير الرقيق اللي كان باين على الحرف الشمال في الموبايل */
+@media(max-width:620px){html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar,#featured-content::-webkit-scrollbar{width:0;height:0;display:none}}
