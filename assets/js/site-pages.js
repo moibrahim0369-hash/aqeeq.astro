@@ -48,7 +48,7 @@
       var d = PAGES[k], s = document.createElement('section');
       s.className = 'sec sp-page'; s.id = k; s.setAttribute('dir', 'rtl');
       s.innerHTML = '<div class="wrap sp-wrap"><a class="sp-back" href="#home">' + svg('<path d="M9 6l6 6-6 6"/>') + '<span>الرئيسية</span></a>'
-        + '<header class="sp-head"><span class="sp-ic">' + svg(d.ic) + '</span><h1>' + d.t + '</h1><p>' + d.sub + '</p></header>'
+        + '<header class="sp-head"><span class="sp-ic">' + svg(d.ic) + '</span><h2>' + d.t + '</h2><p>' + d.sub + '</p></header>'
         + '<article class="sp-body">' + d.b + '</article>' + nav(k) + '</div>';
       var x = document.createElement('button'); x.type = 'button'; x.className = 'sp-x'; x.setAttribute('aria-label', 'إغلاق');
       x.innerHTML = svg('<path d="M6 6l12 12M18 6L6 18"/>');
