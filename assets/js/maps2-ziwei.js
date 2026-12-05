@@ -56,6 +56,9 @@
     "地空": ["دي كونغ", "تفكير غير تقليدي وتخلٍّ"], "地劫": ["دي جيه", "يجعل الأشياء تُعاد وتُبنى من جديد"], "天马": ["تيان ما", "حركة وسفر وتنقل"] };
   var HELP = ["左辅", "右弼", "文昌", "文曲", "天魁", "天钺", "禄存", "天马"];
   var BRN = { M: "في أقوى حالاتها", W: "قوية", D: "جيدة", L: "مفيدة", P: "معتدلة", B: "ضعيفة نسبيًا", X: "خافتة وتحتاج جهدًا" };
+  /* نصوص عميقة اختيارية: تُحمّل من zw-texts.js، وإن غابت يعود النص القديم كما هو */
+  var W = window.AQ_ZW || {};
+  function wx(d, k) { return (d && k != null && d[k]) || null; }
   var PAL = { "命宫": ["النفس", "ذاتك وشخصيتك وكيف تظهر للعالم"], "兄弟": ["الإخوة", "الإخوة والأقران والعلاقات المتكافئة"], "夫妻": ["الشريك", "الزواج والعلاقة الأقرب والشريك"],
     "子女": ["الأبناء", "الأبناء والإبداع وما تنتجه"], "财帛": ["المال", "طريقة كسبك وتعاملك مع المال"], "疾厄": ["الراحة الجسدية", "عاداتك مع التعب والضغط وكيف ترتاح"],
     "迁移": ["الخارج", "السفر والأماكن الجديدة وكيف يراك الناس خارج بيتك"], "仆役": ["الأصدقاء", "الأصدقاء وفريق العمل والمساندون"], "官禄": ["العمل", "العمل والمسار المهني والطموح"],
@@ -81,51 +84,86 @@
   }
   function starsOf(pl) { return pl.major; }
   function palText(c, pl, key) {
-    var t = "", pn = PAL[pl.name], lines = [], src = pl, borrowed = false;
+    var pn = PAL[pl.name], src = pl, borrowed = false, segs = [];
     if (!pl.major.length) { src = c.palaces[(pl.branch + 6) % 12]; borrowed = true; }
     var idx = { "夫妻": 4, "官禄": 3, "财帛": 5 }[pl.name];
+    function plain(h) { return String(h).replace(/<[^>]+>/g, " ").length; }
+    function add(pri, html, must) { if (html) segs.push({ p: pri, h: html, m: !!must }); }
+    add(1, p(wx(W.pal, pl.name) || pn[1] + "."), true);
+    if (borrowed) {
+      add(2, p(wx(W.empty, pl.name) || "البيت بلا نجمة رئيسية، فيُقرأ من البيت المقابل له."), true);
+      add(2, p("ويُقرأ هنا من البيت المقابل: <b>" + palName(src) + "</b> — " + PAL[src.name][1] + "."));
+    }
     src.major.forEach(function (s) {
-      var d = ST[s.id], line;
-      if (pl.name === "命宫") line = d[2]; else if (idx) line = d[idx]; else line = "هنا تظهر طاقة «" + d[0] + "» (" + d[1] + ")";
-      lines.push('<p class="sj-p"><b>' + d[0] + " " + esc(s.id) + "</b>" + brOf(s) + (s.hua ? " · تحول " + HUA_T[s.hua][0] : "") + ": " + line + "</p>");
+      var d = ST[s.id], line = wx(W.star, s.id + "|" + pl.name);
+      if (!line) { if (pl.name === "命宫") line = d[2]; else if (idx) line = d[idx]; else line = "هنا تظهر طاقة «" + d[0] + "» (" + d[1] + ")"; }
+      var br = wx(W.br, s.br);
+      add(1, '<p class="sj-p"><b>' + d[0] + " " + esc(s.id) + "</b>" + brOf(s) + (s.hua ? " · تحول " + HUA_T[s.hua][0] : "") + ": " + line + (br ? " " + br : "") + "</p>", true);
+      if (s.hua) add(5, p("<b>تحول " + HUA_T[s.hua][0] + " في هذا البيت:</b> " + (wx(W.hua, s.hua) || "")));
     });
-    if (borrowed) t += p("البيت بلا نجمة رئيسية، فيُقرأ من البيت المقابل له (" + palName(src) + "):");
-    if (!lines.length) t += p("لا نجمة رئيسية هنا ولا في البيت المقابل، فالبيت هادئ ويتحدد طابعه بالدورات والسنين.");
-    t += lines.join("");
+    if (src.major.length === 2) {
+      var a = src.major[0].id, b2 = src.major[1].id;
+      var pt = wx(W.pair, a + "+" + b2) || wx(W.pair, b2 + "+" + a);
+      if (pt) add(3, p("<b>النجمتان معًا:</b> " + pt));
+    }
     var mi = pl.minor.filter(function (s) { return MN[s.id]; });
-    if (mi.length) t += p("<b>نجوم مساعدة:</b> " + mi.map(function (s) { return MN[s.id][0] + " (" + MN[s.id][1] + ")" + (s.hua ? " · تحول " + HUA_T[s.hua][0] : ""); }).join("، ") + ".");
-    return '<details class="zw-acc"' + (key ? " open" : "") + '><summary>' + (pl.name === "命宫" ? "بيت النفس" : "بيت " + pn[0]) + ' · ' + esc(Z.STEMS.charAt(pl.stem) + Z.BRANCHES.charAt(pl.branch)) + '</summary>' + p(pn[1] + ".") + t + '</details>';
+    if (mi.length) {
+      add(4, p("<b>نجوم مساعدة:</b> " + mi.map(function (s) { return MN[s.id][0] + " (" + MN[s.id][1] + ")" + (s.hua ? " · تحول " + HUA_T[s.hua][0] : "") }).join("، ") + "."));
+      mi.forEach(function (s) { var mt = wx(W.minor, s.id); if (mt) add(7, p("<b>" + MN[s.id][0] + ":</b> " + mt)); });
+    }
+    var at = wx(W.act, pl.name);
+    if (at) add(6, p(at));
+    if (!segs.length) return "";
+    var total = 0, out = "";
+    segs.slice().sort(function (a, b) { return a.p - b.p; }).forEach(function (g) {
+      var l = plain(g.h);
+      if (g.m || total + l <= 1450) { out += g.h; total += l; }
+    });
+    return '<details class="zw-acc"' + (key ? " open" : "") + '><summary>' + (pl.name === "命宫" ? "بيت النفس" : "بيت " + pn[0]) + ' · ' + esc(Z.STEMS.charAt(pl.stem) + Z.BRANCHES.charAt(pl.branch)) + '</summary>' + out + '</details>';
   }
   function render(c, box, name, now) {
+    W = window.AQ_ZW || W;
     var ming = c.palaces[c.ming], body = c.palaces[c.shen];
     var out = (name ? '<h3 class="sj-name">' + esc(name) + '</h3>' : "") + board(c);
     var L = c.lunar;
     out += '<div class="sj-plain">';
     out += sec("خريطتك بإيجاز", p("ميلادك بالتقويم القمري الصيني: يوم <b>" + L.day + "</b> من الشهر <b>" + (L.leap ? "الكبيس " : "") + L.month + "</b> سنة <b>" + L.year + "</b>، وهي سنة " + Z.STEMS.charAt(c.yearStem) + Z.BRANCHES.charAt(c.yearBranch) + " (" + ANIMAL[c.yearBranch] + ").") +
       p("بيت نفسك في فرع <b>" + Z.BRANCHES.charAt(c.ming) + "</b>، ودورة عنصرك <b>" + ELN[c.bureau.el] + " " + c.bureau.n + "</b>، ونجمة زي وي عندك في بيت «<b>" + palName(c.palaces[c.ziwei]) + "</b>». " + (c.hasTime ? "" : "لم تُدخل وقت الميلاد، فاعتُبر وقت الظهيرة والنتيجة تقريبية. أدخل الساعة الدقيقة لتكتمل الخريطة.")) +
-      p("بيت الجسد (مكان ثقلك العملي في الحياة) في <b>" + palName(body) + "</b>.") + (c.late ? p("وُلدت بعد الساعة 23:00، وهي ساعة «زي» التي يحسب لها اليوم التالي في هذه الطريقة.") : ""));
+      p("بيت الجسد (مكان ثقلك العملي في الحياة) في <b>" + palName(body) + "</b>.") +
+      p("وإذا أردت جملة واحدة تلخص خريطتك: ما يواجه به الناس فيك هو " + (ming.major.length ? "طبع «" + ST[ming.major[0].id][0] + "»" : "طبع البيت المقابل لبيت نفسك") + "، وثقل عملك اليومي يقع في " + PAL[body.name][1] + ".") +
+      (function () {
+        var ji = c.hua.filter(function (h) { return h.type === "忌"; })[0] || {}, lu = c.hua.filter(function (h) { return h.type === "禄"; })[0] || {};
+        var jp = ji.branch == null ? null : c.palaces[ji.branch], lp = lu.branch == null ? null : c.palaces[lu.branch];
+        return p("نجمة زي وي نفسها تحل في بيت «" + palName(c.palaces[c.ziwei]) + "»، وهذا يفسر أين تريد أن تكون لك الكلمة الأولى: " + PAL[c.palaces[c.ziwei].name][1] + ". راقب هذا المجال، فهو المكان الذي تطلب فيه الاعتراف أكثر من غيره.") +
+        p("أطول درس في خريطتك يقع في " + (jp ? "بيت «" + palName(jp) + "»" : "أحد بيوتك") + "، لأن تحول التعلق يحل فيه: ما تتعلق به هناك يأخذ منك وقتًا أكثر من أي شيء آخر. وأسهل باب يُفتح لك هو " + (lp ? "بيت «" + palName(lp) + "»" : "حيث تحل الوفرة") + ". اعرف الاثنين، فهما يشرحان كثيرًا من إيقاع حياتك.");
+      })() + (c.late ? p("وُلدت بعد الساعة 23:00، وهي ساعة «زي» التي يحسب لها اليوم التالي في هذه الطريقة.") : ""));
     out += sec("بيت نفسك", palText(c, ming, true));
     out += sec("البيوت الاثنا عشر", c.palaces.slice().sort(function (a, b) { return Z.PALACES.indexOf(a.name) - Z.PALACES.indexOf(b.name); }).filter(function (x) { return x.name !== "命宫"; }).map(function (x) { return palText(c, x, false); }).join(""));
     out += sec("التحولات الأربعة", p("تتحدد من جذع سنة ميلادك، وتبين أين تسهل أمورك وأين تحتاج تعلمًا:") + c.hua.map(function (h) {
       var pl = h.branch == null ? null : c.palaces[h.branch];
-      return p("<b>" + HUA_T[h.type][0] + " (" + h.type + ")</b>: " + (MN[h.star] ? MN[h.star][0] : ST[h.star][0]) + (pl ? " في بيت " + palName(pl) : "") + ". " + HUA_T[h.type][1] + ".");
+      return p("<b>" + HUA_T[h.type][0] + " (" + h.type + ")</b>: " + (MN[h.star] ? MN[h.star][0] : ST[h.star][0]) + (pl ? " في بيت " + palName(pl) : "") + ". " + HUA_T[h.type][1] + ".") + (wx(W.huaUse, h.type) ? p(wx(W.huaUse, h.type)) : "");
     }).join(""));
     var by = c.lunar.year, cur = Z.toLunar(now.getFullYear(), now.getMonth() + 1, now.getDate()), age = cur ? cur.year - by + 1 : null;
     out += sec("دورات عمرك", p("كل دورة عشر سنوات وتنتقل بين بيوتك" + (age ? ". عمرك الآن بالحساب الصيني <b>" + age + "</b>." : ".")) +
       c.palaces.filter(function (x) { return x.decade; }).sort(function (a, b) { return a.decade[0] - b.decade[0]; }).slice(0, 10).map(function (x) {
         var isNow = age && age >= x.decade[0] && age <= x.decade[1];
-        return p((isNow ? "<b>◄ الآن: " : "<b>") + "من " + x.decade[0] + " إلى " + x.decade[1] + "</b>: بيت " + palName(x) + " (" + PAL[x.name][1] + ")" + (x.major.length ? " بنجوم " + x.major.map(function (s) { return ST[s.id][0]; }).join(" و") : "") + ".");
+        var dec = isNow ? wx(W.dec, x.name) : null;
+        return p((isNow ? "<b>◄ الآن: " : "<b>") + "من " + x.decade[0] + " إلى " + x.decade[1] + "</b>: بيت " + palName(x) + " (" + PAL[x.name][1] + ")" + (x.major.length ? " بنجوم " + x.major.map(function (s) { return ST[s.id][0]; }).join(" و") : "") + ".") + (dec ? p("<b>دورتك الحالية:</b> " + dec) : "");
       }).join(""));
     var fy = Z.flowYear(c, now.getFullYear(), now.getMonth() + 1, now.getDate());
     if (fy) {
       var fp = c.palaces[fy.branch];
       out += sec("سنتك الحالية", p("السنة القمرية الجارية <b>" + fy.lunarYear + "</b> (" + Z.STEMS.charAt(fy.stem) + Z.BRANCHES.charAt(fy.branch) + "، " + ANIMAL[fy.branch] + "). تتجه الأنظار فيها إلى بيت <b>" + palName(fp) + "</b> (" + PAL[fp.name][1] + ").") +
-        fy.hua.map(function (h) { var pl = h.branch == null ? null : c.palaces[h.branch]; return p("<b>" + HUA_T[h.type][0] + "</b> هذه السنة: " + (MN[h.star] ? MN[h.star][0] : ST[h.star][0]) + (pl ? " عندك في بيت " + palName(pl) : "") + "."); }).join(""));
+        fy.hua.map(function (h) { var pl = h.branch == null ? null : c.palaces[h.branch]; return p("<b>" + HUA_T[h.type][0] + "</b> هذه السنة: " + (MN[h.star] ? MN[h.star][0] : ST[h.star][0]) + (pl ? " عندك في بيت " + palName(pl) : "") + "."); }).join("") +
+        (wx(W.year, fp.name) ? p("<b>طابع السنة:</b> " + wx(W.year, fp.name)) : "") +
+        p("اقرأ هذه السنة كتغيير في التركيز لا كحكم على النتيجة. البيت الذي تتجه إليه الأنظار هو ما ستحتاج أن تعطيه وقتًا وانتباهًا، وما تعطيه سيعطيك. وما تتجاهله هذا العام لا يختفي، ينتظر دورة أخرى.") +
+        p("عمليًا: ضع هذه السنة هدفًا واحدًا يخص بيت «" + palName(fp) + "»، وهدفًا آخر لا علاقة له به، حتى لا تصير حياتك كلها في مكان واحد. وراجع بعد ستة أشهر: ما الذي تغير فعلًا؟ الجواب يقول لك هل تحركت مع السنة أم انتظرتها."));
     }
     out += sec("كيف حُسبت؟", p("الحساب فعلي من تقويم صيني قمري كامل لسنوات 1900 إلى 2100، فتاريخ ميلادك يتحول إلى يوم وشهر وسنة قمرية، وساعة ميلادك إلى واحد من اثني عشر فرعًا. من الشهر والساعة يتحدد بيت النفس، ومن جذع السنة وبيت النفس تتحدد دورة العنصر، ومنها موضع نجمة زي وي، وبقية النجوم تُوزّع حولها."));
     out += '</div>'; box.innerHTML = out;
   }
   function init() {
+    if (!window.AQ_ZW && document.createElement) { try { var zs = document.createElement("script"); zs.src = "assets/js/zw-texts.js"; zs.defer = true; document.head.appendChild(zs); } catch (e) { } }
     var f = $("#zw-form"); if (!f) return;
     var out = $("#zw-result"), err = $("#zw-err"), nt = $("#zw-notime"), tm = $("#zw-time");
     if (nt && tm) nt.addEventListener("change", function () { tm.disabled = nt.checked; });
@@ -144,5 +182,6 @@
       } catch (x) { err.textContent = x.message || "تعذر الحساب."; err.hidden = false; }
     });
   }
+  if (typeof window !== "undefined") window.AqZiweiUI = { render: render, palText: palText };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
