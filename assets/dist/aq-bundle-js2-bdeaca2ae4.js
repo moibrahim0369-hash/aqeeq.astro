@@ -368,6 +368,8 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   "use strict";
   var S = window.AqSaju;
   if (!S) return;
+  var T = window.AQ_SJ || {};
+  function tx(a, i, fb) { return (a && a[i] != null && a[i] !== "") ? a[i] : fb; }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
@@ -450,7 +452,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     [["الضغط والتحدي", "七殺", "المواجهة واختبار القدرة تحت الضغط."], ["النظام والمسؤولية", "正官", "القواعد والمكانة والالتزام."]],
     [["المعرفة غير التقليدية", "偏印", "الفضول والاهتمام بما هو خارج المألوف."], ["المعرفة الراعية", "正印", "التعلم والحماية ومن يرعاك."]]
   ];
-  function god(dm, st) { var rel = (st.el - dm.el + 5) % 5, pol = st.yang === dm.yang ? 0 : 1; return { fam: rel, g: TG[rel][pol] }; }
+  function god(dm, st) { var rel = (st.el - dm.el + 5) % 5, pol = st.yang === dm.yang ? 0 : 1; return { fam: rel, g: TG[rel][pol], i: rel * 2 + pol }; }
   function yearsOf(b) { var o = []; for (var y = 1972; y <= 2031; y++) if (((y - 4) % 12 + 12) % 12 === b) o.push(y); return o.join("، "); }
   var POSN = { year: "السنة", month: "الشهر", day: "اليوم", hour: "الساعة" };
 
@@ -477,7 +479,8 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       var early = r.gy && r.gy !== r.sajuYear ? '<p class="sj-p">وُلدت قبل بداية السنة الساجوية (ليتشون، حوالي 4 فبراير)، فبرجك هو حيوان سنة ' + r.sajuYear + ' وليس سنة ' + r.gy + '.</p>' : "";
       out += item("برجك الصيني",
         '<p class="sj-p">عمود سنتك ' + yp.stemInfo.ar + ' ' + yp.branchInfo.animal + '، وحيوانك هو <strong>' + aniName + '</strong>، وعنصر سنتك <strong>' + S.ELEMENTS[yp.stemInfo.el] + ' ' + polar + '</strong>.</p>' + early +
-        '<p class="sj-p">يرتبط ' + aniName + ' بـ' + ANI[Y] + ' ويضيف عنصر ' + S.ELEMENTS[yp.stemInfo.el] + ' ' + YEL[yp.stemInfo.el] + '</p>');
+        '<p class="sj-p">يرتبط ' + aniName + ' بـ' + tx(T.animal, Y, ANI[Y]) + ' ويضيف عنصر ' + S.ELEMENTS[yp.stemInfo.el] + ' ' + YEL[yp.stemInfo.el] + '</p>' +
+        (T.yearEl && T.yearEl[yp.stemInfo.el] ? '<p class="sj-p">' + T.yearEl[yp.stemInfo.el] + '</p>' : ''));
       out += item("الحيوانات المتوافقة معك", what("التحالف الثلاثي: ثلاثة حيوانات بينها انسجام في الدائرة الصينية. الاقتران السداسي: حيوان واحد بيتجمع معاك في زوج. المقابل: الحيوان اللي على الجهة المعاكسة في الدائرة، يعني على بُعد ستة حيوانات منك.") + compat(Y) +
         '<p class="sj-p">هذه علاقات بين فروع السنوات في الجداول التقليدية. السنوات المذكورة سنوات ساجوية من 1972 إلى 2031، وكل واحدة تبدأ عند ليتشون (حوالي 4 فبراير) وتنتهي عند ليتشون التالي.</p>' +
         '<p class="sj-p">لو بتحاول تفهم علاقتك بشخص معيّن، ابدأ من اتفاقاتكم وطريقة اختلافكم، مش من سنة ميلاده وحدها.</p>');
@@ -491,8 +494,8 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
         var p = P[k]; if (!p) return;
         var parts = [];
         if (k === "day") parts.push("الجذع الظاهر " + p.stemInfo.ar + ": سيد يومك (مرجع القياس)");
-        if (k !== "day") { var g0 = god(dm, p.stemInfo); cnt[g0.fam]++; seen[g0.g[1]] = g0.g; parts.push("الجذع الظاهر " + p.stemInfo.ar + ": " + g0.g[0]); }
-        var hs = HID[p.branch].map(function (si, j) { var st = S.STEMS[si], g1 = god(dm, st); cnt[g1.fam]++; seen[g1.g[1]] = g1.g; return st.ar + " = " + g1.g[0] + (j === 0 ? " [رئيسي]" : ""); });
+        if (k !== "day") { var g0 = god(dm, p.stemInfo); cnt[g0.fam]++; seen[g0.g[1]] = g0; parts.push("الجذع الظاهر " + p.stemInfo.ar + ": " + g0.g[0]); }
+        var hs = HID[p.branch].map(function (si, j) { var st = S.STEMS[si], g1 = god(dm, st); cnt[g1.fam]++; seen[g1.g[1]] = g1; return st.ar + " = " + g1.g[0] + (j === 0 ? " [رئيسي]" : ""); });
         parts.push("المخفي في " + p.branchInfo.animal + ": " + hs.join("، "));
         body += '<h4 class="sj-h4">عمود ' + POSN[k] + ': ' + p.stemInfo.ar + ' ' + p.branchInfo.animal + '</h4><p class="sj-p">' + parts.join(". ") + '.</p>';
       });
@@ -500,7 +503,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
         return '<div class="sj-bar"><span>' + FAM[i] + '</span><i><u style="width:' + Math.round(c / (mx || 1) * 100) + '%;background:#c9a55c"></u></i><b>' + c + '</b></div>';
       }).join("") + '</div>';
       var mean = "";
-      Object.keys(seen).forEach(function (k) { mean += '<p class="sj-p"><strong>' + seen[k][0] + ' (' + k + '):</strong> ' + seen[k][2] + '</p>'; });
+      Object.keys(seen).forEach(function (k) { mean += '<p class="sj-p"><strong>' + seen[k].g[0] + ' (' + k + '):</strong> ' + tx(T.god, seen[k].i, seen[k].g[2]) + '</p>'; });
       out += item("أبواب شخصيتك (الآلهة العشرة)",
         what("كل حرف في خريطتك له علاقة بسيد يومك: هل هو شبهك، أو ناتج منك، أو يتحكم فيك، أو يغذيك. الأسماء (النِّد، التعبير، الثروة، السلطة، المعرفة) هي أسماء هذه العلاقات وليست أحكامًا عليك. والحروف المخفية هي حروف صغيرة مستترة داخل كل فرع أرضي.") + '<p class="sj-p">في الساجو يُقرأ كل جذع بعلاقته بسيد يومك (' + dm.han + ') من حيث العنصر والقطبية. هذه الأدوار في خريطتك:</p>' + body +
         '<p class="sj-p">عدّ الأدوار مجمّعة في خمس عائلات (عدّ للحروف وليس قياسًا للقوة، فالقوة تعتمد على الفصل والجذور):</p>' + gh + mean +
@@ -510,14 +513,15 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     var d = dm.el, ye = yp.stemInfo.el;
     var rows = "";
     [d].concat(ye !== d && !amb.year ? [ye] : []).forEach(function (e) {
-      rows += '<h4 class="sj-h4">' + S.ELEMENTS[e] + (e === d ? " (عنصر سيد يومك)" : " (عنصر سنتك)") + '</h4><p class="sj-p"><strong>الألوان:</strong> ' + COLORS[e] + '. <strong>الاتجاه:</strong> ' + DIRS[e] + '. <strong>الأرقام (جدول هو تو):</strong> ' + NUMS[e] + '.</p>';
+      rows += '<h4 class="sj-h4">' + S.ELEMENTS[e] + (e === d ? " (عنصر سيد يومك)" : " (عنصر سنتك)") + '</h4><p class="sj-p"><strong>الألوان:</strong> ' + COLORS[e] + '. <strong>الاتجاه:</strong> ' + DIRS[e] + '. <strong>الأرقام (جدول هو تو):</strong> ' + NUMS[e] + '.</p>' + (T.color && T.color[e] ? '<p class="sj-p">' + T.color[e] + '</p>' : '');
     });
     out += item("ألوان عنصرك واتجاهه وأرقامه",
       what("كل عنصر في التقليد الصيني له ألوان واتجاه وأرقام مرتبطة به. هنا بنعرض اللي يخص عنصر سيد يومك وعنصر سنتك.") + '<p class="sj-p">هذه مراسلات العناصر في الجداول التقليدية، مأخوذة من عنصر سيد يومك وعنصر سنتك.</p>' + rows +
-      '<p class="sj-p">لم نحدد لك عنصرًا نافعًا واحدًا، لأن ذلك يحتاج قراءة فصل الميلاد وقوة سيد اليوم، وهذه النسخة لا تحسبهما.</p>');
+      '<p class="sj-p">لم نحدد لك عنصرًا نافعًا واحدًا، لأن ذلك يحتاج قراءة فصل الميلاد وقوة سيد اليوم، وهذه النسخة لا تحسبهما.</p>' +
+      '<p class="sj-p">استعمل الألوان والاتجاهات كتفاصيل صغيرة في يومك لا كقواعد: ثوب، أو مكتب، أو مكان تجلس فيه. من يجعلها قواعد صارمة يتعب من مراقبة نفسه، ومن يجعلها إشارات خفيفة يجدها تفيده بلا أن تشغله.</p>');
     out += item("لون محفظتك",
       what("لون المحفظة هنا مأخوذ من جدول ألوان عنصر ذاتك، تختاره لو حبّيته.") + '<p class="sj-p"><strong>لون محفظتك بحسب عنصر ذاتك (' + S.ELEMENTS[d] + '):</strong> ' + WALLET[d] + '.</p>' +
-      '<p class="sj-p">هذا أول لون في جدول عنصر سيد يومك: ' + COLORS[d] + '.</p>');
+      '<p class="sj-p">هذا أول لون في جدول عنصر سيد يومك: ' + COLORS[d] + '.</p>' + (T.wallet && T.wallet[d] ? '<p class="sj-p">' + T.wallet[d] + '</p>' : '') + (T.walletFix ? '<p class="sj-p">' + T.walletFix + '</p>' : ''));
     /* 5) النجوم */
     if (!(amb.year || amb.month)) {
       var found = function (br) { var f = []; ks.forEach(function (k) { if (P[k] && P[k].branch === br) f.push(k); }); return f; };
@@ -534,19 +538,25 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
         var f = []; NOBLE[b[1]].forEach(function (br) { found(br).forEach(function (k) { if (f.indexOf(k) < 0) f.push(k); }); });
         if (f.length) nob.push("بحسب جذع " + POSN[b[0]] + " في " + nm(f));
       });
-      var st = function (title, arr, desc) {
-        return '<p class="sj-p"><strong>' + title + ':</strong> ' + (arr.length ? "موجودة، " + arr.join("، ") + ". " + desc : "لم نجدها في الأعمدة المتاحة" + missNote + ".") + '</p>';
+      var st = function (title, arr, desc, absent) {
+        return '<p class="sj-p"><strong>' + title + ':</strong> ' + (arr.length ? "موجودة، " + arr.join("، ") + ". " + desc : "لم نجدها في الأعمدة المتاحة" + missNote + ". " + (absent || "")) + '</p>';
       };
       out += item("نجومك في الخريطة", what("النجوم في الساجو علامات بتظهر لما يوجد حيوان معين في أعمدتك. كل نجمة بتتكلم عن جانب: الجاذبية، أو الحركة والسفر، أو من يدعمك. وجودها أو غيابها وصف لما في الأعمدة بحسب الجدول.") +
-        st("نجمة الجاذبية (تاو هوا)", peach, "ترتبط بالحضور والذوق وجاذبية الشخص.") +
-        st("نجمة الحركة والسفر (يي ما)", trav, "ترتبط بالتنقل وتغيير المكان أو العمل.") +
-        st("نجمة النبيل (تيان يي)", nob, "ترتبط بمن يدعم ويرشد.") +
+        st("نجمة الجاذبية (تاو هوا)", peach, tx(T.star, 0, "ترتبط بالحضور والذوق وجاذبية الشخص."), tx(T.starNone, 0, "")) +
+        st("نجمة الحركة والسفر (يي ما)", trav, tx(T.star, 1, "ترتبط بالتنقل وتغيير المكان أو العمل."), tx(T.starNone, 1, "")) +
+        st("نجمة النبيل (تيان يي)", nob, tx(T.star, 2, "ترتبط بمن يدعم ويرشد."), tx(T.starNone, 2, "")) +
         '<p class="sj-p">سؤال تأخذه معك: مين الشخص اللي تقدر تسأله عن خطوة مش واضحة؟ حضّر له سؤالًا محددًا بدل ما تنتظر إنه يعرف احتياجك وحده.</p>' +
         '<p class="sj-p">المطابقة هنا بحسب جدول واحد معتمد، وتختلف بعض المدارس في نجمة النبيل.</p>');
     }
     /* 6) الخلاصة */
     if (!amb.year) {
       var sum = '<p class="sj-p">حيوانك ' + yp.branchInfo.animal + '، وعنصر سنتك ' + S.ELEMENTS[yp.stemInfo.el] + ' ' + (yp.stemInfo.yang ? "يانغ" : "يين") + '، وسيد يومك ' + dmx.n + ' (' + dm.ar + ').</p>';
+      var dom = 0;
+      r.elements.forEach(function (c, i) { if (c > r.elements[dom]) dom = i; });
+      if (T.sumDm) sum += '<p class="sj-p">' + tx(T.sumDm, S.STEMS.indexOf(dm), "") + '</p>';
+      if (T.sumEl) sum += '<p class="sj-p">' + tx(T.sumEl, dom, "") + '</p>';
+      if (T.sumAni) sum += '<p class="sj-p">' + tx(T.sumAni, yp.branch, "") + '</p>';
+      if (T.sumClose) sum += '<p class="sj-p">' + T.sumClose + '</p>';
       out += item("الخلاصة", sum);
     }
     return out.replace(/[\u4e00-\u9fff]+/g, "<bdi>$&</bdi>");
@@ -574,17 +584,18 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
         S.ELEMENTS[p.stemInfo.el] + (p.stemInfo.yang ? " يانغ" : " يين") + ' فوق ' + S.ELEMENTS[p.branchInfo.el] + ' (' + p.branchInfo.animal + '). ' + x[2] + '.</p>' + '<p class="sj-p">' + PLAIN[x[0]] + '</p>';
     });
     /* سيد اليوم */
-    var dmIn = '<h4 class="sj-h4">' + dmx.n + '</h4><p class="sj-p">' + S.ELEMENTS[dm.el] + (dm.yang ? " يانغ" : " يين") + ' (' + dm.ko + '). جذع اليوم هو مركز قراءتك في الساجو، ويرمز إلى ذاتك. عندك: ' + S.ELEMENTS[dm.el] + (dm.yang ? " يانغ" : " يين") + '.</p><p class="sj-p">' + dmx.t + '</p><blockquote class="sj-q"><p>سؤال تأخذه معك: ' + dmx.q + '</p></blockquote>';
+    var dmIn = '<h4 class="sj-h4">' + dmx.n + '</h4><p class="sj-p">' + S.ELEMENTS[dm.el] + (dm.yang ? " يانغ" : " يين") + ' (' + dm.ko + '). جذع اليوم هو مركز قراءتك في الساجو، ويرمز إلى ذاتك. عندك: ' + S.ELEMENTS[dm.el] + (dm.yang ? " يانغ" : " يين") + '.</p><p class="sj-p">' + tx(T.dm, S.STEMS.indexOf(dm), dmx.t) + '</p><blockquote class="sj-q"><p>سؤال تأخذه معك: ' + dmx.q + '</p></blockquote>';
     /* عناصر */
     var max = Math.max.apply(null, r.elements) || 1;
     var bars = r.elements.map(function (c, i) {
       return '<div class="sj-bar"><span>' + S.ELEMENTS[i] + '</span><i><u style="width:' + Math.round(c / max * 100) + '%;background:' + ELHEX[i] + '"></u></i><b>' + c + '</b></div>';
     }).join("");
-    var strong = [], weak = [];
-    r.elements.forEach(function (c, i) { if (c >= 3) strong.push(i); if (c === 0) weak.push(i); });
     var notes = "";
-    strong.forEach(function (i) { notes += '<p class="sj-p"><strong>' + S.ELEMENTS[i] + ' بارز.</strong> ' + EL_STRONG[i] + '</p>'; });
-    weak.forEach(function (i) { notes += '<p class="sj-p"><strong>' + S.ELEMENTS[i] + ' لا يظهر في حروفك.</strong> ' + EL_WEAK[i] + '</p>'; });
+    r.elements.forEach(function (c, i) {
+      if (c >= 3) notes += '<p class="sj-p"><strong>' + S.ELEMENTS[i] + ' بارز.</strong> ' + tx(T.elStrong, i, EL_STRONG[i]) + '</p>';
+      else if (c === 0) notes += '<p class="sj-p"><strong>' + S.ELEMENTS[i] + ' لا يظهر في حروفك.</strong> ' + tx(T.elWeak, i, EL_WEAK[i]) + '</p>';
+      else if (T.elMid && T.elMid[i]) notes += '<p class="sj-p"><strong>' + S.ELEMENTS[i] + ' موجود باعتدال.</strong> ' + T.elMid[i] + '</p>';
+    });
     if (!notes) notes = '<p class="sj-p">لا يوجد عنصر طاغٍ ولا عنصر غائب في حروفك الظاهرة. هذا يوصف عادة بتوزيع متوازن نسبيًا، لكن التوازن في الساجو يُقرأ مع قوة كل عمود وليس بالعدد وحده.</p>';
     var how = '<p class="sj-p">الحساب فعلي بموضع الشمس: عمود السنة يتبدل عند ليتشون، وعمود الشهر بالمصطلحات الشمسية الاثني عشر، وعمود اليوم من دورة الستين يومًا، وعمود الساعة كل ساعتين.</p>' +
       '<p class="sj-p">كل ما في هذه الصفحة محسوب من أعمدتك الأربعة ومن الجداول التقليدية للساجو. هو قراءة لطبعك وميولك، وليس وعدًا بنتيجة ولا رأيًا طبيًا أو ماليًا. الحساب يشمل الأعمدة الأربعة والعناصر وسيد اليوم والبرج والآلهة العشرة والنجوم الثلاث. لا يشمل قوة سيد اليوم ولا العنصر النافع ولا فترات العمر، فهذه تحتاج قراءة الفصل. يبدأ اليوم الجديد عند الساعة 23:00. الحساب بتوقيت الميلاد المحلي الذي أدخلته مع فرق التوقيت، ولا يتضمن تصحيح الوقت الشمسي الحقيقي للمدينة.</p>' +
@@ -653,6 +664,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       } catch (x) { err.textContent = x.message || "تعذر الحساب."; err.hidden = false; }
     });
   }
+  window.AqSajuUI = { render: render };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 /* assets/js/inline/page-06.js */
