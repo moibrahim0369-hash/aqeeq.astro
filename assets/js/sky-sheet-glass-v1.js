@@ -83,6 +83,13 @@
     if (deg && deg.parentNode !== glass) glass.appendChild(deg);
     if (ring && ring.parentNode !== glass) glass.appendChild(ring);
     /* النص التفسيري كله تحت البنر: محتوى الطية يخرج من البنر */
+    /* explanatory text must sit below the banner, never inside it */
+    ['trm-lead','trm-tl','trm-tz','trm-full','swp-read','swp-ing','swp-full'].forEach(function (cls) {
+      [].forEach.call(panel.querySelectorAll('.' + cls), function (el) {
+        if (!glass.contains(el)) return;
+        panel.insertBefore(el, glass.nextSibling);
+      });
+    });
     [].forEach.call(panel.children, function (c) {
       if (c === glass) return;
       if (c.classList && (c.classList.contains('swp-fold') || c.classList.contains('trm'))) {
