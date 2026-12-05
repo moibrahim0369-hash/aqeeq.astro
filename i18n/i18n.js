@@ -26,6 +26,10 @@
   'use strict';
 
   var STORE_KEY = 'aq-lang';
+  // Auto-detection is OFF until the English layout is approved. With this
+  // false, English only opens through ?lang=en or a saved choice.
+  var AUTODETECT = false;
+  var CSS_HREF = 'en.css';
   var SKIP_SELECTOR = [
     '[data-no-i18n]',
     '#featured-content',
@@ -93,8 +97,18 @@
        فالزائر العادي بيفضل عربي لحد ما محمد يوافق. */
     try {
       var q = new URLSearchParams(location.search).get('lang');
-      if (q === 'en') return 'en';
-      if (q === 'ar') return 'ar';
+      if (q === 'en' || q === 'ar') return q;
+      if (!AUTODETECT) return 'ar';
+
+      var langs = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || ''];
+      for (var i = 0; i < langs.length; i++) {
+        var l = String(langs[i] || '').toLowerCase();
+        if (l.indexOf('ar') === 0) return 'ar';
+        if (l.indexOf('en') === 0) return 'en';
+      }
+      if (EN_COUNTRIES[detectCountry()]) return 'en';
     } catch (e) {}
     return 'ar';
   }
@@ -191,15 +205,54 @@
     }
   }
 
+  function loadCss() {
+    try {
+      var href = dictUrl().replace(/en\.json.*$/, CSS_HREF);
+      if (document.querySelector('link[data-aq-i18n-css]')) return;
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      l.setAttribute('data-aq-i18n-css', '1');
+      document.head.appendChild(l);
+    } catch (e) {}
+  }
+
+  // Back arrows point the other way once the page reads left to right.
+  function flipArrows(root) {
+    var tw = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = tw.nextNode())) {
+      var v = n.nodeValue;
+      if (!v || v.indexOf('\u2190') === -1) continue;
+      n.nodeValue = v.replace(/\u2190/g, '\u2192');
+    }
+  }
+
   function applyDocument() {
     var html = document.documentElement;
     html.setAttribute('lang', 'en');
     html.setAttribute('dir', 'ltr');
     html.classList.add('aq-i18n-en');
+    loadCss();
     translateMeta();
     applying = true;
     walk(document.body);
+    flipArrows(document.body);
     applying = false;
+  }
+
+  // The header already has an AR / EN button; in English mode it switches to
+  // Arabic, and in Arabic mode to English. The old direction toggle is stopped.
+  function bindSwitcher() {
+    var btn = document.getElementById('aq-lang-toggle');
+    if (!btn || btn.getAttribute('data-aq-i18n') === '1') return;
+    btn.setAttribute('data-aq-i18n', '1');
+    btn.textContent = lang === 'en' ? 'EN / AR' : 'AR / EN';
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      set(lang === 'en' ? 'ar' : 'en');
+    }, true);
   }
 
   function observe() {
@@ -234,6 +287,7 @@
 
   function boot() {
     lang = detect();
+    bindSwitcher();
     if (lang !== 'en') {
       window.AQ_i18n = { lang: 'ar', t: function (s) { return s; }, set: set, missing: missing };
       return;
@@ -250,6 +304,7 @@
           ready: true
         };
         applyDocument();
+        bindSwitcher();
         observe();
         document.documentElement.classList.add('aq-i18n-ready');
       })

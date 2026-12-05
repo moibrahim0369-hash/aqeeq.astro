@@ -1,0 +1,43 @@
+/* Aqeeq Astro — English (LTR) adjustments.
+   Loaded only when the English layer is active (html.aq-i18n-en).
+   Kept deliberately small: the pages were built RTL-first, so anything beyond
+   these base rules needs to be judged on a real screenshot. */
+
+html.aq-i18n-en body {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Blocks that hard-code RTL alignment */
+html.aq-i18n-en p,
+html.aq-i18n-en li,
+html.aq-i18n-en h1,
+html.aq-i18n-en h2,
+html.aq-i18n-en h3,
+html.aq-i18n-en h4,
+html.aq-i18n-en blockquote,
+html.aq-i18n-en .wrap {
+  text-align: inherit;
+}
+
+/* Header, drawer and bottom bar: icons and text sit the other way round */
+html.aq-i18n-en .aqh-header-in,
+html.aq-i18n-en .aqn-dr-head,
+html.aq-i18n-en .aqn-dr-foot,
+html.aq-i18n-en .aqn-dr-body,
+html.aq-i18n-en .aqn-sheet,
+html.aq-i18n-en .bnav {
+  direction: ltr;
+}
+
+/* The language button reads the other way in English */
+html.aq-i18n-en #aq-lang-toggle {
+  letter-spacing: .04em;
+}
+
+/* Long English words shouldn't stretch RTL-tuned cards */
+html.aq-i18n-en .aqn-grid > *,
+html.aq-i18n-en .fc-card,
+html.aq-i18n-en .mxp-en {
+  overflow-wrap: anywhere;
+}
