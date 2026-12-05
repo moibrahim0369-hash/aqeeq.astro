@@ -22649,685 +22649,905 @@
    "bodyUrl": "assets/data/articles-20261205b/energy-tears.json",
    "readingTime": 5
   },
-    {
-      "id": "article-bold-wanting-what-you-should-not",
-      "slug": "bold-wanting-what-you-should-not",
-      "title": "تريد من لا ينبغي أن تريده، وتشرح لنفسك الأمر كل ليلة",
-      "category": "الحب والعلاقات",
-      "excerpt": "رغبة تعرف أنها في غير موضعها ولا تنطفئ بالمنطق. عن الجزء فيك الذي يختار الممنوع، وعمّا يطلبه منك حقًا.",
-      "keywords": [
-        "الرغبة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال تريد من لا ينبغي أن تريده، وتشرح لنفسك الأمر كل ليلة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "تعرف الأسباب كلها: لماذا لا يصلح، ولماذا سينتهي الأمر بك متعبًا. ومع ذلك يضيء هاتفك فتنسى كل ما حفظته.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-wanting-what-you-should-not.json"
-    },
-    {
-      "id": "article-bold-desire-as-a-question",
-      "slug": "bold-desire-as-a-question",
-      "title": "الرغبة التي لا علاقة لها بالجسد",
-      "category": "الحب والعلاقات",
-      "excerpt": "أحيانًا تظهر الحاجة إلى القرب في صورة اشتهاء، وهي في الحقيقة سؤال عن الأمان والاعتراف والمكانة. كيف تفرّق بين الاثنين؟",
-      "keywords": [
-        "الرغبة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الرغبة التي لا علاقة لها بالجسد",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كان يوم عمل سيئًا، وعدت إلى البيت ترغب في شخص لا في أحد بعينه. ما الذي كنت تطلبه حقًا؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-desire-as-a-question.json"
-    },
-    {
-      "id": "article-bold-desire-after-years",
-      "slug": "bold-desire-after-years",
-      "title": "ماذا يحدث للرغبة حين يعرف كل منكما الآخر أكثر مما ينبغي",
-      "category": "الحب والعلاقات",
-      "excerpt": "القرب الطويل يمنح الأمان ويسرق الغموض. هل تموت الرغبة في الزواج الطويل أم أنها تغيّر شكلها وتنتظر من يلاحظها؟",
-      "keywords": [
-        "الرغبة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال ماذا يحدث للرغبة حين يعرف كل منكما الآخر أكثر مما ينبغي",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "تعرف كيف يفتح الباب، وكيف يتنفس حين يغضب، وكم ملعقة سكر في قهوته. فلماذا أصبح من الصعب أن تراه؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-desire-after-years.json"
-    },
-    {
-      "id": "article-bold-mind-body-heat",
-      "slug": "bold-mind-body-heat",
-      "title": "حين يشتعل الجسد وينسحب العقل: من يقود من",
-      "category": "الحب والعلاقات",
-      "excerpt": "لحظات يسبق فيها الجسد كل قرار، وأخرى يمنع فيها العقل ما يريده الجسد. عن الصراع بينهما وما تعنيه كل لحظة.",
-      "keywords": [
-        "الطاقة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال حين يشتعل الجسد وينسحب العقل: من يقود من",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "تقول لنفسك إنك لن تفعل، ثم تجد نفسك أمام الباب نفسه. من الذي اتخذ القرار هذه المرة؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-mind-body-heat.json"
-    },
-    {
-      "id": "article-bold-overthinking-kills-desire",
-      "slug": "bold-overthinking-kills-desire",
-      "title": "لماذا يطفئ التحليل الزائد ما كان سيشتعل وحده",
-      "category": "الحب والعلاقات",
-      "excerpt": "من يراقب نفسه وهو يقترب يفقد اللحظة التي جاء من أجلها. عن العقل الذي يتحول إلى متفرج، وعن طريق العودة إلى الجسد.",
-      "keywords": [
-        "الجذب"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال لماذا يطفئ التحليل الزائد ما كان سيشتعل وحده",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كنت قريبًا منه ولم تكن هناك. كان رأسك في الغرفة المجاورة تسجّل ما يحدث وتعلّق عليه.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-overthinking-kills-desire.json"
-    },
-    {
-      "id": "article-bold-desire-and-self-image",
-      "slug": "bold-desire-and-self-image",
-      "title": "الرغبة التي تختفي حين ترى نفسك بعين غيرك",
-      "category": "الحب والعلاقات",
-      "excerpt": "كيف تسرق صورتك عن جسدك وعن قيمتك قدرتك على أن تُحِب وأن تُحَب، وما الذي يعيد الإحساس إلى مكانه الصحيح.",
-      "keywords": [
-        "الجسد"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الرغبة التي تختفي حين ترى نفسك بعين غيرك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "أطفأت الضوء قبل أن يراك. وفي الظلام لم تكن تفكر فيه، كنت تفكر في كل ما قد يراه لو أضاءت الغرفة.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-desire-and-self-image.json"
-    },
-    {
-      "id": "article-bold-betrayal-without-touch",
-      "slug": "bold-betrayal-without-touch",
-      "title": "خيانة بلا لمس: الرسائل التي لا تُحذف والاسم الذي يُحفظ بلا لقب",
-      "category": "الحب والعلاقات",
-      "excerpt": "هناك خيانة لا يثبتها أحد ولا يمكن الدفاع عنها في محكمة، ولكن القلب يعرفها فورًا. كيف تعرف أنك أمامها، ولماذا يصعب الحديث عنها؟",
-      "keywords": [
-        "الخيانة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال خيانة بلا لمس: الرسائل التي لا تُحذف والاسم الذي يُحفظ بلا لقب",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "لم يحدث شيء، هكذا يقول. ومع ذلك تعرف أن شيئًا غادر الغرفة قبل أن يغادر هو.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-betrayal-without-touch.json"
-    },
-    {
-      "id": "article-bold-betrayal-of-the-self",
-      "slug": "bold-betrayal-of-the-self",
-      "title": "حين تخون نفسك قبل أن يخونك أحد",
-      "category": "الحب والعلاقات",
-      "excerpt": "كم مرة قلت نعم وأنت تعني لا، وبقيت وأنت تعرف أنك يجب أن تغادر؟ الخيانة الأولى تحدث عادة في الداخل.",
-      "keywords": [
-        "الخيانة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال حين تخون نفسك قبل أن يخونك أحد",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "لم يخدعك أحد في تلك الليلة. أنت من رأى العلامة وقرر ألا يراها.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-betrayal-of-the-self.json"
-    },
-    {
-      "id": "article-bold-after-discovery-first-hour",
-      "slug": "bold-after-discovery-first-hour",
-      "title": "الساعة الأولى بعد أن تعرف",
-      "category": "الحب والعلاقات",
-      "excerpt": "ما يفعله الجسد والعقل في الدقائق التي تلي اكتشاف الخيانة، ولماذا لا ينبغي أن تقرر شيئًا كبيرًا خلالها.",
-      "keywords": [
-        "الخيانة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الساعة الأولى بعد أن تعرف",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "وضعت الهاتف على الطاولة بهدوء مخيف. ثم جلست على أرض المطبخ دون أن تعرف كيف وصلت إليها.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-after-discovery-first-hour.json"
-    },
-    {
-      "id": "article-bold-envy-of-close-circle",
-      "slug": "bold-envy-of-close-circle",
-      "title": "الحسد الذي يأتي من أقرب مائدة",
-      "category": "الروح والطاقة",
-      "excerpt": "ليس الحسد دائمًا من غريب. عن الفرح الذي يخفي حسرة، وعن طرق بسيطة لحماية ما بنيته دون أن تتحول إلى شخص يخاف من الجميع.",
-      "keywords": [
-        "الحسد"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الحسد الذي يأتي من أقرب مائدة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "هنأتك بحرارة ثم سألتك عن المبلغ. ومنذ ذلك اليوم لم يعد أي شيء بينكما كما كان.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-envy-of-close-circle.json"
-    },
-    {
-      "id": "article-bold-being-the-envied",
-      "slug": "bold-being-the-envied",
-      "title": "أن تكون موضع الحسد وتشعر بالذنب لأنك سعيد",
-      "category": "الروح والطاقة",
-      "excerpt": "لا أحد يعلّمك كيف تعيش نجاحك حين يتغير وجه من حولك. عن الذنب الغريب الذي يلازم من ارتفع، وعن طريقة تسمح لك بالفرح دون أن تتخلى عن أحد.",
-      "keywords": [
-        "الحسد"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال أن تكون موضع الحسد وتشعر بالذنب لأنك سعيد",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "صرت تخفي جزءًا من يومك الجيد كي لا يتغير صوت من يسمعك. ومنذ متى تدفع ثمن فرحك مقدمًا؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-being-the-envied.json"
-    },
-    {
-      "id": "article-bold-envying-someone-you-love",
-      "slug": "bold-envying-someone-you-love",
-      "title": "حين تغار من إنجاز صديقك وتخجل من نفسك",
-      "category": "الروح والطاقة",
-      "excerpt": "الحسد الذي يعترف به صاحبه نادر، ولهذا يتحول إلى سر يؤلم. كيف تحوّله إلى معلومة عن نفسك بدل أن يتحول إلى جدار بينك وبين من تحب.",
-      "keywords": [
-        "الحسد"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال حين تغار من إنجاز صديقك وتخجل من نفسك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "ابتسمت وأنت تقرأ الخبر، ثم أغلقت الهاتف وبقيت دقيقة في الظلام. ماذا كان ذلك الشعور؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-envying-someone-you-love.json"
-    },
-    {
-      "id": "article-bold-money-and-worth-mirror",
-      "slug": "bold-money-and-worth-mirror",
-      "title": "الرقم الذي تقبله لنفسك وما يقوله عن قيمتك",
-      "category": "المال والجذب",
-      "excerpt": "الراتب الذي تطلبه والسعر الذي تضعه والهدية التي ترفضها كلها تقول جملة واحدة عنك. كيف تقرأ هذه الجملة وكيف تغيّرها.",
-      "keywords": [
-        "المال"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الرقم الذي تقبله لنفسك وما يقوله عن قيمتك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كتبت رقمًا في رسالة التفاوض ثم مسحته وكتبت أقل منه. من الذي خفّض الرقم، الحساب أم شيء آخر؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-money-and-worth-mirror.json"
-    },
-    {
-      "id": "article-bold-attracting-by-lack",
-      "slug": "bold-attracting-by-lack",
-      "title": "تدعو للوفرة وفي رأسك حساب العجز",
-      "category": "المال والجذب",
-      "excerpt": "لماذا لا تنجح الجمل الإيجابية حين يقول الجسد عكسها، وكيف يتعلم الداخل أن يصدّق ما يقوله اللسان.",
-      "keywords": [
-        "الجذب"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال تدعو للوفرة وفي رأسك حساب العجز",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "تكتب في دفترك أنك تستحق الكثير، ثم تفتح تطبيق البنك وتشعر بانقباض في المعدة. من منهما تصدّق؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-attracting-by-lack.json"
-    },
-    {
-      "id": "article-bold-spending-to-feel-loved",
-      "slug": "bold-spending-to-feel-loved",
-      "title": "الإنفاق على من تريد أن يحبك",
-      "category": "المال والجذب",
-      "excerpt": "الهدية الكبيرة والعزومة التي لا تنتهي والمبلغ الذي تقرضه وأنت تعرف أنه لن يعود. كيف يتحول المال إلى لغة طلب الحب.",
-      "keywords": [
-        "المال"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الإنفاق على من تريد أن يحبك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "دفعت الحساب كله كالعادة، ومشيت إلى البيت وأنت تسأل نفسك لماذا تشعر بأنك الضيف الوحيد غير المدعو.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-spending-to-feel-loved.json"
-    },
-    {
-      "id": "article-bold-telepathy-shared-mood",
-      "slug": "bold-telepathy-shared-mood",
-      "title": "يحزن أحدكما فيبكي الآخر دون أن يعرف السبب",
-      "category": "الروح والطاقة",
-      "excerpt": "بين شخصين يعيشان قريبين تنتقل الحالة قبل الكلام. ما الذي يحدث فعلًا، وكيف تفرق بين ما هو لك وما هو منه.",
-      "keywords": [
-        "التخاطر"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال يحزن أحدكما فيبكي الآخر دون أن يعرف السبب",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "استيقظت بثقل في صدرك دون سبب، وفي المساء عرفت أن شريكك مرّ بيوم لم يخبرك عنه.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-telepathy-shared-mood.json"
-    },
-    {
-      "id": "article-bold-telepathy-mother-knows",
-      "slug": "bold-telepathy-mother-knows",
-      "title": "أمك تعرف من نبرة «ألو» أنك لست بخير",
-      "category": "الروح والطاقة",
-      "excerpt": "صوت واحد يحمل ما لا تقوله الجمل. عن السمع العميق بين الأم وأولادها، وعن أن تُعرَف دون أن تشرح.",
-      "keywords": [
-        "التخاطر"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال أمك تعرف من نبرة «ألو» أنك لست بخير",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قلت «أنا بخير» بنبرة عادية تمامًا. وجاءك السؤال التالي: ماذا حدث؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-telepathy-mother-knows.json"
-    },
-    {
-      "id": "article-bold-telepathy-thinking-of-the-gone",
-      "slug": "bold-telepathy-thinking-of-the-gone",
-      "title": "تفكر فيمن رحل فتصلك إشارة منه: ماذا يحدث حقًا",
-      "category": "الروح والطاقة",
-      "excerpt": "اسم يظهر في الهاتف بعد سنوات من الغياب في اليوم الذي تذكرته فيه. كيف نفهم هذه اللحظات دون أن نبالغ ودون أن ننكر.",
-      "keywords": [
-        "التخاطر"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال تفكر فيمن رحل فتصلك إشارة منه: ماذا يحدث حقًا",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "لم تتحدثا منذ ثلاث سنوات. وفي المساء الذي أخرجت فيه صورته من درج قديم رنّ هاتفك.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-telepathy-thinking-of-the-gone.json"
-    },
-    {
-      "id": "article-bold-gaslight-small",
-      "slug": "bold-gaslight-small",
-      "title": "الجملة التي تعيد كتابة ما حدث: «أنت تتخيل»",
-      "category": "الحب والعلاقات",
-      "excerpt": "التلاعب العاطفي لا يبدأ بالصراخ. يبدأ بجملة هادئة تجعلك تشك فيما رأيته. كيف تعرف ذلك وكيف تعود إلى ثقتك بإدراكك.",
-      "keywords": [
-        "الاستغلال"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الجملة التي تعيد كتابة ما حدث: «أنت تتخيل»",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كنت متأكدًا مما سمعته قبل خمس دقائق. ثم بدأ الحديث، وبعد عشر دقائق كنت تعتذر.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-gaslight-small.json"
-    },
-    {
-      "id": "article-bold-love-bombing-to-silence",
-      "slug": "bold-love-bombing-to-silence",
-      "title": "من الإغراق بالاهتمام إلى الغياب: القصة التي تتكرر",
-      "category": "الحب والعلاقات",
-      "excerpt": "أسابيع من الرسائل الصباحية والوعود الكبيرة ثم صمت لا تفسير له. كيف تفهم هذا النمط ولماذا يعلّق الناس به.",
-      "keywords": [
-        "الاستغلال"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال من الإغراق بالاهتمام إلى الغياب: القصة التي تتكرر",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كان يكتب لك كل صباح ومساء، ثم صارت الرسالة تأتي كل ثلاثة أيام، وصرت تنتظرها أكثر مما انتظرت الأولى.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-love-bombing-to-silence.json"
-    },
-    {
-      "id": "article-bold-guilt-as-leash",
-      "slug": "bold-guilt-as-leash",
-      "title": "حين يصير الذنب حبلًا في يد من يحبك",
-      "category": "الحب والعلاقات",
-      "excerpt": "هناك من يربطك به لا بالحب بل بالإحساس الدائم بأنك مدين له. كيف تفرّق بين الواجب الصادق والذنب المصنوع، وكيف تفك العقدة دون قسوة.",
-      "keywords": [
-        "الاستغلال"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال حين يصير الذنب حبلًا في يد من يحبك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قلت إنك لن تحضر، فصمت قليلًا ثم قال: «لا بأس، لا تقلق علي». وقضيت الأسبوع كله في العتاب.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-guilt-as-leash.json"
-    },
-    {
-      "id": "article-bold-karmic-same-pattern",
-      "slug": "bold-karmic-same-pattern",
-      "title": "الوجه الجديد والقصة القديمة",
-      "category": "الحب والعلاقات",
-      "excerpt": "تقابل شخصًا مختلفًا في كل شيء، ثم تكتشف بعد ثلاثة أشهر أنك في المشهد نفسه. عن الأنماط التي تتبعنا من علاقة إلى أخرى.",
-      "keywords": [
-        "الكارما"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الوجه الجديد والقصة القديمة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "تغيرت المدينة والاسم والعمر، وبقيت جملتك الأخيرة هي نفسها: «كنت أعرف أن هذا سيحدث».",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-karmic-same-pattern.json"
-    },
-    {
-      "id": "article-bold-karmic-cannot-leave",
-      "slug": "bold-karmic-cannot-leave",
-      "title": "لماذا تعود إلى من تعرف أنه يؤذيك",
-      "category": "الحب والعلاقات",
-      "excerpt": "ليس ضعفًا ولا قلة عقل. هناك قوى في الجسد والذاكرة تعمل ضد قرار المغادرة. كيف تفهمها وكيف تغادر بالفعل.",
-      "keywords": [
-        "الكارما"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال لماذا تعود إلى من تعرف أنه يؤذيك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "حزمت حقيبتك مرتين وأعدت ترتيبها في الخزانة مرتين. فما الذي أعادك؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-karmic-cannot-leave.json"
-    },
-    {
-      "id": "article-bold-karmic-teacher-lover",
-      "slug": "bold-karmic-teacher-lover",
-      "title": "الحبيب الذي جاء ليعلّمك ثم رحل",
-      "category": "الحب والعلاقات",
-      "excerpt": "بعض العلاقات لا تبقى لأن مهمتها كانت أن توقظ شيئًا فيك. كيف تعرف أنك أمام هذا النوع، وكيف تقبل النهاية دون أن تعتبرها فشلًا.",
-      "keywords": [
-        "الكارما"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الحبيب الذي جاء ليعلّمك ثم رحل",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "لم تدم أكثر من سنة، ومع ذلك غيّرت طريقتك في الجلوس والكلام والطلب. فهل كانت فاشلة حقًا؟",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-karmic-teacher-lover.json"
-    },
-    {
-      "id": "article-bold-shadow-what-you-judge",
-      "slug": "bold-shadow-what-you-judge",
-      "title": "ما تزدريه في الآخرين يسكنك أنت",
-      "category": "الروح والطاقة",
-      "excerpt": "الشخص الذي يثير غضبك أكثر من غيره يحمل غالبًا صفة تخفيها عن نفسك. كيف تقرأ حكمك على الناس كأنه مرآة، دون أن تحاكم نفسك.",
-      "keywords": [
-        "الظل"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال ما تزدريه في الآخرين يسكنك أنت",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "لم يكن في تصرفه ما يستحق كل هذا الغضب، وأنت تعرف ذلك. ومع ذلك لم تنم تلك الليلة.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-shadow-what-you-judge.json"
-    },
-    {
-      "id": "article-bold-shadow-niceness-mask",
-      "slug": "bold-shadow-niceness-mask",
-      "title": "الطيبة التي تخفي غضبًا لم يُسمح له بالكلام",
-      "category": "الروح والطاقة",
-      "excerpt": "بعض الطيبين لا يغضبون أبدًا، وهذا ليس فضيلة دائمًا. كيف تتحول الطيبة إلى قناع يتعب صاحبه ويضر من حوله.",
-      "keywords": [
-        "الظل"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الطيبة التي تخفي غضبًا لم يُسمح له بالكلام",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "يقولون عنك إنك لا تغضب أبدًا. وأنت تعرف أن هذا لا يعني ما يظنونه.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-shadow-niceness-mask.json"
-    },
-    {
-      "id": "article-bold-shadow-envy-of-the-free",
-      "slug": "bold-shadow-envy-of-the-free",
-      "title": "من تحسده في صمت: الذي يعيش كما يشاء",
-      "category": "الروح والطاقة",
-      "excerpt": "ذلك الشخص الذي يرفض ويسافر ويغيّر مساره دون أن يعتذر يثير فيك شيئًا يشبه الاستياء. ما الذي تحسده فعلًا، وماذا يطلب منك ذلك؟",
-      "keywords": [
-        "الظل"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال من تحسده في صمت: الذي يعيش كما يشاء",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قلت عنه إنه غير مسؤول. وكنت تشاهد صور رحلته للمرة الثالثة.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-shadow-envy-of-the-free.json"
-    },
-    {
-      "id": "article-bold-jealousy-old-friend",
-      "slug": "bold-jealousy-old-friend",
-      "title": "الغيرة من صديق قديم لا يعرف أنك تغار",
-      "category": "الحب والعلاقات",
-      "excerpt": "أحيانًا يكون الخطر الذي تراه ليس شخصًا بل تاريخًا مشتركًا لا مكان لك فيه. كيف تتعامل مع غيرة لا يمكن إطفاؤها بالأدلة.",
-      "keywords": [
-        "الغيرة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الغيرة من صديق قديم لا يعرف أنك تغار",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "يضحكان على جملة من ثلاث كلمات لا تفهمها، وأنت تبتسم بطريقة تظن أنها طبيعية.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-jealousy-old-friend.json"
-    },
-    {
-      "id": "article-bold-jealousy-scroll",
-      "slug": "bold-jealousy-scroll",
-      "title": "الوقوف الطويل أمام صورة لا تخصك",
-      "category": "الحب والعلاقات",
-      "excerpt": "ليلة كاملة أمام شاشة تقارن فيها نفسك بوجه في صورة لشخص من ماضي من تحب. ما الذي تبحث عنه هناك، وكيف تتوقف دون أن تقمع شيئًا.",
-      "keywords": [
-        "الغيرة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الوقوف الطويل أمام صورة لا تخصك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "بدأت بنظرة سريعة. وبعد أربعين دقيقة كنت تعرف اسم أخته وتاريخ رحلتها الأخيرة وما ترتديه في كل مناسبة.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-jealousy-scroll.json"
-    },
-    {
-      "id": "article-bold-jealousy-mirror",
-      "slug": "bold-jealousy-mirror",
-      "title": "الغيرة التي تكشف ما تريده أنت",
-      "category": "الحب والعلاقات",
-      "excerpt": "ليست كل غيرة خوفًا من فقدان شريك. أحيانًا تشير إلى رغبة لم تعترف بها: في الانتباه، أو الحرية، أو الجرأة. كيف تقرأها كمرآة.",
-      "keywords": [
-        "الغيرة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الغيرة التي تكشف ما تريده أنت",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "لم تغر من أنه تحدث إليها بل من أنه بدا حرًّا وأنت لا تعرف كيف تكون هكذا.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-jealousy-mirror.json"
-    },
-    {
-      "id": "article-bold-loss-objects-remain",
-      "slug": "bold-loss-objects-remain",
-      "title": "الأشياء التي تبقى بعد الفقد وتجعل البيت مكانًا آخر",
-      "category": "الحب والعلاقات",
-      "excerpt": "معطف على الشماعة، وكوب لم يُغسل، وكلمة مرور على جهاز. كيف تحمل الأشياء الصغيرة ثقل من غاب، ومتى تُترك ومتى تُحفظ.",
-      "keywords": [
-        "الفقد"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الأشياء التي تبقى بعد الفقد وتجعل البيت مكانًا آخر",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "مرّت أشهر، ومازلت تتجنب فتح الدرج الثاني من الخزانة. وكل من يزورك يعرف أنك تتجنبه.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-loss-objects-remain.json"
-    },
-    {
-      "id": "article-bold-loss-date-body-remembers",
-      "slug": "bold-loss-date-body-remembers",
-      "title": "اليوم الذي يتذكرك فيه جسدك قبل أن تتذكر",
-      "category": "الحب والعلاقات",
-      "excerpt": "تاريخ يمر كل سنة فيتغير مزاجك دون سبب تعرفه. كيف تحفظ الأجساد مواعيدها، وكيف تعيش هذا اليوم دون أن يمر بك.",
-      "keywords": [
-        "الفقد"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال اليوم الذي يتذكرك فيه جسدك قبل أن تتذكر",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "استيقظت متضايقًا ولم تعرف لماذا. ثم نظرت إلى التقويم وفهمت.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-loss-date-body-remembers.json"
-    },
-    {
-      "id": "article-bold-loss-relief-guilt",
-      "slug": "bold-loss-relief-guilt",
-      "title": "الراحة التي شعرت بها بعد الفقد ولم تجرؤ على قولها",
-      "category": "الحب والعلاقات",
-      "excerpt": "في اليوم الثالث بعد الجنازة شعرت بشيء يشبه الخفة، وخفت من نفسك. عن الشعور الذي يعرفه كل من رافق مريضًا طويلًا ولا يقولونه.",
-      "keywords": [
-        "الفقد"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الراحة التي شعرت بها بعد الفقد ولم تجرؤ على قولها",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كان ينام في الغرفة المجاورة، فكان كل صوت يوقظه. في أول ليلة بعد رحيله نام ثماني ساعات متصلة.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-loss-relief-guilt.json"
-    },
-    {
-      "id": "article-bold-control-checking-phone",
-      "slug": "bold-control-checking-phone",
-      "title": "الهاتف الذي تفتحه كل دقيقتين",
-      "category": "الحب والعلاقات",
-      "excerpt": "لا تفتح الهاتف لأنك تنتظر رسالة، بل لأنك تريد أن تتحقق من أن العالم ما زال تحت السيطرة. عن أصغر شكل من أشكال السيطرة.",
-      "keywords": [
-        "الرغبة في السيطرة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الهاتف الذي تفتحه كل دقيقتين",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كانت تفتح الشاشة وهي تتكلم معي، وتغلقها، وتفتحها بعد ثلاثين ثانية، وتقول إنها لا تنتظر شيئًا.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-control-checking-phone.json"
-    },
-    {
-      "id": "article-bold-control-planning-everything",
-      "slug": "bold-control-planning-everything",
-      "title": "من يخطط كل شيء لأنه لا يحتمل أن يُفاجأ",
-      "category": "الحب والعلاقات",
-      "excerpt": "جداول وخطط بديلة وقوائم في كل مكان. ليست المسألة تنظيمًا، بل خوفًا من لحظة لا تعرف فيها ماذا تفعل.",
-      "keywords": [
-        "الرغبة في السيطرة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال من يخطط كل شيء لأنه لا يحتمل أن يُفاجأ",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كان قد كتب خطة الرحلة في ثلاث صفحات، وعندما تأخر القطار ساعة جلس على الرصيف ولم يستطع أن يقرر شيئًا.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 5,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-control-planning-everything.json"
-    },
-    {
-      "id": "article-bold-control-caretaking-that-chokes",
-      "slug": "bold-control-caretaking-that-chokes",
-      "title": "حين يصير الاهتمام طريقة للسيطرة",
-      "category": "الحب والعلاقات",
-      "excerpt": "يهتم بك أكثر من اللازم، ويعرف مصلحتك أكثر منك، ثم يغضب إن لم تسمع كلامه. عن الحب الذي يضيّق النفس.",
-      "keywords": [
-        "الرغبة في السيطرة"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال حين يصير الاهتمام طريقة للسيطرة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قالت له إنها سعيدة، فقال: «لا، أنت متعبة». ولم يكن يسأل، كان يخبرها.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 5,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-control-caretaking-that-chokes.json"
-    },
-    {
-      "id": "article-bold-love-scares-when-safe",
-      "slug": "bold-love-scares-when-safe",
-      "title": "الحب الذي يخيفك أكثر حين يصير آمنًا",
-      "category": "الحب والعلاقات",
-      "excerpt": "تعودت على القلق، وحين جاء من يحبك بهدوء شعرت بالرعب. عن الذين يهربون من الأمان لأنه غريب.",
-      "keywords": [
-        "الحب اللي بيخوّف"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الحب الذي يخيفك أكثر حين يصير آمنًا",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "في الشهر الثالث قالت له: «أنا مرتاحة معك». وفي الأسبوع التالي بدأ يبحث عن عيب.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 5,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-love-scares-when-safe.json"
-    },
-    {
-      "id": "article-bold-love-fear-of-being-known",
-      "slug": "bold-love-fear-of-being-known",
-      "title": "الخوف من أن يعرفك أحد حقًا",
-      "category": "الحب والعلاقات",
-      "excerpt": "تعطي الناس نسخة محسّنة منك، ثم تخاف أن يقترب أحد بما يكفي ليرى الباقي. عن الحب الذي يشبه التعري.",
-      "keywords": [
-        "الحب اللي بيخوّف"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الخوف من أن يعرفك أحد حقًا",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كانت تحكي له كل شيء عن يومها، إلا الشيء الذي يهم.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-love-fear-of-being-known.json"
-    },
-    {
-      "id": "article-bold-love-first-without-acting",
-      "slug": "bold-love-first-without-acting",
-      "title": "أول مرة تحب قبل أن تفهم ما يحدث",
-      "category": "الحب والعلاقات",
-      "excerpt": "لا تعرف اسمه ولا إن كان الأمر حبًا، لكن قلبك بدأ يعمل بطريقة مختلفة. عن اللحظة التي تسبق الاعتراف، وأخطر ما فيها.",
-      "keywords": [
-        "الحب اللي بيخوّف"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال أول مرة تحب قبل أن تفهم ما يحدث",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كنت أعرف مواعيده دون أن أسأله، وأعرف صوت سيارته من بين عشر سيارات.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-love-first-without-acting.json"
-    },
-    {
-      "id": "article-bold-drain-only-calls-when-sad",
-      "slug": "bold-drain-only-calls-when-sad",
-      "title": "الشخص الذي لا يتصل إلا حين يكون تعبانًا",
-      "category": "الروح والطاقة",
-      "excerpt": "صديق يعرف رقمك جيدًا، ولا يعرف عنك شيئًا. عن العلاقة التي تعطيك فيها كل شيء ولا تُسأل عن حالك مرة.",
-      "keywords": [
-        "الطاقة اللي بتسحب منك"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الشخص الذي لا يتصل إلا حين يكون تعبانًا",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كل مكالمة منه تبدأ بجملة: «فيك تتكلم شوية؟» وكل مكالمة تنتهي وهو أخف وأنا أثقل.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-drain-only-calls-when-sad.json"
-    }
-  ]
+  {
+   "id": "article-bold-wanting-what-you-should-not",
+   "slug": "bold-wanting-what-you-should-not",
+   "title": "تريد من لا ينبغي أن تريده، وتشرح لنفسك الأمر كل ليلة",
+   "category": "الحب والعلاقات",
+   "excerpt": "رغبة تعرف أنها في غير موضعها ولا تنطفئ بالمنطق. عن الجزء فيك الذي يختار الممنوع، وعمّا يطلبه منك حقًا.",
+   "keywords": [
+    "الرغبة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال تريد من لا ينبغي أن تريده، وتشرح لنفسك الأمر كل ليلة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تعرف الأسباب كلها: لماذا لا يصلح، ولماذا سينتهي الأمر بك متعبًا. ومع ذلك يضيء هاتفك فتنسى كل ما حفظته.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-wanting-what-you-should-not.json"
+  },
+  {
+   "id": "article-bold-desire-as-a-question",
+   "slug": "bold-desire-as-a-question",
+   "title": "الرغبة التي لا علاقة لها بالجسد",
+   "category": "الحب والعلاقات",
+   "excerpt": "أحيانًا تظهر الحاجة إلى القرب في صورة اشتهاء، وهي في الحقيقة سؤال عن الأمان والاعتراف والمكانة. كيف تفرّق بين الاثنين؟",
+   "keywords": [
+    "الرغبة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الرغبة التي لا علاقة لها بالجسد",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كان يوم عمل سيئًا، وعدت إلى البيت ترغب في شخص لا في أحد بعينه. ما الذي كنت تطلبه حقًا؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-desire-as-a-question.json"
+  },
+  {
+   "id": "article-bold-desire-after-years",
+   "slug": "bold-desire-after-years",
+   "title": "ماذا يحدث للرغبة حين يعرف كل منكما الآخر أكثر مما ينبغي",
+   "category": "الحب والعلاقات",
+   "excerpt": "القرب الطويل يمنح الأمان ويسرق الغموض. هل تموت الرغبة في الزواج الطويل أم أنها تغيّر شكلها وتنتظر من يلاحظها؟",
+   "keywords": [
+    "الرغبة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال ماذا يحدث للرغبة حين يعرف كل منكما الآخر أكثر مما ينبغي",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تعرف كيف يفتح الباب، وكيف يتنفس حين يغضب، وكم ملعقة سكر في قهوته. فلماذا أصبح من الصعب أن تراه؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-desire-after-years.json"
+  },
+  {
+   "id": "article-bold-mind-body-heat",
+   "slug": "bold-mind-body-heat",
+   "title": "حين يشتعل الجسد وينسحب العقل: من يقود من",
+   "category": "الحب والعلاقات",
+   "excerpt": "لحظات يسبق فيها الجسد كل قرار، وأخرى يمنع فيها العقل ما يريده الجسد. عن الصراع بينهما وما تعنيه كل لحظة.",
+   "keywords": [
+    "الطاقة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال حين يشتعل الجسد وينسحب العقل: من يقود من",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول لنفسك إنك لن تفعل، ثم تجد نفسك أمام الباب نفسه. من الذي اتخذ القرار هذه المرة؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-mind-body-heat.json"
+  },
+  {
+   "id": "article-bold-overthinking-kills-desire",
+   "slug": "bold-overthinking-kills-desire",
+   "title": "لماذا يطفئ التحليل الزائد ما كان سيشتعل وحده",
+   "category": "الحب والعلاقات",
+   "excerpt": "من يراقب نفسه وهو يقترب يفقد اللحظة التي جاء من أجلها. عن العقل الذي يتحول إلى متفرج، وعن طريق العودة إلى الجسد.",
+   "keywords": [
+    "الجذب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال لماذا يطفئ التحليل الزائد ما كان سيشتعل وحده",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كنت قريبًا منه ولم تكن هناك. كان رأسك في الغرفة المجاورة تسجّل ما يحدث وتعلّق عليه.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-overthinking-kills-desire.json"
+  },
+  {
+   "id": "article-bold-desire-and-self-image",
+   "slug": "bold-desire-and-self-image",
+   "title": "الرغبة التي تختفي حين ترى نفسك بعين غيرك",
+   "category": "الحب والعلاقات",
+   "excerpt": "كيف تسرق صورتك عن جسدك وعن قيمتك قدرتك على أن تُحِب وأن تُحَب، وما الذي يعيد الإحساس إلى مكانه الصحيح.",
+   "keywords": [
+    "الجسد"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الرغبة التي تختفي حين ترى نفسك بعين غيرك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "أطفأت الضوء قبل أن يراك. وفي الظلام لم تكن تفكر فيه، كنت تفكر في كل ما قد يراه لو أضاءت الغرفة.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-desire-and-self-image.json"
+  },
+  {
+   "id": "article-bold-betrayal-without-touch",
+   "slug": "bold-betrayal-without-touch",
+   "title": "خيانة بلا لمس: الرسائل التي لا تُحذف والاسم الذي يُحفظ بلا لقب",
+   "category": "الحب والعلاقات",
+   "excerpt": "هناك خيانة لا يثبتها أحد ولا يمكن الدفاع عنها في محكمة، ولكن القلب يعرفها فورًا. كيف تعرف أنك أمامها، ولماذا يصعب الحديث عنها؟",
+   "keywords": [
+    "الخيانة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال خيانة بلا لمس: الرسائل التي لا تُحذف والاسم الذي يُحفظ بلا لقب",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم يحدث شيء، هكذا يقول. ومع ذلك تعرف أن شيئًا غادر الغرفة قبل أن يغادر هو.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-betrayal-without-touch.json"
+  },
+  {
+   "id": "article-bold-betrayal-of-the-self",
+   "slug": "bold-betrayal-of-the-self",
+   "title": "حين تخون نفسك قبل أن يخونك أحد",
+   "category": "الحب والعلاقات",
+   "excerpt": "كم مرة قلت نعم وأنت تعني لا، وبقيت وأنت تعرف أنك يجب أن تغادر؟ الخيانة الأولى تحدث عادة في الداخل.",
+   "keywords": [
+    "الخيانة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال حين تخون نفسك قبل أن يخونك أحد",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم يخدعك أحد في تلك الليلة. أنت من رأى العلامة وقرر ألا يراها.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-betrayal-of-the-self.json"
+  },
+  {
+   "id": "article-bold-after-discovery-first-hour",
+   "slug": "bold-after-discovery-first-hour",
+   "title": "الساعة الأولى بعد أن تعرف",
+   "category": "الحب والعلاقات",
+   "excerpt": "ما يفعله الجسد والعقل في الدقائق التي تلي اكتشاف الخيانة، ولماذا لا ينبغي أن تقرر شيئًا كبيرًا خلالها.",
+   "keywords": [
+    "الخيانة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الساعة الأولى بعد أن تعرف",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "وضعت الهاتف على الطاولة بهدوء مخيف. ثم جلست على أرض المطبخ دون أن تعرف كيف وصلت إليها.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-after-discovery-first-hour.json"
+  },
+  {
+   "id": "article-bold-envy-of-close-circle",
+   "slug": "bold-envy-of-close-circle",
+   "title": "الحسد الذي يأتي من أقرب مائدة",
+   "category": "الروح والطاقة",
+   "excerpt": "ليس الحسد دائمًا من غريب. عن الفرح الذي يخفي حسرة، وعن طرق بسيطة لحماية ما بنيته دون أن تتحول إلى شخص يخاف من الجميع.",
+   "keywords": [
+    "الحسد"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الحسد الذي يأتي من أقرب مائدة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "هنأتك بحرارة ثم سألتك عن المبلغ. ومنذ ذلك اليوم لم يعد أي شيء بينكما كما كان.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-envy-of-close-circle.json"
+  },
+  {
+   "id": "article-bold-being-the-envied",
+   "slug": "bold-being-the-envied",
+   "title": "أن تكون موضع الحسد وتشعر بالذنب لأنك سعيد",
+   "category": "الروح والطاقة",
+   "excerpt": "لا أحد يعلّمك كيف تعيش نجاحك حين يتغير وجه من حولك. عن الذنب الغريب الذي يلازم من ارتفع، وعن طريقة تسمح لك بالفرح دون أن تتخلى عن أحد.",
+   "keywords": [
+    "الحسد"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال أن تكون موضع الحسد وتشعر بالذنب لأنك سعيد",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "صرت تخفي جزءًا من يومك الجيد كي لا يتغير صوت من يسمعك. ومنذ متى تدفع ثمن فرحك مقدمًا؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-being-the-envied.json"
+  },
+  {
+   "id": "article-bold-envying-someone-you-love",
+   "slug": "bold-envying-someone-you-love",
+   "title": "حين تغار من إنجاز صديقك وتخجل من نفسك",
+   "category": "الروح والطاقة",
+   "excerpt": "الحسد الذي يعترف به صاحبه نادر، ولهذا يتحول إلى سر يؤلم. كيف تحوّله إلى معلومة عن نفسك بدل أن يتحول إلى جدار بينك وبين من تحب.",
+   "keywords": [
+    "الحسد"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال حين تغار من إنجاز صديقك وتخجل من نفسك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "ابتسمت وأنت تقرأ الخبر، ثم أغلقت الهاتف وبقيت دقيقة في الظلام. ماذا كان ذلك الشعور؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-envying-someone-you-love.json"
+  },
+  {
+   "id": "article-bold-money-and-worth-mirror",
+   "slug": "bold-money-and-worth-mirror",
+   "title": "الرقم الذي تقبله لنفسك وما يقوله عن قيمتك",
+   "category": "المال والجذب",
+   "excerpt": "الراتب الذي تطلبه والسعر الذي تضعه والهدية التي ترفضها كلها تقول جملة واحدة عنك. كيف تقرأ هذه الجملة وكيف تغيّرها.",
+   "keywords": [
+    "المال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الرقم الذي تقبله لنفسك وما يقوله عن قيمتك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كتبت رقمًا في رسالة التفاوض ثم مسحته وكتبت أقل منه. من الذي خفّض الرقم، الحساب أم شيء آخر؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-money-and-worth-mirror.json"
+  },
+  {
+   "id": "article-bold-attracting-by-lack",
+   "slug": "bold-attracting-by-lack",
+   "title": "تدعو للوفرة وفي رأسك حساب العجز",
+   "category": "المال والجذب",
+   "excerpt": "لماذا لا تنجح الجمل الإيجابية حين يقول الجسد عكسها، وكيف يتعلم الداخل أن يصدّق ما يقوله اللسان.",
+   "keywords": [
+    "الجذب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال تدعو للوفرة وفي رأسك حساب العجز",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب في دفترك أنك تستحق الكثير، ثم تفتح تطبيق البنك وتشعر بانقباض في المعدة. من منهما تصدّق؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-attracting-by-lack.json"
+  },
+  {
+   "id": "article-bold-spending-to-feel-loved",
+   "slug": "bold-spending-to-feel-loved",
+   "title": "الإنفاق على من تريد أن يحبك",
+   "category": "المال والجذب",
+   "excerpt": "الهدية الكبيرة والعزومة التي لا تنتهي والمبلغ الذي تقرضه وأنت تعرف أنه لن يعود. كيف يتحول المال إلى لغة طلب الحب.",
+   "keywords": [
+    "المال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الإنفاق على من تريد أن يحبك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "دفعت الحساب كله كالعادة، ومشيت إلى البيت وأنت تسأل نفسك لماذا تشعر بأنك الضيف الوحيد غير المدعو.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-spending-to-feel-loved.json"
+  },
+  {
+   "id": "article-bold-telepathy-shared-mood",
+   "slug": "bold-telepathy-shared-mood",
+   "title": "يحزن أحدكما فيبكي الآخر دون أن يعرف السبب",
+   "category": "الروح والطاقة",
+   "excerpt": "بين شخصين يعيشان قريبين تنتقل الحالة قبل الكلام. ما الذي يحدث فعلًا، وكيف تفرق بين ما هو لك وما هو منه.",
+   "keywords": [
+    "التخاطر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال يحزن أحدكما فيبكي الآخر دون أن يعرف السبب",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "استيقظت بثقل في صدرك دون سبب، وفي المساء عرفت أن شريكك مرّ بيوم لم يخبرك عنه.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-shared-mood.json"
+  },
+  {
+   "id": "article-bold-telepathy-mother-knows",
+   "slug": "bold-telepathy-mother-knows",
+   "title": "أمك تعرف من نبرة «ألو» أنك لست بخير",
+   "category": "الروح والطاقة",
+   "excerpt": "صوت واحد يحمل ما لا تقوله الجمل. عن السمع العميق بين الأم وأولادها، وعن أن تُعرَف دون أن تشرح.",
+   "keywords": [
+    "التخاطر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال أمك تعرف من نبرة «ألو» أنك لست بخير",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت «أنا بخير» بنبرة عادية تمامًا. وجاءك السؤال التالي: ماذا حدث؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-mother-knows.json"
+  },
+  {
+   "id": "article-bold-telepathy-thinking-of-the-gone",
+   "slug": "bold-telepathy-thinking-of-the-gone",
+   "title": "تفكر فيمن رحل فتصلك إشارة منه: ماذا يحدث حقًا",
+   "category": "الروح والطاقة",
+   "excerpt": "اسم يظهر في الهاتف بعد سنوات من الغياب في اليوم الذي تذكرته فيه. كيف نفهم هذه اللحظات دون أن نبالغ ودون أن ننكر.",
+   "keywords": [
+    "التخاطر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال تفكر فيمن رحل فتصلك إشارة منه: ماذا يحدث حقًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم تتحدثا منذ ثلاث سنوات. وفي المساء الذي أخرجت فيه صورته من درج قديم رنّ هاتفك.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-thinking-of-the-gone.json"
+  },
+  {
+   "id": "article-bold-gaslight-small",
+   "slug": "bold-gaslight-small",
+   "title": "الجملة التي تعيد كتابة ما حدث: «أنت تتخيل»",
+   "category": "الحب والعلاقات",
+   "excerpt": "التلاعب العاطفي لا يبدأ بالصراخ. يبدأ بجملة هادئة تجعلك تشك فيما رأيته. كيف تعرف ذلك وكيف تعود إلى ثقتك بإدراكك.",
+   "keywords": [
+    "الاستغلال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الجملة التي تعيد كتابة ما حدث: «أنت تتخيل»",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كنت متأكدًا مما سمعته قبل خمس دقائق. ثم بدأ الحديث، وبعد عشر دقائق كنت تعتذر.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-gaslight-small.json"
+  },
+  {
+   "id": "article-bold-love-bombing-to-silence",
+   "slug": "bold-love-bombing-to-silence",
+   "title": "من الإغراق بالاهتمام إلى الغياب: القصة التي تتكرر",
+   "category": "الحب والعلاقات",
+   "excerpt": "أسابيع من الرسائل الصباحية والوعود الكبيرة ثم صمت لا تفسير له. كيف تفهم هذا النمط ولماذا يعلّق الناس به.",
+   "keywords": [
+    "الاستغلال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال من الإغراق بالاهتمام إلى الغياب: القصة التي تتكرر",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كان يكتب لك كل صباح ومساء، ثم صارت الرسالة تأتي كل ثلاثة أيام، وصرت تنتظرها أكثر مما انتظرت الأولى.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-love-bombing-to-silence.json"
+  },
+  {
+   "id": "article-bold-guilt-as-leash",
+   "slug": "bold-guilt-as-leash",
+   "title": "حين يصير الذنب حبلًا في يد من يحبك",
+   "category": "الحب والعلاقات",
+   "excerpt": "هناك من يربطك به لا بالحب بل بالإحساس الدائم بأنك مدين له. كيف تفرّق بين الواجب الصادق والذنب المصنوع، وكيف تفك العقدة دون قسوة.",
+   "keywords": [
+    "الاستغلال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال حين يصير الذنب حبلًا في يد من يحبك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت إنك لن تحضر، فصمت قليلًا ثم قال: «لا بأس، لا تقلق علي». وقضيت الأسبوع كله في العتاب.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-guilt-as-leash.json"
+  },
+  {
+   "id": "article-bold-karmic-same-pattern",
+   "slug": "bold-karmic-same-pattern",
+   "title": "الوجه الجديد والقصة القديمة",
+   "category": "الحب والعلاقات",
+   "excerpt": "تقابل شخصًا مختلفًا في كل شيء، ثم تكتشف بعد ثلاثة أشهر أنك في المشهد نفسه. عن الأنماط التي تتبعنا من علاقة إلى أخرى.",
+   "keywords": [
+    "الكارما"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الوجه الجديد والقصة القديمة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تغيرت المدينة والاسم والعمر، وبقيت جملتك الأخيرة هي نفسها: «كنت أعرف أن هذا سيحدث».",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-karmic-same-pattern.json"
+  },
+  {
+   "id": "article-bold-karmic-cannot-leave",
+   "slug": "bold-karmic-cannot-leave",
+   "title": "لماذا تعود إلى من تعرف أنه يؤذيك",
+   "category": "الحب والعلاقات",
+   "excerpt": "ليس ضعفًا ولا قلة عقل. هناك قوى في الجسد والذاكرة تعمل ضد قرار المغادرة. كيف تفهمها وكيف تغادر بالفعل.",
+   "keywords": [
+    "الكارما"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال لماذا تعود إلى من تعرف أنه يؤذيك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "حزمت حقيبتك مرتين وأعدت ترتيبها في الخزانة مرتين. فما الذي أعادك؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-karmic-cannot-leave.json"
+  },
+  {
+   "id": "article-bold-karmic-teacher-lover",
+   "slug": "bold-karmic-teacher-lover",
+   "title": "الحبيب الذي جاء ليعلّمك ثم رحل",
+   "category": "الحب والعلاقات",
+   "excerpt": "بعض العلاقات لا تبقى لأن مهمتها كانت أن توقظ شيئًا فيك. كيف تعرف أنك أمام هذا النوع، وكيف تقبل النهاية دون أن تعتبرها فشلًا.",
+   "keywords": [
+    "الكارما"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الحبيب الذي جاء ليعلّمك ثم رحل",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم تدم أكثر من سنة، ومع ذلك غيّرت طريقتك في الجلوس والكلام والطلب. فهل كانت فاشلة حقًا؟",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-karmic-teacher-lover.json"
+  },
+  {
+   "id": "article-bold-shadow-what-you-judge",
+   "slug": "bold-shadow-what-you-judge",
+   "title": "ما تزدريه في الآخرين يسكنك أنت",
+   "category": "الروح والطاقة",
+   "excerpt": "الشخص الذي يثير غضبك أكثر من غيره يحمل غالبًا صفة تخفيها عن نفسك. كيف تقرأ حكمك على الناس كأنه مرآة، دون أن تحاكم نفسك.",
+   "keywords": [
+    "الظل"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال ما تزدريه في الآخرين يسكنك أنت",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم يكن في تصرفه ما يستحق كل هذا الغضب، وأنت تعرف ذلك. ومع ذلك لم تنم تلك الليلة.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-shadow-what-you-judge.json"
+  },
+  {
+   "id": "article-bold-shadow-niceness-mask",
+   "slug": "bold-shadow-niceness-mask",
+   "title": "الطيبة التي تخفي غضبًا لم يُسمح له بالكلام",
+   "category": "الروح والطاقة",
+   "excerpt": "بعض الطيبين لا يغضبون أبدًا، وهذا ليس فضيلة دائمًا. كيف تتحول الطيبة إلى قناع يتعب صاحبه ويضر من حوله.",
+   "keywords": [
+    "الظل"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الطيبة التي تخفي غضبًا لم يُسمح له بالكلام",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقولون عنك إنك لا تغضب أبدًا. وأنت تعرف أن هذا لا يعني ما يظنونه.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-shadow-niceness-mask.json"
+  },
+  {
+   "id": "article-bold-shadow-envy-of-the-free",
+   "slug": "bold-shadow-envy-of-the-free",
+   "title": "من تحسده في صمت: الذي يعيش كما يشاء",
+   "category": "الروح والطاقة",
+   "excerpt": "ذلك الشخص الذي يرفض ويسافر ويغيّر مساره دون أن يعتذر يثير فيك شيئًا يشبه الاستياء. ما الذي تحسده فعلًا، وماذا يطلب منك ذلك؟",
+   "keywords": [
+    "الظل"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال من تحسده في صمت: الذي يعيش كما يشاء",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت عنه إنه غير مسؤول. وكنت تشاهد صور رحلته للمرة الثالثة.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-shadow-envy-of-the-free.json"
+  },
+  {
+   "id": "article-bold-jealousy-old-friend",
+   "slug": "bold-jealousy-old-friend",
+   "title": "الغيرة من صديق قديم لا يعرف أنك تغار",
+   "category": "الحب والعلاقات",
+   "excerpt": "أحيانًا يكون الخطر الذي تراه ليس شخصًا بل تاريخًا مشتركًا لا مكان لك فيه. كيف تتعامل مع غيرة لا يمكن إطفاؤها بالأدلة.",
+   "keywords": [
+    "الغيرة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الغيرة من صديق قديم لا يعرف أنك تغار",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يضحكان على جملة من ثلاث كلمات لا تفهمها، وأنت تبتسم بطريقة تظن أنها طبيعية.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-jealousy-old-friend.json"
+  },
+  {
+   "id": "article-bold-jealousy-scroll",
+   "slug": "bold-jealousy-scroll",
+   "title": "الوقوف الطويل أمام صورة لا تخصك",
+   "category": "الحب والعلاقات",
+   "excerpt": "ليلة كاملة أمام شاشة تقارن فيها نفسك بوجه في صورة لشخص من ماضي من تحب. ما الذي تبحث عنه هناك، وكيف تتوقف دون أن تقمع شيئًا.",
+   "keywords": [
+    "الغيرة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الوقوف الطويل أمام صورة لا تخصك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "بدأت بنظرة سريعة. وبعد أربعين دقيقة كنت تعرف اسم أخته وتاريخ رحلتها الأخيرة وما ترتديه في كل مناسبة.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-jealousy-scroll.json"
+  },
+  {
+   "id": "article-bold-jealousy-mirror",
+   "slug": "bold-jealousy-mirror",
+   "title": "الغيرة التي تكشف ما تريده أنت",
+   "category": "الحب والعلاقات",
+   "excerpt": "ليست كل غيرة خوفًا من فقدان شريك. أحيانًا تشير إلى رغبة لم تعترف بها: في الانتباه، أو الحرية، أو الجرأة. كيف تقرأها كمرآة.",
+   "keywords": [
+    "الغيرة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الغيرة التي تكشف ما تريده أنت",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم تغر من أنه تحدث إليها بل من أنه بدا حرًّا وأنت لا تعرف كيف تكون هكذا.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-jealousy-mirror.json"
+  },
+  {
+   "id": "article-bold-loss-objects-remain",
+   "slug": "bold-loss-objects-remain",
+   "title": "الأشياء التي تبقى بعد الفقد وتجعل البيت مكانًا آخر",
+   "category": "الحب والعلاقات",
+   "excerpt": "معطف على الشماعة، وكوب لم يُغسل، وكلمة مرور على جهاز. كيف تحمل الأشياء الصغيرة ثقل من غاب، ومتى تُترك ومتى تُحفظ.",
+   "keywords": [
+    "الفقد"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الأشياء التي تبقى بعد الفقد وتجعل البيت مكانًا آخر",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "مرّت أشهر، ومازلت تتجنب فتح الدرج الثاني من الخزانة. وكل من يزورك يعرف أنك تتجنبه.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-loss-objects-remain.json"
+  },
+  {
+   "id": "article-bold-loss-date-body-remembers",
+   "slug": "bold-loss-date-body-remembers",
+   "title": "اليوم الذي يتذكرك فيه جسدك قبل أن تتذكر",
+   "category": "الحب والعلاقات",
+   "excerpt": "تاريخ يمر كل سنة فيتغير مزاجك دون سبب تعرفه. كيف تحفظ الأجساد مواعيدها، وكيف تعيش هذا اليوم دون أن يمر بك.",
+   "keywords": [
+    "الفقد"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال اليوم الذي يتذكرك فيه جسدك قبل أن تتذكر",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "استيقظت متضايقًا ولم تعرف لماذا. ثم نظرت إلى التقويم وفهمت.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-loss-date-body-remembers.json"
+  },
+  {
+   "id": "article-bold-loss-relief-guilt",
+   "slug": "bold-loss-relief-guilt",
+   "title": "الراحة التي شعرت بها بعد الفقد ولم تجرؤ على قولها",
+   "category": "الحب والعلاقات",
+   "excerpt": "في اليوم الثالث بعد الجنازة شعرت بشيء يشبه الخفة، وخفت من نفسك. عن الشعور الذي يعرفه كل من رافق مريضًا طويلًا ولا يقولونه.",
+   "keywords": [
+    "الفقد"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الراحة التي شعرت بها بعد الفقد ولم تجرؤ على قولها",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كان ينام في الغرفة المجاورة، فكان كل صوت يوقظه. في أول ليلة بعد رحيله نام ثماني ساعات متصلة.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-loss-relief-guilt.json"
+  },
+  {
+   "id": "article-bold-control-checking-phone",
+   "slug": "bold-control-checking-phone",
+   "title": "الهاتف الذي تفتحه كل دقيقتين",
+   "category": "الحب والعلاقات",
+   "excerpt": "لا تفتح الهاتف لأنك تنتظر رسالة، بل لأنك تريد أن تتحقق من أن العالم ما زال تحت السيطرة. عن أصغر شكل من أشكال السيطرة.",
+   "keywords": [
+    "الرغبة في السيطرة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الهاتف الذي تفتحه كل دقيقتين",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كانت تفتح الشاشة وهي تتكلم معي، وتغلقها، وتفتحها بعد ثلاثين ثانية، وتقول إنها لا تنتظر شيئًا.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-control-checking-phone.json"
+  },
+  {
+   "id": "article-bold-control-planning-everything",
+   "slug": "bold-control-planning-everything",
+   "title": "من يخطط كل شيء لأنه لا يحتمل أن يُفاجأ",
+   "category": "الحب والعلاقات",
+   "excerpt": "جداول وخطط بديلة وقوائم في كل مكان. ليست المسألة تنظيمًا، بل خوفًا من لحظة لا تعرف فيها ماذا تفعل.",
+   "keywords": [
+    "الرغبة في السيطرة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال من يخطط كل شيء لأنه لا يحتمل أن يُفاجأ",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كان قد كتب خطة الرحلة في ثلاث صفحات، وعندما تأخر القطار ساعة جلس على الرصيف ولم يستطع أن يقرر شيئًا.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-control-planning-everything.json"
+  },
+  {
+   "id": "article-bold-control-caretaking-that-chokes",
+   "slug": "bold-control-caretaking-that-chokes",
+   "title": "حين يصير الاهتمام طريقة للسيطرة",
+   "category": "الحب والعلاقات",
+   "excerpt": "يهتم بك أكثر من اللازم، ويعرف مصلحتك أكثر منك، ثم يغضب إن لم تسمع كلامه. عن الحب الذي يضيّق النفس.",
+   "keywords": [
+    "الرغبة في السيطرة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال حين يصير الاهتمام طريقة للسيطرة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قالت له إنها سعيدة، فقال: «لا، أنت متعبة». ولم يكن يسأل، كان يخبرها.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-control-caretaking-that-chokes.json"
+  },
+  {
+   "id": "article-bold-love-scares-when-safe",
+   "slug": "bold-love-scares-when-safe",
+   "title": "الحب الذي يخيفك أكثر حين يصير آمنًا",
+   "category": "الحب والعلاقات",
+   "excerpt": "تعودت على القلق، وحين جاء من يحبك بهدوء شعرت بالرعب. عن الذين يهربون من الأمان لأنه غريب.",
+   "keywords": [
+    "الحب اللي بيخوّف"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الحب الذي يخيفك أكثر حين يصير آمنًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "في الشهر الثالث قالت له: «أنا مرتاحة معك». وفي الأسبوع التالي بدأ يبحث عن عيب.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-love-scares-when-safe.json"
+  },
+  {
+   "id": "article-bold-love-fear-of-being-known",
+   "slug": "bold-love-fear-of-being-known",
+   "title": "الخوف من أن يعرفك أحد حقًا",
+   "category": "الحب والعلاقات",
+   "excerpt": "تعطي الناس نسخة محسّنة منك، ثم تخاف أن يقترب أحد بما يكفي ليرى الباقي. عن الحب الذي يشبه التعري.",
+   "keywords": [
+    "الحب اللي بيخوّف"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الخوف من أن يعرفك أحد حقًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كانت تحكي له كل شيء عن يومها، إلا الشيء الذي يهم.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-love-fear-of-being-known.json"
+  },
+  {
+   "id": "article-bold-love-first-without-acting",
+   "slug": "bold-love-first-without-acting",
+   "title": "أول مرة تحب قبل أن تفهم ما يحدث",
+   "category": "الحب والعلاقات",
+   "excerpt": "لا تعرف اسمه ولا إن كان الأمر حبًا، لكن قلبك بدأ يعمل بطريقة مختلفة. عن اللحظة التي تسبق الاعتراف، وأخطر ما فيها.",
+   "keywords": [
+    "الحب اللي بيخوّف"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال أول مرة تحب قبل أن تفهم ما يحدث",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كنت أعرف مواعيده دون أن أسأله، وأعرف صوت سيارته من بين عشر سيارات.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-love-first-without-acting.json"
+  },
+  {
+   "id": "article-bold-drain-only-calls-when-sad",
+   "slug": "bold-drain-only-calls-when-sad",
+   "title": "الشخص الذي لا يتصل إلا حين يكون تعبانًا",
+   "category": "الروح والطاقة",
+   "excerpt": "صديق يعرف رقمك جيدًا، ولا يعرف عنك شيئًا. عن العلاقة التي تعطيك فيها كل شيء ولا تُسأل عن حالك مرة.",
+   "keywords": [
+    "الطاقة اللي بتسحب منك"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الشخص الذي لا يتصل إلا حين يكون تعبانًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كل مكالمة منه تبدأ بجملة: «فيك تتكلم شوية؟» وكل مكالمة تنتهي وهو أخف وأنا أثقل.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-drain-only-calls-when-sad.json"
+  },
+  {
+   "id": "article-secret-family",
+   "slug": "secret-family",
+   "title": "السر الذي يعرفه البيت كله ولا ينطقه أحد",
+   "category": "الأسرار",
+   "excerpt": "في كل بيت تقريبًا طبق لا يُوضع على السفرة واسم لا يُنطق، وتنخفض الأصوات حين يقترب الحديث من منطقة معينة. هذا هو السر العائلي: ما تخفيه الأسرة عن نفسها، وكيف ينتقل مع الأجيال أثقل مما كان.",
+   "keywords": [
+    "السر العائلي",
+    "الصمت",
+    "الأجيال",
+    "الأسرار",
+    "الحداد",
+    "الحقيقة"
+   ],
+   "coverAlt": "ستائر داكنة ثقيلة تتدلى في عتمة غرفة هادئة.",
+   "coverImage": "assets/images/forecast/t6.jpg",
+   "hook": "الأطفال يقرأون خرائط الصمت في البيت قبل أن يتعلموا القراءة.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-family.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-strangers-train",
+   "slug": "secret-strangers-train",
+   "title": "لماذا تحكي سرك لغريب في قطار وتسكت عنه مع أقرب الناس",
+   "category": "الأسرار",
+   "excerpt": "بعد ساعتين في مقصورة قطار، يحكي رجل لجلوسه الغريب ما لم يحكه لأخيه في عشرين سنة. الغريب آمن لأنه لا يحكم، ولا ينقل، ولا يعرف نسختك القديمة. وفي هذا الأمان درس عن بيوتنا التي فقدت شرطًا واحدًا: أن يُسمع الكلام بلا سلاح.",
+   "keywords": [
+    "الغريب",
+    "الإفصاح",
+    "القطار",
+    "الاستماع",
+    "الأسرار",
+    "العلاقات"
+   ],
+   "coverAlt": "طريق حريري ذهبي ينساب في عتمة دافئة كأنه سفر طويل.",
+   "coverImage": "assets/images/forecast/t9.jpg",
+   "hook": "الغريب هو الشخص الوحيد الذي نستطيع أن نكون صادقين معه.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-strangers-train.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-keeper",
+   "slug": "secret-keeper",
+   "title": "حارس الأسرار: ماذا يفعله بك أن تكون خزنة أسرار الجميع",
+   "category": "الأسرار",
+   "excerpt": "في كل مجموعة شخص يعرف كل شيء عن الجميع، ويتصل به الناس في منتصف الليل، ولا يجد من يحمل سره. عن مهنة بلا راتب، وعن الطفل الذي تعلم أن قيمته في أنه يسمع، وعن كيفية حماية نفسك وأنت تحفظ أمانات الناس.",
+   "keywords": [
+    "حارس الأسرار",
+    "الثقة",
+    "الوحدة",
+    "الأمانة",
+    "الحدود",
+    "الاستماع"
+   ],
+   "coverAlt": "ورقة داكنة كثيفة تتدلى في عتمة خضراء عميقة.",
+   "coverImage": "assets/images/daily/darkleaf.jpg",
+   "hook": "من يحمل أسرار الجميع لا يجد من يحمل سره.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-keeper.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-password-history",
+   "slug": "secret-password-history",
+   "title": "كلمة السر: من أبواب القلاع إلى شاشة هاتفك",
+   "category": "الأسرار",
+   "excerpt": "أربعة أرقام تقف أمامك على الشاشة، وخلفها تاريخ طويل: كلمات ليلية في الجيوش الرومانية، وإشارات تجار، وخزائن حديدية في الجدران. كلمة السر لم تُخترع لتمنع الناس، بل لتسمح لمن يستحق بالدخول.",
+   "keywords": [
+    "كلمة السر",
+    "الخصوصية",
+    "التاريخ",
+    "الأمان",
+    "الثقة",
+    "الإنترنت"
+   ],
+   "coverAlt": "مقبض باب قديم نحاسي على باب خشبي داكن في ضوء خافت.",
+   "coverImage": "assets/images/vedic/expert.jpg",
+   "hook": "كلمة السر ليست وثيقة هوية، بل مفتاح: من يحمله أُذن له بالدخول.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-password-history.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-trade",
+   "slug": "secret-trade",
+   "title": "أسرار الصنعة: الزجاج الذي كادت تُقتل لأجله مدينة",
+   "category": "الأسرار",
+   "excerpt": "صانعو الزجاج في البندقية عاشوا في جزيرة معزولة ممنوعًا عليهم مغادرتها، لأن سر الزجاج الشفاف كان ثروة مدينة كاملة. رحلة في أسرار الحرف: لماذا كانت تُورث كالبيوت، وكيف اخترعت البندقية نفسها أول قانون براءات اختراع في العالم.",
+   "keywords": [
+    "الأسرار الصناعية",
+    "البندقية",
+    "الزجاج",
+    "الحرف",
+    "براءة الاختراع",
+    "المعرفة"
+   ],
+   "coverAlt": "قماش ذهبي مطوي بتدرجات دافئة في عتمة.",
+   "coverImage": "assets/images/daily/goldfold.jpg",
+   "hook": "سر واحد صنع مدينة كاملة، وغيّر مصائر أجيال.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-trade.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-shared-friendship",
+   "slug": "secret-shared-friendship",
+   "title": "الصداقة تولد من سر: لماذا يقربنا ما نخفيه معًا",
+   "category": "الأسرار",
+   "excerpt": "الصداقة الحقيقية تبدأ غالبًا بجملة واحدة: «هقولك حاجة، بس ميقولش حد». السر المشترك يقرب الناس أكثر من الأفراح، لأنه مخاطرة وثقة، ولأن من يحمله معك يدخل دائرة صغيرة جدًا. وعن الثمن حين ينكشف السر بلا إذن.",
+   "keywords": [
+    "الصداقة",
+    "الثقة",
+    "الإفصاح",
+    "الأمانة",
+    "الأسرار",
+    "الخذلان"
+   ],
+   "coverAlt": "ظلال بشرية ضبابية تتقارب في بقع ضوء زرقاء وحمراء.",
+   "coverImage": "assets/images/transits/tr-spare-b1b1db23.jpg",
+   "hook": "الأسرار تربط البشر بقوة أكبر من الأفراح، لأن الفرح يقبل جمهورًا والسر لا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-shared-friendship.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-bluebeard-room",
+   "slug": "secret-bluebeard-room",
+   "title": "الغرفة الممنوعة: لماذا تفتح كل عروس الباب المقفل",
+   "category": "الأسرار",
+   "excerpt": "رجل يعطي كل المفاتيح إلا مفتاح باب واحد، فتفتحه زوجته وتجد ما لا يُنسى. حكاية ذي اللحية الزرقاء ليست عن زوج سفاح، بل عن سؤال أقدم: لماذا يزداد حضور الشيء حين يُمنع، ومتى يكون الفضول حكيمًا ومتى يدفع ثمنًا لا رجعة فيه.",
+   "keywords": [
+    "ذي اللحية الزرقاء",
+    "الفضول",
+    "الحجرة المحرمة",
+    "الخصوصية",
+    "الحكايات",
+    "الثقة"
+   ],
+   "coverAlt": "سطح خشبي داكن بعروق عميقة كأنه باب قديم مغلق.",
+   "coverImage": "assets/images/forecast/t2.jpg",
+   "hook": "الباب المغلق لا يبقى مغلقًا؛ ينتقل مع من يرثه.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-bluebeard-room.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-diary-burned",
+   "slug": "secret-diary-burned",
+   "title": "اليوميات التي تُحرق: لماذا نكتب أسرارنا ثم نتخلص منها",
+   "category": "الأسرار",
+   "excerpt": "صفحة ممزقة وأخرى محروقة الحواف في دفتر قديم: كان أحدهم قرر أن يمحو جزءًا من ماضيه ثم احتفظ بالدفتر. عن أثر الكتابة التعبيرية، وعن الخوف من أن يقرأ أحد بعدك، وعن وصية كافكا التي لم تُنفذ فأنقذت أدبًا كاملًا.",
+   "keywords": [
+    "اليوميات",
+    "الكتابة التعبيرية",
+    "كافكا",
+    "المحو",
+    "الذاكرة",
+    "الخصوصية"
+   ],
+   "coverAlt": "أجنحة نارية برتقالية تتوهج في عتمة سوداء كأنها تحترق.",
+   "coverImage": "assets/images/daily/ref-fan-card.jpg",
+   "hook": "الحرق ليس محوًا للذاكرة، بل محاولة لقطع دليل.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-diary-burned.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-confession",
+   "slug": "secret-confession",
+   "title": "الاعتراف: أقدم اختراع لتخفيف الصدر",
+   "category": "الأسرار",
+   "excerpt": "صندوق خشبي في زاوية مظلمة، وبابان: واحد يدخله التائب وآخر يجلس خلفه الكاهن. كرسي الاعتراف واحد من أقدم الاختراعات النفسية في التاريخ. وعن سؤال أصعب: متى يخفف الاعتراف عنك ويثقل على من جرحته.",
+   "keywords": [
+    "الاعتراف",
+    "الذنب",
+    "التوبة",
+    "التنفيس",
+    "الإصلاح",
+    "الصدق"
+   ],
+   "coverAlt": "ستائر حمراء داكنة تتدلى في عتمة كأنها مقصورة اعتراف.",
+   "coverImage": "assets/images/transits/tr-spare-84abb96c.jpg",
+   "hook": "الذنب الذي يُحكى يُخفف، والذنب الذي يُخبأ يثقل.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-confession.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-secret-prayer-whisper",
+   "slug": "secret-prayer-whisper",
+   "title": "الكلام الذي لا يسمعه أحد: المناجاة والسر بينك وبين السماء",
+   "category": "الأسرار",
+   "excerpt": "في آخر الليل يستيقظ أحدهم ولا يشعل النور، ويتكلم بصوت منخفض جدًا. هذه المنطقة الأكثر خصوصية في حياة الإنسان، والوحيدة التي يسمح فيها لنفسه أن يقول ما لا يقوله لأقرب الناس. لماذا الهمس؟ ولماذا يتكرر الكلام نفسه كل ليلة؟",
+   "keywords": [
+    "المناجاة",
+    "الدعاء",
+    "الهمس",
+    "الطمأنينة",
+    "الخصوصية",
+    "الليل"
+   ],
+   "coverAlt": "يدان مرتفعتان نحو ضوء دافئ في عتمة برتقالية هادئة.",
+   "coverImage": "assets/images/daily/ref-prayhands-card.jpg",
+   "hook": "هذا الكلام الذي لا يسمعه أحد هو أصدق ما تقوله نفسك لنفسها.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/secret-prayer-whisper.json",
+   "readingTime": 5
+  }
+ ]
 }
