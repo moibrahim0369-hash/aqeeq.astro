@@ -94,11 +94,26 @@
     });
   }
 
+  /* تاب «يومك» بياخد كارت اليوم الموجود في الرئيسية بدل ما يفضل بلاسهولدر.
+     مش بنبني نظام جديد: بننسخ نفس الكارت (clone) جوّه الأوفيرلاي. */
+  function fillToday() {
+    if (!today || today.getAttribute('data-filled') === '1') return;
+    var src = document.querySelector('.dfx-card.dfx-daily') || document.getElementById('fc-now');
+    if (!src) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'n3-today-body';
+    wrap.appendChild(src.cloneNode(true));
+    today.innerHTML = '';
+    today.appendChild(wrap);
+    today.setAttribute('data-filled', '1');
+  }
+
   function update() {
     if (!nav) return;
     var t = tabFor(location.hash);
     if (t) setActive(t);
     var on = (location.hash || '').toLowerCase().indexOf('#today') === 0;
+    if (on) fillToday();
     today.classList.toggle('is-on', on);
     today.setAttribute('aria-hidden', on ? 'false' : 'true');
   }
