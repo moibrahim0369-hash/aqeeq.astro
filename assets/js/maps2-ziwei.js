@@ -163,7 +163,6 @@
     out += '</div>'; box.innerHTML = out;
   }
   function init() {
-    if (!window.AQ_ZW && document.createElement) { try { var zs = document.createElement("script"); zs.src = "assets/js/zw-texts.js"; zs.defer = true; document.head.appendChild(zs); } catch (e) { } }
     var f = $("#zw-form"); if (!f) return;
     var out = $("#zw-result"), err = $("#zw-err"), nt = $("#zw-notime"), tm = $("#zw-time");
     if (nt && tm) nt.addEventListener("change", function () { tm.disabled = nt.checked; });

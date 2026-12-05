@@ -198,6 +198,7 @@
   }
 
   function render(r, box, name, meta) {
+    T = window.AQ_SJ || T;   /* النص المقفول ممكن يوصل بعد تحميل الملف */
     var P = r.pillars, dm = r.dayMaster, dmx = DM[S.STEMS.indexOf(dm)];
     /* لوحة الأعمدة */
     var cols = ["hour", "day", "month", "year"].map(function (k, i) {

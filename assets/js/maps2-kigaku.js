@@ -77,6 +77,7 @@
     return '<div class="sj-board kg-board"><div class="kg-grid">' + cells + '</div><p class="sj-board-note">لوح النجوم التسع: الجنوب في الأعلى كما في الجداول التقليدية. خانة «أنت» هي نجمتك الأساسية، وخانة «شخصيتك» هي نجمة شهر ميلادك.</p></div>';
   }
   function render(r, box, name, now, astro) {
+    KW = window.AQ_KG || KW;   /* النص المقفول ممكن يوصل بعد تحميل الملف */
     var a = S[r.principal], c = S[r.character], same = r.principal === r.character;
     var out = name ? '<h3 class="sj-name">' + esc(name) + '</h3>' : "";
     out += board(r.principal, r.character);

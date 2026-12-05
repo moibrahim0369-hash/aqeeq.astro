@@ -563,6 +563,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   }
 
   function render(r, box, name, meta) {
+    T = window.AQ_SJ || T;
     var P = r.pillars, dm = r.dayMaster, dmx = DM[S.STEMS.indexOf(dm)];
     /* لوحة الأعمدة */
     var cols = ["hour", "day", "month", "year"].map(function (k, i) {
