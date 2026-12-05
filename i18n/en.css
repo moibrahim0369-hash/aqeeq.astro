@@ -41,3 +41,14 @@ html.aq-i18n-en .fc-card,
 html.aq-i18n-en .mxp-en {
   overflow-wrap: anywhere;
 }
+
+/* English body text must not be justified: Arabic pages use justify, and in
+   Latin text it opens ugly gaps between words. */
+html.aq-i18n-en p,
+html.aq-i18n-en li,
+html.aq-i18n-en blockquote,
+html.aq-i18n-en .lead,
+html.aq-i18n-en section {
+  text-align: left !important;
+  text-justify: auto !important;
+}
