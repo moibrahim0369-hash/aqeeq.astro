@@ -66,6 +66,37 @@
     if (h) set(h, { color: '#14110f', '-webkit-text-fill-color': '#14110f' });
   }
 
+  /* قمر حقيقي: قرص بالطور الحالي حسب النسبة المضيئة فعلياً */
+  function moonSVG() {
+    var SYN = 29.530588853, NEW = Date.UTC(2000, 0, 6, 18, 14, 0);
+    var age = (((Date.now() - NEW) / 86400000) % SYN + SYN) % SYN;
+    var p = age / SYN;
+    var f = (1 - Math.cos(2 * Math.PI * p)) / 2;
+    var waxing = p < 0.5;
+    var rx = (50 * Math.abs(1 - 2 * f)).toFixed(2);
+    var outer = waxing ? 1 : 0;
+    var term = waxing ? (f < 0.5 ? 0 : 1) : (f < 0.5 ? 1 : 0);
+    var d = 'M50,2 A48,48 0 0 ' + outer + ' 50,98 A' + rx + ',48 0 0 ' + term + ' 50,2 Z';
+    return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">'
+      + '<defs><radialGradient id="aqm-lit" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#fbf6ea"/><stop offset="100%" stop-color="#ddd2bb"/></radialGradient></defs>'
+      + '<circle cx="50" cy="50" r="48" fill="#2a2333"/>'
+      + '<path d="' + d + '" fill="url(#aqm-lit)"/>'
+      + '<circle cx="50" cy="50" r="48" fill="none" stroke="rgba(20,17,15,.18)" stroke-width="1"/></svg>';
+  }
+  function paintMoon(hero) {
+    var h = hero.querySelector('h3');
+    if (!h || h.textContent.indexOf('القمر') < 0) return;
+    var med = hero.querySelector('.swp-med');
+    if (!med || med.getAttribute('data-moon') === '1') return;
+    med.setAttribute('data-moon', '1');
+    med.style.setProperty('padding', '0', 'important');
+    med.style.setProperty('background', 'transparent', 'important');
+    med.style.setProperty('border', '0', 'important');
+    med.style.setProperty('overflow', 'hidden', 'important');
+    med.style.setProperty('border-radius', '50%', 'important');
+    med.innerHTML = moonSVG();
+  }
+
   function build() {
     var panel = document.getElementById('sky-panel');
     if (!panel) return;
@@ -80,6 +111,7 @@
       panel.insertBefore(glass, hero);
     }
     paint(hero);
+    paintMoon(hero);
     if (hero.parentNode !== glass) glass.appendChild(hero);
     if (deg && deg.parentNode !== glass) glass.appendChild(deg);
     if (ring && ring.parentNode !== glass) glass.appendChild(ring);
