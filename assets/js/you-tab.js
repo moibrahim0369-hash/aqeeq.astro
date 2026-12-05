@@ -270,14 +270,13 @@
     return { ttl: ttl, sub: sub, html: kick + chunk(body).map(function (q, i) { return '<p' + (i === 0 ? ' class="yt-lead"' : '') + '>' + esc(q) + '</p>'; }).join('') };
   }
   function openSheet(key) {
-    ST.sheet = key;
     var ch = natal(); if (!ch) return; var b; try { b = sheetBody(key, ch.ch); } catch (e) { return; }
     var old = $('#yt-sheet'); if (old) old.remove();
     var el = document.createElement('div'); el.id = 'yt-sheet'; el.className = 'yt-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = '<div class="yt-sh-top"><button type="button" class="yt-sh-x" data-yt-close aria-label="إغلاق">' + SVG('<path d="M6 6l12 12M18 6L6 18"/>') + '</button><div><small>' + esc(b.sub) + '</small><h3>' + esc(b.ttl) + '</h3></div></div><div class="yt-sh-s"><div class="yt-sh-c">' + b.html + '<button type="button" class="yt-sh-end" data-yt-close>إغلاق</button></div></div>';
     document.body.appendChild(el); document.documentElement.classList.add('yt-open'); requestAnimationFrame(function () { el.classList.add('on'); });
   }
-  function closeSheet() { ST.sheet = null; var el = $('#yt-sheet'); if (el) el.remove(); document.documentElement.classList.remove('yt-open'); }
+  function closeSheet() { var el = $('#yt-sheet'); if (el) el.remove(); document.documentElement.classList.remove('yt-open'); }
   /* ---------- التركيب ---------- */
   /* تقارير محفوظة على هذا الجهاز (مكتبتي) — نفس لغة شاشة الموبايل */
   function savedBlock() {
@@ -330,7 +329,6 @@
   function start() { var h = document.getElementById('fy-body'); if (!h) return setTimeout(start, 400); mo.observe(h, { childList: true, subtree: true }); mount(false); }
   document.addEventListener('aq:session', function () { setTimeout(function () { mount(true); }, 300); });
   window.addEventListener('hashchange', function () { setTimeout(function () { mount(true); }, 250); });
-  window.addEventListener('aq:ph-ready', function () { if (ST.sheet) openSheet(ST.sheet); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('#yt-saved [data-rd-open],#yt-saved [data-rd-del]') : null; if (!b) return;
     var P = window.AqeeqPlatform; if (!P) return;
