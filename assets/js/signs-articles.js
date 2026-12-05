@@ -25,16 +25,22 @@
     return "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg).replace(/'/g, '%27') + "')";
   }
   function absImg(p) { try { return new URL(String(p), document.baseURI).href; } catch (e) { return String(p); } }
-  function card(a, small) {
+  function card(a, cls) {
     var img = a && a.coverImage ? ' style="--img:url(\'' + absImg(a.coverImage).replace(/'/g, '%27') + '\')"' : '';
     var tag = a && a.category ? '<span class="bg-tag">' + esc(a.category) + '</span>' : '';
-    return '<a class="bg-card' + (small ? '' : '') + '" href="./#featured-content/' + esc(a.slug) + '"' + img + '>' +
+    return '<a class="bg-card ' + (cls || 'm-s') + '" href="./#featured-content/' + esc(a.slug) + '"' + img + '>' +
       '<span class="bg-body">' + tag + '<strong>' + esc(a.title) + '</strong>' +
       '<span class="bg-more">اقرأ' + ARROW + '</span></span></a>';
   }
-  function signCard(key, name, myth) {
+  function sec(title, inner, n) {
+    return '<section class="bg-sec"><h2 class="bg-sh"><span>' + esc(title) + '</span><i>' + n + '</i></h2>' + inner + '</section>';
+  }
+  function row(list) {
+    return '<div class="bg-rowwrap"><div class="bg-row">' + list.map(function (a) { return card(a, 'm-s'); }).join('') + '</div></div>';
+  }
+  function signCard(key, name, myth, cls) {
     var sub = myth ? myth.title : 'صفات البرج وأساطيره';
-    return '<a class="bg-card" data-sign="' + key + '" href="#signs/' + key + '" style="--img:' + grad(name) + '">' +
+    return '<a class="bg-card ' + (cls || 'm-s') + '" data-sign="' + key + '" href="#signs/' + key + '" style="--img:' + grad(name) + '">' +
       '<span class="bg-body"><span class="bg-tag">برج ' + esc(name) + '</span>' +
       '<strong>' + esc(sub) + '</strong><span class="bg-more">صفاته وأسطورته' + ARROW + '</span></span></a>';
   }
@@ -46,22 +52,15 @@
     var myth = {};
     SIGNS.forEach(function (s) { if (bySlug[s[0] + '-myth']) myth[s[0]] = bySlug[s[0] + '-myth']; });
 
-    var html = '<section class="sg-sec"><h2>الأبراج الاثنا عشر</h2><div class="sg-grid">';
-    SIGNS.forEach(function (s) { html += signCard(s[0], s[1], myth[s[0]]); });
-    html += '</div></section>';
+    var signsHtml = '<div class="bg-grid bg-mix">';
+    SIGNS.forEach(function (s, i) { signsHtml += signCard(s[0], s[1], myth[s[0]], i === 0 ? 'm-w' : 'm-s'); });
+    signsHtml += '</div>';
+    var html = sec('الأبراج الاثنا عشر', signsHtml, SIGNS.length);
 
     var basics = all.filter(function (a) { return a && a.category === 'أساسيات الأبراج' && a.slug; });
-    if (basics.length) {
-      html += '<section class="sg-sec"><h2>أساسيات الأبراج</h2><div class="sg-grid sg-small">';
-      basics.forEach(function (a) { html += card(a, true); });
-      html += '</div></section>';
-    }
+    if (basics.length) html += sec('أساسيات الأبراج', row(basics), basics.length);
     var shared = SHARED.map(function (s) { return bySlug[s]; }).filter(Boolean);
-    if (shared.length) {
-      html += '<section class="sg-sec"><h2>مقالات بتخص كل الأبراج</h2><div class="sg-grid sg-small">';
-      shared.forEach(function (a) { html += card(a, true); });
-      html += '</div></section>';
-    }
+    if (shared.length) html += sec('مقالات بتخص كل الأبراج', row(shared), shared.length);
     root.innerHTML = html;
 
     root.addEventListener('click', function (e) {
@@ -107,7 +106,7 @@
       '<h2>برج ' + esc(name) + '</h2>' +
       '<div class="sg-traits" id="sg-traits"><p class="sg-empty">بنجهّز صفات البرج…</p></div>' +
       (m ? '<div class="sg-more"><a href="./#featured-content/' + esc(m.slug) + '">أسطورة البرج: ' + esc(m.title) + '</a></div>' : '') +
-      (rel.length ? '<h2 style="font-size:1.15rem">مقالات بتخص ' + esc(name) + '</h2><div class="sg-grid sg-small">' + rel.map(function (a) { return card(a, true); }).join('') + '</div>' : '');
+      (rel.length ? '<h2 class="bg-sh" style="margin:18px 0 8px"><span>مقالات بتخص ' + esc(name) + '</span><i>' + rel.length + '</i></h2>' + row(rel) : '');
     root.innerHTML = '';
     root.appendChild(view);
     window.scrollTo(0, 0);
