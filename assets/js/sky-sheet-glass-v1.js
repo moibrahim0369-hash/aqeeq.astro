@@ -38,6 +38,7 @@
     '#sky-panel .trm-lead{font-weight:700!important;margin:0 0 12px!important}',
     '#sky-panel .trm-tl p,#sky-panel .trm-full p,#sky-panel .swp-full p,#sky-panel .swp-full{color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 14.5px/1.95 Cairo,sans-serif!important}',
     '#sky-panel .swp-ing-out{display:block!important;margin:0 0 14px!important;color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 14.5px/1.95 Cairo,sans-serif!important}',
+    '#sky-panel .swp-banner .swp-ing,#sky-panel .swp-glass .swp-ing{display:none!important}',
     '#sky-panel .swp-ing{color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 14.5px/1.95 Cairo,sans-serif!important}',
     '.aqm-sheet-foot{background:#fff!important;border-top:1px solid rgba(20,17,15,.07)!important}',
     '.aqm-sheet-foot .aqm-foot-next{background:#14110f!important;color:#fff!important;border-radius:14px!important}'
@@ -137,13 +138,23 @@
       });
     });
     /* الجملة التفسيرية بره البانر دايماً */
-    [].forEach.call(glass.querySelectorAll('.swp-ing'), function (el) {
-      panel.insertBefore(el, glass.nextSibling);
-      el.classList.add('swp-ing-out');
-    });
-    [].forEach.call(panel.querySelectorAll('.swp-ingwrap'), function (w) {
-      if (!w.children.length) w.parentNode.removeChild(w);
-    });
+    /* الجملة التفسيرية: الأصل بيتخفي، ونسخة منه بتتعرض تحت البانر */
+    var src = panel.querySelector('.swp-ing');
+    if (src) {
+      set(src, { display: 'none' });
+      var out = panel.querySelector('.swp-ing-out');
+      if (!out) {
+        out = document.createElement('div');
+        out.className = 'swp-ing-out';
+      }
+      if (out.parentNode !== panel || out.previousSibling !== glass) {
+        panel.insertBefore(out, glass.nextSibling);
+      }
+      if (out.getAttribute('data-txt') !== src.textContent.trim()) {
+        out.innerHTML = src.innerHTML;
+        out.setAttribute('data-txt', src.textContent.trim());
+      }
+    }
     [].forEach.call(panel.children, function (c) {
       if (c === glass) return;
       if (c.classList && (c.classList.contains('swp-fold') || c.classList.contains('trm'))) {
