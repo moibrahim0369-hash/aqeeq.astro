@@ -31,8 +31,7 @@ for (let m = 1; m <= 12; m++) for (let d = 1; d <= 28; d++) for (let by = 0; by 
   assert.ok(allowed.has(N.calculatePersonalMonth(d, m, 2026, ref).value));
   assert.ok(allowed.has(N.calculatePersonalDay(d, m, 2026, ref).value));
 }
-// الخانات الفارغة جاهزة في name_data.json
-const data = JSON.parse(fs.readFileSync(path.join(root, 'name_data.json'), 'utf8'));
-['personal_months', 'personal_days'].forEach(k => assert.deepEqual(Object.keys(data[k].numbers), ['1','2','3','4','5','6','7','8','9','11','22'], k));
-assert.ok(data.maturity_extra.numbers['33']);
-console.log('PASS personal-periods: month/day math, master 11/22 keep, empty slots');
+// ملف البيانات انتقل للسيرفر المقفول: الكود لازم يطلبه من مسار assets/data/name/name_data.json
+const src = fs.readFileSync(path.join(root, 'name_readings.js'), 'utf8');
+assert.ok(src.includes('assets/data/name/name_data.json'), 'name_data path must point at the locked server path');
+console.log('PASS personal-periods: month/day math, master 11/22 keep, data path locked');

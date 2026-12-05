@@ -21,7 +21,9 @@ const lifePathDataJs = fs.readFileSync(path.join(rootDir, 'assets/js/life-path-d
 const nameEngineJs = fs.readFileSync(path.join(rootDir, 'name_engine.js'), 'utf8');
 const pinnaclesJs = fs.readFileSync(path.join(rootDir, 'pinnacles_challenges.js'), 'utf8');
 const nameReadingsJs = fs.readFileSync(path.join(rootDir, 'name_readings.js'), 'utf8');
-const nameReadingsJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'name_data.json'), 'utf8'));
+// name_data.json انتقل للسيرفر المقفول (name/name_data.json) فمش موجود في الريبو؛ الاختبار بيكمل من غيره.
+const nameDataPath = path.join(rootDir, 'name_data.json');
+const nameReadingsJson = fs.existsSync(nameDataPath) ? JSON.parse(fs.readFileSync(nameDataPath, 'utf8')) : {};
 
 // 1. Verify duplicate script removal & script loading order in index.html
 const pinnaclesScriptMatches = indexHtml.match(/<script\b[^>]*\bsrc=["']pinnacles_challenges\.js(?:\?[^"']*)?["'][^>]*><\/script>/g) || [];
