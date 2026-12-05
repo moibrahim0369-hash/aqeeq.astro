@@ -146,7 +146,13 @@
   var O = null;
   function orig() {
     var L = window.AqLive; if (!L) return null;
-    if (!O) O = { DAY: L.DAY.slice(), DAYV: L.DAYV ? L.DAYV.map(function (a) { return a.slice(); }) : null, HEAD: L.HEAD, SIGNDAY: L.SIGNDAY ? L.SIGNDAY.slice() : [] };
+    if (!O) {
+      /* اللقطة تُبنى من الجداول الأساسية (DAYB/DAYV/SIGNDAYB) عشان تتجدد لما النص الكامل يوصل من السيرفر (aq:live-full) */
+      var k0 = dayIdx() % 3, B = L.DAYB, V = L.DAYV;
+      O = { DAY: B ? B.map(function (b, h) { return k0 === 0 ? b : (V && V[h] && V[h][k0 - 1]) || b; }) : L.DAY.slice(),
+        DAYV: V ? V.map(function (a) { return a.slice(); }) : null, HEAD: L.HEAD,
+        SIGNDAY: L.SIGNDAYB ? L.SIGNDAYB.slice() : (L.SIGNDAY ? L.SIGNDAY.slice() : []) };
+    }
     return O;
   }
   function compose(i) {
@@ -167,19 +173,19 @@
     var dv = function () { return dayIdx(); };
     for (var h = 0; h < 12; h++) (function (h) {
       Object.defineProperty(L.DAY, h, { configurable: true, enumerable: true, get: function () {
-        var k = (dv() + h) % 3; return k === 0 ? o.DAY[h] : (o.DAYV && o.DAYV[h] && o.DAYV[h][k - 1]) || o.DAY[h];
+        var o = orig(), k = (dv() + h) % 3; return k === 0 ? o.DAY[h] : (o.DAYV && o.DAYV[h] && o.DAYV[h][k - 1]) || o.DAY[h];
       } });
     })(h);
     for (var i = 0; i < 12; i++) (function (i) {
       Object.defineProperty(L.SIGNDAY, i, { configurable: true, enumerable: true, get: function () {
-        var c = compose(i); return c ? c.paras.slice(1).join(' ') : (o.SIGNDAY[i] || '');
+        var c = compose(i); return c ? c.paras.slice(1).join(' ') : (orig().SIGNDAY[i] || '');
       } });
     })(i);
     L.__sdPatched = true;
     try { if (window.__aqSignsRerender) window.__aqSignsRerender(); } catch (e) {}
     return true;
   }
-  (function wait() { var n = 0, t = setInterval(function () { if (patch() || ++n > 240) clearInterval(t); }, 500); window.addEventListener('aq:sky-texts', function () { patch(); }); })();
+  (function wait() { var n = 0, t = setInterval(function () { if (patch() || ++n > 240) clearInterval(t); }, 500); window.addEventListener('aq:sky-texts', function () { patch(); }); document.addEventListener('aq:live-full', function () { O = null; }); })();
 
   /* صفحة السماء: بعد اختيار البرج يظهر توقع يومه أعلى شبكة الكواكب (الصفحة داخل حزمة مقفولة، فنُدخله من هنا) */
   function skyCard(i) {
