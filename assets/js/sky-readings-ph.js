@@ -1,0 +1,118 @@
+/* لودر نصوص «الكوكب في البيت» (PH) — تُجاب من الجدول المقفول بدل المستودع العام.
+   بيتحمّل بعد astro-lock-v1.js، وقبل الباندل اللي بيقرأ AqReadings.PH.
+   - مسجّل: بياخد النص الكامل من astro-content (عن طريق شيم القفل).
+   - زائر: بياخد الـhook بس، زي باقي المكتبة، وشريط «سجّل دخول تكمل» بيظهر من الشيم.
+   - مفيش نص فاضي ومفيش undefined: الحالة الافتراضية «بنجهّز قراءتك…». */
+(function () {
+  'use strict';
+  if (window.__aqPhV1) return;
+  window.__aqPhV1 = 1;
+
+  var PATH = 'assets/data/sky-readings/ph.json';
+  var WAIT = 'نجهّز قراءتك…';
+  var CACHE_KEY = 'aq-ph-v1';
+  var PLANETS = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+
+  /* نكتب دايمًا على الكائن الحالي: sky-readings.js بيتحمّل lazy بعدنا وبيعيد تعيين window.AqReadings،
+     فلو مسكنا مرجع ثابت (R) كان PH بيضيع. lib() بتجيب الكائن الحالي كل مرة. */
+  function lib() { return (window.AqReadings = window.AqReadings || {}); }
+  var done = false;
+  var loaded = null;
+
+  function waitMap(text) {
+    var out = {};
+    for (var i = 0; i < PLANETS.length; i++) {
+      var arr = [];
+      for (var h = 0; h < 12; h++) arr.push(text);
+      out[PLANETS[i]] = arr;
+    }
+    return out;
+  }
+
+  /* شكل صالح: 10 كواكب × 12 نص، كلهم نصوص غير فاضية */
+  function ok(o) {
+    if (!o || typeof o !== 'object') return false;
+    for (var i = 0; i < PLANETS.length; i++) {
+      var v = o[PLANETS[i]];
+      if (!v || v.length !== 12) return false;
+      for (var h = 0; h < 12; h++) {
+        if (typeof v[h] !== 'string' || !v[h].trim()) return false;
+      }
+    }
+    return true;
+  }
+
+  function apply(ph) {
+    loaded = ph;
+    lib().PH = ph;
+    done = true;
+    try { window.dispatchEvent(new CustomEvent('aq:ph-ready')); } catch (e) {}
+    repaintIfWaiting();
+  }
+
+  /* أي إعادة تعيين لـwindow.AqReadings بعد وصول النص مش هتضيّع PH */
+  function reassert() {
+    if (!loaded) return;
+    var L = window.AqReadings || (window.AqReadings = {});
+    if (L.PH !== loaded) L.PH = loaded;
+  }
+  window.addEventListener('load', reassert);
+  window.addEventListener('aq:ph-ready', reassert);
+  /* sky-readings.js بيتحمّل lazy بعد load، فبنعيد التأكيد كام مرة في أول 20 ثانية (رخيص، بدون أي نداء شبكة) */
+  var ticks = 0, t = setInterval(function () { reassert(); if (++ticks > 100) clearInterval(t); }, 200);
+
+  /* لو الصفحة رسمت «بنجهّز قراءتك…» قبل ما النص يوصل، بنخلي الراوتر يعيد الرسم مرة واحدة.
+     مفيش لمس لأي نص: بنستخدم نفس مسار التنقل اللي الصفحة بتستخدمه أصلًا. */
+  var repainted = false;
+  function repaintIfWaiting() {
+    if (repainted) return;
+    var body = document.body;
+    if (!body || !body.innerHTML || body.innerHTML.indexOf(WAIT) < 0) return;
+    repainted = true;
+    try { window.dispatchEvent(new Event('hashchange')); } catch (e) {}
+  }
+  window.addEventListener('aq:ph-ready', repaintIfWaiting);
+
+  /* 1) كاش الجلسة: نفس النصوص من غير نداء تاني */
+  try {
+    var c = sessionStorage.getItem(CACHE_KEY);
+    if (c) {
+      var cached = JSON.parse(c);
+      if (ok(cached)) { apply(cached); return; }
+    }
+  } catch (e) {}
+
+  /* 2) حالة انتظار فورية: أي قارئ لـ PH بيلاقي نص، مش undefined */
+  lib().PH = waitMap(WAIT);
+
+  /* 3) نداء واحد مجمّع لكل النصوص، والشيم بيتصرف في القفل والتوكن */
+  fetch(PATH, { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return;
+      if (ok(j)) {
+        apply(j);
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(j)); } catch (e) {}
+        return;
+      }
+      /* زائر: الشيم بيرجّع الـhook كنص، أو {locked,hook}. بنعرضه بدل ما نسيب النص فاضي */
+      var hook = '';
+      if (typeof j === 'string') hook = j;
+      else if (j.locked === true && typeof j.hook === 'string') hook = j.hook;
+      if (hook && hook.trim()) apply(waitMap(hook.trim()));
+    })
+    .catch(function () {
+      /* فشل الشبكة: نسيب حالة الانتظار بدل undefined */
+    });
+
+  /* لما الصفحة ترجع من الكاش الخلفي، منعملش نداء تاني */
+  window.addEventListener('pageshow', function () {
+    if (done) return;
+    try {
+      var c2 = sessionStorage.getItem(CACHE_KEY);
+      if (!c2) return;
+      var again = JSON.parse(c2);
+      if (ok(again)) apply(again);
+    } catch (e) {}
+  });
+})();

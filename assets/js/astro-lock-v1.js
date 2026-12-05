@@ -14,7 +14,7 @@
   var FN_COMPAT = BASE + 'compat-content';
 
   /* عائلات النصوص اللي اتنقلت للسيرفر (كل مسار منها موجود في astro_private_files) */
-  var FAMILIES = /^(interpretations\/|western\/|patterns\/|transits\/|energy\/|sign-traits\/|vedic\/|sky-aspects\/|matrix\/|synastry\/|chiron-extensions\.json$)/;
+  var FAMILIES = /^(interpretations\/|western\/|patterns\/|sky-readings\/|transits\/|energy\/|sign-traits\/|vedic\/|sky-aspects\/|matrix\/|synastry\/|chiron-extensions\.json$)/;
   /* التوافق: تسجيل دخول بس (مفيش تاريخ ميلاد مطلوب) */
   var COMPAT = /^(synastry\/|matrix\/(?:gemini|additions)\/compat-)/;
 
@@ -42,12 +42,36 @@
     }).catch(function () { return null; });
   }
 
-  function birthKey() {
+  function pad(x) { return ('0' + x).slice(-2); }
+
+  /* تاريخ الميلاد المحلي (الشارت اللي على الجهاز) — احتياطي بس */
+  function localBirth() {
     var C = window.AqeeqChartContext, n = null;
     try { n = C && C.getOrPrefill ? C.getOrPrefill() : null; } catch (e) { n = null; }
     if (!n || !n.y || !n.m || !n.d) return null;
-    var p = function (x) { return ('0' + x).slice(-2); };
-    return n.y + '-' + p(n.m) + '-' + p(n.d);
+    return n.y + '-' + pad(n.m) + '-' + pad(n.d);
+  }
+
+  /* تاريخ الميلاد المعتمد: من حساب المستخدم (profiles.birth_date) — نفس اللي السيرفر بيعتمد عليه.
+     بيتقرا مرة واحدة وبيتخزن. لو الحساب مالوش تاريخ، بنرجع للشارت المحلي. */
+  var birthPromise = null;
+  function accountBirth(ses) {
+    if (birthPromise) return birthPromise;
+    birthPromise = new Promise(function (resolve) {
+      var sb = window.aqeeqSupabase;
+      if (!ses || !ses.user || !sb || !sb.from) return resolve(null);
+      sb.from('profiles').select('birth_date').eq('id', ses.user.id).single()
+        .then(function (r) {
+          var b = r && r.data && r.data.birth_date;
+          resolve(b ? String(b).slice(0, 10) : null);
+        })
+        .catch(function () { resolve(null); });
+    });
+    return birthPromise;
+  }
+
+  function birthFor(ses) {
+    return accountBirth(ses).then(function (b) { return b || localBirth(); });
   }
 
   function hookFor(path) {
@@ -63,40 +87,81 @@
     }).catch(function () { return null; });
   }
 
-  function fullFor(path, ses) {
+  function fail(status, code) { return { __fail: { status: status, code: code || '' } }; }
+
+  function fullFor(path, ses, birth) {
     var h = { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + ses.access_token };
     if (COMPAT.test(path)) {
       return fetch(FN_COMPAT, { method: 'POST', headers: h, body: JSON.stringify({ path: path }) })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; });
+        .then(function (r) {
+          if (!r.ok) return r.json().catch(function () { return {}; }).then(function (e) { return fail(r.status, e && e.error); });
+          return r.json();
+        })
+        .catch(function () { return fail(0, 'network'); });
     }
-    var body = { paths: [path] }, b = birthKey();
-    if (b) body.birth = b;
+    var body = { paths: [path] };
+    if (birth) body.birth = birth;
     return fetch(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (!r.ok) {
+          return r.json().catch(function () { return {}; }).then(function (e) {
+            return fail(r.status, (e && e.error) || '');
+          });
+        }
+        return r.json();
+      })
       .then(function (j) {
+        if (j && j.__fail) return j;
         var f = j && j.files && j.files[path];
-        if (!f || typeof f !== 'object') return null;
-        if (f.locked === true) return null;      /* مقفول (مفيش تاريخ ميلاد أو الكوتا) */
-        if (f.hook !== undefined && f.payload === undefined) return null;
+        if (!f || typeof f !== 'object') return fail(200, 'empty');
+        if (f.locked === true) return fail(200, 'locked');
+        if (f.hook !== undefined && f.payload === undefined) return fail(200, 'hook_only');
         return f;
       })
-      .catch(function () { return null; });
+      .catch(function () { return fail(0, 'network'); });
   }
 
   function serve(path) {
     return session().then(function (ses) {
       signedIn = !!ses;
-      var full = ses ? fullFor(path, ses) : Promise.resolve(null);
-      return full.then(function (payload) {
-        if (payload !== null && payload !== undefined) { hideShort(); return json(payload); }
+      if (!ses) {                                  /* زائر فعلًا: الطعم + دعوة الدخول */
         return hookFor(path).then(function (h) {
           if (h === null) return null;
           noteShort();
           return json(h);
         });
+      }
+      return birthFor(ses).then(function (birth) {
+        return fullFor(path, ses, birth);
+      }).then(function (payload) {
+        if (payload && !payload.__fail) { hideShort(); return json(payload); }
+        var f = (payload && payload.__fail) || { status: 0, code: 'network' };
+        return hookFor(path).then(function (h) {
+          noteError(f);                             /* الرسالة بتظهر، مفيش سقوط صامت */
+          if (h === null) return null;
+          return json(h);
+        });
       });
     });
+  }
+
+  /* رسالة واضحة بدل السقوط الصامت على الطعم */
+  function noteError(f) {
+    var msg;
+    if (f.code === 'birth_locked') msg = 'تاريخ ميلادك مختلف عن المحفوظ في حسابك. حدّث تاريخ ميلادك من صفحة حسابك ليكمل النص.';
+    else if (f.status === 429) msg = 'الخدمة مشغولة دلوقتي. جرّب تحديث الصفحة بعد لحظات.';
+    else if (f.code === 'birth_required') msg = 'أضف تاريخ ميلادك من صفحتك ليكمل النص.';
+    else msg = 'تعذر تحميل النص. جرّب تحديث الصفحة.';
+    try { console.warn('[astro-lock]', f.status, f.code); } catch (e) {}
+    served.short = true;
+    if (!document.body) return;
+    var el = document.getElementById('aql-cta');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aql-cta';
+      document.body.appendChild(el);
+    }
+    el.innerHTML = '<span>قراءة مختصرة</span><a href="#account">' + msg + '</a>';
   }
 
   function hideShort() {
