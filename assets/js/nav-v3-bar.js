@@ -79,6 +79,9 @@
     var nx = mid ? (mid.offsetLeft + mid.offsetWidth / 2) : (W / 2);
     nav.style.setProperty('--nx', nx + 'px');
     var R = 26, NW = 43, ND = 28;
+    /* preview ?navfix=1: the notch was 86px wide around a 42px button, so page content
+       showed through the gap above the bar. Tighten it to hug the button. */
+    if (/[?&]navfix=1/.test(location.search)) { NW = 23; ND = 25; }
     var d = 'M ' + R + ' 0 L ' + (nx - NW) + ' 0 C ' + (nx - 32) + ' 0 ' + (nx - 27) + ' ' + ND + ' ' + nx + ' ' + ND +
       ' C ' + (nx + 27) + ' ' + ND + ' ' + (nx + 32) + ' 0 ' + (nx + NW) + ' 0 L ' + (W - R) + ' 0 Q ' + W + ' 0 ' + W + ' ' + R +
       ' L ' + W + ' ' + H + ' L 0 ' + H + ' L 0 ' + R + ' Q 0 0 ' + R + ' 0 Z';
