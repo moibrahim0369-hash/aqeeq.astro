@@ -3,11 +3,14 @@
   'use strict';
   if (!/[?&]skycta=1/.test(location.search)) return;
   var css = ''
-    + '.swc-pc .swc-pc-go{width:12px!important;height:12px!important;min-width:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:0!important;border:0!important;'
-    + 'background:none!important;box-shadow:none!important;'
-    + 'color:#c2ac86!important;opacity:.85!important;transform:none!important;margin-inline-start:auto!important}'
+    + '.swc-pc .swc-pc-go{width:20px!important;height:20px!important;min-width:20px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:0!important;border:0!important;'
+    + 'background:rgba(255,255,255,.85)!important;box-shadow:0 1px 3px rgba(92,21,48,.22),0 0 0 4px rgba(176,138,62,.10)!important;'
+    + 'color:#fff!important;opacity:1!important;transform:none!important;margin-inline-start:auto!important}'
     + '.swc-pc .swc-pc-go svg{width:10px!important;height:10px!important;stroke:#c2ac86!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}'
-    + '.swc-pc:hover .swc-pc-go,.swc-pc:focus-visible .swc-pc-go{background:none!important;opacity:1!important;color:#a8905f!important}'
+    + '.swc-pc:hover .swc-pc-go,.swc-pc:focus-visible .swc-pc-go{background:#fff!important;box-shadow:0 2px 6px rgba(92,21,48,.30),0 0 0 5px rgba(176,138,62,.16)!important}'
+    + '.swc-pc .swc-pc-m,.swc-pc .swc-pc-m *{color:#B08A3E!important;-webkit-text-fill-color:#B08A3E!important}'
+    + '.swc-pc .swc-pc-m svg,.swc-pc .swc-pc-m svg *{stroke:#B08A3E!important}'
+    + '.swc-pc .swc-pc-m svg [fill]:not([fill="none"]){fill:#B08A3E!important}'
     + '.aq-shine{background-image:linear-gradient(165deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 32%,rgba(0,0,0,.06) 62%,rgba(0,0,0,.16) 100%)!important;'
     + 'background-color:#7E2340!important;box-shadow:0 4px 12px rgba(92,21,48,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.20)!important;'
     + 'border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}';
@@ -21,18 +24,19 @@
     if (el.getAttribute('data-cta') === '1') return;
     el.setAttribute('data-cta', '1');
     var S = el.style;
-    S.setProperty('width', '12px', 'important');
-    S.setProperty('height', '12px', 'important');
-    S.setProperty('min-width', '12px', 'important');
+    S.setProperty('width', '20px', 'important');
+    S.setProperty('height', '20px', 'important');
+    S.setProperty('min-width', '20px', 'important');
     S.setProperty('display', 'inline-flex', 'important');
     S.setProperty('align-items', 'center', 'important');
     S.setProperty('justify-content', 'center', 'important');
     S.setProperty('border-radius', '0', 'important');
     S.setProperty('background-image', 'none', 'important');
-    S.setProperty('background-color', 'transparent', 'important');
+    S.setProperty('background-color', 'rgba(255,255,255,.85)', 'important');
     S.setProperty('border', '0', 'important');
-    S.setProperty('box-shadow', 'none', 'important');
-    S.setProperty('opacity', '.85', 'important');
+    S.setProperty('border-radius', '50%', 'important');
+    S.setProperty('box-shadow', '0 1px 3px rgba(92,21,48,.22), 0 0 0 4px rgba(176,138,62,.10)', 'important');
+    S.setProperty('opacity', '1', 'important');
     S.setProperty('transform', 'none', 'important');
     S.setProperty('position', 'relative', 'important');
     S.setProperty('inset', 'auto', 'important');
@@ -42,7 +46,7 @@
     S.setProperty('right', 'auto', 'important');
     S.setProperty('align-self', 'center', 'important');
     S.setProperty('flex', '0 0 auto', 'important');
-    S.setProperty('color', '#c2ac86', 'important');
+    S.setProperty('color', '#fff', 'important');
     var svg = el.querySelector('svg');
     if (svg) {
       svg.style.setProperty('width', '10px', 'important');
@@ -55,6 +59,16 @@
   }
   function paint() {
     [].forEach.call(document.querySelectorAll('.swc-pc-go'), arrow);
+    [].forEach.call(document.querySelectorAll('.swc-pc .swc-pc-m'), function (m) {
+      m.style.setProperty('color', '#B08A3E', 'important');
+      m.style.setProperty('-webkit-text-fill-color', '#B08A3E', 'important');
+      [].forEach.call(m.querySelectorAll('*'), function (el) {
+        el.style.setProperty('color', '#B08A3E', 'important');
+        el.style.setProperty('-webkit-text-fill-color', '#B08A3E', 'important');
+        el.style.setProperty('stroke', '#B08A3E', 'important');
+        if (el.tagName.toLowerCase() === 'path' && el.getAttribute('fill') && el.getAttribute('fill') !== 'none') el.style.setProperty('fill', '#B08A3E', 'important');
+      });
+    });
     [].forEach.call(document.querySelectorAll('#sky button, #sky [class*=tab], .aqm-sheet button'), function (el) {
       if (el.closest('.swc-pc')) return;
       var cs = getComputedStyle(el);
