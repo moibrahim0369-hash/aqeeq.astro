@@ -116,3 +116,9 @@ Grounded: pairs-sign (432) and pairs-house (432) already cover planet-pair combi
 - Root cause: the "من X يجد Y، ومن Z يجد W" pair-construction and the "تريد أن ... أم أريد أن ..." question are the two shapes that keep colliding. Cap each at two uses per batch file, and vary with: a direct command, a first-person admission, a concrete scene, or a two-word sentence.
 - 9 texts x 8 sections per file lands 279-320 words, so each text needs one extra clause (~15-30 words) beyond the 8-section spine. Budget for it while writing, not after the validator fails.
 - Measured: 9 texts x 9 blocks (intro + 8 h2) still lands 240-300 words when paragraphs run ~40-45 words. Target 55-60 words per paragraph and 4 sentences in the closer, or budget a second pass of +40-70 words per text. Do not write a batch expecting to pass first time without that.
+
+## Pairs roster decided (432 + 432)
+- pairs-sign: id `ved-ast-pair-sign-<p1>-<p2>-<sign>`, kind "pair-sign", category and tag "الأزواج في الأبراج". planets: surya, chandra, mangal, budh, guru, shukra, shani, rahu, ketu. 36 pairs x 12 signs, order: surya-chandra, surya-mangal, surya-budh, surya-guru, surya-shukra, surya-shani, surya-rahu, surya-ketu, chandra-mangal, ... , rahu-ketu.
+- pairs-house: id `ved-ast-pair-house-<p1>-<p2>-<N>`, kind "pair-house", category and tag "الأزواج في البيوت", same 36 pairs x houses 1..12.
+- Batch shape that passes: 12 texts per file (one pair, all 12 signs), ~455-500 paragraph words each, 9 h2 sections, scene hook with no planet name in the first six words.
+- Stems already at the limit inside pair files (vary every time): "تنجح في الأعمال التي تحتاج", "يليق بك العمل الذي يحتاج", "اختر شخصًا واحدًا", "ضع حدًا واضحًا", "تحتاج أن يُقال له/لك", "تعلم أن تقول جملة واحدة", "من يحبك لا يحتاج أن".
