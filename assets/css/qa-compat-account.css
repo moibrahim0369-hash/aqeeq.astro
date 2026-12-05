@@ -46,3 +46,7 @@ html body section#for-you .yp-svr-note{margin:0 4px 8px;color:#7a5a4c;font-size:
 /* 8) مكتبة التقارير على سطح المكتب (تبويب «أنت») */
 html body .yt-saved{margin:14px 0 6px}
 html body .yt-saved .yp-lab{margin:0 4px 6px;font-weight:700;color:var(--wine)}
+
+/* 9) زي وي/كيجاكو: كارت الشرح الوحيد يتمدد لعرض السطر بدل ما ياخد عمود واحد من تلاتة */
+html body #kigaku.mxp:not(#mx-unused-a):not(#mx-unused-b):not(#mx-unused-c):not(#mx-unused-d):not(#mx-unused-e):not(#mx-unused-f):not(#mx-unused-g):not(:has(#kg-result .aqm-shell)) .mxp-axes ul:has(> li:only-child),
+html body #ziwei.mxp:not(#mx-unused-a):not(#mx-unused-b):not(#mx-unused-c):not(#mx-unused-d):not(#mx-unused-e):not(#mx-unused-f):not(#mx-unused-g):not(:has(#zw-result .aqm-shell)) .mxp-axes ul:has(> li:only-child){grid-template-columns:1fr!important}
