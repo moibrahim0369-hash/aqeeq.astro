@@ -7726,7 +7726,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     return out ? '<div class="fc-cta-row">' + out + '</div>' : '';
   }
   function paintRows(g, pg, cnt) {
-    var LIBALL = (window.AQ_LIB_ALL || /[?&]liball=1/.test(location.search));
+    var LIBALL = true; /* 20:11 - Mohamed approved: every article inside the library */
     var all = newest(), pages = LIBALL ? 1 : Math.max(1, Math.ceil(all.length / PAGE)); if (st.page > pages) st.page = pages;
     var latest = LIBALL ? all : all.slice((st.page - 1) * PAGE, st.page * PAGE);
     cnt.textContent = countText(all.length);
@@ -7741,7 +7741,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       '<nav class="fc-pager" id="fc-more-l" aria-label="ترقيم الصفحات">' + pagerHTML(pages) + '</nav></section>';
     [].forEach(function (r, ri) {
       var newPreviewCount = 0;
-      var previews = (window.AQ_LIB_ALL || /[?&]liball=1/.test(location.search)) ? r.items : r.items.filter(function (a) { return !a.bodyUrl || ++newPreviewCount <= 4; }); /* preview gate: ?liball=1 */
+      var previews = r.items; /* all articles inside the library */
       h += '<section class="fc-row" aria-label="' + esc(r.k) + '">' + rowHead(r.k, r.ico, r.items.length, true) +
         '<div class="fc-track-wrap"><button type="button" class="fc-nav fc-nav-p" data-nav="1" aria-label="السابق" hidden>' + PGP + '</button>' +
         '<div class="fc-track" tabindex="0" role="region" aria-label="' + esc(r.k) + ' — مرّر أفقيًا">' + previews.map(function (a, i) { return mini(a, i); }).join('') + '</div>' +
