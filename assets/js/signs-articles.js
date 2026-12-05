@@ -22,7 +22,7 @@
   function grad(seed) {
     var h = HUE[Math.abs(String(seed).length * 7 + String(seed).charCodeAt(0)) % HUE.length];
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h + ',42%,88%)"/><stop offset="1" stop-color="hsl(' + h + ',38%,62%)"/></linearGradient></defs><rect width="360" height="240" fill="url(#g)"/><circle cx="300" cy="46" r="52" fill="hsla(' + h + ',45%,70%,.55)"/><circle cx="70" cy="210" r="70" fill="hsla(' + h + ',40%,75%,.45)"/></svg>';
-    return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+    return "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg) + "')";
   }
   function absImg(p) { try { return new URL(String(p), document.baseURI).href; } catch (e) { return String(p); } }
   function card(a, small) {
@@ -34,7 +34,7 @@
   }
   function signCard(key, name, myth) {
     var sub = myth ? myth.title : 'صفات البرج وأساطيره';
-    return '<a class="bg-card" data-sign="' + key + '" href="#signs/' + key + '" style="--img:' + grad(name) + '">' +
+    return '<a class="bg-card" data-sign="' + key + '" href="#signs/' + key + '" style="--img:' + grad(name).replace(/'/g, '%27') + '">' +
       '<span class="bg-body"><span class="bg-tag">برج ' + esc(name) + '</span>' +
       '<strong>' + esc(sub) + '</strong><span class="bg-more">صفاته وأسطورته' + ARROW + '</span></span></a>';
   }
