@@ -24498,6 +24498,206 @@
    "featured": false,
    "bodyUrl": "assets/data/articles-20261205b/sound-asmr.json",
    "readingTime": 5
+  },
+  {
+   "id": "article-sleep-two-sleeps",
+   "slug": "sleep-two-sleeps",
+   "title": "النوم على دفعتين قبل الكهرباء",
+   "category": "النوم",
+   "excerpt": "كان الناس قبل الكهرباء ينامون نومين بينهما ساعة يقظة هادئة. ماذا وجد المؤرخ في الأرشيف، وماذا أثبتت تجربة المختبر، وماذا تفعل لو استيقظت في الثالثة.",
+   "keywords": [
+    "النوم المتقطع",
+    "الأرق",
+    "التاريخ",
+    "الكهرباء"
+   ],
+   "coverAlt": "كثيب رملي بلون العنبر وضوء ناعم.",
+   "coverImage": "assets/images/daily/amberdune.jpg",
+   "hook": "ما نظنه عيبًا فينا قد يكون عيبًا في ترتيب الحياة حولنا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-two-sleeps.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-paralysis",
+   "slug": "sleep-paralysis",
+   "title": "الجاثوم",
+   "category": "النوم",
+   "excerpt": "تستيقظ وعيناك مفتوحتان ولا تستطيع أن تتحرك، وتشعر بثقل وحضور في الغرفة. ما يحدث في الدماغ، ولماذا يتكرر الوصف، وماذا تفعل لو حدث.",
+   "keywords": [
+    "الجاثوم",
+    "شلل النوم",
+    "الكوابيس",
+    "الخوف"
+   ],
+   "coverAlt": "ظل داكن على جدار في غرفة معتمة.",
+   "coverImage": "assets/images/transits/tr-spare-4ac61e28.jpg",
+   "hook": "من عرف ما هو الجاثوم نزع عنه نصف سلطانه.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-paralysis.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-first-night",
+   "slug": "sleep-first-night",
+   "title": "الليلة الأولى في مكان جديد",
+   "category": "النوم",
+   "excerpt": "سرير مريح وغرفة هادئة ولا نوم. نصف دماغك يبقى حارسًا في الليلة الأولى. لماذا، وكيف تخفف الأمر.",
+   "keywords": [
+    "الليلة الأولى",
+    "النوم",
+    "السفر",
+    "الدماغ"
+   ],
+   "coverAlt": "باب غرفة ضيق بضوء خافت.",
+   "coverImage": "assets/images/forecast/in4.jpg",
+   "hook": "في الليلة الثانية يرخي الدماغ حراسته.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-first-night.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-chronotype",
+   "slug": "sleep-chronotype",
+   "title": "أهل الليل وأهل الفجر",
+   "category": "النوم",
+   "excerpt": "شقيقان في غرفة واحدة، أحدهما يستيقظ قبل الفجر والآخر ينشط في منتصف الليل. ما الذي يحدد النمط الزمني، ولماذا يتعب المجتمع من يخالفه.",
+   "keywords": [
+    "النمط الزمني",
+    "الساعة الداخلية",
+    "السهر",
+    "الصباح"
+   ],
+   "coverAlt": "يدان تحت قمر شاحب في ضوء خافت.",
+   "coverImage": "assets/images/daily/moonhands.jpg",
+   "hook": "ليس الصباح فضيلة وليس الليل رذيلة.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-chronotype.json",
+   "readingTime": 6
+  },
+  {
+   "id": "article-sleep-animals",
+   "slug": "sleep-animals",
+   "title": "من ينام واقفًا ومن ينام بنصف دماغ",
+   "category": "النوم",
+   "excerpt": "الدولفين يغلق نصف دماغه والحصان ينام واقفًا والفرقاطة تنام وهي تطير. كيف تنام الكائنات، وماذا نتعلم منها.",
+   "keywords": [
+    "نوم الحيوان",
+    "الدلافين",
+    "الخيول",
+    "الأمان"
+   ],
+   "coverAlt": "ظلمة غابة كثيفة بضوء ضعيف.",
+   "coverImage": "assets/images/forecast/dark.jpg",
+   "hook": "النوم ليس ضعفًا، بل جزء من القوة.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-animals.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-kahf",
+   "slug": "sleep-kahf",
+   "title": "النومة الطويلة: أهل الكهف وسؤال الزمن",
+   "category": "النوم",
+   "excerpt": "فتية ناموا في كهف فاستيقظوا في مدينة تغيرت. ماذا تقول الحكاية، وكيف يمر الزمن على النائم، وأي شيء في حياتك أنت نائم عنه.",
+   "keywords": [
+    "أهل الكهف",
+    "الزمن",
+    "النوم",
+    "القصة"
+   ],
+   "coverAlt": "كسوف شمسي بحلقة ضوء رفيعة.",
+   "coverImage": "assets/images/transits/tr-eclipse.jpg",
+   "hook": "أي شيء في حياتك أنت نائم عنه؟",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-kahf.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-blanket",
+   "slug": "sleep-blanket",
+   "title": "الغطاء في الحر",
+   "category": "النوم",
+   "excerpt": "قدم خارج الغطاء وجسد تحته. لماذا نحتاج إلى الغطاء في أشد الحر، وكيف تنام أفضل في ليالي الصيف.",
+   "keywords": [
+    "الغطاء",
+    "الحر",
+    "النوم",
+    "الصيف"
+   ],
+   "coverAlt": "قماش حريري كريمي بطيات ناعمة.",
+   "coverImage": "assets/images/daily/creamsilk.jpg",
+   "hook": "الغطاء الرقيق يعطي الجسد حدودًا يحتاجها.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-blanket.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-car",
+   "slug": "sleep-car",
+   "title": "لماذا تنام في السيارة وتسهر في سريرك",
+   "category": "النوم",
+   "excerpt": "تغفو في الطريق الطويل ولا تنام في سريرك المريح. ما الذي تفعله السيارة بجسدك، وكيف تعيد السرير إلى النوم.",
+   "keywords": [
+    "النوم",
+    "السيارة",
+    "الأرق",
+    "السرير"
+   ],
+   "coverAlt": "طريق ليلي بضوء أصفر خافت.",
+   "coverImage": "assets/images/daily/flamehands.jpg",
+   "hook": "النوم لا يستجيب للأوامر بل يأتي حين نكف عن مطاردته.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-car.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-artificial-night",
+   "slug": "sleep-artificial-night",
+   "title": "الليل المسروق",
+   "category": "النوم",
+   "excerpt": "ضوء برتقالي في كل غرفة ولا ظلام حقيقي. ماذا يفعل الضوء الاصطناعي بساعتك الداخلية، وكيف تستعيد بعض ليلك.",
+   "keywords": [
+    "الضوء",
+    "الميلاتونين",
+    "التلوث الضوئي",
+    "الليل"
+   ],
+   "coverAlt": "كوكب المشتري في سماء ليلية بضوء ناعم.",
+   "coverImage": "assets/images/transits/tr-jupiter.jpg",
+   "hook": "من يحرس ظلام غرفته يحرس جزءًا من نومه.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-artificial-night.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-sleep-limb",
+   "slug": "sleep-limb",
+   "title": "الذراع التي تبحث عن مكانها",
+   "category": "النوم",
+   "excerpt": "تقلب ذراعك خمس مرات في دقيقة ولا تجد وضعًا. لماذا يتحرك الجسد في النوم، ومتى يكون الخدر علامة تستحق الطبيب.",
+   "keywords": [
+    "الخدر",
+    "وضع النوم",
+    "القلق الجسدي",
+    "الراحة"
+   ],
+   "coverAlt": "كوكب زحل بحلقاته في ضوء خافت.",
+   "coverImage": "assets/images/transits/tr-saturn.jpg",
+   "hook": "جسدك يعرف ما يحتاجه أكثر مما تظن.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/sleep-limb.json",
+   "readingTime": 5
   }
  ]
 }
