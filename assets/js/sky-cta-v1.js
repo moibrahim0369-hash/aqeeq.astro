@@ -4,10 +4,10 @@
   if (!/[?&]skycta=1/.test(location.search)) return;
   var css = ''
     + '.swc-pc .swc-pc-go{width:20px!important;height:20px!important;min-width:20px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:0!important;border:0!important;'
-    + 'background:linear-gradient(160deg,#C9A253 0%,#B08A3E 55%,#987530 100%)!important;box-shadow:0 2px 5px rgba(120,90,30,.28),0 0 0 4px rgba(176,138,62,.12)!important;'
-    + 'color:#fff!important;opacity:1!important;transform:none!important;margin-inline-start:auto!important}'
+    + 'background:none!important;box-shadow:none!important;border:0!important;'
+    + 'color:#6A2038!important;opacity:1!important;transform:none!important;margin-inline-start:auto!important}'
     + '.swc-pc .swc-pc-go svg{width:10px!important;height:10px!important;stroke:#c2ac86!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}'
-    + '.swc-pc:hover .swc-pc-go,.swc-pc:focus-visible .swc-pc-go{background:linear-gradient(160deg,#D4AC5C 0%,#B99347 55%,#A07C33 100%)!important;box-shadow:0 3px 8px rgba(120,90,30,.34),0 0 0 5px rgba(176,138,62,.18)!important}'
+    + '.swc-pc:hover .swc-pc-go,.swc-pc:focus-visible .swc-pc-go{background:none!important;box-shadow:none!important;color:#8A2646!important}'
     + '.swc-pc .swc-pc-m,.swc-pc .swc-pc-m *{color:#B08A3E!important;-webkit-text-fill-color:#B08A3E!important}'
     + '.swc-pc .swc-pc-m svg,.swc-pc .swc-pc-m svg *{stroke:#B08A3E!important}'
     + '.swc-pc .swc-pc-m svg [fill]:not([fill="none"]){fill:#B08A3E!important}'
@@ -32,11 +32,11 @@
     S.setProperty('justify-content', 'center', 'important');
     S.setProperty('border-radius', '0', 'important');
     S.setProperty('background-image', 'none', 'important');
-    S.setProperty('background-color', '#B08A3E', 'important');
-    S.setProperty('background-image', 'linear-gradient(160deg,#C9A253 0%,#B08A3E 55%,#987530 100%)', 'important');
+    S.setProperty('background-color', 'transparent', 'important');
+    S.setProperty('background-image', 'none', 'important');
     S.setProperty('border', '0', 'important');
-    S.setProperty('border-radius', '50%', 'important');
-    S.setProperty('box-shadow', '0 2px 5px rgba(120,90,30,.28), 0 0 0 4px rgba(176,138,62,.12)', 'important');
+    S.setProperty('border-radius', '0', 'important');
+    S.setProperty('box-shadow', 'none', 'important');
     S.setProperty('opacity', '1', 'important');
     S.setProperty('transform', 'none', 'important');
     S.setProperty('position', 'relative', 'important');
@@ -47,7 +47,7 @@
     S.setProperty('right', 'auto', 'important');
     S.setProperty('align-self', 'center', 'important');
     S.setProperty('flex', '0 0 auto', 'important');
-    S.setProperty('color', '#fff', 'important');
+    S.setProperty('color', '#6A2038', 'important');
     var svg = el.querySelector('svg');
     if (svg) {
       svg.style.setProperty('width', '10px', 'important');
