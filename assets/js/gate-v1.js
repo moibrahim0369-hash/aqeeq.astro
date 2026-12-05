@@ -71,13 +71,17 @@
     if (!on) { if (col) col.style.setProperty('display', '', 'important'); if (me) me.style.display = 'none'; return; }
     if (me) me.style.display = '';
     var n = birth(), ok = hasBirth(n);
+    if (ok) prefill();
+    /* الحقيقة هي الخانة نفسها: لو التعبئة التلقائية مش لاقية الخانة، أو مفيش تاريخ محفوظ فعلاً،
+       الخانة تفضل ظاهرة ولينك إكمال البيانات يبان — بدل طريق مسدود. */
+    var dv = document.getElementById('cp1-date');
+    ok = !!(dv && String(dv.value || '').trim());
     if (col) col.style.setProperty('display', ok ? 'none' : '', 'important');
     if (me) {
       me.classList.toggle('aqg-me-empty', !ok);
       var sm = me.querySelector('small');
       if (sm) sm.textContent = ok ? 'بياناتك محفوظة ومعبّأة' : 'مفيش تاريخ ميلاد محفوظ — اكتبه هنا';
     }
-    if (ok) prefill();
   }
   var lastUid = null;
   /* بعد تسجيل الخروج: بنشيل بيانات الحساب اللي قبله من فورم التوافق (اسم/تاريخ/وقت/جنس) */
