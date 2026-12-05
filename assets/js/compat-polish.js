@@ -36,7 +36,7 @@
   }
   function collapse(fs) {
     if (fs.querySelector('.cp-more')) return;
-    var id = (fs.querySelector('input[type=date]') || {}).id || ''; var pre = id.split('-')[0];
+    var id = (fs.querySelector('input[type=date],input.aq-ar-date') || {}).id || ''; var pre = id.split('-')[0];
     var g = function (x) { return document.getElementById(pre + '-' + x); };
     var up = function (el, sel) { return el && el.closest(sel); };
     var timeF = up(g('time'), '.field'), chk = up(g('unknown'), 'label.chk'), note = fs.querySelector('.cp-note'),
