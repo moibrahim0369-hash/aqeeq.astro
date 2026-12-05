@@ -29,20 +29,21 @@
 
   /* بيطابق كواكب الزائر مع الأزواج: نفس البرج للاتنين، أو نفس البيت للشمس والقمر */
   function matches(items, map) {
-    var byKey = {}, out = [];
+    var byKey = {}, out = [], seen = {};
     map.items.forEach(function (p) { byKey[HKEY[p.key] || p.key] = p; });
+    function once(k) { if (seen[k]) return false; seen[k] = 1; return true; }
     items.forEach(function (it) {
       var id = String(it.id || '');
       var m = /^ved-ast-pair-sign-([a-z]+)-([a-z]+)-([a-z]+)$/.exec(id);
       if (m) {
         var a = byKey[m[1]], b = byKey[m[2]], s = SIGN.indexOf(m[3]);
-        if (a && b && s > -1 && a.sign === s && b.sign === s) out.push({ it: it, kind: 'sign', a: a, b: b, s: s });
+        if (a && b && s > -1 && a.sign === s && b.sign === s && once([m[1], m[2]].sort().join('-') + '-' + m[3])) out.push({ it: it, kind: 'sign', a: a, b: b, s: s });
         return;
       }
       var h = /^ved-ast-pair-house-([a-z]+)-([a-z]+)-(\d+)$/.exec(id);
       if (h) {
         var x = byKey[h[1]], y = byKey[h[2]], n = parseInt(h[3], 10) - 1;
-        if (x && y && n > -1 && x.house === n && y.house === n) out.push({ it: it, kind: 'house', a: x, b: y, h: n });
+        if (x && y && n > -1 && x.house === n && y.house === n && once([h[1], h[2]].sort().join('-') + '-h' + n)) out.push({ it: it, kind: 'house', a: x, b: y, h: n });
       }
     });
     return out;
