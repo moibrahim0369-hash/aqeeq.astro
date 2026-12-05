@@ -53,9 +53,12 @@
       return '<button type="button" class="lt-tab" role="tab" data-key="' + esc(t[1]) + '" aria-selected="false">' + esc(t[0]) + '</button>';
     }).join('') + '</div>';
     hideFilters();
-    var wrap = document.querySelector('#featured-content .fc-wrap') || filters.closest('.fc-wrap') || filters.parentElement;
-    var first = wrap.querySelector('.fc-head, .fc-tools, .fc-grid, .fc-list');
-    if (first) wrap.insertBefore(bar, first); else wrap.insertBefore(bar, wrap.firstChild);
+    var tools = filters.closest('.fc-tools') || filters;
+    if (tools && tools.parentNode) tools.parentNode.insertBefore(bar, tools);
+    else {
+      var wrap = document.querySelector('#featured-content .fc-wrap') || filters.parentElement;
+      wrap.insertBefore(bar, wrap.firstChild);
+    }
 
     function sync() {
       var active = null;
