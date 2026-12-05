@@ -6301,7 +6301,16 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
 
   /* ---------- هيدر أنت: اليوزر، المحفوظات، صندوق الإشعارات ---------- */
   var UN_KEY = 'aqeeq_username_v1', INB_KEY = 'aqeeq_yp_inbseen_v1';
-  function unGet(u) { try { var v = localStorage.getItem(UN_KEY); if (v) return v; } catch (e) {} var b = String((u && u.email) || 'user').split('@')[0].split('+')[0].toLowerCase().replace(/[^a-z0-9._]/g, ''); return b.length >= 3 ? b.slice(0, 20) : 'user' + String((u && u.id) || '0').replace(/[^a-z0-9]/gi, '').slice(0, 5).toLowerCase(); }
+  /* الاسم الظاهر: الاسم اللي المستخدم كتبه في الإعدادات، وبعده يوزر الحساب لو موجود،
+     وبعده جزء الإيميل — ولو أطول من 20 حرف نقصّه عند نقطة أو شرطة، مش في نص الكلمة. */
+  function unGet(u) { try { var v = localStorage.getItem(UN_KEY); if (v) return v; } catch (e) {}
+    var m = (u && u.user_metadata) || {}, mu = String(m.username || '').trim().toLowerCase().replace(/[^a-z0-9._]/g, '');
+    if (mu.length >= 3) return mu.slice(0, 20);
+    var b = String((u && u.email) || 'user').split('@')[0].split('+')[0].toLowerCase().replace(/[^a-z0-9._]/g, '');
+    if (b.length < 3) return 'user' + String((u && u.id) || '0').replace(/[^a-z0-9]/gi, '').slice(0, 5).toLowerCase();
+    if (b.length <= 20) return b;
+    var cut = b.slice(0, 20), j = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('_'));
+    return j >= 3 ? cut.slice(0, j) : cut; }
   var unSynced = '';
   function unSync(u) {
     var sb = window.aqeeqSupabase; if (!u || !sb || !sb.from || unSynced === u.id) return; unSynced = u.id;
