@@ -36,7 +36,8 @@
   /* شاشة «يومك» — فاضية كما طُلب */
   #aqn-today{position:fixed;inset:0;z-index:1100;display:none;flex-direction:column;background:radial-gradient(90% 40% at 100% 0,rgba(230,194,122,.45),transparent 60%),radial-gradient(80% 40% at 0 45%,rgba(205,160,200,.22),transparent 60%),linear-gradient(180deg,#fffaf0,#f8efdc);direction:rtl;font-family:AQN3 Cairo,system-ui,sans-serif;padding:0 20px calc(118px + env(safe-area-inset-bottom,0px))}
   #aqn-today.is-on{display:flex}
-  #aqn-today .n3-empty{flex:1 1 auto;display:grid;place-items:center;text-align:center;color:#8a7366}
+  #aqn-today .n3-today-body{flex:1 1 auto;overflow:auto;padding:14px 0 6px}
+#aqn-today .n3-empty{flex:1 1 auto;display:grid;place-items:center;text-align:center;color:#8a7366}
   #aqn-today .n3-empty b{display:block;font:700 1.5rem/1.4 Amiri,serif;color:#5a182a;margin:0 0 6px}
   #aqn-today .n3-empty p{margin:0;font-size:.86rem;font-weight:700}
 }
