@@ -1,0 +1,984 @@
+{
+ "generated": "2026-12-05",
+ "scope": "visible Arabic UI text in static HTML (excludes preview-app, index.src.html, and the article/text library)",
+ "pages": {
+  "2027/index.html": {
+   "strings": 38,
+   "unique": 35,
+   "byCategory": {
+    "meta": 5,
+    "text": 14,
+    "heading": 12,
+    "link": 7
+   },
+   "textNodes": 33,
+   "translated": 33,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "annual-profections/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "bold.html": {
+   "strings": 9,
+   "unique": 6,
+   "byCategory": {
+    "meta": 5,
+    "text": 2,
+    "attr:aria-label": 2
+   },
+   "textNodes": 2,
+   "translated": 2,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "chinese-zodiac/index.html": {
+   "strings": 30,
+   "unique": 27,
+   "byCategory": {
+    "meta": 5,
+    "text": 11,
+    "heading": 10,
+    "link": 4
+   },
+   "textNodes": 25,
+   "translated": 25,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "composite-chart/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "daily-horoscope/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "destiny-matrix-child/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "destiny-matrix-compatibility/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "destiny-matrix/index.html": {
+   "strings": 36,
+   "unique": 30,
+   "byCategory": {
+    "meta": 6,
+    "text": 12,
+    "link": 7,
+    "heading": 11
+   },
+   "textNodes": 30,
+   "translated": 30,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "draconic-chart/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "eclipses/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "gene-keys/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "index.html": {
+   "strings": 1188,
+   "unique": 870,
+   "byCategory": {
+    "meta": 12,
+    "text": 511,
+    "attr:aria-label": 107,
+    "nav": 23,
+    "button": 91,
+    "link": 100,
+    "attr:title": 2,
+    "label": 129,
+    "heading": 144,
+    "message": 8,
+    "option": 35,
+    "attr:placeholder": 15,
+    "footer": 11
+   },
+   "textNodes": 1052,
+   "translated": 1052,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "karmic-tail/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "life-path-compatibility/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "life-path/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "live-sky/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "lunar-nodes/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "lunar-return/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "name-numerology/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "natal-chart/index.html": {
+   "strings": 36,
+   "unique": 30,
+   "byCategory": {
+    "meta": 6,
+    "text": 12,
+    "link": 7,
+    "heading": 11
+   },
+   "textNodes": 30,
+   "translated": 30,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "nine-star-ki/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "planetary-returns/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "planets.html": {
+   "strings": 10,
+   "unique": 5,
+   "byCategory": {
+    "meta": 5,
+    "text": 3,
+    "attr:aria-label": 2
+   },
+   "textNodes": 3,
+   "translated": 3,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "saju/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "scripts/karmic/template.html": {
+   "strings": 9,
+   "unique": 9,
+   "byCategory": {
+    "text": 7,
+    "label": 1,
+    "footer": 1
+   },
+   "textNodes": 9,
+   "translated": 9,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "secondary-progressions/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "signs.html": {
+   "strings": 10,
+   "unique": 6,
+   "byCategory": {
+    "meta": 5,
+    "text": 3,
+    "attr:aria-label": 2
+   },
+   "textNodes": 3,
+   "translated": 3,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "solar-arc/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "solar-return/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "studio/index.html": {
+   "strings": 11,
+   "unique": 10,
+   "byCategory": {
+    "meta": 2,
+    "text": 4,
+    "attr:aria-label": 4,
+    "button": 1
+   },
+   "textNodes": 5,
+   "translated": 5,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "synastry/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "transits.html": {
+   "strings": 10,
+   "unique": 5,
+   "byCategory": {
+    "meta": 5,
+    "text": 3,
+    "attr:aria-label": 2
+   },
+   "textNodes": 3,
+   "translated": 3,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "transits/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "tree-of-life/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-ashtakavarga/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-chart/index.html": {
+   "strings": 36,
+   "unique": 30,
+   "byCategory": {
+    "meta": 6,
+    "text": 12,
+    "link": 7,
+    "heading": 11
+   },
+   "textNodes": 30,
+   "translated": 30,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d1-rashi/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d10-dashamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d11-ekadashamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d12-dvadashamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d16-shodashamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d2-hora/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d20-vimshamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d24-siddhamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d27-bhamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d3-drekkana/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d30-trimshamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d4-chaturthamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d40-khavedamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d45-akshavedamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d5-panchamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d6-shashthamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d60-shashtiamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d7-saptamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d8-ashtamsha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-d9-navamsa/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-dasha/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-moon-chart/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-nakshatra/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-pratyantar/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-sade-sati/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-shadbala/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-sun-chart/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-varga-charts/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-varshaphala/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "vedic-year-2027/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  },
+  "zi-wei-dou-shu/index.html": {
+   "strings": 33,
+   "unique": 27,
+   "byCategory": {
+    "meta": 6,
+    "text": 10,
+    "link": 8,
+    "heading": 9
+   },
+   "textNodes": 27,
+   "translated": 27,
+   "pending": 0,
+   "pendingSample": []
+  }
+ },
+ "totals": {
+  "pages": 68,
+  "stringOccurrences": 3271,
+  "uniqueStrings": 1884,
+  "dictionary": 1757,
+  "pendingUnique": 0,
+  "byCategory": {
+   "meta": 398,
+   "text": 1154,
+   "heading": 703,
+   "link": 580,
+   "attr:aria-label": 119,
+   "nav": 23,
+   "button": 92,
+   "attr:title": 2,
+   "label": 130,
+   "message": 8,
+   "option": 35,
+   "attr:placeholder": 15,
+   "footer": 12
+  }
+ }
+}
