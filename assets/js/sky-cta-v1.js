@@ -36,6 +36,9 @@
     S.setProperty('position', 'relative', 'important');
     S.setProperty('inset', 'auto', 'important');
     S.setProperty('margin-inline-start', 'auto', 'important');
+    S.setProperty('margin-inline-end', '2px', 'important');
+    S.setProperty('align-self', 'center', 'important');
+    S.setProperty('flex', '0 0 auto', 'important');
     S.setProperty('color', '#fff', 'important');
     var svg = el.querySelector('svg');
     if (svg) {
