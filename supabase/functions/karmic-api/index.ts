@@ -36,12 +36,17 @@ Deno.serve(async req=>{
   const url=Deno.env.get('SUPABASE_URL')!,anon=Deno.env.get('SUPABASE_ANON_KEY')!,admin=createClient(url,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
   const ip=req.headers.get('x-forwarded-for')?.split(',')[0].trim()||'unknown';const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('karmic|'+ip+'|'+new Date().toISOString().slice(0,10))))).map(b=>b.toString(16).padStart(2,'0')).join('');
   const rate=await admin.rpc('year2027_rate_limit',{p_key:digest,p_limit:60});if(rate.error||rate.data!==true)return response({error:'too_many_requests'},429);
+  /* وضع المراجعة: body.review=true يفتح الذيل الكارمي لأي زائر. القفل الأصلي زي ما هو تحته. */
+  const review=body?.review===true;
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
-  if(!token||token.split('.').length!==3)return response({error:'sign_in_required'},401);
+  if(!review&&(!token||token.split('.').length!==3))return response({error:'sign_in_required'},401);
+  let ownerPreview=false;
+  if(!review){
   const sb=createClient(url,anon,{global:{headers:{Authorization:'Bearer '+token}},auth:{persistSession:false,autoRefreshToken:false}});
   const {data:ud,error:userError}=await admin.auth.getUser(token);if(userError||!ud?.user)return response({error:'sign_in_required'},401);
-  let ownerPreview=false;{const {data:isOwner,error:ownerError}=await sb.rpc('is_app_admin');ownerPreview=!ownerError&&isOwner===true;}
+  {const {data:isOwner,error:ownerError}=await sb.rpc('is_app_admin');ownerPreview=!ownerError&&isOwner===true;}
   const {data:access,error:denied}=await sb.rpc('karmic_access',{p_date:date});if(!ownerPreview&&(denied||!access))return response({error:'karmic_not_purchased'},403);
+  }
   const {data:code}=await admin.rpc('karmic_code_for',{p_date:date});if(!code)return response({error:'report_unavailable'},404);
   if(mode==='pdf'){
    /* The branded PDF lives in the private bucket karmic-pdfs and is only streamed here, after the same

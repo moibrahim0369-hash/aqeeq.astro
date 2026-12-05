@@ -23,6 +23,9 @@ Deno.serve(async req=>{
    if(!input.unknown){try{const full=await library(admin,true),rep=reportFor(input,full.content,full.ephemeris);hooks=(rep.focused||[]).map((s:any)=>{const t=s.entries[0].text;return {id:s.id,title:t.title,free:t.free||''};});recap=rep.closing.map((c:any)=>c.text);}catch{}}
    return response({...base,hooks,recap,country:geo});}
   if(input.unknown)return response({error:'birth_time_required'},400);
+  /* وضع المراجعة: body.review=true يرجّع التقرير الكامل لأي زائر بدون شراء ولا تسجيل دخول.
+     القفل الأصلي زي ما هو تحت، بيتخطّى من السطر ده بس. */
+  if(body.review===true){const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
   /* Full report: signed-in user with a verified, approved and paid order for this exact birth input (or the owner). */
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   if(!token||token.split('.').length!==3)return response({error:'sign_in_required'},401);

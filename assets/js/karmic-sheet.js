@@ -245,7 +245,7 @@
 
   /* ---------- access: signed-in buyer -> status -> full text ---------- */
   async function fetchReport(token, date) {
-    var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + token }, body: JSON.stringify({ mode: 'report', date: date }) });
+    var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + token }, body: JSON.stringify({ mode: 'report', date: date, review: window.AQ_REVIEW_OPEN === true }) });
     if (!r.ok) return null;
     var j = await r.json();
     return j && j.report ? j.report : null;
@@ -297,7 +297,7 @@
     try {
       var sb = window.aqeeqSupabase, ses = null;
       try { ses = sb && sb.auth ? (await sb.auth.getSession()).data.session : null; } catch (e) { ses = null; }
-      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (ses && ses.access_token ? ses.access_token : KEY) }, body: JSON.stringify({ mode: 'pdf', date: date }) });
+      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (ses && ses.access_token ? ses.access_token : KEY) }, body: JSON.stringify({ mode: 'pdf', date: date, review: window.AQ_REVIEW_OPEN === true }) });
       if (!r.ok) throw new Error('http ' + r.status);
       var blob = await r.blob();
       var cd = r.headers.get('Content-Disposition') || '', m = /filename="([^"]+)"/.exec(cd);
