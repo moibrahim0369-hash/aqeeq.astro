@@ -24,11 +24,22 @@
     set('#account #aq-lib-grid p', '#55463f');
     set('#account #aq-lib-grid .aq-section-pill', '#6B2640');
   }
+  /* عناوين التوافق الذهبية على الكارت الفاتح تباينها أقل من 4.5:1.
+     بنغمّق الذهبي لنفس الدرجة (#8C6329 = 4.7:1 على الكريمي) من غير ما نلمس الماروني. */
+  function goldFix() {
+    var els = document.querySelectorAll('#compat details.cp-more>summary,#compat #syn-result summary,#compat #syn-result h5,#compat #syn-result .syn-h,#compat .syn-h');
+    for (var i = 0; i < els.length; i++) {
+      var m = getComputedStyle(els[i]).color.match(/rgb\((\d+), (\d+), (\d+)\)/);
+      if (!m) continue;
+      var r = +m[1], g = +m[2], b = +m[3];
+      if (r > 100 && g > 55 && b < 140 && r > b + 20 && r - g > 12) els[i].style.setProperty('color', '#8C6329', 'important');
+    }
+  }
   /* المكتبة بتترسم بعد التحميل وبعد أي hashchange، فبنعيد اللون على فترات قصيرة */
   function pulse() {
     var n = 0;
     var t = setInterval(function () {
-      pad(); contrast(); n++;
+      pad(); contrast(); goldFix(); n++;
       if (n > 22) clearInterval(t);
     }, 400);
   }
