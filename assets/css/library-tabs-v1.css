@@ -7,3 +7,11 @@
 #lt-pager .fc-pg{border:1px solid rgba(200,150,58,.45);background:#fff;color:#5c4433;border-radius:8px;padding:8px 14px;font:700 12.5px Cairo,sans-serif;cursor:pointer}
 #lt-pager .fc-pg[disabled]{opacity:.45;cursor:default}
 #lt-pager .fc-pg-n{font:700 12px Cairo,sans-serif;color:#8a7a6a}
+/* شيب المكتبة: مربعات غامقة بأيقونات زي الشكل القديم */
+#fc-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px}
+#fc-filters::-webkit-scrollbar{display:none}
+#fc-filters .fc-chip{flex:0 0 auto;background:#171310;color:#F6EFE4;border:1px solid #171310;border-radius:10px;padding:8px 12px;font:700 12.5px/1 Cairo,sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+#fc-filters .fc-chip[aria-pressed="true"]{background:#0B0908;color:#fff;border-color:#C5A059;box-shadow:0 0 0 1px rgba(197,160,89,.45) inset}
+#fc-filters .fc-chip .fc-chip-i{display:inline-flex;width:15px;height:15px;color:#C5A059}
+#fc-filters .fc-chip[aria-pressed="true"] .fc-chip-i{color:#F0D79A}
+#fc-filters .fc-chip::after{display:none!important}
