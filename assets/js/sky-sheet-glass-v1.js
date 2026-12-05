@@ -91,18 +91,18 @@
         panel.insertBefore(el, glass.nextSibling);
       });
     });
-    /* الجملة التفسيرية: لو الموقع رجّعها جوّه البنر نخفيها ونحط نسخة منها تحته */
-    var inGlass = glass.querySelector('.swp-ing');
+    /* الجملة التفسيرية تفضل تحت البانر دايماً: نخفي الأصل ونحط نسخة تحته */
+    var ingEls = [].slice.call(panel.querySelectorAll('.swp-ing')).filter(function (el) { return !el.classList.contains('swp-ing-out'); });
     var outCopy = panel.querySelector('.swp-ing.swp-ing-out');
-    if (inGlass) {
+    if (ingEls.length) {
       if (!outCopy) {
-        outCopy = inGlass.cloneNode(true);
+        outCopy = ingEls[0].cloneNode(true);
         outCopy.classList.add('swp-ing-out');
         outCopy.removeAttribute('style');
-        panel.insertBefore(outCopy, glass.nextSibling);
       }
-      if (outCopy.innerHTML !== inGlass.innerHTML) outCopy.innerHTML = inGlass.innerHTML;
-      inGlass.style.setProperty('display', 'none', 'important');
+      if (outCopy.innerHTML !== ingEls[0].innerHTML) outCopy.innerHTML = ingEls[0].innerHTML;
+      if (outCopy.parentNode !== panel) panel.insertBefore(outCopy, glass.nextSibling);
+      ingEls.forEach(function (el) { el.style.setProperty('display', 'none', 'important'); });
     } else if (outCopy) {
       outCopy.parentNode.removeChild(outCopy);
     }
@@ -126,7 +126,7 @@
         setTimeout(function () { pend = false; build(); }, 120);
       }).observe(document.documentElement, { childList: true, subtree: true });
     }
-    var n = 0, t = setInterval(function () { build(); if (++n > 120) clearInterval(t); }, 250);
+    var n = 0, t = setInterval(function () { build(); if (++n > 1500) clearInterval(t); }, 250);
     document.addEventListener('click', function () { setTimeout(build, 120); setTimeout(build, 500); }, true);
   }
 
