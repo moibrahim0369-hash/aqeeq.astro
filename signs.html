@@ -6,35 +6,41 @@
 <meta name="theme-color" content="#FBF7F1"/>
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="stylesheet" href="assets/css/bold-articles.css?v=202612041712"/>
+<link rel="stylesheet" href="assets/css/featured-content.css?v=202612055300"/>
 <style>
 .bg-title small{display:block;margin-top:3px;font:700 11px Cairo,sans-serif;color:#8a7a6a}
-.sg-sec{margin:26px 0 6px}
-.sg-sec h2{font-family:Amiri,serif;color:#70263F;font-size:1.25rem;margin:0 14px 10px}
-.sg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 8px}
-.sg-grid .bg-card{display:block;height:190px;min-height:0;border-radius:16px;overflow:hidden}
-.sg-grid.sg-small .bg-card{height:140px}
-.sg-grid.sg-small .bg-card{min-height:118px}
-.sg-grid.sg-small .bg-body strong{font-size:12px}
-#signsGrid .bg-grid{display:grid !important;grid-template-columns:repeat(6,1fr) !important;gap:14px !important;padding:14px 14px 0 !important;grid-auto-rows:132px !important}
-#signsGrid .bg-grid .bg-card{height:100% !important;min-height:0 !important;aspect-ratio:auto !important;border-radius:20px !important}
-#signsGrid .bg-grid .m-w{grid-column:span 4 !important}
-#signsGrid .bg-grid .m-s{grid-column:span 2 !important}
-#signsGrid .bg-rowwrap{padding:0 !important}
-#signsGrid .bg-row{display:flex !important;gap:10px !important;overflow-x:auto !important;padding:0 14px 8px !important;scrollbar-width:none !important}
-#signsGrid .bg-row::-webkit-scrollbar{display:none !important}
-#signsGrid .bg-row .bg-card{flex:0 0 150px !important;height:200px !important;border-radius:16px !important}
-#signsGrid .bg-row .bg-body strong{font-size:12px !important;line-height:1.5 !important}
-#signsGrid .bg-row .bg-tag,#signsGrid .bg-row .bg-more{display:none !important}
-@media(max-width:699px){
-#signsGrid .bg-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px !important;grid-auto-rows:190px !important;padding:12px 14px 0 !important}
-#signsGrid .bg-grid .m-w{grid-column:1/-1 !important}
-#signsGrid .bg-grid .m-s{grid-column:span 1 !important}
-#signsGrid .bg-row .bg-card{flex:0 0 132px !important;height:176px !important}
+.sg-wrap{width:min(1120px,100% - 28px);margin:0 auto;padding:0 0 56px}
+.sg-sec{padding:24px 0 4px}
+.sg-sec .bg-sh{padding:0 0 12px}
+.sg-lead{margin:0 0 14px}
+.sg-lead .fc-card{display:grid;grid-template-columns:minmax(0,42%) 1fr;min-height:200px}
+.sg-lead .fc-card-img{aspect-ratio:auto;height:100%;min-height:200px}
+.sg-lead .fc-card-img img{height:100%}
+.sg-lead .fc-card-b{padding:18px 20px 16px;gap:8px}
+.sg-lead .fc-card h3{font-size:1.35rem}
+.sg-lead .fc-card p{font-size:.92rem;-webkit-line-clamp:3}
+@media(max-width:620px){
+.sg-lead .fc-card{display:flex;min-height:0}
+.sg-lead .fc-card-img{aspect-ratio:16/9;min-height:0;height:auto}
+.sg-lead .fc-card h3{font-size:1.15rem}
+.sg-lead .fc-card p{-webkit-line-clamp:2}
 }
-.sg-view{padding:0 14px 40px}
+.sg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.sg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
+@media(max-width:620px){.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.sg-grid .fc-card,.sg-lead .fc-card{opacity:1;transform:none;animation:none}
+.sg-grid .fc-card-img{aspect-ratio:1/1}
+.sg-grid .fc-card-b{padding:9px 10px 9px;gap:4px}
+.sg-grid .fc-card h3{font-size:.82rem;line-height:1.5}
+.sg-grid .fc-card p{display:none}
+.sg-grid .fc-cat{font-size:.66rem}
+.sg-grid .fc-card-f{padding-top:6px;border-top:0}
+.sg-grid .fc-go{width:18px;height:18px}
+.sg-grid .fc-meta{font-size:.68rem;color:#a08b74}
+.sg-view{padding:0 0 40px}
 .sg-view .sg-back{display:inline-flex;align-items:center;gap:6px;margin:14px 0 8px;border:1px solid rgba(200,150,58,.45);background:#fff;color:#6b4a2a;border-radius:999px;padding:7px 14px;font:800 12px Cairo,sans-serif;cursor:pointer}
 .sg-view h2{font-family:Amiri,serif;color:#70263F;font-size:1.5rem;margin:6px 0 2px}
-.sg-traits{background:#fff;border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(90,55,30,.08);margin:10px 0 16px;line-height:1.95}
+.sg-traits{background:#fff;border:1px solid rgba(200,150,58,.3);border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(90,55,30,.06);margin:10px 0 16px;line-height:1.95}
 .sg-more{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .sg-more a{border:1px solid rgba(200,150,58,.45);background:#fff;color:#6b4a2a;border-radius:999px;padding:7px 12px;font:700 12px Cairo,sans-serif;text-decoration:none}
 .sg-empty{color:#6b5b52;font:600 13px Cairo,sans-serif;padding:0 14px 20px}
@@ -46,7 +52,7 @@
   </a>
   <div class="bg-title"><h1><span>مقالات الأبراج</span></h1><small>صفات وأساطير وأساسيات كل برج</small></div>
 </header>
-<main class="bg-wrap" id="signsGrid" aria-label="مقالات الأبراج"></main>
+<main class="sg-wrap" id="signsGrid" aria-label="مقالات الأبراج"></main>
 <script src="assets/js/featured-store.js?v=1" defer></script>
-<script src="assets/js/signs-articles.js?v=202612052500" defer></script>
+<script src="assets/js/signs-articles.js?v=202612055300" defer></script>
 </body></html>
