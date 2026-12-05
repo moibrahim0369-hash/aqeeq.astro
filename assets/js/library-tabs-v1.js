@@ -77,6 +77,23 @@
     if (build()) return;
     var n = 0, t = setInterval(function () { if (build() || ++n > 80) clearInterval(t); }, 250);
   }
+  /* المكتبة بتعيد رسم نفسها عند تغيير التصنيف، فالتابات بترجع تتزرع تاني */
+  function watch() {
+    var host = document.getElementById('featured-content');
+    if (!host || !window.MutationObserver) return;
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      setTimeout(function () {
+        pending = false;
+        if (document.querySelector('.lt-bar')) return;
+        done = false;
+        build();
+      }, 120);
+    }).observe(host, { childList: true, subtree: true });
+  }
   window.AQLibraryTabs = { build: build, TABS: TABS };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  function start() { boot(); watch(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
