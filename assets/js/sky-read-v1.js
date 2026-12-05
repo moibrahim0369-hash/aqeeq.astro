@@ -20,9 +20,11 @@
     '#sky-panel .swp-med{justify-self:end!important;align-self:center!important;flex:none!important}',
     '#sky-panel .swp-pills{display:flex!important;flex-wrap:wrap!important;gap:6px!important;max-width:100%!important}',
     '#sky-panel .swp-pill{max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}',
-    '#sky-panel .swp-pill{font:700 13px/1.4 Cairo,sans-serif!important;padding:5px 12px!important;border-radius:999px!important;background:#fff!important;border:1px solid #E7C98E!important;color:#5E2234!important;-webkit-text-fill-color:#5E2234!important}',
-    '#sky-panel .swp-pill.is-retro{background:#A8362E!important;border-color:#A8362E!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
-    '#sky-panel .swp-pill.is-direct{background:#EAF2E3!important;border-color:#B6CFA9!important;color:#2F5638!important;-webkit-text-fill-color:#2F5638!important}',
+    '#sky-panel .swp-pill{font:700 13.5px/1.45 Cairo,sans-serif!important;padding:6px 13px!important;border-radius:999px!important;background:#fff!important;border:1px solid #E7C98E!important;color:#3F0A1B!important;-webkit-text-fill-color:#3F0A1B!important;opacity:1!important;text-shadow:none!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}',
+    '#sky-panel .swp-pill *{color:inherit!important;-webkit-text-fill-color:inherit!important;opacity:1!important}',
+    '#sky-panel .swp-pill.is-retro{background:#8E2620!important;border-color:#8E2620!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
+    '#sky-panel .swp-pill.is-direct{background:#24512F!important;border-color:#24512F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
+    '#sky-panel .aqr-block [style*="opacity"]{opacity:1!important}',
     '#sky-panel .swp-deg p{font:600 15px/1.85 Cairo,sans-serif!important;color:#2A1A14!important;-webkit-text-fill-color:#2A1A14!important}',
     '#sky-panel .swp-deg p b{color:#6A2038!important;-webkit-text-fill-color:#6A2038!important}',
     '#sky-panel .swp-deg .swp-scale span{font:600 12px/1 Cairo,sans-serif!important;color:#6B5B4C!important;-webkit-text-fill-color:#6B5B4C!important}',
@@ -103,6 +105,29 @@
     });
   }
 
+  function lum(c) { var m = String(c || '').match(/[\d.]+/g); if (!m || m.length < 3) return null; var v = [0,1,2].map(function (i) { var x = +m[i] / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
+  function bgOf(el) { var e = el; while (e && e.nodeType === 1) { var b = getComputedStyle(e).backgroundColor; if (b && b !== 'transparent') { var m = b.match(/[\d.]+/g); if (!m || m.length < 4 || +m[3] > 0.55) return b; } e = e.parentElement; } return 'rgb(255,255,255)'; }
+  function fixContrast(root) {
+    if (!root) return;
+    var els = root.querySelectorAll('*');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length) continue;
+      var txt = (el.textContent || '').trim();
+      if (!txt) continue;
+      var st = getComputedStyle(el);
+      if (st.display === 'none' || st.visibility === 'hidden') continue;
+      if (+st.opacity < 1) { el.style.setProperty('opacity', '1', 'important'); }
+      var lb = lum(st.color), lbg = lum(bgOf(el));
+      if (lb === null || lbg === null) continue;
+      var ratio = (Math.max(lb, lbg) + 0.05) / (Math.min(lb, lbg) + 0.05);
+      if (ratio < 4.5) {
+        var c = lbg > 0.35 ? '#3A0C1A' : '#FFFFFF';
+        el.style.setProperty('color', c, 'important');
+        el.style.setProperty('-webkit-text-fill-color', c, 'important');
+      }
+    }
+  }
   function harden() {
     var p = document.getElementById('sky-panel'); if (!p) return;
     var t = p.querySelector('.swp-ht h3'); if (t) {
@@ -123,7 +148,7 @@
     }
   }
 
-  function build() { group(); swatches(); harden(); }
+  function build() { group(); swatches(); harden(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
 
   function boot() {
     inject(); build();
