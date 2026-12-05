@@ -6,15 +6,8 @@
   var SHARED = ['sun-in-twelve-signs', 'moon-in-twelve-signs', 'mars-in-twelve-signs', 'moon-in-signs',
     'rising-sign-compatibility', 'venus-sign-compatibility', 'synastry-vs-sun-sign'];
   var MYTH = /^(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)-myth$/;
-  function hidden(a) {
-    if (!a || !a.slug) return false;
-    if (a.category === 'أساسيات الأبراج') return true;
-    if (a.category === 'الكواكب') return true;
-    if (a.category === 'العبور') return true;
-    if (a.category === 'التراجعات') return true;
-    if (SHARED.indexOf(a.slug) > -1) return true;
-    return MYTH.test(a.slug);
-  }
+  /* 19:23 — Mohamed: كل المقالات تفضل في المكتبة. مفيش إخفاء. */
+  function hidden() { return false; }
   window.AQ_LIB_HIDDEN = hidden;
   var orig = window.AQ_FC;
   if (typeof orig !== 'function') return;
