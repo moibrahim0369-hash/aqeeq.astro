@@ -444,6 +444,17 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   var DIRS = ["الشرق", "الجنوب", "المركز", "الغرب", "الشمال"];
   var NUMS = ["3 و8", "2 و7", "5 و10", "4 و9", "1 و6"];
   /* الآلهة العشرة: [العائلة، الاسم، الصيني، المعنى] حسب العلاقة العنصرية (0..4) والقطبية (0 نفس القطبية، 1 مختلفة) */
+  var CJK_TEXT = '比肩劫財食神傷官偏財正財七殺偏印正印';
+  function cjkFont() {
+    if (document.getElementById('sj-cjk-font')) return;
+    var l = document.createElement('link');
+    l.id = 'sj-cjk-font'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&display=swap&text=' + encodeURIComponent(CJK_TEXT);
+    document.head.appendChild(l);
+    var st = document.createElement('style'); st.id = 'sj-cjk-css';
+    st.textContent = '.sj-hz{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:500;letter-spacing:.02em}';
+    document.head.appendChild(st);
+  }
   var FAM = ["الأنداد", "التعبير", "الثروة", "السلطة", "المعرفة"];
   var TG = [
     [["النِّد", "比肩", "نظير لك في الطبع، ويعبّر عن استقلالك وعلاقتك بأقرانك."], ["الشريك المنافس", "劫財", "مشاركة الموارد والمنافسة مع الأقران."]],
@@ -503,7 +514,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
         return '<div class="sj-bar"><span>' + FAM[i] + '</span><i><u style="width:' + Math.round(c / (mx || 1) * 100) + '%;background:#c9a55c"></u></i><b>' + c + '</b></div>';
       }).join("") + '</div>';
       var mean = "";
-      Object.keys(seen).forEach(function (k) { mean += '<p class="sj-p"><strong>' + seen[k].g[0] + ' (' + k + '):</strong> ' + tx(T.god, seen[k].i, seen[k].g[2]) + '</p>'; });
+      Object.keys(seen).forEach(function (k) { mean += '<p class="sj-p"><strong>' + seen[k].g[0] + ' (<span class="sj-hz">' + k + '</span>):</strong> ' + tx(T.god, seen[k].i, seen[k].g[2]) + '</p>'; });
       out += item("أبواب شخصيتك (الآلهة العشرة)",
         what("كل حرف في خريطتك له علاقة بسيد يومك: هل هو شبهك، أو ناتج منك، أو يتحكم فيك، أو يغذيك. الأسماء (النِّد، التعبير، الثروة، السلطة، المعرفة) هي أسماء هذه العلاقات وليست أحكامًا عليك. والحروف المخفية هي حروف صغيرة مستترة داخل كل فرع أرضي.") + '<p class="sj-p">في الساجو يُقرأ كل جذع بعلاقته بسيد يومك (' + dm.han + ') من حيث العنصر والقطبية. هذه الأدوار في خريطتك:</p>' + body +
         '<p class="sj-p">عدّ الأدوار مجمّعة في خمس عائلات (عدّ للحروف وليس قياسًا للقوة، فالقوة تعتمد على الفصل والجذور):</p>' + gh + mean +
@@ -563,6 +574,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   }
 
   function render(r, box, name, meta) {
+    cjkFont();
     T = window.AQ_SJ || T;
     var P = r.pillars, dm = r.dayMaster, dmx = DM[S.STEMS.indexOf(dm)];
     /* لوحة الأعمدة */
