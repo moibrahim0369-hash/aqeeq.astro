@@ -15,3 +15,8 @@
 body.aqg-cmp-in .aqg-me{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid rgba(200,150,58,.35)}
 .aqg-me .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7a2740,#5a182a);color:#fff6df;font:800 1rem Cairo}
 .aqg-me b{display:block;font:800 .95rem Cairo;color:#3a2a22}.aqg-me small{color:#8a7366;font:600 .75rem Cairo}
+
+/* الأرقام العربية في حقول التاريخ/الوقت (ar-digits-v1.js) */
+input.aq-ar-date, input.aq-ar-time { font-variant-numeric: tabular-nums; letter-spacing: .2px; }
+.aq-ar-err { color: #b3261e; font-size: 12.5px; margin: 4px 2px 0; }
+input[aria-invalid="true"] { border-color: #b3261e !important; }
