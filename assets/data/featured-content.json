@@ -23759,345 +23759,545 @@
    "bodyUrl": "assets/data/articles-20261205b/vib-tuning-fork.json",
    "readingTime": 5
   },
-    {
-      "id": "article-bold-drain-family-gathering",
-      "slug": "bold-drain-family-gathering",
-      "title": "البيت الذي تدخله منتعشًا وتخرج منه منهكًا",
-      "category": "الروح والطاقة",
-      "excerpt": "ليست مشكلة أحد بعينه، بل جوّ البيت كله. عن الطاقة التي تُسحب منك في اجتماع عائلي وأنت تحبهم.",
-      "keywords": [
-        "الطاقة اللي بتسحب منك"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال البيت الذي تدخله منتعشًا وتخرج منه منهكًا",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "دخلت البيت الساعة سبع، وخرجت الساعة عشر، وأنا أحبهم كلهم، وكنت أتمنى أن أكون في أي مكان آخر.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-drain-family-gathering.json"
-    },
-    {
-      "id": "article-bold-drain-people-pleaser",
-      "slug": "bold-drain-people-pleaser",
-      "title": "من يوافق على كل شيء ثم يختفي",
-      "category": "الروح والطاقة",
-      "excerpt": "يقول نعم لكل طلب، ثم يشعر بالغضب من الجميع. عن الشخص الذي يعطي حتى يفرغ، ولا أحد يعرف أنه فاض.",
-      "keywords": [
-        "الطاقة اللي بتسحب منك"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال من يوافق على كل شيء ثم يختفي",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "وافق على كل شيء، ثم في يوم العشاء لم يرد على أحد، ولم يقل لماذا.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-drain-people-pleaser.json"
-    },
-    {
-      "id": "article-bold-attraction-scent",
-      "slug": "bold-attraction-scent",
-      "title": "الرائحة التي تعرفها قبل أن تراه",
-      "category": "الحب والعلاقات",
-      "excerpt": "تدخل الغرفة فتشعر بشيء قبل أن ترى أحدًا. عن أقدم أنواع الجذب، الذي لا يمر بالكلام.",
-      "keywords": [
-        "الجذب الجسدي"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الرائحة التي تعرفها قبل أن تراه",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كنت أعرف أنه في الشقة قبل أن أسمع صوته، من رائحة خفيفة في المدخل.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-attraction-scent.json"
-    },
-    {
-      "id": "article-bold-attraction-voice",
-      "slug": "bold-attraction-voice",
-      "title": "الصوت الذي يجعلك ترفع رأسك",
-      "category": "الحب والعلاقات",
-      "excerpt": "لم تر وجهه بعد، وسمعت صوته من الغرفة المجاورة فانتبهت. عن الجذب الذي يبدأ بالأذن.",
-      "keywords": [
-        "الجذب الجسدي"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الصوت الذي يجعلك ترفع رأسك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كنت في المطبخ أعد الشاي، فسمعت صوته من الصالة، وتوقفت يدي في الهواء.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-attraction-voice.json"
-    },
-    {
-      "id": "article-bold-attraction-wrong-person-body",
-      "slug": "bold-attraction-wrong-person-body",
-      "title": "جسدك يريده وعقلك يعرف أنه لا يصلح",
-      "category": "الحب والعلاقات",
-      "excerpt": "انجذاب حقيقي لشخص تعرف تمامًا أنه سيتعبك. عن الصراع الذي لا يعترف به أحد في العلاقات.",
-      "keywords": [
-        "الجذب الجسدي"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال جسدك يريده وعقلك يعرف أنه لا يصلح",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كل شيء فيه يخبرني أنه سيجعلني أتعب، وكل شيء فيّ يريد أن أجلس بجانبه مرة أخرى.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-attraction-wrong-person-body.json"
-    },
-    {
-      "id": "article-bold-gut-stomach-before-meeting",
-      "slug": "bold-gut-stomach-before-meeting",
-      "title": "المعدة التي تتكلم قبل أن تفتح فمك",
-      "category": "الروح والطاقة",
-      "excerpt": "تدخل الاجتماع فتشعر بشيء في بطنك قبل أن تقول كلمة. عن أقدم إنذار في الجسد، ومتى يكون صادقًا.",
-      "keywords": [
-        "الحدس الجسدي"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال المعدة التي تتكلم قبل أن تفتح فمك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "وقفت أمام الباب، وشعرت بشيء يسقط في معدتي، ولم يكن هناك سبب واضح.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-gut-stomach-before-meeting.json"
-    },
-    {
-      "id": "article-bold-gut-goosebumps-truth",
-      "slug": "bold-gut-goosebumps-truth",
-      "title": "القشعريرة التي تأتي حين يقال الحق",
-      "category": "الروح والطاقة",
-      "excerpt": "كلمة عادية تسمعها فيتجمد شعر ذراعك. عن الجسد الذي يعرف الحق قبل أن تقتنع به.",
-      "keywords": [
-        "الحدس الجسدي"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال القشعريرة التي تأتي حين يقال الحق",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قال جملة قصيرة في مجلس، وشعرت بالقشعريرة تنتشر في ذراعي، ولم يعرف أحد أن الجملة كانت عني.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-gut-goosebumps-truth.json"
-    },
-    {
-      "id": "article-bold-gut-ignored-signal",
-      "slug": "bold-gut-ignored-signal",
-      "title": "الإشارة التي تجاهلتها ثلاث مرات",
-      "category": "الروح والطاقة",
-      "excerpt": "قلت لنفسك إنك تتخيل، ثم حدث ما كنت تعرفه. عن الثمن الذي ندفعه حين نصمت لأجل أنفسنا.",
-      "keywords": [
-        "الحدس الجسدي"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الإشارة التي تجاهلتها ثلاث مرات",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قلت لنفسي في المرة الأولى إنني أبالغ. وفي الثانية قلت إنني متوتر. وفي الثالثة سكتّ.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-gut-ignored-signal.json"
-    },
-    {
-      "id": "article-bold-wrong-bed-morning-after",
-      "slug": "bold-wrong-bed-morning-after",
-      "title": "الصباح الذي تعرف فيه أنك في المكان الخطأ",
-      "category": "الحب والعلاقات",
-      "excerpt": "لا تحتاج إلى خلاف ولا إلى سبب. تكفي عشر دقائق بعد الاستيقاظ لتعرف أنك لست في مكانك.",
-      "keywords": [
-        "النوم مع حد مش مناسب"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الصباح الذي تعرف فيه أنك في المكان الخطأ",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "فتحت عيني على سقف لا أعرفه، وسمعت صوتًا في المطبخ، وشعرت بشيء يشبه الرغبة في الاختفاء.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-morning-after.json"
-    },
-    {
-      "id": "article-bold-wrong-bed-stay-for-morning",
-      "slug": "bold-wrong-bed-stay-for-morning",
-      "title": "بقيت حتى الصباح لأجل سبب لا يخصه",
-      "category": "الحب والعلاقات",
-      "excerpt": "لم تبقَ لأنك أردت، بل لأنك لم تعرف كيف تنصرف. عن البقاء الذي يظنه الناس لطفًا وهو خوف.",
-      "keywords": [
-        "النوم مع حد مش مناسب"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال بقيت حتى الصباح لأجل سبب لا يخصه",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "نظرت إلى الساعة، وكان بإمكاني أن أذهب. ثم قلت لنفسي: «خمس دقائق وأمشي». وبقيت ثلاث ساعات.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-stay-for-morning.json"
-    },
-    {
-      "id": "article-bold-wrong-bed-closeness-before-knowing",
-      "slug": "bold-wrong-bed-closeness-before-knowing",
-      "title": "القرب الذي سبق المعرفة",
-      "category": "الحب والعلاقات",
-      "excerpt": "صار بينكما كل شيء قبل أن تعرف اسمه الكامل. عن العلاقات التي تبدأ من الجسد ثم تبحث عن معنى.",
-      "keywords": [
-        "النوم مع حد مش مناسب"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال القرب الذي سبق المعرفة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "عرفت شكل ظهره قبل أن أعرف اسم أبيه، وعرفت صوت تنفسه قبل أن أعرف ماذا يخيفه.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-closeness-before-knowing.json"
-    },
-    {
-      "id": "article-bold-lie-im-on-my-way",
-      "slug": "bold-lie-im-on-my-way",
-      "title": "«أنا في الطريق» وأنت في البيت",
-      "category": "الحب والعلاقات",
-      "excerpt": "كذبة صغيرة لا تؤذي أحدًا، أو هكذا تقول لنفسك كل مرة. عن الكذب الذي يبدأ بخمس دقائق وينتهي بثقة مهزوزة.",
-      "keywords": [
-        "الكذب الصغير"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال «أنا في الطريق» وأنت في البيت",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كتبت «أنا في الطريق» وأنا جالس على السرير بلا حذاء، وابتسمت لأنها كذبة صغيرة.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-lie-im-on-my-way.json"
-    },
-    {
-      "id": "article-bold-lie-pretending-to-like",
-      "slug": "bold-lie-pretending-to-like",
-      "title": "الشيء الذي تظاهرت بحبه ثلاث سنوات",
-      "category": "الحب والعلاقات",
-      "excerpt": "بدأت بمجاملة صغيرة، ثم صار جزءًا منك. عن الأكاذيب التي نعيشها لأجل أن نحبَّ ونُحب.",
-      "keywords": [
-        "الكذب الصغير"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الشيء الذي تظاهرت بحبه ثلاث سنوات",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قلت في أول لقاء إنني أحب القهوة السادة، وأنا لا أحبها. وشربتها ثلاث سنوات.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-lie-pretending-to-like.json"
-    },
-    {
-      "id": "article-bold-lie-omission",
-      "slug": "bold-lie-omission",
-      "title": "الكذبة التي لم تقلها",
-      "category": "الحب والعلاقات",
-      "excerpt": "لم تكذب، لكنك لم تقل. عن الصمت الذي يختار الكلمات، والفرق بين أن تُخفى وأن تُخفى الحقيقة.",
-      "keywords": [
-        "الكذب الصغير"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الكذبة التي لم تقلها",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "سألني: «كنت فين؟» فقلت: «خرجت مع الشلة». ولم أذكر أن معهم كان هناك شخص واحد يعرف كل شيء.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-lie-omission.json"
-    },
-    {
-      "id": "article-bold-need-ask-without-asking",
-      "slug": "bold-need-ask-without-asking",
-      "title": "الطلب الذي لا تطلبه",
-      "category": "الحب والعلاقات",
-      "excerpt": "تقول جملة تنتظر أن يفهمها أحد، وتغضب حين لا يفهم. عن الاحتياج الذي يُخبأ في إشارات.",
-      "keywords": [
-        "الاحتياج"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الطلب الذي لا تطلبه",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قلت: «أنا تعبان»، وانتظرت أن يطلب مني أن أجلس، فلم يقل، فغضبت.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-need-ask-without-asking.json"
-    },
-    {
-      "id": "article-bold-need-fear-of-burden",
-      "slug": "bold-need-fear-of-burden",
-      "title": "الخوف من أن تكون عبئًا على أحد",
-      "category": "الحب والعلاقات",
-      "excerpt": "تتحمل وحدك حتى تنهار، ثم تقول إنك بخير. عن الذين يظنون أن احتياجهم ثقل على الناس.",
-      "keywords": [
-        "الاحتياج"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الخوف من أن تكون عبئًا على أحد",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "في المستشفى قلت لهم لا تتعبوا أنفسكم، وأنا أحتاج أحدًا يجلس بجانبي.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-need-fear-of-burden.json"
-    },
-    {
-      "id": "article-bold-need-need-to-be-needed",
-      "slug": "bold-need-need-to-be-needed",
-      "title": "من يحتاج أن يحتاجه أحد",
-      "category": "الحب والعلاقات",
-      "excerpt": "تبحث عن شخص في مشكلة لتصلحها، ثم تتعب حين لا يتحسن. عن الحب الذي يشبه الإنقاذ.",
-      "keywords": [
-        "الاحتياج"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال من يحتاج أن يحتاجه أحد",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كل علاقاتي بدأت بجملة: «أنا محتاج مساعدة»، وكلها انتهت وأنا متعب.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-need-need-to-be-needed.json"
-    },
-    {
-      "id": "article-bold-lonely-in-wedding-hall",
-      "slug": "bold-lonely-in-wedding-hall",
-      "title": "الوحدة في قاعة فيها ثلاث مئة شخص",
-      "category": "الحب والعلاقات",
-      "excerpt": "ضحك، وموسيقى، ووجوه تعرفها كلها. وأنت في المنتصف تشعر أنك في غرفة فارغة.",
-      "keywords": [
-        "الوحدة وسط الناس"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الوحدة في قاعة فيها ثلاث مئة شخص",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "وقفت في طرف القاعة، وكأس الشاي في يدي، ونظرت إلى الوجوه، ولم أجد من أذهب إليه.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-lonely-in-wedding-hall.json"
-    },
-    {
-      "id": "article-bold-lonely-inside-marriage",
-      "slug": "bold-lonely-inside-marriage",
-      "title": "الوحدة في بيت فيه شخصان",
-      "category": "الحب والعلاقات",
-      "excerpt": "تتكلمان كل يوم، ولا أحد يقول شيئًا. عن الوحدة التي تُخفيها الحياة الزوجية الهادئة.",
-      "keywords": [
-        "الوحدة وسط الناس"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال الوحدة في بيت فيه شخصان",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "كنا نتكلم عن الأولاد والفلوس والبقالة، وفي يوم من الأيام سألته سؤالًا حقيقيًا، فصمت.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-lonely-inside-marriage.json"
-    },
-    {
-      "id": "article-bold-lonely-group-chat",
-      "slug": "bold-lonely-group-chat",
-      "title": "المجموعة التي فيها ثلاثون شخصًا ولا أحد يعرف عنك شيئًا",
-      "category": "الحب والعلاقات",
-      "excerpt": "رسائل كثيرة، ونكات، وصور. وأنت تقرأ وتضحك وحدك، ولا تكتب. عن الوحدة في أكثر مكان مزدحم.",
-      "keywords": [
-        "الوحدة وسط الناس"
-      ],
-      "coverAlt": "صورة تعبيرية لمقال المجموعة التي فيها ثلاثون شخصًا ولا أحد يعرف عنك شيئًا",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
-      "hook": "قرأت مئتي رسالة في مجموعة الأصدقاء، ولم أكتب كلمة، وأغلقت الهاتف وشعرت بشيء ثقيل.",
-      "publishedAt": "2026-12-05",
-      "readingTime": 4,
-      "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-lonely-group-chat.json"
-    }
-  ]
+  {
+   "id": "article-bold-drain-family-gathering",
+   "slug": "bold-drain-family-gathering",
+   "title": "البيت الذي تدخله منتعشًا وتخرج منه منهكًا",
+   "category": "الروح والطاقة",
+   "excerpt": "ليست مشكلة أحد بعينه، بل جوّ البيت كله. عن الطاقة التي تُسحب منك في اجتماع عائلي وأنت تحبهم.",
+   "keywords": [
+    "الطاقة اللي بتسحب منك"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال البيت الذي تدخله منتعشًا وتخرج منه منهكًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "دخلت البيت الساعة سبع، وخرجت الساعة عشر، وأنا أحبهم كلهم، وكنت أتمنى أن أكون في أي مكان آخر.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-drain-family-gathering.json"
+  },
+  {
+   "id": "article-bold-drain-people-pleaser",
+   "slug": "bold-drain-people-pleaser",
+   "title": "من يوافق على كل شيء ثم يختفي",
+   "category": "الروح والطاقة",
+   "excerpt": "يقول نعم لكل طلب، ثم يشعر بالغضب من الجميع. عن الشخص الذي يعطي حتى يفرغ، ولا أحد يعرف أنه فاض.",
+   "keywords": [
+    "الطاقة اللي بتسحب منك"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال من يوافق على كل شيء ثم يختفي",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "وافق على كل شيء، ثم في يوم العشاء لم يرد على أحد، ولم يقل لماذا.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-drain-people-pleaser.json"
+  },
+  {
+   "id": "article-bold-attraction-scent",
+   "slug": "bold-attraction-scent",
+   "title": "الرائحة التي تعرفها قبل أن تراه",
+   "category": "الحب والعلاقات",
+   "excerpt": "تدخل الغرفة فتشعر بشيء قبل أن ترى أحدًا. عن أقدم أنواع الجذب، الذي لا يمر بالكلام.",
+   "keywords": [
+    "الجذب الجسدي"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الرائحة التي تعرفها قبل أن تراه",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كنت أعرف أنه في الشقة قبل أن أسمع صوته، من رائحة خفيفة في المدخل.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-attraction-scent.json"
+  },
+  {
+   "id": "article-bold-attraction-voice",
+   "slug": "bold-attraction-voice",
+   "title": "الصوت الذي يجعلك ترفع رأسك",
+   "category": "الحب والعلاقات",
+   "excerpt": "لم تر وجهه بعد، وسمعت صوته من الغرفة المجاورة فانتبهت. عن الجذب الذي يبدأ بالأذن.",
+   "keywords": [
+    "الجذب الجسدي"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الصوت الذي يجعلك ترفع رأسك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كنت في المطبخ أعد الشاي، فسمعت صوته من الصالة، وتوقفت يدي في الهواء.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-attraction-voice.json"
+  },
+  {
+   "id": "article-bold-attraction-wrong-person-body",
+   "slug": "bold-attraction-wrong-person-body",
+   "title": "جسدك يريده وعقلك يعرف أنه لا يصلح",
+   "category": "الحب والعلاقات",
+   "excerpt": "انجذاب حقيقي لشخص تعرف تمامًا أنه سيتعبك. عن الصراع الذي لا يعترف به أحد في العلاقات.",
+   "keywords": [
+    "الجذب الجسدي"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال جسدك يريده وعقلك يعرف أنه لا يصلح",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كل شيء فيه يخبرني أنه سيجعلني أتعب، وكل شيء فيّ يريد أن أجلس بجانبه مرة أخرى.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-attraction-wrong-person-body.json"
+  },
+  {
+   "id": "article-bold-gut-stomach-before-meeting",
+   "slug": "bold-gut-stomach-before-meeting",
+   "title": "المعدة التي تتكلم قبل أن تفتح فمك",
+   "category": "الروح والطاقة",
+   "excerpt": "تدخل الاجتماع فتشعر بشيء في بطنك قبل أن تقول كلمة. عن أقدم إنذار في الجسد، ومتى يكون صادقًا.",
+   "keywords": [
+    "الحدس الجسدي"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال المعدة التي تتكلم قبل أن تفتح فمك",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "وقفت أمام الباب، وشعرت بشيء يسقط في معدتي، ولم يكن هناك سبب واضح.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-gut-stomach-before-meeting.json"
+  },
+  {
+   "id": "article-bold-gut-goosebumps-truth",
+   "slug": "bold-gut-goosebumps-truth",
+   "title": "القشعريرة التي تأتي حين يقال الحق",
+   "category": "الروح والطاقة",
+   "excerpt": "كلمة عادية تسمعها فيتجمد شعر ذراعك. عن الجسد الذي يعرف الحق قبل أن تقتنع به.",
+   "keywords": [
+    "الحدس الجسدي"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال القشعريرة التي تأتي حين يقال الحق",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قال جملة قصيرة في مجلس، وشعرت بالقشعريرة تنتشر في ذراعي، ولم يعرف أحد أن الجملة كانت عني.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-gut-goosebumps-truth.json"
+  },
+  {
+   "id": "article-bold-gut-ignored-signal",
+   "slug": "bold-gut-ignored-signal",
+   "title": "الإشارة التي تجاهلتها ثلاث مرات",
+   "category": "الروح والطاقة",
+   "excerpt": "قلت لنفسك إنك تتخيل، ثم حدث ما كنت تعرفه. عن الثمن الذي ندفعه حين نصمت لأجل أنفسنا.",
+   "keywords": [
+    "الحدس الجسدي"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الإشارة التي تجاهلتها ثلاث مرات",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت لنفسي في المرة الأولى إنني أبالغ. وفي الثانية قلت إنني متوتر. وفي الثالثة سكتّ.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-gut-ignored-signal.json"
+  },
+  {
+   "id": "article-bold-wrong-bed-morning-after",
+   "slug": "bold-wrong-bed-morning-after",
+   "title": "الصباح الذي تعرف فيه أنك في المكان الخطأ",
+   "category": "الحب والعلاقات",
+   "excerpt": "لا تحتاج إلى خلاف ولا إلى سبب. تكفي عشر دقائق بعد الاستيقاظ لتعرف أنك لست في مكانك.",
+   "keywords": [
+    "النوم مع حد مش مناسب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الصباح الذي تعرف فيه أنك في المكان الخطأ",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "فتحت عيني على سقف لا أعرفه، وسمعت صوتًا في المطبخ، وشعرت بشيء يشبه الرغبة في الاختفاء.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-morning-after.json"
+  },
+  {
+   "id": "article-bold-wrong-bed-stay-for-morning",
+   "slug": "bold-wrong-bed-stay-for-morning",
+   "title": "بقيت حتى الصباح لأجل سبب لا يخصه",
+   "category": "الحب والعلاقات",
+   "excerpt": "لم تبقَ لأنك أردت، بل لأنك لم تعرف كيف تنصرف. عن البقاء الذي يظنه الناس لطفًا وهو خوف.",
+   "keywords": [
+    "النوم مع حد مش مناسب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال بقيت حتى الصباح لأجل سبب لا يخصه",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "نظرت إلى الساعة، وكان بإمكاني أن أذهب. ثم قلت لنفسي: «خمس دقائق وأمشي». وبقيت ثلاث ساعات.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-stay-for-morning.json"
+  },
+  {
+   "id": "article-bold-wrong-bed-closeness-before-knowing",
+   "slug": "bold-wrong-bed-closeness-before-knowing",
+   "title": "القرب الذي سبق المعرفة",
+   "category": "الحب والعلاقات",
+   "excerpt": "صار بينكما كل شيء قبل أن تعرف اسمه الكامل. عن العلاقات التي تبدأ من الجسد ثم تبحث عن معنى.",
+   "keywords": [
+    "النوم مع حد مش مناسب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال القرب الذي سبق المعرفة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "عرفت شكل ظهره قبل أن أعرف اسم أبيه، وعرفت صوت تنفسه قبل أن أعرف ماذا يخيفه.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-closeness-before-knowing.json"
+  },
+  {
+   "id": "article-bold-lie-im-on-my-way",
+   "slug": "bold-lie-im-on-my-way",
+   "title": "«أنا في الطريق» وأنت في البيت",
+   "category": "الحب والعلاقات",
+   "excerpt": "كذبة صغيرة لا تؤذي أحدًا، أو هكذا تقول لنفسك كل مرة. عن الكذب الذي يبدأ بخمس دقائق وينتهي بثقة مهزوزة.",
+   "keywords": [
+    "الكذب الصغير"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال «أنا في الطريق» وأنت في البيت",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كتبت «أنا في الطريق» وأنا جالس على السرير بلا حذاء، وابتسمت لأنها كذبة صغيرة.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-lie-im-on-my-way.json"
+  },
+  {
+   "id": "article-bold-lie-pretending-to-like",
+   "slug": "bold-lie-pretending-to-like",
+   "title": "الشيء الذي تظاهرت بحبه ثلاث سنوات",
+   "category": "الحب والعلاقات",
+   "excerpt": "بدأت بمجاملة صغيرة، ثم صار جزءًا منك. عن الأكاذيب التي نعيشها لأجل أن نحبَّ ونُحب.",
+   "keywords": [
+    "الكذب الصغير"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الشيء الذي تظاهرت بحبه ثلاث سنوات",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت في أول لقاء إنني أحب القهوة السادة، وأنا لا أحبها. وشربتها ثلاث سنوات.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-lie-pretending-to-like.json"
+  },
+  {
+   "id": "article-bold-lie-omission",
+   "slug": "bold-lie-omission",
+   "title": "الكذبة التي لم تقلها",
+   "category": "الحب والعلاقات",
+   "excerpt": "لم تكذب، لكنك لم تقل. عن الصمت الذي يختار الكلمات، والفرق بين أن تُخفى وأن تُخفى الحقيقة.",
+   "keywords": [
+    "الكذب الصغير"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الكذبة التي لم تقلها",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "سألني: «كنت فين؟» فقلت: «خرجت مع الشلة». ولم أذكر أن معهم كان هناك شخص واحد يعرف كل شيء.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-lie-omission.json"
+  },
+  {
+   "id": "article-bold-need-ask-without-asking",
+   "slug": "bold-need-ask-without-asking",
+   "title": "الطلب الذي لا تطلبه",
+   "category": "الحب والعلاقات",
+   "excerpt": "تقول جملة تنتظر أن يفهمها أحد، وتغضب حين لا يفهم. عن الاحتياج الذي يُخبأ في إشارات.",
+   "keywords": [
+    "الاحتياج"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الطلب الذي لا تطلبه",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت: «أنا تعبان»، وانتظرت أن يطلب مني أن أجلس، فلم يقل، فغضبت.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-need-ask-without-asking.json"
+  },
+  {
+   "id": "article-bold-need-fear-of-burden",
+   "slug": "bold-need-fear-of-burden",
+   "title": "الخوف من أن تكون عبئًا على أحد",
+   "category": "الحب والعلاقات",
+   "excerpt": "تتحمل وحدك حتى تنهار، ثم تقول إنك بخير. عن الذين يظنون أن احتياجهم ثقل على الناس.",
+   "keywords": [
+    "الاحتياج"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الخوف من أن تكون عبئًا على أحد",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "في المستشفى قلت لهم لا تتعبوا أنفسكم، وأنا أحتاج أحدًا يجلس بجانبي.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-need-fear-of-burden.json"
+  },
+  {
+   "id": "article-bold-need-need-to-be-needed",
+   "slug": "bold-need-need-to-be-needed",
+   "title": "من يحتاج أن يحتاجه أحد",
+   "category": "الحب والعلاقات",
+   "excerpt": "تبحث عن شخص في مشكلة لتصلحها، ثم تتعب حين لا يتحسن. عن الحب الذي يشبه الإنقاذ.",
+   "keywords": [
+    "الاحتياج"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال من يحتاج أن يحتاجه أحد",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كل علاقاتي بدأت بجملة: «أنا محتاج مساعدة»، وكلها انتهت وأنا متعب.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-need-need-to-be-needed.json"
+  },
+  {
+   "id": "article-bold-lonely-in-wedding-hall",
+   "slug": "bold-lonely-in-wedding-hall",
+   "title": "الوحدة في قاعة فيها ثلاث مئة شخص",
+   "category": "الحب والعلاقات",
+   "excerpt": "ضحك، وموسيقى، ووجوه تعرفها كلها. وأنت في المنتصف تشعر أنك في غرفة فارغة.",
+   "keywords": [
+    "الوحدة وسط الناس"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الوحدة في قاعة فيها ثلاث مئة شخص",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "وقفت في طرف القاعة، وكأس الشاي في يدي، ونظرت إلى الوجوه، ولم أجد من أذهب إليه.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-lonely-in-wedding-hall.json"
+  },
+  {
+   "id": "article-bold-lonely-inside-marriage",
+   "slug": "bold-lonely-inside-marriage",
+   "title": "الوحدة في بيت فيه شخصان",
+   "category": "الحب والعلاقات",
+   "excerpt": "تتكلمان كل يوم، ولا أحد يقول شيئًا. عن الوحدة التي تُخفيها الحياة الزوجية الهادئة.",
+   "keywords": [
+    "الوحدة وسط الناس"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال الوحدة في بيت فيه شخصان",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كنا نتكلم عن الأولاد والفلوس والبقالة، وفي يوم من الأيام سألته سؤالًا حقيقيًا، فصمت.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-lonely-inside-marriage.json"
+  },
+  {
+   "id": "article-bold-lonely-group-chat",
+   "slug": "bold-lonely-group-chat",
+   "title": "المجموعة التي فيها ثلاثون شخصًا ولا أحد يعرف عنك شيئًا",
+   "category": "الحب والعلاقات",
+   "excerpt": "رسائل كثيرة، ونكات، وصور. وأنت تقرأ وتضحك وحدك، ولا تكتب. عن الوحدة في أكثر مكان مزدحم.",
+   "keywords": [
+    "الوحدة وسط الناس"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال المجموعة التي فيها ثلاثون شخصًا ولا أحد يعرف عنك شيئًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قرأت مئتي رسالة في مجموعة الأصدقاء، ولم أكتب كلمة، وأغلقت الهاتف وشعرت بشيء ثقيل.",
+   "publishedAt": "2026-12-05",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-bold/bold-lonely-group-chat.json"
+  },
+  {
+   "id": "article-names-username",
+   "slug": "names-username",
+   "title": "اسمك الثاني الذي اخترته: اسم المستخدم",
+   "category": "الأسماء",
+   "excerpt": "لأول مرة في التاريخ يستطيع الإنسان العادي أن يسمي نفسه في دقيقتين. ماذا يقول اسم المستخدم عنك قبل أن تتكلم، وماذا يحدث حين تكبر ويبقى الاسم.",
+   "keywords": [
+    "اسم المستخدم",
+    "الهوية الرقمية",
+    "الاسم",
+    "الإنترنت"
+   ],
+   "coverAlt": "سطح مظلم بإضاءة خافتة وخيوط ضوء رفيعة.",
+   "coverImage": "assets/images/transits/tr-spare-10f33eed.jpg",
+   "hook": "الاسم الأول أعطاه لك أهلك، وهذا اخترته أنت، وفي الفرق بينهما حكاية.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-username.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-kunya",
+   "slug": "names-kunya",
+   "title": "أبو فلان وأم فلان",
+   "category": "الأسماء",
+   "excerpt": "الكنية اسم لا يختاره صاحبه، ينتقل به من ابن لأبيه إلى أب لابنه. ماذا تفعل بالعلاقة، وماذا تأخذ من صاحبها، وماذا تحفظ.",
+   "keywords": [
+    "الكنية",
+    "أبو فلان",
+    "الأسماء العربية",
+    "الأسرة"
+   ],
+   "coverAlt": "غصن زيتون على خلفية دافئة هادئة.",
+   "coverImage": "assets/images/daily/olivebranch.jpg",
+   "hook": "الكنية تصف العلاقة، والاسم يصف الإنسان.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-kunya.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-signature",
+   "slug": "names-signature",
+   "title": "توقيعك: الاسم الذي صار رسمة",
+   "category": "الأسماء",
+   "excerpt": "اسمك حين تكتبه ألف مرة يتحول إلى حركة يد لا تقرؤها أنت نفسك. كيف يصبح التوقيع رسمًا، وماذا يبقى منه في الورق.",
+   "keywords": [
+    "التوقيع",
+    "الخط",
+    "الهوية",
+    "الكتابة اليدوية"
+   ],
+   "coverAlt": "سطح خشبي بعروق واضحة وضوء جانبي ناعم.",
+   "coverImage": "assets/images/daily/woodgrain.jpg",
+   "hook": "من يريد أن يعرف من هو، يبدأ من الحركة التي يفعلها دون أن يفكر.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-signature.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-city-memory",
+   "slug": "names-city-memory",
+   "title": "أسماء الأماكن التي تغيرت",
+   "category": "الأسماء",
+   "excerpt": "الشارع نفسه والاسم مختلف. لماذا تحتفظ المدن بأكثر من طبقة أسماء، ولماذا لا يختفي الاسم القديم من أفواه الناس.",
+   "keywords": [
+    "أسماء الأماكن",
+    "المدينة",
+    "الذاكرة",
+    "الشارع"
+   ],
+   "coverAlt": "أفق مدينة عند الغروب بألوان برتقالية وخضراء داكنة.",
+   "coverImage": "assets/images/home/matrix-sunset.jpg",
+   "hook": "المدينة طبقات من الأسماء، وكل طبقة عاش فيها ناس.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-city-memory.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-translation",
+   "slug": "names-translation",
+   "title": "اسمك حين يُكتب بحروف أخرى",
+   "category": "الأسماء",
+   "excerpt": "العين والحاء والقاف لا تجد من يحملها في الحروف اللاتينية. ماذا يضيع من اسمك في المطار وفي الأوراق، وماذا تفعل بذلك.",
+   "keywords": [
+    "نقل الأسماء",
+    "الحروف اللاتينية",
+    "الهوية",
+    "السفر"
+   ],
+   "coverAlt": "قماش حريري بلون أزرق مخضر وطيات ناعمة.",
+   "coverImage": "assets/images/daily/tealsilk.jpg",
+   "hook": "الحروف تحفظ الاسم، ولا تحفظ كيف كان يُقال.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-translation.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-grandmother",
+   "slug": "names-grandmother",
+   "title": "اسم جدتك الذي لا يعرفه أحد",
+   "category": "الأسماء",
+   "excerpt": "بنت فلان ثم زوجة فلان ثم أم فلان ثم ستنا. كيف يتراجع الاسم الأول خطوة خطوة حتى يبقى في ورقة قديمة.",
+   "keywords": [
+    "الجدة",
+    "الاسم الأول",
+    "الذاكرة العائلية",
+    "الأسرة"
+   ],
+   "coverAlt": "ستارة بيضاء ناعمة تتدلى في ضوء صباحي.",
+   "coverImage": "assets/images/daily/whitedrape.jpg",
+   "hook": "الاسم الذي لا يُقال يختفي، والذي يُقال يعيش جيلًا آخر.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-grandmother.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-mispronounced",
+   "slug": "names-mispronounced",
+   "title": "حين يلفظون اسمك خطأ",
+   "category": "الأسماء",
+   "excerpt": "ليس الخطأ الأول هو المؤلم، بل التكرار. لماذا يلمس النطق الخاطئ شيئًا عميقًا، وكيف تصحح وكيف تسأل.",
+   "keywords": [
+    "نطق الاسم",
+    "الاحترام",
+    "الهوية",
+    "العمل"
+   ],
+   "coverAlt": "وجه غير واضح خلف ضباب أزرق ناعم.",
+   "coverImage": "assets/images/daily/ref-blurface-card.jpg",
+   "hook": "الاهتمام بالاسم أرخص أشكال الاحترام وأعمقها.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-mispronounced.json",
+   "readingTime": 6
+  },
+  {
+   "id": "article-names-dying-words",
+   "slug": "names-dying-words",
+   "title": "الكلمات التي تموت",
+   "category": "الأسماء",
+   "excerpt": "جدك يقول كلمة ولا تعرفها. كيف تموت الكلمات، وماذا يضيع معها من تمييز ومعرفة، وماذا تفعل بكلمة قديمة.",
+   "keywords": [
+    "اللغة",
+    "الكلمات القديمة",
+    "التراث",
+    "الأجيال"
+   ],
+   "coverAlt": "سطح معدني قديم بخطوط باهتة.",
+   "coverImage": "assets/images/forecast/t12.jpg",
+   "hook": "الكلمات تموت بالصمت، والصمت يُقطع بجملة واحدة.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-dying-words.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-pet",
+   "slug": "names-pet",
+   "title": "اسم القطة الأول",
+   "category": "الأسماء",
+   "excerpt": "لحظة صغيرة تحول حيوانًا في البيت إلى فرد له مكان. ماذا يفعل الاسم بالعلاقة، ولماذا نسمي الحيوانات بأسماء بشر.",
+   "keywords": [
+    "اسم الحيوان",
+    "القطة",
+    "العلاقة",
+    "التسمية"
+   ],
+   "coverAlt": "زهرة وردية ناعمة على خلفية هادئة.",
+   "coverImage": "assets/images/daily/pinkflower.jpg",
+   "hook": "القطة لا تعرف معنى الاسم، لكنها تعرف من يناديها وكيف.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-pet.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-names-nickname",
+   "slug": "names-nickname",
+   "title": "الألقاب التي تلتصق",
+   "category": "الأسماء",
+   "excerpt": "لقب من لحظة ضحك في ملعب يبقى عشرين سنة. كيف يلتصق اللقب، متى يؤذي ومتى يحمي، وماذا تفعل بلقبك.",
+   "keywords": [
+    "الألقاب",
+    "التنمر",
+    "الهوية",
+    "الصداقة"
+   ],
+   "coverAlt": "ظل رقيق على جدار بألوان ترابية.",
+   "coverImage": "assets/images/transits/tr-spare-4e6a780b.jpg",
+   "hook": "لا تنادِ أحدًا بلقب لم يسمح لك به.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/names-nickname.json",
+   "readingTime": 5
+  }
+ ]
 }
