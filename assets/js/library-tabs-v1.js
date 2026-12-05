@@ -20,6 +20,12 @@
   var done = false;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  function hideFilters() {
+    document.querySelectorAll('#featured-content .fc-filters').forEach(function (f) {
+      f.setAttribute('data-lt-hidden', '1');
+      f.style.display = 'none';
+    });
+  }
   function build() {
     if (done) return true;
     var filters = document.getElementById('fc-filters');
@@ -46,10 +52,10 @@
     bar.innerHTML = '<div class="lt-track">' + TABS.map(function (t) {
       return '<button type="button" class="lt-tab" role="tab" data-key="' + esc(t[1]) + '" aria-selected="false">' + esc(t[0]) + '</button>';
     }).join('') + '</div>';
-    filters.setAttribute('data-lt-hidden', '1');
-    filters.style.display = 'none';
-    var tools = filters.closest('.fc-tools') || filters.parentElement;
-    tools.parentNode.insertBefore(bar, tools);
+    hideFilters();
+    var wrap = document.querySelector('#featured-content .fc-wrap') || filters.closest('.fc-wrap') || filters.parentElement;
+    var first = wrap.querySelector('.fc-head, .fc-tools, .fc-grid, .fc-list');
+    if (first) wrap.insertBefore(bar, first); else wrap.insertBefore(bar, wrap.firstChild);
 
     function sync() {
       var active = null;
@@ -87,6 +93,7 @@
       pending = true;
       setTimeout(function () {
         pending = false;
+        hideFilters();
         if (document.querySelector('.lt-bar')) return;
         done = false;
         build();
