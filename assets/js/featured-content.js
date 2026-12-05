@@ -240,8 +240,9 @@
     return out ? '<div class="fc-cta-row">' + out + '</div>' : '';
   }
   function paintRows(g, pg, cnt) {
-    var all = newest(), pages = Math.max(1, Math.ceil(all.length / PAGE)); if (st.page > pages) st.page = pages;
-    var latest = all.slice((st.page - 1) * PAGE, st.page * PAGE);
+    var LIBALL = (window.AQ_LIB_ALL || /[?&]liball=1/.test(location.search));
+    var all = newest(), pages = LIBALL ? 1 : Math.max(1, Math.ceil(all.length / PAGE)); if (st.page > pages) st.page = pages;
+    var latest = LIBALL ? all : all.slice((st.page - 1) * PAGE, st.page * PAGE);
     cnt.textContent = countText(all.length);
     pg.innerHTML = '';
     if (g.getAttribute('data-mode') === 'rows' && $('#fc-latest-grid')) {
