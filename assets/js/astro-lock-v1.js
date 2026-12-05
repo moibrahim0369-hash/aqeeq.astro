@@ -21,7 +21,7 @@
   var FN_COMPAT = BASE + 'compat-content';
 
   /* عائلات النصوص اللي اتنقلت للسيرفر (كل مسار منها موجود في astro_private_files) */
-  var FAMILIES = /^(interpretations\/|western\/|patterns\/|sky-readings\/|texts-small\/|name\/|sky-live\/|sky-layer2\/|sky-sign-reads\/|transits\/|energy\/|sign-traits\/|vedic\/|sky-aspects\/|matrix\/|synastry\/|chiron-extensions\.json$)/;
+  var FAMILIES = /^(interpretations\/|western\/|patterns\/|sky-readings\/|texts-small\/|name\/|sky-live\/|sky-layer2\/|sky-sign-reads\/|transits\/|energy\/|sign-traits\/|vedic\/|vedic-patterns\/|sky-aspects\/|matrix\/|synastry\/|chiron-extensions\.json$)/;
   /* التوافق: تسجيل دخول بس (مفيش تاريخ ميلاد مطلوب) */
   var COMPAT = /^(synastry\/|matrix\/(?:gemini|additions)\/compat-)/;
 
