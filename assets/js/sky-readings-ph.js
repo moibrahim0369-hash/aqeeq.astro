@@ -18,7 +18,8 @@
   function lib() { return (window.AqReadings = window.AqReadings || {}); }
   var done = false;
   var loaded = null;
-  var guestOnly = false;   /* النص اللي عندنا هو طعم زائر، مش النص الكامل */
+  var guestOnly = false;
+  var authRetry = false;   /* إعادة نداء واحدة لو الرد جه طعم مع إن فيه توكن جلسة */
 
   function waitMap(text) {
     var out = {};
@@ -112,13 +113,18 @@
         apply(j);
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(j)); } catch (e) {}
         try { sessionStorage.removeItem('aq-si-reload'); } catch (e) {}
+        authRetry = false;
         return;
       }
       /* زائر: الشيم بيرجّع الـhook كنص، أو {locked,hook}. بنعرضه بدل ما نسيب النص فاضي */
       var hook = '';
       if (typeof j === 'string') hook = j;
       else if (j.locked === true && typeof j.hook === 'string') hook = j.hook;
-      if (hook && hook.trim()) { guestOnly = true; apply(waitMap(hook.trim())); }
+      if (hook && hook.trim()) {
+        /* مستخدم مسجل رد له السيرفر بالطعم قبل ما الجلسة تجهز: نعيد النداء مرة واحدة */
+        if (hasToken() && !authRetry) { authRetry = true; setTimeout(load, 1200); return; }
+        guestOnly = true; apply(waitMap(hook.trim()));
+      }
     })
     .catch(function () {
       /* فشل الشبكة: نسيب حالة الانتظار بدل undefined */
