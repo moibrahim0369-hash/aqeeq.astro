@@ -129,6 +129,8 @@
     if (on) fillToday(); else todayTries = 0;
     today.classList.toggle('is-on', on);
     today.setAttribute('aria-hidden', on ? 'false' : 'true');
+    /* قواعد CSS تانية بتخفّي الشيت بـdisplay:none حتى مع .is-on، فبنفرض العرض inline */
+    if (on) today.style.setProperty('display', 'block', 'important'); else today.style.removeProperty('display');
   }
 
   function go(h) {
