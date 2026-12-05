@@ -87,8 +87,7 @@
     var h = hero.querySelector('h3');
     if (!h || h.textContent.indexOf('القمر') < 0) return;
     var med = hero.querySelector('.swp-med');
-    if (!med || med.getAttribute('data-moon') === '1') return;
-    med.setAttribute('data-moon', '1');
+    if (!med) return;
     med.style.setProperty('width', '60px', 'important');
     med.style.setProperty('height', '60px', 'important');
     med.style.setProperty('min-width', '60px', 'important');
@@ -131,9 +130,11 @@
     });
     /* الجملة التفسيرية بره البانر دايماً */
     [].forEach.call(glass.querySelectorAll('.swp-ing'), function (el) {
-      var wrap = panel.querySelector('.swp-ingwrap');
-      if (wrap) { el.style.setProperty('display', 'none', 'important'); }
-      else { panel.insertBefore(el, glass.nextSibling); }
+      panel.insertBefore(el, glass.nextSibling);
+      el.classList.add('swp-ing-out');
+    });
+    [].forEach.call(panel.querySelectorAll('.swp-ingwrap'), function (w) {
+      if (!w.children.length) w.parentNode.removeChild(w);
     });
     [].forEach.call(panel.children, function (c) {
       if (c === glass) return;
