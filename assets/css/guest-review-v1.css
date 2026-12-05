@@ -1,0 +1,25 @@
+/* وضع المراجعة (AQ_REVIEW_OPEN): شاشات الزائر تُفتح زي المسجّل بدل شاشة الدخول.
+   1) مكتبة القراءات داخل #account تظهر للزائر في وضع المراجعة.
+   2) عنوان «ما هو …؟» في زي وي وكيجاكو يمتد على صف الشبكة كامل بدل عمود واحد.
+   3) أهداف اللمس أصغر من 36px تتظبط على 36px بدون تغيير الشكل. */
+
+/* 1) مكتبة #account للزائر في وضع المراجعة */
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) #aq-personal-observatory-hub,
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-recovery:not([hidden])) #aq-personal-observatory-hub {
+  display: grid !important;
+}
+
+/* 2) عنوان محاور زي وي / كيجاكو يمتد على الصف كامل */
+html body #ziwei.mxp .mxp-axes > h4,
+html body #kigaku.mxp .mxp-axes > h4 {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* 3) أهداف اللمس 36px على الأقل */
+html body .aqh-join { min-height: 36px; min-width: 36px; }
+html body #aq-lang-toggle,
+html body .aq-lang-switch { min-height: 36px; min-width: 36px; }
+html body .aqh-menu .sheet-x,
+html body .aqh-menu [data-aqh-close],
+html body .aqn-sheet [data-aqn-close] { min-height: 36px; min-width: 36px; display: inline-flex; align-items: center; justify-content: center; }

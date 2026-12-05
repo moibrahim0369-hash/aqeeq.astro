@@ -52,7 +52,20 @@
     /* الزر موجود في الـHTML من أول لحظة (لا يُعاد بناؤه) حتى لا يتبدّل الشريط عند التحميل */
     var it = old;
     if (!it) { it = item('aq-you-item', '#', 'أنت', ICON_YOU, 'button'); it.id = 'aq-you-item'; it.setAttribute('data-nav', 'you'); bar.insertBefore(it, disc); }
-    if (!it._aqBound) { it._aqBound = 1; it.addEventListener('click', openYou); }
+    if (!it._aqBound) {
+      it._aqBound = 1;
+      /* وضع المراجعة: الزائر يفتح صفحة «أنت» زي المسجّل بدل شاشة «مساحتك أنت».
+         الصفحة نفسها بتعرض حالة فاضية واضحة لو مفيش تاريخ ميلاد. */
+      it.addEventListener('click', function (e) {
+        if (window.AQ_REVIEW_OPEN === true && !(window.AqSession && window.AqSession.user)) {
+          e.preventDefault();
+          closeYou();
+          if (location.hash !== '#for-you') location.hash = '#for-you'; else window.dispatchEvent(new HashChangeEvent('hashchange'));
+          return;
+        }
+        openYou();
+      });
+    }
   }
   var fy = document.querySelector('#aqn-sheet .aqn-grid a[href="#for-you"]'); if (fy) fy.remove();
 
