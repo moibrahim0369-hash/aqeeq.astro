@@ -85,27 +85,13 @@
     if (ring && ring.parentNode !== glass) glass.appendChild(ring);
     /* النص التفسيري كله تحت البنر: محتوى الطية يخرج من البنر */
     /* explanatory text must sit below the banner, never inside it */
-    ['trm-lead','trm-tl','trm-tz','trm-full','swp-read','swp-ing','swp-full'].forEach(function (cls) {
+    ['trm-lead','trm-tl','trm-tz','trm-full','swp-read','swp-ingwrap','swp-full'].forEach(function (cls) {
       [].forEach.call(panel.querySelectorAll('.' + cls), function (el) {
         if (!glass.contains(el)) return;
         panel.insertBefore(el, glass.nextSibling);
       });
     });
-    /* الجملة التفسيرية تفضل تحت البانر دايماً: نخفي الأصل ونحط نسخة تحته */
-    var ingEls = [].slice.call(panel.querySelectorAll('.swp-ing')).filter(function (el) { return !el.classList.contains('swp-ing-out'); });
-    var outCopy = panel.querySelector('.swp-ing.swp-ing-out');
-    if (ingEls.length) {
-      if (!outCopy) {
-        outCopy = ingEls[0].cloneNode(true);
-        outCopy.classList.add('swp-ing-out');
-        outCopy.removeAttribute('style');
-      }
-      if (outCopy.innerHTML !== ingEls[0].innerHTML) outCopy.innerHTML = ingEls[0].innerHTML;
-      if (outCopy.parentNode !== panel) panel.insertBefore(outCopy, glass.nextSibling);
-      ingEls.forEach(function (el) { el.style.setProperty('display', 'none', 'important'); });
-    } else if (outCopy) {
-      outCopy.parentNode.removeChild(outCopy);
-    }
+    /* الجملة التفسيرية بقت في .swp-ingwrap بره البانر من المصدر */
     [].forEach.call(panel.children, function (c) {
       if (c === glass) return;
       if (c.classList && (c.classList.contains('swp-fold') || c.classList.contains('trm'))) {
