@@ -80,7 +80,7 @@
     return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">'
       + '<defs><radialGradient id="aqm-lit" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#fbf6ea"/><stop offset="100%" stop-color="#ddd2bb"/></radialGradient></defs>'
       + '<circle cx="50" cy="50" r="48" fill="#2a2333"/>'
-      + '<path d="' + d + '" fill="url(#aqm-lit)"/>'
+      + '<path d="' + d + '" fill="#f4ecd8"/>'
       + '<circle cx="50" cy="50" r="48" fill="none" stroke="rgba(20,17,15,.18)" stroke-width="1"/></svg>';
   }
   function paintMoon(hero) {
