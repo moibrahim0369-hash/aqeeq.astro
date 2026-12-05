@@ -99,7 +99,8 @@
 
   /* بيربط نفسه بنتيجة الخريطة كل مرة تتحسب */
   function hook() {
-    if (!window.AqVedic || !window.AqVedic.render || window.AqVedic.render.__vp) return;
+    if (!window.AqVedic || !window.AqVedic.render) return false;
+    if (window.AqVedic.render.__vp) return true;
     var orig = window.AqVedic.render;
     var wrapped = function (result, ch, natal, helpers) {
       var r = orig.apply(this, arguments);
@@ -108,7 +109,12 @@
     };
     wrapped.__vp = true;
     window.AqVedic.render = wrapped;
+    return true;
   }
   window.AqVedicPairsInChart = { attach: attach, matches: matches, hook: hook };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+  function boot() {
+    if (hook()) return;
+    var n = 0, t = setInterval(function () { if (hook() || ++n > 60) clearInterval(t); }, 250);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
