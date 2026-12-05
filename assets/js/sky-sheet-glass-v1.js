@@ -89,6 +89,12 @@
     var med = hero.querySelector('.swp-med');
     if (!med || med.getAttribute('data-moon') === '1') return;
     med.setAttribute('data-moon', '1');
+    med.style.setProperty('width', '60px', 'important');
+    med.style.setProperty('height', '60px', 'important');
+    med.style.setProperty('min-width', '60px', 'important');
+    med.style.setProperty('display', 'flex', 'important');
+    med.style.setProperty('align-items', 'center', 'important');
+    med.style.setProperty('justify-content', 'center', 'important');
     med.style.setProperty('padding', '0', 'important');
     med.style.setProperty('background', 'transparent', 'important');
     med.style.setProperty('border', '0', 'important');
@@ -123,7 +129,12 @@
         panel.insertBefore(el, glass.nextSibling);
       });
     });
-    /* الجملة التفسيرية بقت في .swp-ingwrap بره البانر من المصدر */
+    /* الجملة التفسيرية بره البانر دايماً */
+    [].forEach.call(glass.querySelectorAll('.swp-ing'), function (el) {
+      var wrap = panel.querySelector('.swp-ingwrap');
+      if (wrap) { el.style.setProperty('display', 'none', 'important'); }
+      else { panel.insertBefore(el, glass.nextSibling); }
+    });
     [].forEach.call(panel.children, function (c) {
       if (c === glass) return;
       if (c.classList && (c.classList.contains('swp-fold') || c.classList.contains('trm'))) {
