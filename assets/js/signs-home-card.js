@@ -19,7 +19,7 @@
       '<span class="dfx-mid"><strong>مقالات الأبراج</strong><span class="dfx-lead">صفات وأساطير وأساسيات كل برج من الحمل للحوت</span></span>' +
       '<span class="dfx-more">شوف كل المقالات<i aria-hidden="true">←</i></span>';
     var first = trk.querySelector('.dfx-card');
-    if (first && first.parentNode === trk) trk.insertBefore(a, first.nextSibling); else trk.appendChild(a);
+    if (first && first.parentNode === trk) trk.insertBefore(a, first); else trk.appendChild(a);
     return true;
   }
   var n = 0, iv = setInterval(function () {
