@@ -20,6 +20,24 @@
 
   var cache = {}, served = {}, signedIn = false, ctaShown = false;
 
+  /* طابور طلبات: الصفحة بتفتح عشرات الطلبات ورا بعض، والسيرفر بيرد 429.
+     بنعدّي اتنين في المرة، ولو جالنا 429 بنستنى شوية ونعيد المحاولة مرة واحدة بس. */
+  var q = [], running = 0, MAXREQ = 2;
+  function pump() {
+    while (running < MAXREQ && q.length) {
+      var job = q.shift(); running++;
+      Promise.resolve().then(job.fn).then(job.resolve, job.reject).then(function () { running--; pump(); });
+    }
+  }
+  function enqueue(fn) { return new Promise(function (resolve, reject) { q.push({ fn: fn, resolve: resolve, reject: reject }); pump(); }); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function req(url, opts, tries) {
+    return enqueue(function () { return (_fetch || window.fetch)(url, opts); }).then(function (r) {
+      if (r && r.status === 429 && (tries || 0) < 1) return wait(900).then(function () { return req(url, opts, 1); });
+      return r;
+    });
+  }
+
   /* أي تغيير في حالة الدخول/الخروج بيلغي الكاش: مفيش رد زائر يفضل مخزّن لمستخدم داخل ولا العكس */
   function watchAuth() {
     var sb = window.aqeeqSupabase;
@@ -100,7 +118,7 @@
   }
 
   function hookFor(path) {
-    return fetch(FN_ASTRO, {
+    return req(FN_ASTRO, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: KEY },
       body: JSON.stringify({ paths: [path] })
@@ -117,7 +135,7 @@
   function fullFor(path, ses, birth) {
     var h = { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + ses.access_token };
     if (COMPAT.test(path)) {
-      return fetch(FN_COMPAT, { method: 'POST', headers: h, body: JSON.stringify({ path: path }) })
+      return req(FN_COMPAT, { method: 'POST', headers: h, body: JSON.stringify({ path: path }) })
         .then(function (r) {
           if (!r.ok) return r.json().catch(function () { return {}; }).then(function (e) { return fail(r.status, e && e.error); });
           return r.json();
@@ -126,7 +144,7 @@
     }
     var body = { paths: [path] };
     if (birth) body.birth = birth;
-    return fetch(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
+    return req(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
       .then(function (r) {
         if (!r.ok) {
           return r.json().catch(function () { return {}; }).then(function (e) {
@@ -162,7 +180,8 @@
         if (payload && !payload.__fail) { hideShort(); return json(payload); }
         var f = (payload && payload.__fail) || { status: 0, code: 'network' };
         return hookFor(path).then(function (h) {
-          noteError(f);                             /* الرسالة بتظهر، مفيش سقوط صامت */
+          /* سقف الطلبات مش خطأ للمستخدم: نعرض القراءة المختصرة بهدوء بدل «الخدمة مشغولة» */
+          if (f.status === 429) noteShort(); else noteError(f);
           if (h === null) return null;
           return json(h);
         });
