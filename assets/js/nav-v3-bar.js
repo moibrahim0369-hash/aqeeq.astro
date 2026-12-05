@@ -99,12 +99,18 @@
   var todayTries = 0;
   function fillToday() {
     if (!today || today.getAttribute('data-filled') === '1') return;
-    /* الزائر عنده بوابة دخول من gate-v1 بتملأ الشاشة، فمش بنحط كارت ورا البوابة. */
-    if (!(window.AqSession && window.AqSession.user)) return;
+    /* الزائر عنده بوابة دخول من gate-v1 بتملأ الشاشة، فمش بنحط كارت ورا البوابة.
+       في وضع المراجعة مفيش بوابة، فبنكمّل: كارت اليوم لو موجود، وإلا دعوة تاريخ ميلاد. */
+    if (!(window.AqSession && window.AqSession.user) && !window.AQ_REVIEW_OPEN) return;
     var src = document.querySelector('.dfx-card.dfx-daily') || document.getElementById('fc-now');
     if (!src) {
       /* الكارت في الرئيسية بيتحمّل بعد الشريط، فبنحاول كام مرة بدل ما نسيب البلاسهولدر */
       if (todayTries++ < 12) setTimeout(function () { if (today.classList.contains('is-on')) fillToday(); }, 400);
+      else if (window.AQ_REVIEW_OPEN) {
+        /* مفيش كارت متاح للزائر: بنطلب تاريخ الميلاد بدل بلاسهولدر فاضي */
+        today.innerHTML = '<div class="n3-empty"><div><b>يومك</b><p>نافذتك اليومية بتتكتب من تاريخ ميلادك.</p><p><a class="btn" href="#chart">أدخل تاريخ ميلادك</a></p></div></div>';
+        today.setAttribute('data-filled', '1');
+      }
       return;
     }
     var wrap = document.createElement('div');

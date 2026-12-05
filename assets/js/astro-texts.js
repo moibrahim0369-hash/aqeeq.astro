@@ -320,19 +320,20 @@
     place('ov', host, box);
     loadOverlay().then(function (res) {
       if (res && res.locked) {
-        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.</p>');
+        /* وضع المراجعة: مفيش أي دعوة تسجيل دخول على شاشة محتوى */
+        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">' + (window.AQ_REVIEW_OPEN ? 'نصوص طبقة البيوت مش جاهزة دلوقتي، جرّب تحديث الصفحة بعد لحظات.' : 'نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.') + '</p>');
         return;
       }
       var list = Array.isArray(res) ? res : null;
       /* نسخة الـhook (زائر) بترجع بدون status: دي دعوة دخول مش نص كامل */
       if (list && list.length && !list.some(function (x) { return x && x.status; })) {
-        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.</p>');
+        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">' + (window.AQ_REVIEW_OPEN ? 'نصوص طبقة البيوت مش جاهزة دلوقتي، جرّب تحديث الصفحة بعد لحظات.' : 'نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.') + '</p>');
         return;
       }
       if (!list || !list.length) {
         /* سقف الطلبات أو انقطاع: مفيش رسالة خطأ في وش المستخدم */
         var signed = !!(window.AqSession && window.AqSession.user);
-        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">' + (signed ? 'نصوص طبقة البيوت مش جاهزة دلوقتي، جرّب تحديث الصفحة بعد لحظات.' : 'نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.') + '</p>');
+        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">' + ((signed || window.AQ_REVIEW_OPEN) ? 'نصوص طبقة البيوت مش جاهزة دلوقتي، جرّب تحديث الصفحة بعد لحظات.' : 'نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.') + '</p>');
         return;
       }
       var byId = {};

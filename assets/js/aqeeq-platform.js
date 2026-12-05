@@ -1206,7 +1206,8 @@
     function openLibraryRoute() {
       if (LIB_ROUTES.indexOf(location.hash) === -1) return;
       /* المسجّل: مكتبته جوه «أنت» → تبويب الحفظ. الزائر: لوحة المكتبة في شاشة الحساب. */
-      const signedIn = !!(window.AqSession && window.AqSession.user);
+      /* وضع المراجعة: الزائر يشوف المكتبة زي المسجّل، مش شاشة دخول */
+      const signedIn = !!(window.AqSession && window.AqSession.user) || !!window.AQ_REVIEW_OPEN;
       if (signedIn) {
         keepRoute(location.hash || '#library', '#for-you');
         setTimeout(() => {

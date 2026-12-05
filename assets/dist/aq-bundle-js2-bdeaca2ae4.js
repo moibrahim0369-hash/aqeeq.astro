@@ -2879,7 +2879,13 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     function welcome(note) {
       const logged = !!(window.AqSession && window.AqSession.user);
       if (!logged) {
-        /* الزائر: كارت واحد قصير يشرح إن النافذة شخصية ومحتاجة تسجيل دخول */
+        /* وضع المراجعة: مفيش دعوة تسجيل دخول على شاشة محتوى. */
+        if (window.AQ_REVIEW_OPEN) {
+          host.innerHTML = `<div class="fy-welcome fy-guest"><span class="fy-ic" aria-hidden="true">${gl("☽")}</span><h3>نافذتك اليومية</h3>
+            <p>صفحة تُكتب لك وحدك كل يوم من خريطة ميلادك: رسالة اليوم، وتذكير بطبيعتك، وأهم ما تمر به الآن.</p>
+            <div class="fy-actions"><a class="btn" href="#chart">أدخل تاريخ ميلادك</a></div></div>`;
+          return;
+        }
         host.innerHTML = `<div class="fy-welcome fy-guest"><span class="fy-ic" aria-hidden="true">${gl("☽")}</span><h3>ما هي نافذتك اليومية؟</h3>
           <p>صفحة تُكتب لك وحدك كل يوم من خريطة ميلادك: رسالة اليوم، وتذكير بطبيعتك، وأهم ما تمر به الآن.</p>
           <div class="fy-actions"><a class="btn" href="#account">تسجيل الدخول</a></div></div>`;
@@ -2891,8 +2897,11 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     }
     function render() {
       if (host.dataset.renderer === "you-page" && window.AqSession && window.AqSession.user) return;
-      /* الزائر: الكارت القصير بس، مهما كان في بيانات محفوظة على الجهاز */
-      if (!(window.AqSession && window.AqSession.user)) { welcome(); return; }
+      if (!(window.AqSession && window.AqSession.user)) {
+        let saved = null;
+        if (window.AQ_REVIEW_OPEN) { try { saved = window.AqeeqChartContext && window.AqeeqChartContext.getOrPrefill(); } catch (e) { } }
+        if (!saved) { welcome(); return; }
+      }
       let nat = null;
       try { nat = window.AqeeqChartContext && window.AqeeqChartContext.getOrPrefill(); } catch (e) { }
       if (!nat) { welcome(); return; }
