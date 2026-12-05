@@ -1,0 +1,651 @@
+[
+ {
+  "name": "firehand",
+  "source": "image-36c3bb57.jpg",
+  "card": [
+   929,
+   929
+  ],
+  "hd": [
+   1068,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "firedancers",
+  "source": "image-5f87e60d.jpg",
+  "card": [
+   638,
+   930
+  ],
+  "hd": [
+   733,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "redbull",
+  "source": "image-bea494a7.jpg",
+  "card": [
+   744,
+   930
+  ],
+  "hd": [
+   855,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "burgundymist",
+  "source": "image-4fcbbce4.jpg",
+  "card": [
+   523,
+   930
+  ],
+  "hd": [
+   601,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "redcomet",
+  "source": "image-44a3fd23.jpg",
+  "card": [
+   666,
+   930
+  ],
+  "hd": [
+   765,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "flowersilhouette",
+  "source": "image-f8aa01a6.jpg",
+  "card": [
+   744,
+   930
+  ],
+  "hd": [
+   855,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "harbordusk",
+  "source": "image-a87bbffd.jpg",
+  "card": [
+   615,
+   930
+  ],
+  "hd": [
+   707,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "warmblur",
+  "source": "image-c048ea33.jpg",
+  "card": [
+   929,
+   454
+  ],
+  "hd": [
+   1068,
+   522
+  ],
+  "crop": null,
+  "note": "cropped above the nav overlay"
+ },
+ {
+  "name": "backcream",
+  "source": "image-5475844d.jpg",
+  "card": [
+   744,
+   930
+  ],
+  "hd": [
+   855,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "handmoon",
+  "source": "image-feb0d719.jpg",
+  "card": [
+   621,
+   930
+  ],
+  "hd": [
+   714,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "emberface",
+  "source": "image-38d23dc6.jpg",
+  "card": [
+   620,
+   930
+  ],
+  "hd": [
+   713,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "greenstems",
+  "source": "image-a24e42d1.jpg",
+  "card": [
+   744,
+   930
+  ],
+  "hd": [
+   855,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "pinkflower",
+  "source": "image-6b2df67c.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "redhorizon",
+  "source": "image-25a82ef3.jpg",
+  "card": [
+   616,
+   930
+  ],
+  "hd": [
+   708,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "floraltext",
+  "source": "image-ad26a990.jpg",
+  "card": [
+   929,
+   796
+  ],
+  "hd": [
+   1068,
+   915
+  ],
+  "crop": [
+   0,
+   660,
+   736,
+   1290
+  ],
+  "note": "cropped below the coming-soon caption"
+ },
+ {
+  "name": "yellowbloom",
+  "source": "image-05e99f2b.jpg",
+  "card": [
+   591,
+   930
+  ],
+  "hd": [
+   679,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "orangepoppies",
+  "source": "image-052f3e65.jpg",
+  "card": [
+   419,
+   930
+  ],
+  "hd": [
+   481,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "blurredlips",
+  "source": "image-19d6d36b.jpg",
+  "card": [
+   620,
+   930
+  ],
+  "hd": [
+   713,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "amberbokeh",
+  "source": "image-f8ebe3a7.jpg",
+  "card": [
+   620,
+   930
+  ],
+  "hd": [
+   713,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "creamsilk",
+  "source": "image-0384987a.jpg",
+  "card": [
+   523,
+   930
+  ],
+  "hd": [
+   601,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "dewdrop",
+  "source": "image-079f7ca0.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "woodgrain",
+  "source": "image-0df692ca.jpg",
+  "card": [
+   620,
+   930
+  ],
+  "hd": [
+   713,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "darkleaf",
+  "source": "image-14a0ecd6.jpg",
+  "card": [
+   694,
+   930
+  ],
+  "hd": [
+   798,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "tealsilk",
+  "source": "image-26f524db.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "amberdune",
+  "source": "image-315d8a71.jpg",
+  "card": [
+   664,
+   930
+  ],
+  "hd": [
+   763,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "dryleaf",
+  "source": "image-37934ab8.jpg",
+  "card": [
+   521,
+   929
+  ],
+  "hd": [
+   599,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "olivebranch",
+  "source": "image-42d946a9.jpg",
+  "card": [
+   522,
+   930
+  ],
+  "hd": [
+   600,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "orangesatin",
+  "source": "image-48003aaf.jpg",
+  "card": [
+   465,
+   930
+  ],
+  "hd": [
+   534,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "smokeember",
+  "source": "image-48e14058.jpg",
+  "card": [
+   620,
+   930
+  ],
+  "hd": [
+   713,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "pinkangel",
+  "source": "image-4bd29c7f.jpg",
+  "card": [
+   523,
+   930
+  ],
+  "hd": [
+   601,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "sageswirl",
+  "source": "image-4ed1f74d.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "whitedrape",
+  "source": "image-515fc6dd.jpg",
+  "card": [
+   548,
+   930
+  ],
+  "hd": [
+   630,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "moonhands",
+  "source": "image-6b7b323c.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "mosstexture",
+  "source": "image-764706bc.jpg",
+  "card": [
+   464,
+   929
+  ],
+  "hd": [
+   533,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "waterrings",
+  "source": "image-816e6a3e.jpg",
+  "card": [
+   746,
+   930
+  ],
+  "hd": [
+   857,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "flamehands",
+  "source": "image-82cb796a.jpg",
+  "card": [
+   620,
+   930
+  ],
+  "hd": [
+   713,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "sunhaze",
+  "source": "image-8a5eeffb.jpg",
+  "card": [
+   464,
+   929
+  ],
+  "hd": [
+   533,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "goldrays",
+  "source": "image-9a5c29e9.jpg",
+  "card": [
+   520,
+   930
+  ],
+  "hd": [
+   598,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "palmfrond",
+  "source": "image-a5583636.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "goldgrass",
+  "source": "image-af436302.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "roseblur",
+  "source": "image-be181095.jpg",
+  "card": [
+   523,
+   930
+  ],
+  "hd": [
+   601,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "pinksmoke",
+  "source": "image-db778080.jpg",
+  "card": [
+   681,
+   930
+  ],
+  "hd": [
+   783,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "goldfold",
+  "source": "image-dd3ba67d.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "redcream",
+  "source": "image-e20fe60b.jpg",
+  "card": [
+   639,
+   930
+  ],
+  "hd": [
+   734,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "emberglow",
+  "source": "image-f1e3aefc.jpg",
+  "card": [
+   523,
+   930
+  ],
+  "hd": [
+   601,
+   1069
+  ],
+  "crop": null,
+  "note": ""
+ },
+ {
+  "name": "goldcoins",
+  "source": "image-faeba256.jpg",
+  "card": [
+   523,
+   929
+  ],
+  "hd": [
+   601,
+   1068
+  ],
+  "crop": null,
+  "note": ""
+ }
+]

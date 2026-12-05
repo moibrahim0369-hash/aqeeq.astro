@@ -1,0 +1,11 @@
+/* Local annual prices. Geography suggests a market; visitors can always change it. */
+(function(){'use strict';
+ var market='EG',manual=false,country=null,located=false;
+ var PRICES={EG:{amount:399,minor:39900,currency:'EGP',label:'399 ج.م',product:'year2027_egp_399',title:'مصر'},SA:{amount:19,minor:1900,currency:'USD',label:'19 $',product:'year2027_usd_19',title:'السعودية'},AE:{amount:19,minor:1900,currency:'USD',label:'19 $',product:'year2027_usd_19',title:'الإمارات'},KW:{amount:19,minor:1900,currency:'USD',label:'19 $',product:'year2027_usd_19',title:'الكويت'},QA:{amount:19,minor:1900,currency:'USD',label:'19 $',product:'year2027_usd_19',title:'قطر'},BH:{amount:19,minor:1900,currency:'USD',label:'19 $',product:'year2027_usd_19',title:'البحرين'},OM:{amount:19,minor:1900,currency:'USD',label:'19 $',product:'year2027_usd_19',title:'عمان'},INT:{amount:19,minor:1900,currency:'USD',label:'19 $',product:'year2027_usd_19',title:'أمريكا وأوروبا / دول أخرى'}};
+ function price(){return PRICES[market];}
+ function setMarket(m,auto){market=PRICES[m]?m:'EG';if(!auto){manual=true;located=true;}try{localStorage.setItem('aq-year2027-market',market);if(!auto)localStorage.setItem('aq-year2027-market-manual','1');}catch(_){}window.dispatchEvent(new CustomEvent('aq-year2027-market'));}
+ function applyCountry(c){if(!/^[A-Z]{2}$/.test(c))return;country=c;located=true;if(!manual)setMarket(PRICES[c]?c:'INT',true);}
+ async function locate(){if(manual)return;try{var r=await fetch('https://api.country.is/',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(3500)});if(r.ok){var d=await r.json();applyCountry(d.country);}}catch(_){} }
+ async function begin(input){if(!located)await locating;try{localStorage.setItem('aq-year2027-last',JSON.stringify(input));sessionStorage.setItem('aq-year2027-checkout',JSON.stringify({input:input,market:located?market:null,created:Date.now()}));sessionStorage.setItem('aq-pay-product',price().product);}catch(_){}location.hash='#pay';window.dispatchEvent(new Event('aq-year2027-checkout'));}
+ window.AqYear2027Offer={price,setMarket,market:()=>market,begin,product:()=>price().product,applyCountry,country:()=>country,isManual:()=>manual,isLocated:()=>located,retryLocate:locate,ready:()=>locating,prices:PRICES};var locating=locate();
+})();

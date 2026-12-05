@@ -1,0 +1,65 @@
+/* بطاقة الشخص الموحدة + إخفاء شريط رجوع/الرئيسية عند ظهورها */
+html body .aq-pcard{position:relative;overflow:hidden;text-align:center;border-radius:22px;padding:20px 16px 16px;margin:6px 0 14px;background:radial-gradient(70% 90% at 100% 0%,rgba(200,161,90,.20),transparent 62%),linear-gradient(160deg,#6A2038,#4A1224 62%,#3A0E1C);border:1.4px solid #C8A15A;box-shadow:0 14px 30px rgba(74,18,36,.28)}
+html body .aq-pc-k{display:block;color:#E0C58A;font:600 .82rem 'Cairo',sans-serif;letter-spacing:.03em}
+html body .aq-pcard h2{color:#FFF3D6;-webkit-text-fill-color:#FFF3D6;font:700 1.5rem/1.4 'Amiri','Cairo',serif;margin:6px 0 12px;text-align:center}
+html body .aq-pc-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+html body .aq-pc-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,243,214,.10);border:1px solid rgba(224,197,138,.45);color:#FFF3D6;border-radius:999px;padding:6px 12px;font:600 .78rem 'Cairo',sans-serif}
+html body .aq-pc-pill svg,html body .aq-pc-btn svg{width:15px;height:15px;color:#E9CE8E;flex:none}
+html body .aq-pc-act{display:flex;justify-content:center;gap:8px}
+html body .aq-pc-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font:600 .82rem 'Cairo',sans-serif;background:rgba(255,243,214,.10);border:1px solid rgba(224,197,138,.45);color:#FFF3D6;cursor:pointer}
+/* إخفاء شريط رجوع/الرئيسية */
+html body section.aq-has-pcard .aq-section-topbar,html body section.aq-has-pcard .aq-ctxbar,html body section.aq-has-pcard .aq-nav-actions,html body section.aq-has-pcard .eam-backbar,
+html body section:has(.aqm-header) .aq-section-topbar,html body section:has(.aqm-header) .aq-ctxbar,html body section:has(.aqm-header) .aq-nav-actions,
+html body section:has(.lpr-head) .aq-section-topbar,html body section:has(.lpr-head) .aq-ctxbar,html body section:has(.lpr-head) .aq-nav-actions,
+html body section:has(.mxc-head) .aq-section-topbar,html body section:has(.mxc-head) .aq-ctxbar,html body section:has(.mxc-head) .aq-nav-actions{display:none!important}
+/* لا تكرار لبيانات الميلاد داخل نتيجة الخريطة */
+html body #chart.aq-has-pcard .nd-chips,html body #chart.aq-has-pcard .nd-title{display:none!important}
+
+html body section.aq-has-pcard:not(#_a):not(#_b):not(#_c):not(#_d) .aq-section-topbar,html body section:has(.aqm-header):not(#_a):not(#_b):not(#_c):not(#_d) .aq-section-topbar,html body section:has(.lpr-head):not(#_a):not(#_b):not(#_c):not(#_d) .aq-section-topbar,html body section:has(.mxc-head):not(#_a):not(#_b):not(#_c):not(#_d) .aq-section-topbar{display:none!important}
+
+/* ===== نسخة مصغّرة موحّدة لكل بطاقات الخرائط (ما عدا الكارما و2027 والساجو) ===== */
+html body .aq-pcard:not(#_a):not(#_b){padding:10px 12px 10px;margin:4px 0 10px;border-radius:16px}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-k{font-size:.7rem}
+html body .aq-pcard:not(#_a):not(#_b) h2{font-size:1.1rem;margin:2px 0 7px}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-pills{gap:5px;margin-bottom:8px}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-pill{padding:3px 9px;font-size:.68rem;gap:4px}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-pill svg,html body .aq-pcard:not(#_a):not(#_b) .aq-pc-btn svg{width:12px;height:12px}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-btn{padding:5px 11px;font-size:.72rem}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-header,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-head{padding:10px 12px 10px!important;margin-bottom:10px!important;border-radius:16px!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-kicker,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-kicker{font-size:.7rem!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-header h2{font-size:1.1rem!important;margin:2px 0 7px!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-meta-info{gap:5px;margin-bottom:8px}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-meta-pill{padding:3px 9px;font-size:.68rem}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-actions,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-tools{gap:5px}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-actions .aqm-btn,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-tools button{padding:5px 10px!important;font-size:.72rem!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-p{padding:4px 9px!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-p b{font-size:.78rem!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-p small{font-size:.62rem!important}
+html.lpr-on body #lpresult>.chart-summary-card.lpr-head:not(#_a):not(#_b){padding:10px 12px 8px!important;margin:0 0 10px!important;border-radius:16px!important}
+html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-n{transform:scale(.62);transform-origin:center;margin:-14px 0!important}
+html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-t{font-size:1.05rem!important}
+html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-k,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-cap{font-size:.7rem!important}
+html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-m span{padding:3px 9px!important;font-size:.68rem!important}
+html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-tools{gap:5px!important}
+html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-tools button,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .btn-edit-lp{padding:5px 10px!important;font-size:.72rem!important}
+html body .aq-pcard:not(#_a):not(#_b){background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(252,247,238,.62))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(200,161,90,.7)!important;box-shadow:0 8px 22px rgba(106,32,56,.10)!important}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-k{color:#A07A2E}
+html body .aq-pcard:not(#_a):not(#_b) h2{color:#6A2038!important;-webkit-text-fill-color:#6A2038!important}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-pill{background:rgba(255,255,255,.6);border:1px solid rgba(200,161,90,.45);color:#4A1224}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-pill svg{color:#A07A2E}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-btn{background:#6A2038;border-color:#6A2038;color:#FFF3D6}
+html body .aq-pcard:not(#_a):not(#_b) .aq-pc-btn svg{color:#E9CE8E}
+
+/* ===== كروت زجاجية كريمية لباقي الصفحات (مصفوفة/توافق/طفل/مسار) ===== */
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-header,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-head,html.lpr-on body #lpresult>.chart-summary-card.lpr-head:not(#_a):not(#_b){background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(252,247,238,.62))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(200,161,90,.7)!important;box-shadow:0 8px 22px rgba(106,32,56,.10)!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-kicker,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-kicker,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-k,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-cap{color:#A07A2E!important;-webkit-text-fill-color:#A07A2E!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-header h2,html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-header #aqm-report-title,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-t{color:#6A2038!important;-webkit-text-fill-color:#6A2038!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-meta-pill,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-p,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-m span{background:rgba(255,255,255,.6)!important;border:1px solid rgba(200,161,90,.45)!important;color:#4A1224!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-p b{color:#4A1224!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-p small{color:#A07A2E!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-join{color:#A07A2E!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-actions .aqm-btn,html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-tools button,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-tools button{background:rgba(255,255,255,.6)!important;border:1px solid rgba(200,161,90,.55)!important;color:#6A2038!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) .aqm-actions .aqm-btn-primary{background:#6A2038!important;border-color:#6A2038!important;color:#FFF3D6!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-tools button svg,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-tools button svg{color:#A07A2E!important;stroke:#A07A2E!important}
+html body :is(#matrix-compat,#matrix-child):not(#_a):not(#_b) .mxc-tools button.is-saved,html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-tools button.is-saved{background:#6A2038!important;color:#FFF3D6!important;border-color:#6A2038!important}
+html.lpr-on body #lpresult .lpr-head:not(#_a):not(#_b) .lph-tools button.is-saved svg{color:#E9CE8E!important;stroke:#E9CE8E!important}

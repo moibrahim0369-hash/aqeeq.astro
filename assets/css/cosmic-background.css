@@ -1,0 +1,150 @@
+/* ============================================================
+   عقيق أسترو — البيئة الكونية العاجية الحية وعجلة الأبراج متعددة الطبقات
+   Ivory Celestial Editorial Living Environment & Multi-Layer Wheel
+   ============================================================ */
+
+#cosmos-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+#sky-tint {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: background 1.4s ease;
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 18%, rgba(197, 164, 109, 0.10), transparent 70%),
+    radial-gradient(ellipse 55% 48% at 82% 82%, rgba(107, 38, 61, 0.045), transparent 72%);
+}
+
+main, header.top, footer.foot, nav.bnav, .sec {
+  position: relative;
+  z-index: 1;
+}
+
+/* بطاقات ولوحة كوكبات الأبراج الاثني عشر بالهوية العاجية */
+#signs .picker button,
+#signs .arch {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(197, 164, 109, 0.42) !important;
+  box-shadow: 0 12px 32px rgba(45, 37, 34, 0.05) !important;
+  color: #2D2522 !important;
+}
+
+#signs .picker button:hover,
+#signs .picker button.active {
+  border-color: #6B263D !important;
+  background: #FAF6EE !important;
+}
+
+/* بطاقة الكوكبة الحية داخل كل برج */
+.sign-constellation-stage {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 20px 18px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(197, 164, 109, 0.44);
+  background:
+    radial-gradient(ellipse 80% 65% at 50% 35%, rgba(197, 164, 109, 0.14), rgba(245, 240, 230, 0.96) 72%),
+    linear-gradient(180deg, #FFFFFF, #F5F0E6);
+  box-shadow:
+    0 12px 30px rgba(45, 37, 34, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  text-align: center;
+}
+
+.sign-constellation-stage svg {
+  width: min(290px, 78vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 16px rgba(107, 38, 61, 0.08));
+}
+
+.sign-constellation-stage .const-line {
+  stroke: rgba(197, 164, 109, 0.85);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: constDraw 1.6s cubic-bezier(.22, .9, .3, 1) forwards;
+}
+
+.sign-constellation-stage .const-star {
+  fill: #6B263D;
+  transform-origin: center;
+  animation: constPulse 3.6s ease-in-out infinite alternate;
+}
+
+.sign-constellation-stage .const-halo {
+  fill: rgba(197, 164, 109, 0.28);
+}
+
+.sign-constellation-caption {
+  margin-top: 8px;
+  font-size: .82rem;
+  color: #6B263D;
+  letter-spacing: .03em;
+  font-weight: 600;
+}
+
+@keyframes constDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes constPulse {
+  from { opacity: .72; transform: scale(.92); }
+  to   { opacity: 1;   transform: scale(1.12); }
+}
+
+/* ============================================================
+   عجلة الهيرو الفلكية الاحترافية متعددة الطبقات (Ivory & Gold)
+   ============================================================ */
+.wheel .pw-disc {
+  filter: drop-shadow(0 14px 34px rgba(107, 38, 61, 0.08));
+}
+
+.wheel .pw-sign-sector {
+  transition: fill .35s ease;
+}
+
+.wheel .pw-sign-sector:hover {
+  fill: rgba(197, 164, 109, 0.22);
+}
+
+.wheel .pw-planet {
+  cursor: pointer;
+  transition: opacity .25s ease;
+}
+
+.wheel .pw-planet:hover .pw-p-halo {
+  r: 13;
+  opacity: .55;
+}
+
+.wheel .pw-live-dot {
+  animation: pwLivePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pwLivePulse {
+  0%, 100% { opacity: .45; }
+  50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-constellation-stage .const-line,
+  .sign-constellation-stage .const-star,
+  .wheel .pw-live-dot {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

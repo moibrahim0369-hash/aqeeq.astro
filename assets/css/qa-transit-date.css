@@ -1,0 +1,8 @@
+/* QA fix 4 — transit date field reads like the Arabic heading (Arabic-Indic digits, day/month, ص/م).
+   The native input stays in place and clickable; its own value text is painted out and the
+   Arabic label sits on top. Specificity has to beat vedic-input-clarity.css (5 :not ids). */
+html body section#astro-maps .eam-dt-wrap:not(#_a){position:relative;display:block;width:100%}
+html body section#astro-maps .eam-dt-wrap>input#eam-date:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;background:transparent!important}
+html body section#astro-maps .eam-dt-wrap>input#eam-date:not(#_a)::-webkit-datetime-edit{color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body section#astro-maps .eam-dt-wrap>input#eam-date:not(#_a)::-webkit-calendar-picker-indicator{opacity:.7}
+html body section#astro-maps .eam-dt-wrap>.eam-dt-lbl:not(#_a):not(#_b){position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;pointer-events:none;font:inherit;font-size:15px;font-weight:600;color:#3E2A1E;letter-spacing:0;white-space:nowrap;overflow:hidden}

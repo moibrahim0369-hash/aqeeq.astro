@@ -1,0 +1,5 @@
+/* QA fix 7 — fixed bottom nav bar: nothing sits hidden under it */
+@media(max-width:900px){
+html body main>section.sec>.wrap:not(#_a){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+html body #chart .wrap:not(#_a),html body #astro-maps .wrap:not(#_a){padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+}

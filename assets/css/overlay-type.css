@@ -1,0 +1,54 @@
+/* نافذتا «ابدأ رحلتك» و«استثمر في ذاتك»: خط أكبر وأوضح، ألوان متنوعة داخل هوية الكريمي والذهبي والعنابي */
+/* ===== ابدأ رحلتك ===== */
+.aqj-in{max-width:560px;padding:30px 24px 80px}
+.aqj-intro{min-height:78vh}
+.aqj-eyebrow{font:700 17px/1.4 'IBM Plex Sans Arabic','Cairo',sans-serif;letter-spacing:.16em;color:#A07A2A;margin-bottom:14px}
+.aqj h2{font-family:'Amiri',serif;font-size:clamp(3rem,14.5vw,4.4rem);line-height:1.28;font-weight:700;color:#4A1224;margin:0 0 22px}
+.aqj h2 em{color:#B07D1E;font-style:normal;display:inline-block}
+.aqj-lead{font:500 21.5px/2 'IBM Plex Sans Arabic','Cairo',sans-serif;color:#3F2F34}
+.aqj-hint{font-size:16px;color:#8A5D12;font-weight:600;margin-top:34px}
+.aqj-blk{position:relative;overflow:hidden;margin:20px 0;padding:30px 26px 32px;border-radius:26px;border:1px solid rgba(198,168,124,.65)}
+.aqj-bn{display:block;font:700 64px/1 'Amiri',serif;margin-bottom:6px;opacity:.5}
+.aqj-blk h3{font:700 clamp(2rem,8.6vw,2.5rem)/1.35 'Amiri',serif;margin:0 0 14px}
+.aqj-blk p{font:500 19.5px/2.05 'IBM Plex Sans Arabic','Cairo',sans-serif;margin:0}
+.aqj-b1{background:linear-gradient(160deg,#7a2442,#4A1224);border-color:rgba(228,196,134,.55);box-shadow:0 18px 36px -14px rgba(74,18,36,.5)}
+.aqj-b1 .aqj-bn{color:#E4C486}.aqj-b1 h3{color:#F2D9A0}.aqj-b1 p{color:#F7EBDD}
+.aqj-b2{background:linear-gradient(135deg,#FFFDF8 0%,#FAF0DC 60%,#F2E1BD 100%);box-shadow:0 14px 30px -16px rgba(74,18,36,.4)}
+.aqj-b2 .aqj-bn{color:#B07D1E}.aqj-b2 h3{color:#4A1224}.aqj-b2 p{color:#43353A}
+.aqj-b3{background:#FFFDFA;border-right:6px solid #C8A15A;border-radius:10px 26px 26px 10px;box-shadow:0 12px 26px -16px rgba(74,18,36,.35)}
+.aqj-b3 .aqj-bn{color:#7A2442}.aqj-b3 h3{color:#9A6A12}.aqj-b3 p{color:#5A1A2E;font-weight:600}
+.aqj-end{padding-top:30px}
+.aqj-end .aqj-p{font:700 clamp(1.9rem,8vw,2.4rem)/1.4 'Amiri',serif;color:#4A1224;margin:0 0 22px}
+.aqj-go{font-size:20px;padding:20px 18px;border-radius:18px}
+.aqj-closebtn{font-size:17px;padding:16px 18px}
+/* ===== استثمر في ذاتك ===== */
+.aqv-in{max-width:580px;padding:0 24px 80px}
+.aqv-eyebrow{font-size:16px;font-weight:700;color:#8A5D12}
+.aqv-hero h2{font-size:clamp(3.4rem,16.5vw,5rem);line-height:1.2;color:#4A1224}
+.aqv-hero h2 em{color:#B07D1E}
+.aqv-lead{font:500 21px/2.05 'IBM Plex Sans Arabic',sans-serif;max-width:none;color:#3F2F34}
+.aqv-lead b{color:#7A2442;font-weight:700}
+.aqv-meta{font-size:16px;color:#6B4A3A;font-weight:500}
+.aqv-hint{font-size:16px;color:#8A5D12;font-weight:600}
+.aqv-sec{padding:44px 0 40px}
+.aqv-n{font:700 52px/1 'Amiri',serif;color:#C8A15A;letter-spacing:0;margin-bottom:6px}
+.aqv-t{font-size:clamp(2.1rem,9.2vw,2.7rem);line-height:1.35;margin-bottom:16px}
+.aqv-s1 .aqv-t{color:#4A1224}.aqv-s2 .aqv-t{color:#9A6A12}.aqv-s3 .aqv-t{color:#7A2442}.aqv-s4 .aqv-t{color:#4A1224}
+.aqv-p{font:500 19.5px/2.1 'IBM Plex Sans Arabic',sans-serif;color:#3F2F34}
+.aqv-p b{color:#7A2442;font-weight:700}
+.aqv-quote{font:700 clamp(1.7rem,7.2vw,2.1rem)/1.7 'Amiri',serif;color:#4A1224;border-right:5px solid #C8A15A;padding:4px 18px 4px 0;margin-top:22px}
+.aqv-cmp h3{font-size:1.5rem}
+.aqv-cmp p{font-size:16.5px;line-height:1.95}
+.aqv-list strong{font:700 22px/1.5 'Amiri',serif;color:#4A1224}
+.aqv-list span{font-size:17px;line-height:1.95;color:#43353A}
+.aqv-list .aqv-i{width:38px;height:38px;font-size:16px;background:#FFF8E8;color:#7A2442}
+.aqv-s2{background:linear-gradient(180deg,rgba(250,240,220,.6),rgba(250,240,220,0));border-radius:0}
+.aqv-steps li{padding:18px 18px;border-radius:18px}
+.aqv-steps b{width:34px;height:34px;font-size:15px}
+.aqv-steps strong{font:700 21px/1.5 'Amiri',serif;color:#7A2442}
+.aqv-steps small{font-size:16.5px;line-height:1.9;color:#43353A}
+.aqv-end h3{font-size:clamp(2.1rem,8.6vw,2.6rem);color:#F2D9A0}
+.aqv-end p{font-size:17.5px;line-height:2}
+.aqv-go{font-size:19px;min-height:60px}
+.aqv-shut{font-size:16px;padding:12px 28px}
+.aqv-note{font-size:14.5px}

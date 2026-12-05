@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>معاينة · هيكل تقرير 2027 الكامل</title>
+<link rel="stylesheet" href="../../assets/dist/aq-bundle-css1-a10817b941.css">
+<link rel="stylesheet" href="../../assets/css/y27-compact.css">
+<link rel="stylesheet" href="../../assets/css/y27-glass.css">
+<style>
+html,body{margin:0;background:#FBF7F1;color:#3a2a22;font-family:AqCairo,Cairo,system-ui,sans-serif}
+.pv{position:sticky;top:0;z-index:9;background:#fdf6e7;border-bottom:1px solid rgba(200,150,58,.35);color:#8a6a2f;font:800 11.5px AqCairo,Cairo,sans-serif;text-align:center;padding:7px 10px}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 70px}
+.note{font:600 11.5px/1.75 AqCairo,Cairo,sans-serif;color:#8a6a2f;margin:0 0 12px;text-align:center}
+.acc{background:#fff;border:1px solid #e6d8bd;border-radius:16px;margin:0 0 10px;overflow:hidden}
+.acc .row{display:flex;align-items:center;gap:10px;padding:13px 13px}
+.ic{width:34px;height:34px;border-radius:50%;background:#f3e6cd;color:#8a6a2f;display:grid;place-items:center;flex:0 0 auto}
+.ic svg{width:18px;height:18px}
+.t{font:900 14px/1.4 AqCairo,Cairo,sans-serif;color:#5b2b3c;display:flex;flex-direction:column;flex:1}
+.t small{font:600 11px/1.5 AqCairo,Cairo,sans-serif;color:#8a7a6a;margin-top:2px}
+.badge{font:800 9.5px AqCairo,Cairo,sans-serif;border-radius:9px;padding:2px 7px;white-space:nowrap}
+.badge.free{background:#e6ecdf;color:#3f5133}
+.badge.paid{background:#f3e6cd;color:#8a6a2f}
+.badge.lock{background:#f0dcd8;color:#7a3a2c}
+.body{padding:0 12px 14px;border-top:1px dashed #eee2cb}
+.body p{font:400 13px/1.9 AqCairo,Cairo,sans-serif;color:#4a3b30;margin:10px 0}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}
+.mini b{font:700 11.5px AqCairo,Cairo,sans-serif;color:#6b4a2a;background:#fff9ef;border:1px solid #e2d3b6;border-radius:10px;padding:6px 8px;text-align:center}
+.more{display:flex;justify-content:center;margin:12px 0 0}
+.btn{position:relative;overflow:hidden;border:1px solid #b98f3a;border-radius:999px;padding:10px 22px;font:900 12.5px AqCairo,Cairo,sans-serif;color:#fff;
+background:linear-gradient(180deg,#e8c877 0%,#c8a04a 46%,#a9822f 54%,#d8b866 100%);box-shadow:0 6px 16px rgba(170,130,50,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn::after{content:"";position:absolute;top:-60%;bottom:-60%;width:38%;left:-60%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.62),rgba(255,255,255,0));transform:skewX(-18deg);animation:sh 3.4s ease-in-out infinite}
+@keyframes sh{0%,62%{left:-60%}82%,100%{left:120%}}
+.page{position:fixed;inset:0;z-index:99;background:#FBF7F1;overflow-y:auto;display:none}
+.page.on{display:block}
+.page .top{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(251,247,241,.97);border-bottom:1px solid #e6d8bd}
+.page .back{border:1px solid #d8c7a4;background:#fff;color:#6b1a2c;border-radius:999px;padding:7px 12px;font:800 12px AqCairo,Cairo,sans-serif}
+.page .ttl{font:900 14px AqCairo,Cairo,sans-serif;color:#5b2b3c}
+.page .in{padding:14px;max-width:760px;margin:0 auto}
+.page .in h3{margin:0 0 8px;font:900 18px/1.5 AqCairo,Cairo,sans-serif;color:#5b2b3c}
+.page .in p{font:400 13.5px/2 AqCairo,Cairo,sans-serif;color:#4a3b30;margin:10px 0}
+.locked{background:#fff9ef;border:1px dashed #c8a04a;border-radius:12px;padding:12px;text-align:center;font:800 12px AqCairo,Cairo,sans-serif;color:#8a6a2f}
+</style></head><body>
+<div class="pv">معاينة · هيكل تقرير 2027 الكامل (عشرين جزء) — شكل بس، مفيش محتوى مدفوع</div>
+<div class="wrap">
+  <p class="note">نفس ترتيب الـPDF. كل أكورديون = ملخص + زر «تفاصيل أكثر» يفتح صفحة كاملة مستقلة بتتمرر. المدفوع بيقفل الجزء بتاعه زي ما هو.</p>
+  <div id="list"></div>
+</div>
+<div class="page" id="page"><div class="top"><button class="back" type="button" id="back">← رجوع</button><span class="ttl" id="pttl"></span></div><div class="in" id="pin"></div></div>
+<script>
+(function(){
+  var I={
+    map:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    sat:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4"/>',
+    link:'<path d="M9 15l6-6"/><path d="M7 17a4 4 0 010-6l2-2"/><path d="M17 7a4 4 0 010 6l-2 2"/>',
+    warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6"/>',
+    coin:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5"/>',
+    doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+    lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+    check:'<path d="M4 12l5 5L20 6"/>'
+  };
+  var ic=function(k){return '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg></span>'};
+  var PARTS=[
+    ['map','تفاصيل خريطتك','خريطة السنة المربعة + مربعات: أفضل الشهور، أفضل الأوقات، فترات السنة','free','جزء ٣'],
+    ['clock','الفترة التي تحكم سنتك','الداشا الكامل: كل فترة كبرى وصغرى بنصها','paid','جزء ٤'],
+    ['sat','ثقل زحل على قمرك','ساديه ساتي: المرحلة، مواعيدها، ونصها','paid','جزء ٦'],
+    ['link','علاقاتك الكارمية','راهو وكيتو: نص كل فترة ومواعيدها','paid','جزء ٦'],
+    ['warn','نقاط الحذر','المريخ وعطارد: أين تتجنب وأين تتحرك','paid','جزء ٦'],
+    ['coin','أفضل مسار للعمل والمال','المشتري والزهرة والشمس والقمر: الفرص','paid','جزء ٦'],
+    ['cal','أشهر سنتك','١٢ صفحة، شهر لكل صفحة، بجداول تواريخها','paid','أجزاء ٩–٢٠'],
+    ['doc','جدول الاقترانات','كل اقتران في السنة بتاريخه ودرجته','paid','جزء ٧'],
+    ['lock','مكتبة العبورات','بقية العبورات كاملة (مقفولة للمشتري)','lock','جزء ٧'],
+    ['check','ميثاقك لعام ٢٠٢٧','ما تلتزم به وما تتجنبه، نص كامل','paid','جزء ٥'],
+    ['doc','الملخص والطريقة','كيف حُسب التقرير + ملخص السنة','free','جزءي ١ و٢٠']
+  ];
+  var list=document.getElementById('list');
+  list.innerHTML=PARTS.map(function(p,i){
+    var badge=p[3]==='free'?'<span class="badge free">مجاني</span>':p[3]==='lock'?'<span class="badge lock">مقفول</span>':'<span class="badge paid">مدفوع</span>';
+    var extra='';
+    if(i===0){extra='<div class="body"><p>تحت الخريطة مباشرة، مربعات صغيرة من غير شرح (زي ما نزل لايف).</p><div class="mini"><b>أفضل الشهور</b><b>أفضل الأوقات</b><b>فترات السنة</b><b>أفضل الأيام (مؤجلة)</b></div></div>';}
+    if(p[0]==='cal'){extra='<div class="body"><div class="mini">'+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'].map(function(m){return '<b>'+m+'</b>'}).join('')+'</div></div>';}
+    return '<section class="acc">'+'<div class="row">'+ic(p[0])+'<span class="t">'+p[1]+'<small>'+p[2]+'</small></span>'+badge+'</div>'+extra+
+      '<div class="more"><button class="btn" type="button" data-i="'+i+'">تفاصيل أكثر ←</button></div></section>';
+  }).join('');
+  var pg=document.getElementById('page');
+  function open(i){
+    var p=PARTS[i];
+    document.getElementById('pttl').textContent=p[1];
+    var locked=p[3]==='lock';
+    document.getElementById('pin').innerHTML='<h3>'+p[1]+'</h3><p style="color:#8a6a2f;font-weight:800;font-size:11.5px">'+p[4]+'</p>'+
+      (locked?'<div class="locked">الجزء ده مقفول للمشتري فقط — نفس القفل الموجود دلوقتي.</div>':'<p>هنا النص الكامل الموجود بالفعل في التقرير، كما هو بدون أي تغيير أو اختصار، في صفحة مستقلة بتتمرر لتحت.</p>'+'<p style="height:1px;background:#eee2cb;margin:14px 0"></p>'+'<p style="color:#8a7a6a">سطر توضيحي للشكل فقط: النص الحقيقي بيبدأ من هنا ويكمل لآخر الجزء، بعناوين فرعية وفقرات، والزرار السفلي مش بيغطي حاجة لأن الصفحة بتتمرر لآخرها.</p>'.repeat(6));
+    pg.classList.add('on');pg.scrollTop=0;
+  }
+  document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
+  document.getElementById('back').onclick=function(){pg.classList.remove('on')};
+})();
+</script>
+</body></html>

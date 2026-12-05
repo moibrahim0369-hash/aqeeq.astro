@@ -1,0 +1,1780 @@
+/* ==========================================================================
+   AQEEQ ASTRO — DESTINY MATRIX (IVORY & CHAMPAGNE GOLD EDITION)
+   Theme: Luxury Ivory, Sand & Champagne Gold (Light Celestial Aesthetic)
+   Palette:
+     --aqm-bg-main: #FAF7F0 (Main Background)
+     --aqm-bg-sec:  #F4EFE5 (Secondary Background)
+     --aqm-gold-base: #C6A56B (Base Gold)
+     --aqm-gold-soft: #B89960 (Champagne Gold)
+     --aqm-wine:      #782F3B (Burgundy / Deep Red Accent)
+     --aqm-rose:      #D9B7B0 (Dusty Rose / Love Channel)
+     --aqm-text-dark: #38312D (Dark Brown Text)
+     --aqm-sand:      #E7D7C2 (Sandy Beige / Money Channel)
+   ========================================================================== */
+
+:root {
+  --aqm-bg-main: #FAF7F0;
+  --aqm-bg-sec: #F4EFE5;
+  --aqm-gold-base: #C5A46D;
+  --aqm-gold-soft: #B89960;
+  --aqm-gold-border: rgba(198, 165, 107, 0.35);
+  --aqm-gold-glow: rgba(198, 165, 107, 0.15);
+  --aqm-wine: #6B263D;
+  --aqm-wine-soft: rgba(107, 38, 61, 0.08);
+  --aqm-rose: #D9B7B0;
+  --aqm-rose-soft: rgba(217, 183, 176, 0.15);
+  --aqm-text-dark: #38312D;
+  --aqm-text-muted: #6B625B;
+  --aqm-sand: #E7D7C2;
+  --aqm-sand-soft: rgba(231, 215, 194, 0.3);
+  --aqm-radius-sm: 8px;
+  --aqm-radius-md: 14px;
+  --aqm-radius-lg: 14px;
+  --aqm-shadow-soft: 0 4px 20px rgba(107, 38, 61, 0.04);
+  --aqm-shadow-card: 0 4px 20px rgba(107, 38, 61, 0.04);
+}
+
+/* Base Container */
+.aqm-shell {
+  background: var(--aqm-bg-main) !important;
+  color: var(--aqm-text-dark) !important;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-lg);
+  padding: 24px 20px 40px;
+  margin: 24px auto;
+  max-width: 860px;
+  box-shadow: var(--aqm-shadow-card);
+  font-family: inherit;
+  direction: rtl;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle Champagne Border Glow */
+.aqm-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--aqm-sand), var(--aqm-gold-base), var(--aqm-wine), var(--aqm-gold-base), var(--aqm-sand));
+}
+
+/* Header & Summary Card */
+.aqm-header {
+  text-align: center;
+  padding: 18px 20px 22px;
+  background: var(--aqm-bg-sec);
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-md);
+  margin-bottom: 28px;
+  box-shadow: var(--aqm-shadow-soft);
+}
+
+.aqm-kicker {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--aqm-wine);
+  font-weight: 700;
+  margin-bottom: 6px;
+  background: var(--aqm-wine-soft);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(120, 47, 59, 0.15);
+}
+
+.aqm-header h2 {
+  font-size: 1.6rem;
+  color: var(--aqm-text-dark);
+  margin: 8px 0 6px;
+  font-weight: 800;
+}
+
+.aqm-meta-info {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--aqm-text-muted);
+  margin-top: 10px;
+}
+
+.aqm-meta-pill {
+  background: #fff;
+  border: 1px solid var(--aqm-gold-border);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: var(--aqm-text-dark);
+}
+
+/* Actions Bar (PDF & Share) */
+.aqm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+  flex-wrap: wrap;
+}
+
+.aqm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--aqm-gold-base);
+  color: var(--aqm-text-dark);
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: var(--aqm-radius-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(56, 49, 45, 0.05);
+}
+
+.aqm-btn:hover {
+  background: var(--aqm-bg-sec);
+  border-color: var(--aqm-wine);
+  color: var(--aqm-wine);
+  transform: translateY(-1px);
+}
+
+.aqm-btn-primary {
+  background: var(--aqm-wine);
+  color: #fff;
+  border-color: var(--aqm-wine);
+}
+
+.aqm-btn-primary:hover {
+  background: #60242e;
+  color: #fff;
+  border-color: #60242e;
+}
+
+/* ==========================================================================
+   Destiny Matrix SVG Geometry (8-Pointed Star / Double Overlapping Squares)
+   ========================================================================== */
+.aqm-canvas-wrap {
+  background: #fff;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-lg);
+  padding: 20px 10px;
+  margin: 20px auto 32px;
+  max-width: 680px;
+  box-shadow: var(--aqm-shadow-soft);
+  text-align: center;
+  position: relative;
+}
+
+.aqm-svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  pointer-events: none; /* الحاوية والخطوط لا تستقبل النقر */
+}
+
+/* SVG Line & Geometry Elements */
+.aqm-svg-guide {
+  stroke: rgba(198, 165, 107, 0.15);
+  stroke-dasharray: 4, 4;
+}
+
+.aqm-svg-personal-square {
+  fill: none;
+  stroke: var(--aqm-gold-base);
+  stroke-width: 2.2;
+}
+
+.aqm-svg-ancestral-square {
+  fill: none;
+  stroke: var(--aqm-gold-soft);
+  stroke-width: 1.8;
+  stroke-dasharray: 6, 4;
+}
+
+.aqm-svg-axis {
+  stroke: rgba(198, 165, 107, 0.4);
+  stroke-width: 1.5;
+}
+
+.aqm-svg-love-channel {
+  stroke: var(--aqm-rose);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.aqm-svg-money-channel {
+  stroke: var(--aqm-gold-base);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+/* SVG Interactive Nodes */
+.aqm-node {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
+  transform-origin: center;
+}
+
+.aqm-node:hover {
+  filter: drop-shadow(0 4px 10px rgba(120, 47, 59, 0.25));
+}
+
+.aqm-node-bg {
+  fill: #fff;
+  stroke: var(--aqm-gold-base);
+  stroke-width: 2;
+  transition: all 0.2s ease;
+}
+
+/* Center Node Distinct Styling */
+.aqm-node-center .aqm-node-bg {
+  fill: var(--aqm-bg-sec);
+  stroke: var(--aqm-wine);
+  stroke-width: 2.8;
+}
+
+.aqm-node-center .aqm-node-ring {
+  fill: none;
+  stroke: var(--aqm-gold-base);
+  stroke-width: 1.5;
+}
+
+.aqm-node-center .aqm-node-text {
+  fill: var(--aqm-wine);
+  font-weight: 800;
+}
+
+/* Corner Nodes (Straight Square) */
+.aqm-node-corner .aqm-node-bg {
+  stroke: var(--aqm-gold-base);
+  stroke-width: 2.2;
+}
+
+.aqm-node-corner .aqm-node-text {
+  fill: var(--aqm-text-dark);
+  font-weight: 800;
+}
+
+/* Ancestral Diagonal Nodes */
+.aqm-node-ancestral .aqm-node-bg {
+  fill: var(--aqm-bg-sec);
+  stroke: var(--aqm-gold-soft);
+  stroke-width: 1.8;
+}
+
+.aqm-node-ancestral .aqm-node-text {
+  fill: var(--aqm-text-dark);
+  font-weight: 700;
+}
+
+/* Love Channel Node */
+.aqm-node-love .aqm-node-bg {
+  fill: #fff;
+  stroke: var(--aqm-rose);
+  stroke-width: 2.5;
+}
+
+.aqm-node-love .aqm-node-text {
+  fill: var(--aqm-wine);
+  font-weight: 800;
+}
+
+/* Money Channel Node */
+.aqm-node-money .aqm-node-bg {
+  fill: #fff;
+  stroke: var(--aqm-gold-base);
+  stroke-width: 2.5;
+}
+
+.aqm-node-money .aqm-node-text {
+  fill: #8c6827;
+  font-weight: 800;
+}
+
+/* Balance Node */
+.aqm-node-balance .aqm-node-bg {
+  fill: var(--aqm-sand);
+  stroke: var(--aqm-gold-base);
+  stroke-width: 2.2;
+}
+
+.aqm-node-balance .aqm-node-text {
+  fill: var(--aqm-text-dark);
+  font-weight: 800;
+}
+
+/* Node Text Positioning */
+.aqm-node text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: 'Alexandria', 'Cairo', sans-serif;
+  pointer-events: none;
+}
+
+/* Perimeter Age Station Labels */
+.aqm-svg-age-label {
+  fill: var(--aqm-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: inherit;
+}
+
+/* Interactive SVG Tooltip */
+#aqm-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #fff;
+  color: var(--aqm-text-dark);
+  border: 1px solid var(--aqm-gold-base);
+  border-radius: var(--aqm-radius-sm);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(56, 49, 45, 0.12);
+  z-index: 100;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+#aqm-tooltip.visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   12-Section Accordion System (Ivory & Champagne Gold)
+   ========================================================================== */
+.aqm-accordion-container {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aqm-acc-item {
+  background: #fff;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aqm-acc-item:hover {
+  border-color: var(--aqm-gold-base);
+  box-shadow: var(--aqm-shadow-soft);
+}
+
+.aqm-acc-item.open {
+  border-color: var(--aqm-gold-base);
+  box-shadow: 0 4px 20px rgba(198, 165, 107, 0.12);
+}
+
+.aqm-acc-header {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--aqm-bg-sec);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: right;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.aqm-acc-header:hover {
+  background: #ece4d4;
+}
+
+.aqm-acc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aqm-acc-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.aqm-acc-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--aqm-text-dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aqm-acc-subtitle {
+  font-size: 0.82rem;
+  color: var(--aqm-text-muted);
+  margin: 0;
+  font-weight: 500;
+}
+
+.aqm-badge-arcana {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid var(--aqm-gold-base);
+  color: var(--aqm-wine);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.aqm-acc-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.aqm-acc-chevron {
+  font-size: 1.1rem;
+  color: var(--aqm-wine);
+  transition: transform 0.25s ease;
+}
+
+.aqm-acc-item.open .aqm-acc-chevron {
+  transform: rotate(90deg);
+  color: var(--aqm-wine);
+}
+
+/* Accordion Body */
+.aqm-acc-body {
+  padding: 16px;
+  background: var(--aqm-bg-main);
+  border-top: 1px solid var(--aqm-gold-border);
+  display: none;
+  animation: aqmFadeIn 0.25s ease forwards;
+}
+
+.aqm-acc-item.open .aqm-acc-body {
+  display: block;
+}
+
+@keyframes aqmFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Structured Content Architecture Slots */
+.aqm-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.aqm-slot {
+  background: #fff;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-sm);
+  padding: 14px 16px;
+}
+
+.aqm-slot-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #6B1D2F;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aqm-slot-p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #241D1A;
+}
+
+.aqm-slot-strengths {
+  border-right: 3px solid #4a7c59;
+}
+.aqm-slot-strengths .aqm-slot-title {
+  color: #6B1D2F;
+}
+
+.aqm-slot-challenges {
+  border-right: 3px solid #c0392b;
+}
+.aqm-slot-challenges .aqm-slot-title {
+  color: #6B1D2F;
+}
+
+.aqm-slot-practical {
+  border-right: 3px solid var(--aqm-gold-base);
+  background: var(--aqm-bg-sec);
+}
+
+/* ==========================================================================
+   Chakras Energy Table & Pillars (Ivory Theme)
+   ========================================================================== */
+.aqm-chakra-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.aqm-chakra-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-sm);
+  font-size: 0.88rem;
+}
+
+.aqm-chakra-table th,
+.aqm-chakra-table td {
+  padding: 10px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--aqm-gold-border);
+}
+
+.aqm-chakra-table th {
+  background: var(--aqm-bg-sec);
+  color: var(--aqm-text-dark);
+  font-weight: 700;
+}
+
+/* أرقام جدول الشاكرات: خط أوضح وبني صريح ومحاذاة منتظمة */
+.aqm-chakra-table td {
+  color: #3D2A20;
+  font-size: 0.95rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.aqm-chakra-table td:not(:first-child),
+.aqm-chakra-table th:not(:first-child) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.aqm-chakra-badge {
+  display: inline-block;
+  min-width: 26px;
+  text-align: center;
+  background: var(--aqm-bg-sec);
+  border: 1px solid var(--aqm-gold-base);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-weight: 700;
+  color: var(--aqm-wine);
+}
+
+.aqm-chakra-total-row {
+  background: var(--aqm-bg-sec);
+  font-weight: 800;
+}
+
+/* 4 Purposes Grid */
+.aqm-purposes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.aqm-pillar {
+  background: #fff;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-sm);
+  padding: 14px 16px;
+  text-align: right;
+  box-shadow: 0 2px 6px rgba(56, 49, 45, 0.04);
+}
+
+.aqm-pillar h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: var(--aqm-wine);
+}
+
+.aqm-pillar .aqm-t-en {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--aqm-text-muted);
+  font-family: Arial, sans-serif;
+}
+
+.aqm-pillar .aqm-pillar-num {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--aqm-gold-base);
+  margin: 6px 0;
+}
+
+/* Glossary items for backward compatibility with existing tests */
+.aqm-gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.aqm-gloss {
+  background: #fff;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-sm);
+  padding: 10px 14px;
+}
+
+.aqm-gloss .aqm-t-en {
+  font-size: 0.78rem;
+  color: var(--aqm-text-muted);
+  font-family: Arial, sans-serif;
+}
+
+.aqm-gloss .aqm-t-ar {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--aqm-text-dark);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  .aqm-shell {
+    padding: 16px 12px 30px;
+    border-radius: var(--aqm-radius-md);
+  }
+
+  .aqm-header {
+    padding: 14px 12px;
+  }
+
+  .aqm-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .aqm-acc-header {
+    padding: 12px 14px;
+  }
+
+  .aqm-acc-title {
+    font-size: 0.95rem;
+  }
+
+  .aqm-canvas-wrap {
+    padding: 10px 4px;
+  }
+}
+
+/* Highlight pulse when opened from interactive matrix nodes */
+.aqm-item-highlight {
+  animation: aqmPulseHighlight 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards !important;
+}
+
+@keyframes aqmPulseHighlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 165, 107, 0.8);
+    border-color: var(--aqm-wine) !important;
+  }
+  25% {
+    box-shadow: 0 0 0 8px rgba(198, 165, 107, 0.35);
+    border-color: var(--aqm-wine) !important;
+  }
+  100% {
+    box-shadow: var(--aqm-shadow-card);
+    border-color: var(--aqm-gold-border);
+  }
+}
+
+/* Explicit pending content indicator */
+.aqm-pending-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(120, 47, 59, 0.08);
+  border: 1px solid rgba(120, 47, 59, 0.2);
+  color: var(--aqm-wine);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Narrow screens (<350px) polish */
+@media (max-width: 350px) {
+  .aqm-acc-title {
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  .aqm-badge-arcana {
+    font-size: 0.72rem;
+    padding: 2px 6px;
+  }
+  .aqm-slot-title {
+    font-size: 0.85rem;
+  }
+  .aqm-meta-info {
+    gap: 8px;
+  }
+}
+
+
+/* ============================================================================
+   AQEEQ ASTRO — ENRICHED 15-SECTION CONTENT & ACCORDION STYLING
+   ============================================================================ */
+.aqm-rich-card, .aqm-kt-box, .aqm-prog-box, .aqm-child-box, .aqm-rx-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 10px;
+}
+
+.aqm-purposes-grid, .aqm-anc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.aqm-pillar {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.aqm-pillar h4 {
+  margin: 0 0 6px 0;
+  color: var(--burgundy, #782F3B);
+  font-size: 0.95rem;
+}
+
+.aqm-pillar-num {
+  font-family: var(--serif, 'Cinzel', serif);
+  font-size: 1.5rem;
+  color: var(--gold, #d4af37);
+  font-weight: 700;
+  margin: 4px 0 8px 0;
+}
+
+.aqm-age-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aqm-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  font-size: 0.8rem;
+  color: var(--gold, #d4af37);
+}
+
+.aqm-rx-list {
+  padding-right: 20px;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   Destiny Matrix visual polish — layout only; calculation and content remain untouched.
+   ========================================================================== */
+.aqm-shell {
+  width: min(100% - 32px, 920px);
+  margin-block: 32px 40px;
+  padding: clamp(20px, 3vw, 36px);
+  overflow: visible;
+  isolation: isolate;
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  line-height: 1.85;
+}
+
+.aqm-shell::before { border-radius: var(--aqm-radius-lg) var(--aqm-radius-lg) 0 0; }
+
+.aqm-header {
+  padding: clamp(18px, 3vw, 30px);
+  margin-bottom: clamp(22px, 3vw, 32px);
+}
+
+.aqm-header h2,
+.aqm-acc-title,
+.aqm-slot-title,
+.aqm-pillar h4 {
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.aqm-header h2 { line-height: 1.55; }
+
+.aqm-actions { margin-block: 18px 28px; }
+.aqm-btn { min-height: 44px; justify-content: center; }
+
+.aqm-canvas-wrap {
+  width: min(100%, 700px);
+  margin-block: 24px 34px;
+  padding: clamp(10px, 2vw, 22px);
+  overflow: hidden;
+}
+
+.aqm-accordion-container {
+  gap: 14px;
+  margin-top: clamp(24px, 4vw, 38px);
+}
+
+.aqm-acc-item { box-shadow: 0 2px 10px rgba(56, 49, 45, 0.04); }
+.aqm-acc-item.open { box-shadow: 0 10px 28px rgba(120, 47, 59, 0.09); }
+
+.aqm-acc-header {
+  min-width: 0;
+  gap: 14px;
+  padding: 17px 20px;
+  text-align: start;
+}
+
+.aqm-acc-header-left {
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 12px;
+}
+
+.aqm-acc-title-group { min-width: 0; }
+.aqm-acc-title,
+.aqm-acc-subtitle,
+.aqm-slot-p,
+.aqm-rich-card,
+.aqm-kt-box,
+.aqm-prog-box,
+.aqm-child-box,
+.aqm-rx-box {
+  overflow-wrap: anywhere;
+}
+
+.aqm-acc-title { line-height: 1.65; }
+.aqm-acc-subtitle { line-height: 1.6; }
+.aqm-acc-chevron { flex: 0 0 auto; }
+
+.aqm-acc-body {
+  padding: clamp(16px, 3vw, 26px);
+  color: var(--aqm-text-dark);
+}
+
+/* Keep the enriched sections visually coherent with the light Matrix palette. */
+.aqm-rich-card,
+.aqm-kt-box,
+.aqm-prog-box,
+.aqm-child-box,
+.aqm-rx-box,
+.aqm-pillar,
+.aqm-gloss {
+  background: #fff;
+  border-color: var(--aqm-gold-border);
+  color: var(--aqm-text-dark);
+  box-shadow: 0 2px 10px rgba(56, 49, 45, 0.035);
+}
+
+/* ==========================================================================
+   Celestial final polish: ivory surface, no dark fills, badges, mobile wrap
+   ========================================================================== */
+
+/* الخلفية عاجية دافئة داخل عنصر المصفوفة (بدون أي خلفية داكنة) */
+#mresult:has(.aqm-shell) {
+  background: #FAF7F0;
+  border-radius: var(--aqm-radius-md);
+}
+
+.aqm-shell {
+  background: #FAF7F0;
+  padding-bottom: 90px; /* لا يغطي شريط التنقل السفلي على المحتوى */
+}
+
+/* الشارات لا تنكسر حروفها رأسياً */
+.aqm-badge-arcana,
+.aqm-meta-pill,
+.aqm-pill,
+.aqm-badge {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* حاوية شارات هيدر الأكورديون */
+.aqm-acc-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .aqm-acc-badges {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 52%;
+  }
+  .aqm-acc-badges .aqm-badge-arcana {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+  }
+  .aqm-shell {
+    padding-bottom: 90px;
+  }
+}
+
+/* ==========================================================================
+   Authentic master: monoline icons, pulse & depth, chakra axis legend
+   ========================================================================== */
+
+.aqm-acc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--aqm-wine);
+  background: rgba(197, 164, 109, 0.12);
+  border: 1px solid rgba(197, 164, 109, 0.4);
+  flex: 0 0 36px;
+}
+.aqm-acc-icon .aqm-ico { width: 20px; height: 20px; }
+
+/* حيوية هادئة: نبض خفيف للمركز وظل ناعم للعُقد */
+.aqm-node-bg { filter: none; }
+
+/* المحور الرأسي للشاكرات (تحت الرسمة) */
+.aqm-chakra-axis {
+  list-style: none;
+  margin: 18px auto 0;
+  padding: 0;
+  max-width: 560px;
+  display: grid;
+  gap: 8px;
+  text-align: start;
+}
+.aqm-chakra-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--aqm-gold-border);
+  border-radius: var(--aqm-radius-sm);
+  background: #fff;
+  font-size: 0.88rem;
+}
+.aqm-chakra-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.aqm-chakra-name {
+  font-weight: 700;
+  color: var(--aqm-text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aqm-chakra-vals {
+  color: var(--aqm-text-muted);
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+@media (max-width: 600px) {
+  .aqm-chakra-row { grid-template-columns: 12px minmax(0, 1fr); }
+  .aqm-chakra-vals { grid-column: 2; white-space: normal; }
+}
+
+/* لوحة مرجعية ثابتة: لا تأثيرات تفاعلية على عُقد الـ SVG.
+   ملاحظة: لا نضع transform هنا لأن CSS transform يلغي transform="translate(x,y)" الخاص بالعقدة فتتجمع كلها في الزاوية */
+.aqm-svg .aqm-node,
+.aqm-svg .aqm-node:hover {
+  cursor: pointer;
+  transition: none;
+}
+
+/* الانتقال إلى #matrix يتوقف أسفل الهيدر الثابت (ارتفاعه ~85px) حتى لا يُخفي زر "العودة للرئيسية" */
+#matrix { scroll-margin-top: 96px; }
+#matrix.sec:target, #matrix:target { padding-top: 112px !important; }
+
+/* ربط العُقد بالأكورديون: تمييز العقدة والكارت النشط، وتوقف التمرير أسفل الهيدر الثابت */
+.aqm-acc-item { scroll-margin-top: 110px; }
+.aqm-acc-item.is-active {
+  border-color: var(--aqm-gold-base);
+  box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.25);
+}
+.aqm-svg .aqm-node.is-active circle.aqm-node-bg {
+  stroke: var(--aqm-wine) !important;
+  stroke-width: 3px !important;
+}
+/* العُقد وحدها تستقبل النقر (لربطها بالأكورديون) */
+.aqm-svg .aqm-node,
+.aqm-svg .aqm-node * { pointer-events: auto; }
+
+/* سطر الشاكرات في رؤوس الأكورديون: كبسولات متساوية الارتفاع ومحاذاة عمودياً وأفقياً */
+.aqm-acc-badges { align-items: center; gap: 6px; }
+.aqm-acc-badges .aqm-badge-arcana {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--aqm-gold-border);
+  background: #fff;
+  color: var(--aqm-text-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   وضوح الأرقام داخل العُقد (تباين وحجم)
+   ========================================================================== */
+.aqm-svg .aqm-node-text {
+  font-weight: 800 !important;
+  fill: #1A1A1A !important;
+  dominant-baseline: central;
+}
+.aqm-svg .aqm-node-text.is-dark { fill: #FFFFFF !important; }
+
+/* ==========================================================================
+   عمق البطاقات: خلفية بيضاء وظل هوائي ودرجة ذهبية خفيفة
+   ========================================================================== */
+.aqm-canvas-wrap {
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(90, 42, 60, 0.08);
+  padding: 16px;
+}
+.aqm-acc-item {
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(90, 42, 60, 0.08);
+}
+
+/* كبسولات الأرقام في رؤوس الكروت: تدرجات هادئة متناغمة مع الأركانا */
+.aqm-acc-badges .aqm-badge-arcana.aqm-tone-0 { background: linear-gradient(135deg, #F6E9EE, #EBD3DC); border-color: #D6AFBC; color: #6B1D2F; }
+.aqm-acc-badges .aqm-badge-arcana.aqm-tone-1 { background: linear-gradient(135deg, #FBF3E2, #F2E2BC); border-color: #DEC78F; color: #6E5319; }
+.aqm-acc-badges .aqm-badge-arcana.aqm-tone-2 { background: linear-gradient(135deg, #E9EEF6, #D6DFEC); border-color: #B7C5DB; color: #2D3D5B; }
+.aqm-acc-badges .aqm-badge-arcana.aqm-tone-3 { background: linear-gradient(135deg, #F8F3EA, #EDE3D2); border-color: #D8C9B1; color: #5A4A3C; }
+.aqm-acc-badges .aqm-badge-arcana { font-size: 13px; font-weight: 700; text-align: center; }
+
+/* ظلال خفيفة على العُقد الحقيقية وتوهج ذهبي ناعم للمركز (filter فقط — بلا transform للحفاظ على الإحداثيات) */
+.aqm-svg .aqm-node,
+.aqm-svg .aqm-node.aqm-node-center { filter: none; }
+.aqm-svg .aqm-node circle.aqm-node-bg { filter: none !important; }
+
+/* ==========================================================================
+   اللمسة النهائية للأكورديون: خط Cairo، أيقونات نحاسية، كبسولات مجسمة، صندوق قراءة أبيض
+   ========================================================================== */
+.aqm-acc-item,
+.aqm-acc-item * { font-family: 'Cairo', sans-serif !important; }
+
+.aqm-acc-icon { color: #B87333; }
+.aqm-acc-icon svg,
+.aqm-acc-icon .aqm-ico { filter: drop-shadow(0 2px 3px rgba(74, 18, 26, 0.2)); }
+
+.aqm-acc-badges .aqm-badge-arcana { box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07); }
+
+.aqm-acc-body {
+  background: #FFFFFF;
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+}
+.aqm-acc-body .aqm-slot-p { line-height: 1.8; color: #241D1A; }
+
+/* شريط عنوان الأكورديون: السهم عنصر مستقل بعرض ثابت وهامش أمان، فلا يتداخل مع الكبسولات أو النص */
+.aqm-acc-header { gap: 10px; }
+.aqm-acc-header-left { flex: 1 1 0; min-width: 0; }
+.aqm-acc-badges { flex: 0 1 auto; }
+.aqm-acc-chevron {
+  flex: 0 0 28px;
+  width: 28px;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 6px;
+  line-height: 1;
+}
+
+/* العقد الرئيسية (A و B و C و D): رقم أكبر قليلاً وأبيض ناصع على الدوائر الداكنة */
+
+/* موبايل: الصف الأول = الأيقونة والعنوان والسهم، والكبسولات في صف مستقل بعرض كامل (لا تضغط العنوان ولا السهم) */
+.aqm-acc-header .aqm-acc-chevron { min-width: 28px; margin-inline-start: 12px; }
+@media (max-width: 600px) {
+  .aqm-acc-header { flex-wrap: wrap; }
+  .aqm-acc-header .aqm-acc-chevron { order: 2; }
+  .aqm-acc-header .aqm-acc-badges {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    margin-top: 2px;
+  }
+}
+
+/* ==========================================================================
+   تأطير وإبراز: الخريطة وجدول الشاكرات والصناديق الرمزية (داخل #matrix فقط)
+   ========================================================================== */
+#matrix .aqm-canvas-wrap {
+  background: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(43, 24, 16, 0.08), 0 2px 6px rgba(43, 24, 16, 0.04);
+  border: 1px solid rgba(197, 164, 109, 0.25);
+}
+#matrix .aqm-chakra-table-wrap {
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 164, 109, 0.3);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(43, 24, 16, 0.04);
+}
+#matrix .aqm-chakra-row {
+  border: 0;
+  border-bottom: 1px dashed rgba(197, 164, 109, 0.2);
+  border-radius: 0;
+  padding: 10px 8px;
+}
+#matrix .aqm-chakra-row:last-child { border-bottom: none; }
+#matrix .aqm-kt-box,
+#matrix .aqm-prog-box,
+#matrix .aqm-child-box,
+#matrix .aqm-rx-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 164, 109, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* ==========================================================================
+   الشاكرات: حاوية دافئة + بطاقة مستقلة لكل شاكرا (داخل #matrix فقط)
+   ملاحظة: الصفوف داخل .aqm-chakra-axis (وليس .aqm-chakra-table-wrap) فتُطبَّق الحاوية على الاثنين.
+   نُبقي grid الأصلي للصف حتى يعمل التفاف القيم على الموبايل.
+   ========================================================================== */
+#matrix .aqm-chakra-table-wrap,
+#matrix .aqm-chakra-axis {
+  background: #F9F6F0 !important;
+  border: 1px solid rgba(197, 164, 109, 0.35) !important;
+  border-radius: 18px !important;
+  padding: 14px 12px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+#matrix .aqm-chakra-row {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(197, 164, 109, 0.18) !important;
+  border-radius: 10px !important;
+  margin-bottom: 0 !important;
+  padding: 10px 14px !important;
+  align-items: center !important;
+  box-shadow: 0 2px 5px rgba(45, 37, 34, 0.03) !important;
+}
+#matrix .aqm-chakra-name { color: #2D2522 !important; font-family: inherit !important; }
+#matrix .aqm-chakra-vals { color: #5E524C !important; font-family: inherit !important; }
+#matrix .aqm-chakra-row .aqm-chakra-dot {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+}
+
+/* ===== أقسام Schema v2 (sections/*.json) ===== */
+.aqm-sec-entry { margin-top: 10px; }
+.aqm-sec-entry + .aqm-sec-entry { padding-top: 12px; border-top: 1px dashed rgba(184, 153, 96, 0.4); }
+.aqm-entry-head { color: var(--aqm-wine, #782F3B); margin-bottom: 4px; }
+.aqm-sec-lead { font-weight: 600; }
+.aqm-slot-list { margin: 6px 0 0; padding-inline-start: 1.2rem; line-height: 1.8; }
+.aqm-gender-dynamic { margin-top: 10px; padding: 8px 12px; border-inline-start: 3px solid var(--aqm-gold-soft, #B89960); background: rgba(198, 165, 107, 0.1); border-radius: 6px; }
+.aqm-draft-note, .aqm-pending-note { font-size: .82rem; opacity: .75; margin-top: 8px; }
+
+/* ===== التفسير الموسع جوه البطاقة: كل قسم فرعي كرت مستقل ===== */
+.aqm-master-output { margin-top: 14px; }
+.aqm-master-open[aria-expanded="true"] { background: rgba(198, 165, 107, 0.18); border-color: var(--aqm-gold-soft, #B89960); }
+.aqm-xr { display: grid; gap: 14px; padding: 0; background: transparent; border: 0; }
+.aqm-xr-head {
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #FBF6EC, #F4EADB);
+  border: 1px solid rgba(197, 164, 109, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(43, 24, 16, 0.06);
+}
+.aqm-xr-kicker { display: block; margin-bottom: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: #A8865A; }
+.aqm-xr-head h4 { margin: 0; font-size: 1.15rem; line-height: 1.5; color: var(--aqm-wine, #782F3B); }
+.aqm-xr-head small { font-size: .78rem; font-weight: 400; color: #74685F; }
+.aqm-xr-sec {
+  margin: 0;
+  padding: 16px 18px 18px;
+  background: #FFFDF9;
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(43, 24, 16, 0.07);
+}
+.aqm-xr-sec:first-of-type { margin-top: 0; padding-top: 16px; border-top: 1px solid rgba(197, 164, 109, 0.35); }
+.aqm-xr-sec h5 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--aqm-wine, #782F3B);
+  border-bottom: 2px solid rgba(197, 164, 109, 0.45);
+}
+.aqm-xr-sec .aqm-slot-p { margin: 0 0 10px; line-height: 1.95; color: #241D1A; }
+.aqm-xr-sec .aqm-slot-p:last-child { margin-bottom: 0; }
+.aqm-xr-sec .aqm-slot-p strong { color: #5E3A2E; }
+.aqm-xr-sec .aqm-sec-lead { padding: 10px 12px; border-radius: 8px; background: rgba(198, 165, 107, 0.12); }
+.aqm-xr-sec .aqm-slot-sub { margin: 4px 0 10px; }
+.aqm-xr-sec .aqm-slot-list { margin: 6px 0 0; padding-inline-start: 1.3rem; line-height: 1.9; list-style: disc; }
+.aqm-xr-sec .aqm-slot-list li::marker { color: #B89960; }
+.aqm-xr-sec .aqm-slot-list li { margin-bottom: 6px; }
+.aqm-xr-sec .aqm-gender-dynamic { margin-top: 12px; }
+.aqm-xr-tail {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #FFFDF9;
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(43, 24, 16, 0.05);
+}
+.aqm-xr-tail > summary { cursor: pointer; line-height: 1.8; font-weight: 700; color: var(--aqm-wine, #782F3B); }
+.aqm-xr-loading { opacity: .7; }
+@media (max-width: 600px) {
+  .aqm-xr { gap: 12px; }
+  .aqm-xr-head, .aqm-xr-sec { padding: 14px 14px 16px; }
+  .aqm-xr-sec h5 { font-size: 1rem; }
+}
+
+/* صندوق الذيل الكارمي: مسافات قراءة مريحة بين الفقرات (الأثر، التناقض، الجذور، التنبيه) */
+.aqm-kt-box .aqm-slot-p { margin: 0 0 12px; line-height: 1.9; }
+.aqm-kt-box .aqm-slot-p:last-child { margin-bottom: 0; }
+.aqm-kt-box .aqm-slot-p strong { color: #5E3A2E; }
+.aqm-kt-box .aqm-kt-note { font-size: .85rem; opacity: .8; }
+.aqm-kt-protocol { margin: 0; padding-inline-start: 1.3rem; line-height: 1.9; }
+.aqm-kt-protocol li { margin-bottom: 10px; }
+@media (max-width: 600px) {
+  .aqm-kt-box { padding: 14px 12px; }
+  .aqm-kt-box .aqm-slot-p { margin-bottom: 14px; line-height: 1.9; }
+  .aqm-kt-protocol li { margin-bottom: 12px; }
+}
+
+/* ===== نافذة التفسير الموسع (Bottom Sheet على الهاتف) ===== */
+.aqm-master-output { display: none; }
+html.aqm-xr-open { overflow: hidden; }
+.aqm-xr-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: flex-end; justify-content: center; }
+.aqm-xr-modal[hidden] { display: none; }
+.aqm-xr-backdrop { position: absolute; inset: 0; background: rgba(45, 37, 34, .45); }
+.aqm-xr-sheet {
+  position: relative; width: 100%; max-width: 720px; max-height: 88vh; max-height: 88dvh;
+  display: flex; flex-direction: column; outline: none;
+  background: #FBF8F1; border-radius: 18px 18px 0 0; border: 1px solid #E6D9BE;
+  box-shadow: 0 -8px 30px rgba(45, 37, 34, .18);
+}
+.aqm-xr-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 52px 18px 24px; }
+.aqm-xr-close {
+  position: absolute; top: 8px; left: 10px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid #E0D2B4; background: #fff; color: #6B263D; font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.aqm-xr-close:focus-visible { outline: 2px solid #B89758; outline-offset: 2px; }
+@media (min-width: 768px) {
+  .aqm-xr-modal { align-items: center; }
+  .aqm-xr-sheet { border-radius: 18px; max-height: 84vh; box-shadow: 0 16px 50px rgba(45, 37, 34, .25); }
+  .aqm-xr-scroll { padding: 56px 28px 28px; }
+}
+.aqm-master-hint { margin: 0 0 8px; font-size: .85rem; color: #74685F; }
+
+/* ==========================================================================
+   الهوية الملكية — عاجي دافئ + ذهب خافت + نبيذي (طبقة أخيرة تتغلب على ما قبلها)
+   ========================================================================== */
+:root {
+  --aqm-ivory: #FAF7F2;
+  --aqm-ivory-card: #FFFEFA;
+  --aqm-ivory-deep: #F4EEE2;
+  --aqm-line: rgba(197, 160, 89, .5);
+  --aqm-line-soft: rgba(197, 160, 89, .28);
+  --aqm-title: #4A1521;
+  --aqm-body: #2D2D2D;
+}
+#mresult:has(.aqm-shell) { background: var(--aqm-ivory); }
+.aqm-shell {
+  background: var(--aqm-ivory) !important;
+  color: var(--aqm-body) !important;
+  border: 1px solid var(--aqm-line);
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  padding: 28px 18px 96px;
+  line-height: 1.9;
+}
+/* طبقة العلامة المائية الثابتة: مبلّطة خلف المحتوى فتظهر في أي لقطة شاشة */
+.aqm-shell::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Ctext x='150' y='100' transform='rotate(-24 150 100)' text-anchor='middle' font-family='Amiri,Cairo,serif' font-size='19' font-weight='700' fill='%23B89758' fill-opacity='0.13'%3Eعقيق أسترو · Aqeq Astro%3C/text%3E%3C/svg%3E");
+  background-size: 300px 200px; background-repeat: repeat;
+}
+.aqm-shell > * { position: relative; z-index: 1; }
+
+/* بصمة المنصة الواضحة أسفل الترويسة (بدون أي عنصر عائم) */
+.aqm-brand-stamp {
+  margin: 4px auto 22px; padding: 8px 18px; width: fit-content; max-width: 100%;
+  font-family: 'Amiri', 'Cairo', serif; font-size: 1.05rem; font-weight: 700; letter-spacing: .03em;
+  color: #8A6A2F; background: rgba(197, 160, 89, .12); border: 1px solid var(--aqm-line); border-radius: 999px;
+}
+
+/* العناوين: خط أميري + نبيذي داكن */
+.aqm-shell h2, .aqm-shell h3, .aqm-shell h4, .aqm-shell h5,
+.aqm-acc-title, .aqm-xr-head h4, .aqm-xr-sec h5 {
+  font-family: 'Amiri', 'Cairo', serif !important; color: var(--aqm-title) !important; font-weight: 700; line-height: 1.5;
+}
+.aqm-shell h2 { font-size: 1.9rem; }
+.aqm-acc-title { font-size: 1.2rem; }
+.aqm-acc-subtitle, .aqm-kicker { color: #6B263D !important; opacity: 1; }
+
+/* النصوص: فحمي واضح بدل الرمادي */
+.aqm-shell p, .aqm-shell li, .aqm-slot-p, .aqm-acc-body, .aqm-xr-scroll p, .aqm-xr-scroll li {
+  color: var(--aqm-body) !important; font-size: 1rem; line-height: 1.95;
+}
+.aqm-shell [style*="--aqm-text-muted"], .aqm-canvas-wrap > p, .aqm-shell footer p { color: #444 !important; }
+.aqm-slot-p strong, .aqm-xr-scroll strong { color: var(--aqm-title); }
+
+/* الكروت: عاجي أفتح + حافة ذهبية راقية + تباعد واسع */
+.aqm-acc-item {
+  background: var(--aqm-ivory-card) !important; border: 1px solid var(--aqm-line) !important;
+  border-radius: 16px; margin: 0 0 22px; box-shadow: 0 6px 22px rgba(74, 21, 33, .05);
+}
+.aqm-acc-header { background: linear-gradient(180deg, #FFFEFA, #F8F2E6) !important; padding: 20px 18px; gap: 14px; }
+.aqm-acc-body { background: var(--aqm-ivory-card) !important; padding: 22px 18px 26px; border-top: 1px solid var(--aqm-line-soft); }
+.aqm-accordion-container { display: flex; flex-direction: column; gap: 0; margin-top: 8px; }
+.aqm-canvas-wrap { background: var(--aqm-ivory-card); border: 1px solid var(--aqm-line); border-radius: 16px; padding: 20px 12px; margin-bottom: 28px; }
+.aqm-content-grid > * { margin-bottom: 22px; }
+.aqm-slot-p + .aqm-slot-p, .aqm-sec-entry + .aqm-sec-entry { margin-top: 14px; }
+.aqm-sec-entry { padding-bottom: 14px; }
+.aqm-sec-entry + .aqm-sec-entry { padding-top: 18px; border-top: 1px dashed var(--aqm-line-soft); }
+
+/* الكبسولات والشارات: تباين متناسق */
+.aqm-master-open { color: var(--aqm-title); background: var(--aqm-ivory-card); border: 1px solid var(--aqm-line); font-weight: 700; }
+.aqm-master-hint { color: #444; }
+
+/* فاصل أنيق بين الأقسام الكبرى */
+.aqm-accordion-container .aqm-acc-item + .aqm-acc-item::before { content: none; }
+.aqm-glossary-divider, .aqm-shell footer { border-top: 1px solid var(--aqm-line-soft); padding-top: 22px; }
+
+/* النافذة المنبثقة بنفس الهوية */
+.aqm-xr-sheet { background: var(--aqm-ivory); border-color: var(--aqm-line); }
+.aqm-xr-scroll { padding-bottom: 32px; }
+.aqm-xr-sec { margin-bottom: 22px; }
+
+@media (max-width: 600px) {
+  .aqm-shell { padding: 22px 12px 96px; }
+  .aqm-acc-header { padding: 18px 14px; }
+  .aqm-acc-body { padding: 20px 14px 24px; }
+}
+#matrix .aqm-shell, #mresult .aqm-shell { background: var(--aqm-ivory) !important; color: var(--aqm-body) !important; border-color: var(--aqm-line) !important; }
+.aqm-meta-info { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.aqm-actions { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.aqm-meta-pill { font-size: .88rem; padding: 5px 12px; }
+.aqm-shell { padding-bottom: 130px !important; }
+.aqm-shell footer { margin-bottom: 24px; }
+
+.aqm-xr-compact .aqm-xr-sec { margin-bottom: 16px; }
+
+/* ==========================================================================
+   مراجعة الطباعة والتنسيق (RTL) — إصلاحات موضعية فقط، بدون تغيير الهوية أو المحتوى
+   ========================================================================== */
+.aqm-shell, .aqm-shell *, .aqm-xr-modal, .aqm-xr-modal * { box-sizing: border-box; }
+.aqm-shell, .aqm-xr-scroll { direction: rtl; text-align: right; max-width: 100%; }
+.aqm-shell p, .aqm-shell li, .aqm-shell h2, .aqm-shell h3, .aqm-shell h4, .aqm-shell h5, .aqm-shell span, .aqm-shell strong,
+.aqm-xr-scroll p, .aqm-xr-scroll li, .aqm-xr-scroll h4, .aqm-xr-scroll h5 {
+  min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal;
+}
+/* الأرقام والكلمات اللاتينية داخل النص العربي لا تقلب الأقواس ولا تلتصق بما حولها */
+.aqm-badge-arcana, .aqm-badge, .aqm-meta-pill, .aqm-chakra-vals, .aqm-chakra-badge, .aqm-chakra-name,
+.aqm-acc-title, .aqm-acc-subtitle, .aqm-xr-head small, .aqm-kicker, .aqm-brand-stamp, .aqm-slot-p strong { unicode-bidi: isolate; }
+
+/* سلم الأحجام: عنوان القسم 18–20 / فرعي 15–17 / أساسي 15 / ثانوي 13 */
+.aqm-acc-title { font-size: 1.15rem; line-height: 1.6; }
+.aqm-xr-head h4 { font-size: 1.125rem; line-height: 1.6; }
+.aqm-shell h4, .aqm-xr-sec h5, .aqm-shell h5 { font-size: 1rem; line-height: 1.7; margin: 0 0 10px; }
+.aqm-shell p, .aqm-shell li, .aqm-slot-p, .aqm-xr-scroll p, .aqm-xr-scroll li { font-size: .9375rem; line-height: 1.85; }
+.aqm-acc-subtitle, .aqm-master-hint, .aqm-canvas-wrap > p, .aqm-shell footer p, .aqm-draft-note { font-size: .8125rem; line-height: 1.7; }
+.aqm-meta-pill, .aqm-badge-arcana, .aqm-badge, .aqm-chakra-vals, .aqm-kicker { font-size: .8125rem; line-height: 1.6; }
+.aqm-slot-p { margin: 0 0 10px; }
+.aqm-slot-list { margin: 6px 0 10px; padding-inline-start: 20px; padding-inline-end: 0; }
+.aqm-slot-list li { margin-bottom: 6px; }
+
+/* الشارات والنصوص الطويلة تلتف بدل أن تُقص أو تخرج عن الحاوية */
+.aqm-badge-arcana, .aqm-badge { white-space: normal; max-width: 100%; text-align: center; }
+.aqm-acc-badges { flex-wrap: wrap; min-width: 0; }
+.aqm-acc-header-left, .aqm-acc-title-group { min-width: 0; }
+.aqm-chakra-name { white-space: normal; overflow: visible; text-overflow: clip; }
+.aqm-chakra-vals { white-space: normal; }
+.aqm-chakra-row { min-width: 0; }
+.aqm-chakra-table th, .aqm-chakra-table td { white-space: normal; overflow-wrap: anywhere; }
+
+/* توحيد الحشو الداخلي للبطاقات الفرعية */
+.aqm-kt-box, .aqm-prog-box, .aqm-child-box, .aqm-rx-box, .aqm-xr-sec { padding: 16px; }
+.aqm-acc-body { padding: 20px 16px 24px; }
+
+/* النافذة: مساحة مستقلة للعنوان، تمرير داخلي فقط، زر إغلاق لا يغطي المحتوى */
+html.aqm-xr-open, html.aqm-xr-open body { overflow: hidden; }
+.aqm-xr-sheet { min-height: 0; }
+.aqm-xr-scroll { flex: 1 1 auto; min-height: 0; padding: 60px 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
+.aqm-xr-head { margin-bottom: 14px; }
+
+@media (max-width: 480px) {
+  .aqm-chakra-table th, .aqm-chakra-table td { padding: 8px 6px; font-size: .8125rem; }
+  .aqm-chakra-table-wrap, .aqm-chakra-axis { padding: 10px 8px !important; }
+  .aqm-acc-header { padding: 16px 12px; }
+}
+
+/* هواتف صغيرة جداً: تقليل الحشو المتداخل وإبقاء كلمات الجدول سليمة (التمرير يبقى داخل إطار الجدول فقط) */
+.aqm-chakra-table th, .aqm-chakra-table td { overflow-wrap: normal; word-break: normal; }
+.aqm-chakra-table { min-width: 0; }
+@media (max-width: 359px) { .aqm-chakra-table { min-width: 280px; } }
+.aqm-chakra-table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+@media (max-width: 400px) {
+  .aqm-shell { padding-inline: 8px; }
+  .aqm-acc-body { padding: 16px 10px 20px; }
+  .aqm-kt-box, .aqm-prog-box, .aqm-child-box, .aqm-rx-box { padding: 12px; }
+  .aqm-chakra-table-wrap { padding: 8px 6px !important; }
+}
+
+/* ===== تفسيرات Gemini الكاملة (نافذة الموضع + الرقم) — يعتمد على متغيرات الهوية القائمة ===== */
+.aqm-g { font-size: 16px; line-height: 1.85; color: var(--aqm-body, #2D2D2D); }
+.aqm-g .aqm-xr-head h4 { font-size: 19px; line-height: 1.6; }
+.aqm-g-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+.aqm-g-tabs button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--aqm-line, #C5A059); background: transparent; color: var(--aqm-title, #4A1521); cursor: pointer; }
+.aqm-g-tabs button.is-on { background: var(--aqm-title, #4A1521); color: #FFFEFA; }
+.aqm-g-panel[hidden] { display: none; }
+.aqm-g-h1 { font-size: 17px; margin: 22px 0 8px; color: var(--aqm-title, #4A1521); line-height: 1.7; }
+.aqm-g-h2 { font-size: 16px; margin: 16px 0 6px; color: var(--aqm-title, #4A1521); line-height: 1.7; }
+.aqm-g-p, .aqm-g-c { margin: 0 0 10px; overflow-wrap: anywhere; }
+.aqm-g-ul { margin: 6px 0 12px; padding: 0 20px 0 0; }
+.aqm-g-li { margin: 0 0 8px; overflow-wrap: anywhere; }
+.aqm-g-li.d1 { margin-right: 18px; list-style-type: circle; }
+.aqm-g-c { margin-top: 4px; }
+.aqm-g-q { margin: 12px 0; padding: 10px 14px; border-right: 3px solid var(--aqm-line, #C5A059); background: rgba(197,160,89,.08); border-radius: 8px; }
+.aqm-g-q p { margin: 0 0 6px; }
+.aqm-g-tw { overflow-x: auto; margin: 10px 0; }
+.aqm-g-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.aqm-g-table td { border: 1px solid rgba(197,160,89,.45); padding: 6px 8px; vertical-align: top; }
+.aqm-g .is-hl { background: rgba(197,160,89,.14); border-radius: 6px; }
+.aqm-g-missing { margin: 12px 0; padding: 14px 16px; border: 1px dashed var(--aqm-line, #C5A059); border-radius: 12px; background: rgba(197,160,89,.07); }
+.aqm-g-missing p { margin: 6px 0 0; }
+.aqm-g-note { font-size: 13px; opacity: .8; }
+.aqm-g-goto { margin: 18px 0 4px; }
+.aqm-g-goto-btn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--aqm-line, #C5A059); background: transparent; color: var(--aqm-title, #4A1521); cursor: pointer; }
+.aqm-svg .aqm-node { cursor: pointer; }
+.aqm-svg .aqm-node:focus-visible { outline: 2px solid #8B263E; outline-offset: 2px; }
+.aqm-kt-full { margin-top: 10px; }
+
+/* ===== Matrix page redesign (design/matrix-page) — visual layout only ===== */
+#matrix .aqm-shell { width: min(100%, 1180px); max-width: 1180px; padding: 20px clamp(14px, 3vw, 36px) 48px; }
+#matrix .aqm-crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .84rem; color: var(--aqm-text-muted); margin: 0 0 16px; }
+#matrix .aqm-crumbs a { color: var(--aqm-wine); text-decoration: none; }
+#matrix .aqm-crumbs a:hover { text-decoration: underline; }
+#matrix .aqm-crumbs [aria-current] { color: var(--aqm-text-dark); font-weight: 600; }
+#matrix .aqm-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--aqm-gold-border); margin: 6px 0 20px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 5; background: var(--aqm-bg-main); }
+#matrix .aqm-tab { padding: 12px 18px; font-size: .92rem; color: var(--aqm-text-muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color var(--motion-fast, .18s) var(--ease-standard, ease), border-color var(--motion-fast, .18s) var(--ease-standard, ease); }
+#matrix .aqm-tab:hover { color: var(--aqm-wine); }
+#matrix .aqm-tab:focus-visible { outline: 2px solid var(--aqm-gold-base); outline-offset: -2px; border-radius: 6px; }
+#matrix .aqm-tab.is-active { color: var(--aqm-wine); border-bottom-color: var(--aqm-gold-base); font-weight: 700; }
+#matrix .aqm-workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .75fr); gap: 24px; align-items: start; margin-bottom: 28px; }
+#matrix .aqm-workspace .aqm-canvas-wrap { margin: 0; position: relative; overflow: hidden; }
+#matrix .aqm-workspace .aqm-svg { transition: transform var(--motion-base, .3s) var(--ease-standard, ease); }
+#matrix .aqm-zoom { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; z-index: 3; display: flex; flex-direction: column; gap: 6px; }
+#matrix .aqm-zoom-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--aqm-gold-border); background: #fffefa; color: var(--aqm-wine); font-size: 1.1rem; cursor: pointer; box-shadow: var(--aqm-shadow-soft); transition: background var(--motion-fast, .18s) ease; }
+#matrix .aqm-zoom-btn:hover { background: var(--aqm-sand-soft); }
+#matrix .aqm-zoom-btn:focus-visible { outline: 2px solid var(--aqm-gold-base); outline-offset: 2px; }
+#matrix .aqm-summary { background: #fffefa; border: 1px solid var(--aqm-gold-border); border-radius: 20px; padding: 22px 20px; box-shadow: var(--aqm-shadow-card); position: sticky; top: 64px; }
+#matrix .aqm-summary h3 { margin: 0 0 14px; font-size: 1.05rem; color: var(--aqm-wine); }
+#matrix .aqm-sum-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+#matrix .aqm-sum-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--aqm-gold-border); }
+#matrix .aqm-sum-row:last-child { border-bottom: 0; }
+#matrix .aqm-sum-k { font-size: .84rem; color: var(--aqm-text-muted); }
+#matrix .aqm-sum-v { font-weight: 700; color: var(--aqm-text-dark); text-align: end; }
+#matrix .aqm-sum-row.is-empty .aqm-sum-v { color: var(--aqm-text-muted); font-weight: 400; }
+#matrix .aqm-accordion-container { scroll-margin-top: 70px; }
+@media (max-width: 900px) {
+  #matrix .aqm-workspace { grid-template-columns: 1fr; }
+  #matrix .aqm-summary { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #matrix .aqm-workspace .aqm-svg, #matrix .aqm-tab, #matrix .aqm-zoom-btn { transition: none; }
+}
+#matrix > .wrap { max-width: min(1280px, 100%) !important; width: 100% !important; }
+#matrix #mresult.result { max-width: none !important; }
+#matrix .aqm-notice { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--aqm-gold-border); background: var(--aqm-sand-soft); border-radius: 12px; font-size: .88rem; color: var(--aqm-text-dark); }
+/* accordions + chakras polish (visual only) */
+#matrix .aqm-acc-item { border-radius: 16px; border: 1px solid var(--aqm-gold-border); background: #fffefa; margin-bottom: 12px; transition: box-shadow var(--motion-base, .3s) var(--ease-standard, ease), border-color var(--motion-fast, .18s) ease; }
+#matrix .aqm-acc-item:hover { box-shadow: var(--aqm-shadow-soft); border-color: var(--aqm-gold-base); }
+#matrix .aqm-acc-item.open { border-color: var(--aqm-gold-base); box-shadow: 0 8px 24px rgba(107,38,61,.07); }
+#matrix .aqm-acc-header:focus-visible { outline: 2px solid var(--aqm-gold-base); outline-offset: 2px; border-radius: 14px; }
+#matrix .aqm-acc-chevron { transition: transform var(--motion-base, .3s) var(--ease-standard, ease); }
+#matrix .aqm-acc-item.open .aqm-acc-chevron { transform: rotate(90deg); }
+#matrix .aqm-chakra-axis { display: grid; gap: 8px; }
+#matrix .aqm-chakra-row { border-radius: 12px; transition: background var(--motion-fast, .18s) ease; }
+#matrix .aqm-chakra-row:hover { background: var(--aqm-sand-soft); }
+#matrix .aqm-svg .aqm-node { cursor: pointer; transition: opacity var(--motion-fast, .18s) ease; }
+#matrix .aqm-svg .aqm-node:focus-visible { outline: none; opacity: .75; }
+@media (max-width: 900px) { #matrix .aqm-tabs { top: 56px; } }
+@media (prefers-reduced-motion: reduce) { #matrix .aqm-acc-item, #matrix .aqm-acc-chevron, #matrix .aqm-chakra-row, #matrix .aqm-svg .aqm-node { transition: none; } }
+/* focus highlight, modal, states */
+#matrix .aqm-svg.has-focus .aqm-node:not(.is-active) { opacity: .55; }
+.aqm-modal { position: fixed; inset: 0; z-index: 100001; display: grid; place-items: center; padding: 16px; background: rgba(43,24,16,.45); }
+.aqm-modal-card { width: min(100%, 420px); background: #fffefa; border: 1px solid var(--aqm-gold-border); border-radius: 18px; padding: 22px; display: grid; gap: 14px; direction: rtl; color: var(--aqm-text-dark); }
+.aqm-modal-card h3 { margin: 0; color: var(--aqm-wine); }
+.aqm-modal-card label { display: grid; gap: 6px; font-size: .88rem; }
+.aqm-modal-card input { padding: 10px 12px; border: 1px solid var(--aqm-gold-border); border-radius: 10px; font: inherit; }
+.aqm-modal-card input:focus-visible, .aqm-modal-card button:focus-visible { outline: 2px solid var(--aqm-gold-base); outline-offset: 2px; }
+.aqm-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.aqm-state { text-align: center; padding: 28px 16px; border: 1px solid var(--aqm-gold-border); border-radius: 16px; background: #fffefa; display: grid; gap: 14px; justify-items: center; }
+
+/* ===== Matrix page — AQEQ brief tokens (design only) ===== */
+#matrix {
+  --mx-ivory: #F7F3EC; --mx-white: #FFFFFF; --mx-cream: #FBF8F2; --mx-burgundy: #642B3C; --mx-wine: #351B28;
+  --mx-charcoal: #29252A; --mx-gold: #D9B979; --mx-border: #E5DED2; --mx-muted: #746C68;
+}
+#matrix .aqm-shell { background: var(--mx-ivory) !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; color: var(--mx-charcoal) !important; padding-top: 8px; }
+#matrix .aqm-shell::before, #matrix .aqm-shell::after { display: none !important; }
+#matrix .aqm-brand-stamp { display: none; }
+#matrix .aqm-crumbs { padding: 6px 2px 0; color: var(--mx-muted); }
+#matrix .aqm-crumbs a { color: var(--mx-burgundy); }
+#matrix .aqm-page-title { text-align: start; padding: 8px 2px 22px; }
+#matrix .aqm-page-title h1 { margin: 0 0 6px; font-family: 'Noto Serif Arabic', 'Amiri', serif; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.2; color: var(--mx-burgundy); font-weight: 700; }
+#matrix .aqm-page-title p { margin: 0; color: var(--mx-muted); font-size: 1.05rem; }
+/* birth summary card */
+#matrix .aqm-header { display: flex !important; flex-direction: row-reverse; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; text-align: start !important; background: var(--mx-white) !important; border: 1px solid var(--mx-border) !important; border-radius: 20px !important; box-shadow: none !important; padding: 18px 22px !important; margin-bottom: 20px; }
+#matrix .aqm-header .aqm-kicker { display: none; }
+#matrix .aqm-header h2 { font-size: 1.25rem !important; margin: 0 !important; color: var(--mx-wine); font-family: inherit; }
+#matrix .aqm-header .aqm-meta-info { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 !important; justify-content: flex-start !important; flex: 1 1 320px; }
+#matrix .aqm-header .aqm-meta-pill { background: var(--mx-cream); border: 1px solid var(--mx-border); color: var(--mx-charcoal); border-radius: 999px; font-size: .84rem; }
+#matrix .aqm-header .aqm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 !important; }
+#matrix .aqm-btn { border-radius: 12px; border: 1px solid var(--mx-border); background: var(--mx-white); color: var(--mx-burgundy); }
+#matrix .aqm-btn:hover { border-color: var(--mx-gold); }
+#matrix .aqm-btn-primary { background: var(--mx-burgundy) !important; border-color: var(--mx-burgundy) !important; color: #fff !important; }
+/* tabs */
+#matrix .aqm-tabs { background: var(--mx-ivory); border-bottom: 1px solid var(--mx-border); border-radius: 0; padding: 0; }
+#matrix .aqm-tab.is-active { color: var(--mx-burgundy); border-bottom-color: var(--mx-gold); }
+/* workspace surfaces */
+#matrix .aqm-canvas-wrap, #matrix .aqm-summary, #matrix .aqm-acc-item { background: var(--mx-white) !important; border: 1px solid var(--mx-border) !important; border-radius: 22px !important; box-shadow: none !important; }
+#matrix .aqm-workspace .aqm-svg-wrap, #matrix .aqm-canvas-wrap .aqm-svg { background: var(--mx-cream); border-radius: 18px; }
+#matrix .aqm-summary h3 { font-family: 'Noto Serif Arabic', serif; color: var(--mx-burgundy); font-size: 1.15rem; padding-bottom: 10px; border-bottom: 2px solid var(--mx-gold); display: inline-block; }
+#matrix .aqm-sum-row { border-bottom: 1px solid var(--mx-border); }
+#matrix .aqm-sum-v { color: var(--mx-burgundy); }
+/* chakras */
+#matrix .aqm-chakra-axis { margin-top: 18px; padding: 0; }
+#matrix .aqm-chakra-row { background: var(--mx-cream) !important; border: 1px solid var(--mx-border) !important; border-radius: 14px !important; }
+/* accordions */
+#matrix .aqm-acc-item.open { border-color: var(--mx-gold) !important; }
+#matrix .aqm-acc-title { color: var(--mx-wine); }
+#matrix .aqm-acc-subtitle { color: var(--mx-muted); }
+#matrix .aqm-badge-arcana { border-radius: 999px; }
+@media (max-width: 640px) {
+  #matrix .aqm-header { flex-direction: column; align-items: stretch; }
+  #matrix .aqm-header .aqm-actions .aqm-btn { flex: 1 1 100%; }
+}
+#matrix .aqm-tabs { border: 0 !important; border-bottom: 1px solid var(--mx-border) !important; background: var(--mx-ivory) !important; }
+@media (max-width: 640px) {
+  #matrix .aqm-header .aqm-meta-info { flex: 0 0 auto; }
+  #matrix .aqm-header .aqm-meta-pill { flex: 0 0 auto; }
+}
+
+/* ===== Matrix dashboard layout (per approved mockup) ===== */
+#matrix .aqm-shell { max-width: none; width: 100%; }
+#matrix .aqm-dash { display: grid; grid-template-columns: minmax(380px, .9fr) minmax(0, 1.25fr); gap: 24px; align-items: start; margin-bottom: 22px; }
+#matrix .aqm-dash-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+#matrix .aqm-dash-side .aqm-page-title { padding: 4px 2px 0; }
+#matrix .aqm-dash > .aqm-canvas-wrap { margin: 0; position: relative; min-width: 0; }
+#matrix .aqm-header { margin-bottom: 0 !important; padding: 14px 16px !important; }
+#matrix .aqm-header h2 { font-size: 1.05rem !important; }
+/* burgundy summary */
+#matrix .aqm-dash-side .aqm-summary { position: static; background: linear-gradient(160deg, #6f3045 0%, #642B3C 55%, #4a1f2d 100%) !important; border: 0 !important; border-radius: 24px !important; padding: 22px 20px 18px; color: #fff; }
+#matrix .aqm-dash-side .aqm-summary h3 { color: #fff; border-bottom: 2px solid var(--mx-gold); margin-bottom: 14px; font-size: 1.2rem; }
+#matrix .aqm-sum-list { gap: 12px; }
+#matrix .aqm-sum-card { display: grid; grid-template-columns: 58px 1fr; grid-template-areas: "n b" "l l"; gap: 6px 14px; align-items: center; padding: 14px; border: 1px solid rgba(217,185,121,.45); border-radius: 16px; background: rgba(255,255,255,.04); list-style: none; }
+#matrix .aqm-sum-num { grid-area: n; width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--mx-gold); display: grid; place-items: center; font-size: 1.35rem; font-weight: 700; color: #fff; background: rgba(0,0,0,.12); }
+#matrix .aqm-sum-body { grid-area: b; display: grid; gap: 2px; min-width: 0; }
+#matrix .aqm-sum-label { font-size: .78rem; color: var(--mx-gold); }
+#matrix .aqm-sum-name { font-size: 1.1rem; color: #fff; }
+#matrix .aqm-sum-arch { font-size: .82rem; color: rgba(255,255,255,.75); }
+#matrix .aqm-sum-light { grid-area: l; margin: 4px 0 0; padding-top: 8px; border-top: 1px solid rgba(217,185,121,.3); font-size: .82rem; line-height: 1.7; color: rgba(255,255,255,.82) !important; }
+#matrix .aqm-sum-light:empty { display: none; }
+#matrix .aqm-sum-card.is-empty { opacity: .7; }
+/* line cards */
+#matrix .aqm-lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+#matrix .aqm-line-card { background: #fff; border: 1px solid var(--mx-border); border-radius: 22px; padding: 18px 20px; display: grid; gap: 8px; }
+#matrix .aqm-line-card header { display: flex; align-items: center; gap: 10px; }
+#matrix .aqm-line-card h3 { margin: 0; font-size: 1.1rem; color: var(--mx-wine); font-family: 'Noto Serif Arabic', serif; }
+#matrix .aqm-line-ic { color: var(--mx-burgundy); font-size: 1.3rem; }
+#matrix .aqm-line-sub { margin: 0; color: var(--mx-muted); font-size: .86rem; }
+#matrix .aqm-chain { display: flex; align-items: center; justify-content: center; gap: 0; margin: 6px 0; }
+#matrix .aqm-chain-n { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--mx-gold); background: #fff; display: grid; place-items: center; font-weight: 700; color: var(--mx-burgundy); flex: 0 0 auto; }
+#matrix .aqm-chain-l { flex: 0 1 56px; height: 1.5px; background: var(--mx-gold); min-width: 20px; }
+#matrix .aqm-line-desc { margin: 0; text-align: center; color: var(--mx-muted); font-size: .84rem; border-top: 1px solid var(--mx-border); padding-top: 10px; }
+/* learn */
+#matrix .aqm-learn { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; background: #fff; border: 1px solid var(--mx-border); border-radius: 22px; padding: 24px 28px; margin-bottom: 26px; align-items: center; }
+#matrix .aqm-learn h3 { margin: 0 0 10px; color: var(--mx-wine); font-family: 'Noto Serif Arabic', serif; font-size: 1.3rem; }
+#matrix .aqm-learn p { margin: 0 0 14px; color: var(--mx-muted); line-height: 1.9; font-size: .95rem; }
+#matrix .aqm-learn a.aqm-btn { display: inline-block; text-decoration: none; padding: 10px 22px; border-radius: 999px; border-color: var(--mx-burgundy); }
+#matrix .aqm-learn-steps { list-style: none; margin: 0; padding: 0 22px 0 0; border-inline-start: 1px solid var(--mx-border); display: grid; gap: 10px; counter-reset: st; }
+#matrix .aqm-learn-steps li { counter-increment: st; display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--mx-charcoal); }
+#matrix .aqm-learn-steps li::before { content: counter(st); width: 22px; height: 22px; border-radius: 50%; background: var(--mx-gold); color: #fff; font-size: .75rem; display: grid; place-items: center; flex: 0 0 auto; }
+@media (max-width: 1000px) {
+  #matrix .aqm-dash { grid-template-columns: 1fr; }
+  #matrix .aqm-lines { grid-template-columns: 1fr; }
+  #matrix .aqm-learn { grid-template-columns: 1fr; padding: 20px; }
+  #matrix .aqm-learn-steps { border: 0; padding: 0; }
+}
+#matrix .aqm-dash-side .aqm-summary h3 { color: #fff !important; }
+#matrix .aqm-dash-side .aqm-summary .aqm-sum-name { color: #fff !important; }
+#matrix .aqm-dash-side .aqm-summary .aqm-sum-label { color: var(--mx-gold) !important; }
+
+/* ===== rail + mobile order ===== */
+#matrix .aqm-rail { display: none; }
+@media (min-width: 1280px) {
+  #matrix .aqm-dash { grid-template-columns: minmax(340px, .95fr) minmax(0, 1.2fr) 220px; }
+  #matrix .aqm-rail { display: grid; gap: 14px; align-content: start; }
+}
+#matrix .aqm-rail-quote { border-radius: 24px; padding: 26px 18px; min-height: 190px; color: #fff; text-align: center; display: grid; place-content: center; gap: 14px; background: linear-gradient(180deg, #7a3a50 0%, #4a1f2d 70%, #351B28 100%); }
+#matrix .aqm-rail-quote p { margin: 0; font-family: 'Noto Serif Arabic', serif; font-size: 1.05rem; line-height: 1.9; color: #fff !important; }
+#matrix .aqm-rail-mark { color: var(--mx-gold); font-size: 1.4rem; }
+#matrix .aqm-rail-nav { background: #fff; border: 1px solid var(--mx-border); border-radius: 22px; padding: 10px; display: grid; gap: 4px; }
+#matrix .aqm-rail-nav a { padding: 12px 14px; border-radius: 12px; color: var(--mx-charcoal); text-decoration: none; font-size: .95rem; transition: background var(--motion-fast, .18s) ease, color var(--motion-fast, .18s) ease; }
+#matrix .aqm-rail-nav a:hover { background: var(--mx-cream); color: var(--mx-burgundy); }
+#matrix .aqm-rail-nav a.is-active { background: var(--mx-burgundy); color: #fff; }
+#matrix .aqm-rail-nav a:focus-visible { outline: 2px solid var(--mx-gold); outline-offset: 2px; }
+@media (max-width: 1000px) {
+  #matrix .aqm-dash-side { display: contents; }
+  #matrix .aqm-dash-side .aqm-crumbs { order: 1; }
+  #matrix .aqm-dash-side .aqm-page-title { order: 2; }
+  #matrix .aqm-dash-side .aqm-header { order: 3; }
+  #matrix .aqm-dash-side .aqm-notice { order: 4; }
+  #matrix .aqm-dash > .aqm-canvas-wrap { order: 5; }
+  #matrix .aqm-dash-side .aqm-summary { order: 6; }
+}
+
+/* ===== extras: percentages, rail art, learn art ===== */
+#matrix .aqm-pct { display: flex; align-items: center; gap: 12px; direction: rtl; }
+#matrix .aqm-pct-v { font-weight: 700; color: var(--mx-burgundy); font-size: .95rem; min-width: 42px; }
+#matrix .aqm-pct-bar { flex: 1; height: 8px; border-radius: 999px; background: #EFE8DC; overflow: hidden; }
+#matrix .aqm-pct-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8a4a5e, #642B3C); transition: width var(--motion-slow, .6s) var(--ease-standard, ease); }
+#matrix .aqm-rail-quote { position: relative; overflow: hidden; min-height: 300px; padding: 26px 18px 90px; }
+#matrix .aqm-rail-emblem { justify-self: center; }
+#matrix .aqm-rail-rule { display: block; width: 36px; height: 1px; background: var(--mx-gold); margin: 0 auto; }
+#matrix .aqm-rail-peaks { position: absolute; inset-inline: 0; bottom: 0; height: 90px; background: linear-gradient(135deg, transparent 49%, rgba(255,255,255,.08) 50%) 0 100%/90px 60px repeat-x, linear-gradient(225deg, transparent 49%, rgba(0,0,0,.28) 50%) 30px 100%/120px 80px repeat-x; opacity: .9; }
+#matrix .aqm-rail-nav a { display: flex; align-items: center; gap: 12px; }
+#matrix .aqm-rail-nav a svg { flex: 0 0 auto; color: var(--mx-burgundy); }
+#matrix .aqm-rail-nav a.is-active svg { color: #fff; }
+#matrix .aqm-rail-foot { text-align: center; color: var(--mx-muted); font-size: .85rem; padding: 6px 4px; }
+#matrix .aqm-rail-foot p { margin: 0 0 6px; }
+#matrix .aqm-rail-foot span { letter-spacing: .2em; font-size: .72rem; }
+#matrix .aqm-learn { grid-template-columns: 1.4fr 130px 1fr; }
+#matrix .aqm-learn-art { justify-self: center; opacity: .9; }
+@media (max-width: 1000px) { #matrix .aqm-learn { grid-template-columns: 1fr; } #matrix .aqm-learn-art { display: none; } }
+@media (prefers-reduced-motion: reduce) { #matrix .aqm-pct-bar i { transition: none; } }
+
+/* تحسين التفاعل: لا مربع تركيز قبيح، وتعتيم خفيف فقط أثناء فتح التفسير */
+.aqm-svg .aqm-node:focus,.aqm-svg .aqm-node:focus-visible,#matrix .aqm-svg .aqm-node:focus-visible{outline:none!important}
+#matrix .aqm-svg.has-focus .aqm-node:not(.is-active){opacity:.72}
+.aqm-svg .aqm-node.is-active circle.aqm-node-bg{stroke:#B78A52!important;stroke-width:2.5px!important}
+.aqm-svg .aqm-node{transition:opacity .2s ease}
+
+/* ===== شريط التبويبات: sticky محكوم أسفل الهيدر الثابت (بدون تداخل) ===== */
+#matrix .aqm-tabs{position:sticky!important;top:-38px!important;z-index:30!important;margin:6px 0 20px!important;background:var(--mx-ivory,#F7F2EA)!important;box-shadow:0 6px 14px -12px rgba(53,37,43,.35);transform:none!important}
+@media (max-width:900px){#matrix .aqm-tabs{top:-44px!important}}
+
+/* ===== قراءة أعمق داخل الأكورديون ===== */
+#matrix .aqm-g-deeper-title{margin-top:28px;padding-top:18px;border-top:1px solid var(--mx-border,#EDE3D5)}
+#matrix .aqm-slot-gemini .aqm-g-p{line-height:2;margin:0 0 14px}
+#matrix .aqm-slot-gemini .aqm-g-h1{margin:26px 0 10px;color:var(--mx-wine,#4a1a2b);font-weight:700}
+#matrix .aqm-slot-gemini .aqm-g-h2{margin:18px 0 8px;color:#7a5a22;font-weight:600}
+#matrix .aqm-slot-gemini .aqm-g-q{margin:18px 0;padding:14px 18px;border-inline-start:3px solid #B78A52;background:#FBF6EC;border-radius:12px;color:#4a1a2b}
+
+/* ===== تنسيق نصوص الأكورديون: عناوين هادئة، فقرات مريحة، قطبا النور والظل ===== */
+#matrix .aqm-slot-gemini{font-size:1rem;line-height:2.05;color:#35252B}
+#matrix .aqm-slot-gemini .aqm-slot-title{font-family:'Noto Serif Arabic',serif;color:#4a1a2b;font-size:1.12rem;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #EDE3D5}
+#matrix .aqm-slot-gemini .aqm-g-tail-title{margin-top:30px}
+#matrix .aqm-slot-gemini .aqm-g-ul{list-style:none;margin:0 0 10px;padding:0}
+#matrix .aqm-slot-gemini .aqm-g-li{position:relative;margin:0 0 12px}
+#matrix .aqm-slot-gemini .aqm-g-li.d0{margin-top:22px;font-weight:700;color:#5a2a3a;font-size:.98rem}
+#matrix .aqm-slot-gemini .aqm-g-li.d0::before{content:"";display:inline-block;vertical-align:middle;margin-inline-end:10px;width:8px;height:8px;border-radius:50%;background:#B78A52}
+#matrix .aqm-slot-gemini .aqm-g-li.d0.is-light::before{content:"+";width:22px;height:22px;display:inline-grid;place-items:center;background:#E8F0E6;color:#4C7A4A;font-weight:800;font-size:15px;line-height:1}
+#matrix .aqm-slot-gemini .aqm-g-li.d0.is-shadow::before{content:"−";width:22px;height:22px;display:inline-grid;place-items:center;background:#F4E3E3;color:#8B263E;font-weight:800;font-size:15px;line-height:1}
+#matrix .aqm-slot-gemini .aqm-g-li.d1{font-weight:400;color:#35252B;padding:12px 16px;background:#FBF8F2;border-radius:12px;border-inline-start:3px solid #D9C8A8}
+#matrix .aqm-slot-gemini .aqm-g-li.d1.is-light,#matrix .aqm-slot-gemini .is-light~.d1{border-inline-start-color:#8DB38A}
+#matrix .aqm-slot-gemini .aqm-g-li.d1.is-shadow{border-inline-start-color:#C98A92;background:#FBF3F2}
+#matrix .aqm-slot-gemini .aqm-g-c{margin:6px 0 0;padding:0;background:none;line-height:2.05}
+#matrix .aqm-slot-gemini .aqm-g-li.d0 .aqm-g-c{font-weight:400;color:#35252B;margin-top:8px}
+#matrix .aqm-slot-gemini .aqm-g-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#matrix .aqm-slot-gemini .aqm-g-table td{padding:8px 10px;border-bottom:1px solid #EDE3D5}
+#matrix .aqm-slot-gemini .aqm-g-li{list-style:none}
+#matrix .aqm-slot-gemini .aqm-g-li::marker{content:''}
+
+/* ===== بطاقات الشاكرات وخطّي الأب والأم ===== */
+#matrix .aqm-chakra-card{margin:0 0 20px;padding:18px 18px 6px;background:#FFFDFA;border:1px solid #EDE3D5;border-radius:18px}
+#matrix .aqm-chakra-card-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:'Noto Serif Arabic',serif;color:#4a1a2b;font-size:1.05rem}
+#matrix .aqm-chakra-card .aqm-chakra-dot{width:12px;height:12px;border-radius:50%;flex:none}
+#matrix .aqm-chakra-theme{color:#7a5a22;margin:0 0 10px!important;font-size:.92rem}
+#matrix .aqm-chakra-aspect{padding:12px 0 6px;border-top:1px dashed #EDE3D5}
+#matrix .aqm-chakra-aspect-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#matrix .aqm-chakra-aspect-name{color:#7a6b63;font-size:.88rem;font-weight:600}
+#matrix .aqm-chakra-lead{color:#6b5a54;font-size:.92rem;margin:0 0 4px!important}
+#matrix .aqm-chakra-note{font-size:.82rem;color:#8a7a72;text-align:center;margin-top:12px!important}
+#matrix .aqm-line-entry{margin:0 0 26px;padding-bottom:6px;border-bottom:1px solid #EDE3D5}
+#matrix .aqm-line-entry:last-child{border-bottom:0}
+#matrix .aqm-line-entry .aqm-slot-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#matrix .aqm-sec-lead{font-size:1.02rem;color:#4a1a2b}
+#matrix .aqm-slot-gemini .aqm-g-sub{margin:10px 0 0;padding:0;list-style:none}
+
+/* شارات الثلاثية في عنوان البرنامج المركب */
+#matrix .aqm-code-badges{display:inline-flex;flex-wrap:wrap;gap:6px;margin-inline-start:10px;vertical-align:middle}
+
+/* ===== التوقعات الزمنية (عرض فقط) ===== */
+.aqm-forecast { margin: 18px 0 8px; padding: 16px; border: 1.2px solid #E0C88F; border-radius: 18px; background: linear-gradient(160deg, #FFFDF7, #FAF1DC); box-shadow: 0 4px 12px rgba(122,46,72,.07); scroll-margin-top: 70px; }
+.aqm-fc-title { margin: 0 0 4px; font-size: 1.1rem; color: #4A1224; }
+.aqm-fc-sub { margin: 0 0 14px; font-size: .82rem; color: #7A5A4A; line-height: 1.7; }
+.aqm-fc-sec { margin: 18px 0 10px; font-size: .95rem; color: #6A2038; }
+.aqm-fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.aqm-fc-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1.2px solid #E0C88F; border-radius: 16px; background: #FFFEFA; }
+.aqm-fc-c-year { border-color: #C5A46D; background: linear-gradient(160deg, #FFFDF7, #F7EBCF); }
+.aqm-fc-head { display: flex; align-items: center; gap: 10px; }
+.aqm-fc-head h4 { margin: 0; font-size: .98rem; color: #4A1224; line-height: 1.35; }
+.aqm-fc-head small { display: block; font-size: .74rem; color: #7A5A4A; margin-top: 2px; }
+.aqm-fc-kicker { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .02em; color: #A5803C; }
+.aqm-fc-num { flex: 0 0 auto; min-width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(135deg, #8A3350, #6A2038 55%, #4A1224); color: #FFF3D6; font-weight: 800; font-size: 1.05rem; }
+.aqm-fc-line { margin: 0; font-size: .84rem; line-height: 1.7; color: #5A3A32; }
+.aqm-fc-aux { margin: 0; font-size: .78rem; color: #7A5A4A; }
+.aqm-fc-aux b { color: #6A2038; }
+.aqm-fc-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.aqm-fc-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid #C5A46D; background: rgba(197,164,109,.16); color: #6A2038; font-size: .74rem; font-weight: 700; line-height: 1.5; }
+.aqm-fc-read { align-self: flex-start; margin-top: auto; padding: 7px 14px; border-radius: 999px; border: 1px solid #C5A46D; background: transparent; color: #6A2038; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
+.aqm-fc-read:hover, .aqm-fc-read:focus-visible { background: #6A2038; color: #FFF3D6; outline: none; }
+.aqm-fc-months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.aqm-fc-month button.aqm-fc-open { width: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 0 8px; align-items: center; text-align: start; padding: 8px 10px; border: 1.2px solid #E0C88F; border-radius: 14px; background: #FFFEFA; color: inherit; font: inherit; cursor: pointer; }
+.aqm-fc-month .aqm-fc-num { grid-row: 1 / 3; min-width: 34px; height: 34px; font-size: .9rem; border-radius: 11px; }
+.aqm-fc-mname { font-size: .82rem; font-weight: 800; color: #4A1224; }
+.aqm-fc-mdate { font-size: .7rem; color: #7A5A4A; }
+.aqm-fc-month.is-now button { border-color: #C5A46D; background: linear-gradient(160deg, #FFFDF7, #F4E6C6); box-shadow: 0 3px 10px rgba(122,46,72,.12); }
+@media (max-width: 480px) { .aqm-forecast { padding: 12px; } .aqm-fc-months { grid-template-columns: 1fr 1fr; } }
+#matrix .aqm-forecast .aqm-fc-num { display: grid; place-items: center; width: 42px; min-width: 42px; height: 42px; padding: 0; border-radius: 13px; }
+#matrix .aqm-forecast .aqm-fc-month .aqm-fc-num { width: 34px; min-width: 34px; height: 34px; }
+#matrix .aqm-forecast .aqm-fc-read { width: auto; min-height: 0; padding: 7px 14px; font-size: .78rem; background: transparent; color: #6A2038; border: 1px solid #C5A46D; border-radius: 999px; }
+#matrix .aqm-forecast .aqm-fc-month button.aqm-fc-open { font-size: inherit; min-height: 0; }
+
+/* منع اهتزاز الخلفية عند قفل التمرير أثناء النوافذ */
+html:has(#matrix) { scrollbar-gutter: stable; }
+html.aqm-xr-open, html.aqm-sheet-open { overflow: hidden; scrollbar-gutter: stable; }
+
+.aqm-reflection{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(139,26,43,.25);color:#7a2a2f}
+.mxm-ptslot:empty{display:none}

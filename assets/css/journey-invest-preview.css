@@ -1,0 +1,34 @@
+/* معاينة فقط (غير منشورة): نافذتا «ابدأ رحلتك» و«استثمر في ذاتك».
+   مراجعة ثانية بعد ملاحظته: بدون أي رسوم/نجوم في الخلفية — خلفية كريمية سادة
+   (هو هيجيب خلفياته بنفسه لاحقًا)، وخط كبير واضح ومنظم زي الأصل.
+   المتبقي من التحسين: ملء الشاشة الأولى (شعار فوق، نص في النص، تلميح تحت)
+   ودخول أنعم، دون تغيير أحجام الخطوط الأصلية. */
+
+/* خلفية سادة + ستارة كريمية تنكشف بهدوء عند الفتح */
+.aqj,.aqv{background:#FBF8F2}
+.aqj:before,.aqv:before{content:"";position:fixed;inset:0;background:#FBF8F2;opacity:1;transition:opacity .8s ease .05s;pointer-events:none;z-index:0}
+.aqj.is-open:before,.aqv.is-open:before{opacity:0}
+.aqj .aqj-in,.aqv .aqv-in{position:relative;z-index:1;transform:translateY(16px);transition:transform .85s cubic-bezier(.2,.75,.25,1)}
+.aqj.is-open .aqj-in,.aqv.is-open .aqv-in{transform:none}
+
+/* ---------- «ابدأ رحلتك»: شاشة أولى ممتلئة، خط كبير واضح ---------- */
+.aqj-intro{min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(22px + env(safe-area-inset-top,0px)) 24px calc(26px + env(safe-area-inset-bottom,0px))}
+.aqj-emblem{display:block;width:74px;height:74px;border-radius:50%;background:url("../images/brand/logo-mark-160.png") center/contain no-repeat;box-shadow:0 12px 26px -12px rgba(90,26,46,.4),0 0 0 1px rgba(200,161,90,.5),0 0 0 7px rgba(255,253,248,.78)}
+.aqj-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:auto 0 16px;font-size:13px;letter-spacing:.14em;color:#8a6a2a;font-weight:600}
+.aqj-eyebrow:before,.aqj-eyebrow:after{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,#C8A15A)}
+.aqj-eyebrow:after{background:linear-gradient(90deg,#C8A15A,transparent)}
+.aqj-hint{margin:auto 0 0}
+
+/* ---------- «استثمر في ذاتك»: نفس الامتلاء بدون رسوم ---------- */
+.aqv-hero{min-height:100svh;min-height:100dvh;justify-content:flex-start;padding:calc(24px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.aqv-emblem{display:block;width:74px;height:74px;border-radius:50%;background:url("../images/brand/logo-mark-160.png") center/contain no-repeat;box-shadow:0 12px 26px -12px rgba(90,26,46,.4),0 0 0 1px rgba(200,161,90,.5),0 0 0 7px rgba(255,253,248,.78);margin:0 auto}
+.aqv-hero .aqv-orn{margin:auto auto 18px}
+.aqv-hint{margin-top:auto}
+
+/* ---------- دخول أنعم للعناصر ---------- */
+.aqj [data-r],.aqv [data-r]{transform:translateY(22px);filter:blur(4px);transition:opacity .85s ease,transform .85s cubic-bezier(.16,.8,.26,1),filter .85s ease;transition-delay:var(--d,0ms)}
+.aqj [data-r].in,.aqv [data-r].in{transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){
+  .aqj:before,.aqv:before{transition:none;opacity:0}
+  .aqj .aqj-in,.aqv .aqv-in{transform:none;transition:none}
+}

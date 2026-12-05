@@ -1,0 +1,58 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>معاينة · قراءة الميلاد بالبطاقة</title>
+<link rel="stylesheet" href="../../assets/dist/aq-bundle-css1-a10817b941.css">
+<link rel="stylesheet" href="../../assets/dist/aq-bundle-css2-2b2664e18c.css">
+<link rel="stylesheet" href="../../assets/dist/aq-bundle-css3-7209da45fe.css">
+<link rel="stylesheet" href="../../assets/css/chart-clean.css">
+<style>
+@font-face{font-family:Cairo;font-weight:600;src:url(../../assets/fonts/Cairo-600.woff) format('woff')}
+@font-face{font-family:Cairo;font-weight:800;src:url(../../assets/fonts/Cairo-800.woff) format('woff')}
+@font-face{font-family:Amiri;font-weight:700;src:url(../../assets/fonts/Amiri-Bold.woff2) format('woff2')}
+html,body{margin:0;background:#fffaf0!important}
+body{min-height:100vh;font-family:Cairo,system-ui,sans-serif;color:#3a2a22;background:radial-gradient(90% 40% at 100% 0,rgba(230,194,122,.45),transparent 60%),radial-gradient(80% 40% at 0 45%,rgba(205,160,200,.22),transparent 60%),linear-gradient(180deg,#fffaf0,#f8efdc)!important}
+.pv{max-width:520px;margin:0 auto;padding:20px 16px 60px}
+.pv-h{margin:0 0 16px}
+.pv-k{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.02em;color:#8a6a2f;background:rgba(200,150,58,.14);border:1px solid rgba(200,150,58,.4);border-radius:999px;padding:5px 11px}
+.pv-h h1{font:700 1.5rem/1.35 Amiri,serif;color:#5a182a;margin:10px 0 6px}
+.pv-n{margin:0;font-size:.86rem;line-height:1.85;color:#6b5145;font-weight:600}
+.pv-c{margin:8px 0 0;font-size:.76rem;color:#8a7366;font-weight:700}
+.pv-lab{margin:22px 0 10px;font-size:.82rem;font-weight:800;color:#8a6a2f}
+.nd-rows{gap:12px}
+.nd-row{font-family:Cairo,system-ui,sans-serif}
+.nd-row b{font-size:.9rem;color:#4A1428}
+.nd-row span{font-size:.76rem;color:#6b4a52}
+</style></head>
+<body>
+<div class="pv">
+  <div class="pv-h">
+    <span class="pv-k">معاينة خاصة · غير منشورة</span>
+    <h1>قراءة الميلاد: البطاقة محل الصف</h1>
+    <p class="pv-n">النص اللي فيه الحقول الجديدة يظهر كبطاقة: عنوان، ملخص، وزر «تعمّق أكثر» يفتح النص العميق. الصفوف اللي بلا الحقول الجديدة تفضل زي ما هي.</p>
+    <p class="pv-c" id="cnt"></p>
+  </div>
+  <div class="nd-rows" id="list"></div>
+  <p class="pv-lab" id="oldlab" hidden>الصفوف القديمة كما هي (بلا الحقول الجديدة)</p>
+  <div class="nd-rows" id="old"></div>
+</div>
+<script src="../../assets/js/readings-v2.js"></script>
+<script>
+(function(){
+  var BODIES=['sun','moon','mercury','venus','mars'];
+  var LAB={core:'الجسم في البيت',sign_only:'الجسم في البرج',sign_tint:'لون البرج',house_cusp:'رأس البيت',angle:'الزوايا',aspect:'الاتصالات',modifier:'معدّلات الرجعية',house_blend:'إسهامات كواكب البيت',stellium:'التجمعات',reference:'المراجع العامة'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  Promise.all(BODIES.map(function(b){return fetch('../../data/interpretations/'+b+'.json').then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})})).then(function(lists){
+    var all=[],v2=[],plain=[];
+    lists.forEach(function(a){ (Array.isArray(a)?a:[]).forEach(function(e){ if(!e||e.status!=='approved'||!e.text)return; all.push(e); if(window.AqReadingsV2&&window.AqReadingsV2.isV2(e))v2.push(e); else plain.push(e); }); });
+    document.getElementById('cnt').textContent=v2.length+' نص فيها الحقول الجديدة من '+all.length+' نص في '+BODIES.length+' ملفات.';
+    document.getElementById('list').innerHTML=v2.slice(0,8).map(function(e){return window.AqReadingsV2.card(e)}).join('');
+    var rows=plain.filter(function(e){return e.layer==='sign_only'}).slice(0,2).concat(plain.filter(function(e){return e.layer==='core'}).slice(0,1));
+    var G={sun:'☉',moon:'☽',mercury:'☿',venus:'♀',mars:'♂',jupiter:'♃',saturn:'♄',uranus:'♅',neptune:'♆',pluto:'♇'};
+    function plainTitle(t){return String(t||'').replace(/\*\*/g,'')}
+    document.getElementById('old').innerHTML=rows.map(function(e){
+      var body=(e.id.split('.')[2]||'');
+      return '<div class="nd-row il-row" role="button" tabindex="0"><span class="nd-rg">'+(G[body]||'◈')+'</span><b>'+esc(plainTitle(e.title))+'</b><span>'+esc(LAB[e.layer]||e.layer||'')+'</span><span class="nd-rh">نص كامل</span></div>';
+    }).join('');
+    document.getElementById('oldlab').hidden=!rows.length;
+  });
+})();
+</script>
+</body></html>

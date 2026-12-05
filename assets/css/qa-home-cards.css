@@ -1,0 +1,8 @@
+/* QA fix 5 — home: readable type scale in the karma/2027 and tool cards (desktop only).
+   Matches the winning rules in aq-bundle-css3 (.aqh-system-body h3/p, .aqh-tool-t b/small). */
+@media(min-width:900px){
+html body #home.aqh .aqh-fuse .aqh-system .aqh-system-body h3:not(#_a):not(#_b){font-size:clamp(16px,1.15vw,18px)!important;line-height:1.4!important}
+html body #home.aqh .aqh-fuse .aqh-system .aqh-system-body p:not(#_a):not(#_b){font-size:clamp(13px,.95vw,14.5px)!important;line-height:1.7!important}
+html body #home.aqh .aqh-fuse #aqh-tools .aqh-tool-t b:not(#_a):not(#_b){font-size:clamp(20px,1.6vw,26px)!important;line-height:1.25!important}
+html body #home.aqh .aqh-fuse #aqh-tools .aqh-tool-t small:not(#_a):not(#_b){font-size:clamp(12.5px,.95vw,14px)!important;line-height:1.65!important}
+}

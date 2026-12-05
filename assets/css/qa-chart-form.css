@@ -1,0 +1,7 @@
+/* QA fix 2 — chart form: balanced two-column cards, no stretched empty card, tighter intro gap */
+@media(min-width:700px){
+html body main section#chart#chart#chart.ntx.sec:target:not(#_a) #cform .ntx-pans{grid-template-columns:1fr 1fr!important}
+html body main section#chart#chart#chart.ntx.sec:target:not(#_a) #cform .ntx-pans>.ntx-pan:nth-child(4){grid-column:1/-1!important}
+html body main section#chart#chart#chart.ntx.sec:target:not(#_a) #cform .ntx-pans>.ntx-pan:nth-child(4) .two.ntx-set{grid-template-columns:1fr 1fr!important;gap:12px!important}
+html body section#chart.ntx .ntx-head:not(#_a){min-height:0!important}
+}

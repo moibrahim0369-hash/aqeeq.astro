@@ -1,0 +1,422 @@
+/* العبورات الآن: صف عريض في الرئيسية + صفحة كاملة (غربي وفيدي، بطيئة، زوايا، تراجعات، أطوار القمر).
+   البيانات حيّة من محرك الموقع (window.AqTransit / window.Astro). المعاينة: ?dfxdate=YYYY-MM-DD تجرب تاريخًا آخر.
+   نصوص هذا القسم كُتبت له، ونصوص السماء الموجودة تُستعمل كما هي ولا تُعدَّل. */
+(function () {
+  'use strict';
+  var IMG = '/assets/images/transits/';
+  var SG = ['الحمل', 'الثور', 'الجوزاء', 'السرطان', 'الأسد', 'العذراء', 'الميزان', 'العقرب', 'القوس', 'الجدي', 'الدلو', 'الحوت'];
+  var PN = { moon: 'القمر', sun: 'الشمس', mercury: 'عطارد', venus: 'الزهرة', mars: 'المريخ', jupiter: 'المشتري', saturn: 'زحل', uranus: 'أورانوس', neptune: 'نبتون', pluto: 'بلوتو' };
+  var ORDER = ['moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+  var SLOW = { jupiter: 1, saturn: 1, uranus: 1, neptune: 1, pluto: 1 };
+  var THEME = { sun: 'الحضور والهوية', moon: 'المزاج والحاجة', mercury: 'الكلام والتفكير', venus: 'الحب والقيمة', mars: 'الدافع والحدّة', jupiter: 'الاتساع والمعنى', saturn: 'الحدود والالتزام', uranus: 'التغيير والتحرر', neptune: 'الحلم والضباب', pluto: 'العمق والتحول' };
+  var BG = { moon: 'tr-moon', sun: 'tr-sun', mercury: 'tr-mercury', venus: 'tr-venus', mars: 'tr-mars', jupiter: 'tr-jupiter', saturn: 'tr-saturn', uranus: 'tr-uranus', neptune: 'tr-neptune', pluto: 'tr-pluto', eclipse: 'tr-eclipse' };
+  var VBG = { sun: '886a3e59', moon: 'b19262b8', mercury: '4ac61e28', venus: '75274914', mars: '84abb96c', jupiter: '611dcdeb', saturn: '10f33eed' };
+  var ABG = { conj: '4e6a780b', sextile: 'c4de20dc', square: 'c938f5a1', trine: 'e81004e0', opp: 'b1b1db23' };
+  var PBG = { cur: '5a2acc04', nnew: '783e98c1', nfull: '6c4895bf' };
+  var INTRO = {
+    moon: 'القمر يمر الآن في برج {s}. هو أسرع الأجرام تبدلًا، فلا يبقى في برج أكثر من يومين ونصف تقريبًا، ولهذا يتغير المزاج العام من يوم إلى يوم. قد تلاحظ أن الحديث من حولك ومزاجك الشخصي يميلان إلى لون هذا البرج في هذه الساعات.',
+    sun: 'الشمس تعبر الآن برج {s}. هي مركز الحضور والوعي، وحين تدخل برجًا يتجه الانتباه العام إلى موضوعه نحو شهر كامل. قد تلاحظ أن ما يشغل الناس يميل إلى لون هذا البرج دون أن يتفق عليه أحد.',
+    mercury: 'عطارد في برج {s} الآن. هو كوكب الكلام والرسائل والتفكير اليومي، فيتأثر به طريقة سماعك وطريقة قولك أكثر من مشاعرك. قد تجد أن المحادثات تأخذ نبرة البرج، وأن بعض الأفكار تلحّ عليك لتُكتب أو تُقال.',
+    venus: 'الزهرة تمر الآن في برج {s}. هي ميزان ما نحب وما نقدّره، وتحدد شكل اللطف والرغبة في القرب. قد تلاحظ أن ذوقك وطريقتك في الاهتمام بمن حولك تميل إلى هذا البرج في هذه الأسابيع.',
+    mars: 'المريخ في برج {s}. هو كوكب الدافع والحدّة والفعل، وفي كل برج يغيّر الطريقة التي نبدأ بها وننفعل. قد تلاحظ أن طاقتك تتجه إلى أمر بعينه، وأن صبرك يقصر أو يطول بحسب البرج.',
+    jupiter: 'المشتري يعبر برج {s} منذ فترة، وهو يقيم في كل برج نحو عام. هو كوكب الاتساع والمعنى والثقة، وأثره يُرى في أفق الحياة العامة أكثر من يومك الصغير. قد تلاحظ أن أسئلة وفرصًا كبيرة تدور حول موضوع هذا البرج.',
+    saturn: 'زحل في برج {s}، وهو يقيم في البرج الواحد نحو سنتين ونصف. هو كوكب الحدود والالتزام والوقت، وأثره بطيء وعميق لا يُقاس بيوم. قد تلاحظ أن أمورًا تُطلب منك بجدية في مجال هذا البرج، وأن ما بُني على عجل يظهر تعبه.',
+    uranus: 'أورانوس في برج {s} منذ سنوات، وهو يقيم في البرج نحو سبع سنوات. هو كوكب التغيير المفاجئ والتحرر من القوالب. أثره جيلي أكثر منه شخصي؛ قد تلاحظ أن الناس تعيد التفكير فيما كان يبدو ثابتًا ضمن موضوع هذا البرج.',
+    neptune: 'نبتون في برج {s}، ويقيم في البرج نحو أربعة عشر عامًا. هو كوكب الحلم والضباب والتعاطف. أثره في الجو العام، فقد تلاحظ ميلًا جماعيًا إلى المثال والخيال وإلى صعوبة رؤية الحدود بوضوح ضمن موضوع هذا البرج.',
+    pluto: 'بلوتو في برج {s}، ويقيم في البرج بين اثني عشر وثلاثين عامًا. هو كوكب العمق والتحول البطيء وما يُدفن ثم يخرج. أثره فيما يتغير ببطء داخل المجتمع وداخلك، وقد تلاحظ أن موضوعات هذا البرج تُفتح بجدية أكبر من المعتاد.'
+  };
+  var RETRO = {
+    mercury: 'وعطارد الآن يتراجع ظاهريًا، أي يبدو في السماء كأنه يسير إلى الخلف. هي فترة تُراجع فيها الرسائل والاتفاقات وتعود إليك أحاديث قديمة، فاقرأ مرتين قبل أن ترسل.',
+    venus: 'والزهرة الآن متراجعة ظاهريًا. تعود فيها أسئلة قديمة عن الحب والقيمة وعن من يستحق مكانه في حياتك، وهي فترة لإعادة النظر أكثر منها لبدايات جديدة.',
+    mars: 'والمريخ الآن متراجع ظاهريًا. يتباطأ الدافع وتعود أمور تأجلت، وقد تشعر أن طاقتك تدور في المكان نفسه، فاجعل هذا الوقت لإعادة ترتيب الخطة لا لمعركة جديدة.',
+    jupiter: 'والمشتري الآن متراجع ظاهريًا. يتجه اتساعه إلى الداخل: ما الذي أؤمن به حقًا؟ وما الذي كبر أكثر من اللازم؟ هي فترة لمراجعة المعنى قبل الاتساع من جديد.',
+    saturn: 'وزحل الآن متراجع ظاهريًا. تعود المسؤوليات القديمة لتُراجع: ما الذي بنيته على أساس سليم وما الذي يحتاج إعادة بناء؟ الأثر هادئ لكنه صادق.',
+    uranus: 'وأورانوس الآن متراجع ظاهريًا. يتجه التغيير إلى الداخل، وقد تلاحظ رغبة في التحرر من قالب قديم دون أن تعرف بعد كيف.',
+    neptune: 'ونبتون الآن متراجع ظاهريًا. يخف الضباب قليلًا فتظهر الصور على حقيقتها، وقد تراجع أحلامًا ووعودًا كنت ترى فيها أكثر مما فيها.',
+    pluto: 'وبلوتو الآن متراجع ظاهريًا. يعمل التحول في العمق بصمت، وقد تعود موضوعات قديمة لتُفهم بدل أن تُدفن من جديد.'
+  };
+  var CLOSE = ['هذا وصف للجو العام وليس حكمًا على يومك. خذ منه ما يشبهك واترك الباقي.', 'لا شيء هنا يحدد ما سيحدث لك. هو إشارة إلى مناخ قد تشعر به، وأنت من يقرر ماذا تفعل به.', 'اقرأ هذا كما تقرأ حال الطقس: يفيدك في اختيار ملابسك، ولا يقرر وجهتك.'];
+  var ASPN = { conj: 'اقتران', sextile: 'تسديس', square: 'تربيع', trine: 'تثليث', opp: 'مقابلة' };
+  var ASPA = { conj: 0, sextile: 60, square: 90, trine: 120, opp: 180 };
+  var ASPT = {
+    conj: 'في الاقتران يلتقي الكوكبان في النقطة نفسها فتمتزج طبيعتاهما ويصعب الفصل بينهما. هو أقوى أنواع الزوايا حضورًا، ويشبه بداية فصل جديد في الموضوع الذي يجمعهما.',
+    sextile: 'التسديس زاوية فرصة هادئة: الكوكبان يتعاونان بلا ضغط، وما يظهر منه يحتاج منك خطوة صغيرة كي يتحول إلى شيء ملموس.',
+    square: 'التربيع زاوية احتكاك: الكوكبان يسحبان في اتجاهين مختلفين فيظهر توتر يدفعك إلى الحركة. هو مزعج أحيانًا لكنه من أكثر الزوايا إنتاجًا للتغيير.',
+    trine: 'التثليث زاوية انسياب: الكوكبان من عنصر واحد فيتفاهمان بسهولة. قد تشعر أن الأمور تمشي بلا جهد، والخطر الوحيد أن تمر الفرصة لأنها لا تُلحّ عليك.',
+    opp: 'في المقابلة يقف الكوكبان على طرفي السماء، كل منهما يرى ما لا يراه الآخر. هي زاوية وعي وتوازن: ما كان ينقصك يظهر في مرآة الطرف المقابل، وتُطلب منك مصالحة بينهما.'
+  };
+  var CNT = 0;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function T() { return window.AqTransit; }
+  function nowMs() { return T() ? T().now() : Date.now(); }
+  function fdate(ms) { return new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }); }
+  function ayan(ms) { return 23.853 + (ms - Date.UTC(2000, 0, 1)) / (365.25 * 864e5) * 0.013969; }
+  function wrap(x) { return ((x % 360) + 360) % 360; }
+  function sgn(lon) { return Math.floor(wrap(lon) / 30); }
+  function phaseName(e) { return e < 10 || e > 350 ? 'قمر جديد' : e < 80 ? 'هلال متزايد' : e < 100 ? 'تربيع أول' : e < 170 ? 'أحدب متزايد' : e < 190 ? 'بدر' : e < 260 ? 'أحدب متناقص' : e < 280 ? 'تربيع أخير' : 'هلال متناقص'; }
+
+  /* الكرة: رسم SVG لكل كوكب. القمر يظهر بطوره الحقيقي */
+  var ORB = {
+    sun: ['#fff6c8', '#ffc247', '#ff8a1f'], mercury: ['#efece6', '#a3acb6', '#5d6670'], venus: ['#fff1d6', '#f2c98a', '#d99a62'],
+    mars: ['#ffb48a', '#d9582f', '#8e2a1a'], jupiter: ['#f6e3be', '#d9a76a', '#9c6a3c'], saturn: ['#f6e6b6', '#d2b072', '#8d7240'],
+    uranus: ['#e0fcff', '#86d9e2', '#4aa7b8'], neptune: ['#b4d0ff', '#4f7ee6', '#233f9e'], pluto: ['#eddccf', '#a98e82', '#5f4a44']
+  };
+  function orb(p, size, e) {
+    var id = 'o' + (++CNT), s = size || 100, g = ORB[p] || ORB.sun, x = '';
+    x += '<svg class="nt-orb" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" aria-hidden="true"><defs>';
+    if (p === 'moon') {
+      x += '<radialGradient id="' + id + 'm" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#f1e6c8"/><stop offset="1" stop-color="#cdbf98"/></radialGradient>';
+    } else {
+      x += '<radialGradient id="' + id + 'g" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="' + g[0] + '"/><stop offset=".55" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[2] + '"/></radialGradient>';
+    }
+    x += '<radialGradient id="' + id + 's" cx="35%" cy="30%" r="80%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>';
+    x += '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>';
+    x += '<clipPath id="' + id + 'c"><circle cx="60" cy="60" r="38"/></clipPath></defs>';
+    if (p === 'moon') {
+      var ee = e == null ? 90 : e, w = ee > 180, k = w ? 360 - ee : ee, c = Math.cos(k * Math.PI / 180), rx = Math.abs(c) * 38;
+      var lit = 'M60 22 A38 38 0 0 1 60 98 A' + rx.toFixed(2) + ' 38 0 0 ' + (c > 0 ? 0 : 1) + ' 60 22 Z';
+      x += '<circle cx="60" cy="60" r="46" fill="#fff3d0" opacity=".22" filter="url(#' + id + 'b)"/>';
+      x += '<circle cx="60" cy="60" r="38" fill="#3a3354"/><circle cx="60" cy="60" r="38" fill="#fff" opacity=".05"/>';
+      x += '<g' + (w ? ' transform="translate(120 0) scale(-1 1)"' : '') + '><path d="' + lit + '" fill="url(#' + id + 'm)"/></g>';
+      x += '<g clip-path="url(#' + id + 'c)" opacity=".28"><circle cx="48" cy="48" r="5" fill="#a89c78"/><circle cx="72" cy="66" r="7" fill="#a89c78"/><circle cx="56" cy="76" r="3.5" fill="#a89c78"/><circle cx="76" cy="44" r="3" fill="#a89c78"/></g>';
+    } else {
+      x += '<circle cx="60" cy="60" r="' + (p === 'sun' ? 52 : 46) + '" fill="' + g[1] + '" opacity="' + (p === 'sun' ? '.5' : '.3') + '" filter="url(#' + id + 'b)"/>';
+      if (p === 'saturn') x += '<ellipse cx="60" cy="60" rx="56" ry="15" fill="none" stroke="#c9a96a" stroke-width="7" opacity=".55" transform="rotate(-18 60 60)"/>';
+      x += '<circle cx="60" cy="60" r="38" fill="url(#' + id + 'g)"/>';
+      if (p === 'jupiter') x += '<g clip-path="url(#' + id + 'c)"><rect x="20" y="40" width="80" height="7" fill="#b9753f" opacity=".5"/><rect x="20" y="56" width="80" height="9" fill="#e9c79b" opacity=".6"/><rect x="20" y="72" width="80" height="6" fill="#a8683a" opacity=".5"/><ellipse cx="74" cy="68" rx="7" ry="4" fill="#c4553a" opacity=".7"/></g>';
+      if (p === 'mars') x += '<g clip-path="url(#' + id + 'c)" opacity=".4"><ellipse cx="52" cy="58" rx="12" ry="7" fill="#6e2012"/><circle cx="78" cy="48" r="5" fill="#6e2012"/></g>';
+      if (p === 'mercury' || p === 'pluto') x += '<g clip-path="url(#' + id + 'c)" opacity=".3"><circle cx="48" cy="52" r="5" fill="#4a4f57"/><circle cx="72" cy="68" r="6" fill="#4a4f57"/><circle cx="64" cy="42" r="3" fill="#4a4f57"/></g>';
+      if (p === 'venus') x += '<g clip-path="url(#' + id + 'c)" opacity=".5"><path d="M24 52 Q60 40 96 54" stroke="#fff" stroke-width="5" fill="none" opacity=".5"/><path d="M24 70 Q60 82 96 68" stroke="#c9824e" stroke-width="5" fill="none" opacity=".5"/></g>';
+      if (p === 'neptune') x += '<g clip-path="url(#' + id + 'c)"><path d="M30 56 Q60 48 92 60" stroke="#fff" stroke-width="4" fill="none" opacity=".45"/></g>';
+      if (p === 'uranus') x += '<ellipse cx="60" cy="60" rx="9" ry="52" fill="none" stroke="#bff3f6" stroke-width="3" opacity=".6" transform="rotate(20 60 60)"/>';
+      if (p === 'saturn') x += '<path d="M6 66 Q60 84 114 54" stroke="#e7c887" stroke-width="7" fill="none" opacity=".75" clip-path="inset(50% 0 0 0)" transform="rotate(-18 60 60)"/>';
+      x += '<circle cx="60" cy="60" r="38" fill="url(#' + id + 's)"/>';
+    }
+    return x + '</svg>';
+  }
+  function orbEcl(size) {
+    var id = 'o' + (++CNT), s = size || 100;
+    return '<svg class="nt-orb" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" aria-hidden="true"><defs><radialGradient id="' + id + '"><stop offset=".62" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".75" stop-color="#ffb347" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#' + id + ')"/><circle cx="60" cy="60" r="31" fill="#120b14"/><circle cx="60" cy="60" r="33" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".8"/></svg>';
+  }
+  function orbAsp(a, b, kind) {
+    return '<span class="nt-pair">' + orb(a, 62) + '<i class="nt-asp">' + ({ conj: '☌', sextile: '⚹', square: '□', trine: '△', opp: '☍' }[kind]) + '</i>' + orb(b, 62) + '</span>';
+  }
+
+  /* ---- المحرك ---- */
+  function bodies(ms) { return T().bodies(ms); }
+  function durOf(p, ms, key) {
+    var st = { moon: 3, sun: 12, mercury: 12, venus: 24, mars: 24, jupiter: 72, saturn: 168 }[p], mx = { moon: 40, sun: 70, mercury: 80, venus: 70, mars: 80, jupiter: 150, saturn: 160 }[p];
+    if (!st) return null;
+    var cur = sgn(bodies(ms)[p].lon + (key || 0));
+    var w = T().windowOf(function (t) { return sgn(bodies(t)[p].lon + (key || 0)) === cur; }, ms, st * 36e5, mx);
+    return w;
+  }
+  function elong(ms) { var b = bodies(ms); return wrap(b.moon.lon - b.sun.lon); }
+  function nextPhase(ms, target) {
+    var t = ms, e0 = wrap(elong(ms) - target), i;
+    for (i = 1; i < 130; i++) { var tt = ms + i * 6 * 36e5, e1 = wrap(elong(tt) - target); if (e1 < e0 && e0 - e1 > 100 || (e0 > 300 && e1 < 60)) return tt; e0 = e1; }
+    return null;
+  }
+  function build() {
+    var ms = nowMs(), b = bodies(ms), items = [], e = elong(ms), i;
+    ORDER.forEach(function (p) {
+      var o = b[p]; if (!o) return; var s = sgn(o.lon), deg = Math.floor(wrap(o.lon) % 30), w = null;
+      try { w = durOf(p, ms); } catch (x) { }
+      var sub = p === 'moon' ? phaseName(e) : ('عند ' + deg + '° من البرج');
+      var line = w ? ('يغادر البرج تقريبًا ' + fdate(w[1] + 36e5)) : (SLOW[p] && !w ? 'عبور بطيء يمتد سنوات' : '');
+      if (p === 'moon' && w) line = 'يغادر البرج ' + fdate(w[1] + 36e5);
+      items.push({ id: 'w-' + p, kind: SLOW[p] ? 'slow' : 'now', school: 'غربي', p: p, s: s, retro: !!o.retro, e: p === 'moon' ? e : null, title: PN[p] + ' في ' + SG[s], sub: sub, line: o.retro ? ('متراجع ℞ · ' + line) : line, bg: IMG + BG[p] + '.jpg', win: w });
+    });
+    try {
+      T().active().filter(function (a) { return /^tr-ecl-/.test(a.id); }).forEach(function (a) {
+        var em = /-(\d+)$/.exec(a.id);
+        items.push({ id: 'ecl-' + a.id, kind: 'now', school: 'غربي', p: 'eclipse', s: em ? +em[1] : sgn(b.sun.lon), title: a.title, sub: 'حدث فلكي', line: a.tag, bg: IMG + BG.eclipse + '.jpg', ecl: a });
+      });
+    } catch (x) { }
+    var ay = ayan(ms);
+    ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'].forEach(function (p) {
+      var o = b[p]; if (!o) return; var s = sgn(o.lon - ay), w = null;
+      try { w = durOf(p, ms, -ay); } catch (x) { }
+      items.push({ id: 'v-' + p, kind: 'vedic', school: 'فيدي', p: p, s: s, retro: !!o.retro, e: p === 'moon' ? e : null, title: PN[p] + ' في ' + SG[s], sub: 'الحساب النجمي · غربيًا في ' + SG[sgn(o.lon)], line: w ? ('يغادر البرج النجمي تقريبًا ' + fdate(w[1] + 36e5)) : '', bg: IMG + 'tr-spare-' + VBG[p] + '.jpg', vedic: true, ay: ay });
+    });
+    ORDER.slice(1).forEach(function (p) { if (b[p] && b[p].retro && p !== 'sun') items.push({ id: 'r-' + p, kind: 'retro', school: 'غربي', p: p, s: sgn(b[p].lon), retro: true, title: PN[p] + ' متراجع', sub: 'في ' + SG[sgn(b[p].lon)], line: 'تراجع ظاهري', bg: IMG + BG[p] + '.jpg' }); });
+    var ps = ORDER.slice(1), seen = 0;
+    for (i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) {
+      var A = b[ps[i]], B = b[ps[j]]; if (!A || !B) continue;
+      var d = Math.abs(wrap(A.lon - B.lon)); if (d > 180) d = 360 - d;
+      for (var k in ASPA) {
+        var orbv = Math.abs(d - ASPA[k]);
+        if (orbv <= 5) {
+          var b2 = bodies(ms + 864e5), d2 = Math.abs(wrap(b2[ps[i]].lon - b2[ps[j]].lon)); if (d2 > 180) d2 = 360 - d2;
+          var app = Math.abs(d2 - ASPA[k]) < orbv;
+          items.push({ id: 'a-' + ps[i] + '-' + ps[j] + '-' + k, kind: 'aspect', school: 'غربي', p: ps[i], q: ps[j], sA: sgn(A.lon), sB: sgn(B.lon), asp: k, orb: orbv, app: app, title: PN[ps[i]] + ' ' + ASPN[k] + ' ' + PN[ps[j]], sub: orbv.toFixed(1) + ' درجة عن الدقة، ' + (app ? 'يقترب منها' : 'يبتعد عنها'), line: 'زاوية ' + ASPN[k], bg: IMG + 'tr-spare-' + ABG[k] + '.jpg' });
+        }
+      }
+    }
+    items.sort(function (x, y) { return (x.kind === 'aspect' && y.kind === 'aspect') ? x.orb - y.orb : 0; });
+    var nn = nextPhase(ms, 0), nf = nextPhase(ms, 180);
+    items.push({ id: 'ph-cur', kind: 'phase', school: 'غربي', p: 'moon', s: sgn(b.moon.lon), e: e, title: 'القمر الآن: ' + phaseName(e), sub: 'طور القمر', line: 'يضيء ' + Math.round((1 - Math.cos(e * Math.PI / 180)) / 2 * 100) + '٪', bg: IMG + 'tr-spare-' + PBG.cur + '.jpg', ph: 'cur' });
+    if (nn) items.push({ id: 'ph-nn', kind: 'phase', school: 'غربي', p: 'sun', s: sgn(bodies(nn).sun.lon), e: 0, title: 'القمر الجديد القادم', sub: 'تقريبًا ' + fdate(nn), line: 'بداية دورة', bg: IMG + 'tr-spare-' + PBG.nnew + '.jpg', ph: 'nnew', at: nn });
+    if (nf) items.push({ id: 'ph-nf', kind: 'phase', school: 'غربي', p: 'moon', s: sgn(bodies(nf).moon.lon), e: 180, title: 'البدر القادم', sub: 'تقريبًا ' + fdate(nf), line: 'ذروة الدورة', bg: IMG + 'tr-spare-' + PBG.nfull + '.jpg', ph: 'nfull', at: nf });
+    return items;
+  }
+
+  /* ---- النصوص ---- */
+  function ensure() {
+    var jobs = [];
+    function inj(src) { return new Promise(function (res) { var s = document.createElement('script'); s.src = src; s.onload = function () { res(); }; s.onerror = function () { res(); }; document.head.appendChild(s); }); }
+    if (!window.AqSignReads) { var m = document.querySelector('meta[name="aq-lazy"][content*="sky-sign-reads"]'); jobs.push(inj(m ? m.getAttribute('content') : 'assets/js/sky-sign-reads.js')); }
+    if (!window.AqMoonSigns) jobs.push(inj('assets/js/sky-moon-signs.js'));
+    if (!window.AqIngress) jobs.push(inj('assets/js/sky-ingress.js'));
+    return Promise.all(jobs);
+  }
+  function signRead(p, s) {
+    if (p === 'moon' && window.AqMoonSigns && window.AqMoonSigns[s]) return window.AqMoonSigns[s].t;
+    return window.AqSignReads && window.AqSignReads[p] && window.AqSignReads[p][s] || '';
+  }
+  function closing(p) { return CLOSE[Math.max(0, ORDER.indexOf(p)) % 3]; }
+  function text(it) {
+    var m = [], ms = nowMs();
+    if (it.ecl) return [it.ecl.lead].concat(it.ecl.more || []);
+    if (it.kind === 'aspect') {
+      m.push('يلتقي ' + PN[it.p] + ' (' + THEME[it.p] + ') مع ' + PN[it.q] + ' (' + THEME[it.q] + ') بزاوية ' + ASPN[it.asp] + ' الآن، والفرق عن الدقة نحو ' + it.orb.toFixed(1) + ' درجة، وهو ' + (it.app ? 'يقترب منها' : 'يبتعد عنها') + '.');
+      m.push('# ما نوع هذه الزاوية'); m.push(ASPT[it.asp]);
+      m.push('# ما قد تلاحظه'); m.push('الموضوعان اللذان يجمعهما هذا العبور هما ' + THEME[it.p] + ' من جهة، و' + THEME[it.q] + ' من جهة أخرى. قد تلاحظ أن أمرًا من الأول يلتقي بأمر من الثاني في حياتك اليومية، وأن الطريقة التي يتعاونان بها أو يتجاذبان هي ما تحمله ' + ASPN[it.asp] + '.');
+      m.push(closing(it.p)); return m;
+    }
+    if (it.kind === 'phase') {
+      var e = it.e;
+      if (it.ph === 'cur') { m.push('القمر الآن في طور ' + phaseName(e) + '، ويضيء نحو ' + Math.round((1 - Math.cos(e * Math.PI / 180)) / 2 * 100) + '٪ من قرصه المرئي.'); m.push('# ماذا يعني هذا الطور'); m.push(e < 90 || e > 270 ? 'حين يكون القمر في نصفه المظلم تميل الطاقة إلى الداخل: بدايات صغيرة وبذور وأفكار لم تُقل بعد. قد تلاحظ أنك أكثر ميلًا إلى الهدوء منك إلى الظهور.' : 'حين يكون القمر في نصفه المضيء تميل الطاقة إلى الخارج: يظهر ما بُذر ويطلب أن يُرى ويُحسم. قد تلاحظ أن المشاعر أوضح، وأن الناس أقرب إلى المواجهة منهم إلى الصمت.'); }
+      else if (it.ph === 'nnew') { m.push('القمر الجديد القادم تقريبًا يوم ' + fdate(it.at) + '. هو لحظة تلتقي فيها الشمس والقمر في نقطة واحدة، فيبدأ فصل جديد صغير.'); m.push('# ما قد تلاحظه'); m.push('قبل القمر الجديد بيومين يميل الناس إلى الانطفاء والهدوء، وبعده بقليل تعود الرغبة في أن يبدأوا شيئًا. هذا وقت يناسب أن تسأل ماذا أريد أن أزرع، دون أن تلزم نفسك بجواب كبير.'); }
+      else { m.push('البدر القادم تقريبًا يوم ' + fdate(it.at) + '. هو لحظة تقف فيها الشمس والقمر على طرفي السماء، فيظهر ما كان مختبئًا.'); m.push('# ما قد تلاحظه'); m.push('حول البدر تشتد المشاعر وتصير الأمور أوضح وأعلى صوتًا، وقد ينام الناس أقل ويتأثر مزاجهم. من الحكمة ألا تتخذ قرارًا نهائيًا في ذروة الانفعال، بل أن تلاحظ ما يظهر وتتركه يهدأ.'); }
+      m.push(closing('moon')); return m;
+    }
+    var p = it.p, s = it.s;
+    if (it.kind === 'retro') {
+      m.push(PN[p] + ' في برج ' + SG[s] + ' يبدو الآن كأنه يعود إلى الخلف في السماء.');
+      m.push('# ما هو التراجع الظاهري'); m.push('التراجع ليس توقفًا حقيقيًا للكوكب، بل تأثير بصري يحدث لأن الأرض تتجاوزه في مدارها. في الرمز الفلكي يُقرأ كوقت للمراجعة والعودة بدل البدء.');
+      m.push('# ما قد تلاحظه'); m.push(RETRO[p].replace(/^و/, ''));
+      m.push('# ' + 'الموضوع الذي يمسه'); m.push(PN[p] + ' يتعلق بـ' + THEME[p] + '، فهو الموضوع الذي قد تعود إليه في هذه الفترة.');
+      m.push(closing(p)); return m;
+    }
+    var sr = signRead(p, s), nm = it.vedic ? 'الحساب الفيدي (النجمي) يقيس الأبراج على النجوم الثابتة، فيتأخر الموضع نحو ' + Math.round(it.ay) + ' درجة عن الحساب الغربي. لذلك ' + PN[p] + ' الآن في برج ' + SG[s] + ' في الحساب الفيدي، بينما هو في برج ' + SG[sgn(bodies(ms)[p].lon)] + ' في الحساب الغربي. القراءتان لا تتعارضان، فكل مدرسة تنظر من زاوية.' : null;
+    if (nm) m.push(nm);
+    m.push(INTRO[p].replace('{s}', SG[s]));
+    if (sr) { m.push('# ما قد تلاحظه'); m.push(sr); }
+    var o = bodies(ms)[p];
+    m.push('# الموضع الآن'); m.push('يقع ' + PN[p] + ' عند ' + Math.floor(wrap(o.lon - (it.vedic ? it.ay : 0)) % 30) + ' درجة من برج ' + SG[s] + (it.win ? '، ويغادره تقريبًا ' + fdate(it.win[1] + 36e5) + '.' : '.'));
+    if (o.retro && RETRO[p]) { m.push('# تراجع ظاهري'); m.push(RETRO[p]); }
+    if (!it.vedic && !o.retro && window.AqIngress && window.AqIngress[p] && it.win) {
+      var ni = (s + 1) % 12, tx = window.AqIngress[p][ni]; if (tx) { m.push('# بعد ذلك'); m.push(tx.replace('{d}', fdate(it.win[1] + 36e5))); }
+    }
+    m.push(closing(p)); return m;
+  }
+
+  /* ---- الواجهة ---- */
+  var ITEMS = [], HOME = null, PAGE = null, SHEET = null, pushed = 0, ign = 0;
+  function cons(sg, pl) {
+    if (!window.AqConsFig || !window.AqConstData || sg == null || sg < 0) return '<span class="nt-nocons"></span>';
+    return window.AqConsFig(sg, pl || null, '');
+  }
+  function visual(it, size) {
+    var h = '';
+    if (it.kind === 'aspect') h = cons(it.sA, it.p) + '<i class="nt-asp">' + ({ conj: '☌', sextile: '⚹', square: '□', trine: '△', opp: '☍' }[it.asp]) + '</i>' + cons(it.sB, it.q);
+    else h = cons(it.s, it.p === 'eclipse' ? null : it.p);
+    return '<span class="nt-cons' + (it.kind === 'aspect' ? ' nt-two' : '') + '">' + h + '</span>';
+  }
+  function card(it) {
+    return '<button type="button" class="nt-card" data-id="' + esc(it.id) + '" style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
+      '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
+      '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
+      '<span class="nt-vis">' + visual(it) + '</span></button>';
+  }
+  var PILL = '<div class="nt-head"><button type="button" class="nt-pill" data-open-page aria-label="العبورات الآن، افتح صفحة العبورات"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات الآن</h2></span><span class="nt-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></button></div>';
+  function renderHome() {
+    var main = ITEMS.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
+    HOME.innerHTML = PILL + '<div class="nt-track" tabindex="0">' + main.map(card).join('') + '</div>';
+  }
+  function pushH() { try { history.pushState({ nt: 1 }, ''); pushed++; } catch (e) { } }
+  function closeTop() {
+    if (SHEET) { var s = SHEET; SHEET = null; s.classList.add('nt-out'); setTimeout(function () { s.remove(); }, 220); }
+    else if (PAGE) { var p = PAGE; PAGE = null; p.classList.add('nt-out'); setTimeout(function () { p.remove(); document.documentElement.classList.remove('nt-lock'); }, 220); }
+  }
+  function closeBtn() { if (pushed > 0) { ign++; pushed--; try { history.back(); } catch (e) { ign--; } } closeTop(); }
+  window.addEventListener('popstate', function () { if (ign > 0) { ign--; return; } if (SHEET || PAGE) { pushed = Math.max(0, pushed - 1); closeTop(); } });
+  var SEC = [['now', 'العبورات التي تحدث الآن'], ['slow', 'العبورات البطيئة'], ['vedic', 'العبورات الفيدية (النجمية)'], ['retro', 'التراجعات'], ['aspect', 'الزوايا بين الكواكب'], ['phase', 'أطوار القمر']];
+  var FIL = 'all';
+  function pageBody() {
+    var h = '';
+    SEC.forEach(function (sc) {
+      var l = ITEMS.filter(function (i) { return i.kind === sc[0] && (FIL === 'all' || i.school === FIL); });
+      if (!l.length) return;
+      if (sc[0] === 'aspect') {
+        var T2 = { conj: 'الاقترانات', trine: 'التثليثات', sextile: 'التسديسات', square: 'التربيعات', opp: 'المقابلات' };
+        h += '<h3 class="nt-sec">' + sc[1] + '</h3>';
+        ['conj', 'trine', 'sextile', 'square', 'opp'].forEach(function (k) { var ll = l.filter(function (i) { return i.asp === k; }); if (ll.length) h += '<h4 class="nt-sub">' + T2[k] + '</h4><div class="nt-list">' + ll.map(card).join('') + '</div>'; });
+      } else h += '<h3 class="nt-sec">' + sc[1] + '</h3><div class="nt-list">' + l.map(card).join('') + '</div>';
+    });
+    if (!h) h = '<p class="nt-empty">لا شيء في هذا القسم الآن.</p>';
+    return h;
+  }
+  function openPage() {
+    if (PAGE) return; var el = document.createElement('div'); el.id = 'nowtr-page'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = '<div class="nt-pg"><div class="nt-bar"><button type="button" class="nt-x" data-close aria-label="رجوع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><h2>العبورات الآن</h2></div><div class="nt-chips"><button type="button" data-f="all" class="on">الكل</button><button type="button" data-f="غربي">غربي</button><button type="button" data-f="فيدي">فيدي</button></div><div class="nt-body"></div></div>';
+    document.body.appendChild(el); PAGE = el; document.documentElement.classList.add('nt-lock'); pushH();
+    var body = el.querySelector('.nt-body'); FIL = 'all'; body.innerHTML = pageBody();
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) return closeBtn();
+      var f = e.target.closest('[data-f]'); if (f) { FIL = f.dataset.f; [].forEach.call(el.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b === f); }); body.innerHTML = pageBody(); return; }
+      var c = e.target.closest('.nt-card'); if (c) openSheet(c.dataset.id);
+    });
+  }
+  /* عداد المدة: بداية ونهاية ومتبقٍ، محسوب من المحرك */
+  var STEP = { moon: [36e5, 100], sun: [432e5, 100], mercury: [432e5, 200], venus: [864e5, 300], mars: [864e5, 300], jupiter: [1728e5, 400], saturn: [2592e5, 500], uranus: [432e6, 800], neptune: [864e6, 800], pluto: [1296e6, 800] };
+  var RSTEP = { mercury: [432e5, 120], venus: [864e5, 80], mars: [1728e5, 80], jupiter: [2592e5, 80], saturn: [2592e5, 80], uranus: [432e6, 80], neptune: [432e6, 80], pluto: [432e6, 80] };
+  function edge(pred, ms, dir, step, max) {
+    var t = ms, i = 0;
+    while (i < max && pred(t + dir * step)) { t += dir * step; i++; }
+    if (i >= max) return { t: t, open: true };
+    var lo = t, hi = t + dir * step;
+    while (Math.abs(hi - lo) > 30000) { var mid = (lo + hi) / 2; if (pred(mid)) lo = mid; else hi = mid; }
+    return { t: Math.round((lo + hi) / 2), open: false };
+  }
+  function win(pred, ms, st, mx) { var a = edge(pred, ms, -1, st, mx), b = edge(pred, ms, 1, st, mx); return { s: a.t, e: b.t, so: a.open, eo: b.open }; }
+  function sd(x) { x = wrap(x + 180) - 180; return x; }
+  function aspDiff(t, a, b, k) { var B = bodies(t); return sd(B[a].lon - B[b].lon - k); }
+  function exacts(a, b, ang, s, e, st) {
+    var out = [], tgt = ang === 0 || ang === 180 ? [ang] : [ang, -ang], n = Math.min(4000, Math.ceil((e - s) / st));
+    tgt.forEach(function (k) {
+      var pt = s, pv = aspDiff(pt, a, b, k);
+      for (var i = 1; i <= n + 1; i++) {
+        var tt = Math.min(e, s + i * st), v = aspDiff(tt, a, b, k);
+        if (Math.abs(pv) < 90 && Math.abs(v) < 90 && ((pv <= 0 && v > 0) || (pv >= 0 && v < 0))) {
+          var lo = pt, hi = tt, fl = aspDiff(lo, a, b, k);
+          while (hi - lo > 30000) { var m = (lo + hi) / 2, fm = aspDiff(m, a, b, k); if ((fl <= 0) === (fm <= 0)) { lo = m; fl = fm; } else hi = m; }
+          out.push(Math.round((lo + hi) / 2));
+        }
+        pt = tt; pv = v; if (tt >= e) break;
+      }
+    });
+    return out.sort(function (x, y) { return x - y; });
+  }
+  function cg(target, t) { return sd(elong(t) - target); }
+  function cross(target, ms, dir) {
+    var st = 6 * 36e5, a = ms, ga = cg(target, a), i, b, gb;
+    for (i = 0; i < 140; i++) {
+      b = a + dir * st; gb = cg(target, b);
+      var lo = dir > 0 ? a : b, hi = dir > 0 ? b : a, glo = dir > 0 ? ga : gb, ghi = dir > 0 ? gb : ga;
+      if (glo < 0 && ghi >= 0 && ghi < 90 && glo > -90) {
+        while (hi - lo > 30000) { var m = (lo + hi) / 2; if (cg(target, m) < 0) lo = m; else hi = m; }
+        return Math.round((lo + hi) / 2);
+      }
+      a = b; ga = gb;
+    }
+    return null;
+  }
+  function crossPrev(target, ms) { return cross(target, ms, -1); }
+  function crossNext(target, ms) { return cross(target, ms, 1); }
+  function meters(it) {
+    var ms = nowMs(), out = [], p = it.p, st;
+    function retroM(pl) {
+      var r = RSTEP[pl]; if (!r || !bodies(ms)[pl].retro) return;
+      var w = win(function (t) { return bodies(t)[pl].retro; }, ms, r[0], r[1]);
+      out.push({ lab: PN[pl] + ' متراجع ظاهريًا', a: 'بدأ التراجع', b: 'يعود مباشرًا', w: w });
+    }
+    if (it.id.charAt(0) === 'w' || it.id.charAt(0) === 'v') {
+      st = STEP[p]; var key = it.vedic ? 1 : 0;
+      var cur = it.s, f = function (t) { return sgn(bodies(t)[p].lon - (key ? ayan(t) : 0)) === cur; };
+      var w = win(f, ms, st[0], st[1]);
+      out.push({ lab: 'مدة بقاء ' + PN[p] + ' في برج ' + SG[cur] + (key ? ' (النجمي)' : ''), a: 'دخل البرج', b: 'يغادر البرج', w: w });
+      retroM(p);
+    } else if (it.id.charAt(0) === 'r') {
+      retroM(p);
+    } else if (it.kind === 'aspect') {
+      var q = it.q, A = ASPA[it.asp], sa = STEP[p][0], sb = STEP[q][0], s2 = Math.min(sa, sb);
+      if (s2 > 864e5 * 1.5) s2 = Math.max(432e5, s2 / 2);
+      var mx = 2400, g = function (t) { var B = bodies(t), d = Math.abs(wrap(B[p].lon - B[q].lon)); if (d > 180) d = 360 - d; return Math.abs(d - A) <= 5; };
+      var w2 = win(g, ms, s2, mx);
+      var ex = exacts(p, q, A, w2.s, w2.e, s2);
+      out.push({ lab: PN[p] + ' ' + ASPN[it.asp] + ' ' + PN[q] + ' (ضمن ٥ درجات)', a: 'دخلت المدار', b: 'تخرج من المدار', w: w2, ex: ex });
+    } else if (it.kind === 'phase') {
+      if (it.ph === 'cur') {
+        var nm = phaseName(elong(ms));
+        var w3 = win(function (t) { return phaseName(elong(t)) === nm; }, ms, 3 * 36e5, 200);
+        out.push({ lab: 'مدة طور ' + nm, a: 'بدأ الطور', b: 'ينتهي الطور', w: w3 });
+      } else {
+        var tg = it.ph === 'nnew' ? 0 : 180, nx = crossNext(tg, ms), pv = crossPrev(tg === 0 ? 180 : 0, ms);
+        if (nx && pv) out.push({ lab: it.ph === 'nnew' ? 'من البدر الأخير إلى القمر الجديد' : 'من القمر الجديد الأخير إلى البدر', a: it.ph === 'nnew' ? 'آخر بدر' : 'آخر قمر جديد', b: it.ph === 'nnew' ? 'القمر الجديد' : 'البدر', w: { s: pv, e: nx }, ex: [] , endExact: true });
+      }
+    } else if (it.ecl) {
+      var off = /solar/.test(it.ecl.id) ? 0 : 180, A2 = window.Astronomy, pk = null;
+      try { var ee = off === 0 ? A2.SearchGlobalSolarEclipse(new Date(ms - 6 * 864e5)) : A2.SearchLunarEclipse(new Date(ms - 6 * 864e5)); pk = ee.peak.date.getTime(); } catch (x) { }
+      var w4 = win(function (t) { return T().eclAt ? T().eclAt(t, off) : false; }, ms, 36e5, 120);
+      out.push({ lab: it.title + ': نافذة التأثير', a: 'تبدأ النافذة', b: 'تنتهي النافذة', w: w4, ex: pk ? [pk] : [], exLab: off === 0 ? 'ذروة الكسوف' : 'ذروة الخسوف' });
+    }
+    return out;
+  }
+  var UN = { h: ['ساعة', 'ساعتان', 'ساعات', 'ساعة'], d: ['يوم', 'يومان', 'أيام', 'يومًا'], m: ['شهر', 'شهران', 'أشهر', 'شهرًا'], y: ['سنة', 'سنتان', 'سنوات', 'سنة'], n: ['دقيقة', 'دقيقتان', 'دقائق', 'دقيقة'] };
+  function plu(n, u) { var w = UN[u]; return n === 1 ? w[0] : n === 2 ? w[1] : (n.toLocaleString('ar-EG') + ' ' + (n <= 10 ? w[2] : w[3])); }
+  function fdur(ms) {
+    var m = Math.max(0, ms) / 6e4, h = m / 60, d = h / 24;
+    if (m < 60) return plu(Math.max(1, Math.round(m)), 'n');
+    if (h < 48) return plu(Math.round(h), 'h');
+    if (d < 60) return plu(Math.round(d), 'd');
+    if (d < 730) { var mo = Math.round(d / 30.44); return plu(mo, 'm'); }
+    var y = Math.floor(d / 365.25), r = Math.round((d - y * 365.25) / 30.44); if (r === 12) { y++; r = 0; }
+    return plu(y, 'y') + (r ? ' و' + plu(r, 'm') : '');
+  }
+  function fwhen(ms, tm) {
+    var d = new Date(ms), o = { day: 'numeric', month: 'long' }; if (Math.abs(ms - nowMs()) > 270 * 864e5 || d.getFullYear() !== new Date(nowMs()).getFullYear()) o.year = 'numeric';
+    var s = d.toLocaleDateString('ar-EG', o); if (tm) s += '، ' + d.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+    return s;
+  }
+  function meterHTML(l) {
+    var now = nowMs(), w = l.w, len = (w.e - w.s), tm = len < 6 * 864e5, pc = Math.max(0, Math.min(100, (now - w.s) / len * 100));
+    var A = w.so ? 'قبل أكثر من ' + fdur(now - w.s) : fwhen(w.s, tm), B = w.eo ? 'بعد أكثر من ' + fdur(w.e - now) : fwhen(w.e, tm || l.endExact);
+    var tot = (w.so || w.eo) ? (w.so && w.eo ? 'مدة تفوق ' + fdur(len) : 'مدة تفوق ' + fdur(len)) : 'المدة الكلية ' + fdur(len);
+    var mid = now < w.e ? 'مضى ' + fdur(now - w.s) + ' · باقي ' + fdur(w.e - now) : 'انتهى';
+    var h = '<div class="nt-m"><div class="nt-ml">' + esc(l.lab) + '</div><div class="nt-bar"><i style="width:' + pc.toFixed(1) + '%"></i><b style="right:' + pc.toFixed(1) + '%"></b></div>' +
+      '<div class="nt-me"><div><small>' + esc(l.a) + '</small><strong>' + esc(A) + '</strong></div><div class="nt-mc"><strong>' + esc(mid) + '</strong><small>' + esc(tot) + '</small></div><div><small>' + esc(l.b) + '</small><strong>' + esc(B) + '</strong></div></div>';
+    if (l.ex && l.ex.length) h += '<div class="nt-mx"><small>' + esc(l.exLab || 'لحظة الدقة التامة') + '</small>' + (l.ex.length > 6 ? l.ex.filter(function (x) { return x >= now - 40 * 864e5; }).slice(0, 6) : l.ex).map(function (x) { return '<span' + (x < now ? ' class="past"' : '') + '>' + esc(fwhen(x, true)) + '</span>'; }).join('') + '</div>';
+    return h + '</div>';
+  }
+
+  function openSheet(id) {
+    var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    if (SHEET) { SHEET.remove(); SHEET = null; } else pushH();
+    var el = document.createElement('div'); el.id = 'nowtr-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.style.setProperty('--bg', 'url(' + it.bg + ')');
+    var pool = PAGE ? ITEMS : ITEMS.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
+    var ix = pool.indexOf(it), nx = pool[(ix + 1) % pool.length];
+    el.innerHTML = '<div class="nt-bg"></div><div class="nt-sin"><button type="button" class="nt-x nt-x2" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      '<div class="nt-top"><div class="nt-big">' + visual(it) + '</div><span class="nt-tg">' + it.school + (it.kind === 'aspect' ? ' · زاوية' : it.kind === 'phase' ? ' · طور القمر' : it.kind === 'retro' ? ' · تراجع' : '') + '</span><div class="nt-orn"><i></i><b>✦</b><i></i></div><h1>' + esc(it.title) + '</h1><p class="nt-ss">' + esc(it.sub) + '</p></div>' +
+      '<div class="nt-mtr"></div><div class="nt-pan"><div class="nt-txt"><p class="nt-wait">جارٍ تحميل النص…</p></div></div>' +
+      '<div class="nt-foot"><button type="button" data-close class="nt-b1">إغلاق</button><button type="button" class="nt-b2" data-next="' + esc(nx.id) + '">' + esc(nx.title) + '<i>←</i></button></div></div>';
+    document.body.appendChild(el); SHEET = el;
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) return closeBtn();
+      var n = e.target.closest('[data-next]'); if (n) { openSheet(n.dataset.next); var si = document.querySelector('#nowtr-sheet .nt-sin'); if (si) si.scrollTop = 0; }
+    });
+    setTimeout(function () { try { var mb = el.querySelector('.nt-mtr'); if (!mb) return; var L = meters(it); mb.innerHTML = L.map(meterHTML).join(''); if (!L.length) mb.remove(); } catch (x) { var m2 = el.querySelector('.nt-mtr'); if (m2) m2.remove(); } }, 30);
+    ensure().then(function () {
+      var t = el.querySelector('.nt-txt'); if (!t) return;
+      var m = text(it), h = '';
+      m.forEach(function (x, i) { h += x.charAt(0) === '#' ? '<h4>' + esc(x.slice(2)) + '</h4>' : '<p' + (i === 0 ? ' class="nt-lead"' : '') + '>' + esc(x) + '</p>'; });
+      t.innerHTML = h;
+    });
+  }
+  function mount() {
+    var ts = document.getElementById('dfx-tr'); if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
+    try { ITEMS = build(); } catch (e) { return false; }
+    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبورات الآن');
+    ts.parentNode.insertBefore(HOME, ts); renderHome();
+    HOME.addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-page]')) return openPage();
+      var c = e.target.closest('.nt-card'); if (c) openSheet(c.dataset.id);
+    });
+    if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
+    return true;
+  }
+  window.AqNowTr = { meters: meters, build: build, text: text, ensure: ensure, items: function () { return ITEMS; } };
+  var tries = 0, iv = setInterval(function () { if (mount() || ++tries > 80) clearInterval(iv); }, 400);
+})();

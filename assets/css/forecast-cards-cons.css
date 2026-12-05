@@ -1,0 +1,93 @@
+/* forecast cards: bigger tile + sign constellation on tile */
+#dfx .dfx-cc .dfx-cn{flex:1 1 0;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#f3e2b4;position:relative}
+#dfx .dfx-cc .dfx-cn svg{width:100%;max-width:150px;height:auto;overflow:visible}
+#dfx .dfx-cc .dfx-cn .l{fill:none;stroke:#f6e7bd;stroke-opacity:.8;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dfxcnDraw 2.6s ease forwards .2s;filter:drop-shadow(0 0 2px rgba(255,236,180,.7))}
+#dfx .dfx-cc .dfx-cn .c{fill:#fffaf0}
+#dfx .dfx-cc .dfx-cn .h{fill:rgba(255,238,190,.35);filter:blur(2.2px)}
+#dfx .dfx-cc .dfx-cn .x{stroke:#fff6dc;stroke-width:.5;stroke-linecap:round;opacity:.85}
+#dfx .dfx-cc .dfx-cn .dfx-st{animation:dfxcnTw 6.5s ease-in-out infinite}
+#dfx .dfx-cc .dfx-cn-l{display:flex;align-items:center;justify-content:center;gap:7px;font:400 .8rem/1.3 Tajawal,"IBM Plex Sans Arabic",sans-serif;color:rgba(255,255,255,.92);letter-spacing:.01em}
+#dfx .dfx-cc .dfx-cn-l i{font-style:normal;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(243,226,180,.55);color:#f3e2b4;font-size:.85rem;background:rgba(255,255,255,.06)}
+#dfx .dfx-cc .dfx-cn-l i svg{width:14px;height:14px}
+#dfx .dfx-cc .dfx-cn-l i b{font-weight:400;line-height:1}
+@media (prefers-reduced-motion:reduce){#dfx .dfx-cc .dfx-cn .l{animation:none;stroke-dashoffset:0}#dfx .dfx-cc .dfx-cn .dfx-st{animation:none}}
+
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){flex:0 0 158px!important;width:158px!important;max-width:158px!important;height:auto!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i)::before{height:206px!important;width:100%!important;align-self:stretch!important;flex:none!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-top{z-index:3}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc{position:absolute;z-index:2;top:34px;right:6px;left:6px;height:150px;display:flex;justify-content:center;align-items:center;gap:6px;pointer-events:none;direction:rtl}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc .dfx-cn{flex:1 1 0;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;position:relative}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc .dfx-cn svg{width:100%;max-width:112px;height:auto;overflow:visible}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc.n2 .dfx-cn svg{max-width:64px}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc .dfx-cn-l{font:700 .8rem/1.3 Tajawal,"IBM Plex Sans Arabic",sans-serif;color:#fff;text-shadow:0 1px 8px rgba(30,20,10,.65),0 0 2px rgba(30,20,10,.5);gap:6px}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc .dfx-cn-l i{border-color:rgba(255,255,255,.75);color:#fff;background:rgba(40,30,20,.25)}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc .dfx-cn .l{stroke:#fffaf0;stroke-opacity:.95;stroke-width:.9;filter:drop-shadow(0 0 3px rgba(40,30,10,.7)) drop-shadow(0 0 2px rgba(255,236,180,.8))}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc .dfx-cn .c{fill:#fff}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i) .dfx-cc .dfx-cn .h{fill:rgba(255,244,200,.5)}
+html body #dfx .dfx-track:not(#_a):not(#_b):not(#_c){gap:0!important;padding:14px 16px 28px!important;margin:-14px 0 -28px!important;scroll-padding-inline:16px}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-inline:7px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j)::before{filter:saturate(1.05)!important;-webkit-mask-image:none!important;mask-image:none!important;box-shadow:none!important;border-radius:20px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .dfx-cc .dfx-cn-l i{width:24px;height:24px;flex:none;border:1.5px solid #fff;background:rgba(30,20,10,.4);box-shadow:0 1px 6px rgba(0,0,0,.35)}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) .dfx-cc .dfx-cn-l i svg{width:15px;height:15px;color:#fff}
+
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k)::before{box-shadow:0 14px 24px -10px rgba(70,35,20,.42),0 3px 8px rgba(70,35,20,.16)!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k){transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s ease;will-change:transform}
+@media (prefers-reduced-motion:reduce){html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k){transition:none;transform:none!important;opacity:1!important}}
+
+/* v2: figure+name at top, text on image at bottom, softer tinted constellation */
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l){position:relative!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l)::before{height:290px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l)::after{content:""!important;position:absolute!important;left:0;right:0;top:0;height:290px;border-radius:20px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,5,0) 36%,rgba(20,10,5,.5) 60%,rgba(16,8,4,.86) 100%)!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc{top:50px!important;height:auto!important;align-items:flex-start!important;gap:4px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn{gap:2px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn svg{width:auto!important;height:58px!important;max-width:100%!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc.n2 .dfx-cn svg{height:50px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn-l{font-size:.74rem!important;flex-wrap:wrap;color:rgba(255,240,215,.9)!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn .l{stroke:#f4d9b0!important;stroke-opacity:.74!important;stroke-width:.85!important;filter:drop-shadow(0 0 2px rgba(60,25,10,.45))!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn .c{fill:#fbe7c8!important;fill-opacity:.88}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn .h{fill:rgba(255,205,150,.3)!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn .x{stroke:#f8dcb4!important;opacity:.55!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-cc .dfx-cn-l i{border-color:rgba(250,225,190,.7)!important;color:#fbe7c8!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-mid{position:absolute!important;top:0!important;left:0!important;right:0!important;height:290px!important;margin:0!important;padding:0 12px 12px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:3px!important;text-align:right!important;border-radius:20px!important;z-index:2!important;pointer-events:none}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-mid small{color:rgba(255,236,200,.92)!important;font-size:.7rem!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-mid strong{color:#fff!important;font-size:1.02rem!important;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l) .dfx-mid em{color:rgba(255,255,255,.88)!important;font-size:.72rem!important;line-height:1.45!important;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+/* article inner screen: dim glass over card image */
+
+html body #dfx-sheet[data-k=""] .dfx-bg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g){background:#f3e9e4!important}
+html body #dfx-sheet[data-k=""] .dfx-bg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g)::before{background:var(--img) center top/cover!important;filter:saturate(1.05)!important;inset:0!important;opacity:1!important;transform:none!important;display:block!important}
+html body #dfx-sheet[data-k=""] .dfx-bg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g)::after{background:none!important;display:none!important}
+
+html body #dfx-sheet[data-k=""] .dfx-s-body p:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){font-size:1.4rem!important;line-height:2!important;font-weight:500!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.35)!important}
+html body #dfx-sheet[data-k=""] .dfx-s-body p:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(.x){padding-inline:6px!important}
+html body #dfx-sheet[data-k=""] .dfx-s-body .dfx-blk:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html body #dfx-sheet[data-k=""] .dfx-s-img:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h),html body #dfx-sheet[data-k=""] .dfx-s-body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){background:rgba(30,20,25,.36)!important;-webkit-backdrop-filter:blur(24px) brightness(.95) saturate(.85)!important;backdrop-filter:blur(24px) brightness(.95) saturate(.85)!important}
+
+/* v3: shorter tiles, constellation only, readable bottom text */
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::before{height:248px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after{height:248px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-mid{height:248px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-cc{top:46px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-cc .dfx-cn-l{display:none!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-cc .dfx-cn svg{height:78px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-cc.n2 .dfx-cn svg{height:66px!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-cc .dfx-cn .l{stroke:#fff3d8!important;stroke-opacity:1!important;stroke-width:1.05!important;filter:drop-shadow(0 0 3px rgba(40,18,8,.6)) drop-shadow(0 0 3px rgba(255,236,180,.75))!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-cc .dfx-cn .c{fill:#fff!important;fill-opacity:1!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-cc .dfx-cn .x{opacity:.8!important;stroke:#fff3d8!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-mid::before{content:""!important;position:absolute!important;left:0;right:0;bottom:0;height:64%;z-index:-1;border-radius:0 0 20px 20px;background:linear-gradient(180deg,rgba(16,7,4,0) 0,rgba(16,7,4,.78) 34%,rgba(16,7,4,.9) 100%);-webkit-mask-image:none;mask-image:none}
+html body #dfx-chips:not(#_a):not(#_b){margin-top:30px!important}
+
+/* v4: stronger text panel, shine repeats every 3s on phones too */
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-mid strong{text-shadow:0 1px 3px rgba(0,0,0,.7)!important}
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m) .dfx-mid small{color:#ffe9c6!important}
+html body #dfx .dfx-sgb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after{animation:dfxsgs3 3s ease-in-out infinite!important;animation-iteration-count:infinite!important}
+html body #dfx .dfx-sgi:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after{animation:dfxsgshine3 3s ease-in-out infinite!important;animation-iteration-count:infinite!important}
+@keyframes dfxsgs3{0%{left:-60%}42%,100%{left:130%}}
+@keyframes dfxsgshine3{0%{transform:translateX(-160%) skewX(-18deg)}42%,100%{transform:translateX(300%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){html body #dfx .dfx-sgb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after,html body #dfx .dfx-sgi:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after{animation:none!important}}
+
+/* constellation gleam every 3s (phones too) */
+html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p) .dfx-cc .dfx-cn svg{animation:dfxcnGleam 3s ease-in-out infinite!important;animation-iteration-count:infinite!important}
+@keyframes dfxcnGleam{0%,55%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,240,200,0))}78%{filter:brightness(1.5) drop-shadow(0 0 7px rgba(255,244,214,.95))}100%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,240,200,0))}}
+@media (prefers-reduced-motion:reduce){html body #dfx .dfx-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p) .dfx-cc .dfx-cn svg{animation:none!important}}

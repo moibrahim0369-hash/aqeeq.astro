@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+__FONT_CSS__
+  @page{ size:A4; margin:20mm 18mm 25mm; background:#F2EEE7; }
+  @page:first{ margin:0; background:#F2EEE7; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --cream:#F2EEE7;
+    --paper:#FAF7F1;
+    --sand:#D8C8B2;
+    --olive:#6A6F5B;
+    --olive-deep:#565B49;
+    --terra:#A6785A;
+    --rust:#8B4A3C;
+    --ink:#2A1D15;
+    --ink-soft:#35271E;
+    --muted:#6E5C4C;
+    --line:#D8C8B2;
+  }
+  html,body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body{
+    font-family:"Cairo",sans-serif;
+    color:var(--ink);
+    font-size:13.2pt;
+    line-height:1.95;
+    background:var(--cream);
+  }
+
+  /* ============ COVER ============ */
+  .cover{
+    position:relative; width:210mm; height:297mm; overflow:hidden;
+    background:#6A6F5B; color:#F2EEE7; padding:17mm 18mm 0;
+    page-break-after:always;
+  }
+  .topline{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:0.4pt solid rgba(242,238,231,.24); padding-bottom:4mm;
+  }
+  .topline .ar{ font-weight:500; font-size:9.6pt; color:rgba(242,238,231,.80); }
+  .topline .en{ font-family:"Cormorant Garamond",serif; font-weight:400; font-size:9pt; letter-spacing:5pt; color:rgba(242,238,231,.88); }
+
+  .hero{ text-align:center; margin-top:46mm; }
+  .kicker{ font-size:8.6pt; font-weight:500; color:rgba(242,238,231,.62); }
+  .tail-title{
+    font-family:"Amiri",serif; font-weight:400; font-size:45pt; line-height:1.35;
+    color:#F2EEE7; margin-top:5mm;
+  }
+  .tail-title.sm{ font-size:33pt; }
+  .vrule{ width:0.5pt; height:13mm; background:rgba(242,238,231,.34); margin:7mm auto 0; }
+
+  .codes{ direction:ltr; display:flex; justify-content:center; gap:17mm; margin-top:8mm; }
+  .code{ text-align:center; min-width:26mm; }
+  .code .n{ font-family:"Cormorant Garamond",serif; font-weight:400; font-size:46pt; line-height:1;
+    color:#F2EEE7; font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1; }
+  .code .role{ font-size:8pt; font-weight:500; color:rgba(242,238,231,.58); margin-top:3mm; }
+  .code .arc{ font-family:"Amiri",serif; font-weight:400; font-size:12.5pt; color:rgba(242,238,231,.85); margin-top:1.4mm; }
+
+  .shifra{
+    max-width:132mm; margin:11mm auto 0; text-align:center;
+    font-size:10.6pt; font-weight:400; line-height:2; color:rgba(242,238,231,.76);
+  }
+
+  .person{
+    position:absolute; left:18mm; right:18mm; bottom:31mm;
+    background:var(--sand); color:var(--ink); padding:9mm 11mm;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .person .who .lab{ font-size:8.2pt; font-weight:500; color:#6A6F5B; }
+  .person .who .name{ font-family:"Amiri",serif; font-weight:400; font-size:26pt; color:var(--ink); line-height:1.45; }
+  .person .who .name.sm{ font-size:20pt; line-height:1.6; }
+  .person .who .date{ font-size:9.6pt; color:#35271E; }
+  .person .what{ text-align:left; }
+  .person.solo .who{ display:none; }
+  .person.solo .what{ flex:1; text-align:right; }
+  .person.solo .what .code{ text-align:right; width:100%; display:block; }
+  .person .what .lab{ font-size:8.2pt; font-weight:500; color:#6A6F5B; }
+  .person .what .code{ font-family:"Cormorant Garamond",serif; font-weight:600; font-size:18pt; white-space:nowrap; color:var(--rust); line-height:1.4;
+    font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1; }
+  .person .what .sub{ font-size:8.4pt; color:#6A6F5B; }
+
+  .cover .foot{
+    position:absolute; left:18mm; right:18mm; bottom:12mm;
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:7.8pt; font-weight:400; color:rgba(242,238,231,.62);
+  }
+  .cover .foot .site{ font-family:"Cormorant Garamond",serif; font-weight:400; font-size:8.6pt; letter-spacing:3pt; color:rgba(242,238,231,.80); }
+
+  /* ============ BODY ============ */
+
+  .lead-hook{ font-family:"Amiri",serif; font-weight:400; font-size:19.5pt; line-height:1.9; color:var(--ink); margin:0 0 6mm; }
+  .lead-hook .mark{ display:block; width:16mm; height:1.6mm; background:var(--rust); margin-bottom:6mm; }
+  .lead-card{
+    background:var(--rust); color:#FBF3EC; padding:8mm 9mm 5mm; margin:0 0 9mm;
+  }
+  .lead-card p{ font-size:13pt; font-weight:500; color:#FBF3EC; margin-bottom:4mm; line-height:2; }
+  .lead-card strong{ color:#F2D9C6; }
+
+  h2{
+    display:flex; align-items:center; gap:4mm;
+    margin:11mm 0 5mm; padding-bottom:3mm;
+    border-bottom:0.4pt solid var(--line);
+    page-break-after:avoid; break-after:avoid;
+  }
+  h2 .idx{
+    font-family:"Cormorant Garamond",serif; font-weight:600; font-size:9.5pt;
+    color:#F2EEE7; background:var(--rust);
+    min-width:9mm; height:6.6mm; line-height:6.6mm; text-align:center;
+    font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1;
+  }
+  h2 .ttl{ font-family:"Amiri",serif; font-weight:400; font-size:21pt; line-height:1.55; color:var(--ink); }
+  h2:first-child{ margin-top:0; }
+
+  p{ margin:0 0 4mm; text-align:right; color:var(--ink-soft); }
+  strong,b{ color:var(--rust); font-weight:700; }
+
+  .list{ margin:0 0 5mm; }
+  .li{ position:relative; padding-inline-start:7.5mm; margin-bottom:2.6mm; color:var(--ink-soft); line-height:1.95; }
+  .list.bullet .li:before{
+    content:""; position:absolute; inset-inline-start:1.4mm; top:3.1mm;
+    width:2.2mm; height:2.2mm; background:var(--rust); transform:rotate(45deg);
+  }
+  .list.num{ counter-reset:item; }
+  .list.num .li{ counter-increment:item; }
+  .list.num .li:before{
+    content:counter(item);
+    position:absolute; inset-inline-start:0; top:0.4mm;
+    font-family:"Cormorant Garamond",serif; font-weight:600; font-size:13pt; color:var(--rust);
+  }
+
+  section.questions .li{
+    background:var(--sand); padding:4.5mm 5mm; margin-bottom:2.4mm;
+    color:var(--ink); font-size:12.6pt; line-height:1.95;
+    page-break-inside:avoid; break-inside:avoid;
+  }
+  section.questions .li:before{ display:none; }
+
+  section.avoid .li:before{ background:none; border:0.9pt solid var(--rust); }
+
+  section.covenant{
+    margin-top:12mm; padding:10mm 10mm 8mm;
+    background:var(--olive); color:#F2EEE7;
+    page-break-inside:avoid; break-inside:avoid;
+  }
+  section.covenant h2{ border-bottom:0.4pt solid rgba(242,238,231,.28); margin-top:0; padding-bottom:2.5mm; }
+  section.covenant h2 .ttl{ color:#F2EEE7; font-size:16pt; }
+  section.covenant h2 .idx{ background:rgba(242,238,231,.16); color:#F2EEE7; }
+  section.covenant p{ color:#F2EEE7; text-align:right; }
+  section.covenant p:last-child{ margin-bottom:0; }
+  section.covenant strong{ color:#F2D9C6; }
+
+  .endmark{ text-align:center; margin-top:42mm; padding-top:6mm; border-top:0.4pt solid var(--line); }
+  .endmark .mark{ width:16mm; height:1.6mm; background:var(--rust); margin:0 auto 4mm; }
+  .endmark .wm{ font-size:7.8pt; font-weight:500; color:var(--olive); letter-spacing:1.2pt; }
+</style>
+</head>
+<body>
+<!--COVER_START-->
+<div class="cover">
+  <div class="topline">
+    <span class="ar">عقيق أسترو</span>
+    <span class="en">AQEEQ ASTRO</span>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">الذيل الكارمي · قراءة كاملة</div>
+    <div class="tail-title__TAILTITLE_CLASS__">__TAILNAME__</div>
+    <div class="vrule"></div>
+    <div class="codes">
+      <div class="code"><div class="n">__N1__</div><div class="role">الجذر · من أين جاء</div><div class="arc">__A1__</div></div>
+      <div class="code"><div class="n">__N2__</div><div class="role">الظل · ما يتكرر</div><div class="arc">__A2__</div></div>
+      <div class="code"><div class="n">__N3__</div><div class="role">النتيجة · المفتاح</div><div class="arc">__A3__</div></div>
+    </div>
+    <div class="shifra">__SUBTITLE__</div>
+  </div>
+
+  <div class="person__PERSON_CLASS__">
+    <div class="who">
+      <div class="lab">__PERSON_LAB__</div>
+      <div class="name__PERSON_NAME_CLASS__">__PERSON_NAME__</div>
+      <div class="date">__PERSON_DATE__</div>
+    </div>
+    <div class="what">
+      <div class="lab">ذيلك الكارمي</div>
+      <div class="code">__CODE_SPACED__</div>
+      <div class="sub">القراءة الكاملة</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>© عقيق أسترو · جميع الحقوق محفوظة</span>
+    <span class="site">aqeeqastro.com</span>
+  </div>
+</div>
+<!--COVER_END-->
+<!--BODY_START-->
+<div class="content">
+__BODY__
+  <div class="endmark">
+    <div class="mark"></div>
+    <div class="wm">عقيق أسترو · AQEEQASTRO.COM</div>
+  </div>
+</div>
+<!--BODY_END-->
+
+</body>
+</html>

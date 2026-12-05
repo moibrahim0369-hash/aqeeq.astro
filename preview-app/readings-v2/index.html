@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>معاينة · عرض القراءات</title>
+<style>
+:root{--cream:#fffaf0;--plum:#5a182a;--gold:#c8963a;--ink:#3a2a22;--mut:#8a7366;--gb:rgba(200,150,58,.42)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+@font-face{font-family:Cairo;font-weight:600;src:url(../../assets/fonts/Cairo-600.woff) format('woff')}
+@font-face{font-family:Cairo;font-weight:800;src:url(../../assets/fonts/Cairo-800.woff) format('woff')}
+@font-face{font-family:Amiri;font-weight:700;src:url(../../assets/fonts/Amiri-Bold.woff2) format('woff2')}
+html,body{margin:0;color:var(--ink);font-family:Cairo,system-ui,sans-serif;background:var(--cream)}
+body{min-height:100vh;background:radial-gradient(90% 40% at 100% 0,rgba(230,194,122,.45),transparent 60%),radial-gradient(80% 40% at 0 45%,rgba(205,160,200,.22),transparent 60%),linear-gradient(180deg,#fffaf0,#f8efdc)}
+#app{max-width:520px;margin:0 auto;padding:22px 16px 60px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,250,240,.5));border:1px solid var(--gb);border-radius:26px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(120,70,30,.12);padding:20px 20px 18px;margin:0 0 16px}
+.card h2{font:700 1.7rem/1.35 Amiri,serif;color:var(--plum);margin:0 0 4px}
+.card .bar{width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,#e6c27a,#c8963a);margin:6px 0 12px}
+.card p{margin:0 0 16px;font-size:.98rem;line-height:2;color:var(--ink);font-weight:600}
+.more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:999px;border:1px solid rgba(200,150,58,.6);background:linear-gradient(135deg,#fffefb,#fbf3e3);color:var(--plum);font:800 .95rem Cairo;cursor:pointer;box-shadow:0 8px 20px rgba(200,150,58,.22)}
+.more svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;z-index:9;display:none}.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(58,30,20,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet .sh{position:absolute;left:0;right:0;bottom:0;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;max-width:520px;margin:0 auto;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(255,252,246,.98),rgba(251,243,227,.98));border:1px solid var(--gb);box-shadow:0 -14px 40px rgba(90,40,20,.25)}
+.sh .sh-h{position:relative;flex:0 0 auto;padding:18px 22px 10px;border-bottom:1px solid rgba(200,150,58,.22)}
+.sh .x{position:absolute;top:18px;left:22px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gb);background:rgba(255,255,255,.85);color:var(--plum);font-size:20px;line-height:1;cursor:pointer}
+.sh h3{font:700 1.7rem/1.35 Amiri,serif;color:var(--plum);margin:0 52px 6px 0}
+.sh .bar{width:44px;height:2px;background:linear-gradient(90deg,#e6c27a,#c8963a);margin:4px 0 2px}
+.sh .sh-b{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 22px 40px;overscroll-behavior:contain}
+.sh p{margin:0 0 16px;font-size:1.02rem;line-height:2.1;color:var(--ink);font-weight:600}
+</style></head><body><div id="app"></div><div class="sheet" id="sheet"><div class="bg" data-x></div><div class="sh" id="sh"></div></div>
+<script>
+var F=['aspect.venus.square.pluto','composite.aspect.sun.opposition.moon','overlay.venus.7'],D={};
+function esc(t){return String(t).replace(/[&<>]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[m]})}
+Promise.all(F.map(function(f){return fetch('samples/'+f+'.json').then(function(r){return r.json()})})).then(function(a){
+ a.forEach(function(d){D[d.id]=d});
+ document.getElementById('app').innerHTML=a.map(function(d){return '<div class="card"><h2>'+esc(d.title)+'</h2><div class="bar"></div><p>'+esc(d.summary)+'</p><button class="more" data-id="'+esc(d.id)+'">تعمّق أكثر<svg viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></button></div>'}).join('');
+ if(location.hash==='#open')document.querySelector('.more').click();
+});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('.more'),s=document.getElementById('sheet');
+ if(b){var d=D[b.dataset.id];document.getElementById('sh').innerHTML='<div class="sh-h"><button class="x" data-x aria-label="إغلاق">×</button><h3>'+esc(d.title)+'</h3><div class="bar"></div></div><div class="sh-b">'+d.deep.split(/\n\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>';s.classList.add('on');document.documentElement.style.overflow='hidden';return}
+ if(e.target.closest('[data-x]')){s.classList.remove('on');document.documentElement.style.overflow=''}
+});
+</script></body></html>

@@ -1,0 +1,82 @@
+/* استثمر في ذاتك — صفحة تقديم مميزة (تقارير مدفوعة). ملف مستقل عن journey-intro. */
+.aqv{position:fixed;inset:0;z-index:100001;background:#FBF8F2;color:#2B1B1F;direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s;overscroll-behavior:contain}
+.aqv.is-open{opacity:1;visibility:visible;transition:opacity .4s ease}
+.aqv *{box-sizing:border-box}
+.aqv p,.aqv h2,.aqv h3,.aqv ul,.aqv ol,.aqv li,.aqv div,.aqv span,.aqv strong,.aqv small,.aqv button,.aqv section{text-align:inherit!important}
+.aqv .aqv-hero,.aqv .aqv-end{text-align:center!important}
+.aqv-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:3;background:rgba(183,138,82,.18);pointer-events:none}
+.aqv-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:right center;background:linear-gradient(90deg,#B78A52,#7a2442);transition:transform .12s linear}
+.aqv-in{width:100%;max-width:560px;margin:0 auto;padding:0 26px 70px;position:relative}
+
+/* ---------- الغلاف ---------- */
+.aqv-hero{min-height:74vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:46px 0 26px;position:relative}
+.aqv-orn{display:flex;align-items:center;gap:10px;color:#B78A52;width:min(100%,230px);margin:0 auto 18px}
+.aqv-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.aqv-orn i:last-child{order:3;transform:scaleX(-1)}
+.aqv-orn:before{content:"";order:2;width:8px;height:8px;flex:none;background:currentColor;transform:rotate(45deg)}
+.aqv-eyebrow{display:block;font-size:12.5px;letter-spacing:.14em;color:#8a6a2a;font-weight:600;margin:0 0 14px}
+.aqv-hero h2{font-family:'Amiri',serif;font-size:clamp(2.5rem,10.5vw,3.6rem);line-height:1.25;margin:0 0 20px;color:#4A1224;font-weight:700}
+.aqv-hero h2 em{font-style:normal;color:#8A5D12;display:inline-block}
+.aqv-lead{font-size:17px;line-height:2.05;color:#43353A;margin:0 auto;max-width:44ch}
+.aqv-lead b{color:#4A1224;font-weight:600}
+.aqv-hint{display:inline-flex;align-items:center;gap:8px;margin-top:34px;font-size:13px;color:#9c8b7a}
+.aqv-hint svg{width:16px;height:16px;animation:aqv-bob 2.1s ease-in-out infinite}
+@keyframes aqv-bob{50%{transform:translateY(6px)}}
+.aqv-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:24px;font-size:13px;line-height:1.9;color:#7d6a5c}
+.aqv-meta span{position:relative}
+.aqv-meta span+span:before{content:"·";position:absolute;right:-11px;color:#B78A52}
+
+/* ---------- الأقسام ---------- */
+.aqv-sec{padding:38px 0 34px;border-top:1px solid rgba(183,138,82,.28);position:relative}
+.aqv-n{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#A07A2A;margin-bottom:8px;direction:ltr;unicode-bidi:isolate;text-align:right}
+.aqv-t{font-family:'Amiri',serif;font-size:clamp(1.6rem,6.4vw,2rem);line-height:1.4;color:#4A1224;margin:0 0 12px;font-weight:700}
+.aqv-p{font-size:16.5px;line-height:2.05;color:#4A3B40;margin:0 0 14px}
+.aqv-p:last-child{margin-bottom:0}
+.aqv-p b{color:#4A1224;font-weight:600}
+
+/* مقارنة: برجك / تقريرك */
+.aqv-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 4px}
+.aqv-cmp div{border-radius:16px;padding:18px 16px;border:1px solid rgba(183,138,82,.32);background:rgba(255,253,250,.75)}
+.aqv-cmp .aqv-them{color:#6F5D54}
+.aqv-cmp .aqv-you{background:linear-gradient(160deg,#7a2442,#4A1224);border-color:rgba(228,196,134,.55);color:#FBF8F2;box-shadow:0 14px 30px rgba(74,18,36,.22)}
+.aqv-cmp h3{font-family:'Amiri',serif;font-size:1.15rem;margin:0 0 8px;font-weight:700;color:#4A1224}
+.aqv-cmp .aqv-you h3{color:#F2D9A0}
+.aqv-cmp p{font-size:13.8px;line-height:1.9;margin:0}
+.aqv-cmp .aqv-you p{color:#F4E6D6}
+
+/* الفوايد */
+.aqv-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.aqv-list li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(183,138,82,.2)}
+.aqv-list li:last-child{border-bottom:0}
+.aqv-list .aqv-i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(183,138,82,.55);color:#7A2442;font-size:13px;font-weight:700;margin-top:2px}
+.aqv-list strong{display:block;font-size:16px;color:#4A1224;font-weight:600;margin-bottom:4px}
+.aqv-list span{font-size:14.6px;line-height:1.9;color:#5A4A4F}
+
+/* الخطوات */
+.aqv-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.aqv-steps li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;background:rgba(255,253,250,.8);border:1px solid rgba(183,138,82,.3)}
+.aqv-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#6B1F2E;color:#fff;font-size:12.5px;font-weight:700}
+.aqv-steps strong{display:block;font-size:15px;color:#4A1224;font-weight:600}
+.aqv-steps small{display:block;font-size:13.4px;line-height:1.8;color:#6F5D54;margin-top:2px}
+
+/* ---------- النهاية ---------- */
+.aqv-end{margin:14px 0 0;padding:34px 22px 28px;border-radius:22px;background:linear-gradient(165deg,#5b1730,#3d0f1e 70%);border:1px solid rgba(228,196,134,.4);box-shadow:0 18px 40px rgba(61,15,30,.26);text-align:center;color:#FBF8F2;position:relative;overflow:hidden}
+.aqv-end:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);transform:translateX(-100%);animation:aqv-sheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes aqv-sheen{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.aqv-end .aqv-orn{margin:0 auto 16px;color:#E4C486;width:min(70%,200px)}
+.aqv-end h3{font-family:'Amiri',serif;font-size:clamp(1.55rem,6vw,1.95rem);margin:0 0 10px;color:#FBF8F2;font-weight:700}
+.aqv-end p{font-size:15px;line-height:1.95;color:#EBDCCB;margin:0 0 22px}
+.aqv-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:999px;border:1px solid rgba(228,196,134,.85);font:700 16.5px 'IBM Plex Sans Arabic',sans-serif;color:#3d0f1e;background:linear-gradient(135deg,#F0D49B,#D8AE6A);cursor:pointer;position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.aqv-go:after{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:aqv-shine 3.2s ease-in-out infinite}
+@keyframes aqv-shine{0%,62%{left:-60%}100%{left:150%}}
+.aqv-go:active{transform:translateY(1px)}
+.aqv-go:focus-visible{outline:3px solid rgba(228,196,134,.8);outline-offset:3px}
+.aqv-shut{margin-top:12px;background:transparent;border:1px solid rgba(217,199,178,.45);border-radius:999px;padding:9px 24px;font:500 14px 'IBM Plex Sans Arabic',sans-serif;color:#E3D2BE;cursor:pointer}
+.aqv-note{margin:18px 0 0;font-size:12.4px;line-height:1.9;color:rgba(244,230,214,.72)}
+
+/* ---------- الحركة ---------- */
+.aqv [data-r]{opacity:0;transform:translateY(24px);filter:blur(3px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease;transition-delay:var(--d,0ms);will-change:opacity,transform}
+.aqv [data-r].in{opacity:1;transform:none;filter:none}
+body.aqv-lock{overflow:hidden}
+@media (max-width:360px){.aqv-cmp{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.aqv *,.aqv *:after{animation:none!important;transition:none!important}.aqv [data-r]{opacity:1;transform:none;filter:none}}

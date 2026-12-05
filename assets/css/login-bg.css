@@ -1,0 +1,12 @@
+/* PREVIEW: soft creative background, bigger logo, terms clear of the nav bar */
+html[data-aqr="account"] body #account:not(:has(.acx-email)) .acx-logo img{width:104px!important;height:104px!important}
+html[data-aqr="account"] body #account:not(:has(.acx-email)) .acct-brand-header{margin-top:0!important;margin-bottom:30px!important}
+html body section.sec:target#account.acx>.wrap.acct-wrap{padding-top:56px!important;padding-bottom:130px!important}
+html[data-aqr="account"] body #account .acct-card-shell{min-height:0!important}
+/* PREVIEW: no small AQEQ ASTRO text, calmer headline */
+html[data-aqr="account"] body #account:not(:has(.acx-email)) .acx-logo b{display:none!important}
+html[data-aqr="account"] body section#account.sec.acct-modal.acx:not(#_a):not(#_b):not(#_c):not(#_d):not(:has(.acx-email)) #acx-title{font-size:26px!important;line-height:1.55!important;font-weight:600!important;color:#7a4b5a!important}
+html[data-aqr="account"] body #account:not(:has(.acx-email)) .acct-brand-header{margin-bottom:24px!important}
+/* PREVIEW: round flat logo, a bit bigger */
+html[data-aqr="account"] body #account:not(:has(.acx-email)) .acx-logo img{width:126px!important;height:126px!important}
+html[data-aqr="account"] body #account:not(:has(.acx-email)) .acct-brand-header{margin-bottom:26px!important}

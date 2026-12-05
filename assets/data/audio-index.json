@@ -1,0 +1,78 @@
+{
+  "bold-abundance-asking-raise": {
+    "src": "assets/audio/bold-abundance-asking-raise.mp3",
+    "dur": "٤:٣٥"
+  },
+  "bold-abundance-cheap-guilt": {
+    "src": "assets/audio/bold-abundance-cheap-guilt.mp3",
+    "dur": "٤:١٦"
+  },
+  "bold-abundance-first-no": {
+    "src": "assets/audio/bold-abundance-first-no.mp3",
+    "dur": "٤:٣٤"
+  },
+  "tr-moon-in-h1": {
+    "src": "assets/audio/tr-moon-in-h1.mp3",
+    "dur": "٧:١٠"
+  },
+  "tr-moon-in-h2": {
+    "src": "assets/audio/tr-moon-in-h2.mp3",
+    "dur": "٧:٥٣"
+  },
+  "tr-moon-in-h3": {
+    "src": "assets/audio/tr-moon-in-h3.mp3",
+    "dur": "٧:٢٨"
+  },
+  "tr-moon-in-h4": {
+    "src": "assets/audio/tr-moon-in-h4.mp3",
+    "dur": "٧:٢٧"
+  },
+  "tr-chiron-in-aquarius": {
+    "src": "assets/audio/tr-chiron-in-aquarius.mp3",
+    "dur": "٨:٠٥"
+  },
+  "tr-chiron-in-aries": {
+    "src": "assets/audio/tr-chiron-in-aries.mp3",
+    "dur": "٧:٥٣"
+  },
+  "tr-chiron-in-cancer": {
+    "src": "assets/audio/tr-chiron-in-cancer.mp3",
+    "dur": "٧:١١"
+  },
+  "tr-chiron-in-capricorn": {
+    "src": "assets/audio/tr-chiron-in-capricorn.mp3",
+    "dur": "٨:٠٨"
+  },
+  "tr-chiron-in-gemini": {
+    "src": "assets/audio/tr-chiron-in-gemini.mp3",
+    "dur": "٧:٢٥"
+  },
+  "tr-chiron-in-leo": {
+    "src": "assets/audio/tr-chiron-in-leo.mp3",
+    "dur": "٧:٢٢"
+  },
+  "tr-chiron-in-libra": {
+    "src": "assets/audio/tr-chiron-in-libra.mp3",
+    "dur": "٧:٤٥"
+  },
+  "tr-chiron-in-pisces": {
+    "src": "assets/audio/tr-chiron-in-pisces.mp3",
+    "dur": "٨:٤١"
+  },
+  "tr-chiron-in-scorpio": {
+    "src": "assets/audio/tr-chiron-in-scorpio.mp3",
+    "dur": "٧:١٦"
+  },
+  "tr-chiron-in-virgo": {
+    "src": "assets/audio/tr-chiron-in-virgo.mp3",
+    "dur": "٧:٣٧"
+  },
+  "tr-chiron-in-taurus": {
+    "src": "assets/audio/tr-chiron-in-taurus.mp3",
+    "dur": "٧:١٣"
+  },
+  "tr-chiron-in-sagittarius": {
+    "src": "assets/audio/tr-chiron-in-sagittarius.mp3",
+    "dur": "٨:١١"
+  }
+}

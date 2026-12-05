@@ -1,0 +1,68 @@
+/* الساجو: عناصر خاصة فقط، وباقي الشكل مستنسخ من صفحة المصفوفة (saju-matrix.css) */
+#saju .sj-chk{display:flex;gap:8px;align-items:center;font-size:.9rem;color:#5f5258;margin-top:10px;font-weight:500}
+#saju .sj-chk input[type=checkbox]{width:20px!important;height:20px!important;min-width:20px;padding:0;margin:0;flex:none}
+#saju .sj-board{background:#fff;border:1px solid #eadfcd;border-radius:20px;padding:16px 10px 12px;box-shadow:0 10px 28px rgba(53,37,43,.07);margin:6px 0 18px}
+#saju .sj-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+#saju .sj-col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:14px;background:#fff;border:1px solid #eadfcd;text-align:center}
+#saju .sj-col.is-day{border-color:#cdb78e}
+#saju .sj-col>span{font-weight:700;color:#35252B;font-size:.88rem}
+#saju .sj-col small{font-size:.66rem;color:#6b5d52;line-height:1.4}
+#saju .sj-han{font-size:2.1rem;line-height:1.1;font-weight:400;font-family:'Noto Serif CJK SC','Noto Serif SC','SimSun',serif}
+#saju .sj-col-empty b{font-size:1.6rem;color:#b9a98f}
+#saju .sj-board-note{text-align:center;font-size:.8rem;color:#6b5d52;margin:12px 6px 0;line-height:1.8}
+#saju .sj-wood{color:#2f7d4f}#saju .sj-fire{color:#b5443e}#saju .sj-earth{color:#9a6b2f}#saju .sj-metal{color:#6b7280}#saju .sj-water{color:#2563a8}
+#saju .sj-bars{display:grid;gap:9px;margin:4px 0 14px}
+#saju .sj-bar{display:grid;grid-template-columns:48px 1fr 22px;gap:8px;align-items:center;font-size:.9rem}
+#saju .sj-bar i{display:block;height:9px;border-radius:6px;background:#EDE3D5;overflow:hidden}
+#saju .sj-bar u{display:block;height:100%;border-radius:6px;background:currentColor}
+#saju .aqm-hint{margin:0 0 12px}
+@media(max-width:420px){#saju .sj-han{font-size:1.7rem}}
+html body #saju .aqm-acc-item.open .aqm-acc-body{display:block!important}
+html body #saju .aqm-acc-item.open .aqm-acc-chevron{transform:rotate(90deg)}
+#saju .aqm-acc-body a{color:#9a6b2f;font-weight:700}
+
+#saju .sj-name{text-align:center;font-size:1.3rem;font-weight:800;color:#35252B;margin:14px 0 4px}
+#saju .sj-plain{margin-top:8px}
+#saju .sj-sec{margin:22px 0 0}
+#saju .sj-sh{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:1.15rem;font-weight:800;color:#35252B;text-align:center}
+#saju .sj-sh:before,#saju .sj-sh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9c8a8,transparent)}
+#saju .sj-p{margin:0 0 12px;line-height:2;color:#4a3d3f;font-size:.98rem}
+#saju .sj-h4{margin:14px 0 4px;font-size:1rem;font-weight:800;color:#35252B}
+#saju .sj-q{margin:12px 0 0;padding:4px 14px;border-inline-start:3px solid #d9c8a8}
+#saju .sj-q .sj-p{font-weight:700;margin:6px 0}
+#saju .sj-p a{color:#35252B;font-weight:700;text-decoration:underline}
+
+html body #saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju.mxp .mxp-head .intro{display:block!important;max-width:34em;margin:6px auto 0!important;color:#4a3d3f!important;opacity:1!important;font-weight:500;font-size:.9rem!important;line-height:1.9!important;text-align:center!important;text-shadow:none!important}
+
+html body #saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju.mxp.sj-view-result .mxp-head,html body #saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju.mxp.sj-view-result #sj-form,html body #saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju#saju.mxp.sj-view-result .mxp-axes{display:none!important}
+#saju .sj-rcard{background:#fff;border:1.3px solid #D2AE6C;border-radius:22px;padding:16px 14px 14px;box-shadow:0 10px 26px rgba(53,37,43,.08);margin:14px 0 14px}
+#saju .sj-rtop{text-align:center;margin-bottom:12px}
+#saju .sj-rtop h3{margin:0;font:700 1.7rem 'Amiri',serif;color:#35252B}
+#saju .sj-rtop p{margin:2px 0 0;color:#6f6168;font-size:.9rem}
+#saju .sj-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#saju .sj-chip{display:grid;justify-items:center;gap:2px;padding:8px 4px;background:linear-gradient(180deg,#FFFDF7,#F7EBCF);border:1.2px solid #D2AE6C;border-radius:14px;text-align:center;min-width:0}
+#saju .sj-chip small{font-size:.66rem;color:#8A6A4E}
+#saju .sj-chip b{font:700 .82rem/1.4 'IBM Plex Sans Arabic',system-ui,sans-serif;color:#35252B;overflow-wrap:anywhere}
+#saju .sj-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#saju .sj-tool{min-height:46px;padding:6px 10px;border:1.3px solid #D2AE6C;border-radius:14px;background:linear-gradient(180deg,#FFFDF7,#F7EBCF);color:#35252B;font:600 .9rem/1.3 'IBM Plex Sans Arabic',system-ui,sans-serif;cursor:pointer}
+#saju .sj-tool:active{transform:scale(.97)}
+#saju .sj-accs{display:grid;gap:10px;margin-top:4px}
+#saju .sj-acc{background:#fff;border:1.2px solid #E3CFA3;border-radius:18px;box-shadow:0 6px 16px rgba(53,37,43,.05);overflow:hidden}
+#saju .sj-acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#saju .sj-acc>summary::-webkit-details-marker{display:none}
+#saju .sj-acc-t{font:800 1rem/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif;color:#35252B}
+#saju .sj-acc-ch{flex:none;width:28px;height:28px;border-radius:50%;border:1.2px solid #D2AE6C;background:linear-gradient(180deg,#FFFDF7,#F7EBCF);position:relative}
+#saju .sj-acc-ch:after{content:"";position:absolute;inset:0;margin:auto;width:7px;height:7px;border-inline-end:2px solid #8A6A4E;border-bottom:2px solid #8A6A4E;transform:translateY(-2px) rotate(45deg);height:7px}
+#saju .sj-acc[open] .sj-acc-ch:after{transform:translateY(2px) rotate(-135deg)}
+#saju .sj-acc-body{padding:2px 16px 16px;border-top:1px solid #F0E4C8}
+#saju .sj-acc-body>.sj-h4:first-child{margin-top:12px}
+
+#saju .sj-accs{gap:16px}
+#saju .sj-acc>summary{min-height:68px;padding:18px 18px}
+#saju .sj-acc-t{font-size:1.14rem}
+#saju .sj-acc-ch{width:38px;height:38px;border-width:1.5px;box-shadow:0 3px 8px rgba(138,106,78,.22)}
+#saju .sj-acc-ch:after{width:10px;height:10px;border-inline-end-width:2.5px;border-bottom-width:2.5px;transform:translateY(-2px) rotate(45deg)}
+#saju .sj-acc[open] .sj-acc-ch:after{transform:translateY(3px) rotate(-135deg)}
+
+#saju .sj-what{margin:12px 0;padding:10px 14px;background:#fff;border:1px solid #E3CFA3;border-inline-start:3px solid #C9A25A;border-radius:12px;color:#4a3d3f;line-height:2;font-size:.94rem}
+#saju .sj-what strong{display:block;color:#35252B;margin-bottom:2px}

@@ -1,0 +1,48 @@
+/* QA 2026-12-05 — توافق الموبايل، سطر صياغة التقرير، بطاقة «أنت»، ومكتبة التقارير المحفوظة.
+   آخر ملف CSS في الترتيب، فقواعده تكسب التعادل في الأولوية مع ملفات الفورم السابقة. */
+
+/* 1) فورم التوافق على الموبايل: عمود واحد بدل عمودين متزنقين */
+@media (max-width:700px){
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important;row-gap:12px!important;padding:12px 12px 14px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form>#cp1,
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form>#cp2{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form fieldset.cp-person legend{margin:0 0 8px!important;font-size:15px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form .field{margin:0 0 9px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form .field>label{text-align:start!important;font-size:12.5px!important;line-height:1.5!important;margin:0 0 5px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form .chk{margin:0 0 10px!important}
+}
+
+/* 2) سطر «صياغة مذكّرة» في نتيجة التوافق: كان فاتح جدًا على الكريمي */
+html body #cp-out .gender-voice-note,
+html body #cp-out .gender-voice-note:not(#_a){color:#6F4E1C!important;background:rgba(200,161,90,.16)!important;border-inline-start-color:#B8903F!important;font-weight:600!important}
+
+/* 3) بطاقة «أنت» في فورم التوافق: لينك إكمال البيانات لما الحساب من غير تاريخ ميلاد */
+html body #aqg-me .aqg-me-a{display:none}
+html body #aqg-me.aqg-me-empty .aqg-me-a{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:600;color:#8A5A2B;text-decoration:underline;text-underline-offset:3px}
+
+/* 4) تقارير محفوظة داخل «أنت» → الحفظ */
+html body section#for-you .yp-svr{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--cream);text-align:right;box-shadow:0 4px 14px rgba(74,21,33,.05);flex-wrap:wrap}
+html body section#for-you .yp-svr-i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--wine);color:#fff}
+html body section#for-you .yp-svr-i svg{width:21px;height:21px}
+html body section#for-you .yp-svr-t{flex:1;min-width:0;display:grid;gap:3px}
+html body section#for-you .yp-svr-t b{color:var(--wine);font:700 1rem/1.5 'Cairo',sans-serif;overflow-wrap:anywhere}
+html body section#for-you .yp-svr-t small{color:#7a5a4c;font-size:.78rem}
+html body section#for-you .yp-svr-b{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--wine);background:var(--wine);color:#fff;font:700 .85rem 'Cairo',sans-serif;cursor:pointer}
+html body section#for-you .yp-svr-x{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#8a5a4c;font:600 .82rem 'Cairo',sans-serif;cursor:pointer}
+
+/* 5) توست الحفظ: لينك «افتح مكتبتي» قابل للضغط + وميض على لوحة المكتبة */
+html body #aq-global-toast:has(.aq-toast-link){pointer-events:auto}
+html body #aq-global-toast .aq-toast-link{display:inline-block;margin-inline-start:10px;color:#F0D9A6;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+html body .aq-library-panel.aq-lib-flash{box-shadow:0 0 0 3px rgba(200,161,90,.55),0 10px 30px rgba(74,21,33,.14)!important;transition:box-shadow .35s ease}
+
+/* 6) توست الحفظ على الموبايل: فوق الشريط السفلي الثابت (76px) وبفاصل، وفوقه في الترتيب */
+@media (max-width:1099.98px){
+  html body #aq-global-toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;z-index:1300!important;max-width:calc(100% - 24px)!important;text-align:center;line-height:1.7}
+}
+
+/* 7) سطر توضيحي تحت قائمة التقارير المحفوظة */
+html body section#for-you .yp-svr-note{margin:0 4px 8px;color:#7a5a4c;font-size:.78rem;line-height:1.8}
+
+/* 8) مكتبة التقارير على سطح المكتب (تبويب «أنت») */
+html body .yt-saved{margin:14px 0 6px}
+html body .yt-saved .yp-lab{margin:0 4px 6px;font-weight:700;color:var(--wine)}

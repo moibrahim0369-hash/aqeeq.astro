@@ -1,0 +1,63 @@
+/* preview: ordered, airy grid; clear photos (no blur); text readable on a soft bottom shade only */
+html body .bg-wrap{padding:8px 0 56px!important}
+html body .bg-sec+.bg-sec{margin-top:56px!important}
+html body .bg-sec:nth-child(even){background:none!important}
+html body .bg-sh{padding:30px 22px 6px!important;gap:14px!important}
+html body .bg-sec .bg-grid.bg-mix{
+  grid-template-columns:repeat(2,1fr)!important;gap:20px 18px!important;padding:18px 20px 0!important;
+  grid-auto-rows:auto!important;grid-auto-flow:row!important;
+}
+html body .bg-sec .bg-grid.bg-mix .bg-card{
+  height:auto!important;border-radius:22px!important;background:#e9e1d8;
+  box-shadow:0 14px 28px -18px rgba(40,16,28,.55)!important;
+}
+html body .bg-sec .bg-grid.bg-mix .m-w{grid-column:1/-1!important;aspect-ratio:16/10!important}
+html body .bg-sec .bg-grid.bg-mix .m-s{grid-column:auto!important;aspect-ratio:1/1!important}
+/* photo: sharp */
+html body .bg-sec .bg-grid.bg-mix .bg-card::before{filter:none!important;transform:none!important;opacity:1!important;inset:0!important}
+/* shade only under the text */
+html body .bg-sec .bg-grid.bg-mix .bg-card::after,
+html body .bg-mix .m-s::after,html body .bg-mix .m-w::after{
+  height:58%!important;
+  background:linear-gradient(180deg,rgba(18,8,13,0) 0%,rgba(18,8,13,.38) 55%,rgba(18,8,13,.62) 100%)!important;
+}
+html body .bg-mix .bg-body{padding:14px 15px 15px!important;gap:6px!important;justify-content:flex-end}
+html body .bg-mix .bg-body strong{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65),0 2px 14px rgba(0,0,0,.45)!important;font-weight:800!important}
+html body .bg-mix .m-w .bg-body strong{font-size:18px!important;line-height:1.5!important}
+html body .bg-mix .m-s .bg-body strong{font-size:14px!important;line-height:1.55!important;-webkit-line-clamp:3!important;line-clamp:3!important}
+html body .bg-mix .m-s .bg-tag{display:none!important}
+html body .bg-mix .m-s .bg-more{display:none!important}
+html body .bg-mix .m-w .bg-more{display:flex!important;font-size:12px!important;text-shadow:0 1px 4px rgba(0,0,0,.7)!important}
+
+/* v2: wide card on top, then a sideways swipe row of squares */
+html body .bg-sec+.bg-sec{margin-top:44px!important}
+html body .bg-sec .bg-grid.bg-mix{grid-template-columns:1fr!important;padding:16px 20px 0!important}
+html body .bg-rowwrap{margin-top:16px}
+html body .bg-row{
+  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 20px 14px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+html body .bg-row::-webkit-scrollbar{display:none}
+html body .bg-row .bg-card{
+  flex:0 0 150px;width:150px;scroll-snap-align:start;aspect-ratio:1/1!important;height:auto;
+  position:relative;display:block;text-decoration:none;overflow:hidden;border-radius:20px;background:#e9e1d8;isolation:isolate;
+  box-shadow:0 12px 24px -16px rgba(40,16,28,.55);
+}
+html body .bg-row .bg-card::before{content:"";position:absolute;inset:0;z-index:0;background-image:var(--img,none);background-size:cover;background-position:center;filter:none}
+html body .bg-row .bg-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;background:linear-gradient(180deg,rgba(18,8,13,0),rgba(18,8,13,.4) 55%,rgba(18,8,13,.65))}
+html body .bg-row .bg-card>*{position:relative;z-index:2}
+html body .bg-row .bg-body{position:absolute;left:0;right:0;bottom:0;padding:11px 12px 12px;display:flex;flex-direction:column}
+html body .bg-row .bg-body strong{font:800 13px/1.5 "IBM Plex Sans Arabic",sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65),0 2px 12px rgba(0,0,0,.45);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+html body .bg-row .bg-tag,html body .bg-row .bg-more{display:none}
+
+/* v3: block variants, quad grid, energy sections */
+html body .bg-sec .bg-grid.bg-mix.bg-quad{grid-template-columns:1fr 1fr!important;gap:14px!important}
+html body .bg-grid.bg-quad .bg-card{aspect-ratio:1/1!important;border-radius:20px!important}
+html body .bg-rowwrap+.bg-grid.bg-mix{margin-top:6px}
+html body .bg-rowwrap+.bg-rowwrap,html body .bg-grid+.bg-grid,html body .bg-rowwrap+.bg-grid,html body .bg-grid+.bg-rowwrap{margin-top:16px}
+html body .bg-big{padding:46px 22px 2px!important;font-size:1.9rem!important}
+html body .bg-energy+.bg-energy{margin-top:30px!important}
+html body .bg-energy .bg-row .bg-card::before{background-size:cover}
+html body .bg-energy .bg-body strong,html body .bg-row .bg-body strong{color:#3a1f2a}
+html body .bg-energy .bg-card::after{display:none}
+html body .bg-energy .bg-row .bg-card{flex-basis:150px}

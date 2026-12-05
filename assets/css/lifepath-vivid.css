@@ -1,0 +1,179 @@
+/* مسار الحياة: طبقة ألوان «حيّة» من دائرة الألوان المعتمدة (عنابي، طوبي، عقيق، بيج). عرض فقط.
+   --vv-wine عنابي | --vv-brick طوبي | --vv-agate عقيق (كارنيليان) | --vv-sand/--vv-beige بيج | --vv-brown بني */
+section#lifepath{--vv-wine:#4A1521;--vv-wine2:#6B2234;--vv-brick:#9C4632;--vv-agate:#C0553A;--vv-gold:#C5A059;--vv-sand:#E7D5B8;--vv-beige:#F1E4CE;--vv-brown:#4A2C20;--vv-ink:#2C2523;--vv-card:#FDFBF7}
+
+/* الخلفية: بيج دافئ بدرجتين مع وهج طوبي وعنابي بدل الكريمي المسطح */
+section#lifepath.lpx.sec:target{background:radial-gradient(900px 420px at 85% -5%,rgba(156,70,50,.22),transparent 70%),radial-gradient(800px 460px at 0% 35%,rgba(107,34,52,.14),transparent 70%),linear-gradient(180deg,#EBDCC3 0%,#F1E4CE 38%,#E9D7BA 100%)!important}
+
+/* الهيرو: شريط عنابي غني بحافة طوبية وذهبية */
+section#lifepath.lpx .lpx-head{position:relative;margin:6px 0 26px!important;padding:clamp(22px,4vw,40px) clamp(18px,4vw,44px)!important;border-radius:24px;background:radial-gradient(520px 260px at 12% 0%,rgba(192,85,58,.55),transparent 70%),linear-gradient(135deg,#4A1521 0%,#6B2234 55%,#8A3A2B 100%)!important;border:1px solid rgba(197,160,89,.65);box-shadow:0 18px 40px rgba(74,21,33,.28),inset 0 0 0 5px rgba(197,160,89,.14);overflow:hidden}
+section#lifepath.lpx .lpx-head h2{color:#FBF3E4!important;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+section#lifepath.lpx .lpx-head .intro{color:#F1E4CE!important}
+section#lifepath.lpx .lpx-head .eyebrow{color:#E8C98A!important}
+section#lifepath.lpx .lpx-head .cpx-orn,section#lifepath.lpx .lpx-head .lpx-orn{color:#E8C98A}
+section#lifepath.lpx .lpx-head .lpj-empty-note{background:rgba(253,251,247,.1)!important;border:1px dashed rgba(232,201,138,.7)!important;color:#F6E9D2!important}
+section#lifepath.lpx .lpx-head .lpj-empty-note svg{color:#E8C98A}
+section#lifepath.lpx .lpx-head svg{color:#E8C98A}
+section#lifepath.lpx .lpx-head [class*=art] svg *{stroke:#E8C98A}
+
+/* التبويبات: العنابي→الطوبي */
+section#lifepath.lpx .lpx-cards{background:rgba(253,251,247,.9)!important;border:1px solid rgba(156,70,50,.35)!important;box-shadow:0 8px 22px rgba(74,21,33,.14)!important}
+section#lifepath.lpx .lp-start-card{color:var(--vv-wine)!important}
+section#lifepath.lpx .lp-start-card.is-active{background:linear-gradient(135deg,#6B2234,#9C4632)!important;color:#FDF3E1!important;border-color:var(--vv-gold)!important;box-shadow:0 8px 20px rgba(156,70,50,.4)!important}
+section#lifepath.lpx .lp-start-card.is-active *{color:#FDF3E1!important}
+
+/* بطاقة الإدخال: عاجية بشريط علوي ملوّن */
+section#lifepath.lpx .lpx-card{background:#FDFBF7!important;border:1px solid rgba(156,70,50,.4)!important;box-shadow:0 18px 40px rgba(74,21,33,.18)!important;position:relative;overflow:hidden}
+section#lifepath.lpx .lpx-card::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:linear-gradient(90deg,#4A1521,#9C4632 45%,#C0553A 70%,#C5A059)}
+section#lifepath.lpx .lpx-card .aq-autofill-bar{background:linear-gradient(135deg,#F3E2C8,#EAD3B0)!important;border:1px solid rgba(156,70,50,.35)!important}
+section#lifepath.lpx .lpx-card .btn,section#lifepath.lpx .lpx-card .aq-autofill-btn{background:linear-gradient(135deg,#6B2234 0%,#9C4632 100%)!important;border:1px solid var(--vv-gold)!important;color:#FDF3E1!important}
+section#lifepath.lpx .lpx-card .btn:hover,section#lifepath.lpx .lpx-card .aq-autofill-btn:hover{background:linear-gradient(135deg,#7A2A3E,#C0553A)!important;box-shadow:0 12px 26px rgba(156,70,50,.4)!important}
+section#lifepath.lpx .lpx-fi{background:#F4DFC6!important;border:1px solid rgba(192,85,58,.5)!important;color:var(--vv-agate)!important}
+section#lifepath.lpx .lpx-card input:focus,section#lifepath.lpx .lpx-card select:focus{border-color:var(--vv-agate)!important;box-shadow:0 0 0 4px rgba(192,85,58,.18)!important}
+
+/* النتائج: عناوين عنابية، كروت عاجية بشريط جانبي ملوّن بالتناوب */
+#lifepath #lpresult .lpj-hero h2,#lifepath #lpresult h2{color:var(--vv-wine)!important}
+#lifepath #lpresult .lpj-card,#lifepath #lpresult .lpj-panel,#lifepath #lpresult .lpd-card{background:#FDFBF7!important;border:1px solid rgba(156,70,50,.28)!important;box-shadow:0 8px 22px rgba(74,44,32,.12)!important}
+#lifepath #lpresult .lpj-top .lpj-chip,#lifepath #lpresult .lpj-hmeta>*{background:#FDFBF7!important;border:1px solid rgba(156,70,50,.35)!important}
+#lifepath .lpa-navbtn{background:linear-gradient(135deg,#FDFBF7,#F4E6D0)!important;border:1px solid rgba(156,70,50,.45)!important;color:var(--vv-wine)!important}
+#lifepath .lpa-navbtn:hover{border-color:var(--vv-agate)!important;box-shadow:0 8px 18px rgba(156,70,50,.25)!important}
+#lifepath details.lpa-card{border:1px solid rgba(156,70,50,.28)!important;border-inline-start:5px solid var(--vv-brick)!important;box-shadow:0 6px 18px rgba(74,44,32,.1)!important}
+#lifepath details.lpa-card:nth-of-type(3n+2){border-inline-start-color:var(--vv-agate)!important}
+#lifepath details.lpa-card:nth-of-type(3n){border-inline-start-color:var(--vv-wine2)!important}
+#lifepath details.lpa-card.is-light{border-inline-start-color:#5E8A57!important}
+#lifepath details.lpa-card.is-shadow{border-inline-start-color:#A3263E!important}
+#lifepath details.lpa-card[open]{border-color:var(--vv-agate)!important;box-shadow:0 12px 28px rgba(156,70,50,.22)!important}
+#lifepath details.lpa-card[open]>.lpa-sum{background:linear-gradient(90deg,#F6E7D0,#FDFBF7)!important}
+#lifepath .lpa-sum:hover{background:#F6E7D0!important}
+#lifepath .lpa-sum,#lifepath .lp-sec-title b{color:var(--vv-wine)!important}
+#lifepath .lp-sec-icon,#lifepath .lpa-ic{background:linear-gradient(135deg,#F7E3C9,#EFCFAE)!important;border:1px solid rgba(192,85,58,.55)!important;color:var(--vv-brick)!important}
+#lifepath .lpa-chev{color:var(--vv-agate)!important}
+#lifepath .is-light>.lpa-sum .lpa-ic{background:#E6F0DE!important;color:#3d6a45!important;border-color:#9bb98f!important}
+#lifepath .is-shadow>.lpa-sum .lpa-ic{background:#F8DDE0!important;color:#8a2f3c!important;border-color:#dba0a8!important}
+#lifepath .lpa-badge.is-deep{background:linear-gradient(135deg,#F7E3C9,#F0D2A8)!important;color:var(--vv-brown)!important;border-color:var(--vv-agate)!important}
+
+/* الخط الزمني للمراحل */
+#lifepath #lpresult .lpj-node.on,#lifepath #lpresult .lpj-node.cur,#lifepath #lpresult .lpj-node[aria-current]{background:linear-gradient(135deg,#C0553A,#9C4632)!important;color:#fff!important;border-color:var(--vv-gold)!important;box-shadow:0 0 0 6px rgba(192,85,58,.2)!important}
+#lifepath #lpresult .lpj-tag{background:linear-gradient(135deg,#C0553A,#9C4632)!important;color:#fff!important}
+#lifepath #lpresult .lpj-tl::before,#lifepath #lpresult .lpj-tl::after{background:linear-gradient(90deg,#C0553A,#C5A059)!important}
+
+/* السيو والفوتر الحاضن */
+#lifepath .seo-in{background:linear-gradient(180deg,#F6EAD6,#EFDFC4)!important;border:1px solid rgba(156,70,50,.35)!important}
+#lifepath .seo-in h2{color:var(--vv-wine)!important}
+
+/* رسمة المسار فوق الشريط العنابي بألوان ذهبية */
+section#lifepath .lpx-art{z-index:3!important}
+section#lifepath .lpx-path-art circle[stroke="#B78A52"]{stroke:#E8CD92!important;stroke-opacity:.8!important}
+section#lifepath .lpx-path-art path[stroke="#70263F"]{stroke:#E8A07F!important;stroke-opacity:1!important}
+section#lifepath .lpx-path-art g[fill="#FFFDFA"]{fill:#FBF3E4!important;stroke:#E8CD92!important}
+section#lifepath .lpx-path-art text{fill:#4A1521!important}
+
+/* صفحة النتيجة: ترويسة عنابية، بطاقات بشريط علوي، تبويبات ملوّنة */
+#lifepath #lpresult .lpj-intro{padding:clamp(18px,3vw,30px) clamp(16px,3vw,34px);margin:14px 0 18px;border-radius:22px;background:radial-gradient(420px 200px at 10% 0%,rgba(192,85,58,.5),transparent 70%),linear-gradient(135deg,#4A1521,#6B2234 60%,#8A3A2B);border:1px solid rgba(197,160,89,.65);box-shadow:0 14px 32px rgba(74,21,33,.25),inset 0 0 0 4px rgba(197,160,89,.13)}
+#lifepath #lpresult .lpj-intro h1{color:#FBF3E4!important;margin:0 0 6px}
+#lifepath #lpresult .lpj-intro p{color:#F1E4CE!important;margin:0}
+#lifepath #lpresult :is(.lpd-jr,.lpd-read,.lpd-card){position:relative;overflow:hidden}
+#lifepath #lpresult :is(.lpd-jr,.lpd-read,.lpd-card)::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,#4A1521,#9C4632 50%,#C0553A 75%,#C5A059)}
+#lifepath #lpresult .lpd-card:nth-child(2)::before{background:linear-gradient(90deg,#C0553A,#C5A059,#9C4632)}
+#lifepath #lpresult .lpd-card:nth-child(3)::before{background:linear-gradient(90deg,#6B2234,#C0553A,#C5A059)}
+#lifepath #lpresult :is(.lpd-jr,.lpd-read,.lpd-card) :is(h3,h2){color:var(--vv-wine)!important}
+#lifepath #lpresult .lpd-sub{color:#5a4338!important}
+#lifepath #lpresult .lpd-tabs{background:#F1E1C6!important;border:1px solid rgba(156,70,50,.35)!important;border-radius:999px;padding:4px}
+#lifepath #lpresult .lpd-tabs button{color:var(--vv-wine)!important;border-radius:999px!important;transition:background .2s,box-shadow .2s}
+#lifepath #lpresult .lpd-tabs button:hover{background:#F8E9D1!important}
+#lifepath #lpresult .lpd-tabs button[aria-selected=true],#lifepath #lpresult .lpd-tabs button.on,#lifepath #lpresult .lpd-tabs button.active{background:linear-gradient(135deg,#6B2234,#9C4632)!important;color:#FDF3E1!important;box-shadow:0 6px 16px rgba(156,70,50,.35)}
+#lifepath #lpresult .lpd-chip{background:linear-gradient(135deg,#FDFBF7,#F6E7D0)!important;border:1px solid rgba(156,70,50,.4)!important}
+#lifepath #lpresult .lpd-ci{background:linear-gradient(135deg,#F7E3C9,#EFCFAE)!important;color:var(--vv-brick)!important;border:1px solid rgba(192,85,58,.5)!important}
+#lifepath #lpresult .lpj-btn.ghost{background:#FDFBF7!important;border:1px solid rgba(156,70,50,.5)!important;color:var(--vv-wine)!important}
+#lifepath #lpresult .lpj-btn.ghost:hover{background:var(--vv-agate)!important;color:#fff!important;border-color:var(--vv-agate)!important}
+#lifepath #lpresult .lpj-node{opacity:1!important;border-color:rgba(156,70,50,.6)!important;color:var(--vv-wine)!important;background:#FDFBF7!important}
+#lifepath #lpresult .lpj-st{opacity:.85}
+#lifepath #lpresult .lpd-bar,#lifepath #lpresult [class*=lpd-d-fg]{stroke:var(--vv-agate)!important}
+#lifepath #lpresult .lpj-crumb,#lifepath #lpresult .lpj-crumb *{color:#6b4a3c!important}
+section#lifepath.lpx .lpx-head .lpj-crumb,section#lifepath.lpx .lpx-head .lpj-crumb *{color:#F1E4CE!important}
+section#lifepath.lpx .lpx-head .lpj-crumb li:last-child{color:#fff!important;font-weight:700}
+
+/* ===== قسم التعريف أسفل الحاسبة: مسار الحياة + بصمة الاسم ===== */
+:is(#lifepath,#matrix,#chart,#compat) .lpk{max-width:960px;display:grid;gap:26px;margin:40px auto 0;padding:0 16px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-in{background:linear-gradient(180deg,#FBF4E6,#F3E6CF);border:1px solid rgba(156,70,50,.35);border-radius:22px;padding:clamp(20px,4vw,40px);box-shadow:0 14px 34px rgba(74,44,32,.13);position:relative;overflow:hidden}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-in::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:linear-gradient(90deg,#4A1521,#9C4632 45%,#C0553A 70%,#C5A059)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-hero{text-align:center;margin:6px 0 24px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-eyebrow{display:inline-block;padding:4px 14px;border-radius:999px;background:#F4DFC6;border:1px solid rgba(192,85,58,.5);color:#7a3a28;font:700 .78rem 'Cairo',sans-serif}
+:is(#lifepath,#matrix,#chart,#compat) .lpk h2{margin:12px 0 14px;color:#4A1521!important;font:700 clamp(1.7rem,5.5vw,2.6rem)/1.4 'Amiri','Cairo',serif!important}
+:is(#lifepath,#matrix,#chart,#compat) .lpk blockquote{margin:0 auto;max-width:44em;padding:14px 18px;border-inline-start:4px solid #C0553A;border-radius:12px;background:rgba(253,251,247,.8);color:#4A2C20;font:400 1.12rem/2 'Amiri','Cairo',serif;text-align:start}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-sec{margin:0 0 26px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk h3{margin:0 0 12px;color:#4A1521!important;font:700 clamp(1.3rem,4vw,1.65rem)/1.5 'Amiri','Cairo',serif;padding-inline-start:12px;border-inline-start:4px solid #C0553A}
+:is(#lifepath,#matrix,#chart,#compat) .lpk p{margin:0 0 12px;color:#2C2523!important;line-height:1.95;font-size:1rem}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-ask{padding:14px 16px;border-radius:14px;background:#FDFBF7;border:1px solid rgba(156,70,50,.35);color:#6B2234!important;font:700 1.12rem/1.9 'Amiri','Cairo',serif;text-align:center}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-card{background:#FDFBF7;border:1px solid rgba(156,70,50,.3);border-radius:16px;padding:18px 16px;box-shadow:0 6px 18px rgba(74,44,32,.09);transition:border-color .2s,box-shadow .2s,transform .2s}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-card:hover{border-color:#C0553A;box-shadow:0 12px 26px rgba(156,70,50,.2);transform:translateY(-2px)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F7E3C9,#EFCFAE);border:1px solid rgba(192,85,58,.55);color:#9C4632}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-ic svg{width:24px;height:24px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-card h4{margin:10px 0 2px;color:#4A1521;font:700 1.12rem 'Amiri','Cairo',serif}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-card small{display:block;margin-bottom:8px;color:#7a3a28;font-size:.78rem;direction:ltr;text-align:start}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-card p{font-size:.94rem;margin:0 0 8px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-how{padding:8px 10px;border-radius:10px;background:#F6EAD6;font-size:.88rem!important}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc{margin:0 0 10px;background:#FDFBF7;border:1px solid rgba(156,70,50,.3);border-inline-start:5px solid #9C4632;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc:nth-of-type(even){border-inline-start-color:#C0553A}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc[open],:is(#lifepath,#matrix,#chart,#compat) .lpk-acc:hover{border-color:#C0553A;box-shadow:0 8px 20px rgba(156,70,50,.16)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:52px;color:#4A1521;font:700 1.02rem/1.6 'Amiri','Cairo',serif}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc summary::-webkit-details-marker{display:none}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc summary::after{content:"";flex:none;width:9px;height:9px;border:solid #C0553A;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc[open] summary::after{transform:rotate(-135deg)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc summary:focus-visible{outline:3px solid rgba(192,85,58,.6);outline-offset:-3px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-acc-b{padding:2px 16px 14px;border-top:1px dashed #E2D9CC}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-nums>div{padding:14px;border-radius:14px;background:#FDFBF7;border:1px solid rgba(156,70,50,.3)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-nums b{display:block;color:#9C4632;margin-bottom:4px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-nums span{color:#2C2523;line-height:1.85;font-size:.94rem}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-vs{display:grid;gap:12px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:start;padding:14px;border-radius:14px;background:#FDFBF7;border:1px solid rgba(156,70,50,.3)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row>b{color:#4A1521;font:700 1.05rem 'Amiri','Cairo',serif}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row p{margin:0!important;font-size:.93rem!important}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row em{display:block;font-style:normal;font-weight:700;color:#9C4632;font-size:.8rem;margin-bottom:2px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-end{text-align:center;padding:20px 14px;border-radius:18px;background:radial-gradient(400px 180px at 50% 0%,rgba(192,85,58,.45),transparent 70%),linear-gradient(135deg,#4A1521,#6B2234 60%,#8A3A2B);border:1px solid rgba(197,160,89,.65)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-end h3{color:#FBF3E4!important;border:0;padding:0;margin:0 0 8px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-end p{color:#F1E4CE!important;max-width:42em;margin:0 auto 16px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#C0553A,#9C4632);border:1px solid #E8CD92;color:#FDF3E1!important;font:700 1rem 'Cairo',sans-serif;text-decoration:none;text-align:center;transition:box-shadow .2s,transform .2s}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-cta:hover,:is(#lifepath,#matrix,#chart,#compat) .lpk-cta:focus-visible{box-shadow:0 12px 26px rgba(0,0,0,.3);transform:translateY(-1px);outline:0}
+@media(max-width:768px){
+  :is(#lifepath,#matrix,#chart,#compat) .lpk{padding:0 12px}
+  :is(#lifepath,#matrix,#chart,#compat) .lpk-cards,:is(#lifepath,#matrix,#chart,#compat) .lpk-nums,:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row{display:flex!important;flex-direction:column!important;grid-template-columns:1fr!important;width:100%!important;gap:12px!important}
+  :is(#lifepath,#matrix,#chart,#compat) .lpk-card,:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row{width:100%;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){:is(#lifepath,#matrix,#chart,#compat) .lpk-card,:is(#lifepath,#matrix,#chart,#compat) .lpk-acc{transition:none}}
+/* matrix: قوائم، بطاقتان/أربع بطاقات، صفوف الجانبين */
+:is(#lifepath,#matrix,#chart,#compat) .lpk ul{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px}
+:is(#lifepath,#matrix,#chart,#compat) .lpk ul li{position:relative;padding-inline-start:22px;color:#2C2523;line-height:1.9;font-size:.97rem}
+:is(#lifepath,#matrix,#chart,#compat) .lpk ul li::before{content:"";position:absolute;inset-inline-start:2px;top:.78em;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#C0553A,#C5A059)}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-q{margin:0 0 6px;color:#6B2234!important;font-weight:700}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row .is-neg em{color:#8A3A2B}
+:is(#lifepath,#matrix,#chart,#compat) .lpk-vs-row .is-pos em{color:#5E6B3A}
+@media(max-width:768px){:is(#lifepath,#matrix,#chart,#compat) .lpk-cards.two{display:flex!important;flex-direction:column!important}}
+
+/* ===== تبويب توافق المسارات: نفس روح الفردي (عنابي، طوبي، عقيق) ===== */
+#lifepath .lpx-compat form.syn-form{background:#FDFBF7!important;border:1px solid rgba(156,70,50,.4)!important;box-shadow:0 18px 40px rgba(74,21,33,.18)!important;position:relative;overflow:hidden}
+#lifepath .lpx-compat form.syn-form::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:linear-gradient(90deg,#4A1521,#9C4632 45%,#C0553A 70%,#C5A059)}
+#lifepath .lpx-compat .syn-person{background:#FDFBF7!important;border:1px solid rgba(156,70,50,.35)!important;box-shadow:0 6px 18px rgba(74,44,32,.1);transition:border-color .2s,box-shadow .2s}
+#lifepath .lpx-compat .syn-person:hover,#lifepath .lpx-compat .syn-person:focus-within{border-color:#C0553A!important;box-shadow:0 12px 26px rgba(156,70,50,.2)}
+#lifepath .lpx-compat .syn-person:nth-of-type(1){--c:#6B2234}
+#lifepath .lpx-compat .syn-person:nth-of-type(2){--c:#9C4632}
+#lifepath .lpx-compat .syn-person h3{background:linear-gradient(120deg,#4A1521,#6B2234 60%,#8A3A2B)!important;color:#FBF3E4!important}
+#lifepath .lpx-compat .syn-person:nth-of-type(2) h3{background:linear-gradient(120deg,#8A3A2B,#9C4632 55%,#C0553A)!important}
+#lifepath .lpx-compat .syn-person h3::before{background:#F6DDA8!important}
+#lifepath .lpx-compat .syn-form input,#lifepath .lpx-compat .syn-form select{border-color:rgba(156,70,50,.4)!important}
+#lifepath .lpx-compat .syn-person input:focus,#lifepath .lpx-compat .syn-person select:focus,#lifepath .lpx-compat .syn-rel select:focus{border-color:#C0553A!important;box-shadow:0 0 0 4px rgba(192,85,58,.18)!important}
+#lifepath .lpx-compat form.syn-form .btn{background:linear-gradient(135deg,#6B2234 0%,#9C4632 100%)!important;border:1px solid #C5A059!important;color:#FDF3E1!important;box-shadow:0 14px 28px rgba(156,70,50,.35)!important}
+#lifepath .lpx-compat form.syn-form .btn:hover{background:linear-gradient(135deg,#7A2A3E,#C0553A)!important;box-shadow:0 18px 34px rgba(156,70,50,.45)!important}
+#lifepath .lpx-compat form.syn-form .btn svg{color:#F6DDA8!important}
+.lps-join{background:linear-gradient(135deg,#FDFBF7,#F4E1C6)!important;border:1px solid #C0553A!important;color:#9C4632;box-shadow:0 6px 16px rgba(156,70,50,.25)}
+.lps-join svg circle[stroke]{stroke:#9C4632!important}
+.lps-join svg circle[stroke="#8E7E9E"]{stroke:#C0553A!important}
+/* أيقونات المزايا أسفل التبويبين */
+#lifepath .lpx-fico{background:linear-gradient(135deg,#F7E3C9,#EFCFAE)!important;border:1px solid rgba(192,85,58,.55)!important;color:#9C4632!important}
+#lifepath .lpx-feats b{color:#4A1521!important}
+#lifepath .lpx-feats small{color:#4A2C20!important}
+#lifepath .lpx-feats::before{border-top-color:rgba(192,85,58,.5)!important}
+#lifepath .lpx-moons,#lifepath .lpx-moons svg{color:#C0553A!important}

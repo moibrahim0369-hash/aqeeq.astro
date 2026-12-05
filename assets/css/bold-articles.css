@@ -1,0 +1,235 @@
+/* كل المقالات — the bold-articles listing page, and the arrow that opens it.
+   Card language: the faded اكتشف language — a heavily blurred image that melts
+   into the card, dark panel behind the text, cream title, gold link.
+   Grid: chic mixed rhythm, rows of 3 cards alternating with rows of 2. */
+
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/IBMPlexSansArabic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/IBMPlexSansArabic-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/IBMPlexSansArabic-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* ---------- the arrow beside the home section header ---------- */
+html body .dfx-head:not(#_b0):not(#_b1){
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+}
+html body .dfx-head .dfx-all:not(#_b0):not(#_b1){
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  padding:5px 11px 5px 9px!important;border-radius:999px!important;text-decoration:none!important;
+  font:600 10.5px/1 "IBM Plex Sans Arabic",sans-serif!important;color:#8A6A2A!important;
+  background:rgba(255,255,255,.72)!important;border:1px solid rgba(200,161,90,.55)!important;
+  box-shadow:0 2px 8px -4px rgba(106,32,56,.28),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  transition:background .25s ease,color .25s ease,border-color .25s ease!important;flex:0 0 auto!important;
+}
+html body .dfx-head .dfx-all:not(#_b0):not(#_b1) span{white-space:nowrap!important}
+html body .dfx-head .dfx-all:not(#_b0):not(#_b1) svg{width:13px!important;height:13px!important;flex:0 0 13px!important;stroke-width:2!important}
+html body .dfx-head .dfx-all:not(#_b0):not(#_b1):hover,
+html body .dfx-head .dfx-all:not(#_b0):not(#_b1):focus-visible{
+  background:#6A2038!important;color:#F8E6BC!important;border-color:#6A2038!important;
+}
+
+/* ---------- the page ---------- */
+:root{
+  --bg-cream:#FBF7F1; --bg-ink:#4d1f2f; --bg-gold:#C8A15A; --bg-creamtext:#FFFAF0;
+}
+html,body{margin:0;padding:0;background:var(--bg-cream)}
+body{
+  font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--bg-ink);
+  -webkit-font-smoothing:antialiased;
+}
+.bg-top{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:12px 14px 10px;background:rgba(251,247,241,.88);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,161,90,.28);
+}
+.bg-back{
+  display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;
+  border-radius:50%;background:#fff;border:1px solid rgba(200,161,90,.5);color:#6A2038;text-decoration:none;
+  box-shadow:0 2px 8px -5px rgba(106,32,56,.4);
+}
+.bg-back svg{width:15px;height:15px;stroke-width:2.2}
+.bg-title{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bg-title h1{margin:0;font:700 15px/1.25 "IBM Plex Sans Arabic",sans-serif;color:#4d1f2f}
+.bg-title small{font:500 10.5px/1 "IBM Plex Sans Arabic",sans-serif;color:#8A6A2A}
+
+.bg-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:12px 12px 28px;
+}
+.bg-card{
+  position:relative;display:block;text-decoration:none;overflow:hidden;
+  border-radius:16px;aspect-ratio:3/4.6;background:#241a20;
+  box-shadow:0 12px 24px -18px rgba(18,6,14,.9),inset 0 0 0 1px rgba(255,236,196,.16);
+  isolation:isolate;
+}
+/* rows of 3 then rows of 2 */
+.bg-card:nth-child(5n+1),.bg-card:nth-child(5n+2),.bg-card:nth-child(5n+3){grid-column:span 2}
+.bg-card:nth-child(5n+4),.bg-card:nth-child(5n+5){grid-column:span 3}
+
+/* the image melts into the card: heavy blur, soft edges, no hard frame */
+.bg-card::before{
+  content:"";position:absolute;inset:-8%;z-index:0;
+  background-color:#241a20;
+  background-image:var(--img,none);
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  filter:blur(3.5px) saturate(1.04);
+  -webkit-mask-image:radial-gradient(125% 125% at 50% 34%,#000 68%,rgba(0,0,0,.72) 88%,transparent 100%);
+  mask-image:radial-gradient(125% 125% at 50% 34%,#000 68%,rgba(0,0,0,.72) 88%,transparent 100%);
+  opacity:.96;
+}
+/* dark panel behind the text so the title reads on any image */
+.bg-card::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:74%;z-index:1;
+  background:linear-gradient(180deg,rgba(16,7,12,0) 0%,rgba(16,7,12,.55) 40%,rgba(16,7,12,.92) 100%);
+}
+.bg-card>*{position:relative;z-index:2}
+.bg-body{
+  position:absolute;left:0;right:0;bottom:0;padding:9px 9px 10px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.bg-tag{
+  align-self:flex-start;font:600 8px/1.3 "IBM Plex Sans Arabic",sans-serif;letter-spacing:.2px;
+  padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,236,196,.34);color:#FFF6E2;white-space:nowrap;
+}
+.bg-body strong{
+  font:700 11px/1.35 "IBM Plex Sans Arabic",sans-serif;color:var(--bg-creamtext);
+  text-shadow:0 1px 6px rgba(0,0,0,.55);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;
+}
+.bg-card:nth-child(5n+4) .bg-body strong,.bg-card:nth-child(5n+5) .bg-body strong{font-size:12.5px}
+.bg-more{
+  display:flex;align-items:center;gap:5px;margin-top:1px;
+  font:700 9.5px/1 "IBM Plex Sans Arabic",sans-serif;color:#F8E6BC;white-space:nowrap;
+  text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+.bg-more svg{width:11px;height:11px;flex:0 0 11px;stroke-width:2.2}
+.bg-card:nth-child(5n+4) .bg-more,.bg-card:nth-child(5n+5) .bg-more{font-size:10.5px}
+.bg-empty{padding:40px 16px;text-align:center;font:500 12px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#8A6A2A}
+
+@media (max-width:359px){
+  .bg-grid{gap:8px;padding:10px 10px 24px}
+  .bg-body strong{font-size:10px}
+}
+/* 1 Dec: clear photos, glossy gold title with a light sweep every 3s (approved) */
+.bg-top{justify-content:center!important;gap:10px!important}
+.bg-title{align-items:center!important;text-align:center}
+.bg-title h1{position:relative;overflow:hidden;display:inline-block;padding:7px 22px 8px;border-radius:999px;border:1px solid rgba(200,150,58,.6);background:linear-gradient(135deg,#fffefb,#fbf1dc 55%,#fff8ea);box-shadow:0 8px 20px rgba(120,80,40,.16),inset 0 1px 0 #fff;font:700 1.35rem/1.3 "Amiri","Cairo",serif!important;color:transparent!important;background-clip:padding-box}
+.bg-title h1 span{background:linear-gradient(180deg,#d6a84a 0%,#8f5f12 55%,#c99a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+.bg-title h1::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);animation:bgsw 3s ease-in-out infinite;pointer-events:none}
+@keyframes bgsw{0%,45%{left:-60%}100%{left:130%}}
+.bg-card::before{inset:0!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:1!important}
+.bg-card::after{height:62%!important;background:linear-gradient(180deg,rgba(16,7,12,0) 0%,rgba(16,7,12,.5) 45%,rgba(16,7,12,.9) 100%)!important}
+
+/* section headings: short bold word, gold rule, room to breathe */
+.bg-wrap{padding:6px 0 40px}
+.bg-sec{margin:0}
+.bg-sec+.bg-sec{margin-top:30px}
+.bg-sec .bg-grid{padding:10px 12px 0}
+.bg-sh{display:flex;align-items:center;gap:12px;margin:0;padding:26px 16px 8px;font:800 1.75rem/1.2 "Amiri","Noto Naskh Arabic","Cairo",serif;color:#2b1a1f;letter-spacing:0}
+.bg-sh span{background:linear-gradient(180deg,#b9852a 0%,#7a4f0e 60%,#a9791f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.bg-sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(200,150,58,.55),rgba(200,150,58,0))}
+.bg-sh i{order:3;font:600 .72rem/1 "Cairo","Tajawal",sans-serif;font-style:normal;color:#9a7b4a;background:rgba(200,150,58,.12);border:1px solid rgba(200,150,58,.35);border-radius:999px;padding:4px 9px}
+.bg-sec:nth-child(even){background:linear-gradient(180deg,rgba(200,150,58,.06),rgba(200,150,58,0) 70%);padding-bottom:6px}
+
+/* one clean rhythm: two equal columns, equal gaps; odd sections open with one wide card so nothing is left alone */
+.bg-sec .bg-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important;padding:12px 14px 0!important}
+.bg-sec .bg-grid .bg-card{grid-column:auto!important;aspect-ratio:3/4!important;min-height:0!important}
+.bg-sec .bg-grid.bg-odd .bg-card:first-child{grid-column:1/-1!important;aspect-ratio:16/10!important}
+.bg-sec .bg-grid .bg-card .bg-body strong{font-size:13.5px!important;line-height:1.55}
+.bg-sec .bg-grid .bg-card .bg-more{font-size:11px!important}
+.bg-sec .bg-grid.bg-odd .bg-card:first-child .bg-body strong{font-size:15.5px!important}
+
+.bg-sh{font-size:1.5rem!important}
+.bg-sh span{white-space:normal!important;flex:0 1 auto}
+
+/* ---- mixed grid (wide + square, then three squares) ---- */
+.bg-back[hidden],#boldCount[hidden]{display:none!important}
+.bg-title h1{padding:9px 30px 10px!important;border-color:rgba(106,32,56,.45)!important;box-shadow:0 10px 24px rgba(106,32,56,.18),inset 0 1px 0 #fff!important}
+.bg-title h1 span{background:linear-gradient(180deg,#9a2c52 0%,#5a1630 55%,#7d2243 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;font-size:1.55rem;font-weight:800}
+.bg-sh span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#14100f!important;font-weight:800}
+.bg-sh{color:#14100f!important;font-size:1.6rem!important}
+.bg-sec .bg-grid.bg-mix{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:14px!important;padding:14px 14px 0!important;grid-auto-rows:132px;grid-auto-flow:row dense!important}
+.bg-sec .bg-grid.bg-mix .bg-card{aspect-ratio:auto!important;min-height:0!important;height:100%;border-radius:20px}
+.bg-sec .bg-grid.bg-mix .m-w{grid-column:span 4!important}
+.bg-sec .bg-grid.bg-mix .m-s,.bg-sec .bg-grid.bg-mix .m-t{grid-column:span 2!important}
+.bg-sec .bg-grid.bg-mix .m-h{grid-column:span 3!important;grid-row:span 1;height:100%}
+.bg-sec .bg-grid.bg-mix .m-f{grid-column:1/-1!important;grid-row:span 2}
+.bg-sec .bg-grid.bg-mix .m-w.m-r{grid-column:3/span 4!important}
+.bg-sec .bg-grid.bg-mix .m-s.m-r{grid-column:1/span 2!important}
+.bg-mix .m-w .bg-body strong,.bg-mix .m-f .bg-body strong{font-size:16px!important;line-height:1.5}
+.bg-mix .m-w .bg-more,.bg-mix .m-f .bg-more{font-size:11.5px!important}
+.bg-mix .m-s .bg-body,.bg-mix .m-t .bg-body{padding:10px 9px!important;gap:0;justify-content:flex-end}
+.bg-mix .m-s .bg-tag,.bg-mix .m-t .bg-tag,.bg-mix .m-s .bg-more,.bg-mix .m-t .bg-more{display:none!important}
+.bg-mix .m-s .bg-body strong,.bg-mix .m-t .bg-body strong{font-size:11.5px!important;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.bg-mix .m-h .bg-body strong{font-size:13px!important}
+.bg-sec+.bg-sec{margin-top:38px!important}
+.bg-mix .m-s::after,.bg-mix .m-t::after,.bg-mix .m-h::after{height:100%!important;background:linear-gradient(180deg,rgba(16,7,12,.05) 0%,rgba(16,7,12,.55) 50%,rgba(16,7,12,.92) 100%)!important}
+/* light blur on the card photos so the text reads over them */
+.bg-sec .bg-grid.bg-mix .bg-card::before{filter:blur(2px)!important;transform:scale(1.07);opacity:.97!important}
+/* preview: ordered, airy grid; clear photos (no blur); text readable on a soft bottom shade only */
+html body .bg-wrap{padding:8px 0 56px!important}
+html body .bg-sec+.bg-sec{margin-top:56px!important}
+html body .bg-sec:nth-child(even){background:none!important}
+html body .bg-sh{padding:30px 22px 6px!important;gap:14px!important}
+html body .bg-sec .bg-grid.bg-mix{
+  grid-template-columns:repeat(2,1fr)!important;gap:20px 18px!important;padding:18px 20px 0!important;
+  grid-auto-rows:auto!important;grid-auto-flow:row!important;
+}
+html body .bg-sec .bg-grid.bg-mix .bg-card{
+  height:auto!important;border-radius:22px!important;background:#e9e1d8;
+  box-shadow:0 14px 28px -18px rgba(40,16,28,.55)!important;
+}
+html body .bg-sec .bg-grid.bg-mix .m-w{grid-column:1/-1!important;aspect-ratio:16/10!important}
+html body .bg-sec .bg-grid.bg-mix .m-s{grid-column:auto!important;aspect-ratio:1/1!important}
+/* photo: sharp */
+html body .bg-sec .bg-grid.bg-mix .bg-card::before{filter:none!important;transform:none!important;opacity:1!important;inset:0!important}
+/* shade only under the text */
+html body .bg-sec .bg-grid.bg-mix .bg-card::after,
+html body .bg-mix .m-s::after,html body .bg-mix .m-w::after{
+  height:58%!important;
+  background:linear-gradient(180deg,rgba(18,8,13,0) 0%,rgba(18,8,13,.38) 55%,rgba(18,8,13,.62) 100%)!important;
+}
+html body .bg-mix .bg-body{padding:14px 15px 15px!important;gap:6px!important;justify-content:flex-end}
+html body .bg-mix .bg-body strong{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65),0 2px 14px rgba(0,0,0,.45)!important;font-weight:800!important}
+html body .bg-mix .m-w .bg-body strong{font-size:18px!important;line-height:1.5!important}
+html body .bg-mix .m-s .bg-body strong{font-size:14px!important;line-height:1.55!important;-webkit-line-clamp:3!important;line-clamp:3!important}
+html body .bg-mix .m-s .bg-tag{display:none!important}
+html body .bg-mix .m-s .bg-more{display:none!important}
+html body .bg-mix .m-w .bg-more{display:flex!important;font-size:12px!important;text-shadow:0 1px 4px rgba(0,0,0,.7)!important}
+
+/* v2: wide card on top, then a sideways swipe row of squares */
+html body .bg-sec+.bg-sec{margin-top:44px!important}
+html body .bg-sec .bg-grid.bg-mix{grid-template-columns:1fr!important;padding:16px 20px 0!important}
+html body .bg-rowwrap{margin-top:16px}
+html body .bg-row{
+  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 20px 14px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+html body .bg-row::-webkit-scrollbar{display:none}
+html body .bg-row .bg-card{
+  flex:0 0 150px;width:150px;scroll-snap-align:start;aspect-ratio:1/1!important;height:auto;
+  position:relative;display:block;text-decoration:none;overflow:hidden;border-radius:20px;background:#e9e1d8;isolation:isolate;
+  box-shadow:0 12px 24px -16px rgba(40,16,28,.55);
+}
+html body .bg-row .bg-card::before{content:"";position:absolute;inset:0;z-index:0;background-image:var(--img,none);background-size:cover;background-position:center;filter:none}
+html body .bg-row .bg-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;background:linear-gradient(180deg,rgba(18,8,13,0),rgba(18,8,13,.4) 55%,rgba(18,8,13,.65))}
+html body .bg-row .bg-card>*{position:relative;z-index:2}
+html body .bg-row .bg-body{position:absolute;left:0;right:0;bottom:0;padding:11px 12px 12px;display:flex;flex-direction:column}
+html body .bg-row .bg-body strong{font:800 13px/1.5 "IBM Plex Sans Arabic",sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65),0 2px 12px rgba(0,0,0,.45);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+html body .bg-row .bg-tag,html body .bg-row .bg-more{display:none}
+
+/* v3: block variants, quad grid, energy sections */
+html body .bg-sec .bg-grid.bg-mix.bg-quad{grid-template-columns:1fr 1fr!important;gap:14px!important}
+html body .bg-grid.bg-quad .bg-card{aspect-ratio:1/1!important;border-radius:20px!important}
+html body .bg-rowwrap+.bg-grid.bg-mix{margin-top:6px}
+html body .bg-rowwrap+.bg-rowwrap,html body .bg-grid+.bg-grid,html body .bg-rowwrap+.bg-grid,html body .bg-grid+.bg-rowwrap{margin-top:16px}
+html body .bg-big{padding:46px 22px 2px!important;font-size:1.9rem!important}
+html body .bg-energy+.bg-energy{margin-top:30px!important}
+html body .bg-energy .bg-row .bg-card::before{background-size:cover}
+html body .bg-energy .bg-body strong,html body .bg-row .bg-body strong{color:#3a1f2a}
+html body .bg-energy .bg-card::after{display:none}
+html body .bg-energy .bg-row .bg-card{flex-basis:150px}
+/* fix: white titles on photo cards in swipe rows; dark only on the light energy cards */
+html body .bg-sec:not(.bg-energy) .bg-row .bg-body strong{color:#fff!important}
+html body .bg-energy .bg-row .bg-body strong{color:#3a1f2a!important;text-shadow:none!important}

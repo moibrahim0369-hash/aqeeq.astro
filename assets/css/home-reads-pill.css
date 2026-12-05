@@ -1,0 +1,35 @@
+html body #dfx-tr .dfx-sgb{box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;max-width:420px;padding:12px 14px;border-radius:24px;direction:rtl;background:linear-gradient(135deg,#fffefb,#fbf3e3 60%,#fffdf8);border:1px solid rgba(200,150,58,.55);box-shadow:0 10px 24px rgba(120,80,40,.14),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent}
+html body #dfx-tr .dfx-sgb::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);animation:dfxsgs 3.8s ease-in-out infinite;pointer-events:none}
+html body #dfx-tr .dfx-sgi{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6b1e34;background:linear-gradient(160deg,#fff,#f3dfae);border:1px solid rgba(200,150,58,.7);box-shadow:0 4px 10px rgba(150,100,40,.22),inset 0 1px 0 #fff}
+html body #dfx-tr .dfx-sgi svg{stroke:#6b1e34}
+html body #dfx-tr .dfx-sgt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;text-align:right}
+html body #dfx-tr .dfx-sgt h2{margin:0;font-size:1.35rem;font-weight:800;color:#111}
+html body #dfx-tr .dfx-sgt b{font-size:1rem;font-weight:800;color:#8a2c48}
+html body #dfx-tr .dfx-sgc{flex:none;display:inline-flex;align-items:center;gap:3px;padding:7px 12px;border-radius:999px;font-size:.72rem;font-weight:800;color:#5a1c2c;background:linear-gradient(160deg,#fff,#f6e4b8);border:1px solid rgba(200,150,58,.6);box-shadow:0 3px 8px rgba(150,100,40,.18),inset 0 1px 0 #fff}
+html body #dfx-tr .dfx-sgb-sw .dfx-sgi,html body #dfx-tr .dfx-sgb-sw .dfx-sgt b{animation:dfxsgin .6s ease both}
+html body #dfx-tr#dfx-tr#dfx-tr .dfx-sgb :is(h2,b,span,svg){font-family:"Cairo",sans-serif!important}
+html body #dfx-tr .dfx-sgb{width:auto;max-width:100%;gap:8px;padding:5px 8px 5px 6px;border-radius:999px;box-shadow:0 6px 14px rgba(120,80,40,.13),inset 0 1px 0 #fff}
+html body #dfx-tr .dfx-sgi{width:32px;height:32px}
+html body #dfx-tr .dfx-sgi svg{width:18px;height:18px}
+html body #dfx-tr .dfx-sgt{flex:none;flex-direction:row;align-items:baseline;gap:6px;line-height:1.2}
+html body #dfx-tr .dfx-sgt h2{font-size:1.05rem}
+html body #dfx-tr .dfx-sgt b{font-size:.92rem}
+html body #dfx-tr .dfx-sgc{padding:4px 9px;font-size:.66rem;gap:2px}
+html body #dfx-tr .dfx-sgi{position:relative;overflow:hidden;isolation:isolate}
+html body #dfx-tr .dfx-sgi::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 100%);transform:translateX(-160%) skewX(-18deg);animation:dfxsgshine 3s ease-in-out infinite;will-change:transform}
+@media (prefers-reduced-motion:reduce){html body #dfx-tr .dfx-sgi::after{animation:none;opacity:0}}
+html body #dfx-tr .dfx-sgb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after{animation:dfxsgs3 3s ease-in-out infinite!important;animation-iteration-count:infinite!important}
+html body #dfx-tr .dfx-sgi:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after{animation:dfxsgshine3 3s ease-in-out infinite!important;animation-iteration-count:infinite!important}
+@media (prefers-reduced-motion:reduce){html body #dfx-tr .dfx-sgb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after,html body #dfx-tr .dfx-sgi:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m)::after{animation:none!important}}
+/* home «قراءات لا يقولها أحد» heading: same pill as توقعات الأبراج, an eye icon, an arrow, no «كل المقالات» */
+html body #dfx-tr .dfx-head{display:flex;justify-content:flex-start}
+html body #dfx-tr a.dfx-sgb{text-decoration:none;color:inherit}
+html body #dfx-tr .dfx-sgc{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(107,30,52,.09);color:#6b1e34;font-size:0}
+html body #dfx-tr .dfx-sgc svg{width:14px;height:14px;stroke-width:2.4}
+/* breathing room: dates -> forecast cards, and cards -> the three pill buttons */
+html body #dfx .dfx-days:not(#_a0):not(#_a1):not(#_a2){margin-bottom:40px!important}
+html body #dfx .dfx-trk:not(#_a0):not(#_a1):not(#_a2){margin-top:0!important}
+html body #dfx-chips.aqhc-categories:not(#_a0):not(#_a1){margin-top:40px!important}
+
+html body #dfx .dfx-days:not(#_a0):not(#_a1):not(#_a2):not(#_a3):not(#_a4):not(#_a5){padding-bottom:8px!important}
+html body #dfx-chips.aqhc-categories:not(#_a0):not(#_a1):not(#_a2):not(#_a3):not(#_a4):not(#_a5){padding-top:8px!important}

@@ -1,0 +1,64 @@
+/* خريطة السماء العالمية + صفحة التفاصيل: كريمي فاتح بنفس لغة الرئيسية، وعجلة بشكل خريطة الميلاد */
+:root{--swc-ink:#3A1A20;--swc-bur:#6B2234;--swc-bur-d:#4A1521;--swc-gold:#B8965A;--swc-line:rgba(184,150,90,.45);--swc-soft:#4E7FB0;--swc-hard:#C0554A}
+#sky #sky-chips,#sky .sky-ctl,#sky #sky-moon,#sky .amb{display:none!important}
+section#sky{background:linear-gradient(180deg,rgba(250,247,240,0) 0%,rgba(240,226,200,.3) 50%,rgba(250,247,240,0) 100%),#FAF7F0!important}
+#sky .swc-f select,#sky .swc-f input{background-color:#fff!important}
+#sky .swc{color:var(--swc-ink)}
+#sky .swc{margin:0 0 24px;padding:clamp(18px,2.6vw,28px);border-radius:22px;background:linear-gradient(160deg,#FFFBF2 0%,#F8EFDD 100%);border:1px solid rgba(184,150,90,.5);box-shadow:0 12px 30px rgba(100,43,60,.1),inset 0 0 0 4px rgba(255,255,255,.55)}
+#sky .swc-head{text-align:center;margin-bottom:16px}
+#sky .swc-eyebrow{display:inline-block;font:700 .74rem 'Cairo',sans-serif;letter-spacing:.14em;color:var(--swc-gold)}
+#sky .swc-head h3{margin:4px 0;font:700 clamp(1.35rem,2.4vw,1.7rem) 'El Messiri','Amiri',serif;color:var(--swc-bur-d)}
+#sky .swc-head p{margin:0;font:500 .9rem/1.8 'Cairo',sans-serif;color:#6B4A3E}
+#sky .swc-ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:14px}
+#sky .swc-f{display:flex;flex-direction:column;gap:5px;font:700 .78rem 'Cairo',sans-serif;color:var(--swc-bur-d)}
+#sky .swc-f input,#sky .swc-f select{width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--swc-line);background:#fff;color:var(--swc-ink);font:600 .92rem 'Cairo',sans-serif;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
+#sky .swc-f input:focus,#sky .swc-f select:focus,#sky .swc-go:focus-visible,#sky .swc-quick button:focus-visible,#sky .swc-pc:focus-visible{outline:2px solid var(--swc-bur);outline-offset:2px}
+#sky .swc-go{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:linear-gradient(#7A2A3E,#4A1521);color:#F6DDA8;font:700 .92rem 'Cairo',sans-serif;cursor:pointer;box-shadow:0 8px 18px rgba(74,21,33,.22)}
+#sky .swc-quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+#sky .swc-quick button{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--swc-line);background:#fff;color:var(--swc-bur-d);font:700 .82rem 'Cairo',sans-serif;cursor:pointer}
+#sky .swc-quick button.is-on{background:var(--swc-bur);color:#F6DDA8;border-color:var(--swc-bur)}
+#sky .swc-err{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:rgba(192,85,74,.12);color:#8A2C24;font:700 .85rem 'Cairo',sans-serif}
+#sky .swc-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+.swc-cw{display:block;width:100%;max-width:540px;height:auto;margin-inline:auto;filter:drop-shadow(0 10px 18px rgba(100,43,60,.16))}
+.swc-legend{display:flex;justify-content:center;gap:18px;margin:8px 0 0;font:600 .78rem 'Cairo',sans-serif;color:#6B4A3E}
+.swc-legend span::before{content:"";display:inline-block;width:22px;height:2px;margin-inline-end:6px;vertical-align:middle;background:var(--swc-soft)}
+.swc-legend .lg-hard::before{background:var(--swc-hard)}
+#sky .swc-cap{margin:8px 0 0;text-align:center;font:700 .84rem 'Cairo',sans-serif;color:var(--swc-bur-d)}
+.swc-pl{cursor:pointer;outline:none}
+.swc-pl .swc-hit{transition:fill-opacity .2s}
+.swc-pl:hover .swc-hit,.swc-pl.is-sel .swc-hit,.swc-pl:focus-visible .swc-hit{fill-opacity:.14}
+/* القمر الحقيقي للتاريخ المختار */
+.swc-moon{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--swc-line)}
+.swc-moon-fig{flex:0 0 96px;width:96px;filter:drop-shadow(0 4px 8px rgba(60,40,40,.25))}
+.swc-moon-svg{display:block;width:100%;height:auto}
+.swc-moon-txt{display:grid;gap:3px;min-width:0}
+.swc-moon-txt small{font:600 .74rem 'Cairo',sans-serif;color:var(--swc-gold)}
+.swc-moon-txt b{font:700 1.25rem 'El Messiri','Cairo',sans-serif;color:var(--swc-bur-d)}
+.swc-moon-txt span{font:500 .86rem/1.6 'Cairo',sans-serif;color:#5A3A32}
+/* كواكب جنب العجلة */
+.swc-pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.swc-pc{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--swc-line);background:#fff;cursor:pointer;text-align:start;font:inherit;transition:background .2s,transform .2s}
+.swc-pc:hover,.swc-pc.is-sel{background:#FBF2DE;transform:translateY(-1px)}
+.swc-pc-g{flex:0 0 auto;width:26px;height:26px;color:var(--swc-bur);filter:drop-shadow(0 2px 2px rgba(100,43,60,.25))}
+.swc-pc-t{display:grid;min-width:0}
+.swc-pc-t b{font:700 .88rem 'Cairo',sans-serif;color:var(--swc-ink)}
+.swc-pc-t em{font-style:normal;margin-inline-start:3px;padding:0 5px;border-radius:6px;background:#B8473E;color:#fff;font-size:.64rem}
+.swc-pc-t small{font:500 .76rem 'Cairo',sans-serif;color:#7A5A4C;white-space:nowrap}
+/* صفحة التفاصيل */
+@media (max-width:860px){
+  #sky .swc-ctl{grid-template-columns:1fr 1fr}
+  #sky .swc-city,#sky .swc-go{grid-column:1/-1}
+  #sky .swc-body{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.swc-moon{gap:12px;padding:12px}.swc-moon-fig{flex-basis:80px;width:80px}}
+@media (prefers-reduced-motion:reduce){#sky .swc *{transition:none!important}}
+
+/* رموز الكواكب والأبراج الموحدة في قسم الرصد */
+#sky .sg{display:inline-flex;align-items:center;justify-content:center;color:var(--swc-bur)!important;opacity:1!important;filter:none!important}
+#sky .sg-svg{width:1.35em;height:1.35em;flex:0 0 auto;color:var(--swc-bur);filter:drop-shadow(0 1px 1px rgba(100,43,60,.22))}
+#sky .sky-asp-item .lpa-t{display:block;flex:1 1 0;min-width:0;font:700 .98rem/2 'Cairo',sans-serif}
+#sky .sky-asp-item .lpa-t .sg{vertical-align:-.32em;margin-inline:3px}
+#sky .sky-asp-item .lpa-t b{color:var(--swc-gold);font-weight:700}
+#sky .sky-asp-item .lpa-sum{gap:10px;padding:12px 14px}
+#sky .sky-asp-item .lpa-sub{font:600 .76rem 'Cairo',sans-serif;color:#7A5A4C;white-space:nowrap}
+@media (max-width:600px){#sky .sky-asp-item .lpa-sum{flex-wrap:wrap}#sky .sky-asp-item .lpa-sub{order:5;flex:1 1 100%;padding-inline-start:46px;white-space:normal}}

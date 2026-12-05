@@ -1,0 +1,35 @@
+/* v78 preview: home cards (توقعات الأبراج + قراءات لا يقولها أحد) in the small library style:
+   narrow card, bold title and short blurb on the image with a strong blur behind the text. */
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-track:not(#_a):not(#_b){gap:10px!important;padding:4px 16px 18px!important}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card:not(#_a):not(#_b):not(#_c){
+  flex:0 0 154px!important;max-width:none!important;width:154px!important;height:216px!important;
+  border-radius:16px!important;padding:0!important;display:block!important;position:relative!important;overflow:hidden!important;
+  scroll-snap-align:start!important;border:1px solid rgba(200,161,90,.5)!important;
+  background:var(--img) center/cover #241a1f!important;box-shadow:0 12px 24px -18px rgba(60,20,30,.65)!important}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-top:not(#_a):not(#_b){
+  position:absolute!important;top:8px!important;inset-inline-start:8px!important;inset-inline-end:8px!important;z-index:4!important;
+  justify-content:flex-start!important;font-size:9.5px!important}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-top b:not(#_a):not(#_b){
+  font:600 9.5px/1.4 'IBM Plex Sans Arabic',sans-serif!important;padding:3px 9px!important;background:rgba(22,14,18,.42)!important;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-pick:not(#_a):not(#_b){display:none!important}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-mid:not(#_a):not(#_b){
+  position:absolute!important;inset:auto 0 0 0!important;z-index:3!important;gap:4px!important;padding:38px 10px 10px!important;
+  overflow:hidden!important;isolation:isolate;
+  background:linear-gradient(180deg,rgba(12,7,10,0) 0%,rgba(12,7,10,.38) 24%,rgba(11,6,9,.7) 60%,rgba(9,5,8,.84) 100%)!important}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-mid::before{
+  content:"";position:absolute;inset:0 -14px -14px;z-index:-1;background:var(--img) center/cover no-repeat;
+  filter:blur(22px) saturate(1.15) brightness(.5);transform:scale(1.1);pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.75) 62%,#000 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.75) 62%,#000 100%)}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-mid strong:not(#_a):not(#_b){
+  font:700 13.5px/1.5 'IBM Plex Sans Arabic','Cairo',sans-serif!important;-webkit-line-clamp:3!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 12px rgba(0,0,0,.6)!important}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-mid small:not(#_a):not(#_b){font-size:10px!important;opacity:.85}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-lead:not(#_a):not(#_b),
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-mid em:not(#_a):not(#_b){
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
+  font:400 10.5px/1.6 'IBM Plex Sans Arabic','Cairo',sans-serif!important;opacity:.88!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.5),0 1px 10px rgba(0,0,0,.55)!important}
+html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card .dfx-more:not(#_a):not(#_b){display:none!important}
+@media(min-width:761px){html body :is(#dfx,#dfx-tr,#dfx-bold) .dfx-card:not(#_a):not(#_b):not(#_c){flex-basis:180px!important;width:180px!important;height:250px!important}}

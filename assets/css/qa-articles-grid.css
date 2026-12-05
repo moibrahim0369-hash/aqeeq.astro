@@ -1,0 +1,9 @@
+/* QA fix 1 — featured articles grid: every row fills, no half-empty last row */
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even):not(#_a):not(#_b):not(#_c){grid-column:1/-1!important;aspect-ratio:16/10!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) h3:not(#_a):not(#_b):not(#_c){font-size:16.5px!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) .fc-mini-x:not(#_a):not(#_b):not(#_c){font-size:12px!important}
+@media(min-width:700px){
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even):not(#_a):not(#_b):not(#_c){aspect-ratio:21/9!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) h3:not(#_a):not(#_b):not(#_c){font-size:21px!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) .fc-mini-x:not(#_a):not(#_b):not(#_c){font-size:14px!important}
+}

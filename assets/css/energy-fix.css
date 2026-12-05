@@ -1,0 +1,692 @@
+/* التوافق الطاقي: عمود واحد على الديسك توب، سهم بدل علامة + */
+html body section#energy-compatibility .relationship-studio:not(#_a):not(#_b):not(#_c):not(#_d){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;max-width:760px;margin-inline:auto}
+html body section#energy-compatibility details.lp-section>summary:not(#_a):not(#_b):not(#_c)::after{content:""!important;position:static!important;display:block!important;flex:none;order:9;width:9px!important;height:9px!important;margin:0 4px 0 0!important;border:solid #A07A3A!important;border-width:0 2px 2px 0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:rotate(45deg)!important;transition:transform .2s;inset:auto!important}
+html body section#energy-compatibility details.lp-section[open]>summary:not(#_a):not(#_b):not(#_c)::after{transform:rotate(-135deg)!important;margin-top:4px!important}
+html body section#energy-compatibility details.lp-section>summary:not(#_a):not(#_b){display:flex!important;align-items:center;gap:12px}
+html body section#energy-compatibility details.lp-section:not(#_a):not(#_b){align-self:start;margin:0!important;width:100%}
+html body section#energy-compatibility details.lp-section>summary:not(#_a):not(#_b):not(#_c)::before{content:none!important;display:none!important}
+html body section#energy-compatibility .relationship-studio.energy-compatibility-studio:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){grid-template-columns:minmax(0,1fr)!important;display:grid!important}
+html body section#energy-compatibility .lp-sections:not(#_a):not(#_b):not(#_c):not(#_d){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+
+/* astro-maps: ملاحظة الأيانامشا بين الأكورديونات */
+#astro-maps .eam-note:not(#_a):not(#_b){margin:10px 4px 14px;padding:0 6px;font-size:12.5px;line-height:1.8;color:#6B5547;text-align:center}
+
+/* الخريطة الفيدية: مبدّل الرسم شمالي/جنوبي والاسم الأصلي */
+#astro-maps .vc-styles:not(#_a):not(#_b){display:inline-flex;gap:0;margin:4px 0 10px;border:1px solid #D9C49A;border-radius:999px;background:#FBF6EA;padding:3px}
+#astro-maps .vc-st:not(#_a):not(#_b){border:0;background:transparent;color:#6B3A3A;font:inherit;font-size:.86rem;font-weight:700;padding:6px 18px;border-radius:999px;cursor:pointer;min-height:34px}
+#astro-maps .vc-st.on:not(#_a):not(#_b){background:#5A1828;color:#FFF3D6}
+#astro-maps .vc-orig:not(#_a):not(#_b){font-size:.72rem;color:#9A7B55;letter-spacing:.08em;font-weight:600;direction:ltr;unicode-bidi:isolate}
+
+/* شاشة أيقونات الفلك الفيدي */
+#astro-maps .vh-grid:not(#_a):not(#_b){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+#astro-maps .vh-tile:not(#_a):not(#_b){display:grid;justify-items:start;gap:4px;text-align:right;padding:16px 14px;border:1px solid #E3D2AE;border-radius:20px;background:linear-gradient(160deg,#FFFDF8,#F8EEDA);box-shadow:0 6px 18px rgba(90,24,40,.08);color:#4A1A24;font:inherit;cursor:pointer;min-height:136px}
+#astro-maps .vh-tile:active:not(#_a):not(#_b){transform:scale(.985)}
+#astro-maps .vh-ic:not(#_a):not(#_b){width:46px;height:46px;border-radius:14px;background:#FBF3E2;border:1px solid #E6D3A8;display:grid;place-items:center;color:#6A2038}
+#astro-maps .vh-ic svg:not(#_a):not(#_b){width:24px;height:24px}
+#astro-maps .vh-t:not(#_a):not(#_b){font-family:'Amiri',serif;font-size:1.12rem;font-weight:700;margin-top:6px}
+#astro-maps .vh-s:not(#_a):not(#_b){font-size:.8rem;line-height:1.6;color:#7A5A48}
+#astro-maps .vh-bar:not(#_a):not(#_b){display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+#astro-maps .vh-back:not(#_a):not(#_b){display:inline-flex;align-items:center;gap:6px;border:1px solid #D9C49A;background:#FBF6EA;color:#5A1828;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;min-height:36px}
+#astro-maps .vh-cur:not(#_a):not(#_b){font-family:'Amiri',serif;font-size:1.15rem;color:#4A1A24}
+#astro-maps .vh-sade:not(#_a):not(#_b){padding:16px;border:1px solid #D7E3D2;border-radius:18px;background:linear-gradient(160deg,#FBFFF8,#EEF5EA)}
+#astro-maps .vh-sade-now:not(#_a):not(#_b){margin:0 0 10px;line-height:2;font-size:1rem;color:#2D4A31}
+#astro-maps .vh-sade h5:not(#_a):not(#_b){margin:12px 0 8px;color:#5A1828;font-size:.95rem}
+#astro-maps .vh-steps:not(#_a):not(#_b){margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#astro-maps .vh-steps li:not(#_a):not(#_b){padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #E6E3D4;font-size:.9rem;line-height:1.9;color:#5B5249}
+#astro-maps .vh-steps li.on:not(#_a):not(#_b){border-color:#7FA67D;background:#E4F0E1;color:#24472A}
+@media (min-width:900px){#astro-maps .vh-grid:not(#_a):not(#_b){grid-template-columns:repeat(4,minmax(0,1fr))}}
+#astro-maps #eam-result:not(#_a):not(#_b){scroll-margin-top:84px}
+
+/* بعد الحساب: لا شرح عام، المحتوى للشخص فقط */
+html body section#astro-maps.eam-view-result:not(#_a):not(#_b):not(#_c) #eam-explain{display:none!important}
+#astro-maps .vh-grid:not(#_a):not(#_b){display:flex;flex-wrap:wrap;justify-content:center}
+#astro-maps .vh-tile:not(#_a):not(#_b){flex:0 0 calc(50% - 6px)}
+@media (min-width:900px){#astro-maps .vh-tile:not(#_a):not(#_b){flex-basis:calc(25% - 9px)}}
+#astro-maps .vh-back:not(#_a):not(#_b){flex:0 0 auto;width:auto;white-space:nowrap}
+#astro-maps .vh-bar:not(#_a):not(#_b){justify-content:flex-start;flex-wrap:nowrap}
+
+/* وضع الخبير (للأدمن فقط) */
+#astro-maps .vh-expert:not(#_a):not(#_b){padding:16px;border:1px solid #D9C49A;border-radius:18px;background:linear-gradient(160deg,#FFFDF8,#F6EAD2)}
+#astro-maps .vh-ex-lead:not(#_a):not(#_b){margin:0 0 12px;line-height:1.9;color:#5B4636;font-size:.92rem}
+#astro-maps .vh-ex-form:not(#_a):not(#_b){display:flex;gap:8px}
+#astro-maps .vh-ex-pass:not(#_a):not(#_b){flex:1;min-width:0;min-height:44px;border:1px solid #D9C49A;border-radius:12px;padding:0 12px;background:#fff;font:inherit}
+#astro-maps .vh-ex-go:not(#_a):not(#_b){min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#5A1828;color:#FFF3D6;font:inherit;font-weight:700;cursor:pointer}
+#astro-maps .vh-ex-out:not(#_a):not(#_b){margin-top:12px;color:#4A1A24;font-size:.92rem;line-height:1.9}
+#astro-maps .vh-ex-out h5:not(#_a):not(#_b){margin:14px 0 6px;color:#5A1828}
+#astro-maps .vh-ex-list:not(#_a):not(#_b){margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#astro-maps .vh-ex-list li:not(#_a):not(#_b){display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #E6D9BC}
+
+/* آلة الزمن */
+#astro-maps .vh-tm:not(#_a):not(#_b){margin-top:14px;padding:16px;border:1px solid #D9C49A;border-radius:18px;background:linear-gradient(160deg,#FFFDF8,#F8EEDA)}
+#astro-maps .vh-tm h5:not(#_a):not(#_b){margin:0 0 6px;font-family:'Amiri',serif;font-size:1.2rem;color:#4A1A24}
+#astro-maps .vh-tm-lead:not(#_a):not(#_b){margin:0 0 12px;line-height:1.9;font-size:.9rem;color:#6B5547}
+#astro-maps .vh-tm-row:not(#_a):not(#_b){display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px;margin-bottom:10px}
+#astro-maps .vh-tm-row select:not(#_a):not(#_b){min-height:46px;border:1px solid #D9C49A;border-radius:12px;background:#fff;color:#4A1A24;font:inherit;font-weight:700;padding:0 8px;width:100%}
+#astro-maps .vh-tm-go:not(#_a):not(#_b){width:100%;min-height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#7A2A40,#5A1828);color:#FFF3D6;font:inherit;font-weight:800;cursor:pointer}
+#astro-maps .vh-tm-out h6:not(#_a):not(#_b){margin:16px 0 8px;font-size:1rem;color:#5A1828}
+#astro-maps .vh-tm-dash:not(#_a):not(#_b){margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#astro-maps .vh-tm-dash li:not(#_a):not(#_b){display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #E6D9BC}
+#astro-maps .vh-tm-dash span:not(#_a):not(#_b){font-size:.78rem;color:#8A6A55}
+#astro-maps .vh-tm-dash b:not(#_a):not(#_b){color:#4A1A24}
+#astro-maps .vh-tm-dash i:not(#_a):not(#_b){grid-column:1/-1;font-style:normal;font-size:.8rem;color:#7A5A48}
+#astro-maps .vh-tm-txt:not(#_a):not(#_b){line-height:2;font-size:.95rem;color:#3F2E28}
+#astro-maps .vh-tm-note:not(#_a):not(#_b){margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#F4EBD6;font-size:.82rem;line-height:1.9;color:#6B5547}
+#astro-maps .vh-tm-err:not(#_a):not(#_b){color:#8E2A22}
+
+/* فصل خرائط التخصص الدقيق + الاسم الأصلي + أكواد الخبير */
+#astro-maps .vc-sub:not(#_a):not(#_b){margin:14px 0 6px;font-size:.92rem;font-weight:700;color:#5A1828}
+#astro-maps .vc-chip small:not(#_a):not(#_b){font-size:.62rem;letter-spacing:.06em;color:#B08A3E;direction:ltr;unicode-bidi:isolate;font-weight:600}
+#astro-maps .vc-chips2:not(#_a):not(#_b){margin-bottom:12px}
+#astro-maps .vc-code:not(#_a):not(#_b){font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:.68rem;color:#B08A3E;margin-inline-start:6px;letter-spacing:.04em;opacity:.9}
+#astro-maps .vc-codes:not(#_a):not(#_b){grid-column:1/-1;display:flex;gap:6px}#astro-maps .vc-codes:empty:not(#_a):not(#_b){display:none}
+
+.vh-ex-slot{margin:.7rem 0;padding:.7rem .9rem;border:1px dashed #8a3b2a;border-radius:12px;background:rgba(138,59,42,.06)}
+.vh-ex-slot b{display:block;color:#7a1f2b;font-size:.85rem;margin-bottom:.2rem}
+.vh-ex-slot span{display:block;font-size:.9rem;line-height:1.7;margin-bottom:.5rem}
+.vh-ex-slot[hidden]{display:none}
+
+html body section#astro-maps.eam-view-result:not(#_a):not(#_b) #eam-form{display:none!important}
+#astro-maps .vh-ex-acc:not(#_a):not(#_b){margin:10px 0;border:1px solid #E6D9BC;border-radius:14px;background:#fff;overflow:hidden}
+#astro-maps .vh-ex-acc summary:not(#_a):not(#_b){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;font-weight:700;color:#5A1828;list-style:none}
+#astro-maps .vh-ex-acc summary::-webkit-details-marker{display:none}
+#astro-maps .vh-ex-acc summary em:not(#_a):not(#_b){font-style:normal;font-size:.78rem;padding:2px 10px;border-radius:999px;background:#F4EBD6;color:#7A5A48}
+#astro-maps .vh-ex-acc .vh-ex-list:not(#_a):not(#_b){padding:0 12px 12px;grid-template-columns:1fr}
+@media (min-width:900px){#astro-maps .vh-ex-acc .vh-ex-list:not(#_a):not(#_b){grid-template-columns:1fr 1fr}}
+#astro-maps .vh-ex-h:not(#_a):not(#_b){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:4px}
+#astro-maps .vh-ex-h b:not(#_a):not(#_b){color:#4A1A24}
+#astro-maps .vh-ex-h i:not(#_a):not(#_b){font-style:normal;font-size:.78rem;padding:1px 9px;border-radius:999px;background:#F4EBD6;color:#7A5A48}
+#astro-maps .vh-ex-list li span:not(#_a):not(#_b){font-size:.9rem;line-height:1.85;color:#4A3A32}
+
+#astro-maps .vh-pre:not(#_a):not(#_b){margin:0 0 14px}
+#astro-maps .vh-pre[hidden]:not(#_a):not(#_b),#astro-maps .vh-tile[hidden]:not(#_a):not(#_b){display:none}
+#astro-maps .vh-pre-hint:not(#_a):not(#_b){margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#F4EBD6;color:#5A1828;font-size:.9rem;line-height:1.9}
+#astro-maps .vh-sade-facts:not(#_a):not(#_b){list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#astro-maps .vh-sade-facts li:not(#_a):not(#_b){display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #E6D9BC}
+#astro-maps .vh-sade-facts span:not(#_a):not(#_b){font-size:.78rem;color:#8A6A55}
+#astro-maps .vh-sade-facts b:not(#_a):not(#_b){color:#4A1A24}
+#astro-maps .vh-sade-cyc:not(#_a):not(#_b){margin:6px 0;font-size:.9rem;color:#6B5547;line-height:1.9}
+
+#astro-maps .vc-sub:not(#_a):not(#_b){margin:14px 0 6px;font-size:.82rem;color:#8A3148;font-weight:700}
+#astro-maps .vc-grp:not(#_a):not(#_b){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 4px;overflow:visible}
+#astro-maps .vc-grp .vc-chip:not(#_a):not(#_b){display:grid;gap:1px;justify-items:center;min-height:52px;padding:6px 2px;border:1px solid #E3D5B8;border-radius:12px;background:#fff;color:#4A1A24;min-width:0}
+#astro-maps .vc-grp .vc-chip b:not(#_a):not(#_b){font-size:.92rem}
+#astro-maps .vc-grp .vc-chip span:not(#_a):not(#_b){font-size:.7rem;color:#8A6A55}
+#astro-maps .vc-grp .vc-chip.on:not(#_a):not(#_b){background:linear-gradient(135deg,#8A3148,#5E2234);border-color:#5A1828;color:#F7F3EB}
+#astro-maps .vc-grp .vc-chip.on span:not(#_a):not(#_b){color:#F0DDB0}
+#astro-maps .vc-grp .vc-chip small:not(#_a):not(#_b){display:none}
+@media(min-width:700px){#astro-maps .vc-grp:not(#_a):not(#_b){grid-template-columns:repeat(8,minmax(0,1fr))}}
+#astro-maps .vc-grp.vc-grp3:not(#_a):not(#_b){grid-template-columns:repeat(3,minmax(0,1fr))}
+#astro-maps .vh-hub:not(#_a):not(#_b){display:block;margin:0 0 14px}
+#astro-maps .vh-hub[hidden]:not(#_a):not(#_b){display:none}
+#astro-maps .vh-gh:not(#_a):not(#_b){margin:16px 4px 8px;font-size:.92rem;color:#8A3148;font-weight:700}
+#astro-maps .vh-cg:not(#_a):not(#_b){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#astro-maps .vh-cg3:not(#_a):not(#_b){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){#astro-maps .vh-cg:not(#_a):not(#_b){grid-template-columns:repeat(8,minmax(0,1fr))}#astro-maps .vh-cg3:not(#_a):not(#_b){grid-template-columns:repeat(3,minmax(0,1fr))}}
+#astro-maps .vh-tile-c:not(#_a):not(#_b){display:grid;gap:2px;justify-items:center;align-content:center;min-height:64px;padding:8px 4px;border-radius:14px;border:1px solid #E3D5B8;background:#FBF3E4;color:#4A1A24;text-align:center;cursor:pointer}
+#astro-maps .vh-tile-c .vh-t:not(#_a):not(#_b){font-size:1rem;font-weight:800;color:#5A1828}
+#astro-maps .vh-tile-c .vh-s:not(#_a):not(#_b){font-size:.74rem;color:#8A6A55}
+#eam-result:not(#_a):not(#_b){scroll-margin-top:96px}
+/* خلفية كريمية بدل الأبيض في أقسام الفيدي */
+#astro-maps :is(.eam-table-wrap,.eam-table,.eam-table tbody tr,.eam-table td,.vc-card,.vx,.vh-sade-facts li,.vc-chip,.vh-ex-acc,.vh-ex-slot):not(#_a):not(#_b):not(#_c){background-color:#FBF3E4}
+#astro-maps .eam-table thead th:not(#_a):not(#_b){background:#F1E4C8;color:#4A1A24}
+#astro-maps .eam-table tbody tr:nth-child(even) td:not(#_a):not(#_b){background:#F7EBD2}
+#astro-maps .eam-acc-body:not(#_a):not(#_b){background:#FBF3E4;color:#3A2A26}
+.vh-sheet .aqm-sheet-body:not(#_a):not(#_b){background:transparent}
+.vh-sheet .aqm-foot-next:not(#_a):not(#_b){min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #C9A25A;background:#FBF3E4;color:#5A1828;font-weight:700}
+
+/* ===== تنسيق الصفحة الفيدية: الأيقونات، الإخفاء، النافذة، الجداول ===== */
+.vh-sheet .aqm-sheet-panel:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){display:flex;flex-direction:column;max-height:86vh!important;padding-top:6px!important}
+.vh-sheet .aqm-sheet-x:not(#_a):not(#_b):not(#_c){position:absolute;top:14px;inset-inline-start:14px;z-index:3;width:40px;height:40px;background:#FBF3E4;border:1px solid #C9A25A;color:#5A1828;box-shadow:0 2px 8px rgba(90,24,40,.15)}
+.vh-sheet .aqm-sheet-head:not(#_a):not(#_b){flex:0 0 auto;padding:6px 0 12px;padding-inline-start:54px;margin:0;border-bottom:1px solid rgba(201,162,90,.4)}
+.vh-sheet .aqm-sheet-body:not(#_a):not(#_b){flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 2px 18px}
+.vh-sheet .aqm-sheet-foot:not(#_a):not(#_b){flex:0 0 auto;display:flex;gap:10px;justify-content:center;padding:10px 4px calc(14px + env(safe-area-inset-bottom))!important;border-top:1px solid rgba(201,162,90,.4)!important;background:#FBF3E4!important}
+.vh-sheet .aqm-foot-close:not(#_a):not(#_b){min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#5A1828;color:#FBF3E4;font-weight:700}
+.vh-sheet .eam-table-wrap:not(#_a):not(#_b){border:1px solid #E2CFA6;border-radius:16px;overflow:hidden;background:#FFFDF7;box-shadow:none}
+.vh-sheet .eam-table:not(#_a):not(#_b){border-collapse:collapse;width:100%;font-size:.92rem}
+.vh-sheet .eam-table thead th:not(#_a):not(#_b){background:#F1E4C8;color:#5A1828;font-weight:700;padding:11px 10px;font-size:.85rem;border:0}
+.vh-sheet .eam-table td:not(#_a):not(#_b){padding:11px 10px;border:0;border-top:1px solid #EFE2C4;background:transparent}
+.vh-sheet .eam-table tbody tr:nth-child(even) td:not(#_a):not(#_b){background:#FBF4E2}
+.vh-sheet .eam-table td:first-child{font-weight:700;color:#4A1224}
+.vh-tm{background:transparent;border:0;box-shadow:none;padding:0}
+.vh-tm>h5{display:none}
+.vh-tm-lead{margin:0 0 14px;color:#6B5448;line-height:1.9}
+.vh-tm-row{display:grid;grid-template-columns:1fr 1.5fr 1.1fr;gap:8px;margin-bottom:10px}
+.vh-tm-row select{min-height:46px;border-radius:14px;border:1px solid #D9C08A;background:#FFFDF7;color:#4A1224;font-weight:700;padding:0 10px}
+.vh-tm-go{width:100%;min-height:48px;border:0;border-radius:14px;background:linear-gradient(135deg,#6A2038,#4A1224);color:#FBF3E4;font-weight:700;margin-bottom:6px}
+.vh-tm-out h6{margin:18px 0 10px;font-size:1rem;color:#4A1224;font-family:'Amiri',serif}
+.vh-tm-dash{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.vh-tm-dash li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"k n" "d d";gap:2px 10px;align-items:baseline;padding:12px 14px;border:1px solid #E2CFA6;border-radius:16px;background:#FFFDF7}
+.vh-tm-dash li span{grid-area:k;font-size:.78rem;color:#fff;background:#8A3A4E;border-radius:999px;padding:2px 10px}
+.vh-tm-dash li b{grid-area:n;font-size:1.05rem;color:#4A1224}
+.vh-tm-dash li i{grid-area:d;font-style:normal;font-size:.82rem;color:#7a5f50}
+.vh-tm-note{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#F6EAD0;color:#6B5448;font-size:.84rem;line-height:1.9}
+/* أيقونات الأقسام: العنوان بالمعنى + الاسم الفيدي + شرح قصير */
+.vh-tile-c{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:3px;padding:12px 12px 14px}
+.vh-tile-c .vh-t{font-weight:800;color:#4A1224;font-size:.98rem;line-height:1.5}
+.vh-tile-c .vh-v{font-size:.74rem;color:#9A6A3A;font-weight:700}
+.vh-tile-c .vh-s{font-size:.76rem;color:#6B5448;line-height:1.7;font-weight:400}
+.vh-cg:not(#_a):not(#_b){grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.vh-cg:not(#_a):not(#_b){grid-template-columns:repeat(4,1fr)}}
+/* إخفاء النموذج والتعريف حتى يُضغط على أيقونة */
+#astro-maps[data-eam-page="sidereal"]:not(.vh-ask):not(.eam-view-result) :is(#eam-form,#eam-explain){display:none!important}
+.vh-ask-head{margin:0 0 12px;padding:14px;border:1px solid #E2CFA6;border-radius:18px;background:#FFFDF7}
+.vh-ask-head[hidden]{display:none}
+.vh-ask-head h3{margin:8px 0 4px;font-family:'Amiri',serif;color:#4A1224;font-size:1.2rem}
+.vh-ask-head p{margin:0;color:#6B5448;font-size:.86rem;line-height:1.9}
+.vh-ask-back{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #C9A25A;background:#FBF3E4;color:#5A1828;font-weight:700}
+.vh-ask-back svg{width:16px;height:16px}
+#astro-maps .vh-pre .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d),#astro-maps .vh-hub .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){#astro-maps .vh-pre .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d),#astro-maps .vh-hub .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d){grid-template-columns:repeat(4,minmax(0,1fr))}}
+#astro-maps[data-eam-page="sidereal"].vh-ask #eam-explain{display:none!important}
+.vh-sheet .eam-table tbody tr:nth-child(odd) td:not(#_a):not(#_b):not(#_c){background:#FFFDF7}
+.vh-sheet .eam-table tbody tr:nth-child(even) td:not(#_a):not(#_b):not(#_c){background:#FBF4E2}
+.vh-cg>.vh-tile-c:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ===== أيقونات الخرائط بشكل البانر + جداول وكروت أنظف ===== */
+.vh-cg:not(#_a):not(#_b):not(#_c){gap:12px;margin:0 0 14px}
+#astro-maps .vh-tile-m:not(#_a):not(#_b):not(#_c){min-height:150px;align-content:start;gap:3px}
+#astro-maps .vh-tile-m .vh-t:not(#_a):not(#_b):not(#_c){font-size:1.05rem;line-height:1.5;color:#4A1224;margin-top:8px}
+#astro-maps .vh-tile-m .vh-v:not(#_a):not(#_b){font-size:.72rem;color:#9A6A3A;font-weight:700;letter-spacing:.02em}
+#astro-maps .vh-tile-m .vh-s:not(#_a):not(#_b):not(#_c){font-size:.78rem;line-height:1.7;color:#7A5A48}
+.vh-cg>.vh-tile-m:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
+.vh-sheet .eam-table tbody :is(th,td):not(#_a):not(#_b):not(#_c){background:transparent!important;border:0;border-top:1px solid #EFE2C4;padding:12px 10px;text-align:start}
+.vh-sheet .eam-table tbody tr:nth-child(odd):not(#_a):not(#_b){background:#FFFDF7}
+.vh-sheet .eam-table tbody tr:nth-child(even):not(#_a):not(#_b){background:#FBF4E2}
+.vh-sheet .eam-table tbody tr:first-child :is(th,td):not(#_a){border-top:0}
+.vh-sheet .eam-table thead th:not(#_a):not(#_b):not(#_c){text-align:start;padding:12px 10px}
+.vh-sheet .aqm-sheet-body{scrollbar-width:none}.vh-sheet .aqm-sheet-body::-webkit-scrollbar{display:none}
+.vh-tm-dash{border:1px solid #E2CFA6;border-radius:18px;background:#FFFDF7;overflow:hidden;gap:0}
+.vh-tm-dash li:not(#_a){display:grid;grid-template-columns:1fr;grid-template-areas:"k" "n" "d";gap:2px;border:0;border-radius:0;background:transparent;padding:12px 16px}
+.vh-tm-dash li+li{border-top:1px solid #EFE2C4}
+.vh-tm-dash li span:not(#_a){background:transparent;border-radius:0;padding:0;color:#9A6A3A;font-size:.76rem;font-weight:700}
+.vh-tm-dash li b{font-size:1.08rem}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .vc-rows{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .vc-rows li.vc-r{min-width:0;overflow:hidden}
+html body #astro-maps .vc-key{margin:14px 0 4px;gap:6px}
+html body #astro-maps .vc-key i{font-size:.72rem;padding:2px 10px}
+html body #astro-maps .vc-r:not(#_a){grid-template-areas:"ab nm" "ab sg" "dt dt"!important}
+html body #astro-maps .vc-r .vc-dt{grid-area:dt;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+html body #astro-maps .vc-r .vc-dt i{font-style:normal;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid #E3CFA3;color:#6B5448}
+html body #astro-maps .vc-r .vc-dt .vc-dn-ex{background:#E4F0E1;border-color:#7FA67D;color:#2F5A32}
+html body #astro-maps .vc-r .vc-dt .vc-dn-db{background:#F8E2DE;border-color:#C9786E;color:#8E2A22}
+html body #astro-maps .vc-r .vc-dt .vc-dn-ow{background:#F8EBCB;border-color:#C5A059;color:#6E5319}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .vc-rows{grid-template-columns:1fr}
+html body #astro-maps .vc-r .vc-sg{white-space:normal}
+@media(min-width:700px){html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .vc-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body #astro-maps .vc-r .vc-dt .vc-dg{direction:ltr;unicode-bidi:isolate}
+#astro-maps .vh-grid .vh-tile:not(#_a):not(#_b):not(#_c) .vh-v{font-size:.72rem;color:#9A6A3A;font-weight:700}
+#astro-maps .vh-grid .vh-tile:not(#_a):not(#_b):not(#_c){align-content:start;gap:3px;min-height:150px}
+.vc-ext{margin:12px 0 0;border:1px solid #E2CFA6;border-radius:16px;background:#FFFDF7;overflow:hidden}
+.vc-ext>summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:800;color:#4A1224;display:flex;justify-content:space-between;align-items:center}
+.vc-ext>summary::-webkit-details-marker{display:none}
+.vc-ext>summary::after{content:"";width:8px;height:8px;border-inline-end:2px solid #9A6A3A;border-bottom:2px solid #9A6A3A;transform:rotate(45deg);transition:transform .2s}
+.vc-ext[open]>summary::after{transform:rotate(-135deg)}
+.vc-xl{list-style:none;margin:0;padding:0}
+.vc-xl li{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;padding:10px 16px;border-top:1px solid #EFE2C4}
+.vc-xl li:nth-child(even){background:#FBF4E2}
+.vc-xl b{color:#4A1224;grid-row:1/3;align-self:center;min-width:64px}
+.vc-xl span{font-size:.86rem;color:#6B5448}
+.vc-xl em{font-style:normal;font-size:.82rem;color:#9A6A3A;font-weight:700}
+.vc-xl li{direction:rtl;text-align:start;grid-template-columns:76px 1fr}.vc-xl span,.vc-xl em{text-align:start;display:block}
+
+/* قوائم الفترات والعبورات ككروت */
+.vh-per{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vh-per li{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;padding:13px 16px;border:1px solid #E2CFA6;border-radius:16px;background:#FFFDF7}
+.vh-per li b{font-size:1.05rem;color:#4A1224;font-family:'Amiri',serif}
+.vh-per li span{grid-column:1/-1;font-size:.84rem;color:#6B5448}
+.vh-per li.on{background:linear-gradient(135deg,#FBEFD6,#F6E3BD);border-color:#C9A25A}
+.vh-per li em{font-style:normal;font-size:.72rem;font-weight:800;color:#FBF3E4;background:#8A3148;border-radius:999px;padding:2px 12px}
+.vh-per4 li span:nth-of-type(1){color:#9A6A3A;font-weight:700}
+/* أيقونات بعنابي متوسط مريح */
+#astro-maps .vh-ic:not(#_a):not(#_b):not(#_c),.vh-sheet .aqm-sheet-ic:not(#_a):not(#_b):not(#_c),#astro-maps .eam-acc-ic:not(#_a):not(#_b):not(#_c){background:linear-gradient(145deg,#A0405A,#7E2C42);border:1px solid #B65A72;color:#FBF3E4;box-shadow:0 3px 8px rgba(126,44,66,.22)}
+#astro-maps .vh-ic svg:not(#_a):not(#_b):not(#_c),.vh-sheet .aqm-sheet-ic svg:not(#_a):not(#_b):not(#_c),#astro-maps .eam-acc-ic svg:not(#_a):not(#_b):not(#_c){stroke:#FBF3E4;color:#FBF3E4}
+.vh-per4 li i{font-style:normal;font-size:.78rem;font-weight:800;color:#8A3148;background:#F6E3BD;border-radius:999px;padding:2px 12px}
+
+/* بعد الحساب: لا نُظهر نتيجة الفيدي الخام قبل أن تُرتَّب في الشبكة (يمنع وميض الخرائط القديمة) */
+#astro-maps[data-eam-page="sidereal"] #eam-result:has(#vx-vargas):not(.vh-ready) { visibility: hidden !important; height: 0 !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+
+/* ملاحظات الخبير: ثلاث طبقات واضحة بدل نص واحد متصل */
+#astro-maps .vh-nts:not(#_a):not(#_b){display:grid;gap:6px;margin-top:2px}
+#astro-maps .vh-nt:not(#_a):not(#_b){display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start;font-size:.88rem;line-height:1.8;color:#4A3A32}
+#astro-maps .vh-nt i:not(#_a):not(#_b){font-style:normal;font-size:.72rem;font-weight:700;text-align:center;padding:2px 0;border-radius:8px;background:#F4EBD6;color:#7A5A48;margin-top:3px}
+#astro-maps .vh-nt-e i:not(#_a):not(#_b){background:#4A1A24;color:#FBF3E4}
+#astro-maps .vh-nt-q i:not(#_a):not(#_b){background:#B8732F;color:#fff}
+#astro-maps .vh-nt em:not(#_a):not(#_b){font-style:normal}
+#astro-maps .vh-nt-e:not(#_a):not(#_b){padding-top:6px;border-top:1px dashed #E6D9BC}
+#astro-maps .vh-nt-q:not(#_a):not(#_b){padding-top:6px;border-top:1px dashed #E6D9BC}
+
+/* أثناء حساب الفيدي: نخفي أي نتيجة جزئية حتى تكتمل الشبكة، مع رسالة انتظار */
+#astro-maps.vh-await #eam-result { visibility: hidden !important; height: 0 !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+#astro-maps.vh-await #eam-content::after { content: "جارٍ حساب خريطتك…"; display: block; text-align: center; padding: 26px 12px; color: #7A5A48; font-weight: 700; }
+
+/* براتيانتر: فترات متداخلة بتواريخ كاملة، دون جدول عريض على الهاتف */
+#astro-maps .vpd{color:var(--ink,#3f2931);max-width:860px;margin:auto;line-height:1.8}
+#astro-maps .vpd-lead{font-size:15px;margin:0 0 22px;color:var(--muted,#786a6e)}
+#astro-maps .vpd-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#astro-maps .vpd label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;min-width:0}
+#astro-maps .vpd select{width:100%;max-width:100%;min-height:46px;border:1px solid #c5a05966;border-radius:14px;padding:9px 12px;background:#fffaf1;color:#57233a;font:inherit;font-size:13px;text-overflow:ellipsis}
+#astro-maps .vpd-toolbar{display:flex;align-items:flex-end;gap:12px;margin:16px 0 24px}
+#astro-maps .vpd-toolbar label{flex:1}
+#astro-maps .vpd-now{min-height:46px;border:1px solid #c5a05999;border-radius:14px;padding:9px 16px;background:#6a2038;color:#fff4df;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+#astro-maps .vpd select:focus-visible,#astro-maps .vpd-now:focus-visible{outline:2px solid #a5782a;outline-offset:3px}
+#astro-maps .vpd-path{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0;color:#6a2038;font-size:13px}
+#astro-maps .vpd-path b{font-size:17px;margin-inline-start:4px}
+#astro-maps .vpd-path i{font-style:normal;color:#a78652}
+#astro-maps .vpd-path em{font-style:normal;border:1px solid #c5a05955;border-radius:30px;padding:2px 10px;font-size:11px}
+#astro-maps .vpd-parent{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:20px;padding:13px 16px;border-radius:14px;background:#c5a05912;font-size:12px}
+#astro-maps .vpd-parent b{font-weight:500}
+#astro-maps .vpd-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#astro-maps .vpd-list>li{min-width:0;padding:18px;border:1px solid #c5a0593d;border-radius:20px;background:linear-gradient(145deg,#fffdf8,#f7f0e4);box-shadow:0 4px 0 #c5a05918,0 8px 19px #48233706}
+#astro-maps .vpd-list>li.is-current{border-color:#8b7354;background:linear-gradient(145deg,#fff8e8,#eee3c9)}
+#astro-maps .vpd-period-head{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+#astro-maps .vpd-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#6a20380c;color:#79552b;font-size:11px}
+#astro-maps .vpd-period-head h6{margin:0;font-size:17px;font-weight:700;color:#6a2038}
+#astro-maps .vpd-period-head small{margin-inline-start:auto;color:#827162;font-size:11px;white-space:nowrap}
+#astro-maps .vpd-period-head em{font-style:normal;font-size:10px;background:#6a2038;color:#fff4df;padding:1px 7px;border-radius:20px}
+#astro-maps .vpd-list dl{display:grid;gap:6px;margin:0;font-size:12px}
+#astro-maps .vpd-list dl>div{display:flex;gap:10px;align-items:baseline}
+#astro-maps .vpd-list dt{color:#8c7965;min-width:28px;font-size:11px}
+#astro-maps .vpd-list dd{margin:0;line-height:1.8;overflow-wrap:anywhere}
+#astro-maps .vpd-zone-note,#astro-maps .vpd-method,#astro-maps .vpd-note{font-size:12px;color:#84746c;line-height:1.9;margin-top:20px}
+#astro-maps .vpd-method{padding-top:18px;border-top:1px solid #c5a05933}
+#astro-maps .vpd-warning{font-size:12px;border-inline-start:3px solid #a5743a;padding:10px 14px;background:#c5a05910;border-radius:5px;margin:15px 0}
+@media(max-width:600px){
+#astro-maps .vpd-controls{grid-template-columns:1fr;gap:14px}
+#astro-maps .vpd-list{grid-template-columns:1fr;gap:14px}
+#astro-maps .vpd-toolbar{align-items:stretch;flex-direction:column;gap:10px}
+#astro-maps .vpd-now{align-self:flex-start}
+#astro-maps .vpd-list>li{padding:16px}
+#astro-maps .vpd-path{gap:8px}
+#astro-maps .vpd-parent{display:grid;gap:3px}
+}
+#astro-maps .vpd-list time{display:grid;gap:1px;font-size:13px}
+#astro-maps .vpd-list time small{display:block;direction:ltr;text-align:right;color:#8b796a;font-size:12px;letter-spacing:.04em}
+#astro-maps .vpd-period-head{flex-wrap:wrap}
+#astro-maps .vpd-number{flex:0 0 25px}
+
+/* Advanced Vedic cards, scoped to the charts section. */
+#astro-maps .vad { color:#6d5c50; line-height:1.9; min-width:0; }
+#astro-maps .vad label { display:block; color:#5a1828; font-weight:700; }
+#astro-maps .vad select,#astro-maps .vad input { display:block; width:100%; min-width:0; box-sizing:border-box; padding:12px; margin:7px 0 18px; border:1px solid #e5cfa4; border-radius:16px; background:#fffaf1; color:#681d38; font:inherit; }
+#astro-maps .vad .vad-lead { margin-top:0; }
+#astro-maps .vad-signs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:20px 0; }
+#astro-maps .vad-signs article { display:flex; flex-direction:column; align-items:center; gap:5px; padding:14px 6px; border:1px solid #e9d9b9; border-radius:23px; background:linear-gradient(145deg,#fffdf8,#f5eddf); box-shadow:0 5px 0 #eddfc5,0 9px 16px #6a4c2210; min-width:0; }
+#astro-maps .vad-signs b { font-size:25px; color:#78253e; }
+#astro-maps .vad-signs small { font-size:11px; color:#958270; }
+#astro-maps .vad-note { font-size:12px; color:#927f6e; margin:18px 0; }
+#astro-maps .vad-total { color:#6b213b; text-align:center; font-weight:800; }
+#astro-maps .vad-warning { border:1px solid #dac295; border-radius:16px; background:#f5ead3; padding:16px; color:#764b30; }
+#astro-maps .vad-scroll { overflow-x:auto; max-width:100%; border:1px solid #e8d4af; border-radius:18px; margin:16px 0; }
+#astro-maps .vad-scroll table { border-collapse:collapse; width:100%; min-width:680px; background:#fffaf2; font-size:12px; }
+#astro-maps .vad-scroll th,#astro-maps .vad-scroll td { text-align:center; padding:10px 7px; border-bottom:1px solid #eddfc7; white-space:nowrap; }
+#astro-maps .vad-scroll th { color:#70253a; background:#f6eddd; }
+#astro-maps .vad h5 { color:#70253a; margin:24px 0 10px; font-size:16px; }
+#astro-maps .vad button { background:#70253a; color:#fff7e9; border:1px solid #b18c54; border-radius:17px; padding:12px 18px; font:inherit; cursor:pointer; }
+#astro-maps .vad select:focus-visible,#astro-maps .vad input:focus-visible,#astro-maps .vad button:focus-visible,#astro-maps .vad-scroll:focus-visible { outline:2px solid #ae8441; outline-offset:3px; }
+@media(max-width:600px) { #astro-maps .vad-signs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+
+#astro-maps .vsb .vad-signs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#astro-maps .vsb .vad-signs b { overflow-wrap:anywhere; max-width:100%; text-align:center; }
+#astro-maps .vsb-parts p { display:flex; justify-content:space-between; gap:12px; padding:14px; margin:10px 0; border:1px solid #ebd9b8; border-radius:19px; background:#fffaf2; box-shadow:0 3px 0 #eddfc5; }
+#astro-maps .vsb-parts b { color:#70253a; direction:ltr; }
+#astro-maps .vsb details { margin:18px 0; overflow-wrap:anywhere; }
+@media(max-width:600px) { #astro-maps .vsb .vad-signs { grid-template-columns:repeat(2,minmax(0,1fr)); } #astro-maps .vsb .vad-signs b { font-size:20px; } }
+
+#astro-maps .vyr-moment { display:flex; flex-direction:column; gap:10px; margin:20px 0; padding:20px; background:linear-gradient(145deg,#fffdf8,#f4ead6); border:1px solid #e3c99b; border-radius:25px; box-shadow:0 5px 0 #ebdcc0; }
+#astro-maps .vyr-moment b { color:#74233c; font-size:16px; }
+#astro-maps .vyr-moment small { color:#927d67; margin-top:10px; }
+#astro-maps .vyr-chart { max-width:540px; margin:25px auto; padding:10px; border:1px solid #e7d3af; border-radius:24px; background:#fffaf1; box-shadow:0 5px 0 #ebdcc0; }
+#astro-maps .vyr-chart svg { width:100%; height:auto; display:block; }
+#astro-maps .vyr .vad-signs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#astro-maps .vyr .vad-signs b { font-size:20px; }
+#astro-maps .vyr-aspects,#astro-maps .vyr-candidates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#astro-maps .vyr-aspects article,#astro-maps .vyr-candidates article { display:flex; flex-direction:column; gap:8px; padding:15px; border:1px solid #e7d3af; border-radius:22px; background:#fffaf1; box-shadow:0 4px 0 #ebdcc0; }
+#astro-maps .vyr-aspects b,#astro-maps .vyr-candidates b { color:#74233c; }
+#astro-maps .vyr-aspects small,#astro-maps .vyr-candidates small { color:#927d67; }
+#astro-maps .vyr input { direction:ltr; text-align:right; }
+#astro-maps .vyr .vad-scroll table { min-width:410px; }
+@media(max-width:600px) { #astro-maps .vyr-aspects,#astro-maps .vyr-candidates { grid-template-columns:1fr; } #astro-maps .vyr-chart { padding:5px; } }
+
+/* الرسم أوضح على الهواتف، وأداة التكبير مشتركة لكل الخرائط. */
+#astro-maps .vc-chartwrap:not(#_a){height:auto;aspect-ratio:auto}
+#astro-maps .vc-expand{display:block;margin:10px auto 0;padding:9px 16px;min-height:40px;border:1px solid #D7BD90;border-radius:24px;background:#FCF7EC;color:#672238;font:inherit;font-size:12px;cursor:pointer}
+#astro-maps .vc-expand:focus-visible,.vc-viewer button:focus-visible,.vc-viewer-pan:focus-visible{outline:2px solid #8E5265;outline-offset:3px}
+.vc-viewer{box-sizing:border-box;width:min(94vw,940px);max-width:940px;max-height:94dvh;padding:18px;border:1px solid #D8C39B;border-radius:24px;background:#FAF4E8;color:#5A1828;font-family:inherit;box-shadow:0 20px 70px #32131f55;overflow:hidden}
+.vc-viewer::backdrop{background:#2F1522ad;backdrop-filter:blur(4px)}
+html.vc-viewer-open{overflow:hidden}
+.vc-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vc-viewer h2{font:inherit;font-weight:600;line-height:1.7;margin:0;font-size:18px}
+.vc-viewer button{font:inherit;font-size:13px;min-height:42px;min-width:42px;padding:7px 12px;border:1px solid #D8C39B;border-radius:18px;background:#FFF9EE;color:#652038;cursor:pointer}
+.vc-viewer button:disabled{opacity:.35;cursor:default}
+.vc-viewer-tools{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 4px;direction:ltr}
+.vc-viewer-tools output{min-width:52px;text-align:center;font-size:13px}
+.vc-viewer-hint{font-size:12px;text-align:center;color:#846E58;margin:8px 0}
+.vc-viewer-pan{height:min(70dvh,820px);overflow:auto;overscroll-behavior:contain;direction:ltr;touch-action:pan-x pan-y pinch-zoom}
+.vc-viewer-art{margin:0 auto}.vc-viewer-art svg{display:block;width:100%;height:auto}
+@media(max-width:600px){
+ html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c) .vc-card{padding:2px;border:0;border-radius:0}
+ html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c) .vc-chartwrap{width:calc(100% + 20px);max-width:none;margin-inline:-10px}
+ #astro-maps .vyr-chart{margin-inline:0;padding:2px}
+ .vc-viewer{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0;padding:12px;margin:auto 0}
+ .vc-viewer h2{font-size:14px}.vc-viewer-pan{height:70dvh}
+}
+
+@media(max-width:600px){
+ #astro-maps .eam-acc-body:has(> .vc-card){padding:10px!important}
+ #astro-maps .vc-card:not(#_a):not(#_b):not(#_c):not(#_d){padding:0!important;border:0!important}
+ #astro-maps .vc-chartwrap:not(#_a):not(#_b):not(#_c):not(#_d){width:100%!important;margin-inline:0!important}
+}
+
+/* طبقة عنوان واحدة ثم تعريف وأدوات ملاصقة للرسم. */
+#astro-maps .vc-detail-flat:not(#_a):not(#_b){border:0;box-shadow:none;background:transparent;margin-top:4px}
+#astro-maps .vc-detail-flat > summary{display:none!important}
+#astro-maps .vc-detail-flat > .eam-acc-body{border:0!important;padding-top:8px!important}
+#astro-maps .vc-caption{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 8px;color:#6A233A}
+#astro-maps .vc-caption>span{font-size:15px;font-weight:700;letter-spacing:.03em}
+#astro-maps .vc-caption small{color:#8C7456;font-size:10px;letter-spacing:.06em}
+#astro-maps .vc-card .vc-intro{text-align:center;margin:0 auto 12px!important;max-width:530px;font-size:13px!important;line-height:1.85}
+#astro-maps .vc-card .vc-styles{display:flex;justify-content:center;width:max-content;margin:10px auto 14px!important}
+#astro-maps .vc-guide{margin:10px auto 16px;max-width:540px;border-block:1px solid #E5D6BC;padding:9px 0}
+#astro-maps .vc-guide>summary{cursor:pointer;color:#795B3C;font-size:12px;padding:5px;text-align:center}
+#astro-maps .vc-guide .vc-note{margin:8px 0!important;font-size:12px!important;line-height:1.9}
+#astro-maps .vc-key{justify-content:center;margin:12px auto!important}
+.vc-viewer{font-family:Alexandria,Tajawal,sans-serif}
+@media(max-width:600px){#astro-maps .vc-caption{margin-top:8px}#astro-maps .vc-detail-flat>.eam-acc-body{padding:4px!important}}
+
+/* دخول خفيف للرسم، بلا تحريك للكواكب أو تغيير مواقعها. */
+@keyframes vc-chart-reveal{from{opacity:.45}to{opacity:1}}
+#astro-maps .vc-chartwrap>.vc-svg,#astro-maps .vyr-chart>.vc-svg{animation:vc-chart-reveal .2s ease-out both}
+#astro-maps .vc-card .vc-styles:not(#_a):not(#_b):not(#_c){display:flex!important;float:none!important;margin:10px auto 14px!important;width:max-content!important}
+@media(prefers-reduced-motion:reduce){#astro-maps .vc-chartwrap>.vc-svg,#astro-maps .vyr-chart>.vc-svg{animation:none!important}}
+
+/* سنة العودة واسم التقسيم هما البؤرة، واسم عقيق توقيع هادئ داخل الختم. */
+#astro-maps .vyr .vc-expand:not(#_a):not(#_b){display:block;margin:10px auto 0;background:#FCF7EC;color:#672238;border:1px solid #D7BD90;border-radius:24px;padding:9px 16px;min-height:40px;font-size:12px}
+/* بلاطات الخرائط المصوّرة */
+#astro-maps .vh-tile.vh-ph:not(#_a):not(#_b):not(#_c){display:flex;flex-direction:column;gap:0;padding:0;min-height:0;overflow:hidden;background:#FDFCF9;border:1px solid #F0E9DA}
+#astro-maps .vh-cg>.vh-tile-m.vh-ph:last-child:nth-child(odd):not(#_a):not(#_b):not(#_c){grid-column:auto}
+#astro-maps .vh-ph-img:not(#_a):not(#_b):not(#_c){position:relative;display:block;height:132px}
+#astro-maps .vh-ph-img img:not(#_a):not(#_b):not(#_c){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#astro-maps .vh-ph-band:not(#_a):not(#_b):not(#_c){position:absolute;inset:0;background:linear-gradient(to top,rgba(26,14,18,.38),rgba(26,14,18,0) 60%)}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c){position:absolute;left:0;right:0;bottom:0;display:block;padding:8px 12px 10px;background:rgba(26,14,18,.45);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c){display:block;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:800;line-height:1.45;margin:0;color:#FFF9F0;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c){display:block;margin-top:3px;font-size:.72rem;font-weight:700;line-height:1.4;color:#F0D9A8;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#astro-maps .vh-ph-b:not(#_a):not(#_b):not(#_c){display:block;padding:10px 13px 14px}
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c){font-size:.72rem;line-height:1.65;color:#6B5448}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c){display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:'Cairo',sans-serif;font-size:.78rem;font-weight:800;color:#8A2A3D}
+
+/* موبايل: بلاطات الخرائط المصوّرة أصغر، ٣ في الصف، الصورة والاسم فقط */
+@media(max-width:699px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#astro-maps .vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){border-radius:14px;box-shadow:0 3px 10px rgba(74,18,36,.10)}
+#astro-maps .vh-ph-img:not(#_a):not(#_b):not(#_c):not(#_d){height:auto;aspect-ratio:1/1.08}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){padding:5px 6px 6px;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.74rem;line-height:1.35;margin:0}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.6rem;margin-top:1px;line-height:1.3}
+#astro-maps .vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){position:relative}
+#astro-maps .vh-ph-b:not(#_a):not(#_b):not(#_c):not(#_d){position:absolute;top:6px;inset-inline-start:6px;padding:0;display:block}
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c):not(#_d){display:none}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){margin:0;gap:3px;font-size:0;padding:3px 7px 3px 6px;border-radius:999px;background:rgba(255,249,240,.94);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d)::after{content:"احسب";font-size:.64rem;font-weight:800;line-height:1.2}
+#astro-maps .vh-ph .vh-ph-cta svg:not(#_a):not(#_b):not(#_c):not(#_d){width:11px;height:11px}
+#astro-maps .vh-gh:not(#_a):not(#_b):not(#_c){scroll-margin-top:96px}
+}
+/* شاشات ضيقة جدًا (٣٢٠–٣٥٩): صورة أطول، أيقونة الحساب فقط، السطر الفرعي مخفي ليبقى الاسم مقروءًا */
+@media(max-width:359px){
+#astro-maps .vh-ph-img:not(#_a):not(#_b):not(#_c):not(#_d){aspect-ratio:1/1.3}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){padding:4px 3px 5px}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){display:none}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.64rem;line-height:1.3}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d)::after{font-size:.58rem}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){padding:3px 5px}
+}
+@media(max-width:699px){#astro-maps .vh-ph-open .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d)::after{content:"افتح"}}
+/* موبايل: الصف الأخير الناقص يتوسّط بدل ما يلتصق بطرف الشاشة */
+@media(max-width:699px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){flex:0 0 calc((100% - 16px)/3);min-width:0}
+}
+/* موبايل: مسافات بيضاء بين الكروت، والنص تحت الصورة على شريط فاتح بدل ما يلتصق بها */
+@media(max-width:699px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:14px 10px;padding:2px 2px 6px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){flex:0 0 calc((100% - 20px)/3)}
+#astro-maps .vh-ph-img:not(#_a):not(#_b):not(#_c):not(#_d){aspect-ratio:1/.92}
+#astro-maps .vh-ph-band:not(#_a):not(#_b):not(#_c):not(#_d){display:none}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){position:static;background:#FDFCF9;-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px 5px 9px}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){color:#4A1224;text-shadow:none;font-size:.76rem;line-height:1.4}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){color:#8A6A3D;text-shadow:none;margin-top:3px;font-size:.62rem}
+#astro-maps .vh-gh:not(#_a):not(#_b):not(#_c){margin:24px 4px 12px}
+}
+@media(max-width:359px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:12px 8px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){flex:0 0 calc((100% - 16px)/3)}
+#astro-maps .vh-ph-img:not(#_a):not(#_b):not(#_c):not(#_d){aspect-ratio:1/1}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.66rem}
+}
+@media(max-width:699px){
+#astro-maps .vh-ph-img:not(#_a):not(#_b):not(#_c):not(#_d){aspect-ratio:auto;height:auto;display:block}
+#astro-maps .vh-ph-img img:not(#_a):not(#_b):not(#_c):not(#_d){position:static;width:100%;height:auto;aspect-ratio:1/.9}
+}
+@media(max-width:359px){#astro-maps .vh-ph-img img:not(#_a):not(#_b):not(#_c):not(#_d){aspect-ratio:1/.95}}
+
+/* موبايل: صف جنبًا إلى جنب، الصورة والاسم على جانب والوصف المختصر بجواره (موبايل فقط) */
+@media(max-width:699px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){display:grid;grid-template-columns:1fr;gap:14px;padding:2px 0 6px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){flex:none;display:flex;flex-direction:row;align-items:stretch;text-align:start;border-radius:16px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex:0 0 38%;max-width:38%;display:flex;flex-direction:column}
+#astro-maps .vh-ph-img img:not(#_a):not(#_b):not(#_c):not(#_d){aspect-ratio:1/.78}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 6px}
+#astro-maps .vh-ph-b:not(#_a):not(#_b):not(#_c):not(#_d){position:static;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:12px 14px 12px 12px}
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c):not(#_d){display:block;font-size:.82rem;line-height:1.7;color:#5F473C}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){box-shadow:none;background:#F7EBDD}
+}
+/* مراجعة: بدون الحاوية البيضاء الطويلة ولا الأشرطة البيضاء؛ خلفية واحدة فاتحة، والصورة والاسم بطاقة مدورة بظل، والوصف بجوارها */
+@media(max-width:699px){
+#eam-result:has(.vh-hub):not(#_a):not(#_b){background:transparent;border-color:transparent;box-shadow:none;padding:0}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){background:transparent;border:0;box-shadow:none;overflow:visible;gap:12px;padding:0 2px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{border-radius:20px;overflow:hidden;background:rgba(255,252,246,.92);box-shadow:0 8px 20px rgba(74,18,36,.16),0 2px 5px rgba(74,18,36,.08)}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){background:rgba(255,252,246,.92)}
+#astro-maps .vh-ph-b:not(#_a):not(#_b):not(#_c):not(#_d){padding:6px 4px;background:transparent}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){background:rgba(255,255,255,.7);border:1px solid rgba(183,138,82,.35)}
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:20px}
+}
+@media(max-width:699px){
+#eam-result.vh-ready:has(.vh-hub){background:transparent !important;border-color:transparent !important;box-shadow:none !important;padding:0 !important}
+#eam-result:has(.vh-hub) .vh-gh{border:0 !important;background:transparent !important}
+}
+@media(max-width:699px){
+#astro-maps #eam-result.vh-ready:has(.vh-hub){border:0 !important;border-width:0 !important;outline:0 !important;box-shadow:none !important;background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+}
+/* مراجعة 11:34: الصورة تكمل خلف الاسم وعليها طبقة بلور شفافة بدل الشريط الفاتح */
+@media(max-width:699px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{position:relative;display:block;aspect-ratio:1/1.02;background:#2a1a1f}
+#astro-maps .vh-ph-img img:not(#_a):not(#_b):not(#_c):not(#_d){position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+#astro-maps .vh-ph-band:not(#_a):not(#_b):not(#_c):not(#_d){display:block}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){position:absolute;left:0;right:0;bottom:0;display:block;padding:7px 5px 8px;text-align:center;background:rgba(26,14,18,.34);-webkit-backdrop-filter:blur(9px) saturate(1.2);backdrop-filter:blur(9px) saturate(1.2);border-top:1px solid rgba(255,255,255,.18)}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){color:#FFF9F0;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){color:#F0D9A8;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+}
+/* مراجعة 11:34: كلمة احسب/افتح على الصورة مع الاسم، والشرح وحده بجوارها */
+@media(max-width:699px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){position:relative}
+#astro-maps .vh-ph-b:not(#_a):not(#_b):not(#_c):not(#_d){display:contents}
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c):not(#_d){flex:1;align-self:center;padding:6px 4px}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){position:absolute;top:8px;inset-inline-start:8px;margin:0;background:rgba(255,249,240,.94);border:0;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+}
+/* مراجعة 11:35: الصورة أعرض لا أطول، حواف دائرية أكبر وعمق كأنها مرفوعة */
+@media(max-width:699px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex:0 0 50%;max-width:50%;aspect-ratio:1.42/1;border-radius:24px;box-shadow:0 14px 26px -6px rgba(74,18,36,.30),0 4px 10px rgba(74,18,36,.14),inset 0 1px 0 rgba(255,255,255,.35)}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){padding:6px 6px 8px}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){top:9px;inset-inline-start:10px}
+}
+@media(max-width:359px){#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex-basis:46%;max-width:46%;aspect-ratio:1.2/1}}
+/* مراجعة 11:36: أقل ارتفاعًا ومسافة رأسية أصغر بين الكروت */
+@media(max-width:699px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:10px;padding:0 0 4px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{aspect-ratio:1.6/1;box-shadow:0 10px 18px -6px rgba(74,18,36,.28),0 3px 8px rgba(74,18,36,.13),inset 0 1px 0 rgba(255,255,255,.35)}
+#astro-maps .vh-gh:not(#_a):not(#_b):not(#_c){margin:16px 4px 8px}
+}
+@media(max-width:359px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex-basis:50%;max-width:50%;aspect-ratio:1.3/1;border-radius:18px}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){padding:5px 4px 6px}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.68rem;line-height:1.3}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){top:7px;inset-inline-start:7px}
+}
+/* مراجعة 11:41: أعرض قليلًا، مسافة مريحة، ومنطقة بلور أكبر وأقوى تحت النص، و"احسب" فوق كما هي */
+@media(max-width:699px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:14px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex-basis:57%;max-width:57%;aspect-ratio:1.5/1}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){min-height:54%;display:flex;flex-direction:column;justify-content:center;padding:8px 8px 10px;background:rgba(22,11,15,.52);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.82rem;line-height:1.4}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.66rem;margin-top:2px}
+}
+@media(max-width:359px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex-basis:54%;max-width:54%;aspect-ratio:1.25/1}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.7rem}
+}
+
+/* مراجعة 11:46: خلفية أبيض/كريم فاتحة زجاجية بزخرفة شمس ونجوم خفيفة (خلفية الصفحة فقط، لا إطارات حول الصفوف)، بلور أقوى، وبيانات الطالع/وسط السماء بعد الأقسام بشكل مضغوط */
+@media(max-width:699px){
+#astro-maps.eam-view-result:has(.vh-hub){background-color:#FBF8F1;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%23B78A52' stroke-width='1.1' stroke-linecap='round'%3E%3Cg opacity='.34'%3E%3Ccircle cx='38' cy='44' r='6'/%3E%3Cpath d='M38 30v5M38 53v5M24 44h5M47 44h5M28 34l3.5 3.5M44.5 50.5L48 54M48 34l-3.5 3.5M31.5 50.5L28 54'/%3E%3Cpath d='M128 112l2.2 5.6 5.8.4-4.5 3.8 1.5 5.7-5-3.2-5 3.2 1.5-5.7-4.5-3.8 5.8-.4z'/%3E%3Cpath d='M150 30v8M146 34h8'/%3E%3Cpath d='M70 140v6M67 143h6'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(180deg,#FDFBF6 0%,#F8F2E7 100%);background-size:180px 180px,100% 100%,100% 100%}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){background:rgba(22,11,15,.42);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3)}
+}
+
+
+/* نهائي: كروت أصغر قليلًا مع مسافة مريحة، وأيقونة احسب أصغر */
+@media(max-width:699px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex-basis:52%;max-width:52%;aspect-ratio:1.5/1}
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:14px}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.78rem}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.62rem}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d){padding:2px 6px 2px 5px;gap:2px;top:8px;inset-inline-start:8px}
+#astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d)::after{font-size:.58rem}
+#astro-maps .vh-ph .vh-ph-cta svg:not(#_a):not(#_b):not(#_c):not(#_d){width:9px;height:9px}
+/* تابات الأقسام */
+#astro-maps .vh-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:4px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#astro-maps .vh-tabs::-webkit-scrollbar{display:none}
+#astro-maps .vh-tab{flex:0 0 auto;font-family:'Cairo',sans-serif;font-size:.8rem;font-weight:700;color:#5A3A42;background:rgba(255,255,255,.78);border:1px solid rgba(183,138,82,.32);border-radius:999px;padding:7px 14px;box-shadow:0 2px 6px rgba(74,18,36,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+#astro-maps .vh-tab.on{background:#6E1F36;color:#FFF9F0;border-color:#6E1F36}
+#astro-maps .vh-secs[data-vhtab="0"] .vh-sec:not([data-vhs="0"]),#astro-maps .vh-secs[data-vhtab="1"] .vh-sec:not([data-vhs="1"]),#astro-maps .vh-secs[data-vhtab="2"] .vh-sec:not([data-vhs="2"]),#astro-maps .vh-secs[data-vhtab="3"] .vh-sec:not([data-vhs="3"]),#astro-maps .vh-secs[data-vhtab="time"] .vh-sec:not([data-vhs="time"]),#astro-maps .vh-secs[data-vhtab="adv"] .vh-sec:not([data-vhs="adv"]){display:none}
+}
+@media(min-width:700px){#astro-maps .vh-tabs{display:none}}
+@media(max-width:699px){
+#astro-maps .vh-hub .vh-tabs:not(#_a):not(#_b):not(#_c){border:0;border-radius:0;background:transparent;box-shadow:none;padding:4px 2px 10px}
+}
+
+/* مراجعة 11:56: إبعاد نص الشرح عن زر العين العائم في الجوال (الزر نفسه لم يتغير) */
+@media(max-width:699px){
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){padding-left:34px}
+}
+
+/* مراجعة 12:00 (معاينة): عنوان الخرائط الفيدية، شريط أنحف، خلفية أفتح، مسافات أقل، فواصل نجمية */
+#astro-maps .vh-hd{display:none}
+@media(max-width:699px){
+#astro-maps .vh-hd:not(#_a):not(#_b){display:block;text-align:center;padding:2px 8px 4px}
+#astro-maps .vh-hd-t:not(#_a):not(#_b){margin:0;font:700 1.3rem/1.35 'Cairo',sans-serif;color:#6E1F36}
+#astro-maps .vh-hd-p:not(#_a):not(#_b){margin:2px 0 0;font:500 .8rem/1.6 'Cairo',sans-serif;color:#6B4A52}
+#astro-maps.eam-view-result:has(#eam-result[data-vh="hub"]) .eam-backbar,#astro-maps.eam-view-result:has(#eam-result[data-vh="hub"]) .aq-nav-actions,#astro-maps.eam-view-result:has(#eam-result[data-vh="hub"]) .aq-section-topbar{display:none !important}
+#astro-maps #eam-result[data-vh="hub"] .eam-result-head{display:none !important}
+#astro-maps.eam-view-result:has(.vh-hub):not(#_a){background-color:#FEFDFB}
+#astro-maps .vh-hub .vh-tabs:not(#_a):not(#_b):not(#_c){gap:6px;padding:2px 2px 6px;margin:2px 0 0}
+#astro-maps .vh-tab:not(#_a):not(#_b){font-size:.76rem;padding:5px 12px;box-shadow:none;border-color:rgba(183,138,82,.28);background:#fff}
+#astro-maps .vh-tab.on:not(#_a):not(#_b){background:#6E1F36;border-color:#6E1F36}
+#astro-maps .vh-gh:not(#_a):not(#_b):not(#_c):not(#_d){margin:8px 4px 6px}
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:8px}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex-basis:46%;max-width:46%;aspect-ratio:1.7/1}
+#astro-maps .vh-secs[data-vhtab="all"] .vh-sec+.vh-sec::before{content:"───  ✦  ───";display:block;text-align:center;color:#CDB07A;font-size:.62rem;letter-spacing:1px;line-height:1;margin:6px 0 0;opacity:.8}
+}
+
+/* معاينة 12:02: أزرار تصنيفات مستقلة، خلفية أفتح، سؤال ودعوة بجانب كل خريطة */
+@media(max-width:699px){
+html body #astro-maps.eam-view-result:has(.vh-hub){background-color:#FEFDFB !important}
+html body #astro-maps .vh-hub .vh-tabs{border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;gap:8px;padding:2px 2px 6px}
+html body #astro-maps .vh-tab{background:#fff;border:1px solid rgba(110,31,54,.14);box-shadow:0 1px 3px rgba(74,18,36,.06)}
+html body #astro-maps .vh-tab.on{background:#6E1F36;border-color:#6E1F36;color:#fff}
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){display:flex;flex-direction:column;justify-content:center;gap:4px;padding:2px 0 2px 30px;text-align:right;text-wrap:balance}
+#astro-maps .vh-q{font:700 .8rem/1.5 'Cairo',sans-serif;color:#5E1A2F}
+#astro-maps .vh-i{font:500 .7rem/1.55 'Cairo',sans-serif;color:#7A5A60}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.74rem;font-weight:700;letter-spacing:.2px}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.9rem}
+}
+@media(max-width:699px){
+html body section#astro-maps.sec.eam-view-result:has(.vh-hub):not(#_a):not(#_b){background:#FEFDFB !important;background-color:#FEFDFB !important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d){align-items:center}
+}
+@media(max-width:699px){
+html body section.sec#astro-maps.eam-view-result:has(.vh-hub):not(#_a):not(#_b):not(#_c):not(#_d){background:radial-gradient(520px 320px at 85% 0,rgba(255,255,255,.9),transparent 70%),url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23C9A46A' stroke-width='1' stroke-linecap='round' opacity='.2'%3E%3Cpath d='M40 30l2.2 5.2 5.2 2.2-5.2 2.2L40 45l-2.2-5.4-5.2-2.2 5.2-2.2z'/%3E%3Ccircle cx='118' cy='104' r='5'/%3E%3Cpath d='M118 92v-4M118 120v-4M106 104h-4M134 104h-4'/%3E%3C/svg%3E") 0 0/160px 160px,#FEFDFB !important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){align-items:flex-start}
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){align-self:center}
+}
+@media(max-width:359px){
+#astro-maps .vh-q{font-size:.74rem}
+#astro-maps .vh-i{font-size:.64rem}
+#astro-maps .vh-ph .vh-s:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){padding-left:26px}
+}
+@media(max-width:359px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{aspect-ratio:1.3/1}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.78rem}
+#astro-maps .vh-ph .vh-v:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.66rem}
+}
+@media(max-width:359px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{aspect-ratio:1.12/1}
+#astro-maps .vh-ph .vh-t:not(#_a):not(#_b):not(#_c):not(#_d){font-size:.72rem;line-height:1.3}
+#astro-maps .vh-ph-txt:not(#_a):not(#_b):not(#_c):not(#_d){padding:4px 4px 6px}
+}
+
+@media(max-width:699px){
+html body #astro-maps .vh-hd .vh-hd-t{font-family:'Cairo',sans-serif !important;font-weight:800;letter-spacing:0}
+#astro-maps .vh-hd .eam-angles{display:flex;justify-content:center;gap:8px;margin:8px 0 0;padding:0}
+#astro-maps .vh-hd .eam-angles span{font:600 .74rem 'Cairo',sans-serif;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid rgba(110,31,54,.14);color:#5E1A2F}
+}
+@media(max-width:359px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{aspect-ratio:1.4/1}
+html body #astro-maps .vh-ph .vh-v{display:block !important;font-size:.62rem}
+html body #astro-maps .vh-ph .vh-t{font-size:.7rem}
+}
+@media(max-width:699px){
+html body section.sec#astro-maps.eam-view-result:has(#eam-result[data-vh="hub"]):not(#_a):not(#_b):not(#_c):not(#_d) :is(.aq-section-topbar,.aq-ctxbar,.aq-nav-actions,.eam-backbar){display:none !important}
+}
+/* معاينة 12:19: مقاس البطاقة الصغيرة كما في لقطة المستخدم، خلفية بيضاء، مسافة مريحة بين الصفوف */
+@media(min-width:360px) and (max-width:699px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d)>.vh-ph-img{flex-basis:44%;max-width:44%;aspect-ratio:1.6/1}
+}
+@media(max-width:699px){
+#astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:16px;padding:0 0 6px}
+html body section.sec#astro-maps.eam-view-result:has(.vh-hub):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background:radial-gradient(520px 320px at 85% 0,rgba(255,255,255,1),transparent 70%),url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23C9A46A' stroke-width='1' stroke-linecap='round' opacity='.16'%3E%3Cpath d='M40 30l2.2 5.2 5.2 2.2-5.2 2.2L40 45l-2.2-5.4-5.2-2.2 5.2-2.2z'/%3E%3Ccircle cx='118' cy='104' r='5'/%3E%3Cpath d='M118 92v-4M118 120v-4M106 104h-4M134 104h-4'/%3E%3C/svg%3E") 0 0/160px 160px,#FFFFFF !important}
+}
+/* معاينة 12:20: عنوان أسود كبير، أزرار مستطيلة بحواف ناعمة، بلا أطوال */
+@media(max-width:699px){
+html body #astro-maps .vh-hd .vh-hd-t{font-size:1.7rem;color:#111;line-height:1.3}
+#astro-maps .vh-hd-p:not(#_a):not(#_b){color:#4A4044}
+html body #astro-maps .vh-tab{border-radius:10px;background:#fff;color:#222;border:1px solid rgba(0,0,0,.1);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:7px 14px}
+html body #astro-maps .vh-tab.on{background:#111;border-color:#111;color:#fff}
+}
+@media(max-width:699px){
+html body section.sec#astro-maps .vh-hd .vh-hd-t:not(#_a):not(#_b):not(#_c){color:#111 !important;font-size:1.7rem !important}
+html body section.sec#astro-maps .vh-hd .vh-hd-p:not(#_a):not(#_b):not(#_c){color:#4A4044 !important}
+html body section.sec#astro-maps .vh-hub .vh-tab:not(#_a):not(#_b):not(#_c){border-radius:10px !important;background:#fff !important;color:#222 !important;border:1px solid rgba(0,0,0,.12) !important}
+html body section.sec#astro-maps .vh-hub .vh-tab.on:not(#_a):not(#_b):not(#_c){background:#111 !important;border-color:#111 !important;color:#fff !important}
+html body section.sec#astro-maps .vh-hub .vh-gh:not(#_a):not(#_b):not(#_c){color:#111 !important}
+}
+
+/* معاينة 12:30: كل خريطة داخل كارت أبيض واحد (الصورة والاسم والشرح) بهامش جانبي صغير ومسافة مريحة بين الكروت */
+@media(max-width:699px){
+html body #astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:#FFFFFF !important;border:1px solid rgba(183,138,82,.16) !important;border-radius:18px !important;box-shadow:0 4px 14px rgba(74,18,36,.08) !important;padding:8px !important;gap:10px;margin:0 4px}
+html body #astro-maps .vh-cg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){gap:14px !important}
+html body #astro-maps .vh-cg>.vh-tile.vh-ph:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f)>.vh-ph-img{flex-basis:46%;max-width:46%;border-radius:12px !important;box-shadow:none !important}
+html body #astro-maps .vh-ph .vh-ph-cta:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){top:15px;inset-inline-start:16px}
+}
+
+/* Vedic hub only: near-white warm cream, neutral glass sheen, no blue or lilac cast. */
+@media(max-width:699px){
+html body section.sec#astro-maps.eam-view-result:has(.vh-hub):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background-image:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.45) 38%,rgba(255,255,255,0) 52%,rgba(255,255,255,.28) 72%,rgba(255,255,255,0) 90%),url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23C9A46A' stroke-width='1' stroke-linecap='round' opacity='.16'%3E%3Cpath d='M40 30l2.2 5.2 5.2 2.2-5.2 2.2L40 45l-2.2-5.4-5.2-2.2 5.2-2.2z'/%3E%3Ccircle cx='118' cy='104' r='5'/%3E%3Cpath d='M118 92v-4M118 120v-4M106 104h-4M134 104h-4'/%3E%3C/svg%3E") !important;background-color:#FFFCF5 !important}
+}
+
+/* Private proposal: five meaningful filters, two readable rows without swiping. */
+@media(max-width:699px){
+html body section.sec#astro-maps .vh-hub .vh-tabs:not(#_a):not(#_b):not(#_c){display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px !important;overflow:visible !important;padding:4px 2px 8px !important}
+html body section.sec#astro-maps .vh-hub .vh-tab:not(#_a):not(#_b):not(#_c){grid-column:span 2;min-width:0;padding:7px 4px !important;font-size:.76rem !important;white-space:nowrap}
+html body section.sec#astro-maps .vh-hub .vh-tab:nth-child(n+4):not(#_a):not(#_b):not(#_c){grid-column:span 3}
+#astro-maps .vh-secs[data-vhtab="basic"] .vh-sec:not([data-vhs="basic"]),
+#astro-maps .vh-secs[data-vhtab="life"] .vh-sec:not([data-vhs="life"]),
+#astro-maps .vh-secs[data-vhtab="advanced"] .vh-sec:not([data-vhs="advanced"]){display:none}
+}

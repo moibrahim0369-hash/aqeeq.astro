@@ -1,0 +1,145 @@
+/* صقل الهيدر العلوي + قسم «محتوى مميز» في الرئيسية. بصري فقط. */
+
+/* ---------- الهيدر: أنحف، زجاجي، متناسق مع البانر ---------- */
+html body header.top.aqh-header{
+  padding:6px clamp(14px,3vw,40px)!important;
+  background:linear-gradient(180deg,rgba(252,249,243,.94),rgba(248,242,233,.86))!important;
+  border-bottom:1px solid rgba(183,138,82,.34)!important;
+  box-shadow:0 8px 28px rgba(74,26,43,.06)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+html body header.top.aqh-header.is-scrolled{background:linear-gradient(180deg,rgba(252,249,243,.97),rgba(248,242,233,.92))!important}
+html body .aqh-header .aqh-header-in{min-height:54px!important}
+html body .aqh-header .aqh-emblem{width:38px!important;height:38px!important}
+html body .aqh-header .aqh-brand-text b{font-size:clamp(1.12rem,1.7vw,1.45rem)!important}
+html body .aqh-header .aqh-brand-text small{font-size:.7rem!important}
+@media (max-width:640px){
+  html body header.top.aqh-header{padding:3px 0!important}
+  html body .aqh-header .aqh-header-in{min-height:46px!important}
+  html body .aqh-header .aqh-emblem{width:30px!important;height:30px!important}
+  html body .aqh-header .aqh-brand-text b{font-size:1rem!important}
+  html body .aqh-header .aqh-join{height:32px!important}
+  html body .aqh-header .aqh-burger{width:34px;height:34px}
+}
+
+/* ---------- محتوى مميز: خلفية عاجية بدل العنابي، عنوان بزخرفة، بطاقات مرفوعة ---------- */
+html body #home.aqh .aqh-band.aqh-band-arts{
+  background:radial-gradient(540px 260px at 10% 0,rgba(183,138,82,.16),transparent 70%),radial-gradient(560px 280px at 94% 8%,rgba(112,38,63,.08),transparent 70%),linear-gradient(180deg,#F7F2EA,#F1E8DA)!important;
+  padding:clamp(26px,4vw,50px) 0 clamp(40px,6vw,76px)!important;margin:0!important}
+html body #home.aqh .aqh-band-arts .aqh-articles-head{position:relative;justify-content:center;margin-bottom:clamp(18px,2.6vw,30px)}
+html body #home.aqh .aqh-band-arts .aqh-articles-head h2{display:flex;align-items:center;gap:16px;width:min(100%,520px);justify-content:center;color:#70263F!important;font-family:'Amiri',serif!important;font-weight:700!important;font-size:clamp(1.6rem,3vw,2.2rem)!important;white-space:nowrap}
+html body #home.aqh .aqh-band-arts .aqh-articles-head h2::before,html body #home.aqh .aqh-band-arts .aqh-articles-head h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#B78A52)}
+html body #home.aqh .aqh-band-arts .aqh-articles-head h2::after{transform:scaleX(-1)}
+html body #home.aqh .aqh-band-arts .aqh-all{color:#70263F!important;font-weight:600;border:1px solid rgba(183,138,82,.55);background:#FFFDFA;padding:7px 16px;border-radius:999px;transition:background .2s,color .2s}
+html body #home.aqh .aqh-band-arts .aqh-all:hover{background:#70263F;color:#fff!important}
+@media (min-width:1024px){html body #home.aqh .aqh-band-arts .aqh-all{position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%)}}
+@media (max-width:1023px){html body #home.aqh .aqh-band-arts .aqh-articles-head{flex-direction:column;gap:10px}}
+
+html body #home.aqh .aqh-band-arts .aqh-article{background:#FFFDFA!important;border:1px solid rgba(183,138,82,.38)!important;border-radius:22px!important;box-shadow:0 14px 34px rgba(74,26,43,.10)!important;padding:10px 10px 64px!important;transition:transform .25s ease,box-shadow .25s ease}
+html body #home.aqh .aqh-band-arts .aqh-article:hover{transform:translateY(-5px);box-shadow:0 24px 46px rgba(74,26,43,.17)!important}
+html body #home.aqh .aqh-band-arts .aqh-article img{border-radius:16px!important;aspect-ratio:16/10;object-fit:cover;width:100%}
+html body #home.aqh .aqh-band-arts .aqh-article time{color:#8a6a3a;font-size:.78rem}
+html body #home.aqh .aqh-band-arts .aqh-article h3{font-family:'Amiri',serif;font-size:1.22rem;line-height:1.7}
+html body #home.aqh .aqh-band-arts .aqh-article h3 a{color:#35252B!important}
+html body #home.aqh .aqh-band-arts .aqh-article p{display:none}
+html body #home.aqh .aqh-band-arts .aqh-article .aqh-go{background:#FFFDFA;color:#70263F;border:1px solid rgba(183,138,82,.7);position:absolute;bottom:14px;inset-inline-start:14px}
+html body #home.aqh .aqh-band-arts .aqh-article:hover .aqh-go{background:#70263F;color:#fff;border-color:#70263F}
+html body #home.aqh .aqh-band-arts .aqh-car-btn{background:#FFFDFA;color:#70263F;border:1px solid rgba(183,138,82,.6);box-shadow:0 8px 20px rgba(74,26,43,.16)}
+@media (min-width:900px){html body #home.aqh .aqh-band-arts .aqh-article,html body #home.aqh .aqh-band-arts .aqh-article-skel{flex:0 0 calc((100% - 44px)/3)!important}}
+@media (max-width:640px){html body #home.aqh .aqh-band-arts .aqh-article,html body #home.aqh .aqh-band-arts .aqh-article-skel{flex:0 0 80%!important}}
+
+/* الشريط الداكن التالي (طاقة اليوم) يرتفع كحافة منحنية فوق القسم العاجي بدل قطع حاد */
+html body #home.aqh #aqh-band{border-radius:34px 34px 0 0;position:relative;box-shadow:0 -14px 34px rgba(74,26,43,.12)}
+@media (prefers-reduced-motion:reduce){html body #home.aqh .aqh-band-arts .aqh-article{transition:none}}
+/* المسار يقصّ الظل: نمنحه مساحة ليظهر ظل البطاقات كاملًا */
+html body #home.aqh .aqh-band-arts .aqh-track{padding:8px 4px 30px!important;margin-bottom:-16px}
+
+/* ---------- الخريطة + طاقة اليوم: شريط عاجي بعرض الشاشة، أصغر ومتناسق ---------- */
+html body #home.aqh #aqh-band.aqh-band{
+  background:radial-gradient(520px 260px at 90% 0,rgba(183,138,82,.14),transparent 70%),linear-gradient(180deg,#F1E8DA,#F7F2EA)!important;
+  border-radius:0!important;box-shadow:none!important;
+  padding:clamp(20px,3vw,40px) 0 clamp(36px,5vw,64px)!important}
+html body #home.aqh .aqh-skyb{
+  grid-template-columns:minmax(240px,.6fr) minmax(0,1.4fr)!important;
+  background:linear-gradient(135deg,#FFFDFA,#F6EEE0)!important;
+  border:1px solid rgba(183,138,82,.4)!important;border-radius:22px!important;
+  box-shadow:0 14px 34px rgba(74,26,43,.10)!important}
+html body #home.aqh .aqh-skyb-wheel{padding:clamp(10px,1.4vw,18px)}
+html body #home.aqh .aqh-skyb-wheel .aqh-wheel-box{width:min(100%,300px)!important;max-width:300px!important}
+html body #home.aqh .aqh-skyb #aqh-energy .dbn-stage{min-height:clamp(220px,18vw,260px)}
+@media (max-width:760px){
+  html body #home.aqh .aqh-skyb{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;border-radius:16px!important}
+  html body #home.aqh .aqh-skyb-wheel .aqh-wheel-box{width:100%!important;max-width:100%!important}
+}
+
+/* ---------- الدعوة الختامية: عاجية بدل العنابي ---------- */
+html body #home.aqh #aqh-cta.aqh-final{
+  background:radial-gradient(520px 240px at 12% 100%,rgba(183,138,82,.14),transparent 70%),linear-gradient(180deg,#F7F2EA,#F3EADC)!important;
+  border-top:1px solid rgba(183,138,82,.3);padding:clamp(28px,5vw,54px) 0 clamp(44px,6vw,76px)!important;overflow:hidden}
+html body #home.aqh #aqh-cta.aqh-final::before,html body #home.aqh #aqh-cta.aqh-final::after{display:none!important}
+html body #home.aqh #aqh-cta .aqh-cta-in{text-align:center;display:grid;justify-items:center;gap:10px}
+html body #home.aqh #aqh-cta .aqh-cta-ic{width:44px;height:44px;color:#B78A52}
+html body #home.aqh #aqh-cta h2{color:#70263F!important;font-family:'Amiri',serif!important;font-size:clamp(1.6rem,3.4vw,2.3rem)!important;margin:0}
+html body #home.aqh #aqh-cta p{color:#4a3b41!important;max-width:560px;margin:0}
+html body #home.aqh #aqh-cta .aqh-cta-btn{background:linear-gradient(135deg,#8a3d56,#70263F)!important;color:#fff!important;border:1px solid rgba(228,196,134,.7)!important;box-shadow:0 10px 22px rgba(112,38,63,.22)}
+html body #home.aqh .aqh-skyb-wheel .aq-celestial-wheel-frame{width:min(70vw,262px)!important;height:min(70vw,262px)!important;padding:10px}
+html body #home.aqh .aqh-skyb-wheel .aqh-wheel-box{width:min(100%,262px)!important;max-width:262px!important}
+@media (max-width:760px){html body #home.aqh .aqh-skyb-wheel .aq-celestial-wheel-frame{width:min(38vw,150px)!important;height:min(38vw,150px)!important;padding:5px}}
+/* زخارف الخلفية البنفسجية لا تناسب الصفحة العاجية */
+html body #home.aqh .amb-planet,html body #home.aqh::after{display:none!important}
+
+/* ---------- بانر الرئيسية: صورة عريضة فارغة، تمثال صغير من بعيد، ارتفاع أقل ---------- */
+html body #home.aqh .aqh-hero{--hh:380px;--hpt:62px}
+html body #home.aqh .aqh-hero .hw-statue{height:var(--hh)!important;object-fit:cover;object-position:12% 50%;filter:none!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 84%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 84%,transparent 100%)!important}
+html body #home.aqh .aqh-hero::before{background:rgba(251,246,236,.10)!important}
+html body #home.aqh .aqh-hero .aqh-rock{display:none!important}
+html body #home.aqh .aqh-hero .aqh-hero-copy{max-width:640px}
+html body #home.aqh .aqh-hero .aqh-title{font-size:clamp(2.1rem,3.2vw,3rem)!important;padding-bottom:16px}
+html body #home.aqh .aqh-hero .aqh-lead{font-size:clamp(.95rem,1.1vw,1.05rem)!important;line-height:1.8!important;margin-bottom:4px!important}
+html body #home.aqh .aqh-hero .aqh-values{display:none!important}
+html body #home.aqh .aqh-hero .aqh-fuse{margin-top:30px!important}
+@media (min-width:761px) and (max-width:1024px){html body #home.aqh .aqh-hero{--hh:380px;--hpt:48px}}
+@media (min-width:1025px){html body #home.aqh .aqh-hero{--hh:390px;--hpt:58px}}
+@media (max-width:760px){
+  html body #home.aqh .aqh-hero{--hh:230px;--hpt:196px}
+  html body #home.aqh .aqh-hero .hw-statue{object-position:20% 50%!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%)!important}
+  html body #home.aqh .aqh-hero .aqh-title{font-size:clamp(1.9rem,8vw,2.4rem)!important}
+  html body #home.aqh .aqh-hero .aqh-lead{font-size:.98rem!important}
+}
+
+/* زر «استثمر في ذاتك» الذهبي + الجملة */
+html body #home.aqh .aqh-cta-row{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px}
+html body #home.aqh .aqh-hero .aqh-cta-gold{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px!important;border-radius:999px;font-weight:700;text-decoration:none;
+  color:#3a1726!important;background:linear-gradient(135deg,#EBCF98,#C9A062 55%,#B78A52)!important;border:1px solid rgba(255,248,230,.7)!important;
+  box-shadow:0 10px 24px rgba(183,138,82,.38),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .2s,box-shadow .2s}
+html body #home.aqh .aqh-hero .aqh-cta-gold:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(183,138,82,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+html body #home.aqh .aqh-hero .aqh-cta-gold svg{width:20px;height:20px;flex:none}
+html body #home.aqh .aqh-invest-line{margin:8px 0 0!important;font-family:'Amiri',serif;font-size:clamp(1rem,1.3vw,1.18rem);color:#7a5a22;font-weight:700;text-align:center}
+html body #home.aqh .aqh-invest-line::before,html body #home.aqh .aqh-invest-line::after{content:"";display:inline-block;width:28px;height:1px;background:linear-gradient(90deg,transparent,#B78A52);vertical-align:middle;margin:0 10px}
+
+/* القائمة العلوية: رابط ذهبي بأيقونة + أيقونة على الموبايل */
+html body .aqh-nav>a.aqh-nav-invest{display:inline-flex;align-items:center;gap:7px;color:#7a5a22!important;font-weight:700}
+html body .aqh-nav>a.aqh-nav-invest svg{width:17px;height:17px;color:#B78A52}
+html body .aqh-nav>a.aqh-nav-invest:hover{color:#70263F!important}
+html body .aqh-header .aqh-invest-ico{display:none;width:34px;height:34px;border-radius:50%;place-items:center;border:1px solid rgba(183,138,82,.75);color:#9a6f2f;background:linear-gradient(135deg,#FFF6E0,#F1DDB0)}
+html body .aqh-header .aqh-invest-ico svg{width:18px;height:18px}
+@media (max-width:1100px){html body .aqh-header .aqh-invest-ico{display:grid}html body .aqh-nav>a.aqh-nav-invest{display:none}}
+
+/* ===== فوتر ثابت في نهاية الصفحة (sticky-footer) + مساحة أمان للشريط السفلي ===== */
+html body{min-height:100vh;display:flex;flex-direction:column;margin:0}
+html body>main,html body>.main-content,html body>.container,html body>.page-wrapper{flex:1 0 auto;width:100%}
+html body>footer.foot,html body>footer,html body>.site-footer{flex-shrink:0;width:100%;position:static!important;background:#fdfbf7;border-top:1px solid #e2d9cc;margin-top:3rem;text-align:center}
+@media (max-width:768px){html body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}}
+
+/* ===== الموبايل: أزرار الهيرو أنحف ومسافات أقل ليظهر أعلى كروت الأدوات في الشاشة الأولى ===== */
+@media (max-width:768px){
+  html body #home.aqh .aqh-hero{--hh:206px;--hpt:170px}
+  html body #home.aqh .aqh-hero .aqh-hero-copy{gap:6px!important}
+  html body #home.aqh .aqh-hero .aqh-lead{font-size:.92rem!important;line-height:1.65!important;margin:0 0 2px!important}
+  html body #home.aqh .aqh-hero .aqh-cta-row{gap:6px!important;margin-top:4px!important}
+  html body #home.aqh .aqh-hero .aqh-cta,html body #home.aqh .aqh-hero .aqh-cta-gold{height:36px!important;min-height:0!important;padding:0 16px!important;font-size:.92rem!important;gap:8px!important}
+  html body #home.aqh .aqh-hero .aqh-cta svg,html body #home.aqh .aqh-hero .aqh-cta-gold svg{width:16px!important;height:16px!important}
+  html body #home.aqh .aqh-invest-line{margin:2px 0 0!important;font-size:.9rem!important;line-height:1.4}
+  html body #home.aqh .aqh-hero{padding-bottom:0!important;margin-bottom:0!important}
+}

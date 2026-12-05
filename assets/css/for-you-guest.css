@@ -1,0 +1,64 @@
+/* صفحة «لك · نافذتك اليومية» — طبقة عرض الزائر (غير المسجّل) فقط.
+   النطاق: section#for-you#for-you#for-you:not(.yp-on) — أي أن صفحة «أنت» بعد الدخول (.yp-on) لا تتأثر بأي قاعدة هنا.
+   اللغة البصرية: كريمي + ذهبي، بنفس عائلة مصفوفة القدر والخريطة. */
+
+/* 1) شريط «العودة للرئيسية / رجوع» وأزرار التنقّل تتشال من الصفحة */
+html body section#for-you#for-you#for-you:not(.yp-on) .aq-section-topbar{display:none!important;position:static!important;height:0!important;margin:0!important;padding:0!important;border:0!important;backdrop-filter:none!important}
+
+/* 2) الخلفية الكريمي/الذهبي للصفحة بقت في assets/js/for-you-guest.js (inline، لأن قواعد الموقع بتغلب أي ستايلشيت) */
+/* فاصل ذهبي رفيع تحت العنوان */
+html body section#for-you#for-you#for-you:not(.yp-on) .center{position:relative;z-index:1}
+html body section#for-you#for-you#for-you:not(.yp-on) .center h2{position:relative;padding-bottom:14px!important}
+html body section#for-you#for-you#for-you:not(.yp-on) .center h2::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:74px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(197,160,89,0),#C5A059,rgba(197,160,89,0))}
+html body section#for-you#for-you#for-you:not(.yp-on)>.wrap{position:relative;z-index:1;max-width:1000px;margin-inline:auto;padding:18px 18px 0}
+
+/* 3) العنوان */
+html body section#for-you#for-you#for-you:not(.yp-on) .center{max-width:720px;margin:0 auto}
+html body section#for-you#for-you#for-you:not(.yp-on) .center .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(197,160,89,.10);border:1px solid rgba(197,160,89,.30);color:#8A6A2F!important;font:700 .74rem/1.3 'IBM Plex Sans Arabic','Cairo',sans-serif!important;letter-spacing:.01em}
+html body section#for-you#for-you#for-you:not(.yp-on) .center h2{color:#202024!important;font-family:'AqCairo','Cairo','IBM Plex Sans Arabic',sans-serif!important;font-weight:700!important;font-size:clamp(1.55rem,4.2vw,2.05rem)!important;line-height:1.4!important;margin:14px 0 6px!important;padding:0!important}
+/* الشرح الطويل بيتشال للزائر — الشرح بقى جوه الكارت، أقصر وأوضح */
+html body section#for-you#for-you#for-you:not(.yp-on) .center .intro{display:none!important}
+
+/* 4) جسم الصفحة */
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body{max-width:880px;margin:0 auto;display:block}
+
+/* 5) كارت الزائر: تسجيل الدخول عشان تفتح نافذته اليومية */
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome{position:relative;max-width:720px;margin:22px auto 40px;padding:44px 26px 36px;border-radius:26px!important;border:1px solid rgba(197,160,89,.42)!important;background:linear-gradient(165deg,rgba(255,255,255,.97) 0%,rgba(252,247,238,.94) 100%)!important;box-shadow:0 20px 48px rgba(74,21,33,.09),inset 0 1px 0 #fff!important;overflow:hidden;text-align:center}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome::before{content:"";position:absolute;inset:11px;border:1px solid rgba(197,160,89,.16);border-radius:19px;pointer-events:none}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome::after{content:"";position:absolute;top:-140px;left:50%;width:380px;height:280px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(197,160,89,.15),rgba(197,160,89,0));pointer-events:none}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome .fy-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFDF8,#F3EBDD 72%);border:1px solid rgba(197,160,89,.55);color:#B08A46;font-size:1.85rem;line-height:1;box-shadow:0 10px 22px rgba(197,160,89,.18),0 0 0 7px rgba(197,160,89,.07)}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome h3{position:relative;color:#202024!important;font-family:'AqCairo','Cairo','IBM Plex Sans Arabic',sans-serif!important;font-weight:700!important;font-size:1.42rem!important;line-height:1.55!important;margin:18px 0 10px!important}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome p{position:relative;color:#4A3A34!important;font-size:.97rem!important;line-height:2!important;max-width:46ch;margin:0 auto!important}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px;position:relative}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:14px!important;font-family:'IBM Plex Sans Arabic','Cairo',sans-serif!important;font-weight:700!important;font-size:.96rem!important;text-decoration:none;transition:transform .18s,box-shadow .18s}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions .btn:first-child{position:relative;overflow:hidden;background:linear-gradient(115deg,#E5D5AE 0%,#F5E9CE 45%,#D9C799 100%)!important;color:#3E3C32!important;border:1px solid #D7C69E!important;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(163,139,82,.18)!important}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions .btn:first-child::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-60%;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));transform:skewX(-16deg);animation:fy3-shine 4.6s ease-in-out infinite;pointer-events:none}
+@keyframes fy3-shine{0%,58%{inset-inline-start:-60%}100%{inset-inline-start:135%}}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions .btn.ghost{background:rgba(255,255,255,.85)!important;color:#4A3A34!important;border:1px solid rgba(197,160,89,.45)!important;box-shadow:0 4px 12px rgba(74,21,33,.05)!important}
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions .btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(163,139,82,.22)!important}
+/* سطر صغير تحت الزر */
+html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-guest-note{display:block;position:relative;margin-top:16px;color:#8B7B6E!important;font-size:.8rem!important;line-height:1.9}
+
+/* 6) الديسكتوب: الميدالية على الشمال والنص على اليمين */
+@media(min-width:760px){
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome{display:grid;grid-template-columns:104px 1fr;grid-template-areas:"ic h3" "ic p" "ic act" "ic note";column-gap:30px;row-gap:6px;text-align:start;max-width:640px;padding:38px 36px 34px}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome .fy-ic{grid-area:ic;align-self:start;margin-top:6px;justify-self:center;box-shadow:0 10px 22px rgba(197,160,89,.18),0 0 0 8px rgba(197,160,89,.06)}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome h3{grid-area:h3;margin:2px 0 8px!important}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome p{grid-area:p;max-width:none;margin:0!important}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions{grid-area:act;justify-content:flex-start;margin-top:20px}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-guest-note{grid-area:note;margin-top:12px}
+}
+
+/* 7) الموبايل */
+@media(max-width:520px){
+  html body section#for-you#for-you#for-you:not(.yp-on)>.wrap{padding:12px 14px 0}
+  html body section#for-you#for-you#for-you:not(.yp-on) .center h2{font-size:1.45rem!important}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome{margin:16px auto 30px;padding:38px 20px 30px;border-radius:24px!important}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome .fy-ic{width:62px;height:62px;font-size:1.65rem}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-welcome h3{font-size:1.28rem!important}
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions .btn{flex:1 1 100%;min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+  html body section#for-you#for-you#for-you:not(.yp-on) #fy-body .fy-actions .btn:first-child::after{animation:none;display:none}
+}

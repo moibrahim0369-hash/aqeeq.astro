@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>معاينة · بوابة الدخول</title>
+<link rel="stylesheet" href="../bonds.css">
+<style>
+.g-wrap{min-height:calc(100vh - 150px);display:flex;flex-direction:column;justify-content:center;padding:0 18px 40px;text-align:center}
+.g-wrap h2{font:700 1.5rem Amiri,serif;color:#3a2a22;margin:0 0 22px}
+.g-card{border-radius:30px;padding:12px;background:rgba(255,255,255,.55);border:1px solid rgba(200,150,58,.35);box-shadow:0 14px 34px rgba(150,110,50,.15);backdrop-filter:blur(14px)}
+.g-in{border-radius:22px;padding:26px 18px 18px;border:1px solid rgba(200,150,58,.22);background:rgba(255,252,246,.7)}
+.g-moon{width:62px;height:62px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:#f6ecd7;border:1px solid rgba(200,150,58,.4);color:#c8963a;font-size:26px}
+.g-in h3{margin:0 0 10px;font:800 1.2rem Cairo;color:#2b1f1a}
+.g-in p{margin:0 0 20px;color:#6d5d52;line-height:2;font-size:.95rem}
+.g-btn{display:block;width:100%;padding:15px;border-radius:999px;border:1px solid rgba(200,150,58,.6);background:linear-gradient(135deg,#ead7a6,#cfae6a);color:#3a2a22;font:800 1rem Cairo;box-shadow:0 8px 18px rgba(170,130,60,.28);cursor:pointer}
+.form{margin:0 16px 14px;padding:14px;border-radius:22px}
+.form .row{display:flex;gap:10px;margin-bottom:10px}
+.form label{display:block;flex:1;text-align:right;font:700 .78rem Cairo;color:#8a7366}
+.form input,.form select{width:100%;margin-top:4px;padding:11px 12px;border-radius:14px;border:1px solid rgba(200,150,58,.4);background:rgba(255,255,255,.8);font:600 .92rem Cairo;color:#3a2a22}
+.tag{display:inline-block;margin:0 18px 8px;padding:3px 10px;border-radius:99px;background:rgba(200,150,58,.15);font:700 .72rem Cairo;color:#8a6a2a}
+.pre{display:none}.pre.on{display:block}
+</style></head><body><div id="app">
+<div class="pre" id="day">
+ <div class="top"><span class="ic">☰</span><span class="ic" style="font-weight:800">AQ</span></div>
+ <div class="g-wrap"><h2>يومك</h2><div class="g-card"><div class="g-in"><div class="g-moon">☽</div><h3>سجّل دخول عشان تشوف يومك</h3><p>صفحة تُكتب لك وحدك كل يوم من خريطة ميلادك: رسالة اليوم، وتذكير بطبيعتك، وأهم ما تمر به الآن.</p><button class="g-btn">تسجيل الدخول</button></div></div></div></div>
+<div class="pre" id="cmp-out">
+ <div class="top"><span class="ic">☰</span><span class="ic" style="font-weight:800">AQ</span></div>
+ <div class="g-wrap"><h2>التوافق</h2><div class="g-card"><div class="g-in"><div class="g-moon">♡</div><h3>سجّل دخول عشان تشوف توافقك</h3><p>بياناتك بتتعبّى تلقائيًا من حسابك، وتكتب بس بيانات الطرف التاني.</p><button class="g-btn">تسجيل الدخول</button></div></div></div></div>
+<div class="pre" id="cmp-in">
+ <div class="top"><span class="ic">☰</span><span class="ic" style="font-weight:800">م</span></div>
+ <h1>التوافق</h1><p class="sub">اكتشف ما بينك وبين من تحب</p>
+ <div class="pick glass"><button class="who"><span class="av">م</span>أنت<small>بياناتك محفوظة</small></button><span class="link">♡</span><button class="who"><span class="av">+</span>الطرف الآخر<small>اكتب بياناته</small></button></div>
+ <div class="sect">بيانات الطرف الآخر</div>
+ <div class="form glass"><div class="row"><label>الاسم<input placeholder="الاسم"></label></div><div class="row"><label>تاريخ الميلاد<input type="date" value="1998-05-14"></label><label>وقت الميلاد<input type="time" value="14:30"></label></div><div class="row"><label>مكان الميلاد<input placeholder="المدينة"></label></div></div>
+ <div class="sect">نوع العلاقة</div><div class="modes" id="modes"></div>
+ <button class="cta">اعرض الرابط</button>
+</div>
+</div>
+<script>
+var ic=[['romantic','عاطفة وشراكة'],['family','أسرة وأخوة'],['business','عمل وشغل']];
+document.getElementById('modes').innerHTML=ic.map(function(m,i){return '<button class="mode'+(i?'':' on')+'">'+m[1]+'</button>'}).join('');
+var s=(location.search.match(/s=([\w-]+)/)||[])[1]||'cmp-in';document.getElementById(s).className='pre on';
+</script></body></html>

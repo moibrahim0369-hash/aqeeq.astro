@@ -1,0 +1,130 @@
+/* ==========================================================================
+   AQEEQ ASTRO — IVORY CELESTIAL EDITORIAL LUXURY
+   Primary Palette:
+     Warm Ivory:      #FAF7F0
+     Soft Cream:      #F4EFE5
+     Champagne Gold:  #C6A56B
+     Muted Gold:      #B89960
+     Deep Burgundy:   #782F3B
+     Dusty Rose:      #D9B7B0
+     Warm Sand:       #E7D7C2
+     Soft Taupe:      #A99A89
+     Ink Brown:       #38312D
+     Muted Text:      #81766D
+     Pale Sky Blue:   #DCEAF0
+   ========================================================================== */
+
+:root {
+  /* Core Ivory Celestial Editorial Palette */
+  --ivory: #FAF7F0;
+  --cream: #F4EFE5;
+  --champagne: #C6A56B;
+  --muted-gold: #B89960;
+  --burgundy: #782F3B;
+  --dusty-rose: #D9B7B0;
+  --warm-sand: #E7D7C2;
+  --soft-taupe: #A99A89;
+  --ink-brown: #38312D;
+  --muted-text: #81766D;
+  --sky-blue: #DCEAF0;
+
+  /* Semantic Aliases */
+  --bg: #FAF7F0;
+  --surface: #FFFFFF;
+  --surface-cream: #F4EFE5;
+  --ink: #38312D;
+  --ink-faint: #81766D;
+  --accent: #C6A56B;
+  --accent-burgundy: #782F3B;
+  --soft-gold: #F4EFE5;
+  --glass: rgba(250, 247, 240, 0.9);
+  --border: rgba(56, 49, 45, 0.11);
+  --border-gold: rgba(198, 165, 107, 0.38);
+
+  /* Typography */
+  --serif: 'Amiri', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'IBM Plex Sans Arabic', 'Alexandria', -apple-system, BlinkMacSystemFont, sans-serif;
+  --en-serif: 'Cormorant Garamond', 'Amiri', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  /* Legacy Variable Bridge (ensures all modules inherit light ivory editorial colors) */
+  --night: #FAF7F0;
+  --canvas: #FAF7F0;
+  --deep: #FFFFFF;
+  --deep-card: #FFFFFF;
+  --deep-hover: #F4EFE5;
+  --gold: #C6A56B;
+  --gold-hi: #782F3B;
+  --gold-dim: #B89960;
+  --gold-bg: rgba(198, 165, 107, 0.1);
+  --gold-border: rgba(198, 165, 107, 0.36);
+  --gold-glow: rgba(198, 165, 107, 0.14);
+  --moon: #38312D;
+  --text-primary: #38312D;
+  --text: #38312D;
+  --mist: #81766D;
+  --text-secondary: #81766D;
+  --mute: #A99A89;
+  --text-muted: #81766D;
+  --line: rgba(56, 49, 45, 0.11);
+  --panel: #FFFFFF;
+  --success: #3E6B52;
+  --error: #9E333E;
+
+  --display: var(--serif);
+  --body: var(--sans);
+  --ui: var(--sans);
+  --num: var(--mono);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--ivory);
+  color: var(--ink-brown);
+  font-family: var(--sans);
+  direction: rtl;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--ink-brown);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.75;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body::before {
+  display: none !important;
+}
+
+#aqeq-stars,
+#sky-layer,
+#mw,
+#sky-bg,
+.sun {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+h1, h2, h3, h4,
+.hero h1, .brand .bn,
+.sec-head h2, .res-head h3, .aqm-header h2 {
+  font-family: var(--serif) !important;
+  color: var(--ink-brown);
+}
+
+p, span, label, input, button, select, textarea {
+  font-family: var(--sans);
+}

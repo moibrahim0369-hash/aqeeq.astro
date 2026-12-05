@@ -1,0 +1,12 @@
+/* Home: swap the 3 system cards with 3 compatibility cards (preview) */
+#home.aqh .aqh-cardswap{position:relative;overflow:hidden}
+#home.aqh .aqh-cardswap-track{display:flex;align-items:stretch;transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform;touch-action:pan-y}
+#home.aqh .aqh-cardswap-track>.aqh-systems{flex:0 0 100%;min-width:0}
+#home.aqh .aqh-cardswap-dots{display:flex;justify-content:center;align-items:center;gap:7px;padding:0 0 10px;margin-top:-6px}
+#home.aqh .aqh-cardswap-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:rgba(106,32,56,.22);cursor:pointer;transition:transform .25s ease,background .25s ease}
+#home.aqh .aqh-cardswap-dots button.on{background:#B99A5B;transform:scale(1.4)}
+@media (prefers-reduced-motion:reduce){#home.aqh .aqh-cardswap-track{transition:none}}
+/* Swipe reliability: the inner card rows were horizontally scrollable (overflow-x:auto),
+   so the browser stole the horizontal gesture and cancelled the pointer (no pointerup). */
+#home.aqh .aqh-cardswap-track>.aqh-systems{overflow:clip!important;overflow-x:clip!important;touch-action:pan-y}
+#home.aqh .aqh-cardswap-track a{-webkit-user-drag:none;user-select:none}

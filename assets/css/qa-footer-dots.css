@@ -1,0 +1,5 @@
+/* QA fix 3 — home footer: wrapped link rows no longer start with a stray separator dot */
+@media(max-width:640px){
+html body nav#aq-sitemap .g{column-gap:14px!important;row-gap:8px!important}
+html body nav#aq-sitemap .g>i{display:none!important}
+}

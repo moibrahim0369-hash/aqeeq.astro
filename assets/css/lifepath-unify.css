@@ -1,0 +1,155 @@
+/* مسار الحياة: نفس هوية خرائط الشريكين والطفل (رأس البيانات + بطاقات الأقسام الزجاجية) — مظهر فقط */
+html.lpr-on body #lpresult>.chart-summary-card.lpr-head{position:relative;display:block;margin:0 0 14px!important;padding:16px 16px 12px!important;border-radius:22px!important;background:linear-gradient(160deg,#FFFDF8,#F7EEDC)!important;border:1px solid #E3CFA4!important;box-shadow:0 6px 18px rgba(94,34,52,.08)!important;text-align:center}
+html.lpr-on body #lpresult .lpr-head .lph-k{display:block;font-size:12px;color:#8A6A1E;margin:0 0 6px}
+html.lpr-on body #lpresult .lpr-head .lph-t{margin:0 0 10px!important;font-size:1.18rem!important;line-height:1.5;color:#6B1D2F!important;text-shadow:none!important}
+html.lpr-on body #lpresult .lpr-head .lph-m{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+html.lpr-on body #lpresult .lpr-head .lph-m span{padding:6px 12px;border-radius:999px;background:#FBF4E4;border:1px solid #E6D3A9;color:#5A4A3C;font-size:12.5px}
+html.lpr-on body #lpresult .lpr-head .lph-tools{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+html.lpr-on body #lpresult .lpr-head .lph-tools button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid #E3CFA4;background:#fff8ea;color:#6B1D2F;font:inherit;font-size:13px;cursor:pointer}
+html.lpr-on body #lpresult .lpr-head .lph-tools button.is-saved{background:#6B1D2F;color:#fff8ea;border-color:#6B1D2F}
+html.lpr-on body #lpresult .lpr-head .btn-edit-lp{display:none!important}
+
+/* بطاقات الأقسام بنفس شكل أكورديون الخرائط */
+html.lpr-on body #lpresult>.lpg{gap:12px}
+html.lpr-on body #lpresult .lpg .lpg-h{margin:8px 4px 0;font-size:.92rem;color:#8A6A1E}
+html.lpr-on body #lpresult .lpg .lpg-row{gap:14px;padding:14px 12px;border-radius:20px;background:linear-gradient(180deg,#FFFEFA,#FBF4E4);border:1px solid #E3CD9F;box-shadow:0 6px 18px rgba(150,110,50,.10)}
+html.lpr-on body #lpresult .lpg .lpg-ic{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(232,207,152,.35));border:1px solid rgba(197,160,89,.7);color:#7A2E48;box-shadow:0 4px 12px rgba(160,122,58,.18),inset 0 1px 0 #fff,inset 0 -6px 10px rgba(244,226,186,.4)}
+html.lpr-on body #lpresult .lpg .lpg-row.b3-ai-g .lpg-ic{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(120,180,130,.38));border-color:#7FA67D;color:#2F6B45}
+html.lpr-on body #lpresult .lpg .lpg-row.b3-ai-s .lpg-ic{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(210,110,100,.34));border-color:#C9786E;color:#9A2F2F}
+html.lpr-on body #lpresult .lpg .lpg-tx b{font-family:Amiri,Cairo,serif;font-size:1.05rem;color:#4A1521}
+html.lpr-on body #lpresult .lpg .lpg-tx small{font-size:13px;font-weight:500;color:#6B263D}
+html.lpr-on body #lpresult .lpg .lpg-go svg{display:none}
+html.lpr-on body #lpresult .lpg .lpg-go::after{content:"›";font-size:26px;font-weight:700;line-height:1;color:#C5A059}
+
+/* النافذة: خلفية الكتابة كريمي فاتح */
+.lps-sheet .aqm-sheet-panel{background:linear-gradient(180deg,#FFFDF7,#F8EFD9)!important}
+.lps-sheet .lps-detail,.lps-sheet .lps-read,.lps-sheet .lps-daily{background:transparent}
+@media(min-width:821px){.lps-sheet .aqm-sheet-panel{width:min(720px,100%);margin-inline:auto;bottom:4vh;border-radius:24px;border-bottom:1.3px solid rgba(210,174,108,.9)!important;max-height:88vh}}
+
+/* مجموعات القائمة */
+html body #lifepath .lpg .lpg-h{display:flex;align-items:baseline;gap:10px;margin:22px 4px 10px;font-family:'Amiri',serif;font-size:19px;color:#6b1f33}
+html body #lifepath .lpg .lpg-h small{font-family:inherit;font-size:13px;color:#8d7a6a;font-weight:400}
+html body #lifepath .lpg .lpg-h:first-child{margin-top:6px}
+/* مراحل العمر: قراءة واحدة بأكورديون */
+html body .lps-sheet .lps-stage{margin:0 0 10px;border:1px solid #E3CD9F;border-radius:18px;background:linear-gradient(180deg,#fffaf0,#f7ecd6);overflow:hidden}
+html body .lps-sheet .lps-stage>summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none}
+html body .lps-sheet .lps-stage>summary::-webkit-details-marker{display:none}
+html body .lps-sheet .lps-stage .lps-n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#6b1f33;color:#fff;font-weight:700}
+html body .lps-sheet .lps-stage[data-st=current] .lps-n{background:#b8893b}
+html body .lps-sheet .lps-stage .lps-tx{flex:1;min-width:0}
+html body .lps-sheet .lps-stage .lps-tx b{display:block;font-family:'Amiri',serif;font-size:17px;color:#3b2a2e;line-height:1.5}
+html body .lps-sheet .lps-stage .lps-tx small{display:block;font-size:12.5px;color:#8d7a6a;margin-top:2px}
+html body .lps-sheet .lps-stage .lpn-chev{transition:transform .2s;color:#8d7a6a}
+html body .lps-sheet .lps-stage[open] .lpn-chev{transform:rotate(-90deg)}
+html body .lps-sheet .lps-sbody{padding:4px 16px 16px;line-height:2;color:#3b2a2e}
+html body .lps-sheet .lps-sbody .lpj-panel,html body .lps-sheet .lps-sbody>*{max-width:100%}
+html body .lps-sheet .lps-sbody .part{display:inline-block;margin:14px 0 6px;padding:3px 12px;border-radius:99px;background:#6b1f33;color:#fff;font-size:13px}
+html body .lps-sheet .lps-sbody h4{font-family:'Amiri',serif;font-size:17px;color:#6b1f33;margin:16px 0 4px}
+
+/* ===== مسار الحياة على الديسكتوب: نفس نظام الموبايل (كارت معلومات ثم المجموعات) بعرض مناسب ===== */
+@media(min-width:821px){
+html.lpr-on body #lpresult>.lpj-top,
+html.lpr-on body #lpresult>p.note,
+html.lpr-on body #lpresult>.aqeq-name-readings{display:none!important}
+html.lpr-on body section#lifepath .lpx-wrap,
+html.lpr-on body #lpresult{max-width:1000px}
+html.lpr-on body section#lifepath>.wrap{padding-inline:28px!important}
+html.lpr-on body #lpresult .result-top-bar{display:none!important}
+html.lpr-on body #lpresult>.chart-summary-card.lpr-head{display:block!important;grid-template-columns:none!important;padding:22px 28px 18px!important;text-align:center}
+html.lpr-on body #lpresult>.lpg>.lpg-wide{grid-column:1/-1}
+html.lpr-on body #lpresult>.lpg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding:0}
+html.lpr-on body #lpresult>.lpg>.lpg-h{grid-column:1/-1;margin:14px 6px 2px;font-size:1.05rem}
+html.lpr-on body #lpresult>.lpg .lpg-row{padding:14px 16px;min-height:76px;transition:transform .18s,box-shadow .18s,border-color .18s}
+html.lpr-on body #lpresult>.lpg .lpg-row:hover{transform:translateY(-2px);border-color:#B8903F;box-shadow:0 1px 0 #fff inset,0 10px 20px rgba(74,18,36,.12)}
+html.lpr-on body #lpresult>.lpg .lpg-ic{width:48px;height:48px}
+html.lpr-on body #lpresult>.lpg .lpg-ic svg{width:25px;height:25px}
+html.lpr-on body #lpresult>.lpg .lpg-tx b{font-size:1.06rem}
+html.lpr-on body #lpresult>.lpg .lpg-tx small{font-size:.84rem}
+html body .lps-sheet .aqm-sheet-panel:not(#_a):not(#_b):not(#_c):not(#_d),html body .lpc-sheet .aqm-sheet-panel:not(#_a):not(#_b):not(#_c):not(#_d){left:0!important;right:0!important;transform:none!important;margin-inline:auto!important;width:min(760px,calc(100% - 32px))!important;max-width:760px!important;border-radius:24px!important;bottom:4vh!important}
+html body .lps-name .aqeq-reading-grid{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:8px}
+}
+
+/* ===== نتيجة مسار الحياة: خلفية أدفأ بملامح جبال خفيفة + شريط تلميح وشارات (نفس لغة المصفوفة) ===== */
+html.lpr-on body section.sec#lifepath:has(#lpresult:not([hidden])):not(#_a):not(#_b):not(#_c):not(#_d){
+  background-color:#F1E4CE!important;
+  background-image:radial-gradient(90% 40% at 100% 0%,rgba(181,96,60,.13),transparent 65%),radial-gradient(90% 45% at 0% 100%,rgba(138,51,80,.12),transparent 65%),radial-gradient(60% 30% at 50% 45%,rgba(255,250,238,.55),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' fill='none' stroke='%238A3350' stroke-width='1.2' stroke-linejoin='round' opacity='.14'%3E%3Cpath d='M0 240 70 150l40 50 80-120 70 110 50-60 90 130 60-80 70 80 70-90 70 100v40H0z'/%3E%3Cpath d='M0 250 120 190l60 40 100-70 90 80 110-60 120 70'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-size:auto,auto,auto,min(100%,720px) auto!important;background-position:0 0,0 0,0 0,center bottom!important;background-attachment:scroll,scroll,scroll,fixed!important}
+.lpg-hint{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0;padding:9px 13px;border-radius:12px;background:rgba(210,174,108,.2);color:#6A2038;font-size:.84rem;font-weight:700}
+.lpg-hint svg{flex:none;color:#B88F46}
+.lpg-chip{display:inline-block;justify-self:start;margin-top:4px;padding:2px 10px;border-radius:99px;font:700 .68rem 'Cairo',sans-serif;font-style:normal;border:1px solid #D2AE6C;background:#FBF4E4;color:#6A2038}
+.lpg-chip-g{background:#E6F0E4;border-color:#9DBB98;color:#2F5A33}
+.lpg-chip-s{background:#F7E4E4;border-color:#D4A0A0;color:#7A2A2A}
+html.lpr-on body #lpresult .lpg-row{border-width:1.5px;box-shadow:0 1px 0 #fff inset,0 8px 18px rgba(74,18,36,.10)}
+html.lpr-on body #lpresult .lpg-ic{background:linear-gradient(160deg,#FFFDF7,#F4E6C6)}
+
+/* ===== بانر مسار الحياة: عنابي غني بإطار ذهبي (بدل الأبيض والخط الأزرق) ===== */
+html.lpr-on body #lpresult>.chart-summary-card.lpr-head{background:radial-gradient(70% 90% at 100% 0%,rgba(200,161,90,.20),transparent 62%),linear-gradient(160deg,#6A2038,#4A1224 62%,#3A0E1C)!important;border:1.4px solid #C8A15A!important;box-shadow:0 14px 30px rgba(58,14,28,.30),0 1px 0 rgba(255,243,214,.15) inset!important;overflow:hidden}
+html.lpr-on body #lpresult>.chart-summary-card.lpr-head::before{content:none!important;display:none!important}
+html.lpr-on body #lpresult>.chart-summary-card.lpr-head::after{content:"";position:absolute;inset-inline-start:-46px;bottom:-52px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(224,197,138,.22);box-shadow:0 0 0 18px rgba(224,197,138,.05);pointer-events:none}
+html.lpr-on body #lpresult .lpr-head .lph-k{color:#E0C58A!important}
+html.lpr-on body #lpresult .lpr-head .lph-t{color:#FFF3D6!important}
+html.lpr-on body #lpresult .lpr-head .lph-m span{background:rgba(255,243,214,.10)!important;border-color:rgba(224,197,138,.45)!important;color:#F6E7C4!important}
+html.lpr-on body #lpresult .lpr-head .lph-tools button{background:rgba(255,243,214,.10)!important;border-color:rgba(224,197,138,.5)!important;color:#FFF3D6!important}
+html.lpr-on body #lpresult .lpr-head .lph-tools button svg{color:#E9CE8E!important;stroke:#E9CE8E!important}
+html.lpr-on body #lpresult .lpr-head .lph-tools button.is-saved{background:#E9CE8E!important;color:#4A1224!important;border-color:#E9CE8E!important}
+html.lpr-on body #lpresult .lpr-head .lph-tools button.is-saved svg{color:#4A1224!important;stroke:#4A1224!important}
+html.lpr-on body #lpresult>.gender-voice-note,html.lpr-on body #lpresult .gender-voice-note{display:none!important}
+
+/* ===== بانر مسار الحياة: رقم المسار كبير + زر نبذة عنك ===== */
+html.lpr-on body #lpresult .lpr-head .lph-k{margin:0 0 10px!important;font-size:.82rem!important;letter-spacing:.04em}
+html.lpr-on body #lpresult .lpr-head .lph-id{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px 0 14px}
+html.lpr-on body #lpresult .lpr-head .lph-n{flex:none;display:grid;place-items:center;width:86px;height:86px;border-radius:50%;font:700 2.7rem/1 'Cairo',sans-serif;color:#4A1224;background:radial-gradient(circle at 35% 28%,#FFF6DC,#EBCF8C 62%,#C8A15A);border:2px solid #F3DDA0;box-shadow:0 0 0 7px rgba(224,197,138,.14),0 10px 22px rgba(0,0,0,.30)}
+html.lpr-on body #lpresult .lpr-head .lph-cap{display:grid;gap:3px;text-align:start}
+html.lpr-on body #lpresult .lpr-head .lph-cap small{font-size:.82rem;color:#E0C58A;letter-spacing:.03em}
+html.lpr-on body #lpresult .lpr-head .lph-cap b{font:700 1.25rem/1.4 'Amiri',serif;color:#FFF3D6}
+html.lpr-on body #lpresult .lpr-head .lph-about{position:absolute;top:12px;inset-inline-start:12px;display:grid;justify-items:center;gap:3px;padding:7px 9px 6px;border-radius:14px;border:1px solid rgba(224,197,138,.55);background:rgba(255,243,214,.10);color:#FFF3D6;font:600 .66rem 'Cairo',sans-serif;cursor:pointer}
+html.lpr-on body #lpresult .lpr-head .lph-about svg{width:22px;height:22px;color:#E9CE8E;stroke:#E9CE8E}
+/* نافذة نبذة عنك */
+.lpa-hero{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 8px}
+.lpa-big{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font:700 2.6rem/1 'Cairo',sans-serif;color:#FFF3D6;background:linear-gradient(160deg,#8A3350,#4A1224);border:2px solid #C8A15A;box-shadow:0 0 0 6px rgba(200,161,90,.15)}
+.lpa-cap{display:grid;gap:3px}.lpa-cap small{font-size:.84rem;color:#8A6A1E}.lpa-cap b{font:700 1.15rem/1.4 'Amiri',serif;color:#4A1224}
+.lpa-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:6px}
+.lpa-meta span{padding:5px 12px;border-radius:99px;background:#FBF4E4;border:1px solid #E6D3A9;color:#5A4A3C;font-size:.82rem}
+.lpa-sec{margin-top:16px}.lpa-sec h4{margin:0 0 8px;font:700 1rem 'Amiri',serif;color:#6b2b3a;display:flex;align-items:center;gap:10px}
+.lpa-sec h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(200,161,90,.7),transparent)}
+.lpa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lpa-t{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:16px;border:1.3px solid #D2AE6C;background:linear-gradient(180deg,#FFFDF7,#F7EBCF);text-align:center}
+.lpa-t b{font:700 1.9rem/1.1 'Cairo',sans-serif;color:#7A2E48}.lpa-t span{font-weight:700;font-size:.86rem;color:#4A1224}.lpa-t small{font-size:.74rem;color:#7a6a70}
+@media(min-width:821px){.lpa-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ===== بصمة الاسم: ترتيب النص داخل الأكورديونات ===== */
+.lps-name .lpn-card{border-radius:16px;margin:0 0 9px;background:#FFFEFA;border:1.2px solid rgba(210,174,108,.75);box-shadow:0 2px 8px rgba(74,18,36,.05)}
+.lps-name .lpn-card[open]{border-color:#C8A15A;box-shadow:0 6px 16px rgba(74,18,36,.10)}
+.lps-name .lpn-card>summary{padding:12px 13px;min-height:54px}
+.lps-name .lpn-card[open]>summary{background:linear-gradient(180deg,#FBF1DA,#FFFEFA);border-bottom:1px solid rgba(210,174,108,.55)}
+.lps-name .lpn-b{padding:12px 14px 14px;font-size:.95rem;line-height:2}
+.lps-name .lpn-b .lpn-p{margin:0 0 11px}
+.lps-name .lpn-b .lpn-src{margin:0 0 12px;padding:7px 11px;border-radius:11px;background:rgba(210,174,108,.16);color:#7a5f50;font-size:.8rem;line-height:1.8}
+.lps-name .lpn-b .lpn-h{margin:16px 0 8px;padding:0 10px 0 0;border-inline-start:3px solid #C8A15A;font:700 1rem/1.7 'Amiri',serif;color:#6A2038}
+.lps-name .lpn-b .lpn-kv{margin:0 0 9px;padding:9px 12px;border-radius:13px;background:#FBF6EA;border:1px solid #EBDDB8;display:block}
+.lps-name .lpn-b .lpn-kv b{display:block;margin-bottom:1px;font:700 .86rem/1.7 'Cairo',sans-serif;color:#8A3350}
+.lps-name .lpn-b .lpn-kv span{display:block;font-size:.93rem;line-height:1.95;color:#3a2a22}
+.lps-name .lpn-b .lpn-kv.is-sh{background:#FAF0EE;border-color:#E6C4BE}.lps-name .lpn-b .lpn-kv.is-sh b{color:#8A2A2A}
+.lps-name .lpn-b .lpn-kv.is-key{background:#F2F6EC;border-color:#C9D9B8}.lps-name .lpn-b .lpn-kv.is-key b{color:#3C6A3A}
+.lps-name .lpn-b ul.lpn-lst,.lps-name .lpn-b ol.lpn-steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}
+.lps-name .lpn-b .lpn-lst li,.lps-name .lpn-b .lpn-steps li{display:flex;align-items:flex-start;gap:10px;padding:8px 11px;border-radius:12px;background:#FFFDF7;border:1px solid #EBDDB8;font-size:.92rem;line-height:1.9}
+.lps-name .lpn-b .lpn-lst li i,.lps-name .lpn-b .lpn-steps li i{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:99px;display:grid;place-items:center;font:700 .74rem 'Cairo',sans-serif;font-style:normal;color:#FFF3D6;background:linear-gradient(160deg,#8A3350,#4A1224);margin-top:3px;white-space:nowrap}
+.lps-name .lpn-b .lpn-lst li span,.lps-name .lpn-b .lpn-steps li span{flex:1;min-width:0}
+.lps-name .lpn-b .lpn-lst:not(.is-clash) li{display:block}
+@media(min-width:821px){.lps-name .lpn-b .is-clash{grid-template-columns:1fr 1fr}}
+
+/* شارة رقم المسار في رؤوس النوافذ */
+.lp-hbadge{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 9px;margin:0 0 4px;border-radius:999px;background:#F4E6D3;border:1px solid rgba(139,38,62,.28);color:#8B263E;font-weight:800;font-size:.86rem;line-height:1;font-variant-numeric:tabular-nums}
+.lp-hbadge[hidden]{display:none}
+
+.lp-hbadges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.lp-hbadges[hidden]{display:none}
+.lp-hbadges .lp-hbadge{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0 10px 0 9px}
+.lp-hbadges .lp-hbadge small{font-size:.68rem;font-weight:600;color:#8a6a30;letter-spacing:0}
+.lp-hbadges .lp-hbadge b{font-weight:800;color:#8B263E}
+
+/* خمس بلاطات: مراحل، قمم، تحديات، اسم، أرقام مكملة */
+html body .lpt-tiles .lpt-row{grid-template-columns:repeat(5,1fr)}
+html body .lpt-tiles .lpt-t{font-size:.72rem;line-height:1.35}
+html body .lpt-tiles .lpt-s{font-size:.62rem}
+@media(max-width:380px){html body .lpt-tiles .lpt-c{width:54px;height:54px}}

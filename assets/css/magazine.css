@@ -1,0 +1,190 @@
+/* المجلة — بطاقات صور بنمط Discover + نافذة قراءة منبثقة (هوية عقيق: كريمي/عنابي/طوبي) */
+html body #featured-content .fc-tools{display:none!important}
+html body #featured-content .fc-pick{border-radius:18px;max-width:none;min-height:0;display:block;background:#4A1521;box-shadow:0 18px 34px -18px rgba(53,27,40,.7)}
+html body #featured-content .fc-pick-main{position:relative;display:block;min-height:0;aspect-ratio:4/5;max-height:440px}
+html body #featured-content .fc-pick-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;order:0}
+html body #featured-content .fc-pick-img img{object-position:center}
+html body #featured-content .fc-pick-img::after{background:linear-gradient(0deg,rgba(40,14,22,.95) 0,rgba(40,14,22,.55) 45%,rgba(40,14,22,0) 78%)!important}
+html body #featured-content .fc-pick-txt{position:absolute;inset:auto 0 0 0;width:100%;min-height:0;padding:22px 20px;z-index:2}
+html body #featured-content .fc-pick h2{font-size:1.6rem;line-height:1.4}
+html body #featured-content .fc-pick p,html body #featured-content .fc-pick .fc-meta,html body #featured-content .fc-pick-q{display:none!important}
+html body #featured-content .fc-pick .fc-btn{min-height:44px}
+html body #featured-content .fc-row-all{display:none!important}
+html body #featured-content .fc-row-h{border:0;padding:0;margin-bottom:10px}
+html body #featured-content .fc-row-t h2{display:flex;align-items:center;gap:6px}
+html body #featured-content .fc-row-chev{display:inline-grid;width:22px;height:22px;color:#9a6f2f}
+html body #featured-content .fc-row-chev svg{width:20px;height:20px}
+html body #featured-content .fc-rows{gap:30px}
+html body #featured-content .fc-track .fc-mini{flex:0 0 62%;max-width:250px}
+/* بطاقة صورة */
+html body #featured-content .fc-mini{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:0;background:#4A1521;display:block}
+html body #featured-content .fc-mini-img{position:absolute;inset:0;aspect-ratio:auto}
+html body #featured-content .fc-mini-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,14,22,.92) 0,rgba(40,14,22,.35) 48%,rgba(40,14,22,0) 72%)}
+html body #featured-content .fc-mini-b{position:absolute;inset:auto 0 0 0;padding:14px;z-index:2}
+html body #featured-content .fc-mini h3{color:#FBF3E4;font-size:1rem;-webkit-line-clamp:3}
+html body #featured-content .fc-mini .fc-topic,html body #featured-content .fc-mini .fc-meta{display:none}
+html body #featured-content .fc-row-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+/* صفحة القسم: قائمة عمودية بصور مصغّرة */
+html body #featured-content .fc-gpage{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+html body #featured-content .fc-gpage h2{margin:0;font:700 1.5rem 'Amiri',serif;color:#4A1521}
+html body #featured-content .fc-gpage small{color:#746C68}
+html body #featured-content .fc-gback{width:46px;height:46px;border-radius:50%;border:1px solid rgba(112,38,63,.3);background:#FDFAF3;color:#70263F;display:grid;place-items:center;cursor:pointer;padding:0}
+html body #featured-content .fc-gback svg{width:22px;height:22px}
+html body #featured-content .fc-list{gap:12px}
+html body #featured-content .fc-list .fc-card{display:grid;grid-template-columns:104px 1fr;min-height:0;border-radius:14px;overflow:hidden;cursor:pointer}
+html body #featured-content .fc-list .fc-card-img,html body #featured-content .fc-list .fc-card-img img{height:104px;min-height:0;aspect-ratio:auto;width:100%}
+html body #featured-content .fc-list .fc-card-b{padding:10px 14px;gap:4px}
+html body #featured-content .fc-list .fc-card h3{font-size:1rem;line-height:1.5}
+html body #featured-content .fc-list .fc-card .fc-topic,html body #featured-content .fc-list .fc-card-f{display:none}
+html body #featured-content .fc-list .fc-card p{font-size:.85rem;-webkit-line-clamp:2}
+/* النافذة المنبثقة */
+.fc-pop{position:fixed;inset:0;z-index:5000;background:#FDFAF3;display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .22s,transform .22s}
+.fc-pop.is-open{opacity:1;transform:none}
+.fc-pop-top{display:flex;align-items:flex-start;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid rgba(112,38,63,.18);background:#F7F1E4}
+.fc-pop-x{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(112,38,63,.35);background:#FFFCF6;color:#70263F;display:grid;place-items:center;cursor:pointer;padding:0}
+.fc-pop-x svg{width:22px;height:22px}
+.fc-pop-hd small{display:block;color:#9a6f2f;font-weight:700;font-size:.78rem;margin-bottom:2px}
+.fc-pop-hd h3{margin:0;font:700 1.35rem/1.45 'Amiri',serif;color:#4A1521}
+.fc-pop-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;outline:0}
+.fc-pop-col{max-width:680px;margin:0 auto;padding:20px 20px 40px;color:#2B1B1F}
+.fc-pop-lead{font:700 1.08rem/1.9 'Amiri',serif;color:#70263F;margin:0 0 14px}
+.fc-pop .fc-body{font-size:1.02rem;line-height:2}
+.fc-pop .fc-body p,.fc-pop .fc-body li{color:#2B1B1F}
+.fc-pop .fc-body h2{font:700 1.3rem 'Amiri',serif;color:#4A1521;margin:22px 0 8px}
+.fc-pop .fc-body blockquote{border-inline-start:3px solid #B78A52;margin:14px 0;padding:4px 14px;color:#70263F;background:rgba(183,138,82,.12)}
+.fc-pop .fc-inline{display:none}
+.fc-pop-end{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.fc-pop-close{min-height:48px;border-radius:999px;border:0;background:#4A1521;color:#FBF3E4;font:700 1rem inherit;cursor:pointer}
+.fc-pop-full{text-align:center;color:#70263F;text-decoration:underline;padding:10px}
+@media(prefers-reduced-motion:reduce){.fc-pop{transition:none}}
+html body #featured-content .fc-pick-img img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
+@media(min-width:900px){html body #featured-content .fc-pick{max-width:760px;margin-inline:auto}html body #featured-content .fc-pick-main{aspect-ratio:16/9}html body #featured-content .fc-track .fc-mini{flex-basis:220px}html body #featured-content .fc-row-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+/* ===== معاينة 22 نوفمبر: نمط الصورة المرجعية بهوية عقيق ===== */
+/* كروت أكبر تدويرًا، شارة تصنيف زجاجية على الصورة، ووقت القراءة والتاريخ ظاهران */
+html body #featured-content .fc-mini{border-radius:22px;box-shadow:0 18px 34px -18px rgba(53,27,40,.5)}
+html body #featured-content .fc-mini:hover{box-shadow:0 24px 40px -18px rgba(53,27,40,.62)}
+html body #featured-content .fc-mini .fc-topic{display:inline-flex;position:absolute;top:10px;inset-inline-start:10px;z-index:3;background:rgba(253,251,247,.55);border:1px solid rgba(255,255,255,.65);color:#4A1521;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 12px -6px rgba(30,12,20,.5)}
+html body #featured-content .fc-mini .fc-topic b{color:#4A1521}
+html body #featured-content .fc-mini .fc-topic-i{color:#70263F}
+html body #featured-content .fc-mini .fc-meta{display:flex;color:#EFE3D2}
+html body #featured-content .fc-mini h3{text-shadow:0 1px 6px rgba(20,6,12,.55)}
+html body #featured-content .fc-pick{border-radius:24px}
+/* تبويبات التصنيفات ظاهرة أعلى المكتبة (مثل تبويبات الصورة المرجعية) */
+html body #featured-content .fc-tools{display:block!important;margin:0 0 10px}
+html body #featured-content .fc-filters{justify-content:flex-start}
+@media(min-width:760px){html body #featured-content .fc-filters{justify-content:center}}
+/* نافذة القراءة: صورة كبيرة فوق بعنوان عليها، وورقة كريمية زجاجية تغطي أسفلها */
+.fc-pop{background:#F7F3EC}
+.fc-pop-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:6;background:rgba(253,251,247,.6);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#4A1521}
+.fc-pop-x:hover{background:rgba(253,251,247,.9)}
+.fc-pop-hero{position:relative;height:min(44vh,420px);min-height:280px;overflow:hidden;background:#2a1520}
+.fc-pop-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.fc-pop-hero-ov{position:absolute;inset-inline:0;bottom:0;padding:20px 22px 56px;background:linear-gradient(0deg,rgba(28,10,18,.88),rgba(28,10,18,.3) 55%,transparent)}
+.fc-pop-hero-ov small{display:block;color:#F1DDB0;font-weight:700;font-size:.8rem}
+.fc-pop-hero-ov h3{margin:6px 0 0;font:700 clamp(1.3rem,4.5vw,1.7rem)/1.4 'Amiri',serif;color:#fff;text-shadow:0 2px 10px rgba(20,6,12,.55)}
+.fc-pop-sheet{position:relative;z-index:2;margin-top:-42px;border-radius:26px 26px 0 0;background:rgba(253,251,247,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:22px;box-shadow:0 -14px 30px -18px rgba(53,27,40,.4)}
+.fc-pop-sheet .fc-stats{margin-bottom:16px}
+.fc-pop .fc-pop-end{margin-top:30px}
+
+/* إصلاح امتداد شريط المقال التالي على الموبايل */
+@media(max-width:640px){.fc-next-t{flex:none}}
+
+/* تطابق النافذة مع صفحة المقال: إغلاق يمين، وحفظ ومشاركة يسار أعلى الصورة */
+.fc-pop-x{inset-inline-end:auto;inset-inline-start:14px}
+.fc-pop-tools{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:6;display:flex;gap:10px;align-items:center}
+.fc-pop-tools .fc-menu{inset-inline-start:auto;inset-inline-end:0;top:calc(100% + 10px);border-radius:14px;z-index:7;box-shadow:0 14px 30px -10px rgba(30,12,20,.45)}
+.fc-pop .fc-next{width:100%;margin:30px 0 0}
+
+/* متغيرات هوية عقيق داخل النافذة (خارج .fc-page) + التنبيه فوقها */
+.fc-pop{--fc-ivory:#F7F3EC;--fc-cream:#FBF8F2;--fc-wine:#642B3C;--fc-wine-d:#351B28;--fc-ink:#29252A;--fc-gold:#D9B979;--fc-line:#E5DED2;--fc-mute:#746C68}
+.fc-toast{z-index:6000}
+/* تنبيه واضح على الورقة الفاتحة أيضًا */
+.fc-toast{background:#351B28;color:#fff}
+
+/* معاينة تعديل محمد: كريمي فاتح موحد، ضباب للصورة فقط، وقراءة أكبر */
+html body #featured-content,html body #featured-reader,.fc-pop{background:#FDFAF5!important}
+html body #featured-content::before,html body #featured-reader::before{display:none}
+.fc-pop-hero img,.fc-hero-card>img{filter:blur(1.6px);transform:scale(1.025)}
+.fc-pop-hero::after,.fc-hero-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(253,250,245,.10);z-index:1}
+.fc-pop-hero-ov,.fc-hero-ov{z-index:2;background:linear-gradient(0deg,rgba(37,14,23,.92),rgba(37,14,23,.52) 66%,transparent)}
+.fc-pop-sheet,.fc-sheet{background:rgba(253,250,245,.98)}
+.fc-pop .fc-body,.fc-sheet .fc-body{font-size:1.2rem;line-height:2.05}
+.fc-pop-lead,.fc-sheet .fc-intro{font-size:1.22rem;line-height:1.95}
+.fc-pop .fc-body h2,.fc-sheet .fc-body h2{font-size:1.55rem;line-height:1.6}
+.fc-pop .fc-body blockquote,.fc-sheet .fc-body blockquote{font-size:1.4rem;line-height:1.95}
+/* أدوات أهدأ بصريًا: سطح 32px داخل مساحة لمس 44px */
+.fc-pop-x,.fc-fab{width:44px;height:44px;position:relative;background:transparent!important;border:0!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:0;color:#4A1521}
+.fc-pop-x{position:absolute}
+.fc-pop-x::before,.fc-fab::before{content:"";position:absolute;inset:6px;border-radius:11px;background:rgba(253,250,245,.82);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 9px rgba(37,14,23,.1)}
+.fc-pop-x svg,.fc-fab svg{position:relative;z-index:1;width:17px;height:17px}
+.fc-fab[aria-pressed=true]{color:#fff}
+.fc-fab[aria-pressed=true]::before{background:#642B3C;border-color:#642B3C}
+.fc-pop-tools,.fc-hero-tools-g{gap:2px}
+.fc-pop-tools{top:8px;inset-inline-end:8px}
+.fc-pop-x{top:8px;inset-inline-start:8px}
+.fc-hero-tools{top:8px;inset-inline:8px}
+.fc-pop-x:focus-visible,.fc-fab:focus-visible{outline:none}
+.fc-pop-x:focus-visible::before,.fc-fab:focus-visible::before{outline:2px solid #B78A52;outline-offset:2px}
+
+/* بيانات المقال: شريط فاتح مدمج أعلى الورقة بدل الحبوب الكريمية الداكنة */
+.fc-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:0 0 16px;border-bottom:1px solid rgba(100,43,60,.10);margin:0 0 22px}
+.fc-stat{padding:3px 0;background:transparent;border:0;border-radius:0;color:#6D555C;font-size:.82rem;font-weight:500;gap:6px;white-space:nowrap}
+.fc-stat svg{width:15px;height:15px;color:#8F6571}
+.fc-pop-sheet{padding-top:14px}
+.fc-pop-sheet .fc-stats{margin-bottom:22px}
+.fc-sheet{padding-top:18px}
+.fc-pop-hero-ov small{display:none}
+
+/* Approved article reader v5, 2026-11-23. */
+/* Private article sample v2. Scoped, not published. */
+#fc-reader-body>.fc-crumb{display:none!important}
+.fc-reader .fc-wrap{width:min(920px,100%)!important;padding:0!important}
+#fc-reader-body .fc-art2{margin:0!important;padding:0!important}
+#fc-reader-body .fc-hero-card{width:100%!important;height:430px!important;border-radius:0 0 0 56px!important;box-shadow:none!important}
+#fc-reader-body .fc-hero-card>img{filter:none!important;transform:none!important;object-position:center}
+#fc-reader-body .fc-hero-card::after{background:transparent!important}
+#fc-reader-body .fc-hero-ov{padding:70px 28px 80px!important;background:linear-gradient(0deg,rgba(37,14,23,.88),rgba(37,14,23,.24) 72%,transparent)!important}
+#fc-reader-body .fc-hero-ov h1{font-size:29px!important;line-height:1.5!important;margin-top:12px!important;text-shadow:0 2px 8px rgba(20,6,12,.25)}
+#fc-reader-body .fc-hero-ov .fc-topic{font-size:12px!important;padding:4px 12px!important}
+#fc-reader-body .fc-hero-tools{top:14px!important;inset-inline:18px!important}
+#fc-reader-body .fc-sheet{width:100%!important;box-sizing:border-box!important;margin:-44px 0 0!important;padding:30px 28px 20px!important;border:0!important;border-radius:0 60px 0 0!important;background:#fdfaf5!important;box-shadow:0 -12px 36px rgba(53,27,40,.045)!important;backdrop-filter:none!important}
+#fc-reader-body .fc-stats{justify-content:flex-start!important;gap:6px 16px!important;margin-bottom:24px!important;padding-bottom:18px!important}
+#fc-reader-body .fc-stat{font-size:12px!important}
+#fc-reader-body .fc-intro{font-size:19px!important;line-height:1.95!important;color:#705c61!important;margin-bottom:28px!important}
+html body #fc-reader-body .fc-sheet .fc-body:not(#_a):not(#_b){background:none!important;font-size:18px!important;line-height:2.05!important;color:#392a2f!important}
+#fc-reader-body .fc-body h2{font-size:25px!important;line-height:1.55!important;border-top:1px solid rgba(183,138,82,.25)!important;padding-top:28px!important;margin-top:34px!important}
+#fc-reader-body .fc-next{width:calc(100% - 40px)!important;box-sizing:border-box!important;margin:10px 20px 35px!important;padding:22px!important;background:#f6edde!important;border:1px solid rgba(183,138,82,.28)!important;border-radius:24px!important;box-shadow:none!important;text-align:right!important;align-items:stretch!important}
+#fc-reader-body .fc-next-t{gap:8px!important}
+#fc-reader-body .fc-next-t b{font-size:23px!important;line-height:1.6!important}
+#fc-reader-body .fc-next-act{justify-content:space-between!important;margin-top:8px!important}
+@media(min-width:700px){#fc-reader-body .fc-hero-card{height:520px!important}#fc-reader-body .fc-sheet{padding-inline:65px!important}#fc-reader-body .fc-hero-ov{padding-inline:65px!important}}
+.fc-reader .fc-wrap{padding-top:64px!important}
+.fc-reader{scrollbar-width:none!important}
+.fc-reader::-webkit-scrollbar{display:none!important}
+html body .fc-reader{width:100vw!important;max-width:none!important}
+html body .fc-reader{scrollbar-gutter:auto!important}
+html body .fc-reader{left:0!important;right:auto!important}
+/* Requested refinement: compact image, clear category, no date/minutes. */
+#fc-reader-body .fc-hero-card{height:300px!important}
+#fc-reader-body .fc-hero-ov{padding:30px 28px 59px!important}
+#fc-reader-body .fc-hero-ov h1{font-size:28px!important;line-height:1.45!important;margin:0!important}
+#fc-reader-body .fc-hero-ov .fc-topic{display:none!important}
+#fc-reader-body .fc-sheet{padding-top:24px!important}
+#fc-reader-body .fc-stats{margin-bottom:18px!important;padding-bottom:16px!important}
+#fc-reader-body .fc-stat:not(:first-child){display:none!important}
+#fc-reader-body .fc-stat:first-child{font-size:17px!important;font-weight:600!important;color:#642b3c!important;gap:10px!important}
+#fc-reader-body .fc-stat:first-child svg{width:18px!important;height:18px!important;color:#b78a52!important}
+#fc-reader-body .fc-intro{font-size:20px!important;line-height:1.95!important}
+html body #fc-reader-body .fc-sheet .fc-body:not(#_a):not(#_b){font-size:19px!important;line-height:2!important}
+@media(min-width:700px){#fc-reader-body .fc-hero-card{height:380px!important}}
+/* Soft raised reading plane, crisp typography. */
+#fc-reader-body .fc-hero-ov h1{font-size:29px!important}
+#fc-reader-body .fc-sheet{background:rgba(253,250,245,.95)!important;backdrop-filter:blur(16px) saturate(105%)!important;-webkit-backdrop-filter:blur(16px) saturate(105%)!important;box-shadow:0 -10px 30px rgba(44,24,32,.12),0 18px 32px rgba(44,24,32,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;border-top:1px solid rgba(255,255,255,.7)!important;border-radius:0 60px 24px 24px!important}
+#fc-reader-body .fc-intro{font-size:21px!important;line-height:1.95!important;color:#665158!important}
+html body #fc-reader-body .fc-sheet .fc-body:not(#_a):not(#_b){font-size:20px!important;line-height:2!important}
+#fc-reader-body .fc-stat:first-child{font-size:18px!important}
+/* Reclaim the root scrollbar reservation only while this reader is open. */
+html:has(#featured-reader.fc-open){scrollbar-gutter:auto!important;scrollbar-width:none!important;overflow:hidden!important}
+html:has(#featured-reader.fc-open)::-webkit-scrollbar{width:0!important;display:none!important}
+body:has(#featured-reader.fc-open){overflow:hidden!important;scrollbar-gutter:auto!important}

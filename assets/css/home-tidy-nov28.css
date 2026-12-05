@@ -1,0 +1,17 @@
+/* Home tidy (Nov 28 preview): un-clipped card text + calm footer legal links.
+   The :not(#_x) chains out-specify the older clamp rules; loaded last as well. */
+
+/* Article cards (اكتشف): titles and summaries show in full, cards grow to fit */
+html[data-aqr="home"] body #home.aqh #aqh-articles .aqh-track .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){height:auto!important;min-height:176px!important}
+html[data-aqr="home"] body #home.aqh #aqh-articles .aqh-track .aqh-article h3:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;overflow:visible!important}
+html[data-aqr="home"] body #home.aqh #aqh-articles .aqh-track .aqh-article h3 a:not(#_a):not(#_b){display:inline!important;overflow:visible!important}
+html body #home.aqh .aqh-band-arts #aqh-articles #aqh-track2 .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){height:auto!important;min-height:112px!important}
+html body #home.aqh .aqh-band-arts #aqh-articles #aqh-track2 .aqh-article h3:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;overflow:visible!important}
+html body #home.aqh .aqh-band-arts #aqh-articles #aqh-track2 .aqh-article p.aqh-hook:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h){display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;overflow:visible!important}
+
+/* Footer legal links: calm plain text links instead of pill buttons */
+html body footer.foot .foot-card .sp-foot:not(#_a):not(#_b){gap:6px 18px!important}
+html body footer.foot .foot-card .sp-foot a:not(#_a):not(#_b):not(#_c):not(#_d){
+  border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;
+  padding:2px 0!important;font-size:12.5px!important;font-weight:500!important;color:#8a6a4a!important;
+}

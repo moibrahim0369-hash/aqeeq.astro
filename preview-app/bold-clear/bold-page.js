@@ -1,0 +1,119 @@
+/* كل المقالات: every bold article, in the faded card language.
+   Data source is the same single file the rest of the site reads:
+   assets/data/featured-content.json. "bold" articles are the ones whose
+   slug starts with "bold-". Nothing here edits an article or its text. */
+(function () {
+  var TT = {"اشتياق": "حنين آخر الليل", "انجذاب": "جاذبية لا تُفسَّر", "قرب": "قرب بلا كلام", "رغبة": "ما نخفيه عن أنفسنا", "الدورة": "شهر كامل في الجسد", "الماضي": "ما يزال يسكننا", "صمت": "ما قيل بالصمت", "تخاطر": "شعور يسبق الخبر", "مال": "بيني وبين المال", "طاقة": "ثقل لا نعرف مصدره", "تأمل": "حين يهدأ الضجيج"};
+  var SEC = {"order": ["اشتياق", "انجذاب", "قرب", "رغبة", "الدورة", "الماضي", "صمت", "تخاطر", "مال", "طاقة", "تأمل"], "map": {"bold-unsaid": "اشتياق", "bold-bodymem": "اشتياق", "bold-midweek": "اشتياق", "bold-winterold": "اشتياق", "bold-habit": "اشتياق", "bold-unsent": "اشتياق", "bold-latenight": "اشتياق", "bold-ex-voice": "اشتياق", "bold-dream": "اشتياق", "bold-obsession-text": "اشتياق", "bold-lastlook": "اشتياق", "bold-firstlaugh": "اشتياق", "bold-vanish": "اشتياق", "bold-return2": "اشتياق", "bold-cantstay": "اشتياق", "bold-safehouse": "اشتياق", "bold-pull": "انجذاب", "bold-secret": "انجذاب", "bold-eyes-closed": "انجذاب", "bold-mystery": "انجذاب", "bold-pushpull": "انجذاب", "bold-friendlove": "انجذاب", "bold-notideal": "انجذاب", "bold-unspoken": "انجذاب", "bold-darkroom": "انجذاب", "bold-touch": "انجذاب", "bold-unavail": "انجذاب", "bold-fast": "انجذاب", "bold-karma": "الماضي", "bold-pastlover": "الماضي", "bold-comparing-ex": "الماضي", "bold-inherited": "الماضي", "bold-selfdesire": "الماضي", "bold-trust": "صمت", "bold-jealousy": "صمت", "bold-quietfight": "صمت", "bold-hidden": "صمت", "bold-calm": "صمت", "bold-smallbetray": "صمت", "bold-sayno": "صمت", "bold-silent-treatment": "صمت", "bold-silent-car": "صمت", "bold-body-resentment": "صمت", "bold-mind-reading-couples": "صمت", "bold-intim": "قرب", "bold-shame": "قرب", "bold-touchnotwords": "قرب", "bold-first-night-after": "قرب", "bold-lovebody": "قرب", "bold-heat-after-fight": "قرب", "bold-skin-memory": "قرب", "bold-love-language-sleep": "قرب", "bold-after-passion-sadness": "قرب", "bold-hands-trembling-first": "قرب", "bold-body-knows-before": "قرب", "bold-desire-morning-after-talk": "قرب", "bold-bed-two-sides": "قرب", "bold-love-after-quiet": "قرب", "bold-desire-after-no": "قرب", "bold-desire-routine": "قرب", "bold-kitchen-love": "قرب", "bold-period-desire": "رغبة", "bold-desire-names": "رغبة", "bold-desire-after-anger": "رغبة", "bold-desire-travel-self": "رغبة", "bold-desire-compliment-shy": "رغبة", "bold-wanting-to-be-chased": "رغبة", "bold-desire-low-weeks": "رغبة", "bold-fert": "الدورة", "bold-period": "الدورة", "bold-cycleup": "الدورة", "bold-wait": "الدورة", "bold-newmoon": "الدورة", "bold-cycle-friend-moods": "الدورة", "bold-cycle-before-fight": "الدورة", "bold-period-first-day-freedom": "الدورة", "bold-cycle-tears-no-reason": "الدورة", "bold-cycle-mood-partner": "الدورة", "bold-cycle-plan-month": "الدورة", "bold-money-body": "مال", "bold-abundance-guilt": "مال", "bold-telepathy-call": "تخاطر", "bold-meditation-restless": "تأمل", "bold-energy-drainers": "طاقة", "bold-money-first-salary": "مال", "bold-energy-cords": "طاقة", "bold-money-chest-envy": "مال", "bold-manifest-quiet": "مال", "bold-night-dreams-body": "طاقة", "bold-money-debt-shame": "مال", "bold-money-yes-no": "مال", "bold-telepathy-silence": "تخاطر", "bold-meditation-body": "تأمل", "bold-abundance-receive": "مال", "bold-money-wasting-rituals": "مال", "bold-energy-room": "طاقة", "bold-trust-body-signal": "طاقة", "bold-abundance-home": "مال", "bold-meditation-night": "تأمل", "bold-energy-after-crowd": "طاقة", "bold-money-lost-opportunity": "مال", "bold-telepathy-dream-call": "تخاطر", "bold-abundance-cheap-guilt": "مال", "bold-silence-meditation-fear": "تأمل", "bold-energy-gifts-given": "طاقة", "bold-money-lent-friend": "مال", "bold-energy-new-house": "طاقة", "bold-money-first-expensive": "مال", "bold-energy-silence-two": "طاقة", "bold-abundance-asking-raise": "مال", "bold-telepathy-pet-knows": "تخاطر", "bold-money-invisible-work": "مال", "bold-energy-after-argument-room": "طاقة", "bold-money-silence": "مال", "bold-telepathy-text-same-time": "تخاطر", "bold-abundance-first-no": "مال", "bold-meditation-first-tears": "تأمل", "bold-money-partner-secret": "مال", "bold-telepathy-sibling-feeling": "تخاطر", "bold-meditation-breath-memory": "تأمل", "bold-money-celebrate-win": "مال", "bold-energy-sunday-dread": "طاقة"}};
+  var HUE = [340, 265, 20, 200, 150, 310, 45, 230, 0, 170, 290, 25];
+  function grad(cat) {
+    var h = HUE[Math.abs(String(cat).length * 7 + String(cat).charCodeAt(0)) % HUE.length];
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h + ',42%,88%)"/><stop offset="1" stop-color="hsl(' + h + ',38%,62%)"/></linearGradient></defs><rect width="360" height="240" fill="url(#g)"/></svg>';
+    return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+  }
+  var grid = document.getElementById('boldGrid');
+  var countEl = document.getElementById('boldCount');
+  if (!grid) return;
+
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // a url() inside a custom property resolves against the stylesheet that uses
+  // it, not the page, so hand it an absolute url
+  function absImg(p) {
+    try { return new URL(String(p), document.baseURI).href; } catch (e) { return String(p); }
+  }
+
+  /* rhythm per section: wide + square, then three squares; the wide card alternates side each round.
+     leftovers: 1 -> one wide, 2 -> two halves, 3 -> three squares, 4 -> four halves */
+  function mixCls(n, i) {
+    var p = i % 3;
+    if (p === 0) return 'm-w';
+    if (p === 1 && i === n - 1) return 'm-w';
+    return 'm-s';
+  }
+  function card(a, cls) {
+    var img = a.coverImage ? ' style="--img:url(\'' + absImg(a.coverImage).replace(/'/g, '%27') + '\')"' : '';
+    var tag = a.category ? '<span class="bg-tag">' + esc(a.category) + '</span>' : '';
+    return '<a class="bg-card ' + (cls || '') + '" href="./#featured-content/' + esc(a.slug) + '"' + img + '>' +
+      '<span class="bg-body">' + tag +
+      '<strong>' + esc(a.title) + '</strong>' +
+      '<span class="bg-more">اقرأ' + ARROW + '</span>' +
+      '</span></a>';
+  }
+
+  window.AQ_FC()
+    .then(function (data) {
+      var all = (data && data.articles) || [];
+      var bold = all.filter(function (a) {
+        return a && a.slug && a.slug.indexOf('bold-') === 0 && a.title;
+      }).sort(function (x, y) {
+        return String(y.publishedAt || '') < String(x.publishedAt || '') ? -1 : 1;
+      });
+      if (!bold.length) {
+        grid.innerHTML = '<p class="bg-empty">لا مقالات بعد.</p>';
+        return;
+      }
+      var seen = {};
+      bold = bold.filter(function (x) { if (seen[x.slug]) return false; seen[x.slug] = 1; return true; });
+      var by = {};
+      bold.forEach(function (a) { var k = SEC.map[a.slug] || SEC.order[SEC.order.length - 1]; (by[k] = by[k] || []).push(a); });
+      var CH = 11; // cards per block: 1 lead + a swipe row of up to 10
+      function sq(a) { return card(a, 'm-s'); }
+      function block(list, v) {
+        if (!list.length) return '';
+        var lead = list[0], rest = list.slice(1), h = '';
+        var row = rest.length ? '<div class="bg-rowwrap"><div class="bg-row">' + rest.map(sq).join('') + '</div></div>' : '';
+        if (v === 0) h = '<div class="bg-grid bg-mix">' + card(lead, 'm-w') + '</div>' + row;
+        else if (v === 1) { /* swipe row first, wide card under it */
+          var r1 = list.slice(1, 1 + 10);
+          h = (r1.length ? '<div class="bg-rowwrap"><div class="bg-row">' + r1.map(sq).join('') + '</div></div>' : '') + '<div class="bg-grid bg-mix">' + card(lead, 'm-w') + '</div>';
+        } else { /* 2 x 2 squares, then a swipe row */
+          var q = list.slice(0, 4), r2 = list.slice(4);
+          h = '<div class="bg-grid bg-mix bg-quad">' + q.map(sq).join('') + '</div>' + (r2.length ? '<div class="bg-rowwrap"><div class="bg-row">' + r2.map(sq).join('') + '</div></div>' : '');
+        }
+        return h;
+      }
+      var VAR = [0, 0, 1, 2, 0, 1, 2];
+      function section(title, list, n0) {
+        var out = '', bi = 0;
+        for (var i = 0; i < list.length; i += CH) {
+          var v = (n0 === 0 && bi === 0) ? 0 : VAR[(n0 + bi) % VAR.length];
+          out += block(list.slice(i, i + CH), v); bi++;
+        }
+        return '<section class="bg-sec" aria-label="' + esc(title) + '"><h2 class="bg-sh"><span>' + esc(title) + '</span><i>' + list.length + '</i></h2>' + out + '</section>';
+      }
+      var n = 0;
+      grid.innerHTML = SEC.order.filter(function (k) { return by[k]; }).map(function (k) { return section(TT[k] || k, by[k], n++); }).join('');
+      // energy secrets: same cards, grouped under their own themed headings (each id once)
+      fetch('assets/data/energy/index.json').then(function (r) { return r.json(); }).then(function (d) {
+        var items = (d.items || []).slice().sort(function (x, y) { return String(y.publishedAt || '') < String(x.publishedAt || '') ? -1 : 1; });
+        var ids = {}, cats = [], bc = {};
+        items.forEach(function (it) { if (ids[it.id]) return; ids[it.id] = 1; if (!bc[it.category]) { bc[it.category] = []; cats.push(it.category); } bc[it.category].push(it); });
+        var NAME = {"البيوت والأماكن": "طاقة المكان"};
+        var html = cats.map(function (c) {
+          var lst = bc[c].map(function (it) {
+            var x = '<a class="bg-card m-s" data-eid="' + esc(it.id) + '" href="#" style="--img:' + grad(c) + '"><span class="bg-body"><strong>' + esc(it.title) + '</strong></span></a>';
+            return {it: it, html: x};
+          });
+          var cl = lst.map(function (z) { return z.html; });
+          var out = '<section class="bg-sec bg-energy" aria-label="' + esc(NAME[c] || c) + '"><h2 class="bg-sh"><span>' + esc(NAME[c] || c) + '</span><i>' + cl.length + '</i></h2><div class="bg-rowwrap"><div class="bg-row">' + cl.join('') + '</div></div></section>';
+          return out;
+        }).join('');
+        grid.insertAdjacentHTML('beforeend', '<h2 class="bg-sh bg-big"><span>أسرار علوم الطاقة</span></h2>' + html);
+        grid.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[data-eid]'); if (!a) return; e.preventDefault();
+          if (window.AqEnergy) window.AqEnergy.open(a.getAttribute('data-eid'));
+        });
+      }).catch(function () {});
+      if (countEl) countEl.textContent = bold.length + ' مقالًا';
+    })
+    .catch(function () {
+      grid.innerHTML = '<p class="bg-empty">تعذر تحميل المقالات. حاول مرة أخرى.</p>';
+    });
+})();

@@ -1,0 +1,184 @@
+/* ملاحظات الهوم (نوفمبر): ثبات الكروت، عنوان المحتوى، شارة جديد، نقطة مباشر، بانر الأدوات، الهيدر، نافذة ابدأ رحلتك، هالة التمثال */
+:root{--hn-wine:#642B3C;--hn-wine2:#7A3449;--hn-gold:#B78A52;--hn-gold2:#D9B979;--hn-cream:#FBF4E8;--hn-sand:#F1E2C8;--hn-brick:#9A5B3C}
+
+/* 1) ثبات: لا حركة بالـhover على اللمس، ولا snap يهز المعرض */
+@media (hover:none),(pointer:coarse){
+  html body #home.aqh .aqh-fuse .aqh-system,html body #home.aqh .aqh-fuse .aqh-system:hover,html body #home.aqh .aqh-fuse .aqh-system:active,
+  html body #home.aqh .aqh-fuse .aqh-tool,html body #home.aqh .aqh-fuse .aqh-tool:hover{transition:none!important}
+  html body #home.aqh .aqh-fuse .aqh-system:hover{transform:none!important}
+  html body #home.aqh .aqh-fuse .aqh-system:nth-child(3),html body #home.aqh .aqh-fuse .aqh-system:nth-child(3):hover{transform:translateY(-10px)!important}
+  html body #home.aqh .aqh-article,html body #home.aqh .aqh-article:hover{transition:none!important;transform:none!important}
+}
+html body #home.aqh .aqh-reveal.is-in{transition:none!important}
+@media (min-width:700px){html body #home.aqh .aqh-track{scroll-snap-type:none!important;scroll-behavior:auto}}
+html body #home.aqh .aqh-system,html body #home.aqh .aqh-tool,html body #home.aqh .aqh-article{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+/* 2) عنوان المحتوى المميز في المنتصف دائمًا + شارة جديد */
+html body #home.aqh .aqh-band-arts .aqh-articles-head{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center;gap:10px!important;text-align:center;margin-bottom:clamp(16px,2.4vw,26px)}
+html body #home.aqh .aqh-band-arts .aqh-articles-head h2{margin-inline:auto!important;width:min(100%,520px)}
+.aqh-new-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 12px;border-radius:999px;cursor:default;user-select:none;pointer-events:none;
+  font:700 .82rem/1 'Cairo','IBM Plex Sans Arabic',sans-serif;color:#5b2234;letter-spacing:.01em;
+  background:linear-gradient(135deg,#FFF6E0,#F0D9A8 60%,#E6C98B);border:1px solid rgba(183,138,82,.7);box-shadow:0 6px 16px rgba(120,80,40,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+.aqh-new-badge svg{width:16px;height:16px;color:var(--hn-wine);animation:hnTwinkle 2.6s ease-in-out infinite}
+.aqh-new-badge[hidden]{display:none}
+@keyframes hnTwinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.18) rotate(18deg);opacity:.8}}
+.aqh-all-wrap{display:flex;justify-content:center;margin-top:clamp(14px,2vw,22px)}
+html body #home.aqh .aqh-band-arts .aqh-all-wrap .aqh-all{position:static!important;transform:none!important;padding:9px 22px;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){.aqh-new-badge svg{animation:none}}
+
+/* 3) نقطة "مباشر": بجانب النص مباشرة وتظهر في كل المقاسات */
+html body #home.aqh .aqh-skyb #aqh-energy .dbn-title .dbn-pulse{display:none!important}
+html body #home.aqh .aqh-skyb #aqh-energy .dbn-eyebrow{display:inline-flex!important;align-items:center;gap:8px}
+html body #home.aqh .aqh-skyb #aqh-energy .dbn-eyebrow::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#D9362B;box-shadow:0 0 0 0 rgba(217,54,43,.55);animation:puLive 1.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){html body #home.aqh .aqh-skyb #aqh-energy .dbn-eyebrow::before{animation:none}}
+
+/* 4) بانر الأدوات: دافئ ومتناغم بدل الأبيض */
+html body #home.aqh .aqh-fuse .aqh-tools{background:linear-gradient(180deg,#FCF9F3 0%,#F7F1E4 100%)!important;border:1px solid rgba(183,138,82,.6)!important;box-shadow:0 14px 30px rgba(110,60,40,.14),inset 0 1px 0 rgba(255,255,255,.7)!important;position:relative}
+html body #home.aqh .aqh-fuse .aqh-tools::before{content:"";position:absolute;inset-inline:22px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--hn-brick),var(--hn-gold),var(--hn-wine2),transparent);opacity:.8}
+html body #home.aqh .aqh-fuse .aqh-tool{background:linear-gradient(160deg,rgba(255,250,240,.92),rgba(246,232,208,.92))!important;border:1px solid rgba(183,138,82,.38)!important;box-shadow:0 2px 6px rgba(110,70,40,.08)!important}
+html body #home.aqh .aqh-fuse .aqh-tool:hover{background:linear-gradient(160deg,#FFF6E4,#F2DDB6)!important;border-color:rgba(183,138,82,.75)!important}
+html body #home.aqh .aqh-fuse .aqh-tool-ico{background:radial-gradient(circle at 35% 30%,#FFF8E6,#EAD09B)!important;border:1px solid rgba(183,138,82,.8)!important;color:var(--hn-wine)!important;box-shadow:0 3px 8px rgba(120,80,40,.18)}
+html body #home.aqh .aqh-fuse .aqh-tool b{color:#4f1f31!important}
+html body #home.aqh .aqh-fuse .aqh-tool small{color:#7b5a3c!important}
+html body #home.aqh .aqh-fuse .aqh-tool+.aqh-tool{border-inline-start:1px solid rgba(183,138,82,.38)!important}
+html body #home.aqh .aqh-fuse .aqh-tools a.aqh-tool-login{background:linear-gradient(135deg,#7A3449,#5E2234 75%)!important;border:1px solid #C5A059!important}
+
+/* 5) الهيدر: شاشات ضيقة */
+@media(max-width:480px){
+  html body .aqh-header .aqh-header-in{gap:6px!important;padding-inline:10px!important}
+  html body .aqh-header .aqh-tools{gap:6px!important}
+  html body .aqh-header .aqh-join{padding:0 11px!important;min-height:36px;font-size:.78rem!important;gap:5px!important;flex:none}
+  html body .aqh-header .aqh-join .aqh-join-ic{width:13px;height:13px}
+  html body .aqh-header .aqh-icon,html body .aqh-header .aqh-invest-ico,html body .aqh-header .aqh-burger{width:34px!important;height:34px!important;min-width:0}
+  html body .aqh-header .aqh-brand-text b{font-size:.98rem!important}
+  html body .aqh-header .aqh-brand-text small{font-size:.66rem!important}
+  html body .aqh-header .aqh-emblem{width:38px!important;height:38px!important}
+}
+@media(max-width:420px){html body .aqh-header .aqh-tools>.aqh-icon[data-aqh-search]{display:none!important}}
+@media(max-width:380px){html body .aqh-header .aqh-invest-ico{display:none!important}}
+
+/* شريط التنقل الأفقي: سهم يوضح أن فيه المزيد */
+html body .aqh-header .aqh-nav{overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+html body .aqh-header .aqh-nav::-webkit-scrollbar{display:none}
+.aqh-nav-more{display:none;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(183,138,82,.7);background:#FFF9EC;color:var(--hn-wine);align-items:center;justify-content:center;cursor:pointer;padding:0;margin-inline-start:4px}
+.aqh-nav-more svg{width:15px;height:15px}
+.aqh-nav-more.is-on{display:inline-flex}
+
+/* 7) نافذة ابدأ رحلتك */
+.hn-modal{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;padding:16px;background:rgba(48,18,30,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .25s ease}
+.hn-modal.is-open{opacity:1}
+.hn-modal[hidden]{display:none}
+.hn-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:24px;padding:22px 18px 16px;direction:rtl;text-align:center;
+  background:linear-gradient(180deg,#FFF9EE,#F6E8D0);border:1px solid rgba(183,138,82,.75);box-shadow:0 30px 70px rgba(40,10,25,.5),inset 0 1px 0 #fff;transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hn-modal.is-open .hn-card{transform:none}
+.hn-card::before{content:"";position:absolute;inset-inline:26px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--hn-brick),var(--hn-gold),var(--hn-wine2),transparent)}
+.hn-eye{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF8E6,#EAD09B);border:1px solid rgba(183,138,82,.85);color:var(--hn-wine)}
+.hn-eye svg{width:24px;height:24px}
+.hn-card h2{margin:0 0 6px;font:700 1.55rem/1.3 'Amiri','IBM Plex Sans Arabic',serif;color:#5b2234}
+.hn-card>p{margin:0 auto 14px;max-width:34ch;font:500 .9rem/1.85 'Cairo','IBM Plex Sans Arabic',sans-serif;color:#4a3a34}
+.hn-focus{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px;padding:0;list-style:none}
+.hn-focus li{padding:4px 11px;border-radius:999px;font:600 .74rem 'Cairo',sans-serif;color:#7a5522;background:rgba(217,185,121,.28);border:1px solid rgba(183,138,82,.45)}
+.hn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.hn-tile{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;text-decoration:none;text-align:start;color:#4f1f31;background:linear-gradient(160deg,#FFFBF3,#F5E6C9);border:1px solid rgba(183,138,82,.5);box-shadow:0 2px 6px rgba(110,70,40,.08);transition:border-color .2s,box-shadow .2s,background .2s}
+.hn-tile:hover,.hn-tile:focus-visible{border-color:var(--hn-gold);box-shadow:0 8px 18px rgba(110,70,40,.18);outline:none}
+.hn-tile i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF8E6,#EAD09B);border:1px solid rgba(183,138,82,.8);color:var(--hn-wine);font-style:normal}
+.hn-tile i svg{width:18px;height:18px}
+.hn-tile b{display:block;font:700 .84rem/1.3 'Cairo',sans-serif}
+.hn-tile small{display:block;font:500 .68rem/1.4 'Cairo',sans-serif;color:#7b5a3c}
+.hn-close{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 24px;border-radius:999px;border:1px solid rgba(183,138,82,.8);background:#FFF9EC;color:var(--hn-wine);font:700 .9rem 'Cairo',sans-serif;cursor:pointer}
+.hn-close:hover{background:var(--hn-wine);color:#fff}
+.hn-close svg{width:15px;height:15px}
+@media(max-width:330px){.hn-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hn-modal,.hn-card{transition:none}}
+
+/* الشريط العلوي يتسع على الديسكتوب بدون سهم */
+@media(min-width:1101px){
+  html body .aqh-header .aqh-nav{flex:1 1 auto;min-width:0;gap:clamp(12px,1.5vw,26px)!important}
+  html body .aqh-header .aqh-nav>a,html body .aqh-header .aqh-drop-btn{font-size:clamp(.92rem,1.05vw,1.05rem)!important}
+  html body .aqh-header .aqh-header-in{gap:clamp(10px,1.2vw,22px);max-width:1500px!important}
+}
+@media(min-width:1101px) and (max-width:1360px){html body .aqh-header .aqh-nav>a[href="#dream-library"]{display:none!important}}
+
+/* ===== جولة 4 ===== */
+/* نقطة مباشر: مساحة كافية كي لا تُقص الحلقة */
+html body #home.aqh .aqh-skyb #aqh-energy .dbn-eyebrow{padding-inline-start:14px;margin-inline-start:2px;overflow:visible}
+html body #home.aqh .aqh-skyb #aqh-energy .dbn-eyebrow::before{margin-inline-start:0;margin-inline-end:2px}
+html body #home.aqh .aqh-skyb #aqh-energy,html body #home.aqh .aqh-skyb #aqh-energy *{--hn-x:0}
+html body #home.aqh .aqh-skyb #aqh-energy .dbn-live-s,html body #home.aqh .aqh-skyb #aqh-energy .dbn-live{overflow:visible!important}
+
+/* ارتعاش المعرض: منع التمرير الرأسي الداخلي */
+html body #home.aqh .aqh-track,html body #home.aqh .aqh-track2{overflow-y:hidden!important;overscroll-behavior-x:contain!important;overscroll-behavior-y:auto!important;touch-action:pan-x pan-y}
+html body #home.aqh .aqh-article img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+
+/* شارة جديد وزر عرض الكل على اليمين */
+html body #home.aqh .aqh-band-arts .aqh-articles-head .aqh-new-badge{align-self:flex-start}
+html body #home.aqh .aqh-band-arts .aqh-all-wrap{justify-content:flex-start}
+html body #home.aqh .aqh-band-arts .aqh-all-wrap .aqh-all{display:inline-flex;align-items:center;gap:10px;padding:6px 8px 6px 18px;background:linear-gradient(135deg,#7A3449,#5E2234)!important;color:#FFF6E4!important;border:1px solid #C5A059;box-shadow:0 8px 18px rgba(94,34,52,.25)}
+html body #home.aqh .aqh-band-arts .aqh-all-wrap .aqh-all:hover{background:linear-gradient(135deg,#8a3d54,#6a2840)!important}
+html body #home.aqh .aqh-band-arts .aqh-all-wrap .aqh-all .aqh-all-ico{order:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF8E6,#EAD09B);color:#642B3C}
+html body #home.aqh .aqh-band-arts .aqh-all-wrap .aqh-all .aqh-all-ico svg{width:16px;height:16px}
+html body #home.aqh .aqh-band-arts .aqh-all-wrap .aqh-all>svg{display:none}
+
+/* التمثال على الديسكتوب والتابلت: الصورة الطويلة خلف النص بنفس ترتيب الموبايل، من غير تمويه */
+@media(min-width:761px){
+  html body #home.aqh .aqh-hero{--hf:clamp(300px,25vw + 85px,380px);background:#F7F3EC!important}
+  html body #home.aqh .aqh-hero .hw-statue{height:calc(var(--hf)*1.16)!important;aspect-ratio:auto!important;width:100%!important;object-fit:cover!important;object-position:-460px top!important;filter:none!important;clip-path:inset(0 0 14% 0);
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 86%)!important;mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 86%)!important}
+  html body #home.aqh .aqh-hero{--hs:46px}
+  html body #home.aqh .aqh-hero .aqh-fuse{margin-top:6px!important}
+  @media(min-width:900px){html body #home.aqh .aqh-hero .hw-statue{object-position:-260px top!important}}
+  @media(min-width:1100px){html body #home.aqh .aqh-hero .hw-statue{object-position:-150px top!important}}
+  html body #home.aqh .aqh-hero .aqh-hero-copy::before{display:none!important}
+  html body #home.aqh .aqh-hero .aqh-hero-copy,html body #home.aqh .aqh-hero .aqh-lead,html body #home.aqh .aqh-hero .aqh-eyebrow,html body #home.aqh .aqh-hero .aqh-title{text-shadow:none!important;-webkit-text-stroke:0!important}
+}
+
+/* الشريط السفلي: كريمي بظل خفيف وأيقونات بارزة */
+html body nav.bnav{background:linear-gradient(180deg,#FFFCF5 0%,#F6EAD6 100%)!important;border-top:1px solid rgba(183,138,82,.55)!important;box-shadow:0 -10px 28px rgba(94,50,40,.16),0 -2px 6px rgba(94,50,40,.08),inset 0 1px 0 #fff!important}
+html body nav.bnav .bnav-item{color:#6b4a3a!important;margin:0 2px!important;justify-content:flex-end!important;padding-bottom:6px!important;background:none!important;box-shadow:none!important}
+html body nav.bnav .bnav-item .bnav-icon{width:40px;height:40px;margin-top:-14px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FFFDF6,#F0DDB4);border:1px solid rgba(183,138,82,.8);box-shadow:0 6px 12px rgba(94,50,40,.22),inset 0 1px 0 #fff;transition:none}
+html body nav.bnav .bnav-item svg{width:21px!important;height:21px!important;color:#7A3449!important;stroke-width:1.7!important;filter:none}
+html body nav.bnav .bnav-item.on{color:#4A1A2B!important;background:none!important;font-weight:700!important;box-shadow:none!important}
+html body nav.bnav .bnav-item.on .bnav-icon{background:linear-gradient(160deg,#7A3449,#4F1D2E);border-color:#C5A059;box-shadow:0 8px 16px rgba(79,29,46,.4),0 0 0 3px rgba(197,160,89,.28)}
+html body nav.bnav .bnav-item.on svg{color:#F1D79C!important}
+html body nav.bnav .bnav-item.on::before{display:none}
+
+/* الشريط العلوي: لمسة جمالية خفيفة (خط ذهبي وظل ناعم) */
+html body .aqh-header{box-shadow:0 8px 24px rgba(94,50,40,.10)!important;border-bottom:0!important;position:relative}
+html body .aqh-header::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(183,138,82,.75) 20%,rgba(183,138,82,.75) 80%,transparent);pointer-events:none}
+
+/* ===== اللمسات الأخيرة (تجريبي) ===== */
+html body #home.aqh .aqh-hero .aqh-cta-gold{background:linear-gradient(135deg,#DFBA73 0%,#C59B4B 50%,#9E7428 100%)!important;color:#4A1525!important;font-weight:700!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 4px 18px rgba(197,155,75,.38),inset 0 1px 0 rgba(255,255,255,.5)!important}
+html body #home.aqh .aqh-hero .aqh-cta-gold svg{color:#4A1525!important}
+html body #home.aqh .aqh-system-body p,html body #home.aqh .aqh-tool small,html body #home.aqh .aqh-tool p,html body #home.aqh .aqh-tool [data-soon]{color:#4E4342!important}
+html body #home.aqh .aqh-fuse .aqh-system .aqh-go{background:rgba(112,38,63,.1)!important;border:1px solid rgba(112,38,63,.45)!important;color:#70263F!important}
+html body #home.aqh .aqh-fuse .aqh-system .aqh-go svg{color:#70263F!important}
+html body #home.aqh .aqh-article .aqh-hook{color:#70263F;font-weight:600;font-size:.92rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #home.aqh .aqh-article .aqh-intro{color:#4E4342;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #home.aqh .aqh-article h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px!important}
+html body #home.aqh .aqh-article-txt{gap:8px!important}
+html body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+html body #home.aqh .aqh-system,html body #home.aqh .aqh-tool,html body #home.aqh .aqh-article,html body #home.aqh .aqh-cta,html body #home.aqh .aqh-cta-gold,html body nav.bnav .bnav-item{transition:transform .15s ease,box-shadow .2s!important}
+html body #home.aqh .aqh-system:active,html body #home.aqh .aqh-tool:active,html body #home.aqh .aqh-article:active,html body #home.aqh .aqh-cta:active,html body #home.aqh .aqh-cta-gold:active,html body nav.bnav .bnav-item:active{transform:scale(.98)!important}
+html body #home.aqh .aqh-band-arts .aqh-article p.aqh-hook,html body #home.aqh .aqh-band-arts .aqh-article p.aqh-intro{display:-webkit-box!important;margin:0!important}
+html body #home.aqh .aqh-band-arts .aqh-article{padding-bottom:62px!important}
+html body #home.aqh .aqh-band-arts .aqh-article p.aqh-intro{font-size:.86rem;line-height:1.75}
+
+/* ازاحة نص الهيرو لليمين بعيدا عن التمثال (ديسكتوب/تابلت فقط) */
+@media(min-width:761px){html body #home.aqh .aqh-hero{--hs:clamp(46px,18vw - 10px,220px)!important}}
+
+/* نافذة ابدأ رحلتك: تبويبات + سحب بين الأقسام */
+.hn-card>p{margin-bottom:10px!important}
+.hn-tabs{display:flex;gap:4px;padding:4px;margin:0 0 10px;border-radius:999px;background:rgba(160,122,58,.14)}
+.hn-tabs button{flex:1;min-height:36px;border:0;border-radius:999px;background:transparent;font:700 .84rem 'Cairo',sans-serif;color:#6a4a3a;cursor:pointer;transition:background .2s,color .2s}
+.hn-tabs button.is-on{background:linear-gradient(160deg,#7A3449,#5b2234);color:#fff;box-shadow:0 4px 10px rgba(91,34,52,.25)}
+.hn-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;direction:rtl;margin:0 -4px}
+.hn-track::-webkit-scrollbar{display:none}
+.hn-pane{flex:0 0 100%;scroll-snap-align:start;padding:0 4px;box-sizing:border-box}
+.hn-sub{margin:0 0 8px;font:600 .8rem 'Cairo',sans-serif;color:#8a6a2f}
+.hn-pane .hn-grid{margin:0 0 8px;min-height:150px;align-content:start}
+.hn-tile{position:relative}
+.hn-tile.is-soon{opacity:.6;cursor:default}
+.hn-tile em{position:absolute;bottom:4px;left:8px;font:700 .6rem 'Cairo',sans-serif;font-style:normal;color:#7a5522;background:rgba(217,185,121,.5);border-radius:999px;padding:1px 7px}
+.hn-dots{display:flex;gap:6px;justify-content:center;margin:2px 0 12px}
+.hn-dots i{width:6px;height:6px;border-radius:50%;background:rgba(160,122,58,.35);transition:width .2s,background .2s}
+.hn-dots i.is-on{width:18px;border-radius:4px;background:#7A3449}

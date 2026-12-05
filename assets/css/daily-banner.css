@@ -1,0 +1,133 @@
+/* Daily Energy Banner — styles scoped to #aqh-energy (home only) */
+#home.aqh #aqh-energy { display: block; position: relative; padding: 0; overflow: hidden; background: var(--aqh-card, #fff); border: 1px solid var(--aqh-line, #E5DED2); border-radius: var(--aqh-radius, 22px); min-height: 0; }
+#home.aqh #aqh-energy .dbn-stage { display: grid; position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
+#home.aqh #aqh-energy .dbn-stage:focus-visible { outline: 2px solid var(--antique-gold, #D9B979); outline-offset: -4px; border-radius: inherit; }
+#home.aqh #aqh-energy .dbn-stage.is-drag { cursor: grabbing; }
+#home.aqh #aqh-energy .dbn-slide { grid-area: 1 / 1; display: flex; flex-direction: row-reverse; align-items: center; gap: clamp(16px, 3vw, 36px); padding: clamp(22px, 3vw, 40px) clamp(20px, 3vw, 40px) 64px; min-width: 0; opacity: 0; visibility: hidden; transform: translateX(14px); transition: opacity var(--motion-slow, .6s) var(--ease-standard, ease), transform var(--motion-slow, .6s) var(--ease-standard, ease), visibility 0s linear var(--motion-slow, .6s); pointer-events: none; }
+#home.aqh #aqh-energy .dbn-slide.is-on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+#home.aqh #aqh-energy .dbn-copy { flex: 1 1 auto; min-width: 0; display: grid; gap: 8px; align-content: center; }
+#home.aqh #aqh-energy .dbn-ic { flex: 0 0 auto; width: clamp(56px, 7vw, 84px); height: clamp(56px, 7vw, 84px); border-radius: 50%; display: grid; place-items: center; color: var(--burgundy, #642B3C); border: 1px solid var(--antique-gold, #D9B979); background: var(--cream, #FBF8F2); }
+#home.aqh #aqh-energy .dbn-ic svg { width: 56%; height: 56%; }
+#home.aqh #aqh-energy .dbn-kicker { color: var(--antique-gold, #B8964F); font-size: .88rem; letter-spacing: .02em; }
+#home.aqh #aqh-energy .dbn-copy h2 { margin: 0; padding: 0; font-size: clamp(1.5rem, 2vw, 2rem); }
+#home.aqh #aqh-energy .aqh-energy-date { padding: 0; }
+#home.aqh #aqh-energy .dbn-theme { margin: 4px 0 0; line-height: 1.9; color: var(--charcoal, #29252A); font-size: 1.05rem; }
+#home.aqh #aqh-energy .dbn-theme-lg { font-size: clamp(1.1rem, 1.6vw, 1.4rem); }
+#home.aqh #aqh-energy .dbn-theme:empty, #home.aqh #aqh-energy .dbn-quote:empty { display: none; }
+#home.aqh #aqh-energy .dbn-cta { justify-self: start; margin-top: 6px; }
+/* ---- shared ---- */
+#home.aqh #aqh-energy .dbn-title { margin: 0; display: flex; align-items: center; gap: 10px; font-size: clamp(1.4rem, 1.9vw, 1.9rem); font-weight: 600; padding: 0; color: var(--charcoal, #29252A); }
+#home.aqh #aqh-energy .dbn-title svg, #home.aqh #aqh-energy .dbn-kicker svg { color: var(--antique-gold, #B8964F); flex: 0 0 auto; }
+#home.aqh #aqh-energy .dbn-src { display: none !important; }
+#home.aqh #aqh-energy { font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif; }
+#home.aqh #aqh-energy .dbn-title, #home.aqh #aqh-energy .dbn-big, #home.aqh #aqh-energy .dbn-headline, #home.aqh #aqh-energy .dbn-theme-lg, #home.aqh #aqh-energy .dbn-s4-head h2 { font-family: 'Amiri', 'Noto Naskh Arabic', serif; }
+#home.aqh #aqh-energy .dbn-dn { font-family: 'Cormorant Garamond', 'Amiri', serif; }
+#home.aqh #aqh-energy .dbn-gl { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-inline-end: .2em; flex: 0 0 auto; }
+#home.aqh #aqh-energy .dbn-moonsvg { display: block; width: 100%; height: auto; }
+#home.aqh #aqh-energy [data-f]:empty::before { content: '—'; opacity: .5; }
+/* ---- 1: طاقة اليوم (شريط عاجي: تاريخ + قمر + معلومات) ---- */
+#home.aqh #aqh-energy .dbn-s1 { background: linear-gradient(180deg, #FCFAF5, #F7F2E8); gap: clamp(14px, 2.4vw, 32px); }
+#home.aqh #aqh-energy .dbn-s1-main { order: 3; flex: 1 1 auto; min-width: 0; display: grid; gap: 10px; }
+#home.aqh #aqh-energy .dbn-s1-moon { order: 2; flex: 0 0 auto; width: clamp(84px, 11vw, 140px); }
+#home.aqh #aqh-energy .dbn-s1-date { order: 1; flex: 0 0 auto; display: grid; justify-items: center; gap: 4px; padding-inline-end: clamp(14px, 2.4vw, 32px); border-inline-end: 1px solid var(--aqh-line, #E5DED2); min-width: 110px; color: var(--muted-text, #746C68); }
+#home.aqh #aqh-energy .dbn-s1-date strong { color: var(--charcoal, #29252A); font-size: 1.15rem; font-weight: 600; }
+#home.aqh #aqh-energy .dbn-headline { margin: 0; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.8; color: var(--charcoal, #29252A); }
+#home.aqh #aqh-energy .dbn-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#home.aqh #aqh-energy .dbn-chips li { display: grid; gap: 1px; padding: 8px 14px; border: 1px solid var(--aqh-line, #E5DED2); border-radius: 12px; background: #fff; }
+#home.aqh #aqh-energy .dbn-chips small { font-size: .72rem; color: var(--muted-text, #746C68); }
+#home.aqh #aqh-energy .dbn-chips strong { font-size: .92rem; font-weight: 500; }
+/* ---- 2: القمر الحي (بني داكن) ---- */
+#home.aqh #aqh-energy .dbn-s2 { background: radial-gradient(120% 140% at 15% 50%, #4a2a30 0%, #331a20 60%, #2a1519 100%); color: #fff; overflow: hidden; }
+#home.aqh #aqh-energy .dbn-s2-moon { flex: 0 0 auto; width: clamp(130px, 20vw, 230px); margin-inline-start: clamp(-40px, -3vw, -14px); filter: drop-shadow(0 0 28px rgba(217,185,121,.18)); }
+#home.aqh #aqh-energy .dbn-kicker { display: flex; align-items: center; gap: 10px; color: #E6CC9A; font-size: 1rem; }
+#home.aqh #aqh-energy .dbn-big { margin: 2px 0 6px; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.25; color: #fff; font-weight: 500; }
+#home.aqh #aqh-energy .dbn-moonlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+#home.aqh #aqh-energy .dbn-moonlist li { display: grid; gap: 2px; }
+#home.aqh #aqh-energy .dbn-moonlist small { color: rgba(255,255,255,.6); font-size: .76rem; }
+#home.aqh #aqh-energy .dbn-moonlist strong { font-weight: 500; font-size: .98rem; color: #fff; line-height: 1.6; }
+#home.aqh #aqh-energy .dbn-sign { color: #E6CC9A; letter-spacing: .12em; font-size: .78rem; margin-top: 6px; }
+/* ---- 3: التاريخ والإشارة اليومية ---- */
+#home.aqh #aqh-energy .dbn-s3 { background: var(--cream, #FBF8F2); gap: clamp(16px, 3vw, 40px); }
+#home.aqh #aqh-energy .dbn-s3-date { order: 1; flex: 0 0 auto; display: grid; justify-items: center; gap: 2px; padding: 16px clamp(18px, 3vw, 40px); background: #F0E7DA; border-radius: 18px; color: var(--muted-text, #746C68); min-width: 160px; }
+#home.aqh #aqh-energy .dbn-s3-tag { color: var(--antique-gold, #A8863F); font-size: .85rem; border-bottom: 1px solid currentColor; padding-bottom: 3px; margin-bottom: 6px; }
+#home.aqh #aqh-energy .dbn-dn { font-family: 'Cormorant Garamond', 'Amiri', serif; font-size: clamp(3.8rem, 7vw, 5.6rem); line-height: 1.05; color: var(--burgundy, #642B3C); font-weight: 600; }
+#home.aqh #aqh-energy .dbn-s3-main { order: 2; flex: 1 1 auto; min-width: 0; display: grid; gap: 10px; }
+#home.aqh #aqh-energy .dbn-theme { margin: 0; line-height: 1.9; color: var(--charcoal, #29252A); }
+#home.aqh #aqh-energy .dbn-theme-lg { font-size: clamp(1.1rem, 1.6vw, 1.4rem); }
+#home.aqh #aqh-energy .dbn-src-note { color: var(--muted-text, #746C68); font-size: .78rem; }
+#home.aqh #aqh-energy .dbn-src-note:empty { display: none; }
+/* ---- 4: التحليل المختصر ---- */
+#home.aqh #aqh-energy .dbn-s4 { background: #FAF6EE; }
+#home.aqh #aqh-energy .dbn-tile { flex: 0 0 auto; width: clamp(84px, 11vw, 130px); aspect-ratio: 1; border-radius: 26px; background: #F1EADD; display: grid; place-items: center; color: #B08A3E; }
+#home.aqh #aqh-energy .dbn-tile svg { width: 62%; height: 62%; }
+#home.aqh #aqh-energy .dbn-s4-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#home.aqh #aqh-energy .dbn-s4-date { display: inline-flex; align-items: center; gap: 8px; color: var(--muted-text, #746C68); font-size: .88rem; }
+#home.aqh #aqh-energy .dbn-quote4 { margin: 0; color: var(--muted-text, #746C68); font-size: 1rem; line-height: 1.8; }
+#home.aqh #aqh-energy .dbn-quote4:empty { display: none; }
+#home.aqh #aqh-energy .dbn-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 4px; }
+#home.aqh #aqh-energy .dbn-unit { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 6px 10px; min-width: 0; }
+#home.aqh #aqh-energy .dbn-unit + .dbn-unit { border-inline-start: 1px solid var(--aqh-line, #E5DED2); }
+#home.aqh #aqh-energy .dbn-unit small { color: var(--muted-text, #746C68); font-size: .76rem; }
+#home.aqh #aqh-energy .dbn-unit small i { font-style: normal; display: block; font-size: .66rem; color: var(--antique-gold, #A8863F); }
+#home.aqh #aqh-energy .dbn-unit strong { font-size: .95rem; font-weight: 600; line-height: 1.6; color: var(--charcoal, #29252A); }
+#home.aqh #aqh-energy .dbn-planets { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--muted-text, #746C68); margin-top: 2px; }
+#home.aqh #aqh-energy .dbn-pl b { color: var(--burgundy, #642B3C); font-weight: 600; }
+#home.aqh #aqh-energy .dbn-pl em { font-style: normal; color: #A77C4A; }
+#home.aqh #aqh-energy .dbn-copy { flex: 1 1 auto; min-width: 0; display: grid; gap: 10px; align-content: center; }
+#home.aqh #aqh-energy .dbn-cta { justify-self: start; margin-top: 4px; }
+/* controls */
+#home.aqh #aqh-energy .dbn-ctrl { position: absolute; inset-inline: 0; bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 12px; z-index: 3; pointer-events: none; }
+#home.aqh #aqh-energy .dbn-ctrl > * { pointer-events: auto; }
+#home.aqh #aqh-energy .dbn-dots { display: flex; gap: 8px; }
+#home.aqh #aqh-energy .dbn-dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1px solid var(--antique-gold, #B8964F); background: transparent; cursor: pointer; transition: width var(--motion-base, .3s) var(--ease-standard, ease), background var(--motion-base, .3s) ease; }
+#home.aqh #aqh-energy .dbn-dot.is-on { width: 24px; border-radius: 6px; background: var(--antique-gold, #B8964F); }
+#home.aqh #aqh-energy .dbn-dot:focus-visible, #home.aqh #aqh-energy .dbn-arrow:focus-visible { outline: 2px solid var(--burgundy, #642B3C); outline-offset: 3px; }
+#home.aqh #aqh-energy .dbn-arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--aqh-line, #E5DED2); background: rgba(255, 255, 255, .9); color: var(--burgundy, #642B3C); display: none; place-items: center; cursor: pointer; padding: 0; }
+#home.aqh #aqh-energy .dbn-arrow svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { #home.aqh #aqh-energy .dbn-arrow { display: grid; } #home.aqh #aqh-energy .dbn-arrow:hover { border-color: var(--antique-gold, #D9B979); } }
+#home.aqh #aqh-energy .dbn-progress { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--antique-gold, #D9B979); transform-origin: right; transform: scaleX(0); opacity: .8; }
+#home.aqh #aqh-energy .dbn-progress.is-run { animation: dbnRun 30s linear forwards; }
+@keyframes dbnRun { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* responsive */
+@media (max-width: 720px) {
+  #home.aqh #aqh-energy .dbn-slide { flex-direction: column; align-items: stretch; padding: 22px 18px 62px; gap: 16px; }
+  #home.aqh #aqh-energy .dbn-s1-main, #home.aqh #aqh-energy .dbn-s3-main { order: 3; }
+  #home.aqh #aqh-energy .dbn-s1-moon { order: 1; width: 92px; align-self: center; }
+  #home.aqh #aqh-energy .dbn-s1-date { order: 2; border-inline-end: 0; padding-inline-end: 0; grid-auto-flow: column; justify-content: center; gap: 10px; min-width: 0; }
+  #home.aqh #aqh-energy .dbn-s2-moon { width: 120px; margin: 0 auto; }
+  #home.aqh #aqh-energy .dbn-s3-date { order: 1; min-width: 0; }
+  #home.aqh #aqh-energy .dbn-tile { width: 64px; border-radius: 18px; }
+  #home.aqh #aqh-energy .dbn-units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 0; }
+  #home.aqh #aqh-energy .dbn-unit:nth-child(3) { border-inline-start: 0; }
+  #home.aqh #aqh-energy .dbn-moonlist { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home.aqh #aqh-energy .dbn-slide { transition: none; transform: none; }
+  #home.aqh #aqh-energy .dbn-progress { display: none; }
+}
+
+/* منطقة لمس أكبر للنقاط دون تغيير شكلها */
+#home.aqh #aqh-energy .dbn-dot { position: relative; }
+#home.aqh #aqh-energy .dbn-dot::after { content: ""; position: absolute; inset: -12px -6px; }
+
+/* ===== Home hub: full-width wine band, sky link, closing CTA ===== */
+#home.aqh .aqh-band{background:radial-gradient(120% 160% at 85% 0%,#4a2535 0%,#351B28 55%,#2a1520 100%);padding:clamp(26px,4vw,52px) 0;margin-top:clamp(8px,2vw,24px)}
+#home.aqh .aqh-band #aqh-energy{box-shadow:0 18px 44px rgba(0,0,0,.35);border-color:rgba(217,185,121,.45)}
+#home.aqh .aqh-systems-shell{margin-top:0;padding-top:clamp(28px,4vw,52px)}
+#home.aqh .aqh-sky-link{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:9px 18px;border:1px solid var(--antique-gold,#D9B979);border-radius:999px;color:var(--burgundy,#642B3C);text-decoration:none;font-size:.95rem;background:rgba(255,255,255,.6);transition:background .25s ease,color .25s ease}
+#home.aqh .aqh-sky-link svg{width:18px;height:18px}
+#home.aqh .aqh-sky-link:hover,#home.aqh .aqh-sky-link:focus-visible{background:var(--burgundy,#642B3C);color:#fff;outline:none}
+#home.aqh .aqh-wheel-hint+.aqh-sky-link{display:flex;width:max-content;max-width:100%}
+#home.aqh .aqh-final{background:linear-gradient(180deg,#351B28,#29151f);color:#fff;text-align:center;padding:clamp(44px,7vw,92px) 0}
+#home.aqh .aqh-cta-in{display:grid;justify-items:center;gap:14px}
+#home.aqh .aqh-cta-ic{width:54px;height:54px;color:var(--antique-gold,#D9B979)}
+#home.aqh .aqh-final h2{margin:0;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:500;color:#fff}
+#home.aqh .aqh-final p{margin:0;max-width:560px;line-height:1.9;color:rgba(255,255,255,.78)}
+#home.aqh .aqh-cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;background:var(--antique-gold,#D9B979);color:#351B28;font-weight:600;text-decoration:none;margin-top:8px;transition:transform .25s ease,box-shadow .25s ease}
+#home.aqh .aqh-cta-btn:hover,#home.aqh .aqh-cta-btn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35);outline:2px solid #fff;outline-offset:3px}
+#home.aqh #aqh-energy .dbn-toggle{width:32px;height:32px;border-radius:50%;border:1px solid var(--aqh-line,#E5DED2);background:rgba(255,255,255,.9);color:var(--burgundy,#642B3C);display:grid;place-items:center;cursor:pointer;padding:0}
+#home.aqh #aqh-energy .dbn-toggle svg{width:14px;height:14px}
+#home.aqh #aqh-energy .dbn-toggle .i-play{display:none}
+#home.aqh #aqh-energy .dbn-toggle.is-paused .i-play{display:block}
+#home.aqh #aqh-energy .dbn-toggle.is-paused .i-pause{display:none}
+#home.aqh #aqh-energy .dbn-toggle:focus-visible{outline:2px solid var(--burgundy,#642B3C);outline-offset:3px}

@@ -1,0 +1,8 @@
+/* وضع خفيف: يشتغل تلقائيًا بس على الأجهزة اللي الصفحة بتتقل عليها (aq-lite.js بيقيس الفريمات). الأجهزة القوية ما بتتغيرش.
+   بيوقف الحركات الزخرفية المتكررة (لمعان، نجوم بتلمع، رسم الخطوط) وتغبيش الخلفية الزجاجية. الألوان والنصوص والتخطيط زي ما هي. */
+html.aq-lite body *:not(#_a):not(#_b):not(#_c):not(#aq-boot):not(#aq-boot *),
+html.aq-lite body *:not(#_a):not(#_b):not(#_c)::before,
+html.aq-lite body *:not(#_a):not(#_b):not(#_c)::after{animation-iteration-count:1!important}
+html.aq-lite body *:not(#_a):not(#_b):not(#_c):not(#_d){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.aq-lite img[data-aql]{animation:none!important}
+html.aq-lite .aqh-hero,html.aq-lite #dfx{will-change:auto!important}

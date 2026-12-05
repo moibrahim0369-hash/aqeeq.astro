@@ -1,0 +1,247 @@
+/* تحديث أيقونات الأبراج والكواكب ونوافذها بأسلوب مسطح أنيق، وتنظيم صفحتي خرائطك الشخصية والتوافق */
+:root{--ur-wine:#6A2038;--ur-gold:#C5A059;--ur-tile:#FBF3E4;--ur-line:#E3CFA3}
+/* بطاقات الأبراج */
+html body #signs .picker .sign{background:#fff!important;border:1px solid #EADFC9!important;border-radius:20px!important;box-shadow:0 2px 8px rgba(94,34,52,.05)!important;gap:10px}
+html body #signs .picker .sign .sg{width:58px!important;height:58px!important;border-radius:50%!important;display:grid!important;place-items:center;background:var(--ur-tile)!important;border:1px solid var(--ur-line)!important;box-shadow:none!important;color:var(--ur-wine)!important;filter:none!important;text-shadow:none!important}
+html body #signs .picker .sign .sg svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.5}
+html body #signs .picker .sign:is(.is-on,.on,.active,[aria-pressed=true]){background:linear-gradient(160deg,#7A3449,#5E2234)!important;border-color:var(--ur-gold)!important}
+html body #signs .picker .sign:is(.is-on,.on,.active,[aria-pressed=true]) .sg{background:rgba(255,248,234,.1)!important;border-color:rgba(232,207,152,.6)!important;color:#F3DFA8!important}
+/* أيقونات أكورديون الأبراج: كريمي بإطار ذهبي بدل الدوائر الداكنة اللامعة */
+html body :is(#signs,.sgs-sheet) .lpa-card .lpa-sum .lpa-ic:not(#_a):not(#_b){width:42px!important;height:42px!important;border-radius:14px!important;display:grid!important;place-items:center;background:var(--ur-tile)!important;border:1px solid var(--ur-line)!important;box-shadow:none!important;color:var(--ur-wine)!important;filter:none!important}
+html body :is(#signs,.sgs-sheet) .lpa-card .lpa-sum .lpa-ic:not(#_a) svg{width:22px!important;height:22px!important;stroke:currentColor!important;fill:none;stroke-width:1.6}
+html body :is(#signs,.sgs-sheet) .lpa-card .lpa-sum .lpa-ic:not(#_a) .sg{display:grid;place-items:center;color:inherit!important;background:none!important;box-shadow:none!important}
+html body :is(#signs,.sgs-sheet) .lpa-card{border-radius:18px!important;box-shadow:none!important;border:1px solid #EADFC9!important}
+html body .sgs-sheet .lpa-chev{box-shadow:none!important}
+/* خرائطك الشخصية والتوافق */
+html body section.rhub>.wrap{padding-top:6px!important}
+html body section.rhub .aq-section-topbar{margin:0 0 4px!important}
+html body section.rhub .rh-head{margin:0 0 12px!important}
+html body section#individual::before{opacity:.28!important;height:150px!important;top:40px!important}
+html body section#individual::after{opacity:.35!important}
+html body section#relationships::before{opacity:.07!important;filter:grayscale(.5)!important}
+html body section.rhub .rh-grid{gap:12px!important}
+html body section.rhub .rh-card{border-radius:20px!important;padding:14px 12px 12px!important;background:linear-gradient(180deg,#FFFDF8,#FBF3E2)!important;border:1px solid #E3CFA3!important;box-shadow:0 6px 18px rgba(94,34,52,.07)!important}
+html body section.rhub .rh-ico{width:56px!important;height:56px!important;border-radius:50%!important;background:linear-gradient(145deg,#7A3449,#5E2234)!important;border:1px solid var(--ur-gold)!important;color:#F3DFA8!important;box-shadow:0 6px 14px rgba(94,34,52,.22)!important}
+html body section.rhub .rh-ico svg{width:30px!important;height:30px!important;stroke-width:1.5!important}
+html body section.rhub .rh-card h3{color:#4A1224!important}
+html body #signs .picker .sign .sg,html body #signs .picker .sign .sg svg{opacity:1!important}
+html body #signs .picker .sign .sg svg{stroke:#6A2038!important;stroke-width:1.6!important;color:#6A2038!important}
+html body #signs .picker .sign:is(.is-on,.on,.active,[aria-pressed=true]) .sg svg{stroke:#F3DFA8!important}
+html body section#relationships .rh-head h2{font-size:1.45rem!important;line-height:1.5!important}
+html body section#relationships .rh-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body section#relationships .rh-card.is-soon{opacity:.8}
+html body section#relationships::after{content:"";position:absolute;left:0;right:0;bottom:70px;height:210px;z-index:-1;pointer-events:none;background:url(../art/motifs/orbit-lines.svg) center bottom/100% auto no-repeat;opacity:.28}
+html body .sgs-sheet .zp-fc h5 svg{width:40px!important;height:40px!important;padding:5px!important;box-sizing:border-box;border-radius:13px!important;background:var(--ur-tile)!important;border:1px solid var(--ur-line)!important;color:var(--ur-wine)!important;stroke:currentColor!important;stroke-width:1.6!important;box-shadow:none!important}
+html body .sgs-sheet .zp-glyph{width:60px!important;height:60px!important}
+html body .sgs-sheet .zp-glyph svg{width:34px!important;height:34px!important;stroke-width:1.5!important}
+/* موسوعة البرج: أيقونات الفصول بنفس أسلوب الأيقونات المسطحة */
+html body :is(#signs,#sgs-sheet,.sgs-sheet):not(#_a):not(#_b) .tx-ic{flex:0 0 42px!important;width:42px!important;height:42px!important;border-radius:14px!important;display:grid!important;place-items:center;background:var(--ur-tile)!important;border:1px solid var(--ur-line)!important;box-shadow:none!important;color:var(--ur-wine)!important;filter:none!important}
+html body :is(#signs,#sgs-sheet,.sgs-sheet):not(#_a):not(#_b) .tx-ic svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.6!important;stroke-linecap:round;stroke-linejoin:round}
+html body :is(#signs,#sgs-sheet,.sgs-sheet):not(#_a) .zp-sec .zp-h .tx-ic{margin-inline-start:0}
+/* هيرو الشيت: خلفية صلبة وطبقة مستقلة لمنع اختفائها أثناء التمرير على الموبايل */
+
+html body .sgs-sheet .zp-hero .zp-const,html body .sgs-sheet .zp-hero svg{transform:translateZ(0)}
+/* خلفية الأبراج: تلاشي ناعم من الأعلى بدل حد قاطع */
+html body :is(#signs,#sky) .aqa-art{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 30%,transparent 88%);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 30%,transparent 88%)}
+html body :is(#signs,#sky,section.rhub) .aq-section-topbar{border:0!important;box-shadow:none!important;background:transparent!important}
+html body :is(#signs,#sky,section.rhub) .aq-section-topbar::after,html body :is(#signs,#sky,section.rhub) .aq-section-topbar::before{display:none!important}
+html body section.rhub .wrap>.aq-section-topbar+*{border-top:0!important}
+html body section.rhub .aq-section-topbar{border-bottom:0!important}
+html body section.sec:is(#individual,#relationships,#signs,#sky,#compat,#astro-maps,#for-you,#invest,#lifepath-compat):not(#_a):not(#_b) .aq-section-topbar:not(#_c){border:0!important;box-shadow:none!important}
+
+/* ===== v20261125: header blend, hero lock, lighter icons, full-forecast polish ===== */
+html body header.aqh-header:not(#_a){border-bottom:0!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(255,253,248,.98) 0,rgba(250,244,232,.94) 70%,rgba(250,244,232,.0) 100%)!important}
+html body .sgs-sheet,html body #sgs-sheet{--sp-wine:#5E2234;--sp-gold:#C5A059;--sp-gold2:#E8CF98;--sp-brown:#4A2C1F;--sp-brown2:#6B3F28}
+
+/* smoothness: no heavy filters/shadows/transitions on icon tiles */
+html body :is(#signs,#sky,.sgs-sheet) :is(.sg,.tx-ic,.lpa-ic,.zp-h svg,.zp-fc h5 svg):not(#_a){filter:none!important;box-shadow:none!important;transition:none!important;animation:none!important;will-change:auto!important}
+html body #signs .picker .sign:not(#_a){transition:transform .12s ease!important;contain:layout paint}
+html body .sgs-sheet .aqm-sheet-body{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* full forecast block */
+html body .sgs-sheet .zp-full:not(#_a){padding:16px 16px 6px;border-radius:20px;background:#FFFDF8;border:1px solid var(--ur-line);box-shadow:none}
+html body .sgs-sheet .zp-full .zp-h:not(#_a){border-bottom:1px solid #EFE3C8;padding-bottom:12px;margin-bottom:12px!important;color:#6A2038}
+html body .sgs-sheet .zp-full .zp-h svg:not(#_a){width:38px!important;height:38px!important;padding:8px!important;border-radius:12px!important;background:var(--ur-tile)!important;border:1px solid var(--ur-line)!important;stroke:#6A2038!important;fill:none!important;stroke-width:1.6!important;box-sizing:border-box}
+html body .sgs-sheet .zp-overall:not(#_a){margin:0 0 6px;padding:0;color:#33241d;line-height:2;font-size:.97rem}
+html body .sgs-sheet .zp-trio:not(#_a){display:block;margin-top:4px}
+
+/* ===== v20261125b ===== */
+/* hero: flat solid block, no constellation, no gradients/layers that can fail to repaint */
+html body :is(.sgs-sheet,#sgs-sheet,#signs) .zp-hero:not(#_a){display:flex!important;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;background:#4A2C1F!important;background-image:none!important;transform:none!important;isolation:auto!important;backface-visibility:visible!important;min-height:130px;opacity:1!important;visibility:visible!important}
+html body :is(.sgs-sheet,#sgs-sheet,#signs) .zp-const,html body .sign-constellation-stage{display:none!important}
+/* top bar: no band, no line */
+html body .aq-section-topbar:not(#_a):not(#_b){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+/* one cream for every inner page, no tinted ambient layers */
+html body section.sec:is(#astro-maps,#sky,#signs,#compat,#for-you,#invest,#lifepath-compat,#relationships,#individual):not(#_a):not(#_b){background:linear-gradient(180deg,#FBF6EA 0,#F8F0DF 100%)!important}
+html body section.sec:is(#astro-maps,#sky,#signs,#compat,#for-you,#invest,#lifepath-compat,#relationships,#individual) .amb:not(#_a){display:none!important}
+/* performance on phones: loops run once, blur only where it matters */
+@media(max-width:820px){
+ html body *:not(#_a):not(#_b),html body *::before,html body *::after{animation-iteration-count:1!important}
+ html body :not([class*="sheet"]):not([class*="modal"]):not([class*="aqm-"]):not(nav):not(header):not(.aqn-dr):not([class*="bottom"]):not(#_a){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+html body .aq-section-topbar .aq-section-pill:not(#_a):not(#_b):not(#_c),html body .aq-section-topbar .aq-nav-btn:not(#_a):not(#_b):not(#_c){box-shadow:none!important;filter:none!important}
+html body .aq-section-topbar .aq-nav-actions:not(#_a):not(#_b):not(#_c){background:none!important;box-shadow:none!important;border:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+
+/* ===== v20261126a: batch 1 — unified rows, cards, forms, review-open ===== */
+/* one scrollable row: map tabs + vedic divisions */
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .eam-tabs{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;justify-content:flex-start!important;gap:8px!important;width:auto!important;margin:14px 0 16px!important;padding:4px 2px 8px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;scroll-snap-type:x proximity}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .eam-tabs::-webkit-scrollbar,html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .vc-chips::-webkit-scrollbar{display:none}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .eam-tabs button{flex:0 0 auto!important;white-space:nowrap!important;min-height:42px!important;padding:8px 16px!important;border-radius:999px!important;border:1px solid var(--ur-line)!important;background:#FFFDF8!important;color:#6A2038!important;font:700 .9rem 'Cairo',sans-serif!important;box-shadow:none!important;scroll-snap-align:center}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .eam-tabs button[aria-selected=true]{background:#6A2038!important;border-color:#C5A059!important;color:#FFF3D6!important}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .vc-chips{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:8px!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 8px!important;margin:8px 0 12px!important}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .vc-chip{flex:0 0 auto!important;min-width:74px;min-height:52px;padding:6px 12px!important;border-radius:14px!important;background:#FFFDF8;border:1px solid var(--ur-line)!important;box-shadow:none!important}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c):not(#_d) .vc-chip.on{background:#6A2038!important;border-color:#C5A059!important;color:#FFF3D6!important}
+html body section.sec#astro-maps .vx-top{margin:0 0 14px}
+/* follow-on cards + section icons: the personal-maps look (cream card, burgundy disc, gold line) */
+html body section.sec .aq-related .aq-rel:not(#_a){background:linear-gradient(180deg,#FFFDF8,#FBF3E4)!important;border:1px solid var(--ur-line)!important;border-radius:20px!important;box-shadow:none!important}
+html body section.sec .aq-related .aq-rel-i:not(#_a){width:48px!important;height:48px!important;border-radius:50%!important;background:#6A2038!important;border:1px solid #C5A059!important;color:#E8CF98!important;box-shadow:none!important;display:grid!important;place-items:center!important}
+html body section.sec .aq-related .aq-rel-i svg:not(#_a){width:22px!important;height:22px!important;stroke:#E8CF98!important;fill:none!important}
+html body :is(#signs,#sgs-sheet,.sgs-sheet) .zp-sec .zp-h > svg:not(#_a):not(#_b),html body :is(#signs,#sgs-sheet,.sgs-sheet) .zp-sec .zp-h .tx-ic:not(#_a):not(#_b){border-radius:50%!important;background:#6A2038!important;border:1px solid #C5A059!important;stroke:#E8CF98!important;color:#E8CF98!important}
+html body section.sec#astro-maps .eam-card:not(#_a),html body section.sec#astro-maps .eam-panel:not(#_a){background:#FFFDF8!important;border:1px solid var(--ur-line)!important;border-radius:20px!important;box-shadow:none!important}
+/* inputs: one cream box, thin gold frame */
+html body section.sec:is(#astro-maps,#compat,#chart,#matrix,#lifepath,#lifepath-compat) :is(.eam-form,.eam-panel,form) :is(select,input[type=text],input[type=number],input[type=date],input[type=time]):not(#_a){background-color:#FFFDF8!important;border:1px solid #D9BD86!important;border-radius:12px!important;min-height:44px;box-shadow:none!important;color:#3A1A24!important}
+html body section.sec:is(#astro-maps,#compat,#chart,#matrix,#lifepath,#lifepath-compat) :is(select,input):focus-visible{outline:2px solid #C5A059!important;outline-offset:1px}
+/* review mode: nothing locked, no soon badges */
+html.aq-review-open body .fy-lock,html.aq-review-open body .lpa-badge,html.aq-review-open body .syn-lock-overlay,html.aq-review-open body .rh-card.is-soon{display:none!important}
+html.aq-review-open body .syn-premium-content{filter:none!important;max-height:none!important;opacity:1!important;pointer-events:auto!important}
+/* top pills: always one scrollable row */
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar:not(#_d){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar :is(.aq-section-quick-links,.aq-nav-actions):not(#_d){display:flex!important;flex:1 1 auto!important;flex-wrap:nowrap!important;width:auto!important;min-width:0!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 0!important}
+html body section.sec .aq-section-topbar :is(.aq-section-quick-links,.aq-nav-actions)::-webkit-scrollbar{display:none}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar :is(.aq-section-pill,.aq-nav-btn,.aq-back-home-btn):not(#_d){flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;max-width:none!important}
+html body section.sec#compat:not(#_a):not(#_b):not(#_c) .aq-section-topbar:not(#_d){margin-top:64px!important}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar:not(#_d){max-width:100%!important;min-width:0!important;overflow:hidden!important;box-sizing:border-box}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar .aq-nav-actions .aq-section-quick-links:not(#_d),html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar .aq-section-quick-links .aq-nav-actions:not(#_d){overflow:visible!important;flex:0 0 auto!important}
+/* final: the bar itself is the single scroller */
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar:not(#_d):not(#_e){overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-block:4px!important}
+html body section.sec .aq-section-topbar::-webkit-scrollbar{display:none}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar :is(.aq-section-quick-links,.aq-nav-actions):not(#_d):not(#_e){flex:0 0 auto!important;overflow:visible!important;padding:0!important}
+html body section.sec#compat:not(#_a):not(#_b) .aq-section-topbar .aq-nav-btn.is-home:not(#_c){display:none!important}
+html body section.sec#compat:not(#_a):not(#_b) .aq-section-topbar .aq-section-quick-links:not(#_c):not(#_d):not(#_e){margin:0!important;position:static!important;transform:none!important}
+
+/* ===== v20261127a: matrix modes (pair / child) + year picker ===== */
+html body #matrix .mxm-switch{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:6px 0 14px;padding:2px 0 6px}
+html body #matrix .mxm-switch::-webkit-scrollbar{display:none}
+html body #matrix .mxm-switch button{flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--ur-line);background:#FFFDF8;color:#6A2038;font:700 .92rem 'Cairo',sans-serif;white-space:nowrap;cursor:pointer}
+html body #matrix .mxm-switch button[aria-selected=true]{background:#6A2038;border-color:#C5A059;color:#FFF3D6}
+html body #matrix .mxm-off{display:none!important}
+html body #matrix:not([data-mxm=solo]):not(:not([data-mxm])) :is(.mxp-axes,.mxp-feats,.mxp-reveal,.mxp-en){display:none!important}
+html body #matrix .mxm-panel{margin:0 0 18px}
+html body #matrix .mxm-form{display:grid;gap:12px;padding:16px;border-radius:20px;background:#FFFDF8;border:1px solid var(--ur-line)}
+html body #matrix .mxm-lead{margin:0;color:#4b3a33;line-height:1.9;font-size:.95rem}
+html body #matrix .mxm-grp{display:grid;gap:10px;padding:12px;border-radius:16px;background:#FBF3E4;border:1px solid #EBDCBB}
+html body #matrix .mxm-grp h4{margin:0;color:#6A2038;font:800 1rem 'Cairo',sans-serif}
+html body #matrix .mxm-form .field{display:grid!important;grid-template-columns:1fr!important;gap:6px;margin:0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+html body #matrix .mxm-form .field label{color:#6b4a3a;font:700 .86rem 'Cairo',sans-serif}
+html body #matrix .mxm-form .field input[type=text]{width:100%;box-sizing:border-box;padding:0 12px;font:600 1rem 'Cairo',sans-serif}
+html body #matrix .mxm-form .aq-ds{display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:8px}
+html body #matrix .mxm-form .aq-ds-src{display:none!important}
+html body #matrix .mxm-form .btn{width:100%;min-height:50px;border-radius:14px}
+html body #matrix .mxm-result{margin-top:16px;display:grid;gap:12px}
+html body #matrix .mxm-sum{padding:16px;border-radius:20px;background:#FFFDF8;border:1px solid var(--ur-line)}
+html body #matrix .mxm-sum h3{margin:0 0 4px;color:#6A2038;font:800 1.2rem 'Cairo',sans-serif}
+html body #matrix .mxm-sum p{margin:0 0 12px;color:#5b4a42;line-height:1.8;font-size:.9rem}
+html body #matrix .mxm-tab{display:grid;gap:6px}
+html body #matrix .mxm-row{display:grid;grid-template-columns:minmax(64px,1.2fr) repeat(5,1fr);gap:6px;align-items:center}
+html body #matrix .mxm-row span{color:#6A2038;font:700 .88rem 'Cairo',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #matrix .mxm-row b{display:grid;place-items:center;min-height:38px;border-radius:10px;background:#FBF3E4;border:1px solid #EBDCBB;color:#3A1A24;font:800 1rem 'Cairo',sans-serif}
+html body #matrix .mxm-row i{font:600 .7rem 'Cairo',sans-serif;color:#9a7a55;text-align:center;font-style:normal}
+html body #matrix .mxm-sep{height:1px;background:#E3CFA3;margin:4px 0}
+html body #matrix .mxm-sep + .mxm-row b{background:#6A2038;border-color:#C5A059;color:#FFF3D6}
+html body #matrix .mxm-acc{border-radius:20px;background:#FFFDF8;border:1px solid var(--ur-line);overflow:hidden}
+html body #matrix .mxm-acc > summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+html body #matrix .mxm-acc > summary::-webkit-details-marker{display:none}
+html body #matrix .mxm-ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#6A2038;border:1px solid #C5A059;color:#E8CF98}
+html body #matrix .mxm-ic svg{width:21px;height:21px}
+html body #matrix .mxm-t{flex:1;color:#6A2038;font:800 1.02rem 'Cairo',sans-serif;line-height:1.5}
+html body #matrix .mxm-chev{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #D9BD86;background:#FBF3E4;position:relative}
+html body #matrix .mxm-chev::after{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border-right:2px solid #6A2038;border-bottom:2px solid #6A2038;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+html body #matrix .mxm-acc[open] .mxm-chev::after{transform:translateY(2px) rotate(-135deg)}
+html body #matrix .mxm-body{padding:2px 16px 16px;border-top:1px solid #EFE3C8;display:grid;gap:12px}
+html body #matrix .mxm-intro{margin:12px 0 0;color:#33241d;line-height:2;font-size:.96rem}
+html body #matrix .mxm-en{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:12px;border-radius:16px;background:#FBF3E4;border:1px solid #EBDCBB}
+html body #matrix .mxm-num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#FFFDF8;border:1.5px solid #C5A059;color:#6A2038;font:800 1.1rem 'Cairo',sans-serif}
+html body #matrix .mxm-en b{display:block;color:#9a7a55;font:700 .8rem 'Cairo',sans-serif}
+html body #matrix .mxm-en b i{font-style:normal;color:#6A2038}
+html body #matrix .mxm-en strong{display:block;color:#3A1A24;font:800 1.05rem 'Cairo',sans-serif;margin:2px 0 4px}
+html body #matrix .mxm-en p{margin:0 0 4px;color:#4b3a33;line-height:1.85;font-size:.9rem}
+html body #matrix .mxm-en em{font-style:normal;font-weight:700;color:#6A2038}
+html body #matrix .mxm-note{margin:4px 0 0;text-align:center;color:#9a7a55;font-size:.8rem}
+/* year picker */
+html body #astro-maps .eam-yearpick{display:grid!important;gap:8px}
+html body #astro-maps .eam-yp{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center}
+html body #astro-maps .eam-yp-b{height:48px;border-radius:14px;border:1px solid #D9BD86;background:#FFFDF8;color:#6A2038;display:grid;place-items:center;cursor:pointer}
+html body #astro-maps .eam-yp-b svg{width:20px;height:20px}
+html body #astro-maps .eam-yp select{min-height:48px!important;text-align:center;text-align-last:center;font:800 1.1rem 'Cairo',sans-serif!important}
+html body #astro-maps .eam-yp-quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+html body #astro-maps .eam-yp-quick button{flex:1 0 auto;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--ur-line);background:#FBF3E4;color:#6A2038;font:700 .82rem 'Cairo',sans-serif;white-space:nowrap;cursor:pointer}
+html body #matrix:not(#_a):not(#_b):not(#_c) form.mxm-form .field:not(#_d){display:grid!important;grid-template-columns:1fr!important;gap:6px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) form.mxm-form .field label:not(#_d){display:block!important;grid-column:auto!important;margin:0!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) form.mxm-form .aq-ds:not(#_d){display:grid!important;grid-template-columns:1fr 1.3fr 1.2fr!important;gap:8px!important;width:100%!important;grid-column:auto!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) form.mxm-form .aq-ds select:not(#_d){width:100%!important;min-width:0!important}
+html body #matrix:not(#_a):not(#_b):not(#_c) form.mxm-form input[type=text]:not(#_d){width:100%!important;grid-column:auto!important}
+html body #matrix:not(#_a):not(#_b):not(#_c):not(#_d) .mxm-off:not(#_e):not(#_f){display:none!important}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar :is(.aq-section-quick-links,.aq-nav-actions):not(#_d):not(#_e):not(#_f){margin:0!important;position:static!important;transform:none!important;inset:auto!important}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar > *:not(#_d):not(#_e):not(#_f){position:static!important;margin-inline:0!important;transform:none!important}
+html body section.sec:not(#_a):not(#_b):not(#_c) .aq-section-topbar :is(.aq-section-quick-links,.aq-nav-actions):not(#_d):not(#_e):not(#_f){width:max-content!important;max-width:none!important;min-width:max-content!important}
+
+/* ===== v20261128a: result page (advanced maps) + glass accordions + matrix tiles ===== */
+html body section#astro-maps.eam-view-result:not(#_a):not(#_b) :is(.eam-hero,.eam-tabs,#eam-status):not(#_c){display:none!important}
+html body section#astro-maps.eam-view-result:not(.eam-keep-ctl):not(#_a) #eam-content > .eam-control:not(#_c){display:none!important}
+html body section#astro-maps.eam-view-result.eam-keep-ctl:not(#_a) #eam-content > .eam-control:not(#_c){margin:0 0 12px!important}
+html body section#astro-maps.eam-view-result.eam-keep-ctl .eam-control .eam-kicker,html body section#astro-maps.eam-view-result.eam-keep-ctl .eam-control > div:first-child p{display:none}
+html body section#astro-maps .eam-backbar{margin:6px 0 12px}
+html body section#astro-maps .eam-back{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid #C5A059;background:#FFFDF8;color:#6A2038;font:800 .92rem 'Cairo',sans-serif;cursor:pointer}
+html body section#astro-maps .eam-back svg{width:18px;height:18px}
+/* accordion: glass */
+html body #astro-maps .eam-acc{margin:0 0 12px;border-radius:22px;background:linear-gradient(160deg,rgba(255,253,248,.96),rgba(251,243,228,.9));border:1px solid #E3CFA3;box-shadow:0 6px 18px rgba(106,32,56,.07),inset 0 1px 0 rgba(255,255,255,.8);overflow:hidden}
+html body #astro-maps .eam-acc > summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+html body #astro-maps .eam-acc > summary::-webkit-details-marker{display:none}
+html body #astro-maps .eam-acc-ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#6A2038;border:1px solid #C5A059;color:#E8CF98}
+html body #astro-maps .eam-acc-ic svg{width:21px;height:21px}
+html body #astro-maps .eam-acc-t{flex:1;color:#6A2038;font:800 1.02rem 'Cairo',sans-serif;line-height:1.5}
+html body #astro-maps .eam-acc-ch{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #D9BD86;background:#FBF3E4;position:relative}
+html body #astro-maps .eam-acc-ch::after{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border-right:2px solid #6A2038;border-bottom:2px solid #6A2038;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+html body #astro-maps .eam-acc[open] .eam-acc-ch::after{transform:translateY(2px) rotate(-135deg)}
+html body #astro-maps .eam-acc-body{padding:4px 14px 16px;border-top:1px solid #EFE3C8}
+html body #astro-maps .eam-acc-body > .eam-card,html body #astro-maps .eam-acc-body > .eam-wheel,html body #astro-maps .eam-acc-body > .eam-table-wrap,html body #astro-maps .eam-acc-body > .eam-event-list{margin:10px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body #astro-maps .eam-acc-body > .eam-card p{margin:10px 0 0;line-height:2;color:#33241d}
+/* tones: light = green glass, shadow = red glass, neutral = gold glass */
+html body #astro-maps .eam-t-n .eam-acc-ic{background:linear-gradient(145deg,#4F8A58,#2F5A32);border-color:#B7D3B2;color:#EAF5E6}
+html body #astro-maps .eam-t-n{border-color:#BFD8BA;background:linear-gradient(160deg,rgba(247,252,245,.97),rgba(228,240,225,.85))}
+html body #astro-maps .eam-t-s .eam-acc-ic{background:linear-gradient(145deg,#B5483E,#8E2A22);border-color:#E3B3AC;color:#FBE7E3}
+html body #astro-maps .eam-t-s{border-color:#E3B3AC;background:linear-gradient(160deg,rgba(255,250,248,.97),rgba(248,226,222,.85))}
+/* aspects as tone chips */
+html body #astro-maps .eam-aspects{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+html body #astro-maps .eam-aspects li{display:grid;gap:2px;padding:10px 14px;border-radius:14px;border:1px solid #E3CFA3;border-inline-start:5px solid #C5A059;background:#FBF3E4}
+html body #astro-maps .eam-aspects li strong{color:#3A1A24;font:800 .95rem 'Cairo',sans-serif;line-height:1.7}
+html body #astro-maps .eam-aspects li span{color:#8a6a45;font-size:.8rem}
+html body #astro-maps .eam-aspects li.eam-as-n{background:#EAF3E7;border-color:#BFD8BA;border-inline-start-color:#4F8A58}
+html body #astro-maps .eam-aspects li.eam-as-s{background:#FBE9E6;border-color:#E3B3AC;border-inline-start-color:#B5483E}
+/* vedic chart rows + key */
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c) .vc-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c) .vc-rows li.vc-r{display:grid;grid-template-columns:38px 1fr;grid-template-areas:"ab nm" "ab sg";gap:0 10px;align-items:center;padding:8px 10px;border-radius:14px;border:1px solid #E3CFA3;background:#FBF3E4;direction:rtl}
+html body #astro-maps .vc-r .vc-ab{grid-area:ab;display:grid;place-items:center;height:30px;border-radius:999px;font:800 .78rem 'Cairo',sans-serif;border:1.3px solid #C5A059;background:#F8EBCB;color:#6E5319}
+html body #astro-maps .vc-r b{grid-area:nm;color:#3A1A24;font:800 .92rem 'Cairo',sans-serif}
+html body #astro-maps .vc-r .vc-sg{grid-area:sg;color:#7a5a3a;font-size:.8rem;display:block}
+html body #astro-maps .vc-r em{display:none}
+html body #astro-maps .vc-r.vc-t-n{background:#EAF3E7;border-color:#BFD8BA}html body #astro-maps .vc-r.vc-t-n .vc-ab{background:#E4F0E1;border-color:#7FA67D;color:#2F5A32}
+html body #astro-maps .vc-r.vc-t-s{background:#FBE9E6;border-color:#E3B3AC}html body #astro-maps .vc-r.vc-t-s .vc-ab{background:#F8E2DE;border-color:#C9786E;color:#8E2A22}
+html body #astro-maps .vc-key{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+html body #astro-maps .vc-key i{font:700 .78rem 'Cairo',sans-serif;font-style:normal;padding:3px 12px;border-radius:999px;border:1.3px solid #C5A059;background:#F8EBCB;color:#6E5319}
+html body #astro-maps .vc-key i.vc-t-n{background:#E4F0E1;border-color:#7FA67D;color:#2F5A32}
+html body #astro-maps .vc-key i.vc-t-s{background:#F8E2DE;border-color:#C9786E;color:#8E2A22}
+html body #astro-maps .vc-key i.vc-t-l{background:#6A2038;border-color:#C5A059;color:#FFF3D6}
+/* matrix mode tiles: three separate icon cards side by side */
+html body #matrix .mxm-switch{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;overflow:visible!important;padding:2px 0 8px!important}
+html body #matrix .mxm-switch button{display:grid!important;justify-items:center;align-content:start;gap:8px;min-height:104px!important;padding:12px 6px!important;border-radius:20px!important;white-space:normal!important;text-align:center;line-height:1.4;box-shadow:0 4px 14px rgba(106,32,56,.07)}
+html body #matrix .mxm-sic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#FBF3E4;border:1px solid #D9BD86;color:#6A2038}
+html body #matrix .mxm-sic svg{width:24px;height:24px}
+html body #matrix .mxm-slb{font:800 .86rem 'Cairo',sans-serif}
+html body #matrix .mxm-switch button[aria-selected=true] .mxm-sic{background:#FFF3D6;border-color:#C5A059;color:#6A2038}
+/* arcana number tones in pair/child */
+html body #matrix .mxm-num.mxm-tn-s{background:#F8E2DE;border-color:#C9786E;color:#8E2A22}
+html body #matrix .mxm-num.mxm-tn-g{background:#E4F0E1;border-color:#7FA67D;color:#2F5A32}
+html body section#astro-maps.eam-view-result:not(#_a):not(#_b):not(#_c) .eam-tabs:not(#_d):not(#_e):not(#_f),html body section#astro-maps.eam-view-result:not(#_a):not(#_b):not(#_c) .eam-hero:not(#_d):not(#_e):not(#_f){display:none!important}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c) .eam-acc-body > :is(.eam-card,.eam-wheel,.eam-table-wrap,.eam-event-list):not(#_d):not(#_e){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c) .eam-acc-body .eam-aspects:not(#_d):not(#_e){border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+html body section.sec#astro-maps:not(#_a):not(#_b):not(#_c) .vc-r .vc-sg:not(#_d){white-space:nowrap;font-size:.74rem}

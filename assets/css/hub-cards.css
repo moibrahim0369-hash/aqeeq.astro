@@ -1,0 +1,126 @@
+/* اكتشف hub cards: the same language as the forecast cards.
+   Small sharp image card, 20px radius, dark panel behind the bottom text,
+   icon kept as a small cream chip so the card still says what it is.
+   Scoped to #aqh-cardswap. Visual only. */
+
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system:not(#_h0):not(#_h1):not(#_h2):not(#_h3){
+  box-sizing:border-box!important;
+  flex:0 0 158px!important;
+  width:158px!important;
+  height:248px!important;
+  max-width:none!important;
+  min-height:0!important;
+  border-radius:20px!important;
+  overflow:hidden!important;
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  padding:10px!important;
+  text-decoration:none!important;
+  color:#FFFAF0!important;
+  background:var(--img,linear-gradient(180deg,#4a2b39,#241a20)) center/cover no-repeat #241a20!important;
+  box-shadow:0 14px 28px -20px rgba(18,6,14,.9),inset 0 0 0 1px rgba(255,236,196,.16)!important;
+}
+/* the dark panel behind the bottom text, so the title reads on any image */
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system:not(#_h0):not(#_h1):not(#_h2):not(#_h3)::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:70%;
+  background:linear-gradient(180deg,rgba(16,7,12,0) 0%,rgba(16,7,12,.66) 42%,rgba(16,7,12,.93) 100%);
+  pointer-events:none;z-index:0;
+}
+/* the icon stays, small and cream, in the top corner */
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-system-ico:not(#_h0):not(#_h1){
+  position:absolute!important;
+  top:10px!important;
+  inset-inline-end:10px!important;
+  inset-inline-start:auto!important;
+  width:28px!important;height:28px!important;
+  margin:0!important;
+  border-radius:50%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:rgba(255,252,242,.88)!important;
+  border:1px solid rgba(201,164,106,.9)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 10px -6px rgba(20,6,14,.7)!important;
+  color:#6E1B36!important;
+  z-index:2!important;
+}
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-system-ico svg{width:15px!important;height:15px!important;stroke-width:1.7!important}
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-system-body:not(#_h0):not(#_h1){
+  position:relative!important;z-index:1!important;
+  display:flex!important;flex-direction:column!important;gap:3px!important;
+  padding:0!important;margin:0!important;text-align:start!important;
+}
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-system-body h3:not(#_h0):not(#_h1){
+  font:700 12.5px/1.4 "IBM Plex Sans Arabic",sans-serif!important;
+  color:#FFFAF0!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.55)!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;
+  overflow:hidden!important;
+  margin:0!important;padding:0!important;
+}
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-system-body p:not(#_h0):not(#_h1){
+  font:500 9.5px/1.45 "IBM Plex Sans Arabic",sans-serif!important;
+  color:rgba(255,246,226,.86)!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  margin:0!important;padding:0!important;
+}
+html body #home.aqh #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-go:not(#_h0):not(#_h1){
+  position:relative!important;z-index:1!important;
+  background:none!important;border:0!important;
+  padding:0!important;margin:2px 0 0!important;
+  display:flex!important;align-items:center!important;gap:5px!important;
+  box-shadow:none!important;color:#F2DCAE!important;
+}
+html body #home.aqh #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-go:not(#_h0):not(#_h1) b{
+  font:700 10px/1 "IBM Plex Sans Arabic",sans-serif!important;
+  color:#F8E6BC!important;-webkit-text-fill-color:#F8E6BC!important;background:none!important;border:0!important;
+  padding:0!important;margin:0!important;box-shadow:none!important;white-space:nowrap!important;
+  letter-spacing:.2px!important;text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
+}
+html body #home.aqh #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system .aqh-go:not(#_h0):not(#_h1) svg{display:block!important;visibility:visible!important;opacity:1!important;width:12px!important;height:12px!important;flex:0 0 12px!important;stroke-width:2.2!important;color:#F8E6BC!important;stroke:#F8E6BC!important;fill:none!important}
+/* the row itself: a real horizontal scroll, like the forecast row */
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-systems:not(#_h0):not(#_h1){
+  display:flex!important;
+  gap:10px!important;
+  padding:2px 14px 14px!important;
+  overflow-x:auto!important;
+  scroll-snap-type:x proximity!important;
+  scrollbar-width:none!important;
+}
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-systems::-webkit-scrollbar{display:none}
+html body #aqh-cardswap :is(#services-catalog,#services-catalog-compat) .aqh-system{scroll-snap-align:start!important}
+
+/* the gene keys hub section (#aqhx) uses the same card, so both read as one language */
+html body #aqhx .aqhx-card:not(#_h0):not(#_h1):not(#_h2):not(#_h3){
+  box-sizing:border-box!important;flex:0 0 158px!important;width:158px!important;height:248px!important;
+  border-radius:20px!important;overflow:hidden!important;position:relative!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:5px!important;
+  padding:10px!important;text-decoration:none!important;color:#FFFAF0!important;
+  background:var(--img,linear-gradient(180deg,#4a2b39,#241a20)) center/cover no-repeat #241a20!important;
+  box-shadow:0 14px 28px -20px rgba(18,6,14,.9),inset 0 0 0 1px rgba(255,236,196,.16)!important;
+}
+html body #aqhx .aqhx-card:not(#_h0):not(#_h1):not(#_h2):not(#_h3)::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:70%;
+  background:linear-gradient(180deg,rgba(16,7,12,0) 0%,rgba(16,7,12,.66) 42%,rgba(16,7,12,.93) 100%);
+  pointer-events:none;z-index:0;
+}
+html body #aqhx .aqhx-card > *{position:relative!important;z-index:1!important}
+html body #aqhx .aqhx-card .aqhx-top b{
+  font:600 9.5px/1.3 "IBM Plex Sans Arabic",sans-serif!important;padding:4px 9px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,236,196,.38)!important;color:#FFF6E2!important;
+}
+html body #aqhx .aqhx-card .aqhx-mid strong{
+  font:700 12.5px/1.4 "IBM Plex Sans Arabic",sans-serif!important;color:#FFFAF0!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.55)!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;overflow:hidden!important;
+}
+html body #aqhx .aqhx-card .aqhx-more{
+  font:600 9.5px/1 "IBM Plex Sans Arabic",sans-serif!important;color:#F2DCAE!important;
+  display:flex!important;align-items:center!important;gap:4px!important;
+}
+html body #aqhx .aqhx-row:not(#_h0):not(#_h1){
+  display:flex!important;gap:10px!important;padding:2px 14px 14px!important;overflow-x:auto!important;scrollbar-width:none!important;
+}
+html body #aqhx .aqhx-row::-webkit-scrollbar{display:none}

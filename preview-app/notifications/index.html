@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>معاينة · إشعارات عقيق</title>
+<style>
+:root{
+  --cream:#fffaf0;--plum:#5a182a;--gold:#c8963a;--ink:#3a2a22;--mut:#8a7366;
+  --gb:rgba(200,150,58,.42);--line:rgba(200,150,58,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+@font-face{font-family:Cairo;font-weight:600;src:url(../../assets/fonts/Cairo-600.woff) format('woff');font-display:swap}
+@font-face{font-family:Cairo;font-weight:800;src:url(../../assets/fonts/Cairo-800.woff) format('woff');font-display:swap}
+@font-face{font-family:Amiri;font-weight:700;src:url(../../assets/fonts/Amiri-Bold.woff2) format('woff2');font-display:swap}
+html,body{margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.75}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 56px}
+.banner{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:rgba(255,253,247,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);font-size:.72rem;font-weight:800;color:#8a6a2f}
+.banner .sw{display:flex;gap:6px}
+.banner button{font-family:Cairo;cursor:pointer;border:1px solid rgba(200,150,58,.45);border-radius:999px;padding:5px 10px;font-size:.7rem;font-weight:800;background:rgba(255,255,255,.75);color:#8a6a2f}
+.banner button.on{background:linear-gradient(135deg,#fbeecd,#e7c684);color:#5a182a;border-color:rgba(200,150,58,.85)}
+h1{font:700 1.9rem/1.35 Amiri,serif;color:var(--plum);margin:26px 0 6px}
+.lead{font-size:.92rem;color:#6d5a4c;font-weight:600;margin:0 0 6px}
+.note{font-size:.78rem;color:var(--mut);font-weight:700;margin:0 0 26px}
+h2{font:700 1.25rem/1.4 Amiri,serif;color:var(--plum);margin:34px 0 4px}
+h2 .num{font-family:Cairo;font-weight:800;font-size:.72rem;color:#b08a45;margin-inline-start:8px;vertical-align:middle}
+.sub{font-size:.8rem;color:var(--mut);font-weight:700;margin:0 0 14px}
+
+/* ===== phone ===== */
+.phone{position:relative;border-radius:34px;padding:14px 12px 16px;box-shadow:0 22px 50px rgba(120,70,30,.16);border:1px solid rgba(200,150,58,.3);overflow:hidden;transition:background .35s}
+.phone.light{background:linear-gradient(180deg,#fdf6e8,#f6ead4 55%,#f2e2c6)}
+.phone.dark{background:linear-gradient(180deg,#2b2530,#221d27 55%,#191520)}
+.pbar{display:flex;align-items:center;justify-content:space-between;font-size:.66rem;font-weight:800;margin:0 6px 10px;letter-spacing:.2px}
+.phone.light .pbar{color:#8a6a2f}
+.phone.dark .pbar{color:#b9aec4}
+.ntf{border-radius:22px;padding:12px 14px 13px;margin:0 0 9px;position:relative}
+.phone.light .ntf{background:#ffffff;border:1px solid rgba(120,90,50,.12);box-shadow:0 6px 16px rgba(120,70,30,.10)}
+.phone.dark .ntf{background:rgba(38,33,44,.92);border:1px solid rgba(255,255,255,.07);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.ntf .top{display:flex;align-items:center;gap:7px;font-size:.63rem;font-weight:800;margin:0 0 7px}
+.phone.light .ntf .top{color:#9c8368}
+.phone.dark .ntf .top{color:#a99fb3}
+.ntf .top .ico{width:19px;height:19px;border-radius:50%;object-fit:cover;background:#fff;flex:0 0 auto}
+.ntf .top .app{letter-spacing:.2px}
+.ntf .top .time{margin-inline-start:auto;font-weight:700;opacity:.9}
+.ntf .ttl{font-weight:800;font-size:.9rem;line-height:1.5;margin:0}
+.phone.light .ntf .ttl{color:#5a182a}
+.phone.dark .ntf .ttl{color:#f3e7d3}
+.ntf .body{font-size:.78rem;font-weight:600;line-height:1.68;margin:5px 0 0}
+.phone.light .ntf .body{color:#4a3a30}
+.phone.dark .ntf .body{color:#ded5e2}
+.pfoot{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
+.pfoot span{flex:1;text-align:center;font-size:.66rem;font-weight:800;border-radius:999px;padding:7px 0}
+.phone.light .pfoot span{background:rgba(255,255,255,.7);color:#8a6a2f;border:1px solid rgba(200,150,58,.25)}
+.phone.dark .pfoot span{background:rgba(255,255,255,.06);color:#b9aec4;border:1px solid rgba(255,255,255,.08)}
+
+/* ===== timeline ===== */
+.day{margin:0 0 4px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(200,150,58,.16)}
+.row:last-child{border-bottom:0}
+.row .t{flex:0 0 58px;font-size:.78rem;font-weight:800;color:#b08a45;padding-top:2px}
+.row .c{flex:1 1 auto}
+.row .first{font-size:.85rem;font-weight:800;color:var(--plum)}
+.row .rest{font-size:.78rem;font-weight:600;color:#5c4a3d;margin-top:2px}
+
+/* ===== copy cards ===== */
+.grp{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,250,240,.6));border:1px solid var(--gb);border-radius:22px;padding:14px 15px;margin:0 0 12px;box-shadow:0 10px 24px rgba(120,70,30,.07)}
+.grp .gh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.grp .gh b{font:700 1.05rem/1.3 Amiri,serif;color:var(--plum)}
+.grp .gh i{font-style:normal;font-size:.63rem;font-weight:800;color:#a98a5c}
+.txt{padding:9px 0;border-top:1px solid rgba(200,150,58,.14)}
+.txt:first-of-type{border-top:0;padding-top:2px}
+.txt .k{font-size:.62rem;font-weight:800;color:#b08a45;margin:0 0 1px}
+.txt .v{font-size:.84rem;font-weight:800;color:var(--plum);line-height:1.6}
+.txt .b{font-size:.8rem;font-weight:600;color:#4a3a30;line-height:1.72;margin-top:3px}
+
+/* ===== rules ===== */
+ul.rules{list-style:none;margin:0;padding:0}
+ul.rules li{position:relative;padding:0 20px 9px 0;font-size:.83rem;font-weight:600;color:#4a3a30}
+ul.rules li::before{content:"";position:absolute;right:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#e7c684,#c8963a)}
+
+/* ===== tech ===== */
+.tech{display:grid;gap:10px}
+.tech .box{border:1px solid var(--gb);border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.62)}
+.tech .box b{display:block;font-size:.8rem;color:var(--plum);margin:0 0 3px}
+.tech .box p{margin:0;font-size:.78rem;font-weight:600;color:#5c4a3d}
+.tech .box.warn{background:rgba(255,247,229,.9);border-color:rgba(200,150,58,.55)}
+.fin{margin:34px 0 0;padding:18px 16px;border-radius:22px;background:linear-gradient(135deg,rgba(251,238,205,.9),rgba(240,220,180,.55));border:1px solid rgba(200,150,58,.5);text-align:center}
+.fin b{display:block;font:700 1.1rem/1.4 Amiri,serif;color:var(--plum);margin:0 0 4px}
+.fin p{margin:0;font-size:.79rem;font-weight:700;color:#6d5a4c}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <span>معاينة · إشعارات عقيق</span>
+  <span class="sw">
+    <button id="bl" class="on" onclick="setV('light')">فاتح</button>
+    <button id="bd" onclick="setV('dark')">غامق</button>
+  </span>
+</div>
+
+<div class="wrap">
+
+  <h1>إشعارات عقيق</h1>
+  <p class="lead">3 أو 4 في اليوم، متفرقة، للي عنده خريطة محفوظة.</p>
+  <p class="note">معاينة فقط. الموقع ما اتغيرش، ومش هيتغير غير لما تقول «ثبت».</p>
+
+  <h2>الشكل <span class="num">01</span></h2>
+  <p class="sub">زي ما هتظهر في شريط الإشعارات. العنوان هو أول جملة من النص نفسه، مفيش اسم قسم فوقه. الفاتح والغامق بيتغيروا مع ثيم الموبايل، مش بإيدنا.</p>
+
+  <div class="phone light" id="phone">
+    <div class="pbar"><span>9:12</span><span>الإشعارات</span></div>
+
+    <div class="ntf">
+      <div class="top"><img class="ico" src="../../assets/images/brand/logo-mark-160.png" alt=""><span class="app">عقيق</span><span class="time">8:10 ص</span></div>
+      <div class="ttl">يقترب أحدهم فتتراجع خطوة</div>
+      <div class="body">ليس لأنه لا يستحق، بل لأن القرب نفسه يوقظ شيئاً لم يُشفَ بعد. هذه الدورة تطلب منك أن تبقى في مكانك دقيقة أطول.</div>
+    </div>
+
+    <div class="ntf">
+      <div class="top"><img class="ico" src="../../assets/images/brand/logo-mark-160.png" alt=""><span class="app">عقيق</span><span class="time">1:40 م</span></div>
+      <div class="ttl">كيف أفرّق بين ما أريده وما أخاف أن أفقده؟</div>
+    </div>
+
+    <div class="ntf">
+      <div class="top"><img class="ico" src="../../assets/images/brand/logo-mark-160.png" alt=""><span class="app">عقيق</span><span class="time">10:05 م</span></div>
+      <div class="ttl">اليوم للإغلاق لا للبداية</div>
+    </div>
+
+    <div class="pfoot"><span>مسح</span><span>ضبط الإشعارات</span></div>
+  </div>
+
+  <h2>يوم كامل <span class="num">02</span></h2>
+  <p class="sub">التوزيع اللي أنصح بيه: واحد طويل، واحد سؤال، واحد عبور، وواحد قصير. مش كلهم بنفس الثقل.</p>
+  <div class="day">
+    <div class="row"><div class="t">8:10 ص</div><div class="c"><div class="first">يقترب أحدهم فتتراجع خطوة</div><div class="rest">ليس لأنه لا يستحق، بل لأن القرب نفسه يوقظ شيئاً لم يُشفَ بعد.</div></div></div>
+    <div class="row"><div class="t">1:40 م</div><div class="c"><div class="first">كيف أفرّق بين ما أريده وما أخاف أن أفقده؟</div></div></div>
+    <div class="row"><div class="t">6:20 م</div><div class="c"><div class="first">تبدأ الزهرة رجوعها اليوم</div><div class="rest">أربعة أسابيع يعود فيها حديث قديم. لا تُغلق باباً الآن؛ الأبواب تُغلق بعد أن تهدأ.</div></div></div>
+    <div class="row"><div class="t">10:05 م</div><div class="c"><div class="first">اليوم للإغلاق لا للبداية</div></div></div>
+  </div>
+
+  <h2>النصوص الجاهزة <span class="num">03</span></h2>
+  <p class="sub">14 نصاً جاهزاً. العنوان هو أول جملة، والنص تحته. في النسخة النهائية العبور بيتولد من عبور صاحب الخريطة نفسه.</p>
+
+  <div class="grp">
+    <div class="gh"><b>طويل · عنوان وسطرين لثلاثة</b><i>4 نصوص</i></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">يقترب أحدهم فتتراجع خطوة</div><div class="b">ليس لأنه لا يستحق، بل لأن القرب نفسه يوقظ شيئاً لم يُشفَ بعد. هذه الدورة تطلب منك أن تبقى في مكانك دقيقة أطول.</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">الصبر لا يعالج الغضب، يؤجله</div><div class="b">منذ سنوات تعالجه بالصبر. في هذا العبور سيتسرب من مكان لا تتوقعه: نبرتك، أو صمتك، أو جسدك.</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">ما تخاف أن تخسره هو ما تحتاجه</div><div class="b">الخوف لا يظهر إلا حول شيء ثمين. اسأل نفسك: هل أخاف أن أخسره، أم أخاف أن أحتاجه إلى هذا الحد؟</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">الوقت لا يتولى شيئاً</div><div class="b">هذا الأسبوع يضع حداً لأمر كنت تظن أن الوقت سيتولاه. هناك كلمة لم تُقل، وهي وحدها التي تُبقي الأمر مفتوحاً.</div></div>
+  </div>
+
+  <div class="grp">
+    <div class="gh"><b>سؤال · عنوان فقط</b><i>3 نصوص</i></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">كيف أفرّق بين ما أريده وما أخاف أن أفقده؟</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">ما الذي أفعله حتى لا يظن أحد أنني توقفت؟</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">لو لم يكن أحد يراقب، ما الذي كنت سأتوقف عنه اليوم؟</div></div>
+  </div>
+
+  <div class="grp">
+    <div class="gh"><b>عبور · عنوان وسطرين</b><i>3 نصوص</i></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">تبدأ الزهرة رجوعها اليوم</div><div class="b">أربعة أسابيع يعود فيها حديث قديم، أو سؤال قديم عن قيمتك. لا تُغلق باباً الآن؛ الأبواب تُغلق بعد أن تهدأ.</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">القمر يدخل بيتك الرابع مساءً</div><div class="b">ساعتان تحتاج فيهما إلى البيت، لا إلى الكلام. أعطِ نفسك ما كنت تطلبه من غيرك.</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">عطارد يقترن بزحل اليوم</div><div class="b">تتباطأ الأفكار عمداً. لا قرار، ولا ردّ على رسالة تكتبها وأنت غاضب. الفكرة التي تصل اليوم تصل متأخرة، لكنها صحيحة.</div></div>
+  </div>
+
+  <div class="grp">
+    <div class="gh"><b>قصير · عنوان فقط</b><i>4 نصوص</i></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">اليوم للإغلاق لا للبداية</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">لا تُجِب قبل أن تعرف ما تشعر به</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">«لا» مرة واحدة، بهدوء، ومن غير تفسير</div></div>
+    <div class="txt"><div class="k">العنوان</div><div class="v">الهدوء على السطح، والازدحام تحت</div></div>
+  </div>
+
+  <h2>قواعد الكتابة <span class="num">04</span></h2>
+  <p class="sub">اللي بيمنع الإشعار إنه يبقى إعلان أو نصيحة عامة.</p>
+  <ul class="rules">
+    <li>العنوان هو أول جملة من النص. مفيش أسماء أقسام زي «تذكير نمطك» أو «عبور جديد» — الإشعار بيدخل في الكلام على طول.</li>
+    <li>الجملة الأولى هي الإشعار كله. لو ما شدّتش في ست كلمات، النص ما ينفعش.</li>
+    <li>3 أو 4 في اليوم، متفرقة، مش ورا بعض.</li>
+    <li>كل إشعار فكرة واحدة. مفيش نصائح متراكمة ولا خلاصة في الآخر.</li>
+    <li>من غير إيموجي، من غير علامات تعجب، من غير روابط ولا بيع.</li>
+    <li>الفصحى البيضاء، مخاطبة مباشرة بـ«أنت»، من غير وعظ.</li>
+    <li>مفيش إشعار بين 11 بالليل و7 الصبح.</li>
+    <li>مفيش نفس النص مرتين في أسبوع، والعبور بيتغير مع عبور صاحب الخريطة.</li>
+  </ul>
+
+  <h2>كيف توصل فعلياً <span class="num">05</span></h2>
+  <p class="sub">الحاجة الوحيدة اللي محتاجة شغل تقني، ودي حدودها بصراحة.</p>
+  <div class="tech">
+    <div class="box"><b>اللي موجود أصلاً</b><p>ملف تعريف التطبيق والأيقونات جاهزين على الموقع، فالناس تقدر تضيف عقيق للشاشة الرئيسية من دلوقتي.</p></div>
+    <div class="box"><b>اللي محتاجين نضيفه</b><p>ملف خدمة جديد يستقبل الإشعار، وجدول اشتراكات في قاعدة البيانات، ودالة إرسال بتشتغل كل ربع ساعة تبعت لمين وقته جاء. وكله مجاني في الحدود الحالية.</p></div>
+    <div class="box"><b>مين يستلم</b><p>اللي مسجل بجيميل وعنده خريطة محفوظة، بعد ما يوافق على الإشعارات من جوه الموقع.</p></div>
+    <div class="box"><b>لما يدوس عليه</b><p>الإشعار بيفتح النص كامل جوه عقيق، مش صفحة خارجية ولا رابط بيع.</p></div>
+    <div class="box warn"><b>حدود لازم تعرفها</b><p>على آيفون الإشعارات ما بتشتغلش غير لو المستخدم ضاف الموقع للشاشة الرئيسية وفتحه من الأيقونة. على أندرويد بتشتغل من المتصفح على طول. وخلفية الكارت نفسها بيحددها نظام الموبايل، إحنا بنتحكم في الأيقونة والعنوان والنص بس.</p></div>
+  </div>
+
+  <div class="fin">
+    <b>دي النسخة بعد ملاحظتك</b>
+    <p>العنوان بقى هو أول جملة من النص، ومفيش اسم قسم فوقه. الكارت الفاتح أبيض صريح زي ما بيطلع من نظام الموبايل.</p>
+  </div>
+
+</div>
+
+<script>
+function setV(v){
+  var p=document.getElementById('phone');
+  p.className='phone '+v;
+  document.getElementById('bl').className = v==='light'?'on':'';
+  document.getElementById('bd').className = v==='dark'?'on':'';
+}
+</script>
+</body>
+</html>

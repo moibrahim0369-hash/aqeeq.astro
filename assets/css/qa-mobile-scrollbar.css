@@ -1,0 +1,6 @@
+/* QA fix 6 — mobile: the section's own scrollbar (RTL puts it on the left) painted a stray vertical
+   bar over the card column. Hide the scrollbar on the internal scroll containers at mobile only. */
+@media(max-width:900px){
+html body main section.sec{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html body main section.sec::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+}

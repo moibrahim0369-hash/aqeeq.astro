@@ -1,0 +1,6 @@
+/* صور بتظهر بالتدريج: مكان كريمي بلمعة بدل الفراغ، وأول ما الصورة توصل تتوضح من البلور. ملف مستقل، ما بيغيّرش أي ستايل موجود. */
+img[data-aql]{background:linear-gradient(100deg,#f1e7d3 30%,#fbf5e8 50%,#f1e7d3 70%) 0 0/250% 100%;animation:aqImgSh 1.5s linear infinite;color:transparent}
+img.aq-in{animation:aqImgIn .55s ease-out both}
+@keyframes aqImgSh{to{background-position:-250% 0}}
+@keyframes aqImgIn{from{opacity:0;filter:blur(14px);transform:scale(1.04)}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){img[data-aql]{animation:none}img.aq-in{animation:none}}

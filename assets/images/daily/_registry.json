@@ -1,0 +1,5180 @@
+{
+ "version": 1,
+ "sourceMapsFound": {
+  "SIGNIMG": true,
+  "PLIMG": true
+ },
+ "generatedAt": "2026-12-02",
+ "rule": "no image may be used twice anywhere: every sign is element-correct and unique, every sky effect has its own image, every article cover is unique",
+ "source": {
+  "signs": "assets/js/home-daily-moonly.js SIGNIMG",
+  "planets": "assets/js/home-daily-moonly.js PLIMG",
+  "articles": "assets/data/featured-content.json coverImage"
+ },
+ "signs": [
+  {
+   "index": 0,
+   "sign": "الحمل",
+   "element": "fire",
+   "image": "redcomet",
+   "exists": true
+  },
+  {
+   "index": 1,
+   "sign": "الثور",
+   "element": "earth",
+   "image": "woodgrain",
+   "exists": true
+  },
+  {
+   "index": 2,
+   "sign": "الجوزاء",
+   "element": "air",
+   "image": "creamsilk",
+   "exists": true
+  },
+  {
+   "index": 3,
+   "sign": "السرطان",
+   "element": "water",
+   "image": "waterrings",
+   "exists": true
+  },
+  {
+   "index": 4,
+   "sign": "الأسد",
+   "element": "fire",
+   "image": "emberface",
+   "exists": true
+  },
+  {
+   "index": 5,
+   "sign": "العذراء",
+   "element": "earth",
+   "image": "olivebranch",
+   "exists": true
+  },
+  {
+   "index": 6,
+   "sign": "الميزان",
+   "element": "air",
+   "image": "whitedrape",
+   "exists": true
+  },
+  {
+   "index": 7,
+   "sign": "العقرب",
+   "element": "water",
+   "image": "tealsilk",
+   "exists": true
+  },
+  {
+   "index": 8,
+   "sign": "القوس",
+   "element": "fire",
+   "image": "firedancers",
+   "exists": true
+  },
+  {
+   "index": 9,
+   "sign": "الجدي",
+   "element": "earth",
+   "image": "darkleaf",
+   "exists": true
+  },
+  {
+   "index": 10,
+   "sign": "الدلو",
+   "element": "air",
+   "image": "sageswirl",
+   "exists": true
+  },
+  {
+   "index": 11,
+   "sign": "الحوت",
+   "element": "water",
+   "image": "harbordusk",
+   "exists": true
+  }
+ ],
+ "planets": [
+  {
+   "planet": "moon",
+   "image": "moonhands",
+   "exists": true
+  },
+  {
+   "planet": "mercury",
+   "image": "goldfold",
+   "exists": true
+  },
+  {
+   "planet": "venus",
+   "image": "pinkflower",
+   "exists": true
+  },
+  {
+   "planet": "sun",
+   "image": "goldrays",
+   "exists": true
+  },
+  {
+   "planet": "mars",
+   "image": "flamehands",
+   "exists": true
+  },
+  {
+   "planet": "jupiter",
+   "image": "goldcoins",
+   "exists": true
+  },
+  {
+   "planet": "saturn",
+   "image": "amberdune",
+   "exists": true
+  },
+  {
+   "planet": "uranus",
+   "image": "bluebutterfly",
+   "exists": true
+  },
+  {
+   "planet": "neptune",
+   "image": "fairylake",
+   "exists": true
+  },
+  {
+   "planet": "pluto",
+   "image": "blackholehands",
+   "exists": true
+  }
+ ],
+ "articles": [
+  {
+   "slug": "saturn-myths",
+   "cover": "assets/images/content/photo-saturn-myths.jpg"
+  },
+  {
+   "slug": "saturn-and-age",
+   "cover": "assets/images/content/photo-saturn-age.jpg"
+  },
+  {
+   "slug": "pluto-hidden",
+   "cover": "assets/images/content/photo-pluto.jpg"
+  },
+  {
+   "slug": "sade-sati",
+   "cover": "assets/images/content/photo-sade-sati.jpg"
+  },
+  {
+   "slug": "saturn-over-moon",
+   "cover": "assets/images/content/photo-saturn-moon.jpg"
+  },
+  {
+   "slug": "saturn-hermetic-path",
+   "cover": "assets/images/content/photo-lead-gold.jpg"
+  },
+  {
+   "slug": "saturn-heart-path",
+   "cover": "assets/images/content/photo-beads-dawn.jpg"
+  },
+  {
+   "slug": "saturn-sade-sati-wealth",
+   "cover": "assets/images/content/photo-scales.jpg"
+  },
+  {
+   "slug": "venus-descent",
+   "cover": "assets/images/content/photo-gates-descent.jpg"
+  },
+  {
+   "slug": "chakras-and-planets",
+   "cover": "assets/images/content/photo-chakras.jpg"
+  },
+  {
+   "slug": "mercury-in-chart",
+   "cover": "assets/images/content/photo-mercury.jpg"
+  },
+  {
+   "slug": "saturn-in-chart",
+   "cover": "assets/images/content/photo-matrix.jpg"
+  },
+  {
+   "slug": "jupiter-in-chart",
+   "cover": "assets/images/content/photo-sun-frame.jpg"
+  },
+  {
+   "slug": "saturn-retrograde",
+   "cover": "assets/images/content/photo-clock.jpg"
+  },
+  {
+   "slug": "venus-retrograde",
+   "cover": "assets/images/content/photo-venus-gates.jpg"
+  },
+  {
+   "slug": "how-to-read-the-sky",
+   "cover": "assets/images/content/photo-mirror-dim.jpg"
+  },
+  {
+   "slug": "matrix-22-arcana",
+   "cover": "assets/images/content/photo-arcana.jpg"
+  },
+  {
+   "slug": "natal-trinity",
+   "cover": "assets/images/content/photo-aries.jpg"
+  },
+  {
+   "slug": "pinnacles-cycles",
+   "cover": "assets/images/content/photo-stairs.jpg"
+  },
+  {
+   "slug": "mercury-retrograde",
+   "cover": "assets/images/content/photo-keys.jpg"
+  },
+  {
+   "slug": "moon-phases",
+   "cover": "assets/images/content/photo-moon.jpg"
+  },
+  {
+   "slug": "understanding-transits",
+   "cover": "assets/images/content/photo-transits.jpg"
+  },
+  {
+   "slug": "venus-in-chart",
+   "cover": "assets/images/content/photo-venus-mirror.jpg"
+  },
+  {
+   "slug": "symbol-and-reading",
+   "cover": "assets/images/content/photo-mirror-light.jpg"
+  },
+  {
+   "slug": "mars-in-chart",
+   "cover": "assets/images/content/photo-horse.jpg"
+  },
+  {
+   "slug": "how-to-start-natal-chart",
+   "cover": "assets/images/content/photo-orrery.jpg"
+  },
+  {
+   "slug": "personality-blind-spot",
+   "cover": "assets/images/articles/release-20261124/personality-blind-spot.jpg"
+  },
+  {
+   "slug": "crush-person-or-idea",
+   "cover": "assets/images/articles/release-20261124/crush-person-or-idea.jpg"
+  },
+  {
+   "slug": "hate-dream-job",
+   "cover": "assets/images/articles/release-20261124/hate-dream-job.jpg"
+  },
+  {
+   "slug": "why-ex-comes-back",
+   "cover": "assets/images/articles/release-20261124/why-ex-comes-back.jpg"
+  },
+  {
+   "slug": "healing-not-linear",
+   "cover": "assets/images/articles/release-20261124/healing-not-linear.jpg"
+  },
+  {
+   "slug": "intuition-vs-fear",
+   "cover": "assets/images/articles/release-20261124/intuition-vs-fear.jpg"
+  },
+  {
+   "slug": "relationship-feeds-on-you",
+   "cover": "assets/images/articles/release-20261124/relationship-feeds-on-you.jpg"
+  },
+  {
+   "slug": "retrograde-season-slowdown",
+   "cover": "assets/images/articles/release-20261124/retrograde-season-slowdown.jpg"
+  },
+  {
+   "slug": "same-type-attraction",
+   "cover": "assets/images/articles/release-20261124/same-type-attraction.jpg"
+  },
+  {
+   "slug": "single-finding-yourself",
+   "cover": "assets/images/articles/release-20261124/single-finding-yourself.jpg"
+  },
+  {
+   "slug": "why-stability-scares-you",
+   "cover": "assets/images/articles/release-20261124/why-stability-scares-you.jpg"
+  },
+  {
+   "slug": "love-boundaries-saying-no",
+   "cover": "assets/images/articles/release-20261124/love-boundaries-saying-no.jpg"
+  },
+  {
+   "slug": "jealousy-signal",
+   "cover": "assets/images/articles/release-20261124/jealousy-signal.jpg"
+  },
+  {
+   "slug": "partner-like-parents",
+   "cover": "assets/images/articles/release-20261124/partner-like-parents.jpg"
+  },
+  {
+   "slug": "procrastination-last-moment",
+   "cover": "assets/images/articles/release-20261124/procrastination-last-moment.jpg"
+  },
+  {
+   "slug": "control-not-strength",
+   "cover": "assets/images/articles/release-20261124/control-not-strength.jpg"
+  },
+  {
+   "slug": "mind-at-3am",
+   "cover": "assets/images/articles/release-20261124/mind-at-3am.jpg"
+  },
+  {
+   "slug": "money-dignity-silence",
+   "cover": "assets/images/articles/release-20261124/money-dignity-silence.jpg"
+  },
+  {
+   "slug": "asking-for-raise",
+   "cover": "assets/images/articles/release-20261124/asking-for-raise.jpg"
+  },
+  {
+   "slug": "new-year-caution",
+   "cover": "assets/images/articles/release-20261124/new-year-caution.jpg"
+  },
+  {
+   "slug": "silence-need",
+   "cover": "assets/images/articles/release-20261124/silence-need.jpg"
+  },
+  {
+   "slug": "emergency-friend",
+   "cover": "assets/images/articles/release-20261124/emergency-friend.jpg"
+  },
+  {
+   "slug": "marriage-not-ending",
+   "cover": "assets/images/articles/release-20261124/marriage-not-ending.jpg"
+  },
+  {
+   "slug": "success-strangers-family",
+   "cover": "assets/images/articles/release-20261124/success-strangers-family.jpg"
+  },
+  {
+   "slug": "apologizing-too-much",
+   "cover": "assets/images/articles/release-20261124/apologizing-too-much.jpg"
+  },
+  {
+   "slug": "career-change-thirties",
+   "cover": "assets/images/articles/release-20261124/career-change-thirties.jpg"
+  },
+  {
+   "slug": "retail-therapy-truth",
+   "cover": "assets/images/articles/release-20261124/retail-therapy-truth.jpg"
+  },
+  {
+   "slug": "birthday-reckoning",
+   "cover": "assets/images/articles/release-20261124/birthday-reckoning.jpg"
+  },
+  {
+   "slug": "waking-tired",
+   "cover": "assets/images/articles/release-20261124/waking-tired.jpg"
+  },
+  {
+   "slug": "recurring-dreams",
+   "cover": "assets/images/articles/release-20261124/recurring-dreams.jpg"
+  },
+  {
+   "slug": "friendship-silent-endings",
+   "cover": "assets/images/articles/release-20261124/friendship-silent-endings.jpg"
+  },
+  {
+   "slug": "colleague-friend",
+   "cover": "assets/images/articles/release-20261124/colleague-friend.jpg"
+  },
+  {
+   "slug": "cafe-sitting-types",
+   "cover": "assets/images/articles/release-20261124/cafe-sitting-types.jpg"
+  },
+  {
+   "slug": "perfectionism-hidden-cost",
+   "cover": "assets/images/articles/release-20261124/perfectionism-hidden-cost.jpg"
+  },
+  {
+   "slug": "many-versions-self",
+   "cover": "assets/images/articles/release-20261124/many-versions-self.jpg"
+  },
+  {
+   "slug": "fear-of-success",
+   "cover": "assets/images/articles/release-20261124/fear-of-success.jpg"
+  },
+  {
+   "slug": "ambition-never-enough",
+   "cover": "assets/images/articles/release-20261124/ambition-never-enough.jpg"
+  },
+  {
+   "slug": "work-partnership-signs",
+   "cover": "assets/images/articles/release-20261124/work-partnership-signs.jpg"
+  },
+  {
+   "slug": "money-and-creativity",
+   "cover": "assets/images/articles/release-20261124/money-and-creativity.jpg"
+  },
+  {
+   "slug": "year-end-inventory",
+   "cover": "assets/images/articles/release-20261124/year-end-inventory.jpg"
+  },
+  {
+   "slug": "same-lessons-same-month",
+   "cover": "assets/images/articles/release-20261124/same-lessons-same-month.jpg"
+  },
+  {
+   "slug": "heavy-year-start",
+   "cover": "assets/images/articles/release-20261124/heavy-year-start.jpg"
+  },
+  {
+   "slug": "groups-vs-individuals",
+   "cover": "assets/images/articles/release-20261124/groups-vs-individuals.jpg"
+  },
+  {
+   "slug": "read-message-no-reply",
+   "cover": "assets/images/articles/release-20261124/read-message-no-reply.jpg"
+  },
+  {
+   "slug": "uncomfortable-home-energy",
+   "cover": "assets/images/articles/release-20261124/uncomfortable-home-energy.jpg"
+  },
+  {
+   "slug": "sea-vs-crowd",
+   "cover": "assets/images/articles/release-20261124/sea-vs-crowd.jpg"
+  },
+  {
+   "slug": "boundaries-not-walls",
+   "cover": "assets/images/articles/release-20261124/boundaries-not-walls.jpg"
+  },
+  {
+   "slug": "body-knows-decisions",
+   "cover": "assets/images/articles/release-20261124/body-knows-decisions.jpg"
+  },
+  {
+   "slug": "meditation-for-restless",
+   "cover": "assets/images/articles/release-20261124/meditation-for-restless.jpg"
+  },
+  {
+   "slug": "laugh-then-drain",
+   "cover": "assets/images/articles/release-20261124/laugh-then-drain.jpg"
+  },
+  {
+   "slug": "outgrowing-old-friendship",
+   "cover": "assets/images/articles/release-20261124/outgrowing-old-friendship.jpg"
+  },
+  {
+   "slug": "strangers-more-interesting",
+   "cover": "assets/images/articles/release-20261124/strangers-more-interesting.jpg"
+  },
+  {
+   "slug": "inner-summer-seasons",
+   "cover": "assets/images/articles/release-20261124/inner-summer-seasons.jpg"
+  },
+  {
+   "slug": "planetary-hours-week",
+   "cover": "assets/images/articles/release-20261124/planetary-hours-week.jpg"
+  },
+  {
+   "slug": "zodiac-arriving-late",
+   "cover": "assets/images/articles/release-20261124/zodiac-arriving-late.jpg"
+  },
+  {
+   "slug": "chair-facing-door",
+   "cover": "assets/images/articles/release-20261124/chair-facing-door.jpg"
+  },
+  {
+   "slug": "sleep-position-personality",
+   "cover": "assets/images/articles/release-20261124/sleep-position-personality.jpg"
+  },
+  {
+   "slug": "room-personality",
+   "cover": "assets/images/articles/release-20261124/room-personality.jpg"
+  },
+  {
+   "slug": "small-order-big-chaos",
+   "cover": "assets/images/articles/release-20261124/small-order-big-chaos.jpg"
+  },
+  {
+   "slug": "chain",
+   "cover": "assets/images/articles/release-20261124/chain.jpg"
+  },
+  {
+   "slug": "money",
+   "cover": "assets/images/articles/release-20261124/money.jpg"
+  },
+  {
+   "slug": "energy",
+   "cover": "assets/images/articles/release-20261124/energy.jpg"
+  },
+  {
+   "slug": "solar-return-birthday-chart",
+   "cover": "assets/images/articles/release-20261124/solar-return-birthday-chart.jpg"
+  },
+  {
+   "slug": "void-of-course-moon",
+   "cover": "assets/images/articles/release-20261124/void-of-course-moon.jpg"
+  },
+  {
+   "slug": "synastry-as-lens",
+   "cover": "assets/images/articles/release-20261124/synastry-as-lens.jpg"
+  },
+  {
+   "slug": "lunar-return-monthly",
+   "cover": "assets/images/articles/release-20261124/lunar-return-monthly.jpg"
+  },
+  {
+   "slug": "chiron-wounded-healer",
+   "cover": "assets/images/articles/release-20261124/chiron-wounded-healer.jpg"
+  },
+  {
+   "slug": "relocation-astrocartography",
+   "cover": "assets/images/articles/release-20261124/relocation-astrocartography.jpg"
+  },
+  {
+   "slug": "out-of-bounds-planets",
+   "cover": "assets/images/articles/release-20261124/out-of-bounds-planets.jpg"
+  },
+  {
+   "slug": "mercury-voice-style",
+   "cover": "assets/images/articles/release-20261124/mercury-voice-style.jpg"
+  },
+  {
+   "slug": "moon-emotional-needs",
+   "cover": "assets/images/articles/release-20261124/moon-emotional-needs.jpg"
+  },
+  {
+   "slug": "venus-love-style",
+   "cover": "assets/images/articles/release-20261124/venus-love-style.jpg"
+  },
+  {
+   "slug": "mars-drive",
+   "cover": "assets/images/articles/release-20261124/mars-drive.jpg"
+  },
+  {
+   "slug": "saturn-lessons",
+   "cover": "assets/images/articles/release-20261124/saturn-lessons.jpg"
+  },
+  {
+   "slug": "jupiter-growth",
+   "cover": "assets/images/articles/release-20261124/jupiter-growth.jpg"
+  },
+  {
+   "slug": "anger-triggers",
+   "cover": "assets/images/articles/release-20261124/anger-triggers.jpg"
+  },
+  {
+   "slug": "loneliness-in-crowd",
+   "cover": "assets/images/articles/release-20261124/loneliness-in-crowd.jpg"
+  },
+  {
+   "slug": "age-gap-relationships",
+   "cover": "assets/images/articles/release-20261124/age-gap-relationships.jpg"
+  },
+  {
+   "slug": "inner-child",
+   "cover": "assets/images/articles/release-20261124/inner-child.jpg"
+  },
+  {
+   "slug": "past-life-symbolic",
+   "cover": "assets/images/articles/release-20261124/past-life-symbolic.jpg"
+  },
+  {
+   "slug": "what-is-saju",
+   "cover": "assets/images/articles/release-20261124/what-is-saju.jpg"
+  },
+  {
+   "slug": "what-is-tarot",
+   "cover": "assets/images/articles/release-20261124/what-is-tarot.jpg"
+  },
+  {
+   "slug": "sun-identity",
+   "cover": "assets/images/articles/release-20261124/sun-identity.jpg"
+  },
+  {
+   "slug": "four-elements",
+   "cover": "assets/images/articles/release-20261124/four-elements.jpg"
+  },
+  {
+   "slug": "am-i-intimidating",
+   "cover": "assets/images/articles/release-20261124/am-i-intimidating.jpg"
+  },
+  {
+   "slug": "mental-toughness",
+   "cover": "assets/images/articles/release-20261124/mental-toughness.jpg"
+  },
+  {
+   "slug": "labeled-difficult",
+   "cover": "assets/images/articles/release-20261124/labeled-difficult.jpg"
+  },
+  {
+   "slug": "holding-grudges",
+   "cover": "assets/images/articles/release-20261124/holding-grudges.jpg"
+  },
+  {
+   "slug": "pluto-power",
+   "cover": "assets/images/articles/release-20261124/pluto-power.jpg"
+  },
+  {
+   "slug": "rising-sign-big-three",
+   "cover": "assets/images/articles/release-20261124/rising-sign-big-three.jpg"
+  },
+  {
+   "slug": "twelve-houses",
+   "cover": "assets/images/articles/release-20261124/twelve-houses.jpg"
+  },
+  {
+   "slug": "mercury-retrograde-sky-motion",
+   "cover": "assets/images/articles/release-20261124/mercury-retrograde-sky-motion.jpg"
+  },
+  {
+   "slug": "venus-retrograde-symbolic-cycle",
+   "cover": "assets/images/articles/release-20261124/venus-retrograde-symbolic-cycle.jpg"
+  },
+  {
+   "slug": "mars-retrograde",
+   "cover": "assets/images/articles/release-20261124/mars-retrograde.jpg"
+  },
+  {
+   "slug": "saturn-retrograde-annual-review",
+   "cover": "assets/images/articles/release-20261124/saturn-retrograde-annual-review.jpg"
+  },
+  {
+   "slug": "aspects-meaning",
+   "cover": "assets/images/articles/release-20261124/aspects-meaning.jpg"
+  },
+  {
+   "slug": "jupiter-retrograde",
+   "cover": "assets/images/articles/release-20261124/jupiter-retrograde.jpg"
+  },
+  {
+   "slug": "lilith-black-moon",
+   "cover": "assets/images/articles/release-20261124/lilith-black-moon.jpg"
+  },
+  {
+   "slug": "decans-meaning",
+   "cover": "assets/images/articles/release-20261124/decans-meaning.jpg"
+  },
+  {
+   "slug": "ceres-meaning",
+   "cover": "assets/images/articles/release-20261124/ceres-meaning.jpg"
+  },
+  {
+   "slug": "sabian-symbols",
+   "cover": "assets/images/articles/release-20261124/sabian-symbols.jpg"
+  },
+  {
+   "slug": "composite-chart",
+   "cover": "assets/images/articles/release-20261124/composite-chart.jpg"
+  },
+  {
+   "slug": "draconic-zodiac",
+   "cover": "assets/images/articles/release-20261124/draconic-zodiac.jpg"
+  },
+  {
+   "slug": "moon-phases-visible-cycle",
+   "cover": "assets/images/articles/release-20261124/moon-phases-visible-cycle.jpg"
+  },
+  {
+   "slug": "eclipses",
+   "cover": "assets/images/articles/release-20261124/eclipses.jpg"
+  },
+  {
+   "slug": "uranus-change",
+   "cover": "assets/images/articles/release-20261124/uranus-change.jpg"
+  },
+  {
+   "slug": "neptune-dreams",
+   "cover": "assets/images/articles/release-20261124/neptune-dreams.jpg"
+  },
+  {
+   "slug": "ephemeris",
+   "cover": "assets/images/articles/release-20261124/ephemeris.jpg"
+  },
+  {
+   "slug": "outer-planet-retrogrades",
+   "cover": "assets/images/articles/release-20261124/outer-planet-retrogrades.jpg"
+  },
+  {
+   "slug": "travel-temperament",
+   "cover": "assets/images/articles/release-20261124/travel-temperament.jpg"
+  },
+  {
+   "slug": "transits",
+   "cover": "assets/images/articles/release-20261124/transits.jpg"
+  },
+  {
+   "slug": "progressions",
+   "cover": "assets/images/articles/release-20261124/progressions.jpg"
+  },
+  {
+   "slug": "friendship-to-romance",
+   "cover": "assets/images/articles/release-20261124/friendship-to-romance.jpg"
+  },
+  {
+   "slug": "money-avoidance",
+   "cover": "assets/images/articles/release-20261124/money-avoidance.jpg"
+  },
+  {
+   "slug": "say-vs-mean",
+   "cover": "assets/images/articles/release-20261124/say-vs-mean.jpg"
+  },
+  {
+   "slug": "moon-in-signs",
+   "cover": "assets/images/articles/release-20261124/moon-in-signs.jpg"
+  },
+  {
+   "slug": "remembered-as",
+   "cover": "assets/images/articles/release-20261124/remembered-as.jpg"
+  },
+  {
+   "slug": "fear-of-closeness",
+   "cover": "assets/images/articles/release-20261124/fear-of-closeness.jpg"
+  },
+  {
+   "slug": "ex-on-your-mind",
+   "cover": "assets/images/articles/release-20261124/ex-on-your-mind.jpg"
+  },
+  {
+   "slug": "tarot-arcana-map",
+   "cover": "assets/images/articles/release-20261124/tarot-arcana-map.jpg"
+  },
+  {
+   "slug": "desire-rhythms-differ",
+   "cover": "assets/images/articles/release-20261124/desire-rhythms-differ.jpg"
+  },
+  {
+   "slug": "saju-day-master",
+   "cover": "assets/images/articles/release-20261124/saju-day-master.jpg"
+  },
+  {
+   "slug": "devil-tarot-attachment",
+   "cover": "assets/images/articles/release-20261124/devil-tarot-attachment.jpg"
+  },
+  {
+   "slug": "lonely-inside-relationship",
+   "cover": "assets/images/articles/release-20261124/lonely-inside-relationship.jpg"
+  },
+  {
+   "slug": "tarot-true-history",
+   "cover": "assets/images/articles/release-20261124/tarot-true-history.jpg"
+  },
+  {
+   "slug": "celtic-cross-positions",
+   "cover": "assets/images/articles/release-20261124/celtic-cross-positions.jpg"
+  },
+  {
+   "slug": "love-languages-mismatch",
+   "cover": "assets/images/articles/release-20261124/love-languages-mismatch.jpg"
+  },
+  {
+   "slug": "over-giving-in-love",
+   "cover": "assets/images/articles/release-20261124/over-giving-in-love.jpg"
+  },
+  {
+   "slug": "repeating-love-patterns",
+   "cover": "assets/images/articles/release-20261124/repeating-love-patterns.jpg"
+  },
+  {
+   "slug": "ideal-type-image",
+   "cover": "assets/images/articles/release-20261124/ideal-type-image.jpg"
+  },
+  {
+   "slug": "the-one-who-leaves",
+   "cover": "assets/images/articles/release-20261124/the-one-who-leaves.jpg"
+  },
+  {
+   "slug": "conscious-loyalty",
+   "cover": "assets/images/articles/release-20261124/conscious-loyalty.jpg"
+  },
+  {
+   "slug": "repeating-numbers-meaning",
+   "cover": "assets/images/articles/release-20261124/repeating-numbers-meaning.jpg"
+  },
+  {
+   "slug": "love-bombing-early-excess",
+   "cover": "assets/images/articles/release-20261124/love-bombing-early-excess.jpg"
+  },
+  {
+   "slug": "when-longing-becomes-preoccupation",
+   "cover": "assets/images/articles/release-20261124/when-longing-becomes-preoccupation.jpg"
+  },
+  {
+   "slug": "late-message-reassurance",
+   "cover": "assets/images/articles/release-20261124/late-message-reassurance.jpg"
+  },
+  {
+   "slug": "reading-red-flags",
+   "cover": "assets/images/articles/release-20261124/reading-red-flags.jpg"
+  },
+  {
+   "slug": "how-you-love-identity",
+   "cover": "assets/images/articles/release-20261124/how-you-love-identity.jpg"
+  },
+  {
+   "slug": "mbti-zodiac-meta",
+   "cover": "assets/images/articles/release-20261124/mbti-zodiac-meta.jpg"
+  },
+  {
+   "slug": "zodiac-nemesis-mirror",
+   "cover": "assets/images/articles/release-20261124/zodiac-nemesis-mirror.jpg"
+  },
+  {
+   "slug": "hero-villain-era",
+   "cover": "assets/images/articles/release-20261124/hero-villain-era.jpg"
+  },
+  {
+   "slug": "runes-alphabet-symbol",
+   "cover": "assets/images/articles/release-20261124/runes-alphabet-symbol.jpg"
+  },
+  {
+   "slug": "i-ching-changes",
+   "cover": "assets/images/articles/release-20261124/i-ching-changes.jpg"
+  },
+  {
+   "slug": "juno-partnership-symbol",
+   "cover": "assets/images/articles/release-20261124/juno-partnership-symbol.jpg"
+  },
+  {
+   "slug": "pallas-pattern-symbol",
+   "cover": "assets/images/articles/release-20261124/pallas-pattern-symbol.jpg"
+  },
+  {
+   "slug": "vesta-devotion-symbol",
+   "cover": "assets/images/articles/release-20261124/vesta-devotion-symbol.jpg"
+  },
+  {
+   "slug": "lunar-nodes-symbol",
+   "cover": "assets/images/articles/release-20261124/lunar-nodes-symbol.jpg"
+  },
+  {
+   "slug": "midheaven-public-symbol",
+   "cover": "assets/images/articles/release-20261124/midheaven-public-symbol.jpg"
+  },
+  {
+   "slug": "modalities-start-stay-change",
+   "cover": "assets/images/articles/release-20261124/modalities-start-stay-change.jpg"
+  },
+  {
+   "slug": "vertex-meaningful-meetings",
+   "cover": "assets/images/articles/release-20261124/vertex-meaningful-meetings.jpg"
+  },
+  {
+   "slug": "ic-descendant-private-other",
+   "cover": "assets/images/articles/release-20261124/ic-descendant-private-other.jpg"
+  },
+  {
+   "slug": "chart-ruler-not-your-master",
+   "cover": "assets/images/articles/release-20261124/chart-ruler-not-your-master.jpg"
+  },
+  {
+   "slug": "polarity-without-gender-box",
+   "cover": "assets/images/articles/release-20261124/polarity-without-gender-box.jpg"
+  },
+  {
+   "slug": "stellium-cluster-not-destiny",
+   "cover": "assets/images/articles/release-20261124/stellium-cluster-not-destiny.jpg"
+  },
+  {
+   "slug": "reversed-tarot-not-a-threat",
+   "cover": "assets/images/articles/release-20261124/reversed-tarot-not-a-threat.jpg"
+  },
+  {
+   "slug": "soulmate-choice-not-test",
+   "cover": "assets/images/articles/release-20261124/soulmate-choice-not-test.jpg"
+  },
+  {
+   "slug": "undefined-relationship-clear-agreement",
+   "cover": "assets/images/articles/release-20261124/undefined-relationship-clear-agreement.jpg"
+  },
+  {
+   "slug": "after-fight-repair-not-erasure",
+   "cover": "assets/images/articles/release-20261124/after-fight-repair-not-erasure.jpg"
+  },
+  {
+   "slug": "birthstones-chosen-meaning",
+   "cover": "assets/images/articles/release-20261124/birthstones-chosen-meaning.jpg"
+  },
+  {
+   "slug": "eastern-zodiac-animal-not-whole-chart",
+   "cover": "assets/images/articles/release-20261124/eastern-zodiac-animal-not-whole-chart.jpg"
+  },
+  {
+   "slug": "numerology-which-number",
+   "cover": "assets/images/articles/release-20261124/numerology-which-number.jpg"
+  },
+  {
+   "slug": "tarot-court-not-person-id",
+   "cover": "assets/images/articles/release-20261124/tarot-court-not-person-id.jpg"
+  },
+  {
+   "slug": "part-fortune-calculated-not-luck",
+   "cover": "assets/images/articles/release-20261124/part-fortune-calculated-not-luck.jpg"
+  },
+  {
+   "slug": "eris-name-not-verdict",
+   "cover": "assets/images/articles/release-20261124/eris-name-not-verdict.jpg"
+  },
+  {
+   "slug": "eros-psyche-story-not-proof",
+   "cover": "assets/images/articles/release-20261124/eros-psyche-story-not-proof.jpg"
+  },
+  {
+   "slug": "saju-ten-relationships",
+   "cover": "assets/images/articles/release-20261124/saju-ten-relationships.jpg"
+  },
+  {
+   "slug": "justice-judgement-not-verdict",
+   "cover": "assets/images/articles/release-20261124/justice-judgement-not-verdict.jpg"
+  },
+  {
+   "slug": "tarot-decks-different-grammar",
+   "cover": "assets/images/articles/release-20261124/tarot-decks-different-grammar.jpg"
+  },
+  {
+   "slug": "aspect-figures-check-geometry",
+   "cover": "assets/images/articles/release-20261124/aspect-figures-check-geometry.jpg"
+  },
+  {
+   "slug": "dignities-not-human-worth",
+   "cover": "assets/images/articles/release-20261124/dignities-not-human-worth.jpg"
+  },
+  {
+   "slug": "tropical-sidereal-same-sky",
+   "cover": "assets/images/articles/release-20261124/tropical-sidereal-same-sky.jpg"
+  },
+  {
+   "slug": "pholus-chain-not-fate",
+   "cover": "assets/images/articles/release-20261124/pholus-chain-not-fate.jpg"
+  },
+  {
+   "slug": "birth-cards-rule-before-image",
+   "cover": "assets/images/articles/release-20261124/birth-cards-rule-before-image.jpg"
+  },
+  {
+   "slug": "five-colors-not-luck-repair",
+   "cover": "assets/images/articles/release-20261124/five-colors-not-luck-repair.jpg"
+  },
+  {
+   "slug": "saju-symbolic-stars-not-sky",
+   "cover": "assets/images/articles/release-20261124/saju-symbolic-stars-not-sky.jpg"
+  },
+  {
+   "slug": "saju-life-stages-not-age",
+   "cover": "assets/images/articles/release-20261124/saju-life-stages-not-age.jpg"
+  },
+  {
+   "slug": "fixed-stars-not-fame-guarantee",
+   "cover": "assets/images/articles/release-20261124/fixed-stars-not-fame-guarantee.jpg"
+  },
+  {
+   "slug": "saju-climate-not-thermometer",
+   "cover": "assets/images/articles/release-20261124/saju-climate-not-thermometer.jpg"
+  },
+  {
+   "slug": "tarot-repeat-sampling",
+   "cover": "assets/images/articles/release-20261124/tarot-repeat-sampling.jpg"
+  },
+  {
+   "slug": "tarot-astrology-correspondences",
+   "cover": "assets/images/articles/release-20261124/tarot-astrology-correspondences.jpg"
+  },
+  {
+   "slug": "tarot-minor-decans",
+   "cover": "assets/images/articles/release-20261124/tarot-minor-decans.jpg"
+  },
+  {
+   "slug": "synastry-long-term",
+   "cover": "assets/images/articles/release-20261124/synastry-long-term.jpg"
+  },
+  {
+   "slug": "synastry-attraction-chemistry",
+   "cover": "assets/images/articles/release-20261124/synastry-attraction-chemistry.jpg"
+  },
+  {
+   "slug": "synastry-obsession-intensity",
+   "cover": "assets/images/articles/release-20261124/synastry-obsession-intensity.jpg"
+  },
+  {
+   "slug": "synastry-karmic-soulmate",
+   "cover": "assets/images/articles/release-20261124/synastry-karmic-soulmate.jpg"
+  },
+  {
+   "slug": "emotional-vs-physical-compatibility",
+   "cover": "assets/images/articles/release-20261124/emotional-vs-physical-compatibility.jpg"
+  },
+  {
+   "slug": "eighth-house-synastry",
+   "cover": "assets/images/articles/release-20261124/eighth-house-synastry.jpg"
+  },
+  {
+   "slug": "synastry-vs-sun-sign",
+   "cover": "assets/images/articles/release-20261124/synastry-vs-sun-sign.jpg"
+  },
+  {
+   "slug": "star-crossed-venus-transformation",
+   "cover": "assets/images/articles/release-20261124/star-crossed-venus-transformation.jpg"
+  },
+  {
+   "slug": "out-of-bounds-planet-by-planet",
+   "cover": "assets/images/articles/release-20261124/out-of-bounds-planet-by-planet.jpg"
+  },
+  {
+   "slug": "zodiac-glyphs-meaning",
+   "cover": "assets/images/articles/release-20261124/zodiac-glyphs-meaning.jpg"
+  },
+  {
+   "slug": "planetary-symbols-guide",
+   "cover": "assets/images/articles/release-20261124/planetary-symbols-guide.jpg"
+  },
+  {
+   "slug": "astrology-wellness-retreats",
+   "cover": "assets/images/articles/release-20261124/astrology-wellness-retreats.jpg"
+  },
+  {
+   "slug": "astrology-summer-season-chart",
+   "cover": "assets/images/articles/release-20261124/astrology-summer-season-chart.jpg"
+  },
+  {
+   "slug": "life-path-number-guide",
+   "cover": "assets/images/articles/release-20261124/life-path-number-guide.jpg"
+  },
+  {
+   "slug": "western-vs-eastern-zodiac",
+   "cover": "assets/images/articles/release-20261124/western-vs-eastern-zodiac.jpg"
+  },
+  {
+   "slug": "astrology-resonance-meaning",
+   "cover": "assets/images/articles/release-20261124/astrology-resonance-meaning.jpg"
+  },
+  {
+   "slug": "when-to-check-your-horoscope",
+   "cover": "assets/images/articles/release-20261124/when-to-check-your-horoscope.jpg"
+  },
+  {
+   "slug": "moon-in-twelve-signs",
+   "cover": "assets/images/articles/release-20261124/moon-in-twelve-signs.jpg"
+  },
+  {
+   "slug": "mars-in-twelve-signs",
+   "cover": "assets/images/articles/release-20261124/mars-in-twelve-signs.jpg"
+  },
+  {
+   "slug": "introvert-extrovert-birth-chart",
+   "cover": "assets/images/articles/release-20261124/introvert-extrovert-birth-chart.jpg"
+  },
+  {
+   "slug": "zodiac-dates-and-cusps",
+   "cover": "assets/images/articles/release-20261124/zodiac-dates-and-cusps.jpg"
+  },
+  {
+   "slug": "venus-sign-compatibility",
+   "cover": "assets/images/articles/release-20261124/venus-sign-compatibility.jpg"
+  },
+  {
+   "slug": "zodiac-compatibility-guide",
+   "cover": "assets/images/articles/release-20261124/zodiac-compatibility-guide.jpg"
+  },
+  {
+   "slug": "sun-in-twelve-signs",
+   "cover": "assets/images/articles/release-20261124/sun-in-twelve-signs.jpg"
+  },
+  {
+   "slug": "sun-in-twelve-houses",
+   "cover": "assets/images/articles/release-20261124/sun-in-twelve-houses.jpg"
+  },
+  {
+   "slug": "music-and-zodiac-taste",
+   "cover": "assets/images/articles/release-20261124/music-and-zodiac-taste.jpg"
+  },
+  {
+   "slug": "fiction-characters-zodiac",
+   "cover": "assets/images/articles/release-20261124/fiction-characters-zodiac.jpg"
+  },
+  {
+   "slug": "mars-venus-love-archetype",
+   "cover": "assets/images/articles/release-20261124/mars-venus-love-archetype.jpg"
+  },
+  {
+   "slug": "when-you-meet-someone-astrology-timing",
+   "cover": "assets/images/articles/release-20261124/when-you-meet-someone-astrology-timing.jpg"
+  },
+  {
+   "slug": "rising-sign-compatibility",
+   "cover": "assets/images/articles/release-20261124/rising-sign-compatibility.jpg"
+  },
+  {
+   "slug": "year-ahead-how-to-read-2027",
+   "cover": "assets/images/articles/release-20261124c/year-ahead-how-to-read-2027.jpg"
+  },
+  {
+   "slug": "crucial-months-and-twelve-houses-2027",
+   "cover": "assets/images/articles/release-20261124c/crucial-months-and-twelve-houses-2027.jpg"
+  },
+  {
+   "slug": "main-character-era-new-year",
+   "cover": "assets/images/articles/release-20261124c/main-character-era-new-year.jpg"
+  },
+  {
+   "slug": "career-leap-2027-promotion",
+   "cover": "assets/images/articles/release-20261124c/career-leap-2027-promotion.jpg"
+  },
+  {
+   "slug": "what-to-leave-behind-this-year",
+   "cover": "assets/images/articles/release-20261124c/what-to-leave-behind-this-year.jpg"
+  },
+  {
+   "slug": "tarot-year-spread",
+   "cover": "assets/images/articles/release-20261124c/tarot-year-spread.jpg"
+  },
+  {
+   "slug": "lunar-new-year-traditions",
+   "cover": "assets/images/articles/release-20261124c/lunar-new-year-traditions.jpg"
+  },
+  {
+   "slug": "retrograde-calendar-2027-planning",
+   "cover": "assets/images/articles/release-20261124c/retrograde-calendar-2027-planning.jpg"
+  },
+  {
+   "slug": "progressed-sun-life-cycles",
+   "cover": "assets/images/articles/release-20261124c/progressed-sun-life-cycles.jpg"
+  },
+  {
+   "slug": "side-hustle-by-element",
+   "cover": "assets/images/articles/release-20261124c/side-hustle-by-element.jpg"
+  },
+  {
+   "slug": "money-leaks-and-wealth-habits",
+   "cover": "assets/images/articles/release-20261124c/money-leaks-and-wealth-habits.jpg"
+  },
+  {
+   "slug": "will-luck-hit-the-jackpot",
+   "cover": "assets/images/articles/release-20261124c/will-luck-hit-the-jackpot.jpg"
+  },
+  {
+   "slug": "money-and-soul-number",
+   "cover": "assets/images/articles/release-20261124c/money-and-soul-number.jpg"
+  },
+  {
+   "slug": "am-i-money-smart-and-how-rich",
+   "cover": "assets/images/articles/release-20261124c/am-i-money-smart-and-how-rich.jpg"
+  },
+  {
+   "slug": "where-will-i-live-in-three-years",
+   "cover": "assets/images/articles/release-20261124c/where-will-i-live-in-three-years.jpg"
+  },
+  {
+   "slug": "hobby-gifts-and-talent",
+   "cover": "assets/images/articles/release-20261124c/hobby-gifts-and-talent.jpg"
+  },
+  {
+   "slug": "lucky-colors-meaning",
+   "cover": "assets/images/articles/release-20261124c/lucky-colors-meaning.jpg"
+  },
+  {
+   "slug": "should-i-quit-my-job-and-when",
+   "cover": "assets/images/articles/release-20261124c/should-i-quit-my-job-and-when.jpg"
+  },
+  {
+   "slug": "good-business-partner-signs",
+   "cover": "assets/images/articles/release-20261124c/good-business-partner-signs.jpg"
+  },
+  {
+   "slug": "perfect-job-by-chart",
+   "cover": "assets/images/articles/release-20261124c/perfect-job-by-chart.jpg"
+  },
+  {
+   "slug": "luck-flow-and-your-own-kind-of-luck",
+   "cover": "assets/images/articles/release-20261124c/luck-flow-and-your-own-kind-of-luck.jpg"
+  },
+  {
+   "slug": "tarot-card-for-the-job",
+   "cover": "assets/images/articles/release-20261124c/tarot-card-for-the-job.jpg"
+  },
+  {
+   "slug": "study-and-exam-luck",
+   "cover": "assets/images/articles/release-20261124c/study-and-exam-luck.jpg"
+  },
+  {
+   "slug": "what-makes-you-fall-in-love",
+   "cover": "assets/images/articles/release-20261124c/what-makes-you-fall-in-love.jpg"
+  },
+  {
+   "slug": "flirt-and-charm-by-element",
+   "cover": "assets/images/articles/release-20261124c/flirt-and-charm-by-element.jpg"
+  },
+  {
+   "slug": "romance-trope-and-partner-type",
+   "cover": "assets/images/articles/release-20261124c/romance-trope-and-partner-type.jpg"
+  },
+  {
+   "slug": "green-and-red-flags-by-element",
+   "cover": "assets/images/articles/release-20261124c/green-and-red-flags-by-element.jpg"
+  },
+  {
+   "slug": "signs-of-interest-do-they-like-me",
+   "cover": "assets/images/articles/release-20261124c/signs-of-interest-do-they-like-me.jpg"
+  },
+  {
+   "slug": "first-move-and-love-confession",
+   "cover": "assets/images/articles/release-20261124c/first-move-and-love-confession.jpg"
+  },
+  {
+   "slug": "hook-and-third-person-doubts",
+   "cover": "assets/images/articles/release-20261124c/hook-and-third-person-doubts.jpg"
+  },
+  {
+   "slug": "cheating-loyalty-and-obsession",
+   "cover": "assets/images/articles/release-20261124c/cheating-loyalty-and-obsession.jpg"
+  },
+  {
+   "slug": "why-relationships-dont-last-and-habits",
+   "cover": "assets/images/articles/release-20261124c/why-relationships-dont-last-and-habits.jpg"
+  },
+  {
+   "slug": "meeting-love-and-readiness",
+   "cover": "assets/images/articles/release-20261124c/meeting-love-and-readiness.jpg"
+  },
+  {
+   "slug": "partner-you-need-vs-want",
+   "cover": "assets/images/articles/release-20261124c/partner-you-need-vs-want.jpg"
+  },
+  {
+   "slug": "marriage-happiness-and-love-forecast",
+   "cover": "assets/images/articles/release-20261124c/marriage-happiness-and-love-forecast.jpg"
+  },
+  {
+   "slug": "ghosting-types-and-saying-it-honestly",
+   "cover": "assets/images/articles/release-20261124c/ghosting-types-and-saying-it-honestly.jpg"
+  },
+  {
+   "slug": "deepest-fear-and-hidden-side-moon",
+   "cover": "assets/images/articles/release-20261124c/deepest-fear-and-hidden-side-moon.jpg"
+  },
+  {
+   "slug": "sun-path-and-zodiac-superpower",
+   "cover": "assets/images/articles/release-20261124c/sun-path-and-zodiac-superpower.jpg"
+  },
+  {
+   "slug": "jupiter-wisdom-and-gift",
+   "cover": "assets/images/articles/release-20261124c/jupiter-wisdom-and-gift.jpg"
+  },
+  {
+   "slug": "mars-energy-and-rage-button",
+   "cover": "assets/images/articles/release-20261124c/mars-energy-and-rage-button.jpg"
+  },
+  {
+   "slug": "charm-first-impression-and-how-others-see-you",
+   "cover": "assets/images/articles/release-20261124c/charm-first-impression-and-how-others-see-you.jpg"
+  },
+  {
+   "slug": "symbols-scent-flower-stone-and-love-color",
+   "cover": "assets/images/articles/release-20261124c/symbols-scent-flower-stone-and-love-color.jpg"
+  },
+  {
+   "slug": "advice-future-self-and-farewell-reflection",
+   "cover": "assets/images/articles/release-20261124c/advice-future-self-and-farewell-reflection.jpg"
+  },
+  {
+   "slug": "karmic-past-moles-and-stars-of-destiny",
+   "cover": "assets/images/articles/release-20261124c/karmic-past-moles-and-stars-of-destiny.jpg"
+  },
+  {
+   "slug": "cringe-memories-that-keep-you-up",
+   "cover": "assets/images/articles/release-20261124c/cringe-memories-that-keep-you-up.jpg"
+  },
+  {
+   "slug": "zodiac-criminal-records-and-breaking-news",
+   "cover": "assets/images/articles/release-20261124c/zodiac-criminal-records-and-breaking-news.jpg"
+  },
+  {
+   "slug": "team-roles-apocalypse-survival-and-characters",
+   "cover": "assets/images/articles/release-20261124c/team-roles-apocalypse-survival-and-characters.jpg"
+  },
+  {
+   "slug": "daily-picks-drink-date-spot-and-healing-scent",
+   "cover": "assets/images/articles/release-20261124c/daily-picks-drink-date-spot-and-healing-scent.jpg"
+  },
+  {
+   "slug": "relationship-feelings-check",
+   "cover": "assets/images/articles/release-20261124c/relationship-feelings-check.jpg"
+  },
+  {
+   "slug": "feng-shui-home-luck",
+   "cover": "assets/images/articles/release-20261124d/feng-shui-home-luck.jpg"
+  },
+  {
+   "slug": "feng-shui-items-to-let-go",
+   "cover": "assets/images/articles/release-20261124d/feng-shui-items-to-let-go.jpg"
+  },
+  {
+   "slug": "feng-shui-bed-position",
+   "cover": "assets/images/articles/release-20261124d/feng-shui-bed-position.jpg"
+  },
+  {
+   "slug": "feng-shui-study-desk",
+   "cover": "assets/images/articles/release-20261124d/feng-shui-study-desk.jpg"
+  },
+  {
+   "slug": "feng-shui-couples-home",
+   "cover": "assets/images/articles/release-20261124d/feng-shui-couples-home.jpg"
+  },
+  {
+   "slug": "palmistry-101-hand-shapes",
+   "cover": "assets/images/articles/release-20261124d/palmistry-101-hand-shapes.jpg"
+  },
+  {
+   "slug": "palm-lines-main-meanings",
+   "cover": "assets/images/articles/release-20261124d/palm-lines-main-meanings.jpg"
+  },
+  {
+   "slug": "palm-mounts-meanings",
+   "cover": "assets/images/articles/release-20261124d/palm-mounts-meanings.jpg"
+  },
+  {
+   "slug": "nail-shapes-meanings",
+   "cover": "assets/images/articles/release-20261124d/nail-shapes-meanings.jpg"
+  },
+  {
+   "slug": "ring-finger-and-finger-lengths",
+   "cover": "assets/images/articles/release-20261124d/ring-finger-and-finger-lengths.jpg"
+  },
+  {
+   "slug": "do-you-intimidate-people",
+   "cover": "assets/images/articles/release-20261124d/do-you-intimidate-people.jpg"
+  },
+  {
+   "slug": "which-movie-character-are-you",
+   "cover": "assets/images/articles/release-20261124d/which-movie-character-are-you.jpg"
+  },
+  {
+   "slug": "twin-flame-soulmate-karmic",
+   "cover": "assets/images/articles/release-20261124d/twin-flame-soulmate-karmic.jpg"
+  },
+  {
+   "slug": "kpop-idol-match-game",
+   "cover": "assets/images/articles/release-20261124d/kpop-idol-match-game.jpg"
+  },
+  {
+   "slug": "keep-pursuing-this-love",
+   "cover": "assets/images/articles/release-20261124d/keep-pursuing-this-love.jpg"
+  },
+  {
+   "slug": "your-useless-talent",
+   "cover": "assets/images/articles/release-20261124d/your-useless-talent.jpg"
+  },
+  {
+   "slug": "midnight-spiral-thoughts",
+   "cover": "assets/images/articles/release-20261124d/midnight-spiral-thoughts.jpg"
+  },
+  {
+   "slug": "yearbook-superlatives-by-element",
+   "cover": "assets/images/articles/release-20261124d/yearbook-superlatives-by-element.jpg"
+  },
+  {
+   "slug": "over-giver-in-love",
+   "cover": "assets/images/articles/release-20261124d/over-giver-in-love.jpg"
+  },
+  {
+   "slug": "crush-moon-trigger-and-post-fight",
+   "cover": "assets/images/articles/release-20261124d/crush-moon-trigger-and-post-fight.jpg"
+  },
+  {
+   "slug": "dream-date-by-venus-and-heartbreaker",
+   "cover": "assets/images/articles/release-20261124d/dream-date-by-venus-and-heartbreaker.jpg"
+  },
+  {
+   "slug": "shortcut-to-their-heart",
+   "cover": "assets/images/articles/release-20261124d/shortcut-to-their-heart.jpg"
+  },
+  {
+   "slug": "marry-you-reflection-questions",
+   "cover": "assets/images/articles/release-20261124d/marry-you-reflection-questions.jpg"
+  },
+  {
+   "slug": "saju-how-pillars-calculated",
+   "cover": "assets/images/articles/release-20261124d/saju-how-pillars-calculated.jpg"
+  },
+  {
+   "slug": "mars-enters-virgo-2026",
+   "cover": "assets/images/content/photo-sky-featured.jpg"
+  },
+  {
+   "slug": "bold-pull",
+   "cover": "assets/images/daily/pinkflame.jpg"
+  },
+  {
+   "slug": "bold-intim",
+   "cover": "assets/images/daily/pinkangel.jpg"
+  },
+  {
+   "slug": "bold-fert",
+   "cover": "assets/images/daily/pinkcrown.jpg"
+  },
+  {
+   "slug": "bold-unsaid",
+   "cover": "assets/images/daily/moonswing.jpg"
+  },
+  {
+   "slug": "bold-period",
+   "cover": "assets/images/daily/purplecandle.jpg"
+  },
+  {
+   "slug": "bold-karma",
+   "cover": "assets/images/daily/harbordusk.jpg"
+  },
+  {
+   "slug": "bold-bodymem",
+   "cover": "assets/images/daily/pinksmoke.jpg"
+  },
+  {
+   "slug": "bold-dream",
+   "cover": "assets/images/daily/moonwitch.jpg"
+  },
+  {
+   "slug": "bold-cantstay",
+   "cover": "assets/images/daily/bonfire.jpg"
+  },
+  {
+   "slug": "bold-pastlover",
+   "cover": "assets/images/daily/mirrorfaces.jpg"
+  },
+  {
+   "slug": "bold-shame",
+   "cover": "assets/images/daily/candle2.jpg"
+  },
+  {
+   "slug": "bold-pushpull",
+   "cover": "assets/images/daily/heartswords.jpg"
+  },
+  {
+   "slug": "bold-cycleup",
+   "cover": "assets/images/daily/pinkforest.jpg"
+  },
+  {
+   "slug": "bold-secret",
+   "cover": "assets/images/daily/glowcat.jpg"
+  },
+  {
+   "slug": "bold-unavail",
+   "cover": "assets/images/daily/bubblefigures.jpg"
+  },
+  {
+   "slug": "bold-trust",
+   "cover": "assets/images/daily/glow.jpg"
+  },
+  {
+   "slug": "bold-wait",
+   "cover": "assets/images/daily/pinkhand.jpg"
+  },
+  {
+   "slug": "bold-unsent",
+   "cover": "assets/images/daily/phones.jpg"
+  },
+  {
+   "slug": "bold-lastlook",
+   "cover": "assets/images/daily/mandalalilac.jpg"
+  },
+  {
+   "slug": "bold-safehouse",
+   "cover": "assets/images/daily/kitchen.jpg"
+  },
+  {
+   "slug": "bold-touch",
+   "cover": "assets/images/daily/hands2.jpg"
+  },
+  {
+   "slug": "bold-jealousy",
+   "cover": "assets/images/daily/spiderweb.jpg"
+  },
+  {
+   "slug": "bold-latenight",
+   "cover": "assets/images/daily/lamp.jpg"
+  },
+  {
+   "slug": "bold-return2",
+   "cover": "assets/images/daily/doorblue.jpg"
+  },
+  {
+   "slug": "bold-friendlove",
+   "cover": "assets/images/daily/couplepink.jpg"
+  },
+  {
+   "slug": "bold-selfdesire",
+   "cover": "assets/images/daily/kimono.jpg"
+  },
+  {
+   "slug": "bold-quietfight",
+   "cover": "assets/images/daily/mistcouple.jpg"
+  },
+  {
+   "slug": "bold-inherited",
+   "cover": "assets/images/daily/enfance.jpg"
+  },
+  {
+   "slug": "bold-newmoon",
+   "cover": "assets/images/daily/fullmoon.jpg"
+  },
+  {
+   "slug": "bold-lovebody",
+   "cover": "assets/images/daily/bluebody.jpg"
+  },
+  {
+   "slug": "bold-vanish",
+   "cover": "assets/images/daily/shadowkiss.jpg"
+  },
+  {
+   "slug": "bold-unspoken",
+   "cover": "assets/images/daily/rainbowaura.jpg"
+  },
+  {
+   "slug": "bold-hidden",
+   "cover": "assets/images/daily/cave.jpg"
+  },
+  {
+   "slug": "bold-calm",
+   "cover": "assets/images/daily/pearlsea.jpg"
+  },
+  {
+   "slug": "bold-notideal",
+   "cover": "assets/images/daily/blurpeople.jpg"
+  },
+  {
+   "slug": "bold-midweek",
+   "cover": "assets/images/daily/lamp2.jpg"
+  },
+  {
+   "slug": "bold-fast",
+   "cover": "assets/images/daily/dovehands.jpg"
+  },
+  {
+   "slug": "bold-smallbetray",
+   "cover": "assets/images/daily/blurfigures.jpg"
+  },
+  {
+   "slug": "bold-winterold",
+   "cover": "assets/images/daily/bonfire2.jpg"
+  },
+  {
+   "slug": "bold-sayno",
+   "cover": "assets/images/daily/handsblue.jpg"
+  },
+  {
+   "slug": "bold-darkroom",
+   "cover": "assets/images/daily/candlepurple.jpg"
+  },
+  {
+   "slug": "bold-mystery",
+   "cover": "assets/images/daily/eyescat.jpg"
+  },
+  {
+   "slug": "bold-habit",
+   "cover": "assets/images/daily/doves.jpg"
+  },
+  {
+   "slug": "bold-touchnotwords",
+   "cover": "assets/images/daily/hands.jpg"
+  },
+  {
+   "slug": "bold-firstlaugh",
+   "cover": "assets/images/daily/beachlight.jpg"
+  },
+  {
+   "slug": "bold-eyes-closed",
+   "cover": "assets/images/bold/user-5.jpg"
+  },
+  {
+   "slug": "bold-first-night-after",
+   "cover": "assets/images/daily/prayer.jpg"
+  },
+  {
+   "slug": "bold-ex-voice",
+   "cover": "assets/images/daily/galaxywalk.jpg"
+  },
+  {
+   "slug": "bold-kitchen-love",
+   "cover": "assets/images/articles/release-20261124/synastry-as-lens.jpg"
+  },
+  {
+   "slug": "bold-silent-car",
+   "cover": "assets/images/articles/release-20261124/late-message-reassurance.jpg"
+  },
+  {
+   "slug": "bold-comparing-ex",
+   "cover": "assets/images/daily/ref-sagesand.jpg"
+  },
+  {
+   "slug": "bold-money-body",
+   "cover": "assets/images/content/photo-lead-gold.jpg"
+  },
+  {
+   "slug": "bold-abundance-guilt",
+   "cover": "assets/images/daily/ref-water.jpg"
+  },
+  {
+   "slug": "bold-telepathy-call",
+   "cover": "assets/images/daily/pinkfig.jpg"
+  },
+  {
+   "slug": "bold-meditation-restless",
+   "cover": "assets/images/articles/release-20261124/astrology-wellness-retreats.jpg"
+  },
+  {
+   "slug": "bold-period-desire",
+   "cover": "assets/images/articles/release-20261124/the-one-who-leaves.jpg"
+  },
+  {
+   "slug": "bold-energy-drainers",
+   "cover": "assets/images/articles/release-20261124/boundaries-not-walls.jpg"
+  },
+  {
+   "slug": "bold-money-first-salary",
+   "cover": "assets/images/content/photo-gates-descent.jpg"
+  },
+  {
+   "slug": "bold-energy-cords",
+   "cover": "assets/images/bold/user-6.jpg"
+  },
+  {
+   "slug": "bold-obsession-text",
+   "cover": "assets/images/bold/user-4.jpg"
+  },
+  {
+   "slug": "bold-money-chest-envy",
+   "cover": "assets/images/bold/user-3.jpg"
+  },
+  {
+   "slug": "bold-heat-after-fight",
+   "cover": "assets/images/daily/birdsman.jpg"
+  },
+  {
+   "slug": "bold-manifest-quiet",
+   "cover": "assets/images/content/photo-saturn-age.jpg"
+  },
+  {
+   "slug": "bold-night-dreams-body",
+   "cover": "assets/images/daily/blurredlips.jpg"
+  },
+  {
+   "slug": "rare-smell-memory",
+   "cover": "assets/images/daily/bubblefigures.jpg"
+  },
+  {
+   "slug": "rare-hair-cut-breakup",
+   "cover": "assets/images/articles/library-art/rare-hair-cut-breakup.jpg"
+  },
+  {
+   "slug": "rare-voice-notes",
+   "cover": "assets/images/daily/butterfly.jpg"
+  },
+  {
+   "slug": "rare-inherited-fear",
+   "cover": "assets/images/daily/camel.jpg"
+  },
+  {
+   "slug": "rare-sibling-order",
+   "cover": "assets/images/daily/candlestar.jpg"
+  },
+  {
+   "slug": "rare-doorway-pause",
+   "cover": "assets/images/daily/catlight.jpg"
+  },
+  {
+   "slug": "bold-money-debt-shame",
+   "cover": "assets/images/daily/catstairs.jpg"
+  },
+  {
+   "slug": "bold-money-yes-no",
+   "cover": "assets/images/daily/catwin.jpg"
+  },
+  {
+   "slug": "bold-telepathy-silence",
+   "cover": "assets/images/daily/clock.jpg"
+  },
+  {
+   "slug": "bold-meditation-body",
+   "cover": "assets/images/daily/bluebutterfly.jpg"
+  },
+  {
+   "slug": "bold-desire-names",
+   "cover": "assets/images/daily/pinkcloud.jpg"
+  },
+  {
+   "slug": "bold-abundance-receive",
+   "cover": "assets/images/daily/door.jpg"
+  },
+  {
+   "slug": "bold-skin-memory",
+   "cover": "assets/images/daily/dovewoman.jpg"
+  },
+  {
+   "slug": "bold-silent-treatment",
+   "cover": "assets/images/daily/dryleaf.jpg"
+  },
+  {
+   "slug": "bold-love-language-sleep",
+   "cover": "assets/images/articles/release-20261124/fear-of-closeness.jpg"
+  },
+  {
+   "slug": "bold-money-wasting-rituals",
+   "cover": "assets/images/content/photo-sun-frame.jpg"
+  },
+  {
+   "slug": "bold-energy-room",
+   "cover": "assets/images/daily/fairydeer.jpg"
+  },
+  {
+   "slug": "bold-after-passion-sadness",
+   "cover": "assets/images/daily/fairywand.jpg"
+  },
+  {
+   "slug": "bold-cycle-friend-moods",
+   "cover": "assets/images/daily/pinkcloudfig.jpg"
+  },
+  {
+   "slug": "bold-trust-body-signal",
+   "cover": "assets/images/daily/floraltext.jpg"
+  },
+  {
+   "slug": "bold-abundance-home",
+   "cover": "assets/images/daily/flowersilhouette.jpg"
+  },
+  {
+   "slug": "bold-mind-reading-couples",
+   "cover": "assets/images/articles/release-20261124/love-languages-mismatch.jpg"
+  },
+  {
+   "slug": "bold-meditation-night",
+   "cover": "assets/images/daily/forest.jpg"
+  },
+  {
+   "slug": "rare-borrowed-things",
+   "cover": "assets/images/daily/galaxywalk.jpg"
+  },
+  {
+   "slug": "rare-pretend-asleep",
+   "cover": "assets/images/daily/gardendoor.jpg"
+  },
+  {
+   "slug": "rare-grief-birthdays",
+   "cover": "assets/images/daily/glass.jpg"
+  },
+  {
+   "slug": "rare-saying-ill-pray",
+   "cover": "assets/images/daily/glasslight.jpg"
+  },
+  {
+   "slug": "rare-leaving-party-early",
+   "cover": "assets/images/daily/glow.jpg"
+  },
+  {
+   "slug": "rare-first-person-called",
+   "cover": "assets/images/daily/glowcat.jpg"
+  },
+  {
+   "slug": "bold-desire-low-weeks",
+   "cover": "assets/images/articles/release-20261124/why-stability-scares-you.jpg"
+  },
+  {
+   "slug": "bold-cycle-before-fight",
+   "cover": "assets/images/daily/greenstems.jpg"
+  },
+  {
+   "slug": "bold-energy-after-crowd",
+   "cover": "assets/images/daily/gardendoor.jpg"
+  },
+  {
+   "slug": "bold-money-lost-opportunity",
+   "cover": "assets/images/daily/hexaglow.jpg"
+  },
+  {
+   "slug": "bold-telepathy-dream-call",
+   "cover": "assets/images/articles/release-20261124/astrology-resonance-meaning.jpg"
+  },
+  {
+   "slug": "rare-keys-habit",
+   "cover": "assets/images/daily/lampillus.jpg"
+  },
+  {
+   "slug": "rare-old-photo-faces",
+   "cover": "assets/images/daily/madonna.jpg"
+  },
+  {
+   "slug": "rare-waiting-room-strangers",
+   "cover": "assets/images/daily/madonnacosmos.jpg"
+  },
+  {
+   "slug": "rare-name-forgotten",
+   "cover": "assets/images/daily/mandalalilac.jpg"
+  },
+  {
+   "slug": "rare-quiet-friend-leaving",
+   "cover": "assets/images/daily/meadow.jpg"
+  },
+  {
+   "slug": "bold-wanting-to-be-chased",
+   "cover": "assets/images/daily/meditatepastel.jpg"
+  },
+  {
+   "slug": "bold-abundance-cheap-guilt",
+   "cover": "assets/images/daily/meditator.jpg"
+  },
+  {
+   "slug": "bold-silence-meditation-fear",
+   "cover": "assets/images/daily/merkaba.jpg"
+  },
+  {
+   "slug": "bold-energy-gifts-given",
+   "cover": "assets/images/articles/release-20261124/body-knows-decisions.jpg"
+  },
+  {
+   "slug": "rare-parent-voice-in-you",
+   "cover": "assets/images/daily/mountainangel.jpg"
+  },
+  {
+   "slug": "rare-holding-breath-reading",
+   "cover": "assets/images/daily/orangeeye.jpg"
+  },
+  {
+   "slug": "rare-wrong-turn-gift",
+   "cover": "assets/images/daily/orangepoppies.jpg"
+  },
+  {
+   "slug": "rare-last-seat-habit",
+   "cover": "assets/images/articles/library-art/rare-last-seat-habit.jpg"
+  },
+  {
+   "slug": "bold-hands-trembling-first",
+   "cover": "assets/images/daily/walker.jpg"
+  },
+  {
+   "slug": "bold-desire-after-anger",
+   "cover": "assets/images/daily/pastelfig.jpg"
+  },
+  {
+   "slug": "bold-money-lent-friend",
+   "cover": "assets/images/daily/pastelspirits.jpg"
+  },
+  {
+   "slug": "bold-energy-new-house",
+   "cover": "assets/images/daily/pearlshell.jpg"
+  },
+  {
+   "slug": "rare-fridge-light-night",
+   "cover": "assets/images/daily/pinkangel.jpg"
+  },
+  {
+   "slug": "rare-borrowed-umbrella-return",
+   "cover": "assets/images/daily/pinkaura.jpg"
+  },
+  {
+   "slug": "rare-wedding-crying-guest",
+   "cover": "assets/images/daily/pinkcloud.jpg"
+  },
+  {
+   "slug": "rare-counting-steps-habit",
+   "cover": "assets/images/daily/pinkcloudfig.jpg"
+  },
+  {
+   "slug": "bold-body-knows-before",
+   "cover": "assets/images/articles/release-20261124/healing-not-linear.jpg"
+  },
+  {
+   "slug": "bold-period-first-day-freedom",
+   "cover": "assets/images/articles/release-20261124/conscious-loyalty.jpg"
+  },
+  {
+   "slug": "bold-money-first-expensive",
+   "cover": "assets/images/daily/pinkglow.jpg"
+  },
+  {
+   "slug": "bold-energy-silence-two",
+   "cover": "assets/images/articles/release-20261124/meditation-for-restless.jpg"
+  },
+  {
+   "slug": "rare-old-contact-number",
+   "cover": "assets/images/daily/prayer.jpg"
+  },
+  {
+   "slug": "rare-cold-tea-forgotten",
+   "cover": "assets/images/daily/prayersmoke.jpg"
+  },
+  {
+   "slug": "rare-door-knock-fear",
+   "cover": "assets/images/daily/radianteye.jpg"
+  },
+  {
+   "slug": "rare-handwriting-change",
+   "cover": "assets/images/daily/rainbowaura.jpg"
+  },
+  {
+   "slug": "bold-desire-morning-after-talk",
+   "cover": "assets/images/daily/rainbowsit.jpg"
+  },
+  {
+   "slug": "bold-cycle-tears-no-reason",
+   "cover": "assets/images/daily/fairylake.jpg"
+  },
+  {
+   "slug": "bold-abundance-asking-raise",
+   "cover": "assets/images/content/photo-saturn-myths.jpg"
+  },
+  {
+   "slug": "bold-telepathy-pet-knows",
+   "cover": "assets/images/articles/release-20261124/when-to-check-your-horoscope.jpg"
+  },
+  {
+   "slug": "rare-phone-face-down",
+   "cover": "assets/images/articles/library-art/rare-phone-face-down.jpg"
+  },
+  {
+   "slug": "rare-last-slice-sharing",
+   "cover": "assets/images/articles/library-art/rare-last-slice-sharing.jpg"
+  },
+  {
+   "slug": "rare-yawning-contagion",
+   "cover": "assets/images/articles/library-art/rare-yawning-contagion.jpg"
+  },
+  {
+   "slug": "rare-lost-in-own-house",
+   "cover": "assets/images/articles/library-art/rare-lost-in-own-house.jpg"
+  },
+  {
+   "slug": "bold-bed-two-sides",
+   "cover": "assets/images/bold/user-1.jpg"
+  },
+  {
+   "slug": "bold-cycle-mood-partner",
+   "cover": "assets/images/daily/ref-cloak.jpg"
+  },
+  {
+   "slug": "bold-money-invisible-work",
+   "cover": "assets/images/content/photo-chakras.jpg"
+  },
+  {
+   "slug": "bold-energy-after-argument-room",
+   "cover": "assets/images/articles/release-20261124/silence-need.jpg"
+  },
+  {
+   "slug": "bold-love-after-quiet",
+   "cover": "assets/images/articles/release-20261124/age-gap-relationships.jpg"
+  },
+  {
+   "slug": "bold-body-resentment",
+   "cover": "assets/images/daily/ref-darkflw.jpg"
+  },
+  {
+   "slug": "bold-money-silence",
+   "cover": "assets/images/content/photo-matrix.jpg"
+  },
+  {
+   "slug": "bold-desire-after-no",
+   "cover": "assets/images/articles/release-20261124/same-type-attraction.jpg"
+  },
+  {
+   "slug": "rare-shower-arguments",
+   "cover": "assets/images/articles/library-art/rare-shower-arguments.jpg"
+  },
+  {
+   "slug": "rare-sleeping-with-tv",
+   "cover": "assets/images/daily/ref-gerbera.jpg"
+  },
+  {
+   "slug": "rare-saved-voicemail",
+   "cover": "assets/images/articles/library-art/rare-saved-voicemail.jpg"
+  },
+  {
+   "slug": "rare-always-first-to-apologize",
+   "cover": "assets/images/articles/library-art/rare-always-first-to-apologize.jpg"
+  },
+  {
+   "slug": "bold-telepathy-text-same-time",
+   "cover": "assets/images/articles/release-20261124/synastry-karmic-soulmate.jpg"
+  },
+  {
+   "slug": "bold-abundance-first-no",
+   "cover": "assets/images/content/photo-clock.jpg"
+  },
+  {
+   "slug": "bold-meditation-first-tears",
+   "cover": "assets/images/daily/ref-harbor.jpg"
+  },
+  {
+   "slug": "bold-desire-routine",
+   "cover": "assets/images/articles/release-20261124/love-boundaries-saying-no.jpg"
+  },
+  {
+   "slug": "rare-talking-to-yourself",
+   "cover": "assets/images/articles/library-art/rare-talking-to-yourself.jpg"
+  },
+  {
+   "slug": "rare-unread-messages",
+   "cover": "assets/images/articles/library-art/rare-unread-messages.jpg"
+  },
+  {
+   "slug": "rare-bathroom-party-escape",
+   "cover": "assets/images/articles/library-art/rare-bathroom-party-escape.jpg"
+  },
+  {
+   "slug": "rare-rehearsing-phone-call",
+   "cover": "assets/images/articles/library-art/rare-rehearsing-phone-call.jpg"
+  },
+  {
+   "slug": "bold-desire-travel-self",
+   "cover": "assets/images/articles/release-20261124/jealousy-signal.jpg"
+  },
+  {
+   "slug": "bold-money-partner-secret",
+   "cover": "assets/images/content/photo-mercury.jpg"
+  },
+  {
+   "slug": "bold-telepathy-sibling-feeling",
+   "cover": "assets/images/daily/ref-orangeflw.jpg"
+  },
+  {
+   "slug": "bold-meditation-breath-memory",
+   "cover": "assets/images/content/photo-pluto.jpg"
+  },
+  {
+   "slug": "rare-screenshot-hoarding",
+   "cover": "assets/images/articles/library-art/rare-screenshot-hoarding.jpg"
+  },
+  {
+   "slug": "rare-nodding-without-understanding",
+   "cover": "assets/images/articles/library-art/rare-nodding-without-understanding.jpg"
+  },
+  {
+   "slug": "rare-wrapping-gifts-carefully",
+   "cover": "assets/images/articles/library-art/rare-wrapping-gifts-carefully.jpg"
+  },
+  {
+   "slug": "rare-elevator-silence",
+   "cover": "assets/images/articles/library-art/rare-elevator-silence.jpg"
+  },
+  {
+   "slug": "bold-desire-compliment-shy",
+   "cover": "assets/images/daily/snowhouse.jpg"
+  },
+  {
+   "slug": "bold-money-celebrate-win",
+   "cover": "assets/images/daily/starhands.jpg"
+  },
+  {
+   "slug": "bold-energy-sunday-dread",
+   "cover": "assets/images/daily/stretchcat.jpg"
+  },
+  {
+   "slug": "bold-cycle-plan-month",
+   "cover": "assets/images/daily/sun.jpg"
+  },
+  {
+   "slug": "rare-dream-slipping-away",
+   "cover": "assets/images/articles/library-art/rare-dream-slipping-away.jpg"
+  },
+  {
+   "slug": "rare-pocket-note-found",
+   "cover": "assets/images/daily/swingforest.jpg"
+  },
+  {
+   "slug": "rare-listening-to-neighbors",
+   "cover": "assets/images/daily/swingmoon.jpg"
+  },
+  {
+   "slug": "rare-last-day-at-job",
+   "cover": "assets/images/daily/templedolphins.jpg"
+  },
+  {
+   "slug": "bold-grocery-alone",
+   "cover": "assets/images/daily/amberbokeh.jpg"
+  },
+  {
+   "slug": "bold-apology-late",
+   "cover": "assets/images/daily/backcream.jpg"
+  },
+  {
+   "slug": "bold-taxi-silence",
+   "cover": "assets/images/daily/blinds.jpg"
+  },
+  {
+   "slug": "bold-plans-cancelled",
+   "cover": "assets/images/daily/blurkiss.jpg"
+  },
+  {
+   "slug": "bold-battery-one",
+   "cover": "assets/images/daily/blurkiss2.jpg"
+  },
+  {
+   "slug": "bold-shoes-off",
+   "cover": "assets/images/daily/burgundymist.jpg"
+  },
+  {
+   "slug": "rare-queue-that-moves",
+   "cover": "assets/images/daily/burnrose.jpg"
+  },
+  {
+   "slug": "rare-train-window",
+   "cover": "assets/images/daily/colorflames.jpg"
+  },
+  {
+   "slug": "rare-first-night-new-city",
+   "cover": "assets/images/daily/dewdrop.jpg"
+  },
+  {
+   "slug": "rare-old-book-smell",
+   "cover": "assets/images/daily/emberglow.jpg"
+  },
+  {
+   "slug": "rare-pet-at-door",
+   "cover": "assets/images/daily/embrace.jpg"
+  },
+  {
+   "slug": "rare-declining-wedding",
+   "cover": "assets/images/daily/facefire.jpg"
+  },
+  {
+   "slug": "bold-car-after-arrival",
+   "cover": "assets/images/daily/firefaces.jpg"
+  },
+  {
+   "slug": "bold-blush",
+   "cover": "assets/images/daily/firehand.jpg"
+  },
+  {
+   "slug": "bold-hungry-anger",
+   "cover": "assets/images/daily/flowerwalk.jpg"
+  },
+  {
+   "slug": "bold-same-outfit",
+   "cover": "assets/images/daily/goldgrass.jpg"
+  },
+  {
+   "slug": "bold-double-check-lock",
+   "cover": "assets/images/daily/handmoon.jpg"
+  },
+  {
+   "slug": "bold-im-fine",
+   "cover": "assets/images/daily/hughaze.jpg"
+  },
+  {
+   "slug": "rare-chewing-sound-rage",
+   "cover": "assets/images/daily/moonsun-pin.jpg"
+  },
+  {
+   "slug": "rare-forgot-why-i-entered",
+   "cover": "assets/images/daily/mosstexture.jpg"
+  },
+  {
+   "slug": "rare-same-page-reread",
+   "cover": "assets/images/daily/orangesatin.jpg"
+  },
+  {
+   "slug": "rare-old-song-era",
+   "cover": "assets/images/daily/palmfrond.jpg"
+  },
+  {
+   "slug": "rare-asking-directions",
+   "cover": "assets/images/daily/pinkcouple.jpg"
+  },
+  {
+   "slug": "rare-returning-cart",
+   "cover": "assets/images/daily/redbull.jpg"
+  },
+  {
+   "slug": "bold-ex-birthday",
+   "cover": "assets/images/daily/redcream.jpg"
+  },
+  {
+   "slug": "bold-sleep-hug",
+   "cover": "assets/images/daily/redhorizon.jpg"
+  },
+  {
+   "slug": "bold-cream-tasted-from-the-tip-of-your-finger",
+   "cover": "assets/images/daily/redweb.jpg"
+  },
+  {
+   "slug": "bold-scent-on-clothes",
+   "cover": "assets/images/daily/ref-bluefold.jpg"
+  },
+  {
+   "slug": "rare-lost-glove",
+   "cover": "assets/images/daily/roselight.jpg"
+  },
+  {
+   "slug": "rare-kettle-waiting",
+   "cover": "assets/images/daily/ref-blurface.jpg"
+  },
+  {
+   "slug": "rare-eid-clothes-hanging-on-the-door-the-night-before",
+   "cover": "assets/images/daily/roselight2.jpg"
+  },
+  {
+   "slug": "rare-mother-sunday-call",
+   "cover": "assets/images/daily/ref-bokehflw.jpg"
+  },
+  {
+   "slug": "bold-cold-hands",
+   "cover": "assets/images/daily/smokeember.jpg"
+  },
+  {
+   "slug": "bold-saying-love-first",
+   "cover": "assets/images/daily/ref-copperblur.jpg"
+  },
+  {
+   "slug": "bold-ex-with-new",
+   "cover": "assets/images/daily/stainedglass.jpg"
+  },
+  {
+   "slug": "bold-his-arm-goes-numb-under-your-head-and-he-stays",
+   "cover": "assets/images/daily/ref-creamflow.jpg"
+  },
+  {
+   "slug": "rare-ironing-ritual",
+   "cover": "assets/images/daily/ref-fan.jpg"
+  },
+  {
+   "slug": "rare-friday-coffee-smell-from-the-neighbors-flat",
+   "cover": "assets/images/daily/sunhaze.jpg"
+  },
+  {
+   "slug": "rare-rain-sound",
+   "cover": "assets/images/daily/ref-felt.jpg"
+  },
+  {
+   "slug": "rare-counting-change",
+   "cover": "assets/images/daily/ref-greenwave.jpg"
+  },
+  {
+   "slug": "bold-partner-past-jealousy",
+   "cover": "assets/images/daily/triptych.jpg"
+  },
+  {
+   "slug": "bold-long-distance-night",
+   "cover": "assets/images/daily/ref-handsun.jpg"
+  },
+  {
+   "slug": "bold-long-hug",
+   "cover": "assets/images/daily/vaseprism.jpg"
+  },
+  {
+   "slug": "bold-crying-after-closeness",
+   "cover": "assets/images/daily/ref-leaves.jpg"
+  },
+  {
+   "slug": "rare-wallet-contents",
+   "cover": "assets/images/daily/ref-marble.jpg"
+  },
+  {
+   "slug": "rare-childhood-street",
+   "cover": "assets/images/daily/walk.jpg"
+  },
+  {
+   "slug": "rare-spelling-name",
+   "cover": "assets/images/daily/ref-moss.jpg"
+  },
+  {
+   "slug": "rare-people-stop-sunset",
+   "cover": "assets/images/daily/ref-motionskin.jpg"
+  },
+  {
+   "slug": "bold-hidden-crush-gaze",
+   "cover": "assets/images/daily/ref-orangeblur.jpg"
+  },
+  {
+   "slug": "bold-touch-hunger",
+   "cover": "assets/images/daily/warmblur.jpg"
+  },
+  {
+   "slug": "bold-saying-no-closeness",
+   "cover": "assets/images/daily/ref-pinkhaze.jpg"
+  },
+  {
+   "slug": "bold-silence-new-couple",
+   "cover": "assets/images/daily/windowglow.jpg"
+  },
+  {
+   "slug": "rare-tea-forgotten-and-cold-on-the-roof",
+   "cover": "assets/images/daily/ref-prayhands.jpg"
+  },
+  {
+   "slug": "rare-new-shoes",
+   "cover": "assets/images/daily/winglow.jpg"
+  },
+  {
+   "slug": "rare-mother-waves-at-the-bus-station-until-you-vanish",
+   "cover": "assets/images/daily/ref-redglow.jpg"
+  },
+  {
+   "slug": "rare-dust-shelf",
+   "cover": "assets/images/daily/witch.jpg"
+  },
+  {
+   "slug": "bold-name-whispered",
+   "cover": "assets/images/daily/ref-redsun.jpg"
+  },
+  {
+   "slug": "bold-compliment-disbelief",
+   "cover": "assets/images/daily/yellowbloom.jpg"
+  },
+  {
+   "slug": "bold-missing-in-crowd",
+   "cover": "assets/images/daily/ref-rock.jpg"
+  },
+  {
+   "slug": "bold-gift-too-personal",
+   "cover": "assets/images/daily/yellowwalker.jpg"
+  },
+  {
+   "slug": "rare-cracking-walnuts-with-grandmother-on-a-winter-night",
+   "cover": "assets/images/daily/ref-shadowhand.jpg"
+  },
+  {
+   "slug": "rare-wiping-the-steamed-mirror-with-your-palm",
+   "cover": "assets/images/daily/rose.jpg"
+  },
+  {
+   "slug": "rare-highway-rest-stop-at-night",
+   "cover": "assets/images/daily/roseblur.jpg"
+  },
+  {
+   "slug": "rare-clock-ahead",
+   "cover": "assets/images/daily/roseflame.jpg"
+  },
+  {
+   "slug": "bold-hand-on-back-walking",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-wanting-without-acting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-kitchen-2am",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hair-touch-sleep",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-wearing-his-shirt",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-saying-sorry-in-bed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fear-of-being-too-much",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-candle-flame",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-coin-in-old-coat",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stranger-kindness",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-library-silence",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-tea-glass-ring",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-new-notebook-first-page",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-man-with-the-same-newspaper-at-the-same-cafe",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-first-text-after-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-lip-biting-habit",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-warm-hand-on-belly-monthly-cramps",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-neck-kiss-surprise",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-waiting-for-his-call",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-bare-feet-touching",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-voice-message",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-empty-train-seat",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-smell-of-rain",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-unfinished-book",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-borrowed-umbrella",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-hands-you-his-unlocked-phone",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-footsteps-in-hallway-before-he-enters",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-you-put-on-kohl-while-he-watches-from-the-bed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sharing-one-blanket",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-undone-top-button",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-shared-umbrella-close",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-snow-memory",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-unanswered-letter",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bus-window-stranger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-birthday-alone",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-pocket-receipts",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-school-corridor",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-laughing-in-bed-close",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-reading-in-his-lap",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-morning-stretch-watched",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-late-night-drive-silence",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-teaches-you-to-whistle-fingers-near-your-lips",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-opening-the-window-of-your-childhood-room",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-broken-cup-keep",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-night-shift-quiet",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-photo-nobody-took",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-empty-room-echo",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-language-first-words",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sunday-late-bed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-bath-together-talk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-first-key-to-his-place",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-photo-he-keeps",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-space-left-in-bed-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-scent-pillow",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bakery-morning-line",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-wrong-number-call",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-schoolboy-with-a-bag-bigger-than-him-at-dawn",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-clock-stopped",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-paycheck-feeling",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-collarbone-glance",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-knows-your-breathing-when-you-sleep",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-scarf-edge-fixed-at-the-door",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-leaving-kiss-twice",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-long-call-words-thin-out-breathing",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-night-voice-message",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-market-bargain-haggle",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-rooftop-evening-city",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-laundry-folding-calm",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-coat-wearing-again",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stairs-counting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-pen-that-ran-out",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-heat-wave-sleepless",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fruit-fed-by-hand",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-back-scratch-request",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-open-hand-on-your-pillow-while-he-sleeps",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-laugh-lines",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-pinky-holding-walk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-dentist-chair-fear",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-bicycle-ride",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-handshake-grip",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-the-elevator-with-a-neighbor-you-never-name",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-supermarket-aisle-wander",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sticky-note-reminder",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-alarm-cuddle-snooze",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-hands-washing-dishes",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-wet-hair-after-shower",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-makeup-touch-after-fight",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sunburn-cream-back",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-airport-reunion-embrace",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-wet-socks-day",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-handshakes-in-the-street-after-friday-prayer",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-a-spoon-in-a-cup-in-a-quiet-room",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-tomato-garden",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-hotel-room-first-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-someone-elses-handwriting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-jacket-on-shoulders",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-name-written-on-steamed-mirror",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-lipstick-on-glass",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-head-on-shoulder-tired",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-new-perfume-choice",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-late-reply-tension",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-barber-chair-talk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sea-wind-face",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bridge-crossing-pause",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-airplane-window-seat",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-moon-follows-car",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-clinic-waiting-news",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-covers-you-with-a-blanket-after-you-fall-asleep-on-the-sofa",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-mirror-eyes-behind",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sleeve-rolled-up",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-phone-glow-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-shaving-foam-on-your-nose-from-his-face",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-gallery-scroll-old-photos",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-thought-morning",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-balloon-seller-at-the-traffic-light",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-name-on-paper-cup",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-door-held-open-stranger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-hospital-corridor-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-calls-your-name-across-the-station-crowd",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-shoulder-massage-tired",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-shuts-the-window-because-you-shivered",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-collar-straightened",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-stargazing-lying-side",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fingers-intertwined-walking",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stairwell-phone-call",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-empty-platform-last-train",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-cake-for-no-reason",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-cracked-phone-screen",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-wrong-floor-elevator",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-the-minute-between-the-end-of-the-film-and-the-lights",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-scarf-wrapped-neck",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-awkward-dance-he-learned-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-wedding-dance-invite",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-watch-laid-beside-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-eating-from-his-plate",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-nape-glance",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-new-city-wandering-lost",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stranger-dog-greeting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-a-child-calls-you-aunt-for-the-first-time",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-night-street-light-flicker",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-grandmother-tells-the-same-story-and-never-finishes",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-contacts-numbers",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-opening-car-door-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-ring-turning-nervous",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-patient-through-the-clothes-shopping",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-brings-tea-after-the-silent-argument",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sleeve-smell-hug",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-secret-smile-meeting-text",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-spare-key-neighbor",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-handwritten-list-found",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-pouring-tea-for-guests",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-street-cat-waiting-door",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-moving-boxes-last-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-airport-goodbye-hall",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-glasses-taken-off-his-face",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-after-gym-flushed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-watching-him-shave",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-your-face-between-his-palms-after-a-hard-day",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-bike-holding-waist",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-flour-on-cheek-wiped",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-park-bench-sharing",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-friends-waiting-at-the-door-after-the-last-exam",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-whistling-stranger-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-lost-earring-search",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-balcony-plants-watering",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fever-forehead-check",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sharing-earphones",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-learned-where-your-home-treasures-are",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-new-dress-you-hesitate-to-leave-in",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hand-reaching-in-crowd",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hiccups-laugh-close",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-fog-morning-walk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-pharmacy-night-queue",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bicycle-bell-in-the-morning-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-newspaper-wrapped-food",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-washing-machine-hum",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-deep-breath-before-he-says-i-love-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-photo-taken-unaware",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sofa-closer-movie",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-morning-tea-made-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-waiting-outside-door",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-goodnight-said-twice-on-the-phone",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-ceiling-fan-counting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-suhoor-with-the-whole-house-awake",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-lighter-borrowed-stranger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-food-photo-habit",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-forehead-to-forehead",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-ankle-glance",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-half-open-door-you-stand-and-do-not-enter",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hair-washing-help",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-necklace-clasp-help",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stray-balloon-sky",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-exam-result-waiting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-silent-prayer-stranger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-snail-after-rain",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-taxi-radio-old-song",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-handwritten-name-tag",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-eyebrow-raised-smirk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-towel-after-sea",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-warm-palms-on-your-neck-winter",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-chin-lifted-finger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-gift-wrapped-by-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-wrong-coffee-accepted",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-shop-closing-last-customer",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-grocery-bag-handle-breaks",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-ants-kitchen-line",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-lunch-new-job",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-men-chess-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fork-shared-bite",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-pulled-chair-out",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-feet-buried-in-warm-sand-beach",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-held-door-brush-past",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-school-bag-found-in-the-storage-room",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-taxi-driver-story",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-borrowed-pen-never-returned",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-birthday-forgotten-by-friend",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-rooftop-laundry-neighbor",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-reunion-name-forgotten",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-rain-without-umbrella-clothes-cling",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-buttons-your-coat",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-glance-shop-window-reflection",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-your-voice-trembles-before-the-confession",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-text-typing-dots",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-book-margin-notes",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-office-tea-corner-two-minute-talks",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-borrowed-charger-cafe",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-shop-sign-faded-name",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-sip-of-water-morning",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-paper-boat-puddle",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-lifted-over-puddle",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-knee-touches-yours",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-nickname-he-invents",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-arm-on-your-seat-while-reversing-the-car",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-unwatched-sleeping-face",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-grey-hair",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-little-sister-copies-the-way-you-walk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bus-ticket-bookmark",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-shared-taxi-passing-change",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-the-sidewalk-book-seller-and-his-old-pages",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-soup-when-sick",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fingers-meet-on-same-library-book",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-side-mirror-glance-car",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-plays-your-song-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-pays-bill-quietly",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-barefoot-on-grass",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-jar-lid-neighbor",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-family-lunch-noise",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-kid-draws-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-house-quiet-after-guests",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-catches-your-stumble",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hand-over-eyes-surprise",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-photo-booth-strip",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-leans-doorframe-watching",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hair-loosened-first-time-he-sees",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-window-open-night-voices",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-coin-rolling-chase",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-friend-talks-only-self",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stranger-carries-heavy-bag",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-couple-silent-bench",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-peels-orange-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-pool-edge-splash",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sleepover-whispers-dark",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-chocolate-melting-fingers",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-eyelash-wish",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-uncle-same-story-again",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-summer-afternoon-nap",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-storm-closing-windows",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sand-in-shoes-home",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-aunt-pinches-cheek",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-cries-at-film",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sneeze-bless-you-close",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-new-cologne-you-notice",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sunglasses-on-your-hair",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-seatbelt-reach-across",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-soap-last-sliver",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-grandmother-comb",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-rice-smell-returning-home",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-worn-soft-old-towel",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-earphones-tangled-pocket",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-single-flower-no-reason",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-cooks-for-you-first-time",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hums-while-working",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-note-in-lunchbox",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-sister-approves",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stars-over-city-few",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-leaf-in-coat-pocket",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bird-trapped-in-room",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-fish-market-dawn",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-mirror-stranger-compliment",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-wink-across-room",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-campfire-side-by-side",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-card-game-hands-touch",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-braids-your-hair",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-zip-back-of-dress",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-awake-before-alarm",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-traffic-jam-stillness",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-metro-sleeper-wake-stop",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-brushing-teeth-thoughts",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sewing-button-back",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sunrise-after-all-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-wallet-left-open-trust",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-candle-dinner-power-cut",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-karaoke-bad-singing",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-holding-the-corner-of-his-shirt-in-the-market",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-waiter-remembers-tired-face",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-night-nurse-small-talk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-baby-grips-your-finger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-cleaner-morning-office",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-the-sound-of-the-key-cutting-machine",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-empty-side-of-bed-cold",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-tag-fixed-by-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-lowers-the-music-to-hear-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-tight-elevator-shoulders-touching",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-two-hands-around-the-same-warm-mug",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-dress-compliment-made-you-change",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-street-musician-coin-stop",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-a-kind-note-under-the-windshield-wiper",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-ink-stain-on-finger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-child-asks-why-sky-blue",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-hallway-cooking-smell-neighbor",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-stranger-compliment-on-voice",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-nail-polish-blown-dry-by-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-two-toothbrushes-one-cup",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-first-time-without-makeup-with-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-playlist-made-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fries-stolen-from-your-plate",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-grandfather-watch-winding",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-feeding-pigeons-rooftop-routine",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-lost-child-mall-found",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-late-night-bakery-owner",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-a-sleeping-child-carried-from-the-car-to-the-house",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-snoring-you-miss",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-small-birthmark-noticed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-taxi-knees-touching-back-seat",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-forehead-kiss-goodnight",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-caught-looking-at-his-lips",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-kite-flying-wind-memory",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-iftar-cannon-waiting-minutes",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-playground-swing-adult",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-diary-found-in-drawer",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-stubble-cheek-brush",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-loud-cafe-lean-in-to-hear",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sitting-on-floor-talking-till-late",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-finishing-your-sentence",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-cooking-elbows-touching-kitchen",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-radio-static-station",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-lemon-tree-neighbor-gift",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-missed-stop-long-way-home",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-woman-crossing-street-slow",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-winter-heater-sitting-close",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-voice-deepens-tired-call",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-washing-dishes-side-by-side",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-finger-writing-on-your-palm",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-tiptoe-shelf-he-reaches",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-handwritten-recipe-card",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sunbeam-dust-afternoon",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-neighbor-baby-crying-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-wedding-drums-passing-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-bracelet-fastened-by-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-last-bite-on-his-fork",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-first-miss-you-text",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-dancing-alone-while-he-watches",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-saved-money-quietly-for-your-trip",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-corn-vendor-roasting-smell",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-cobbler-shoe-repair-corner",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-day-of-school-small-hand",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-mosque-courtyard-shade-rest",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-uncle-video-call-fumbling",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-knows-your-coffee-order",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-breath-clouds-cold-morning-walk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fresh-sheets-night-both-notice",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-quiet-car-ride-his-hand-resting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-thumb-circles-on-your-knuckle",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-street-water-jar-sabeel",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-alley-football-broken-window-silence",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sparrow-crumbs-cafe-table",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-dusk-adhan-rooftop-pause",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-cousins-card-game-holiday-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-brushing-teeth-side-by-side-mirror",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-friends-meet-you-his-hand-under-table",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-asleep-in-car-he-waits",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-feet-in-his-lap-on-the-sofa",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-bare-shoulder-kiss-window",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-fountain-coin-wish-quiet",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bus-driver-morning-greeting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-widowed-neighbor-evening-tea",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-street-dog-follows-you-block",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-doorstep-sweeping-evening-ritual",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-pet-name-slips-in-public",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-says-your-name-in-his-sleep",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-narrow-corridor-pass-close",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-window-wave-across-the-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-flirty-text-misread-then-laugh",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-blood-donation-nurse-chat",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sandwich-shop-regular-nod",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-dawn-bus-workers-sleeping",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-sofa-left-at-curb",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-dimple-shows-when-he-teases",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-secret-sign-between-you-two",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-learns-a-word-in-your-dialect",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-books-beside-yours-on-shelf",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-lip-balm-from-his-pocket",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-circled-date-on-wall-calendar",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-the-old-button-box-in-the-sewing-drawer",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-flower-seller-saturday-market",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-same-book-two-strangers-train",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-tattoo-forearm-trace",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-apron-strings-tied",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-barefoot-kitchen-midnight",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hands-brush-passing-salt",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-thumb-on-steering-wheel",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-passport-photo-booth-wait",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-lullaby-sung-badly",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-funeral-tea-strangers",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-interview-waiting-room-hands",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-wedding-hall-back-row",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-freckles-counted-quietly",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-necktie-fixed-for-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-lashes-close-in-light",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-pregnant-friend-hand-on-belly",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-jaw-clench-when-jealous",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-graduation-cap-toss-empty",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-sister-borrowed-clothes-return",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-ocean-first-time-seen",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-brother-silent-drive-home",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-divorce-papers-coffee-shop",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hoodie-smell-borrowed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-nose-brush-greeting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-spine-fingertip-trace",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-tear-wiped-by-thumb",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hip-bump-kitchen-laugh",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-boss-small-praise-remembered",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bank-queue-elderly-man-forms",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-day-teaching-chalk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-rent-envelope-first-of-month",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-waiter-tip-coins-counted",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-foot-massage-after-long-day",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-ponytail-tied-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-temple-kiss-passing",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-coat-held-open-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-ring-size-guessed-by-fingers",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-found-wallet-returned-intact",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-blind-neighbor-crossing-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-call-home-abroad-night",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-seed-in-pot-windowsill-waiting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-letter-found-in-old-book",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-wrist-held-feeling-pulse",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-earlobe-whisper-in-crowd",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-palm-read-by-him-playfully",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-asleep-on-his-shoulder-ride",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-shoelace-tied-by-him-kneeling",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-bookshop-corner-forgotten-hour",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-locked-out-night-locksmith",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-giving-bus-seat-to-elderly",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-blackout-candles-family-circle",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-nephew-first-words-spoken",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-ear-on-chest-heartbeat",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hair-smell-quiet-inhale",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-lotion-rubbed-on-your-hands",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-glasses-fog-coming-in-cold",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-smile-corner-caught-across-room",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-eid-fireworks-rooftop-neighbors",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-fisherman-pier-dawn-talk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-daughter-recital-stage-fright",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-barber-father-silent-haircut",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-marathon-finish-stranger-applause",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-fingers-interlaced-under-table",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-back-of-hand-kiss-greeting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-pillow-fight-turns-quiet",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-shoulder-blade-warm-palm",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-blanket-shared-couch-cold-feet",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-henna-night-sister-bride",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-mother-in-law-first-visit-tea",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-volunteer-soup-kitchen-evening",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-zamzam-gift-neighbor-returns-pilgrim",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-child-quran-recitation-first-verse",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-steps-fall-in-sync-walking",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-thumb-brushes-lower-lip",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-palm-cradles-your-cheek",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-cuff-buttons-fastened-for-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-carries-your-heavy-bag-without-asking",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-swimming-lesson-fear-of-water-adult",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-hairdresser-chair-confession",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-courier-unexpected-package-note",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-pharmacist-midnight-medicine-mother",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-teacher-meets-you-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hair-tucked-behind-your-ear",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-slow-dance-in-kitchen-no-music",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-breakfast-tray-brought-to-bed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-sleepy-voice-first-words-morning",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hand-slipped-into-his-jacket-pocket",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-grandmother-knitting-unfinished-scarf",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-cassette-voice-of-father",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-wedding-photographer-sees-guests",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-lost-phone-returned-by-stranger-note",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-grandmother-recipe-no-measurements",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-new-haircut-noticed-by-him",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-spoon-taste-offered-from-pot",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-chair-turns-toward-you-in-the-meeting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-he-blows-on-your-hot-tea-before-you-drink",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-closes-eyes-when-you-touch-his-face",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-olive-harvest-family-day-ladders",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-camping-fire-night-stars-friends",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-desert-night-silence-first-time",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-mountain-top-breath-after-climb",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-flood-street-neighbors-carry-water",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hand-on-lower-back-crossing-street",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-reads-aloud-to-you-in-bed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-eyes-follow-you-across-the-room",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-shared-straw-one-drink",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-cap-put-on-your-head",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-tailor-measuring-tape-before-eid",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-honey-jar-gift-from-village-uncle",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-mother-old-sewing-machine-sound",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-night-guard-says-good-evening",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-school-bell-memory-as-adult",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-village-well-water-first-sip-memory",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-breath-on-your-neck-from-behind",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-balcony-two-cups-one-blanket",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-peach-slice-fed-by-his-hand",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-his-reading-glasses-on-his-nose",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-hand-held-in-the-dark-cinema",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-fruit-seller-weighs-extra-for-you",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-grandmother-prayer-beads-counting",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-neighbor-borrows-sugar-at-dusk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-school-friend-calls-after-twenty-years",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-tea-seller-knows-your-order",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-first-salary-gift-to-mother",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-cold-nose-against-your-cheek",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-guess-your-perfume-eyes-closed",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "bold-arm-around-shoulder-night-walk",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-old-photo-album-turning-pages-with-family",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-father-first-driving-lesson-silent-passenger",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-rain-puddle-child-jump-stranger-smile",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-library-closing-time-last-chapter",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "rare-cousin-wedding-shy-uncle-dances",
+   "cover": "assets/images/daily/placeholder-neutral.jpg"
+  },
+  {
+   "slug": "2027-year-of-the-inner-compass",
+   "cover": "assets/images/articles/release-20261202/2027-year-of-the-inner-compass.jpg"
+  }
+ ],
+ "free": [
+  "placeholder-neutral-card",
+  "ref-bluefold-card",
+  "ref-blurface-card",
+  "ref-bokehflw-card",
+  "ref-copperblur-card",
+  "ref-fan-card",
+  "ref-greenwave-card",
+  "ref-handsun-card",
+  "ref-marble-card",
+  "ref-orangeblur-card",
+  "ref-pinkhaze-card",
+  "ref-prayhands-card",
+  "ref-redglow-card",
+  "ref-redsun-card",
+  "ref-rock-card"
+ ],
+ "collisions": [
+  {
+   "image": "harbordusk",
+   "usedBy": [
+    "sign:الحوت",
+    "article:bold-karma"
+   ],
+   "swapCandidates": [
+    "placeholder-neutral-card",
+    "ref-bluefold-card",
+    "ref-blurface-card"
+   ]
+  },
+  {
+   "image": "bluebutterfly",
+   "usedBy": [
+    "planet:uranus",
+    "article:bold-meditation-body"
+   ],
+   "swapCandidates": [
+    "ref-bokehflw-card",
+    "ref-copperblur-card",
+    "ref-fan-card"
+   ]
+  },
+  {
+   "image": "fairylake",
+   "usedBy": [
+    "planet:neptune",
+    "article:bold-cycle-tears-no-reason"
+   ],
+   "swapCandidates": [
+    "ref-greenwave-card",
+    "ref-handsun-card",
+    "ref-marble-card"
+   ]
+  },
+  {
+   "image": "pinkangel",
+   "usedBy": [
+    "article:bold-intim",
+    "article:rare-fridge-light-night"
+   ],
+   "swapCandidates": [
+    "ref-orangeblur-card",
+    "ref-pinkhaze-card",
+    "ref-prayhands-card"
+   ]
+  },
+  {
+   "image": "glowcat",
+   "usedBy": [
+    "article:bold-secret",
+    "article:rare-first-person-called"
+   ],
+   "swapCandidates": [
+    "ref-redglow-card",
+    "ref-redsun-card",
+    "ref-rock-card"
+   ]
+  },
+  {
+   "image": "bubblefigures",
+   "usedBy": [
+    "article:bold-unavail",
+    "article:rare-smell-memory"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "glow",
+   "usedBy": [
+    "article:bold-trust",
+    "article:rare-leaving-party-early"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "mandalalilac",
+   "usedBy": [
+    "article:bold-lastlook",
+    "article:rare-name-forgotten"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "rainbowaura",
+   "usedBy": [
+    "article:bold-unspoken",
+    "article:rare-handwriting-change"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "prayer",
+   "usedBy": [
+    "article:bold-first-night-after",
+    "article:rare-old-contact-number"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "galaxywalk",
+   "usedBy": [
+    "article:bold-ex-voice",
+    "article:rare-borrowed-things"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "pinkcloud",
+   "usedBy": [
+    "article:bold-desire-names",
+    "article:rare-wedding-crying-guest"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "pinkcloudfig",
+   "usedBy": [
+    "article:bold-cycle-friend-moods",
+    "article:rare-counting-steps-habit"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "gardendoor",
+   "usedBy": [
+    "article:rare-pretend-asleep",
+    "article:bold-energy-after-crowd"
+   ],
+   "swapCandidates": []
+  },
+  {
+   "image": "placeholder-neutral",
+   "usedBy": [
+    "article:bold-hand-on-back-walking",
+    "article:bold-wanting-without-acting",
+    "article:bold-kitchen-2am",
+    "article:bold-hair-touch-sleep",
+    "article:bold-wearing-his-shirt",
+    "article:bold-saying-sorry-in-bed",
+    "article:bold-fear-of-being-too-much",
+    "article:rare-candle-flame",
+    "article:rare-coin-in-old-coat",
+    "article:rare-stranger-kindness",
+    "article:rare-library-silence",
+    "article:rare-tea-glass-ring",
+    "article:rare-new-notebook-first-page",
+    "article:rare-old-man-with-the-same-newspaper-at-the-same-cafe",
+    "article:bold-first-text-after-night",
+    "article:bold-lip-biting-habit",
+    "article:bold-warm-hand-on-belly-monthly-cramps",
+    "article:bold-neck-kiss-surprise",
+    "article:bold-waiting-for-his-call",
+    "article:bold-bare-feet-touching",
+    "article:rare-old-voice-message",
+    "article:rare-empty-train-seat",
+    "article:rare-smell-of-rain",
+    "article:rare-unfinished-book",
+    "article:rare-borrowed-umbrella",
+    "article:bold-he-hands-you-his-unlocked-phone",
+    "article:bold-footsteps-in-hallway-before-he-enters",
+    "article:bold-you-put-on-kohl-while-he-watches-from-the-bed",
+    "article:bold-sharing-one-blanket",
+    "article:bold-undone-top-button",
+    "article:bold-shared-umbrella-close",
+    "article:rare-first-snow-memory",
+    "article:rare-unanswered-letter",
+    "article:rare-bus-window-stranger",
+    "article:rare-birthday-alone",
+    "article:rare-pocket-receipts",
+    "article:rare-old-school-corridor",
+    "article:bold-laughing-in-bed-close",
+    "article:bold-reading-in-his-lap",
+    "article:bold-morning-stretch-watched",
+    "article:bold-late-night-drive-silence",
+    "article:bold-he-teaches-you-to-whistle-fingers-near-your-lips",
+    "article:rare-opening-the-window-of-your-childhood-room",
+    "article:rare-broken-cup-keep",
+    "article:rare-night-shift-quiet",
+    "article:rare-photo-nobody-took",
+    "article:rare-empty-room-echo",
+    "article:rare-language-first-words",
+    "article:bold-sunday-late-bed",
+    "article:bold-bath-together-talk",
+    "article:bold-first-key-to-his-place",
+    "article:bold-photo-he-keeps",
+    "article:bold-space-left-in-bed-for-you",
+    "article:bold-his-scent-pillow",
+    "article:rare-bakery-morning-line",
+    "article:rare-wrong-number-call",
+    "article:rare-schoolboy-with-a-bag-bigger-than-him-at-dawn",
+    "article:rare-clock-stopped",
+    "article:rare-first-paycheck-feeling",
+    "article:bold-collarbone-glance",
+    "article:bold-he-knows-your-breathing-when-you-sleep",
+    "article:bold-scarf-edge-fixed-at-the-door",
+    "article:bold-leaving-kiss-twice",
+    "article:bold-long-call-words-thin-out-breathing",
+    "article:bold-night-voice-message",
+    "article:rare-market-bargain-haggle",
+    "article:rare-rooftop-evening-city",
+    "article:rare-laundry-folding-calm",
+    "article:rare-old-coat-wearing-again",
+    "article:rare-stairs-counting",
+    "article:rare-pen-that-ran-out",
+    "article:bold-heat-wave-sleepless",
+    "article:bold-fruit-fed-by-hand",
+    "article:bold-back-scratch-request",
+    "article:bold-his-open-hand-on-your-pillow-while-he-sleeps",
+    "article:bold-his-laugh-lines",
+    "article:bold-pinky-holding-walk",
+    "article:rare-dentist-chair-fear",
+    "article:rare-old-bicycle-ride",
+    "article:rare-handshake-grip",
+    "article:rare-the-elevator-with-a-neighbor-you-never-name",
+    "article:rare-supermarket-aisle-wander",
+    "article:rare-sticky-note-reminder",
+    "article:bold-alarm-cuddle-snooze",
+    "article:bold-his-hands-washing-dishes",
+    "article:bold-wet-hair-after-shower",
+    "article:bold-makeup-touch-after-fight",
+    "article:bold-sunburn-cream-back",
+    "article:bold-airport-reunion-embrace",
+    "article:rare-wet-socks-day",
+    "article:rare-handshakes-in-the-street-after-friday-prayer",
+    "article:rare-a-spoon-in-a-cup-in-a-quiet-room",
+    "article:rare-first-tomato-garden",
+    "article:rare-hotel-room-first-night",
+    "article:rare-someone-elses-handwriting",
+    "article:bold-jacket-on-shoulders",
+    "article:bold-name-written-on-steamed-mirror",
+    "article:bold-lipstick-on-glass",
+    "article:bold-head-on-shoulder-tired",
+    "article:bold-new-perfume-choice",
+    "article:bold-late-reply-tension",
+    "article:rare-barber-chair-talk",
+    "article:rare-sea-wind-face",
+    "article:rare-bridge-crossing-pause",
+    "article:rare-airplane-window-seat",
+    "article:rare-moon-follows-car",
+    "article:rare-clinic-waiting-news",
+    "article:bold-he-covers-you-with-a-blanket-after-you-fall-asleep-on-the-sofa",
+    "article:bold-mirror-eyes-behind",
+    "article:bold-sleeve-rolled-up",
+    "article:bold-phone-glow-night",
+    "article:bold-shaving-foam-on-your-nose-from-his-face",
+    "article:rare-gallery-scroll-old-photos",
+    "article:rare-first-thought-morning",
+    "article:rare-balloon-seller-at-the-traffic-light",
+    "article:rare-name-on-paper-cup",
+    "article:rare-door-held-open-stranger",
+    "article:rare-hospital-corridor-night",
+    "article:bold-he-calls-your-name-across-the-station-crowd",
+    "article:bold-shoulder-massage-tired",
+    "article:bold-he-shuts-the-window-because-you-shivered",
+    "article:bold-collar-straightened",
+    "article:bold-stargazing-lying-side",
+    "article:bold-fingers-intertwined-walking",
+    "article:rare-stairwell-phone-call",
+    "article:rare-empty-platform-last-train",
+    "article:rare-cake-for-no-reason",
+    "article:rare-cracked-phone-screen",
+    "article:rare-wrong-floor-elevator",
+    "article:rare-the-minute-between-the-end-of-the-film-and-the-lights",
+    "article:bold-scarf-wrapped-neck",
+    "article:bold-awkward-dance-he-learned-for-you",
+    "article:bold-wedding-dance-invite",
+    "article:bold-his-watch-laid-beside-you",
+    "article:bold-eating-from-his-plate",
+    "article:bold-nape-glance",
+    "article:rare-new-city-wandering-lost",
+    "article:rare-stranger-dog-greeting",
+    "article:rare-a-child-calls-you-aunt-for-the-first-time",
+    "article:rare-night-street-light-flicker",
+    "article:rare-grandmother-tells-the-same-story-and-never-finishes",
+    "article:rare-old-contacts-numbers",
+    "article:bold-opening-car-door-for-you",
+    "article:bold-ring-turning-nervous",
+    "article:bold-patient-through-the-clothes-shopping",
+    "article:bold-he-brings-tea-after-the-silent-argument",
+    "article:bold-sleeve-smell-hug",
+    "article:bold-secret-smile-meeting-text",
+    "article:rare-spare-key-neighbor",
+    "article:rare-handwritten-list-found",
+    "article:rare-pouring-tea-for-guests",
+    "article:rare-street-cat-waiting-door",
+    "article:rare-moving-boxes-last-night",
+    "article:rare-airport-goodbye-hall",
+    "article:bold-glasses-taken-off-his-face",
+    "article:bold-after-gym-flushed",
+    "article:bold-watching-him-shave",
+    "article:bold-your-face-between-his-palms-after-a-hard-day",
+    "article:bold-bike-holding-waist",
+    "article:bold-flour-on-cheek-wiped",
+    "article:rare-park-bench-sharing",
+    "article:rare-friends-waiting-at-the-door-after-the-last-exam",
+    "article:rare-whistling-stranger-street",
+    "article:rare-lost-earring-search",
+    "article:rare-balcony-plants-watering",
+    "article:bold-fever-forehead-check",
+    "article:bold-sharing-earphones",
+    "article:bold-he-learned-where-your-home-treasures-are",
+    "article:bold-new-dress-you-hesitate-to-leave-in",
+    "article:bold-hand-reaching-in-crowd",
+    "article:bold-hiccups-laugh-close",
+    "article:rare-fog-morning-walk",
+    "article:rare-pharmacy-night-queue",
+    "article:rare-bicycle-bell-in-the-morning-street",
+    "article:rare-newspaper-wrapped-food",
+    "article:rare-old-washing-machine-hum",
+    "article:bold-deep-breath-before-he-says-i-love-you",
+    "article:bold-photo-taken-unaware",
+    "article:bold-sofa-closer-movie",
+    "article:bold-morning-tea-made-for-you",
+    "article:bold-waiting-outside-door",
+    "article:bold-goodnight-said-twice-on-the-phone",
+    "article:rare-ceiling-fan-counting",
+    "article:rare-first-suhoor-with-the-whole-house-awake",
+    "article:rare-lighter-borrowed-stranger",
+    "article:rare-food-photo-habit",
+    "article:bold-forehead-to-forehead",
+    "article:bold-ankle-glance",
+    "article:bold-half-open-door-you-stand-and-do-not-enter",
+    "article:bold-hair-washing-help",
+    "article:bold-necklace-clasp-help",
+    "article:rare-stray-balloon-sky",
+    "article:rare-exam-result-waiting",
+    "article:rare-silent-prayer-stranger",
+    "article:rare-snail-after-rain",
+    "article:rare-taxi-radio-old-song",
+    "article:rare-handwritten-name-tag",
+    "article:bold-eyebrow-raised-smirk",
+    "article:bold-towel-after-sea",
+    "article:bold-warm-palms-on-your-neck-winter",
+    "article:bold-chin-lifted-finger",
+    "article:bold-gift-wrapped-by-him",
+    "article:rare-wrong-coffee-accepted",
+    "article:rare-shop-closing-last-customer",
+    "article:rare-grocery-bag-handle-breaks",
+    "article:rare-ants-kitchen-line",
+    "article:rare-first-lunch-new-job",
+    "article:rare-old-men-chess-street",
+    "article:bold-fork-shared-bite",
+    "article:bold-pulled-chair-out",
+    "article:bold-feet-buried-in-warm-sand-beach",
+    "article:bold-held-door-brush-past",
+    "article:rare-old-school-bag-found-in-the-storage-room",
+    "article:rare-taxi-driver-story",
+    "article:rare-borrowed-pen-never-returned",
+    "article:rare-birthday-forgotten-by-friend",
+    "article:rare-rooftop-laundry-neighbor",
+    "article:rare-reunion-name-forgotten",
+    "article:bold-rain-without-umbrella-clothes-cling",
+    "article:bold-buttons-your-coat",
+    "article:bold-glance-shop-window-reflection",
+    "article:bold-your-voice-trembles-before-the-confession",
+    "article:bold-his-text-typing-dots",
+    "article:rare-book-margin-notes",
+    "article:rare-office-tea-corner-two-minute-talks",
+    "article:rare-borrowed-charger-cafe",
+    "article:rare-shop-sign-faded-name",
+    "article:rare-first-sip-of-water-morning",
+    "article:rare-paper-boat-puddle",
+    "article:bold-lifted-over-puddle",
+    "article:bold-knee-touches-yours",
+    "article:bold-nickname-he-invents",
+    "article:bold-his-arm-on-your-seat-while-reversing-the-car",
+    "article:bold-unwatched-sleeping-face",
+    "article:rare-first-grey-hair",
+    "article:rare-little-sister-copies-the-way-you-walk",
+    "article:rare-bus-ticket-bookmark",
+    "article:rare-shared-taxi-passing-change",
+    "article:rare-the-sidewalk-book-seller-and-his-old-pages",
+    "article:bold-soup-when-sick",
+    "article:bold-fingers-meet-on-same-library-book",
+    "article:bold-side-mirror-glance-car",
+    "article:bold-plays-your-song-for-you",
+    "article:bold-pays-bill-quietly",
+    "article:rare-barefoot-on-grass",
+    "article:rare-jar-lid-neighbor",
+    "article:rare-family-lunch-noise",
+    "article:rare-kid-draws-you",
+    "article:rare-house-quiet-after-guests",
+    "article:bold-catches-your-stumble",
+    "article:bold-hand-over-eyes-surprise",
+    "article:bold-photo-booth-strip",
+    "article:bold-leans-doorframe-watching",
+    "article:bold-hair-loosened-first-time-he-sees",
+    "article:rare-window-open-night-voices",
+    "article:rare-coin-rolling-chase",
+    "article:rare-friend-talks-only-self",
+    "article:rare-stranger-carries-heavy-bag",
+    "article:rare-old-couple-silent-bench",
+    "article:bold-peels-orange-for-you",
+    "article:bold-pool-edge-splash",
+    "article:bold-sleepover-whispers-dark",
+    "article:bold-chocolate-melting-fingers",
+    "article:bold-eyelash-wish",
+    "article:rare-uncle-same-story-again",
+    "article:rare-summer-afternoon-nap",
+    "article:rare-storm-closing-windows",
+    "article:rare-sand-in-shoes-home",
+    "article:rare-aunt-pinches-cheek",
+    "article:bold-he-cries-at-film",
+    "article:bold-sneeze-bless-you-close",
+    "article:bold-new-cologne-you-notice",
+    "article:bold-sunglasses-on-your-hair",
+    "article:bold-seatbelt-reach-across",
+    "article:rare-soap-last-sliver",
+    "article:rare-grandmother-comb",
+    "article:rare-rice-smell-returning-home",
+    "article:rare-worn-soft-old-towel",
+    "article:rare-earphones-tangled-pocket",
+    "article:bold-single-flower-no-reason",
+    "article:bold-cooks-for-you-first-time",
+    "article:bold-hums-while-working",
+    "article:bold-note-in-lunchbox",
+    "article:bold-his-sister-approves",
+    "article:rare-stars-over-city-few",
+    "article:rare-leaf-in-coat-pocket",
+    "article:rare-bird-trapped-in-room",
+    "article:rare-fish-market-dawn",
+    "article:rare-mirror-stranger-compliment",
+    "article:bold-wink-across-room",
+    "article:bold-campfire-side-by-side",
+    "article:bold-card-game-hands-touch",
+    "article:bold-braids-your-hair",
+    "article:bold-zip-back-of-dress",
+    "article:rare-awake-before-alarm",
+    "article:rare-traffic-jam-stillness",
+    "article:rare-metro-sleeper-wake-stop",
+    "article:rare-brushing-teeth-thoughts",
+    "article:rare-sewing-button-back",
+    "article:bold-sunrise-after-all-night",
+    "article:bold-wallet-left-open-trust",
+    "article:bold-candle-dinner-power-cut",
+    "article:bold-karaoke-bad-singing",
+    "article:bold-holding-the-corner-of-his-shirt-in-the-market",
+    "article:rare-waiter-remembers-tired-face",
+    "article:rare-night-nurse-small-talk",
+    "article:rare-baby-grips-your-finger",
+    "article:rare-cleaner-morning-office",
+    "article:rare-the-sound-of-the-key-cutting-machine",
+    "article:bold-empty-side-of-bed-cold",
+    "article:bold-tag-fixed-by-him",
+    "article:bold-he-lowers-the-music-to-hear-you",
+    "article:bold-tight-elevator-shoulders-touching",
+    "article:bold-two-hands-around-the-same-warm-mug",
+    "article:bold-dress-compliment-made-you-change",
+    "article:rare-street-musician-coin-stop",
+    "article:rare-a-kind-note-under-the-windshield-wiper",
+    "article:rare-ink-stain-on-finger",
+    "article:rare-child-asks-why-sky-blue",
+    "article:rare-hallway-cooking-smell-neighbor",
+    "article:rare-stranger-compliment-on-voice",
+    "article:bold-nail-polish-blown-dry-by-him",
+    "article:bold-two-toothbrushes-one-cup",
+    "article:bold-first-time-without-makeup-with-him",
+    "article:bold-playlist-made-for-you",
+    "article:bold-fries-stolen-from-your-plate",
+    "article:rare-grandfather-watch-winding",
+    "article:rare-feeding-pigeons-rooftop-routine",
+    "article:rare-lost-child-mall-found",
+    "article:rare-late-night-bakery-owner",
+    "article:rare-a-sleeping-child-carried-from-the-car-to-the-house",
+    "article:bold-his-snoring-you-miss",
+    "article:bold-his-small-birthmark-noticed",
+    "article:bold-taxi-knees-touching-back-seat",
+    "article:bold-forehead-kiss-goodnight",
+    "article:bold-caught-looking-at-his-lips",
+    "article:rare-kite-flying-wind-memory",
+    "article:rare-iftar-cannon-waiting-minutes",
+    "article:rare-playground-swing-adult",
+    "article:rare-old-diary-found-in-drawer",
+    "article:bold-stubble-cheek-brush",
+    "article:bold-loud-cafe-lean-in-to-hear",
+    "article:bold-sitting-on-floor-talking-till-late",
+    "article:bold-finishing-your-sentence",
+    "article:bold-cooking-elbows-touching-kitchen",
+    "article:rare-old-radio-static-station",
+    "article:rare-lemon-tree-neighbor-gift",
+    "article:rare-missed-stop-long-way-home",
+    "article:rare-old-woman-crossing-street-slow",
+    "article:bold-winter-heater-sitting-close",
+    "article:bold-his-voice-deepens-tired-call",
+    "article:bold-washing-dishes-side-by-side",
+    "article:bold-finger-writing-on-your-palm",
+    "article:bold-tiptoe-shelf-he-reaches",
+    "article:rare-handwritten-recipe-card",
+    "article:rare-sunbeam-dust-afternoon",
+    "article:rare-neighbor-baby-crying-night",
+    "article:rare-wedding-drums-passing-street",
+    "article:bold-bracelet-fastened-by-him",
+    "article:bold-last-bite-on-his-fork",
+    "article:bold-first-miss-you-text",
+    "article:bold-dancing-alone-while-he-watches",
+    "article:bold-saved-money-quietly-for-your-trip",
+    "article:rare-corn-vendor-roasting-smell",
+    "article:rare-cobbler-shoe-repair-corner",
+    "article:rare-first-day-of-school-small-hand",
+    "article:rare-mosque-courtyard-shade-rest",
+    "article:rare-uncle-video-call-fumbling",
+    "article:bold-he-knows-your-coffee-order",
+    "article:bold-breath-clouds-cold-morning-walk",
+    "article:bold-fresh-sheets-night-both-notice",
+    "article:bold-quiet-car-ride-his-hand-resting",
+    "article:bold-his-thumb-circles-on-your-knuckle",
+    "article:rare-street-water-jar-sabeel",
+    "article:rare-alley-football-broken-window-silence",
+    "article:rare-sparrow-crumbs-cafe-table",
+    "article:rare-dusk-adhan-rooftop-pause",
+    "article:rare-cousins-card-game-holiday-night",
+    "article:bold-brushing-teeth-side-by-side-mirror",
+    "article:bold-friends-meet-you-his-hand-under-table",
+    "article:bold-asleep-in-car-he-waits",
+    "article:bold-feet-in-his-lap-on-the-sofa",
+    "article:bold-bare-shoulder-kiss-window",
+    "article:rare-fountain-coin-wish-quiet",
+    "article:rare-bus-driver-morning-greeting",
+    "article:rare-widowed-neighbor-evening-tea",
+    "article:rare-street-dog-follows-you-block",
+    "article:rare-doorstep-sweeping-evening-ritual",
+    "article:bold-pet-name-slips-in-public",
+    "article:bold-he-says-your-name-in-his-sleep",
+    "article:bold-narrow-corridor-pass-close",
+    "article:bold-window-wave-across-the-street",
+    "article:bold-flirty-text-misread-then-laugh",
+    "article:rare-blood-donation-nurse-chat",
+    "article:rare-sandwich-shop-regular-nod",
+    "article:rare-dawn-bus-workers-sleeping",
+    "article:rare-old-sofa-left-at-curb",
+    "article:bold-dimple-shows-when-he-teases",
+    "article:bold-secret-sign-between-you-two",
+    "article:bold-he-learns-a-word-in-your-dialect",
+    "article:bold-his-books-beside-yours-on-shelf",
+    "article:bold-lip-balm-from-his-pocket",
+    "article:rare-circled-date-on-wall-calendar",
+    "article:rare-the-old-button-box-in-the-sewing-drawer",
+    "article:rare-flower-seller-saturday-market",
+    "article:rare-same-book-two-strangers-train",
+    "article:bold-tattoo-forearm-trace",
+    "article:bold-apron-strings-tied",
+    "article:bold-barefoot-kitchen-midnight",
+    "article:bold-hands-brush-passing-salt",
+    "article:bold-his-thumb-on-steering-wheel",
+    "article:rare-passport-photo-booth-wait",
+    "article:rare-lullaby-sung-badly",
+    "article:rare-funeral-tea-strangers",
+    "article:rare-interview-waiting-room-hands",
+    "article:rare-wedding-hall-back-row",
+    "article:bold-freckles-counted-quietly",
+    "article:bold-necktie-fixed-for-him",
+    "article:bold-lashes-close-in-light",
+    "article:bold-pregnant-friend-hand-on-belly",
+    "article:bold-jaw-clench-when-jealous",
+    "article:rare-graduation-cap-toss-empty",
+    "article:rare-sister-borrowed-clothes-return",
+    "article:rare-ocean-first-time-seen",
+    "article:rare-brother-silent-drive-home",
+    "article:rare-divorce-papers-coffee-shop",
+    "article:bold-hoodie-smell-borrowed",
+    "article:bold-nose-brush-greeting",
+    "article:bold-spine-fingertip-trace",
+    "article:bold-tear-wiped-by-thumb",
+    "article:bold-hip-bump-kitchen-laugh",
+    "article:rare-boss-small-praise-remembered",
+    "article:rare-bank-queue-elderly-man-forms",
+    "article:rare-first-day-teaching-chalk",
+    "article:rare-rent-envelope-first-of-month",
+    "article:rare-waiter-tip-coins-counted",
+    "article:bold-foot-massage-after-long-day",
+    "article:bold-ponytail-tied-for-you",
+    "article:bold-temple-kiss-passing",
+    "article:bold-coat-held-open-for-you",
+    "article:bold-ring-size-guessed-by-fingers",
+    "article:rare-found-wallet-returned-intact",
+    "article:rare-blind-neighbor-crossing-street",
+    "article:rare-first-call-home-abroad-night",
+    "article:rare-seed-in-pot-windowsill-waiting",
+    "article:rare-letter-found-in-old-book",
+    "article:bold-wrist-held-feeling-pulse",
+    "article:bold-earlobe-whisper-in-crowd",
+    "article:bold-palm-read-by-him-playfully",
+    "article:bold-asleep-on-his-shoulder-ride",
+    "article:bold-shoelace-tied-by-him-kneeling",
+    "article:rare-bookshop-corner-forgotten-hour",
+    "article:rare-locked-out-night-locksmith",
+    "article:rare-giving-bus-seat-to-elderly",
+    "article:rare-blackout-candles-family-circle",
+    "article:rare-nephew-first-words-spoken",
+    "article:bold-ear-on-chest-heartbeat",
+    "article:bold-hair-smell-quiet-inhale",
+    "article:bold-lotion-rubbed-on-your-hands",
+    "article:bold-glasses-fog-coming-in-cold",
+    "article:bold-smile-corner-caught-across-room",
+    "article:rare-eid-fireworks-rooftop-neighbors",
+    "article:rare-fisherman-pier-dawn-talk",
+    "article:rare-daughter-recital-stage-fright",
+    "article:rare-barber-father-silent-haircut",
+    "article:rare-marathon-finish-stranger-applause",
+    "article:bold-fingers-interlaced-under-table",
+    "article:bold-back-of-hand-kiss-greeting",
+    "article:bold-pillow-fight-turns-quiet",
+    "article:bold-shoulder-blade-warm-palm",
+    "article:bold-blanket-shared-couch-cold-feet",
+    "article:rare-henna-night-sister-bride",
+    "article:rare-mother-in-law-first-visit-tea",
+    "article:rare-volunteer-soup-kitchen-evening",
+    "article:rare-zamzam-gift-neighbor-returns-pilgrim",
+    "article:rare-child-quran-recitation-first-verse",
+    "article:bold-steps-fall-in-sync-walking",
+    "article:bold-thumb-brushes-lower-lip",
+    "article:bold-palm-cradles-your-cheek",
+    "article:bold-cuff-buttons-fastened-for-him",
+    "article:bold-carries-your-heavy-bag-without-asking",
+    "article:rare-swimming-lesson-fear-of-water-adult",
+    "article:rare-hairdresser-chair-confession",
+    "article:rare-courier-unexpected-package-note",
+    "article:rare-pharmacist-midnight-medicine-mother",
+    "article:rare-old-teacher-meets-you-street",
+    "article:bold-hair-tucked-behind-your-ear",
+    "article:bold-slow-dance-in-kitchen-no-music",
+    "article:bold-breakfast-tray-brought-to-bed",
+    "article:bold-sleepy-voice-first-words-morning",
+    "article:bold-hand-slipped-into-his-jacket-pocket",
+    "article:rare-grandmother-knitting-unfinished-scarf",
+    "article:rare-old-cassette-voice-of-father",
+    "article:rare-wedding-photographer-sees-guests",
+    "article:rare-lost-phone-returned-by-stranger-note",
+    "article:rare-grandmother-recipe-no-measurements",
+    "article:bold-new-haircut-noticed-by-him",
+    "article:bold-spoon-taste-offered-from-pot",
+    "article:bold-his-chair-turns-toward-you-in-the-meeting",
+    "article:bold-he-blows-on-your-hot-tea-before-you-drink",
+    "article:bold-closes-eyes-when-you-touch-his-face",
+    "article:rare-olive-harvest-family-day-ladders",
+    "article:rare-camping-fire-night-stars-friends",
+    "article:rare-desert-night-silence-first-time",
+    "article:rare-mountain-top-breath-after-climb",
+    "article:rare-flood-street-neighbors-carry-water",
+    "article:bold-hand-on-lower-back-crossing-street",
+    "article:bold-reads-aloud-to-you-in-bed",
+    "article:bold-his-eyes-follow-you-across-the-room",
+    "article:bold-shared-straw-one-drink",
+    "article:bold-his-cap-put-on-your-head",
+    "article:rare-tailor-measuring-tape-before-eid",
+    "article:rare-honey-jar-gift-from-village-uncle",
+    "article:rare-mother-old-sewing-machine-sound",
+    "article:rare-night-guard-says-good-evening",
+    "article:rare-school-bell-memory-as-adult",
+    "article:rare-village-well-water-first-sip-memory",
+    "article:bold-his-breath-on-your-neck-from-behind",
+    "article:bold-balcony-two-cups-one-blanket",
+    "article:bold-peach-slice-fed-by-his-hand",
+    "article:bold-his-reading-glasses-on-his-nose",
+    "article:bold-hand-held-in-the-dark-cinema",
+    "article:rare-fruit-seller-weighs-extra-for-you",
+    "article:rare-grandmother-prayer-beads-counting",
+    "article:rare-neighbor-borrows-sugar-at-dusk",
+    "article:rare-school-friend-calls-after-twenty-years",
+    "article:rare-tea-seller-knows-your-order",
+    "article:rare-first-salary-gift-to-mother",
+    "article:bold-cold-nose-against-your-cheek",
+    "article:bold-guess-your-perfume-eyes-closed",
+    "article:bold-arm-around-shoulder-night-walk",
+    "article:rare-old-photo-album-turning-pages-with-family",
+    "article:rare-father-first-driving-lesson-silent-passenger",
+    "article:rare-rain-puddle-child-jump-stranger-smile",
+    "article:rare-library-closing-time-last-chapter",
+    "article:rare-cousin-wedding-shy-uncle-dances"
+   ],
+   "swapCandidates": []
+  }
+ ],
+ "missingFiles": []
+}

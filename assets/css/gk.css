@@ -1,0 +1,6 @@
+/* hub section spacing and heading (card look is hub-cards.css) */
+#aqhx{padding:clamp(28px,4vw,56px) 20px}
+#aqhx .aqhx-head{display:flex;justify-content:center;margin-bottom:clamp(18px,2.6vw,30px)}
+#aqhx .aqhx-head h2{display:flex;align-items:center;gap:16px;width:min(100%,520px);justify-content:center;color:#70263F;font-family:'Amiri',serif;font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);white-space:nowrap;margin:0}
+#aqhx .aqhx-head h2::before,#aqhx .aqhx-head h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#B78A52)}
+#aqhx .aqhx-head h2::after{transform:scaleX(-1)}

@@ -1,0 +1,54 @@
+/* توحيد شكل الأكورديونات في الصفحات غير المعتمدة — شكل فقط، بدون أي نص أو حساب */
+#year2027 .y27-acc>summary .y27-t,
+#karmic .y27-acc>summary .y27-t,
+#compat .y27-acc>summary .y27-t{font-family:'Amiri',serif;font-size:16.8px;font-weight:700}
+#compat details.cp-composite-houses{border:1px solid rgba(196,156,84,.35);border-radius:18px;background:#fffaf0;padding:0 14px 10px;margin-top:12px}
+#compat details.cp-composite-houses>summary{font-family:'Amiri',serif;font-size:16.8px;font-weight:700;color:#5a2336;padding:12px 0;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#compat details.cp-composite-houses>summary::-webkit-details-marker{display:none}
+#compat details.cp-composite-houses>summary::after{content:"";width:9px;height:9px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:.2s}
+#compat details.cp-composite-houses[open]>summary::after{transform:rotate(-135deg)}
+#compat details.cp-composite-houses ol{color:#5b4a3f}
+
+/* خيارات "وقت ومكان الميلاد" داخل فورم التوافق */
+html body section#compat:not(#_a):not(#_b):not(#_c) details.cp-more{border:1px solid rgba(196,156,84,.4);border-radius:18px;padding:0 14px 6px;margin:0 0 10px;background:linear-gradient(180deg,#FFFDF7,#FAF1DC);box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
+html body section#compat:not(#_a):not(#_b):not(#_c) details.cp-more>summary{font-family:'Amiri',serif;font-size:16.8px;font-weight:700;color:#5a2336;padding:13px 0;gap:10px;flex-wrap:wrap}
+html body section#compat:not(#_a):not(#_b):not(#_c) details.cp-more>summary small{font-family:'Alexandria',sans-serif;font-size:.72rem;font-weight:400;color:#8A5A2E;flex:1 1 100%;order:3;margin-top:-4px}
+html body section#compat:not(#_a):not(#_b):not(#_c) details.cp-more>summary::after{content:"";font-size:0;flex:none;width:9px;height:9px;border-inline-end:2px solid #8A5A2E;border-bottom:2px solid #8A5A2E;transform:rotate(45deg);transition:.2s;order:2;margin-inline-start:auto}
+html body section#compat:not(#_a):not(#_b):not(#_c) details.cp-more[open]>summary::after{content:"";transform:rotate(-135deg)}
+html body section#compat:not(#_a):not(#_b):not(#_c) details.cp-more[open]>summary{border-bottom:1px dashed rgba(196,156,84,.45);margin-bottom:10px}
+
+/* توحيد الحواف على 18px (المرجع والباقي) */
+html body :is(#matrix,#chart,#compat,#lifepath,#lifepath-compat,#matrix-compat,#matrix-child) .lpk-acc{border-radius:18px!important}
+
+/* ===== صفحة الذيل الكارمي — تقرير مميز ===== */
+html body #karmic .y27-rhead{position:relative;text-align:center;padding:22px 16px 18px;margin:6px 0 14px;border-radius:22px;background:linear-gradient(160deg,#5a2336 0%,#7a2f3f 55%,#8d4a32 100%);color:#FFF6E4;box-shadow:0 10px 26px rgba(74,26,43,.22);overflow:hidden}
+html body #karmic .y27-rhead::before{content:"";position:absolute;inset:7px;border:1px solid rgba(230,203,144,.45);border-radius:16px;pointer-events:none}
+html body #karmic .y27-rhead .y27-kick{display:inline-block;font-size:.78rem;letter-spacing:.02em;color:#E6CB90;padding:4px 14px;border:1px solid rgba(230,203,144,.5);border-radius:999px;background:rgba(0,0,0,.14)}
+html body #karmic .y27-rhead h3{margin:10px 0 0;font-family:'Amiri',serif;font-size:26px;color:#FFF6E4!important}
+html body #karmic .b3-kt-tri{position:relative;gap:10px;margin:16px 0}
+html body #karmic .b3-kt-tri::before{content:"";position:absolute;top:50%;inset-inline:16%;height:2px;background:linear-gradient(90deg,transparent,#C9A25A 20%,#C9A25A 80%,transparent);opacity:.55;z-index:0}
+html body #karmic .b3-kt-n{position:relative;z-index:1;padding:16px 6px 12px;border-radius:18px;background:linear-gradient(180deg,#FFFDF7,#FAF1DC);border:1px solid rgba(196,156,84,.6);box-shadow:0 6px 16px rgba(74,26,43,.1)}
+html body #karmic .b3-kt-n .kt-step{position:absolute;top:-9px;inset-inline-start:50%;transform:translateX(50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 'Alexandria',sans-serif;font-style:normal;background:#7a2f3f;color:#FFF6E4;border:2px solid #FBF3E4}
+html body #karmic .b3-kt-n small{font-family:'Amiri',serif;font-size:15px;color:#8A5A2E;margin-bottom:2px}
+html body #karmic .b3-kt-n b{font-family:'Amiri',serif;font-size:34px;color:#5a2336}
+html body #karmic .y27-about{padding:14px 16px;border-radius:18px;background:#fffaf0;border:1px solid rgba(196,156,84,.4)}
+html body #karmic .y27-about p{font-family:'Amiri',serif;font-size:16.8px;line-height:2}
+html body #karmic .kt-lock{margin:14px 0 6px;padding:18px 16px;border-radius:22px;border:1px solid rgba(196,156,84,.55);background:linear-gradient(180deg,#FFFDF7,#F6E7D0);box-shadow:0 8px 20px rgba(74,26,43,.1)}
+html body #karmic .kt-lock-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+html body #karmic .kt-lock-h b{font-family:'Amiri',serif;font-size:19px;color:#5a2336}
+html body #karmic .kt-lk{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fffaf0;border:1px solid rgba(196,156,84,.55);color:#7a2f3f}
+html body #karmic .kt-lk svg{width:17px;height:17px}
+html body #karmic .kt-lk-big{width:40px;height:40px;border-radius:13px}.kt-lk-big svg{width:21px;height:21px}
+html body #karmic .kt-rows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+html body #karmic .kt-rows li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.75);border:1px solid rgba(196,156,84,.35)}
+html body #karmic .kt-rows li b{font-family:'Amiri',serif;font-size:16.8px;font-weight:700;color:#5a2336;filter:none}
+html body #karmic .kt-pdf{margin:0 0 12px;text-align:center;font-size:13px;color:#8A5A2E}
+html body #karmic .kt-lock .b3-b1,html body #karmic .kt-lock .b3-b2{border-radius:14px;padding:13px}
+
+/* اكتشف ذاتك: صفوف بأيقونات داخل مربعات كريمية مثل نافذة الترحيب */
+.aqn-sheet .aqn-grid{grid-template-columns:1fr;gap:9px}
+.aqn-sheet .aqn-grid a{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"i b" "i s";justify-items:start;align-items:center;column-gap:13px;row-gap:1px;padding:10px 12px;border-radius:16px;text-align:start;background:#fff}
+.aqn-sheet .aqn-grid a svg{grid-area:i;box-sizing:border-box;width:44px;height:44px;padding:11px;border-radius:13px;background:#EFE3D3;border:1px solid rgba(193,154,98,.45);color:#70263F}
+.aqn-sheet .aqn-grid a b{grid-area:b;align-self:end}
+.aqn-sheet .aqn-grid a small{grid-area:s;align-self:start}
+.aqn-sheet h2{margin-bottom:14px}

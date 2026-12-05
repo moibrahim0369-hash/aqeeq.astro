@@ -1,0 +1,4 @@
+*.md
+out/
+pdf/
+!README.md
