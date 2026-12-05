@@ -21,17 +21,18 @@
     if (el.getAttribute('data-cta') === '1') return;
     el.setAttribute('data-cta', '1');
     var S = el.style;
-    S.setProperty('width', '26px', 'important');
-    S.setProperty('height', '26px', 'important');
-    S.setProperty('min-width', '26px', 'important');
+    S.setProperty('width', '14px', 'important');
+    S.setProperty('height', '14px', 'important');
+    S.setProperty('min-width', '14px', 'important');
     S.setProperty('display', 'inline-flex', 'important');
     S.setProperty('align-items', 'center', 'important');
     S.setProperty('justify-content', 'center', 'important');
-    S.setProperty('border-radius', '50%', 'important');
-    S.setProperty('background-image', 'linear-gradient(160deg,#A6304F 0%,#8A2646 45%,#5C1530 100%)', 'important');
-    S.setProperty('background-color', '#8A2646', 'important');
-    S.setProperty('box-shadow', '0 3px 8px rgba(92,21,48,.30), inset 0 1px 0 rgba(255,255,255,.35)', 'important');
-    S.setProperty('opacity', '1', 'important');
+    S.setProperty('border-radius', '0', 'important');
+    S.setProperty('background-image', 'none', 'important');
+    S.setProperty('background-color', 'transparent', 'important');
+    S.setProperty('border', '0', 'important');
+    S.setProperty('box-shadow', 'none', 'important');
+    S.setProperty('opacity', '.85', 'important');
     S.setProperty('transform', 'none', 'important');
     S.setProperty('position', 'relative', 'important');
     S.setProperty('inset', 'auto', 'important');
@@ -41,13 +42,13 @@
     S.setProperty('right', 'auto', 'important');
     S.setProperty('align-self', 'center', 'important');
     S.setProperty('flex', '0 0 auto', 'important');
-    S.setProperty('color', '#fff', 'important');
+    S.setProperty('color', '#c2ac86', 'important');
     var svg = el.querySelector('svg');
     if (svg) {
-      svg.style.setProperty('width', '15px', 'important');
-      svg.style.setProperty('height', '15px', 'important');
-      svg.style.setProperty('stroke', '#fff', 'important');
-      svg.style.setProperty('stroke-width', '2.6', 'important');
+      svg.style.setProperty('width', '12px', 'important');
+      svg.style.setProperty('height', '12px', 'important');
+      svg.style.setProperty('stroke', '#c2ac86', 'important');
+      svg.style.setProperty('stroke-width', '2', 'important');
       svg.style.setProperty('fill', 'none', 'important');
       svg.style.setProperty('display', 'block', 'important');
     }
