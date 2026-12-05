@@ -25078,6 +25078,196 @@
    "featured": false,
    "bodyUrl": "assets/data/articles-20261205b/dream-black-white.json",
    "readingTime": 5
+  },
+  {
+   "id": "article-eso-alchemy",
+   "slug": "eso-alchemy",
+   "title": "الخيمياء: من الدفتر قبل الحجر",
+   "category": "العلوم الباطنية",
+   "excerpt": "ما فعله خيميائيو الإسكندرية وبغداد فعلًا أمام النار، وما بقي من ورشتهم في الكيمياء ومعنى التحول.",
+   "keywords": [
+    "الخيمياء",
+    "الكيمياء",
+    "جابر بن حيان"
+   ],
+   "coverAlt": "ضوء كوكبي على سماء داكنة",
+   "coverImage": "assets/images/transits/tr-spare-3ff7861a.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-alchemy.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-hermes",
+   "slug": "eso-hermes",
+   "title": "اللوح الذي ترجمه فيتشينو لحاكم مريض",
+   "category": "العلوم الباطنية",
+   "excerpt": "قصة اللوح الزمردي وهرمس مثلث العظمة، وكيف انتقل النص من الإسكندرية وبغداد إلى فلورنسا، وماذا تعني عبارة الأعلى والأسفل.",
+   "keywords": [
+    "هرمس",
+    "اللوح الزمردي",
+    "الفكر الباطني"
+   ],
+   "coverAlt": "سماء ليلية بضوء كوكبي",
+   "coverImage": "assets/images/transits/tr-mercury.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-hermes.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-sima",
+   "slug": "eso-sima",
+   "title": "حساب الجُمَّل: حين صار للحروف وزن",
+   "category": "العلوم الباطنية",
+   "excerpt": "كيف تتحول الحروف العربية إلى أعداد، وما فعله النقاشون والنساخ ومدرسة جابر، وتجربة بقلم وورقة.",
+   "keywords": [
+    "حساب الجمل",
+    "الحروف",
+    "جابر بن حيان"
+   ],
+   "coverAlt": "ضوء ناعم على سماء هادئة",
+   "coverImage": "assets/images/transits/tr-spare-c4de20dc.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-sima.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-pythagoras",
+   "slug": "eso-pythagoras",
+   "title": "المدرسة التي لا يتكلم فيها التلميذ",
+   "category": "العلوم الباطنية",
+   "excerpt": "مدرسة فيثاغورس في كروتون: صمت التلاميذ، والوتر الذي يعطي نغمتين، والعدد الذي لا يصير كسرًا.",
+   "keywords": [
+    "فيثاغورس",
+    "الأعداد",
+    "الموسيقى"
+   ],
+   "coverAlt": "قرص أحمر في سماء الغروب",
+   "coverImage": "assets/images/daily/ref-redsun-card.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-pythagoras.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-eleusis",
+   "slug": "eso-eleusis",
+   "title": "طريق من أثينا إلى سرٍّ لم يُكتب",
+   "category": "العلوم الباطنية",
+   "excerpt": "موكب إيليوسيس السنوي، وقصة ديميتر، والكيكيون، وما قاله من خرج منها، وكيف أُغلق الباب.",
+   "keywords": [
+    "إيليوسيس",
+    "الأسرار",
+    "اليونان"
+   ],
+   "coverAlt": "سماء بألوان رمادية دافئة",
+   "coverImage": "assets/images/transits/tr-spare-611dcdeb.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-eleusis.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-gnosis",
+   "slug": "eso-gnosis",
+   "title": "الجرة التي كسرها فلاح في جبل الطارف",
+   "category": "العلوم الباطنية",
+   "excerpt": "اكتشاف مكتبة نجع حمادي عام 1945، وما قالته النصوص الغنوصية عن المعرفة والنسيان.",
+   "keywords": [
+    "الغنوصية",
+    "نجع حمادي",
+    "إنجيل توما"
+   ],
+   "coverAlt": "ألوان سماوية هادئة",
+   "coverImage": "assets/images/transits/tr-spare-75274914.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-gnosis.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-mandala",
+   "slug": "eso-mandala",
+   "title": "دائرة من الرمل تُمسح بعد أسبوع",
+   "category": "العلوم الباطنية",
+   "excerpt": "كيف يصنع الرهبان التبتيون المندالا بحبات الرمل ثم يمسحونها، وما تعلّمه اليد عن الزوال.",
+   "keywords": [
+    "المندالا",
+    "البوذية",
+    "يونغ"
+   ],
+   "coverAlt": "سماء بألوان الغروب",
+   "coverImage": "assets/images/transits/tr-venus.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-mandala.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-tao",
+   "slug": "eso-tao",
+   "title": "الجزّار الذي لم تتلف سكينه",
+   "category": "العلوم الباطنية",
+   "excerpt": "حكاية الجزار دينغ في كتاب جوانغ تسي، والفراغ الذي يعمل، ومعنى الفعل بلا تكلف.",
+   "keywords": [
+    "التاو",
+    "الفلسفة الصينية",
+    "جوانغ تسي"
+   ],
+   "coverAlt": "ضوء بنفسجي على سماء ليلية",
+   "coverImage": "assets/images/transits/tr-uranus.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-tao.json",
+   "readingTime": 6
+  },
+  {
+   "id": "article-eso-golden-ratio",
+   "slug": "eso-golden-ratio",
+   "title": "بذور عباد الشمس تعرف الحساب",
+   "category": "العلوم الباطنية",
+   "excerpt": "سلسلة فيبوناتشي والنسبة الذهبية، وأين توجد فعلًا في الطبيعة وأين لا توجد.",
+   "keywords": [
+    "النسبة الذهبية",
+    "فيبوناتشي",
+    "الرياضيات"
+   ],
+   "coverAlt": "كوكب في ضوء خافت",
+   "coverImage": "assets/images/transits/tr-pluto.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-golden-ratio.json",
+   "readingTime": 5
+  },
+  {
+   "id": "article-eso-four-humors",
+   "slug": "eso-four-humors",
+   "title": "الأخلاط الأربعة وليلة واشنطن الأخيرة",
+   "category": "العلوم الباطنية",
+   "excerpt": "نظرية الأخلاط الأربعة من أبقراط إلى ابن سينا، وما كلّفت الناس، وما بقي منها في علم النفس.",
+   "keywords": [
+    "الأخلاط الأربعة",
+    "الطب القديم",
+    "ابن سينا"
+   ],
+   "coverAlt": "خلفية محايدة هادئة",
+   "coverImage": "assets/images/daily/placeholder-neutral-card.jpg",
+   "hook": "ما بدا سرًا في زمنه كان في الغالب سؤالًا صبر عليه أصحابه طويلًا.",
+   "publishedAt": "2026-12-05",
+   "featured": false,
+   "bodyUrl": "assets/data/articles-20261205b/eso-four-humors.json",
+   "readingTime": 5
   }
  ]
 }
