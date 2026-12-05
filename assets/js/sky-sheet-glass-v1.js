@@ -45,6 +45,26 @@
   st.textContent = CSS;
   (document.head || document.documentElement).appendChild(st);
 
+
+  /* site CSS wins otherwise, so colours are set inline with !important */
+  function set(el, o) { for (var k in o) el.style.setProperty(k, o[k], 'important'); }
+  function paint(hero) {
+    set(hero, { background: 'transparent', 'background-image': 'none', border: '0', 'border-radius': '0', 'box-shadow': 'none', padding: '0', margin: '0 0 12px', display: 'block' });
+    [].forEach.call(hero.querySelectorAll('*'), function (el) {
+      set(el, { color: '#14110f', '-webkit-text-fill-color': '#14110f', 'background-image': 'none', 'background-color': 'transparent' });
+    });
+    [].forEach.call(hero.querySelectorAll('svg, svg *'), function (el) { set(el, { color: '#B08A3E', '-webkit-text-fill-color': '#B08A3E' }); });
+    [].forEach.call(hero.querySelectorAll('span'), function (el) {
+      set(el, { 'background-color': 'rgba(255,255,255,.85)', border: '1px solid rgba(20,17,15,.14)', 'border-radius': '999px', color: '#14110f', '-webkit-text-fill-color': '#14110f' });
+    });
+    var med = hero.querySelector('.swp-med');
+    if (med) set(med, { 'background-color': 'rgba(255,255,255,.92)', border: '1px solid rgba(176,138,62,.28)' });
+    var sm = hero.querySelector('small');
+    if (sm) set(sm, { color: '#8a7a6a', '-webkit-text-fill-color': '#8a7a6a' });
+    var h = hero.querySelector('h3');
+    if (h) set(h, { color: '#14110f', '-webkit-text-fill-color': '#14110f' });
+  }
+
   function build() {
     var panel = document.getElementById('sky-panel');
     if (!panel) return;
@@ -58,6 +78,7 @@
       glass.className = 'swp-glass';
       panel.insertBefore(glass, hero);
     }
+    paint(hero);
     if (hero.parentNode !== glass) glass.appendChild(hero);
     if (deg && deg.parentNode !== glass) glass.appendChild(deg);
     if (ring && ring.parentNode !== glass) glass.appendChild(ring);
