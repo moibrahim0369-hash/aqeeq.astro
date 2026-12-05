@@ -117,13 +117,60 @@
     return accountBirth(ses).then(function (b) { return b || localBirth(); });
   }
 
+  /* تجميع الطلبات: الصفحة بتطلب عشرات المسارات في نفس اللحظة، فكان كل مسار بيطلع طلب لوحده.
+     بنجمع اللي بيوصل في نفس الـ60ms في طلب واحد (بحد أقصى 8 مسارات للطلب) — نفس الراوت، نفس الشكل. */
+  var BATCH_MAX = 8, BATCH_WAIT = 60;
+  var bq = [], bt = null;
+  window.__aqLockStats = { paths: 0, reqs: 0 };
+
+  function batchPost(path, auth, birth) {
+    window.__aqLockStats.paths++;
+    return new Promise(function (resolve) {
+      bq.push({ path: path, auth: auth || null, birth: birth || null, resolve: resolve });
+      if (!bt) bt = setTimeout(flushBatch, BATCH_WAIT);
+    });
+  }
+
+  function flushBatch() {
+    bt = null;
+    var all = bq.splice(0), groups = {};
+    all.forEach(function (it) {
+      var k = (it.auth ? 'u' : 'g') + '|' + (it.birth || '');
+      (groups[k] = groups[k] || []).push(it);
+    });
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      for (var i = 0; i < g.length; i += BATCH_MAX) sendGroup(g.slice(i, i + BATCH_MAX));
+    });
+  }
+
+  function sendGroup(g) {
+    var first = g[0], paths = g.map(function (x) { return x.path; });
+    var h = { 'Content-Type': 'application/json', apikey: KEY };
+    if (first.auth) h.Authorization = 'Bearer ' + first.auth;
+    var body = { paths: paths };
+    if (first.birth) body.birth = first.birth;
+    window.__aqLockStats.reqs++;
+    req(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
+      .then(function (r) {
+        if (!r.ok) {
+          return r.json().catch(function () { return {}; }).then(function (e) {
+            g.forEach(function (x) { x.resolve({ status: r.status, error: (e && e.error) || '' }); });
+          });
+        }
+        return r.json().then(function (j) {
+          g.forEach(function (x) {
+            var f = j && j.files && j.files[x.path];
+            x.resolve(f ? { file: f } : { status: 200, error: 'empty' });
+          });
+        }).catch(function () { g.forEach(function (x) { x.resolve({ status: 200, error: 'badjson' }); }); });
+      })
+      .catch(function () { g.forEach(function (x) { x.resolve({ status: 0, error: 'network' }); }); });
+  }
+
   function hookFor(path) {
-    return req(FN_ASTRO, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: KEY },
-      body: JSON.stringify({ paths: [path] })
-    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      var f = j && j.files && j.files[path];
+    return batchPost(path, null, null).then(function (res) {
+      var f = res && res.file;
       if (!f || typeof f !== 'object') return null;
       if (f.hook !== undefined && f.hook !== null) return f.hook;
       return null;
@@ -142,20 +189,10 @@
         })
         .catch(function () { return fail(0, 'network'); });
     }
-    var body = { paths: [path] };
-    if (birth) body.birth = birth;
-    return req(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
-      .then(function (r) {
-        if (!r.ok) {
-          return r.json().catch(function () { return {}; }).then(function (e) {
-            return fail(r.status, (e && e.error) || '');
-          });
-        }
-        return r.json();
-      })
-      .then(function (j) {
-        if (j && j.__fail) return j;
-        var f = j && j.files && j.files[path];
+    return batchPost(path, ses.access_token, birth)
+      .then(function (res) {
+        if (!res || res.error) return fail((res && res.status) || 0, (res && res.error) || 'network');
+        var f = res.file;
         if (!f || typeof f !== 'object') return fail(200, 'empty');
         if (f.locked === true) return fail(200, 'locked');
         if (f.hook !== undefined && f.payload === undefined) return fail(200, 'hook_only');
@@ -164,7 +201,18 @@
       .catch(function () { return fail(0, 'network'); });
   }
 
+  var pathCache = {};
+
+  /* نفس المسار مايتطلبش مرتين في نفس الجلسة، حتى لو اتطلب بـ?v= مختلف. */
   function serve(path) {
+    if (pathCache[path]) return Promise.resolve(json(pathCache[path]));
+    return serveRaw(path).then(function (r) {
+      if (!r || !r.clone) return r;
+      return r.clone().json().then(function (v) { pathCache[path] = v; return r; }).catch(function () { return r; });
+    });
+  }
+
+  function serveRaw(path) {
     return session().then(function (ses) {
       signedIn = !!ses;
       if (!ses) {                                  /* زائر فعلًا: الطعم + دعوة الدخول */
