@@ -4,6 +4,8 @@
   'use strict';
   var IDS = ['m-date', 'lp-date', 'f-date', 'syn-date-a', 'syn-date-b', 'eam-b-date', 'mxm-d1', 'mxm-d2', 'mxm-d3', 'mxc-d1', 'mxc-d2', 'mxk-d', 'y27-date', 'kt-date', 'iv-date'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var ARD = '٠١٢٣٤٥٦٧٨٩';
+  function ARN(s) { return String(s).replace(/[0-9]/g, function (d) { return ARD[+d]; }); }
   function opt(v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; return o; }
   function mk(ph, cls, label) {
     var s = document.createElement('select'); s.className = cls; s.required = true; s.setAttribute('aria-label', label);
@@ -13,10 +15,10 @@
     if (!inp || inp.__aqds) return; inp.__aqds = true;
     var wrap = document.createElement('div'); wrap.className = 'aq-ds'; wrap.dir = 'rtl';
     var d = mk('اليوم', 'aq-ds-d', 'اليوم'), m = mk('الشهر', 'aq-ds-m', 'الشهر'), y = mk('السنة', 'aq-ds-y', 'السنة');
-    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), String(i)));
+    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), ARN(String(i))));
     MONTHS.forEach(function (n, i) { m.appendChild(opt(String(i + 1), n)); });
     var now = new Date().getFullYear();
-    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), String(yy)));
+    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), ARN(String(yy))));
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-ds-src');
@@ -48,10 +50,10 @@
     if (!inp || inp.__aqds) return; inp.__aqds = true;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-date'; wrap.dir = 'rtl';
     var d = mkx('اليوم', 'aq-dsx-d', 'اليوم', inp.required), m = mkx('الشهر', 'aq-dsx-m', 'الشهر', inp.required), y = mkx('السنة', 'aq-dsx-y', 'السنة', inp.required);
-    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), String(i)));
+    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), ARN(String(i))));
     MONTHS.forEach(function (n, i) { m.appendChild(opt(String(i + 1), n)); });
     var now = new Date().getFullYear();
-    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), String(yy)));
+    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), ARN(String(yy))));
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-dsx-src');
@@ -76,8 +78,8 @@
     if (!inp || inp.__aqds) return; inp.__aqds = true;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-time' + (inp.closest && inp.closest('#chart,#matrix,#lifepath,#year2027,#karmic') ? ' aq-ds' : ''); wrap.dir = 'rtl';
     var h = mkx('ساعة', 'aq-dsx-h', 'الساعة', inp.required), mi = mkx('دقيقة', 'aq-dsx-mi', 'الدقيقة', false), ap = mkx('ص / م', 'aq-dsx-ap', 'صباحًا أو مساءً', inp.required);
-    for (var i = 1; i <= 12; i++) h.appendChild(opt(String(i), String(i)));
-    for (var j = 0; j < 60; j++) mi.appendChild(opt(String(j), pad2(j)));
+    for (var i = 1; i <= 12; i++) h.appendChild(opt(String(i), ARN(String(i))));
+    for (var j = 0; j < 60; j++) mi.appendChild(opt(String(j), ARN(pad2(j))));
     ap.appendChild(opt('am', 'صباحًا')); ap.appendChild(opt('pm', 'مساءً'));
     wrap.appendChild(h); wrap.appendChild(mi); wrap.appendChild(ap);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
@@ -100,9 +102,9 @@
   }
   function runAll() {
     IDS.forEach(function (id) { enhance(document.getElementById(id)); });
-    var ds = document.querySelectorAll('input[type="date"]');
+    var ds = document.querySelectorAll('input[type="date"],input.aq-ar-date');
     for (var i = 0; i < ds.length; i++) { if (!ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
-    var ts = document.querySelectorAll('input[type="time"]');
+    var ts = document.querySelectorAll('input[type="time"],input.aq-ar-time');
     for (var k = 0; k < ts.length; k++) { if (!ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
   }
   function run() {
