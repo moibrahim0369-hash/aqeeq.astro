@@ -671,7 +671,8 @@
     if (/[?&](order|order_id)=/.test(location.search)) return;
     var card = $('#acct-user');
     if (card && card.getAttribute('data-profile-complete') === 'false') ST.view = { set: true };
-    location.replace('#for-you'); render();
+    if (window.AqKeepRoute) window.AqKeepRoute('#account', '#for-you'); else location.replace('#for-you');
+    render();
   }
   /* «حسابي» بعد الدخول يفتح إعدادات صفحة «أنت» مباشرة بدل نافذة الحساب القديمة */
   document.addEventListener('click', function (e) {

@@ -1202,19 +1202,20 @@
     }
 
     const LIB_ROUTES = ['#library', '#saved', '#my-reports'];
+    const keepRoute = (alias, canonical) => (window.AqKeepRoute ? window.AqKeepRoute(alias, canonical) : location.replace(canonical));
     function openLibraryRoute() {
       if (LIB_ROUTES.indexOf(location.hash) === -1) return;
       /* المسجّل: مكتبته جوه «أنت» → تبويب الحفظ. الزائر: لوحة المكتبة في شاشة الحساب. */
       const signedIn = !!(window.AqSession && window.AqSession.user);
       if (signedIn) {
-        location.replace('#for-you');
+        keepRoute(location.hash || '#library', '#for-you');
         setTimeout(() => {
           const openSaved = document.querySelector('#for-you [data-sv]');
           if (openSaved) openSaved.click();
         }, 700);
         return;
       }
-      location.replace('#account');
+      keepRoute(location.hash || '#library', '#account');
       setTimeout(() => {
         const panel = document.querySelector('.aq-library-panel');
         if (!panel) return;
