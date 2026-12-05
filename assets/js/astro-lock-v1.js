@@ -20,6 +20,14 @@
 
   var cache = {}, served = {}, signedIn = false, ctaShown = false;
 
+  /* أي تغيير في حالة الدخول/الخروج بيلغي الكاش: مفيش رد زائر يفضل مخزّن لمستخدم داخل ولا العكس */
+  function watchAuth() {
+    var sb = window.aqeeqSupabase;
+    if (!sb || !sb.auth || !sb.auth.onAuthStateChange) return setTimeout(watchAuth, 300);
+    sb.auth.onAuthStateChange(function () { cache = {}; served = {}; });
+  }
+  watchAuth();
+
   function libPath(u) {
     var s = String(u || '').split('#')[0].split('?')[0];
     var i = s.indexOf('assets/data/');

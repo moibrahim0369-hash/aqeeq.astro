@@ -18,6 +18,7 @@
   function lib() { return (window.AqReadings = window.AqReadings || {}); }
   var done = false;
   var loaded = null;
+  var guestOnly = false;   /* النص اللي عندنا هو طعم زائر، مش النص الكامل */
 
   function waitMap(text) {
     var out = {};
@@ -44,6 +45,7 @@
 
   function apply(ph) {
     loaded = ph;
+    guestOnly = false;
     lib().PH = ph;
     done = true;
     try { window.dispatchEvent(new CustomEvent('aq:ph-ready')); } catch (e) {}
@@ -100,7 +102,7 @@
       var hook = '';
       if (typeof j === 'string') hook = j;
       else if (j.locked === true && typeof j.hook === 'string') hook = j.hook;
-      if (hook && hook.trim()) apply(waitMap(hook.trim()));
+      if (hook && hook.trim()) { guestOnly = true; apply(waitMap(hook.trim())); }
     })
     .catch(function () {
       /* فشل الشبكة: نسيب حالة الانتظار بدل undefined */
@@ -114,6 +116,7 @@
     try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {}
     loaded = null;
     done = false;
+    guestOnly = false;
     lib().PH = waitMap(WAIT);
   }
   var wasIn = null;
@@ -124,7 +127,7 @@
       var nowIn = !!session;
       if (wasIn === nowIn) return;          /* بنتحرك بس لما الحالة تتغيّر */
       wasIn = nowIn;
-      if (nowIn) { if (!done) load(); return; }   /* دخل: نجيب النص الكامل لو لسه ما وصلناش */
+      if (nowIn) { if (!done || guestOnly) { clearAll(); load(); } return; }   /* دخل: نجيب النص الكامل لو عندنا طعم زائر */
       clearAll(); load();                          /* خرج: نمسح الكاش والذاكرة ونجيب الطعم */
     });
   }
