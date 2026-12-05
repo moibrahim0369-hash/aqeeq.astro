@@ -119,16 +119,27 @@
     guestOnly = false;
     lib().PH = waitMap(WAIT);
   }
-  var wasIn = null;
+  var wasIn = null, authFirst = true;
   function watchAuth() {
     var sb = window.aqeeqSupabase;
     if (!sb || !sb.auth || !sb.auth.onAuthStateChange) return setTimeout(watchAuth, 300);
     sb.auth.onAuthStateChange(function (evt, session) {
       var nowIn = !!session;
+      if (authFirst) { authFirst = false; wasIn = nowIn; return; }   /* أول حدث = حالة الصفحة نفسها، مفيش reload */
       if (wasIn === nowIn) return;          /* بنتحرك بس لما الحالة تتغيّر */
       wasIn = nowIn;
-      if (nowIn) { if (!done || guestOnly) { clearAll(); load(); } return; }   /* دخل: نجيب النص الكامل لو عندنا طعم زائر */
-      clearAll(); load();                          /* خرج: نمسح الكاش والذاكرة ونجيب الطعم */
+      if (nowIn) {                          /* دخل: reload مرة واحدة بس لو الصفحة معاها طعم زائر */
+        if (!done || guestOnly) location.reload();
+        return;
+      }
+      /* خرج: نمسح كل مفاتيح aq-* من sessionStorage ونعمل reload مرة واحدة.
+         الخروج مش حدث متكرر، والـreload بيضمن إن مفيش نص كامل فاضل في الذاكرة. */
+      try {
+        var ks = [], i, j;
+        for (i = 0; i < sessionStorage.length; i++) ks.push(sessionStorage.key(i));
+        for (j = 0; j < ks.length; j++) { if (String(ks[j]).indexOf('aq-') === 0) sessionStorage.removeItem(ks[j]); }
+      } catch (e) {}
+      location.reload();
     });
   }
   watchAuth();
