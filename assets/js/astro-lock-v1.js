@@ -18,7 +18,7 @@
   /* التوافق: تسجيل دخول بس (مفيش تاريخ ميلاد مطلوب) */
   var COMPAT = /^(synastry\/|matrix\/(?:gemini|additions)\/compat-)/;
 
-  var cache = {}, served = {}, signedIn = false, ctaShown = false;
+  var cache = {}, served = {}, signedIn = false, ctaShown = false, hasBirth = null;
 
   /* طابور طلبات: الصفحة بتفتح عشرات الطلبات ورا بعض، والسيرفر بيرد 429.
      بنعدّي اتنين في المرة، ولو جالنا 429 بنستنى شوية ونعيد المحاولة مرة واحدة بس. */
@@ -175,6 +175,7 @@
         });
       }
       return birthFor(ses).then(function (birth) {
+        hasBirth = !!birth;
         return fullFor(path, ses, birth);
       }).then(function (payload) {
         if (payload && !payload.__fail) { hideShort(); return json(payload); }
@@ -221,8 +222,10 @@
     ctaShown = true;
     var bar = document.createElement('div');
     bar.id = 'aql-cta';
-    bar.innerHTML = '<span>' + (signedIn ? 'قراءة مختصرة' : 'قراءة مختصرة') + '</span><a href="#account">' +
-      (signedIn ? 'أضف تاريخ ميلادك لتكمل' : 'سجّل دخول تكمل') + '</a>';
+    /* الشريط كان بيفترض دايمًا إن السبب نقص تاريخ الميلاد. دلوقتي بيقول السبب الصح:
+       زائر → تسجيل دخول، مسجّل بلا تاريخ → إضافة التاريخ، مسجّل وعنده تاريخ → عرض مختصر بس. */
+    var msg = !signedIn ? 'سجّل دخول تكمل' : (hasBirth ? 'النص الكامل مش متاح دلوقتي' : 'أضف تاريخ ميلادك لتكمل');
+    bar.innerHTML = '<span>قراءة مختصرة</span><a href="#account">' + msg + '</a>';
     document.body.appendChild(bar);
   }
 
