@@ -34,12 +34,29 @@
     return new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } });
   }
 
+  /* عميل سوبابيز بيتحمّل بعد سكربتات المحتوى (sky-readings-ph.js بيشتغل قبل supabase-umd.js)،
+     فلو سألنا عنه في أول لحظة مش موجود ونحسب الزائر زائر غلط. بنستناه شوية قبل ما نحكم. */
+  var clientWait = null;
+  function client(ms) {
+    if (window.aqeeqSupabase) return Promise.resolve(window.aqeeqSupabase);
+    if (clientWait) return clientWait;
+    clientWait = new Promise(function (resolve) {
+      var waited = 0, iv = setInterval(function () {
+        if (window.aqeeqSupabase) { clearInterval(iv); resolve(window.aqeeqSupabase); return; }
+        waited += 100;
+        if (waited >= (ms || 8000)) { clearInterval(iv); resolve(null); }
+      }, 100);
+    });
+    return clientWait;
+  }
+
   function session() {
-    var sb = window.aqeeqSupabase;
-    if (!sb || !sb.auth || !sb.auth.getSession) return Promise.resolve(null);
-    return sb.auth.getSession().then(function (r) {
-      return (r && r.data && r.data.session) || null;
-    }).catch(function () { return null; });
+    return client().then(function (sb) {
+      if (!sb || !sb.auth || !sb.auth.getSession) return null;
+      return sb.auth.getSession().then(function (r) {
+        return (r && r.data && r.data.session) || null;
+      }).catch(function () { return null; });
+    });
   }
 
   function pad(x) { return ('0' + x).slice(-2); }
