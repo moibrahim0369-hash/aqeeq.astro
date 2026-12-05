@@ -13,12 +13,19 @@ Deno.serve(async req=>{
   const admin=createClient(url,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   let user:any=null;if(token&&token.split('.').length===3){const {data}=await admin.auth.getUser(token);user=data?.user||null;}
+  const review=body?.review===true; // وضع المراجعة: النص الكامل للزائر
   if(!user){ // signed out: hooks only, rate limited per IP
    const ip=req.headers.get('x-forwarded-for')?.split(',')[0].trim()||'unknown';
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('astro|'+ip+'|'+new Date().toISOString().slice(0,13))))).map(b=>b.toString(16).padStart(2,'0')).join('');
    const rate=await admin.rpc('year2027_rate_limit',{p_key:digest,p_limit:60});if(rate.error||rate.data!==true)return response({error:'too_many_requests'},429);
-   const {data,error}=await admin.from('astro_private_files').select('path,hook').in('path',paths);if(error)return response({error:'unavailable'},500);
-   const files:any={};for(const r of data||[])files[r.path]={locked:true,hook:r.hook};return response({locked:true,files});
+   const cols=review?'path,hook,payload,payload_text':'path,hook';
+   const {data,error}=await admin.from('astro_private_files').select(cols).in('path',paths);if(error)return response({error:'unavailable'},500);
+   const files:any={};
+   for(const r of (data||[]) as any[]){
+     if(review){ files[r.path]=r.payload??(r.payload_text?JSON.parse(r.payload_text):null); }
+     else{ files[r.path]={locked:true,hook:r.hook}; }
+   }
+   return response({locked:!review,files});
   }
   const sb=createClient(url,key,{global:{headers:{Authorization:'Bearer '+token}},auth:{persistSession:false,autoRefreshToken:false}});
   const {data:isOwner,error:oe}=await sb.rpc('is_app_admin');const owner=!oe&&isOwner===true;

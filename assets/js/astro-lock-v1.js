@@ -8,6 +8,13 @@
   if (window.AQ_ASTRO_LOCK_V1 === false || window.__aqLockV1) return;
   window.__aqLockV1 = 1;
 
+  /* ===== وضع المراجعة: مفتاح واحد لكل الأقفال =====
+     true  = كل نصوص المكتبة ترجع كاملة لأي زائر (مسجّل أو لأ)، ومفيش أي جيت ولا شريط.
+     false = الوضع العادي: الزائر ياخد الهوك بس.
+     القفل وكوده زي ما هما، بيتخطّوا من هنا بس — الرجوع كوميت واحد. */
+  var REVIEW_OPEN = true;
+  window.AQ_REVIEW_OPEN = REVIEW_OPEN;
+
   var KEY = 'sb_publishable_48pQKHVWg0AXYDRlcNH-HQ_iRyfDMdC';
   var BASE = 'https://trcveoewbxqzhhvzawxy.supabase.co/functions/v1/';
   var FN_ASTRO = BASE + 'astro-content';
@@ -169,6 +176,7 @@
     if (first.auth) h.Authorization = 'Bearer ' + first.auth;
     var body = { paths: paths };
     if (first.birth) body.birth = first.birth;
+    if (REVIEW_OPEN) body.review = true;
     window.__aqLockStats.reqs++;
     req(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
       .then(function (r) {
@@ -201,7 +209,7 @@
   function fullFor(path, ses, birth) {
     var h = { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + ses.access_token };
     if (COMPAT.test(path)) {
-      return req(FN_COMPAT, { method: 'POST', headers: h, body: JSON.stringify({ path: path }) })
+      return req(FN_COMPAT, { method: 'POST', headers: h, body: JSON.stringify({ path: path, review: REVIEW_OPEN }) })
         .then(function (r) {
           if (!r.ok) return r.json().catch(function () { return {}; }).then(function (e) { return fail(r.status, e && e.error); });
           return r.json();

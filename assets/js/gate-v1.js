@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   if (window.AQ_GATE_V1 === false || window.__aqgV1) return;
+  /* وضع المراجعة: مفيش بوابة دخول على أي صفحة */
+  if (window.AQ_REVIEW_OPEN) return;
   window.__aqgV1 = 1;
   /* البوابة شغالة على كل المقاسات (موبايل وديسكتوب) — استثناء 1100px اتشال 2026-12-05 */
   var el = null, mq = { matches: true, addEventListener: function () {}, addListener: function () {} };
