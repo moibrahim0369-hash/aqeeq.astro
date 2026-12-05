@@ -329,7 +329,12 @@
         box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.</p>');
         return;
       }
-      if (!list || !list.length) { box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">تعذّر تحميل نصوص طبقة البيوت الآن.</p>'); return; }
+      if (!list || !list.length) {
+        /* سقف الطلبات أو انقطاع: مفيش رسالة خطأ في وش المستخدم */
+        var signed = !!(window.AqSession && window.AqSession.user);
+        box.innerHTML = section('طبقة بيوت التوافق', '<p class="axt-quiet">' + (signed ? 'نصوص طبقة البيوت مش جاهزة دلوقتي، جرّب تحديث الصفحة بعد لحظات.' : 'نصوص طبقة البيوت محفوظة على السيرفر وتظهر بعد تسجيل الدخول.') + '</p>');
+        return;
+      }
       var byId = {};
       list.forEach(function (x) { if (x && x.status === 'approved') byId[x.id] = x; });
       var n1 = A.name || 'الأول', n2 = B.name || 'الثاني';
