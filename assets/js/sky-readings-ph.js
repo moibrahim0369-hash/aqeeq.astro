@@ -95,7 +95,7 @@
     if (c && !hasToken()) { try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {} c = null; }
     if (c) {
       var cached = JSON.parse(c);
-      if (ok(cached)) { apply(cached); return; }
+      if (ok(cached)) { try { sessionStorage.removeItem('aq-si-reload'); } catch (e) {} apply(cached); return; }
     }
   } catch (e) {}
 
@@ -111,6 +111,7 @@
       if (ok(j)) {
         apply(j);
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(j)); } catch (e) {}
+        try { sessionStorage.removeItem('aq-si-reload'); } catch (e) {}
         return;
       }
       /* زائر: الشيم بيرجّع الـhook كنص، أو {locked,hook}. بنعرضه بدل ما نسيب النص فاضي */
@@ -144,7 +145,14 @@
       if (wasIn === nowIn) return;          /* بنتحرك بس لما الحالة تتغيّر */
       wasIn = nowIn;
       if (nowIn) {                          /* دخل: reload مرة واحدة بس لو الصفحة معاها طعم زائر */
-        if (!done || guestOnly) location.reload();
+        var hasCache = false, guarded = false;
+        try { hasCache = !!sessionStorage.getItem(CACHE_KEY); } catch (e) {}
+        try { guarded = sessionStorage.getItem('aq-si-reload') === '1'; } catch (e) {}
+        /* الصفحة المسجّلة بتحفظ النص الكامل في الكاش، فغياب الكاش = الصفحة معاها طعم زائر */
+        if (!hasCache && !guarded) {
+          try { sessionStorage.setItem('aq-si-reload', '1'); } catch (e) {}
+          location.reload();
+        }
         return;
       }
       /* خرج: نمسح كل مفاتيح aq-* من sessionStorage ونعمل reload مرة واحدة.
