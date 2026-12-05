@@ -18,6 +18,7 @@ Deno.serve(async req=>{
   const input=body.input;try{validateInput(input);}catch{return response({error:'invalid_input'},400);}
   const url=Deno.env.get('SUPABASE_URL')!,anon=Deno.env.get('SUPABASE_ANON_KEY')!,admin=createClient(url,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
   const ip=req.headers.get('x-forwarded-for')?.split(',')[0].trim()||'unknown';const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip+'|'+new Date().toISOString().slice(0,10))))).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const OPEN=(await admin.from('astro_public_flags').select('open').eq('id','open_all').maybeSingle()).data?.open===true;
   const rate=await admin.rpc('year2027_rate_limit',{p_key:digest,p_limit:body.mode==='preview'?30:60});if(rate.error||rate.data!==true)return response({error:'too_many_requests'},429);
   if(body.mode==='preview'){const lib=await library(admin,false);const base=previewFor(input,lib.content);let hooks=null,recap=null;
    if(!input.unknown){try{const full=await library(admin,true),rep=reportFor(input,full.content,full.ephemeris);hooks=(rep.focused||[]).map((s:any)=>{const t=s.entries[0].text;return {id:s.id,title:t.title,free:t.free||''};});recap=rep.closing.map((c:any)=>c.text);}catch{}}
@@ -25,7 +26,7 @@ Deno.serve(async req=>{
   if(input.unknown)return response({error:'birth_time_required'},400);
   /* وضع المراجعة: body.review=true يرجّع التقرير الكامل لأي زائر بدون شراء ولا تسجيل دخول.
      القفل الأصلي زي ما هو تحت، بيتخطّى من السطر ده بس. */
-  if(body.review===true){const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
+  if(body.review===true&&OPEN){const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
   /* Full report: signed-in user with a verified, approved and paid order for this exact birth input (or the owner). */
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   if(!token||token.split('.').length!==3)return response({error:'sign_in_required'},401);

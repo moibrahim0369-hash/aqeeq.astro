@@ -8,10 +8,11 @@ Deno.serve(async req=>{
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   const raw=await req.text();if(raw.length>400)return response({error:'invalid_input'},400);
   let body:any;try{body=JSON.parse(raw);}catch{return response({error:'invalid_input'},400);}
-  const review=body?.review===true; // وضع المراجعة: التوافق كامل للزائر
-  if(!review&&(!token||token.split('.').length!==3))return response({error:'sign_in_required'},401);
   const path=String(body?.path||'');if(!ALLOWED.test(path))return response({error:'not_found'},404);
   const admin=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
+  const OPEN=(await admin.from('astro_public_flags').select('open').eq('id','open_all').maybeSingle()).data?.open===true;
+  const review=body?.review===true&&OPEN; // وضع المراجعة: التوافق كامل للزائر
+  if(!review&&(!token||token.split('.').length!==3))return response({error:'sign_in_required'},401);
   if(!review){const {data:ud,error}=await admin.auth.getUser(token);if(error||!ud?.user)return response({error:'sign_in_required'},401);}
   const {data,error:e2}=await admin.from('compat_private_files').select('payload').eq('path',path).maybeSingle();
   if(e2)return response({error:'unavailable'},500);if(!data)return response({error:'not_found'},404);

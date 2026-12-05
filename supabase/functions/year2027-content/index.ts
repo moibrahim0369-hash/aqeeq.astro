@@ -23,6 +23,8 @@ Deno.serve(async req=>{
    if(!input.unknown){try{const full=await library(admin,true),rep=reportFor(input,full.content,full.ephemeris);hooks=(rep.focused||[]).map((s:any)=>{const t=s.entries[0].text;return {id:s.id,title:t.title,free:t.free||''};});recap=rep.closing.map((c:any)=>c.text);}catch{}}
    return response({...base,hooks,recap,country:geo});}
   if(input.unknown)return response({error:'birth_time_required'},400);
+  const OPEN=(await admin.from('astro_public_flags').select('open').eq('id','open_all').maybeSingle()).data?.open===true;
+  if(body.review===true&&OPEN){const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   if(!token||token.split('.').length!==3)return response({error:'sign_in_required'},401);
   const sb=createClient(url,key,{global:{headers:{Authorization:'Bearer '+token}},auth:{persistSession:false,autoRefreshToken:false}});

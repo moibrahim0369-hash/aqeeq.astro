@@ -206,6 +206,21 @@
 
   function fail(status, code) { return { __fail: { status: status, code: code || '' } }; }
 
+  /* الزائر: السيرفر بيرجّع النص الكامل في وضع المراجعة (body.review)، أو hook لما المراجعة مقفولة.
+     من غير ده الطلب كان بيرجع null فيسقط على الشبكة ويطلع 404 للمسافر. */
+  function visitorFor(path) {
+    return batchPost(path, null, null).then(function (res) {
+      var f = res && res.file;
+      if (!f || typeof f !== 'object') return { data: null };
+      if (f.locked === true) {
+        var h = (f.hook !== undefined && f.hook !== null) ? f.hook : null;
+        return { data: h, full: false };
+      }
+      if (f.hook !== undefined && f.payload === undefined) return { data: f.hook, full: false };
+      return { data: f, full: true };
+    }).catch(function () { return { data: null }; });
+  }
+
   function fullFor(path, ses, birth) {
     var h = { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + ses.access_token };
     if (COMPAT.test(path)) {
@@ -242,11 +257,11 @@
   function serveRaw(path) {
     return session().then(function (ses) {
       signedIn = !!ses;
-      if (!ses) {                                  /* زائر فعلًا: الطعم + دعوة الدخول */
-        return hookFor(path).then(function (h) {
-          if (h === null) return null;
-          noteShort();
-          return json(h);
+      if (!ses) {                                  /* زائر: النص الكامل لو المراجعة مفتوحة، وإلا الطعم */
+        return visitorFor(path).then(function (v) {
+          if (v.data === null) return null;
+          if (!v.full) noteShort();
+          return json(v.data);
         });
       }
       return birthFor(ses).then(function (birth) {

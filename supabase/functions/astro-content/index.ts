@@ -13,7 +13,9 @@ Deno.serve(async req=>{
   const admin=createClient(url,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   let user:any=null;if(token&&token.split('.').length===3){const {data}=await admin.auth.getUser(token);user=data?.user||null;}
-  const review=body?.review===true; // وضع المراجعة: النص الكامل للزائر
+  /* المفتاح الوحيد للفتح: صف astro_public_flags/open_all. */
+  const OPEN=(await admin.from('astro_public_flags').select('open').eq('id','open_all').maybeSingle()).data?.open===true;
+  const review=body?.review===true&&OPEN; // وضع المراجعة: النص الكامل للزائر
   if(!user){ // signed out: hooks only, rate limited per IP
    const ip=req.headers.get('x-forwarded-for')?.split(',')[0].trim()||'unknown';
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('astro|'+ip+'|'+new Date().toISOString().slice(0,13))))).map(b=>b.toString(16).padStart(2,'0')).join('');
