@@ -76,12 +76,31 @@
     return clientWait;
   }
 
+  /* جلسة سليمة: بعض الحسابات بتفضل حاملة توكن ميت (السرڤر بيرد «session_id مش موجود»)،
+     والكود كان بيعدّها مسجّلة فياخد تيزر بدل النص الكامل. بنتحقق مرة واحدة من getUser
+     ولو الجلسة ميتة بنعتبرها مسجّلة خروج ونمسحها محليًا. */
+  var liveSession = null, liveAt = 0;
   function session() {
+    if (liveSession && Date.now() - liveAt < 60000) return Promise.resolve(liveSession);
     return client().then(function (sb) {
       if (!sb || !sb.auth || !sb.auth.getSession) return null;
+      if (sb.auth.onAuthStateChange && !window.__aqLockAuthHooked) {
+        window.__aqLockAuthHooked = 1;
+        try { sb.auth.onAuthStateChange(function () { liveSession = null; liveAt = 0; }); } catch (e) {}
+      }
       return sb.auth.getSession().then(function (r) {
-        return (r && r.data && r.data.session) || null;
+        var ses = (r && r.data && r.data.session) || null;
+        if (!ses) return null;
+        if (!sb.auth.getUser) return ses;
+        return sb.auth.getUser().then(function (u) {
+          if (u && u.data && u.data.user) return ses;
+          try { sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+          return null;
+        }).catch(function () { return null; });
       }).catch(function () { return null; });
+    }).then(function (v) {
+      liveSession = v; liveAt = Date.now();
+      return v;
     });
   }
 
