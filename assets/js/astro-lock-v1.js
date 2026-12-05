@@ -221,6 +221,15 @@
     }).catch(function () { return { data: null }; });
   }
 
+  function compatFor(path) {
+    return req(FN_COMPAT, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ path: path, review: true }) })
+      .then(function (r) {
+        if (!r.ok) return { data: null };
+        return r.json().then(function (j) { return { data: j, full: true }; }).catch(function () { return { data: null }; });
+      })
+      .catch(function () { return { data: null }; });
+  }
+
   function fullFor(path, ses, birth) {
     var h = { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + ses.access_token };
     if (COMPAT.test(path)) {
@@ -258,6 +267,12 @@
     return session().then(function (ses) {
       signedIn = !!ses;
       if (!ses) {                                  /* زائر: النص الكامل لو المراجعة مفتوحة، وإلا الطعم */
+        /* ملفات التوافق مش في astro_private_files: ليها جدولها وراوت لوحده (compat-content)،
+           فالزائر كان بياخد {} مكان نص طبقة البيوت. في وضع المراجعة بنطلبها من راوتها. */
+        if (REVIEW_OPEN && COMPAT.test(path)) return compatFor(path).then(function (v) {
+          if (v.data === null) return null;
+          return json(v.data);
+        });
         return visitorFor(path).then(function (v) {
           if (v.data === null) return null;
           if (!v.full) noteShort();
