@@ -68,6 +68,8 @@
   var chunk = function (arr) {
     var out = [];
     arr.forEach(function (t) {
+      t = String(t == null ? '' : t);
+      if (!t.trim()) return;                 /* فقرة فاضية: متترسمش */
       if (t.length < 360) { out.push(t); return; }
       var sent = t.match(/[^.؟!]+[.؟!]+(?:\s|$)|[^.؟!]+$/g) || [t], cur = '';
       sent.forEach(function (x) { cur += x; if (cur.length > 190) { out.push(cur.trim()); cur = ''; } });
@@ -261,7 +263,7 @@
       var vc = vedicChart(ch);
       if (vc && ST.vd) {
         var hs = AREAS.filter(function (z) { return z.id === id; })[0].h, vh = hs.filter(function (h) { return Object.keys(vc.pl).some(function (k) { return vc.pl[k].house === h; }); });
-        if (vh.length) { html += '<h4 class="yt-east">من خريطتك الفيدية</h4>'; vh.forEach(function (h) { var d = ST.vd.charts['1'].houseReadings[h]; if (d) html += '<section class="yt-sec yt-v"><small>البيت ' + HN[h - 1] + ' الفيدي</small><p class="yt-lead">' + esc(d.lead) + '</p>' + (d.paragraphs || []).map(function (q) { return '<p>' + esc(q) + '</p>'; }).join('') + '</section>'; }); }
+        if (vh.length) { html += '<h4 class="yt-east">من خريطتك الفيدية</h4>'; vh.forEach(function (h) { var d = ST.vd.charts['1'].houseReadings[h]; if (d) html += '<section class="yt-sec yt-v"><small>البيت ' + HN[h - 1] + ' الفيدي</small><p class="yt-lead">' + esc(d.lead) + '</p>' + (d.paragraphs || []).filter(function (q) { return String(q == null ? '' : q).trim(); }).map(function (q) { return '<p>' + esc(q) + '</p>'; }).join('') + '</section>'; }); }
       }
       return { ttl: ttl, sub: sub, html: html };
     }

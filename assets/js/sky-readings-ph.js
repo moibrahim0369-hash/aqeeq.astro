@@ -75,9 +75,24 @@
   }
   window.addEventListener('aq:ph-ready', repaintIfWaiting);
 
-  /* 1) كاش الجلسة: نفس النصوص من غير نداء تاني */
+  /* 1) كاش الجلسة: نفس النصوص من غير نداء تاني — بس لو فيه جلسة فعلًا.
+     بعد الخروج الصفحة بتتعمل reload (you-menu.js) وsessionStorage بيفضل،
+     فالكاش القديم (نص كامل) كان بيرجع للزائر. من غير توكن، الكاش بيتشال. */
+  function hasToken() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = String(localStorage.key(i));
+        if (/^sb-.*-auth-token/.test(k)) {
+          var v = localStorage.getItem(k);
+          if (v && v.length > 20) return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
   try {
     var c = sessionStorage.getItem(CACHE_KEY);
+    if (c && !hasToken()) { try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {} c = null; }
     if (c) {
       var cached = JSON.parse(c);
       if (ok(cached)) { apply(cached); return; }
