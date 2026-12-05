@@ -3,6 +3,9 @@
   "use strict";
   var K = window.AqKigaku; if (!K) return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  /* نصوص عميقة اختيارية: تُحمّل من kg-texts.js، وإن غابت يعود النص القديم كما هو */
+  var KW = window.AQ_KG || {};
+  function kx(d, k) { return (d && k != null && d[k]) || null; }
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   var EL = ["الخشب", "النار", "الأرض", "المعدن", "الماء"], ELCLS = ["wood", "fire", "earth", "metal", "water"];
   var DIRN = { center: "المركز", NW: "الشمال الغربي", W: "الغرب", NE: "الشمال الشرقي", S: "الجنوب", N: "الشمال", SW: "الجنوب الغربي", E: "الشرق", SE: "الجنوب الشرقي" };
@@ -78,33 +81,37 @@
     var out = name ? '<h3 class="sj-name">' + esc(name) + '</h3>' : "";
     out += board(r.principal, r.character);
     var rel = "";
-    if (same) rel = p("نجمتك الأساسية ونجمة شخصيتك هي نفسها، فشخصيتك الظاهرة وشخصيتك الداخلية متقاربتان. أنت واضح مع نفسك، وتأخذ طابع هذه النجمة بقوة أكبر.");
+    if (same) rel = p("نجمتك الأساسية ونجمة شخصيتك هي نفسها، فشخصيتك الظاهرة وشخصيتك الداخلية متقاربتان. أنت واضح مع نفسك، وتأخذ طابع هذه النجمة بقوة أكبر.") + (kx(KW.pair, r.principal + "-" + r.character) ? p(kx(KW.pair, r.principal + "-" + r.character)) : "") + (kx(KW.relUse, 0) ? p(kx(KW.relUse, 0)) : "") + (kx(KW.need, r.character) ? p(kx(KW.need, r.character)) : "");
     else {
       var e1 = a.el, e2 = c.el, how;
       if (e1 === e2) how = "عنصراهما واحد، فتتفقان في الطابع ويقوي أحدهما الآخر.";
       else if (REL_GEN[e1] === e2) how = "عنصرك الأساسي يغذي عنصر شخصيتك، فتجد أن ما تعطيه للعالم يغذي حياتك الداخلية.";
       else if (REL_GEN[e2] === e1) how = "عنصر شخصيتك يغذي عنصرك الأساسي، فتجد دعمًا من داخلك لما تظهره للناس.";
       else how = "العنصران في علاقة ضغط، فيحصل أحيانًا شد بين ما تظهره وما تحس به، وهو ما يعطي شخصيتك عمقًا بقدر ما تفهمه.";
-      rel = p("تظهر للناس بطابع نجمة <b>" + r.principal + " (" + a.n + ")</b>، وتتصرف من الداخل بطابع نجمة <b>" + r.character + " (" + c.n + ")</b>. " + how);
+      var ri = (e1 === e2) ? 0 : (REL_GEN[e1] === e2 ? 1 : (REL_GEN[e2] === e1 ? 2 : 3));
+      rel = p("تظهر للناس بطابع نجمة <b>" + r.principal + " (" + a.n + ")</b>، وتتصرف من الداخل بطابع نجمة <b>" + r.character + " (" + c.n + ")</b>. " + how) + (kx(KW.pair, r.principal + "-" + r.character) ? p(kx(KW.pair, r.principal + "-" + r.character)) : "") + (kx(KW.relUse, ri) ? p(kx(KW.relUse, ri)) : "") + (kx(KW.need, r.character) ? p(kx(KW.need, r.character)) : "");
     }
     out += '<div class="sj-plain">' +
-      sec("نجمتك الأساسية: " + r.principal + " " + a.n, '<h4 class="sj-h4">أنت من الخارج</h4>' + p(a.t) + p("<b>نقاط قوتك:</b> " + a.s) + p("<b>ما تنتبه له:</b> " + a.w) + p("<b>في العمل:</b> " + a.work) + p("<b>في الحب:</b> " + a.love)) +
-      sec("نجمة شخصيتك: " + r.character + " " + c.n, '<h4 class="sj-h4">أنت من الداخل</h4>' + p(c.inner) + p("<b>في العلاقات القريبة:</b> " + c.love)) +
+      sec("نجمتك الأساسية: " + r.principal + " " + a.n, '<h4 class="sj-h4">أنت من الخارج</h4>' + (kx(KW.out, r.principal) ? p(kx(KW.out, r.principal)) : "") + p(a.t) + p("<b>نقاط قوتك:</b> " + a.s) + p("<b>ما تنتبه له:</b> " + a.w) + p("<b>في العمل:</b> " + a.work) + (kx(KW.work, r.principal) ? p(kx(KW.work, r.principal)) : "") + p("<b>في الحب:</b> " + a.love)) +
+      sec("نجمة شخصيتك: " + r.character + " " + c.n, '<h4 class="sj-h4">أنت من الداخل</h4>' + (kx(KW.in, r.character) ? p(kx(KW.in, r.character)) : "") + p(c.inner) + p("<b>في العلاقات القريبة:</b> " + c.love) + (kx(KW.love, r.character) ? p(kx(KW.love, r.character)) : "") + (kx(KW.need, r.character) ? p(kx(KW.need, r.character)) : "")) +
       sec("الجمع بين النجمتين", rel) +
-      sec("العنصر واللون والاتجاه", p("عنصرك الأساسي <b>" + EL[a.el] + "</b> وهو من " + a.tri + ". ألوان نجمتك: " + a.col + ". موضع نجمتك على اللوح: " + DIRN[HOME[r.principal]] + ".") +
-        p("العنصر الذي يغذيك هو <b>" + EL[REL_GEN.indexOf(a.el)] + "</b>، فألوانه وأجواؤه تريحك. والعنصر الذي تغذيه أنت هو <b>" + EL[REL_GEN[a.el]] + "</b>.")) +
+      sec("العنصر واللون والاتجاه", (kx(KW.elem, r.principal) ? p(kx(KW.elem, r.principal)) : "") + p("عنصرك الأساسي <b>" + EL[a.el] + "</b> وهو من " + a.tri + ". ألوان نجمتك: " + a.col + ". موضع نجمتك على اللوح: " + DIRN[HOME[r.principal]] + ".") +
+        p("العنصر الذي يغذيك هو <b>" + EL[REL_GEN.indexOf(a.el)] + "</b>، فألوانه وأجواؤه تريحك. والعنصر الذي تغذيه أنت هو <b>" + EL[REL_GEN[a.el]] + "</b>.") + (kx(KW.elemUse, r.principal) ? p(kx(KW.elemUse, r.principal)) : "")) +
       sec("انسجامك مع النجوم", (function () {
         var gen = starsOfEl(REL_GEN.indexOf(a.el)), same_ = starsOfEl(a.el).filter(function (x) { return x !== r.principal; }), out_ = starsOfEl(REL_GEN[a.el]);
         var ctl = [0, 1, 2, 3, 4].filter(function (e) { return e !== a.el && REL_GEN[e] !== a.el && REL_GEN[a.el] !== e; });
-        return p("<b>تدعمك طبيعيًا:</b> نجوم " + nums(gen) + " (عنصرها يغذي عنصرك).") + p("<b>تتقاربان بسهولة:</b> " + (same_.length ? "نجوم " + nums(same_) + " من نفس عنصرك." : "لا توجد نجمة أخرى بنفس عنصرك.")) +
-          p("<b>تعطيها وتغذيها:</b> نجوم " + nums(out_) + ". علاقتك معها فيها عطاء منك، وتحتاج توازنًا حتى لا تتعب.") + p("<b>تحتاج فهمًا أكثر معها:</b> نجوم " + nums(ctl.reduce(function (z, e) { return z.concat(starsOfEl(e)); }, [])) + " لأن طبعها يختلف عن طبعك.");
+        return (kx(KW.harmony, r.principal) ? p(kx(KW.harmony, r.principal)) : "") + p("<b>تدعمك طبيعيًا:</b> نجوم " + nums(gen) + " (عنصرها يغذيك).") + p("<b>تتقاربان بسهولة:</b> " + (same_.length ? "نجوم " + nums(same_) + " من نفس عنصرك." : "لا توجد نجمة أخرى بنفس عنصرك.")) +
+          p("<b>تعطيها وتغذيها:</b> نجوم " + nums(out_) + ". علاقتك معها فيها عطاء منك، وتحتاج توازنًا حتى لا تتعب.") + p("<b>تحتاج فهمًا أكثر معها:</b> نجوم " + nums(ctl.reduce(function (z, e) { return z.concat(starsOfEl(e)); }, [])) + " لأن طبعها يختلف عن طبعك.") + (kx(KW.harmonyUse, r.principal) ? p(kx(KW.harmonyUse, r.principal)) : "");
       })()) +
       sec("سنتك الحالية", (function () {
         var ky = new Date(now.getTime()), y = ky.getFullYear(), A = astro;
         var cur = (function () { var t = A.SearchSunLongitude(315, new Date(Date.UTC(y, 0, 1)), 400); return now < t.date ? y - 1 : y; })();
         var b1 = K.yearBoard(cur, r.principal), b2 = K.yearBoard(cur + 1, r.principal);
         return p("سنة النجوم الحالية (<b>" + cur + "</b>، تبدأ من ليتشون في 4 فبراير تقريبًا): نجمة المركز فيها <b>" + b1.center + "</b>، ونجمتك في <b>" + DIRN[b1.palace] + "</b>. " + PAL[b1.palace]) +
-          p("السنة التالية (<b>" + (cur + 1) + "</b>): نجمة المركز <b>" + b2.center + "</b>، ونجمتك في <b>" + DIRN[b2.palace] + "</b>. " + PAL[b2.palace]);
+          (kx(KW.yearStar, b1.center) ? p("<b>طابع السنة:</b> " + kx(KW.yearStar, b1.center)) : "") +
+          (kx(KW.yearPalace, b1.palace) ? p("<b>موقعك منها:</b> " + kx(KW.yearPalace, b1.palace)) : "") +
+          p("السنة التالية (<b>" + (cur + 1) + "</b>): نجمة المركز <b>" + b2.center + "</b>، ونجمتك في <b>" + DIRN[b2.palace] + "</b>. " + PAL[b2.palace]) +
+          p("اقرأ سنتك كاتجاه لا كحكم: الموضع يقول أين يقع انتباهك، والنجمة تقول بأي طبع تتعامل مع ما يأتي. لا تنتظر أن يحدث شيء، بل اعرف أين تضع جهدك هذه السنة، وما الذي يحتاج منك أن تصبر عليه حتى تأتي دورته.");
       })()) +
       sec("كيف حُسبت؟", p("الحساب فعلي بموضع الشمس: سنة النجوم تبدأ عند ليتشون لا عند 1 يناير، وشهرها يتبع المصطلحات الشمسية الاثني عشر. نجمتك الأساسية تُحسب من مجموع أرقام سنة الميلاد (للرجل 11 ناقص المجموع، وللمرأة المجموع زائد 4) بالطريقة اليابانية التقليدية، ونجمة الشهر من لوح الشهر الذي مركزه نجمة تدور كل شهر.") +
         p("وُلدت ضمن سنة النجوم <b>" + r.kiYear + "</b>" + (r.hasTime ? "" : ". لم تُدخل وقت الميلاد، فاعتُبر يوم التحول من الشهر الجديد.") )) + '</div>';
@@ -129,5 +136,6 @@
       } catch (x) { err.textContent = x.message || "تعذر الحساب."; err.hidden = false; }
     });
   }
+  if (typeof window !== "undefined") window.AqKigakuUI = { render: render };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
