@@ -35,6 +35,7 @@
     '#sky-panel .trm-lead,#sky-panel .trm-tz,#sky-panel .swp-read{color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 15px/1.95 Cairo,sans-serif!important}',
     '#sky-panel .trm-lead{font-weight:700!important;margin:0 0 12px!important}',
     '#sky-panel .trm-tl p,#sky-panel .trm-full p,#sky-panel .swp-full p,#sky-panel .swp-full{color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 14.5px/1.95 Cairo,sans-serif!important}',
+    '#sky-panel .swp-ing-out{display:block!important;margin:0 0 14px!important;color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 14.5px/1.95 Cairo,sans-serif!important}',
     '#sky-panel .swp-ing{color:#14110f!important;-webkit-text-fill-color:#14110f!important;font:400 14.5px/1.95 Cairo,sans-serif!important}',
     '.aqm-sheet-foot{background:#fff!important;border-top:1px solid rgba(20,17,15,.07)!important}',
     '.aqm-sheet-foot .aqm-foot-next{background:#14110f!important;color:#fff!important;border-radius:14px!important}'
@@ -90,6 +91,21 @@
         panel.insertBefore(el, glass.nextSibling);
       });
     });
+    /* الجملة التفسيرية: لو الموقع رجّعها جوّه البنر نخفيها ونحط نسخة منها تحته */
+    var inGlass = glass.querySelector('.swp-ing');
+    var outCopy = panel.querySelector('.swp-ing.swp-ing-out');
+    if (inGlass) {
+      if (!outCopy) {
+        outCopy = inGlass.cloneNode(true);
+        outCopy.classList.add('swp-ing-out');
+        outCopy.removeAttribute('style');
+        panel.insertBefore(outCopy, glass.nextSibling);
+      }
+      if (outCopy.innerHTML !== inGlass.innerHTML) outCopy.innerHTML = inGlass.innerHTML;
+      inGlass.style.setProperty('display', 'none', 'important');
+    } else if (outCopy) {
+      outCopy.parentNode.removeChild(outCopy);
+    }
     [].forEach.call(panel.children, function (c) {
       if (c === glass) return;
       if (c.classList && (c.classList.contains('swp-fold') || c.classList.contains('trm'))) {
