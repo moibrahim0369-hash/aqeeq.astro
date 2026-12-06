@@ -26,6 +26,9 @@
     '#sky-panel .swp-pill{flex:1 1 0!important;min-width:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:32px!important;padding:0 10px!important;box-sizing:border-box!important}',
     '#sky-panel .aqr-block .swp-deg{padding:12px 14px!important;border-radius:14px!important}',
     '#sky-panel .aqr-block .swp-ing{padding:12px 14px!important;border-radius:14px!important;border:1px solid rgba(210,174,108,.55)!important;background:#fff!important}',
+    '#sky-panel .swp-deg p{display:flex!important;flex-direction:column!important;gap:5px!important;text-align:right!important}',
+    '#sky-panel .swp-deg p .swp-rem{font:700 14.5px/1.6 Cairo,sans-serif!important;color:#3A0C1A!important;-webkit-text-fill-color:#3A0C1A!important}',
+    '#sky-panel .swp-deg p .swp-nrg{font:600 14.5px/1.75 Cairo,sans-serif!important;color:#2A1A14!important;-webkit-text-fill-color:#2A1A14!important}',
     '#sky-panel .trm-ring{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px 14px!important;border-radius:14px!important}',
     '#sky-panel .trm-ring-t{width:100%!important}',
     '#sky-panel .trm-ring .swp-pdeg{background:transparent!important;border:0!important;margin:0!important;padding:0!important}',
@@ -173,6 +176,24 @@
   }
 
   function arDigits(v) { return String(v).replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); }); }
+  var remText = '';
+  function caption() {
+    var p = document.getElementById('sky-panel'); if (!p) return;
+    var card = p.querySelector('.trm-ring-t');
+    if (card && !remText) {
+      var b = card.querySelector('b'), sm = card.querySelector('small');
+      var head = b ? String(b.textContent).trim() : '';
+      var tail = sm ? String(sm.textContent).split('\u00b7')[0].trim() : '';
+      remText = (head + ' ' + tail).replace(/\s+/g, ' ').trim();
+    }
+    var cap = p.querySelector('.swp-deg p');
+    if (!cap || cap.getAttribute('data-split') === '1' || !remText) return;
+    var leadEl = cap.querySelector('b');
+    var lead = leadEl ? String(leadEl.textContent).trim() : '';
+    var rest = String(cap.textContent).replace(lead, '').replace(/^[\s\u00b7]+/, '').trim();
+    cap.innerHTML = '<b>' + lead + '</b><span class="swp-rem">' + remText + '</span><span class="swp-nrg">' + rest + '</span>';
+    cap.setAttribute('data-split', '1');
+  }
   function progress() {
     var p = document.getElementById('sky-panel'); if (!p) return;
     var rings = p.querySelectorAll('.trm-ring');
@@ -193,10 +214,11 @@
       bar.innerHTML = '<div class="swp-track"><span class="swp-dot" style="--p:' + pct + '%"></span></div><div class="swp-scale"><span>\u0627\u0644\u0628\u062f\u0627\u064a\u0629</span><span>\u0627\u0644\u0622\u0646</span><span>\u0627\u0644\u0627\u0646\u062a\u0642\u0627\u0644</span></div>';
       var t = r.querySelector('.trm-ring-t');
       if (t && t.nextSibling) r.insertBefore(bar, t.nextSibling); else r.appendChild(bar);
+      var tt = r.querySelector('.trm-ring-t'); if (tt && tt.parentNode) tt.parentNode.removeChild(tt);
       r.setAttribute('data-pbar', '1');
     }
   }
-  function build() { group(); swatches(); harden(); progress(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
+  function build() { group(); swatches(); harden(); caption(); progress(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
 
   function boot() {
     inject(); build();
