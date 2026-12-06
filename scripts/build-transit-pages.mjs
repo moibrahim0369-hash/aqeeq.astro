@@ -82,7 +82,7 @@ function page(t, all) {
 <header class="t"><a href="../../"><img src="../../assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="../../#signs">افتح التطبيق</a></header>
 <main>
 <h1>${esc(title)}</h1>
-<p class="lead">${esc(THEME[t.planet] || '')} — ${esc(sAr)}. التفاصيل أولًا، ثم ما يعنيه هذا العبور لك.</p>
+<p class="lead">${esc(THEME[t.planet] || '')} في ${esc(sAr)}. التفاصيل أولًا، ثم ما يعنيه هذا العبور لك.</p>
 
 <section id="details">
 <h2>تفاصيل العبور</h2>
