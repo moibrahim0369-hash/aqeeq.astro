@@ -89,7 +89,6 @@
   }
 
   var WRAP_SEL = [
-    '#sky-panel .swp-ing',
     '#sky-panel .swp-read',
     '#sky-panel .swp-fold p',
     '#sky-panel .swp-psy p',
@@ -112,7 +111,7 @@
     'background:transparent!important;vertical-align:-.4em!important;line-height:1!important}',
     '.aq-wheel-svg text.aq-wheel-sign,.aq-wheel-svg text.aq-wheel-planet-glyph{fill:none!important;paint-order:stroke}',
     '.aq-wheel-svg rect.aqg-sq{fill:none}',
-    '#sky-panel .swp-med{border:0!important;background:transparent!important;box-shadow:none!important;width:auto!important;height:auto!important;min-width:0!important}'
+    '#sky-panel .swp-med{border-color:transparent!important;background:transparent!important;box-shadow:none!important}'
   ].join('');
 
   function colorOf(e) {
