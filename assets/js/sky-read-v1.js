@@ -76,7 +76,8 @@
     ['الفضي', '#B9B9B9'], ['فضي', '#B9B9B9']
   ];
 
-  var FLAG_D = /[?&]aqrd=1/.test(location.search);
+  /* الشيت الواحد الكامل بقى الشكل الافتراضي؛ ?aqrd=0 يرجّع الشكل القديم. */
+  var FLAG_D = !/[?&]aqrd=0/.test(location.search);
   function inject() {
     var st = document.getElementById('aq-skyread');
     if (!st) { st = document.createElement('style'); st.id = 'aq-skyread'; document.head.appendChild(st); }
