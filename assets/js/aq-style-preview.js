@@ -129,65 +129,57 @@
     }
   }
 
-  function styleWheel() {
-    var svgs = document.querySelectorAll('svg.aq-wheel-svg');
-    for (var s = 0; s < svgs.length; s++) {
-      var svg = svgs[s];
-      /* الأبراج: خط رفيع + مربع مدور حوالين الرمز */
-      var signs = svg.querySelectorAll('text.aq-wheel-sign');
-      for (var i = 0; i < signs.length; i++) {
-        var t = signs[i];
-        if (t.getAttribute('data-aqg') === '1') continue;
-        var fill = getComputedStyle(t).fill || '#7a1f2b';
-        t.setAttribute('stroke', fill);
-        t.setAttribute('stroke-width', '0.5');
-        t.setAttribute('data-aqg', '1');
-        var bb;
-        try { bb = t.getBBox(); } catch (e) { bb = null; }
-        if (bb && bb.width > 2) {
-          var pad = 3.2;
-          var r = document.createElementNS(NS, 'rect');
-          r.setAttribute('class', 'aqg-sq');
-          r.setAttribute('x', (bb.x - pad).toFixed(1));
-          r.setAttribute('y', (bb.y - pad).toFixed(1));
-          r.setAttribute('width', (bb.width + pad * 2).toFixed(1));
-          r.setAttribute('height', (bb.height + pad * 2).toFixed(1));
-          r.setAttribute('rx', '4');
-          r.setAttribute('stroke', fill);
-          r.setAttribute('stroke-width', '0.9');
-          t.parentNode.insertBefore(r, t);
+  var GLYPH_RE = /^[\u2600-\u27BF\u2648-\u2653\u2297]\uFE0E?$/;
+
+  function styleWheelSvg(svg) {
+    if (!svg || svg.getAttribute('data-aqg') === '1') return;
+    var texts = svg.querySelectorAll('text');
+    var circles = svg.querySelectorAll('circle');
+    for (var i = 0; i < texts.length; i++) {
+      var t = texts[i];
+      var txt = (t.textContent || '').trim();
+      if (!GLYPH_RE.test(txt)) continue;
+      if (t.getAttribute('data-aqg') === '1') continue;
+      var col = getComputedStyle(t).fill || '#8a5a22';
+      var bb;
+      try { bb = t.getBBox(); } catch (e) { bb = null; }
+      if (!bb || !bb.width) { t.setAttribute('data-aqg', '1'); continue; }
+      var cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+      /* الدايرة الصغيرة حوالين الكوكب تتشال، والمربع المدور ياخد مكانها */
+      for (var c = 0; c < circles.length; c++) {
+        var cc = circles[c];
+        var r = parseFloat(cc.getAttribute('r')) || 0;
+        var ccx = parseFloat(cc.getAttribute('cx')) || 0;
+        var ccy = parseFloat(cc.getAttribute('cy')) || 0;
+        if (r > 0 && r <= 9 && Math.abs(ccx - cx) < 3.5 && Math.abs(ccy - cy) < 3.5) {
+          cc.setAttribute('data-aqg-hide', '1');
+          cc.style.display = 'none';
         }
       }
-      /* الكواكب: الدايرة تبقى مربع مدور والرمز خط رفيع */
-      var gs = svg.querySelectorAll('g.aq-wheel-planet');
-      for (var j = 0; j < gs.length; j++) {
-        var g = gs[j];
-        if (g.getAttribute('data-aqg') === '1') continue;
-        var gt = g.querySelector('text.aq-wheel-planet-glyph');
-        var dot = g.querySelector('circle.aq-wheel-planet-dot');
-        if (!gt) { g.setAttribute('data-aqg', '1'); continue; }
-        var col = getComputedStyle(gt).fill || '#7a1f2b';
-        gt.setAttribute('stroke', col);
-        gt.setAttribute('stroke-width', '0.5');
-        if (dot) {
-          var cx = parseFloat(dot.getAttribute('cx')) || 0;
-          var cy = parseFloat(dot.getAttribute('cy')) || 0;
-          var rr = parseFloat(dot.getAttribute('r')) || 12;
-          var sq = document.createElementNS(NS, 'rect');
-          sq.setAttribute('class', 'aqg-sq');
-          sq.setAttribute('x', (cx - rr).toFixed(1));
-          sq.setAttribute('y', (cy - rr).toFixed(1));
-          sq.setAttribute('width', (rr * 2).toFixed(1));
-          sq.setAttribute('height', (rr * 2).toFixed(1));
-          sq.setAttribute('rx', '5');
-          sq.setAttribute('stroke', col);
-          sq.setAttribute('stroke-width', '1');
-          dot.style.display = 'none';
-          g.insertBefore(sq, dot.nextSibling);
-        }
-        g.setAttribute('data-aqg', '1');
-      }
+      var pad = Math.max(2.4, bb.height * 0.22);
+      var rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('class', 'aqg-sq');
+      rect.setAttribute('x', (bb.x - pad).toFixed(1));
+      rect.setAttribute('y', (bb.y - pad).toFixed(1));
+      rect.setAttribute('width', (bb.width + pad * 2).toFixed(1));
+      rect.setAttribute('height', (bb.height + pad * 2).toFixed(1));
+      rect.setAttribute('rx', (Math.min(bb.width, bb.height) * 0.28).toFixed(1));
+      rect.setAttribute('fill', 'none');
+      rect.setAttribute('stroke', col);
+      rect.setAttribute('stroke-width', (bb.height > 18 ? 0.9 : 0.7).toFixed(2));
+      t.parentNode.insertBefore(rect, t);
+      t.setAttribute('fill', 'none');
+      t.setAttribute('stroke', col);
+      t.setAttribute('stroke-width', (bb.height > 18 ? 0.5 : 0.42).toFixed(2));
+      t.setAttribute('paint-order', 'stroke');
+      t.setAttribute('data-aqg', '1');
     }
+    svg.setAttribute('data-aqg', '1');
+  }
+
+  function styleWheel() {
+    var svgs = document.querySelectorAll('svg');
+    for (var s = 0; s < svgs.length; s++) styleWheelSvg(svgs[s]);
   }
 
   /* ---------- التشغيل ---------- */
