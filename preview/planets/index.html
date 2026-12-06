@@ -12,26 +12,21 @@
 </style>
 </head>
 <body>
-<div class="pv-bar"><span>معاينة اللمعة</span><button id="go">شغّل اللمعة</button></div>
+<div class="pv-bar"><span>معاينة الظل (قبل/بعد)</span><button id="go">تبديل</button></div>
 <iframe id="f" src="/?pv=1#sky" title="preview"></iframe>
 <script>
 (function(){
   var CSS = `
-  /* لمعة خفيفة على كارت الكوكب */
-  #sky .swg .swg-c{overflow:hidden;position:relative;isolation:isolate}
-  #sky .swg .swg-c::after{
-    content:"";position:absolute;top:-60%;bottom:-60%;width:45%;inset-inline-start:-60%;
-    background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 45%,rgba(255,246,222,.85) 55%,rgba(255,255,255,0) 100%);
-    transform:skewX(-18deg);pointer-events:none;opacity:0;z-index:2;
+  /* رفع كروت الكواكب عن الخلفية: ظل ناعم فقط، بدون أي تغيير في الألوان */
+  #sky .swg .swg-c{
+    box-shadow:0 1px 0 rgba(255,255,255,.95) inset,
+               0 2px 4px rgba(106,32,56,.10),
+               0 10px 22px rgba(106,32,56,.16),
+               0 18px 34px rgba(106,32,56,.07)!important;
+    border-color:rgba(201,168,106,.6)!important;
+    transform:translateY(-2px);
   }
-  #sky .swg .swg-c.pv-sweep::after{animation:pvSweep 900ms cubic-bezier(.4,0,.2,1) 1}
-  #sky .swg .swg-c:active::after{animation:pvSweep 700ms cubic-bezier(.4,0,.2,1) 1}
-  @keyframes pvSweep{
-    0%{inset-inline-start:-60%;opacity:0}
-    12%{opacity:1}
-    100%{inset-inline-start:120%;opacity:0}
-  }
-  @media (prefers-reduced-motion: reduce){#sky .swg .swg-c::after{display:none}}
+  #sky .swg .swg-c:active{transform:translateY(0)}
   `;
   var f = document.getElementById('f');
   function inject(){
@@ -45,8 +40,8 @@
   }
   f.addEventListener('load', function(){ setTimeout(inject, 800); setTimeout(inject, 2500); });
   document.getElementById('go').addEventListener('click', function(){
-    var d=f.contentDocument; if(!d) return; var cards=d.querySelectorAll('#sky .swg .swg-c');
-    cards.forEach(function(c,i){ setTimeout(function(){ c.classList.remove('pv-sweep'); void c.offsetWidth; c.classList.add('pv-sweep'); }, i*120); });
+    var d=f.contentDocument; if(!d) return; var st=d.getElementById('pv-shimmer');
+    if(st) st.remove(); else inject();
   });
 })();
 </script>
