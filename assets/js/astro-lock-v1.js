@@ -177,6 +177,7 @@
     var body = { paths: paths };
     if (first.birth) body.birth = first.birth;
     if (REVIEW_OPEN || (window.AqSession && window.AqSession.isAdmin)) body.review = true;
+    document.addEventListener('aq:admin', function () { body.review = true; });
     window.__aqLockStats.reqs++;
     req(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
       .then(function (r) {
@@ -233,7 +234,7 @@
   function fullFor(path, ses, birth) {
     var h = { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + ses.access_token };
     if (COMPAT.test(path)) {
-      return req(FN_COMPAT, { method: 'POST', headers: h, body: JSON.stringify({ path: path, review: REVIEW_OPEN }) })
+      return req(FN_COMPAT, { method: 'POST', headers: h, body: JSON.stringify({ path: path, review: (REVIEW_OPEN || !!(window.AqSession && window.AqSession.isAdmin)) }) })
         .then(function (r) {
           if (!r.ok) return r.json().catch(function () { return {}; }).then(function (e) { return fail(r.status, e && e.error); });
           return r.json();
