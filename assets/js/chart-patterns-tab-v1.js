@@ -12,7 +12,8 @@
   function recolor() {
     if (document.getElementById('aq-cpt-css')) return;
     var st = document.createElement('style'); st.id = 'aq-cpt-css';
-    st.textContent = '#result .nd-row{background:#FFFDFA!important}';
+    /* الكريمي جاي من تدرّج على الصف نفسه (linear-gradient #FFFDF7→#FAF1DC) — نلغي التدرّج ونحط أبيض فاتح */
+    st.textContent = '#result .nd-list .nd-row,#result .nd-row{background:#FFFDFA!important;background-image:none!important}';
     document.head.appendChild(st);
   }
 
