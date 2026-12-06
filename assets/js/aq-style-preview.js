@@ -19,37 +19,52 @@
     '#sky-panel .aqw-p b,#sky-panel .aqw-p strong{font-size:inherit!important}'
   ].join('');
 
-  function tokens(p) {
+  function tokenize(root) {
     var out = [], cur = null;
-    function flush() { if (cur && cur.length) { out.push(cur); } cur = null; }
-    function addText(txt) {
-      var parts = String(txt).split(/(\s+)/);
-      for (var i = 0; i < parts.length; i++) {
-        var s = parts[i];
-        if (!s) continue;
-        if (/^\s+$/.test(s)) { flush(); continue; }
-        if (!cur) cur = [];
-        cur.push(document.createTextNode(s));
+    function flush() { if (cur && cur.length) out.push(cur); cur = null; }
+    function ensure() { if (!cur) cur = []; return cur; }
+    function wordNode(text, sh) {
+      if (sh) { var c = sh.cloneNode(false); c.appendChild(document.createTextNode(text)); return c; }
+      return document.createTextNode(text);
+    }
+    function atom(n, sh) {
+      if (sh) { var c = sh.cloneNode(false); c.appendChild(n.cloneNode(true)); return c; }
+      return n.cloneNode(true);
+    }
+    function walk(node, sh) {
+      for (var i = 0; i < node.childNodes.length; i++) {
+        var n = node.childNodes[i];
+        if (n.nodeType === 3) {
+          var parts = String(n.nodeValue).split(/\s+/);
+          for (var j = 0; j < parts.length; j++) {
+            var w = parts[j];
+            if (!w) continue;
+            if (w === '\u00b7' || w === '|' || w === '-') { flush(); continue; }
+            ensure().push(wordNode(w, sh));
+            flush();
+          }
+        } else if (n.nodeType === 1) {
+          if (n.tagName === 'BR') { flush(); continue; }
+          var cls = n.getAttribute('class') || '';
+          var txt = (n.textContent || '').trim();
+          if (!txt) continue;
+          if (/\b(sg|aqr-c|swp-ing-ic|aqw-l)\b/.test(cls)) { ensure().push(atom(n, sh)); continue; }
+          var words = txt.split(/\s+/).length;
+          if (n.children.length || words > 1) walk(n, sh || n.cloneNode(false));
+          else ensure().push(atom(n, sh));
+        }
       }
     }
-    for (var i = 0; i < p.childNodes.length; i++) {
-      var n = p.childNodes[i];
-      if (n.nodeType === 3) { addText(n.nodeValue); continue; }
-      if (n.nodeType !== 1) continue;
-      if (n.tagName === 'BR') { flush(); continue; }
-      if (!cur) cur = [];
-      cur.push(n.cloneNode(true));
-    }
+    walk(root, null);
     flush();
     return out;
   }
 
   function wrapOne(p) {
     if (!p || p.getAttribute('data-aqw') === '1') return;
-    if (p.querySelector && p.querySelector('.aqw-l')) { p.setAttribute('data-aqw', '1'); return; }
     var txt = (p.textContent || '').replace(/\s+/g, ' ').trim();
     if (txt.length < 24) return;
-    var tk = tokens(p);
+    var tk = tokenize(p);
     if (tk.length < 6) { p.setAttribute('data-aqw', '1'); return; }
     var lines = [], i = 0;
     while (i < tk.length) {
@@ -97,7 +112,8 @@
     'color:transparent!important;-webkit-text-stroke:.62px var(--aqg-c,currentColor)!important;',
     'background:transparent!important;vertical-align:-.4em!important;line-height:1!important}',
     '.aq-wheel-svg text.aq-wheel-sign,.aq-wheel-svg text.aq-wheel-planet-glyph{fill:none!important;paint-order:stroke}',
-    '.aq-wheel-svg rect.aqg-sq{fill:none}'
+    '.aq-wheel-svg rect.aqg-sq{fill:none}',
+    '#sky-panel .swp-med{border:0!important;background:transparent!important;box-shadow:none!important;width:auto!important;height:auto!important;min-width:0!important}'
   ].join('');
 
   function colorOf(e) {
