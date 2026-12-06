@@ -91,7 +91,7 @@ ${detailParas}
 </section>
 
 <section id="effect">
-<h2>تأثيره على برج ${esc(sAr)}</h2>
+<h2>التأثير العام على برج ${esc(sAr)}</h2>
 ${effectParas}
 </section>
 
