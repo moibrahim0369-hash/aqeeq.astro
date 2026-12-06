@@ -29,6 +29,12 @@
     '#sky-panel .swp-deg p{display:flex!important;flex-direction:column!important;gap:5px!important;text-align:right!important}',
     '#sky-panel .swp-deg p .swp-rem{font:700 14.5px/1.6 Cairo,sans-serif!important;color:#3A0C1A!important;-webkit-text-fill-color:#3A0C1A!important}',
     '#sky-panel .swp-deg p .swp-nrg{font:600 14.5px/1.75 Cairo,sans-serif!important;color:#2A1A14!important;-webkit-text-fill-color:#2A1A14!important}',
+    '#sky-panel .aqrd{position:fixed!important;inset:0!important;background:#FBF6EA!important;z-index:2147482000!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}',
+    '#sky-panel .aqrd[hidden]{display:none!important}',
+    '#sky-panel .aqrd-h{position:sticky!important;top:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;background:#6A2038!important;color:#fff!important;padding:14px 16px!important;font:700 16px/1.4 Cairo,sans-serif!important;z-index:2!important}',
+    '#sky-panel .aqrd-x{background:#fff!important;color:#6A2038!important;border:0!important;border-radius:999px!important;padding:8px 16px!important;font:700 13.5px/1 Cairo,sans-serif!important}',
+    '#sky-panel .aqrd-b{padding:14px 14px 40px!important;display:flex!important;flex-direction:column!important;gap:12px!important}',
+    '#sky-panel .aqrd-open{display:block!important;width:100%!important;margin:16px 0 6px!important;padding:15px 16px!important;border:0!important;border-radius:14px!important;background:#6A2038!important;color:#fff!important;font:700 16px/1.3 Cairo,sans-serif!important}',
     '#sky-panel .trm-ring{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px 14px!important;border-radius:14px!important}',
     '#sky-panel .trm-ring-t{width:100%!important}',
     '#sky-panel .trm-ring .swp-pdeg{background:transparent!important;border:0!important;margin:0!important;padding:0!important}',
@@ -77,10 +83,10 @@
     if (!hero || !deg) return;
     var block = p.querySelector('.aqr-block');
     if (!block) { block = document.createElement('div'); block.className = 'aqr-block'; p.insertBefore(block, hero); }
-    if (block.previousElementSibling !== null) p.insertBefore(block, p.firstElementChild);
+    if (p.firstElementChild !== block) p.insertBefore(block, p.firstElementChild);
     if (hero.parentNode !== block) block.appendChild(hero);
-    if (deg.parentNode !== block) block.appendChild(deg);
-    if (ing && ing.parentNode !== block) block.appendChild(ing);
+    if (deg && !deg.closest('.aqrd') && deg.parentNode !== block) block.appendChild(deg);
+    if (ing && !ing.closest('.aqrd') && ing.parentNode !== block) block.appendChild(ing);
     if (ing) {
       var src = ing.classList.contains('swp-ing') ? ing : ing.querySelector('.swp-ing');
       if (src) src.style.setProperty('display', 'block', 'important');
@@ -218,7 +224,43 @@
       r.setAttribute('data-pbar', '1');
     }
   }
-  function build() { group(); swatches(); harden(); caption(); progress(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
+  function buildRest(page, p) {
+    var rest = page.querySelector('.aqrd-rest'); if (!rest) return;
+    rest.innerHTML = '';
+    var kids = [].slice.call(p.children);
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      if (k === page || k.classList.contains('aqrd') || k.classList.contains('aqrd-open')) continue;
+      if (k.classList.contains('swp-hero')) continue;
+      rest.appendChild(k.cloneNode(true));
+    }
+  }
+  function details() {
+    var p = document.getElementById('sky-panel'); if (!p) return;
+    var page = p.querySelector('.aqrd');
+    if (!page) {
+      page = document.createElement('div');
+      page.className = 'aqrd'; page.setAttribute('hidden', '');
+      page.innerHTML = '<div class="aqrd-h"><b>تفاصيل اليوم</b><button type="button" class="aqrd-x">إغلاق</button></div><div class="aqrd-b"><div class="aqrd-top"></div><div class="aqrd-rest"></div></div>';
+      p.appendChild(page);
+      page.querySelector('.aqrd-x').addEventListener('click', function () { page.setAttribute('hidden', ''); });
+    }
+    var top = page.querySelector('.aqrd-top');
+    var sels = ['.swp-deg', '.swp-ingwrap', '.swp-ing', '.trm-ring'];
+    for (var si = 0; si < sels.length; si++) {
+      var ns = p.querySelectorAll(sels[si]);
+      for (var ni = 0; ni < ns.length; ni++) { if (!ns[ni].closest('.aqrd')) top.appendChild(ns[ni]); }
+    }
+    var btn = p.querySelector('.aqrd-open');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'aqrd-open'; btn.textContent = 'عرض التفاصيل';
+      p.appendChild(btn);
+      btn.addEventListener('click', function () { buildRest(page, p); page.removeAttribute('hidden'); page.scrollTop = 0; });
+    }
+    if (!page.hasAttribute('hidden')) buildRest(page, p);
+  }
+  function build() { group(); swatches(); harden(); caption(); progress(); details(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
 
   function boot() {
     inject(); build();
