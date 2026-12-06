@@ -97,7 +97,7 @@
 })();
 ;
 /* assets/js/inline/page-14.js */
-window.AQ_REVIEW_OPEN=true;document.documentElement.classList.add("aq-review-open");
+window.AQ_REVIEW_OPEN=false;document.documentElement.classList.add("aq-review-open");
 ;
 /* assets/js/extended-astro-charts.js */
 (() => {
