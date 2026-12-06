@@ -235,10 +235,9 @@
     [].forEach.call(pk.querySelectorAll('.sky-sg'), function (b, i) { b.classList.toggle('is-on', i === sg); b.setAttribute('aria-pressed', i === sg); });
     var top = host.querySelector('.swm-top'), body = host.querySelector('.swm-body');
     if (sg === null) { top.innerHTML = ''; body.innerHTML = '<p class="swt-empty">اختر برجك لنعرض لك تقرير اليوم: أين يقف كل كوكب في حياتك.</p>'; sigs.mine = ''; return; }
-    var nx = (sg + 1) % 12;
     top.innerHTML = '<div class="swm-ban"><div class="swm-ban-r"><span class="swm-ban-g"><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[sg].g) + '</span></span><div><small>تأثير سماء هذه اللحظة على</small><b>برج ' + A.SIGNS[sg].n + '</b></div>' +
       '<button type="button" class="swm-chg" data-chg aria-expanded="' + mineOpen + '">' + (mineOpen ? 'إخفاء' : 'تغيير البرج') + '</button></div>' +
-      '<button type="button" class="swm-nx" data-nxs><span>البرج التالي: <b>' + A.SIGNS[nx].n + '</b></span><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[nx].g) + '</span></button></div>';
+      '</div>';
     if (sigs.mine === key) return; sigs.mine = key;
     body.innerHTML = '<div class="swg">' + st.items.map(function (bd) {
       var d = mineData(st, bd.k);
