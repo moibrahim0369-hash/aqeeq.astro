@@ -443,7 +443,18 @@
   function queueUp() { if (upQ) return; upQ = requestAnimationFrame(function () { upQ = 0; upgradeGlyphs(); }); }
   if ('MutationObserver' in window) { var skyEl = document.getElementById('sky'); if (skyEl) new MutationObserver(queueUp).observe(skyEl, { childList: true, subtree: true }); new MutationObserver(queueUp).observe(document.body, { childList: true }); queueUp(); }
 
-  function init() { try { setInputs(nowLocal(CITIES[0])); render(); toWorld(); upgradeGlyphs(); } catch (e) { errEl.textContent = 'تعذر حساب الخريطة حالياً.'; errEl.hidden = false; } }
+  var initTries = 0;
+  function init() {
+    try {
+      setInputs(nowLocal(CITIES[0])); render(); toWorld(); upgradeGlyphs();
+      initTries = 0; if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    } catch (e) {
+      /* أول نداء ممكن يسبق تجهيز الصفحة: نعيد المحاولة قبل ما نعرض رسالة للمستخدم، ونحتفظ بالخطأ الحقيقي */
+      if (errEl) errEl.dataset.err = String((e && e.message) || e) + ' @' + (initTries + 1);
+      if (initTries < 3) { initTries++; setTimeout(init, 400 * initTries); return; }
+      errEl.textContent = 'تعذر حساب الخريطة حاليًا.'; errEl.hidden = false;
+    }
+  }
   window.addEventListener('load', init);
   if (document.readyState === 'complete') init();
   setInterval(function () { if (live && !document.hidden) { setInputs(nowLocal(CITIES[+citySel.value])); render(); } }, 60000);
