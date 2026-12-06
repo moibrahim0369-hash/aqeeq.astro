@@ -80,11 +80,25 @@
   (function wait() { var n = 0, t = setInterval(function () { if (patch() || ++n > 240) clearInterval(t); }, 500); window.addEventListener('aq:sky-texts', function () { patch(); }); document.addEventListener('aq:live-full', function () { O = null; }); })();
 
   /* صفحة السماء: بعد اختيار البرج يظهر توقع يومه أعلى شبكة الكواكب (الصفحة داخل حزمة مقفولة، فنُدخله من هنا) */
+  /* توقع يومك: الورقة الكاملة تُفتح من زر «عرض التفاصيل» وتُغلق من زر «إغلاق» في آخرها */
+  function openDayPanel(c, esc) {
+    var old = document.getElementById('swm-day-panel'); if (old) old.remove();
+    var p = document.createElement('div'); p.id = 'swm-day-panel'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', 'توقع يومك');
+    p.innerHTML = '<div class="sdp-in"><h3>توقع يومك</h3>' + (c.lead ? '<p class="swm-day-lead">' + esc(c.lead) + '</p>' : '') + c.paras.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (c.q ? '<div class="swm-day-q"><b>سؤال اليوم</b><p>' + esc(c.q) + '</p></div>' : '') + '<button type="button" class="sdp-close">إغلاق</button></div>';
+    var close = function () { p.remove(); document.documentElement.classList.remove('sdp-open'); document.removeEventListener('keydown', onKey); };
+    var onKey = function (e) { if (e.key === 'Escape') close(); };
+    p.querySelector('.sdp-close').addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('sdp-open');
+    document.body.appendChild(p); p.scrollTop = 0;
+  }
   function skyCard(i) {
     var c = compose(i); if (!c) return null;
     var esc = function (t) { return String(t).replace(/[&<>]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]; }); };
     var d = document.createElement('section'); d.className = 'swm-day';
-    d.innerHTML = '<h5>توقع يومك</h5>' + (c.lead ? '<p class="swm-day-lead">' + esc(c.lead) + '</p>' : '') + c.paras.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (c.q ? '<div class="swm-day-q"><b>سؤال اليوم</b><p>' + esc(c.q) + '</p></div>' : '');
+    var short = (c.lead ? '<p class="swm-day-lead">' + esc(c.lead) + '</p>' : '') + c.paras.slice(0, 1).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+    d.innerHTML = '<h5>توقع يومك</h5>' + short + '<button type="button" class="swm-day-more">عرض التفاصيل</button>';
+    d.querySelector('.swm-day-more').addEventListener('click', function () { openDayPanel(c, esc); });
     d.setAttribute('data-sg', i); return d;
   }
   function skyFill() {
