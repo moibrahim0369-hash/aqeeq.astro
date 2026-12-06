@@ -62,10 +62,10 @@
     if (!root || root.hidden) return;
     if (root.getAttribute('data-cpt') === '1') { dropDump(); return; }
     if (!window.AqYouLib || !window.AqYouLib.loadPatterns) return;
-    window.AqYouLib.loadPatterns().then(function (ok) {
-      if (!ok) return;
-      build(root);
-    });
+    /* loadPatterns بترجع false لو التحميل جاري؛ بنحاول build في كل دورة برضه،
+       وbuild بيرجع false لو patternsHtml لسه فاضية فبنعيد في الدورة اللي بعدها */
+    try { window.AqYouLib.loadPatterns(); } catch (e) {}
+    build(root);
   }
 
   var n = 0, iv = setInterval(function () { scan(); if (++n > 80) clearInterval(iv); }, 900);
