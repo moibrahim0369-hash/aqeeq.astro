@@ -13,9 +13,10 @@
     /* لازم نطابق قوة المحدِّد الأصلي: html.ndr-on body #result .nd-list .nd-row */
     st.textContent = 'html.ndr-on body #result .nd-list .nd-row,html body #result .nd-list .nd-row,#result .nd-row{background:linear-gradient(180deg,#FFFFFF 0%,#FFFEFC 55%,#FFFCF7 100%)!important;background-image:linear-gradient(180deg,#FFFFFF 0%,#FFFEFC 55%,#FFFCF7 100%)!important}' +
       /* رقم البيت وعنوانه بدرجة وسط (#8A3350) — مش باهت ومش غامق */
-      ';html.ndr-on body #result .nd-list .nd-row .nd-rg,html.ndr-on body #result .nd-list .nd-row b{color:#8A3350!important}' +
-      /* دايرة الرقم: خلفية بيضاء، الرقم عنابي، الحلقة الذهبية زي ما هي */
-      ';html.ndr-on body #result .nd-list .nd-row .nd-rg{background:#FFFFFF!important;background-image:none!important;color:#8A3350!important;border-color:#C8A15A!important}';
+      /* رقم البيت وعنوانه بدرجة وسط (#8A3350) — مش باهت ومش غامق (بدون html.ndr-on لأن الكلاس مش دايمًا موجود) */
+      ';html.ndr-on body #result .nd-list .nd-row b,html body #result .nd-list .nd-row b,#result .nd-list .nd-row b{color:#8A3350!important}' +
+      /* دايرة رقم البيت: خلفية بيضاء، الرقم عنابي، الحلقة الذهبية زي ما هي */
+      ';html.ndr-on body #result .nd-list .nd-row .nd-rg.nd-hnum,html body #result .nd-list .nd-row .nd-rg.nd-hnum,#result .nd-list .nd-row .nd-rg.nd-hnum{background:#FFFFFF!important;background-image:none!important;color:#8A3350!important;border-color:#C8A15A!important}';
     document.head.appendChild(st);
   }
 
