@@ -1,6 +1,6 @@
 /* كروت الكواكب: رفع عن الخلفية بظل ناعم + سهم واضح إن الكارت بيتداس.
    نفس اللغة البصرية بتاعة شيفرون صفوف الزوايا (#sky .ax-chev). الألوان كما هي. */
-html body .swg .swg-c{
+html body :is(#sky,#today,#for-you) .swg .swg-c{
   position:relative!important;
   transform:translateY(-2px);
   box-shadow:0 1px 0 rgba(255,255,255,.95) inset,
@@ -10,15 +10,15 @@ html body .swg .swg-c{
   border-color:rgba(201,168,106,.62)!important;
   padding-inline-end:34px!important;
 }
-html body .swg .swg-c:active{transform:translateY(0)}
-html body .swg .swg-c::after{
+html body :is(#sky,#today,#for-you) .swg .swg-c:active{transform:translateY(0)}
+html body :is(#sky,#today,#for-you) .swg .swg-c::after{
   content:"";position:absolute;inset-inline-end:9px;top:50%;
   width:24px;height:24px;margin-top:-12px;border-radius:50%;
   background:#FFF8E8;border:1px solid #C9A85C;
   box-shadow:0 1px 2px rgba(106,32,56,.12);
   pointer-events:none;
 }
-html body .swg .swg-c::before{
+html body :is(#sky,#today,#for-you) .swg .swg-c::before{
   content:"";position:absolute;inset-inline-end:18px;top:50%;
   width:7px;height:7px;margin-top:-4px;
   border-inline-start:1.8px solid #8A5A2B;border-bottom:1.8px solid #8A5A2B;
