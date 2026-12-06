@@ -8,6 +8,24 @@
   if (window.__aqCpt) return;
   window.__aqCpt = true;
 
+  /* كروت الأكورديونات: أبيض فاتح بدل الكريمي — الخلفية بس، نفس العمق والشادو والحدود */
+  function recolor() {
+    if (document.getElementById('aq-cpt-css')) return;
+    var st = document.createElement('style'); st.id = 'aq-cpt-css';
+    st.textContent = '#result .nd-row{background:#FFFDFA!important}';
+    document.head.appendChild(st);
+  }
+
+  /* قسم «ما هي الخريطة الفلكية؟» يتشال من صفحة الخريطة */
+  function dropSeoBlock() {
+    [].forEach.call(document.querySelectorAll('#chart h2, #chart h3, #chart h4, #chart h5'), function (h) {
+      if (!/ما هي الخريطة الفلكية/.test(h.textContent || '')) return;
+      var box = h.closest('section') || h.parentNode;
+      if (box && box.parentNode && box.id !== 'chart') box.parentNode.removeChild(box);
+      else if (h.parentNode) h.parentNode.removeChild(h);
+    });
+  }
+
   function dropDump() {
     [].forEach.call(document.querySelectorAll('.axt-pat'), function (b) {
       if (b && b.parentNode) b.parentNode.removeChild(b);
@@ -54,6 +72,8 @@
     });
     root.setAttribute('data-cpt', '1');
     dropDump();
+    recolor();
+    dropSeoBlock();
     return true;
   }
 
