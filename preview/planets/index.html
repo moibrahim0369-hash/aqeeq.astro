@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة: لمعة كروت الكواكب</title>
+<style>
+  html,body{margin:0;padding:0;background:#FFFDF8;font-family:'Cairo',system-ui,sans-serif}
+  .pv-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 10px;background:#6A2038;color:#F8E6BC;font:700 13px/1 'Cairo',sans-serif}
+  .pv-bar button{border:1px solid #C9A86A;background:rgba(255,255,255,.12);color:#F8E6BC;border-radius:999px;padding:7px 12px;font:700 12px 'Cairo',sans-serif}
+  iframe{display:block;width:390px;height:844px;border:0;margin:0 auto;background:#FFFDF8}
+</style>
+</head>
+<body>
+<div class="pv-bar"><span>معاينة اللمعة</span><button id="go">شغّل اللمعة</button></div>
+<iframe id="f" src="/?pv=1#sky" title="preview"></iframe>
+<script>
+(function(){
+  var CSS = `
+  /* لمعة خفيفة على كارت الكوكب */
+  #sky .swg .swg-c{overflow:hidden;position:relative;isolation:isolate}
+  #sky .swg .swg-c::after{
+    content:"";position:absolute;top:-60%;bottom:-60%;width:45%;inset-inline-start:-60%;
+    background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 45%,rgba(255,246,222,.85) 55%,rgba(255,255,255,0) 100%);
+    transform:skewX(-18deg);pointer-events:none;opacity:0;z-index:2;
+  }
+  #sky .swg .swg-c.pv-sweep::after{animation:pvSweep 900ms cubic-bezier(.4,0,.2,1) 1}
+  #sky .swg .swg-c:active::after{animation:pvSweep 700ms cubic-bezier(.4,0,.2,1) 1}
+  @keyframes pvSweep{
+    0%{inset-inline-start:-60%;opacity:0}
+    12%{opacity:1}
+    100%{inset-inline-start:120%;opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){#sky .swg .swg-c::after{display:none}}
+  `;
+  var f = document.getElementById('f');
+  function inject(){
+    try{
+      var d = f.contentDocument; if(!d) return;
+      if(d.getElementById('pv-shimmer')) return;
+      var st = d.createElement('style'); st.id='pv-shimmer'; st.textContent=CSS; d.head.appendChild(st);
+      var grid = d.querySelector('#sky .swg');
+      if(grid){ var c=grid.querySelector('.swg-c'); if(c) c.scrollIntoView({block:'center'}); }
+    }catch(e){}
+  }
+  f.addEventListener('load', function(){ setTimeout(inject, 800); setTimeout(inject, 2500); });
+  document.getElementById('go').addEventListener('click', function(){
+    var d=f.contentDocument; if(!d) return; var cards=d.querySelectorAll('#sky .swg .swg-c');
+    cards.forEach(function(c,i){ setTimeout(function(){ c.classList.remove('pv-sweep'); void c.offsetWidth; c.classList.add('pv-sweep'); }, i*120); });
+  });
+})();
+</script>
+</body>
+</html>
