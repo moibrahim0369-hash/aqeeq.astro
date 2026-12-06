@@ -10,7 +10,8 @@
     if (document.getElementById('aq-cpt-css')) return;
     var st = document.createElement('style');
     st.id = 'aq-cpt-css';
-    st.textContent = '#result .nd-list .nd-row,#result .nd-row{background:#FFFDFA!important;background-image:none!important}';
+    /* لازم نطابق قوة المحدِّد الأصلي: html.ndr-on body #result .nd-list .nd-row */
+    st.textContent = 'html.ndr-on body #result .nd-list .nd-row,html body #result .nd-list .nd-row,#result .nd-row{background:#FFFDFA!important;background-image:none!important}';
     document.head.appendChild(st);
   }
 
