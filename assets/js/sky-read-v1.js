@@ -38,6 +38,8 @@
     + '#sky-panel .aqrd-b{padding:14px 14px 40px!important;display:flex!important;flex-direction:column!important;gap:12px!important}',
     '#sky-panel .aqrd-open{display:block!important;width:100%!important;margin:16px 0 6px!important;padding:15px 16px!important;border:0!important;border-radius:14px!important;background:#6A2038!important;color:#fff!important;font:700 16px/1.3 Cairo,sans-serif!important}',
     '#sky-panel .trm-ring{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px 14px!important;border-radius:14px!important}',
+    '#sky-panel .trm-ring,#sky-panel .swp-pdeg{display:none!important}',
+    '#sky-panel .aqrd .trm-ring:empty{display:none!important}',
     '#sky-panel .trm-ring-t{width:100%!important}',
     '#sky-panel .trm-ring .swp-pdeg{background:transparent!important;border:0!important;margin:0!important;padding:0!important}',
     '#sky-panel .swp-pdeg .swp-scale{justify-content:space-between!important}',
