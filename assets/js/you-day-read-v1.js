@@ -22,6 +22,13 @@
   function inject() { if (document.getElementById('ydr-css')) return; var s = document.createElement('style'); s.id = 'ydr-css'; s.textContent = CSS; document.head.appendChild(s); }
 
   function signIdx() {
+    try {
+      var cards = document.querySelectorAll('#dfx .dfx-daily');
+      for (var ci = 0; ci < cards.length; ci++) {
+        var tx = (cards[ci].innerText || '').trim();
+        for (var si = 0; si < SGN.length; si++) if (tx.indexOf(SGN[si]) > -1) return si;
+      }
+    } catch (e) {}
     try { var sk = window.AqSky && window.AqSky.getSign && window.AqSky.getSign(); if (sk != null && sk >= 0 && sk < 12) return sk; } catch (e) {}
     try {
       var ctx = window.AqeeqChartContext, m = ctx && ctx.getMine && ctx.getMine();
