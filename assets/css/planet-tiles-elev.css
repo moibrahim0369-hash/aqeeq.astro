@@ -1,5 +1,5 @@
 /* كروت الكواكب: رفع عن الخلفية بظل ناعم + سهم واضح إن الكارت بيتداس.
-   نفس اللغة البصرية بتاعة شيفرون صفوف الزوايا (#sky .ax-chev). الألوان كما هي. */
+   السهم في الركن العلوي عشان مايتداخلش مع بادج البيت. الألوان كما هي. */
 html :is(#sky,#today,#for-you,body) .swg .swg-c:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6){
   position:relative!important;
   transform:translateY(-2px);
@@ -8,25 +8,27 @@ html :is(#sky,#today,#for-you,body) .swg .swg-c:not(#_z0):not(#_z1):not(#_z2):no
              0 12px 24px rgba(106,32,56,.20),
              0 20px 38px rgba(106,32,56,.10)!important;
   border-color:rgba(201,168,106,.62)!important;
-  padding-inline-end:34px!important;
+  padding-top:20px!important;
+  padding-inline-end:12px!important;
 }
 html :is(#sky,#today,#for-you,body) .swg .swg-c:active:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6){transform:translateY(0)}
 html :is(#sky,#today,#for-you,body) .swg .swg-c:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6)::after{
-  content:"";position:absolute;inset-inline-end:6px;top:50%;margin-top:-11px;
-  width:22px;height:22px;border-radius:50%;background:#FFF8E8;border:1px solid #C9A85C;
+  content:"";position:absolute;inset-inline-end:7px;top:7px;
+  width:20px;height:20px;border-radius:50%;background:#FFF8E8;border:1px solid #C9A85C;
   box-shadow:0 1px 2px rgba(106,32,56,.12);pointer-events:none;
 }
 html :is(#sky,#today,#for-you,body) .swg .swg-c:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6)::before{
-  content:"\2039";position:absolute;inset-inline-end:11px;top:50%;transform:translateY(-50%);
-  font:700 15px/1 "Cairo",sans-serif;color:#8A5A2B;pointer-events:none;z-index:1;
+  content:"\2039";position:absolute;inset-inline-end:12px;top:8px;
+  font:700 14px/1 "Cairo",sans-serif;color:#8A5A2B;pointer-events:none;z-index:1;
 }
-/* زر زجاجي زي iOS: شفاف مع ضباب خفيف، بدل العنابي الغامق */
+/* زر زجاجي زي iOS: شفاف لكن باين — حدود وتدرّج وظل خفيف ونص واضح */
 html body .swm-day-more,html body .aqrd-open{
-  background:rgba(255,255,255,.34)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
-  backdrop-filter:blur(14px) saturate(150%)!important;
-  border:1px solid rgba(255,255,255,.7)!important;
-  box-shadow:0 6px 18px rgba(106,32,56,.14),0 1px 0 rgba(255,255,255,.85) inset!important;
-  color:#6A2038!important;-webkit-text-fill-color:#6A2038!important;
-  border-radius:16px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,250,238,.46))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(160%)!important;
+  backdrop-filter:blur(16px) saturate(160%)!important;
+  border:1px solid rgba(201,168,106,.75)!important;
+  box-shadow:0 8px 22px rgba(106,32,56,.18),0 1px 0 rgba(255,255,255,.95) inset!important;
+  color:#5A1A2E!important;-webkit-text-fill-color:#5A1A2E!important;
+  border-radius:16px!important;font-weight:700!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.7)!important;
 }
