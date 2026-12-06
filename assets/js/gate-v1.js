@@ -10,15 +10,27 @@
   var el = null, mq = { matches: true, addEventListener: function () {}, addListener: function () {} };
   var COPY = {
     day: { t: 'يومك', i: '☽', h: 'سجّل دخول عشان تشوف يومك', p: 'صفحة تُكتب لك وحدك كل يوم من خريطة ميلادك: رسالة اليوم، وتذكير بطبيعتك، وأهم ما تمر به الآن.' },
+    you: { t: 'أنت', i: '✦', h: 'سجّل دخول عشان تشوف صفحتك', p: 'صفحتك الشخصية تُبنى من بيانات حسابك: خريطتك، وقراءاتك المحفوظة، وكل ما يخصك في مكان واحد.' },
     cmp: { t: 'التوافق', i: '♡', h: 'سجّل دخول عشان تشوف توافقك', p: 'بياناتك بتتعبّى تلقائيًا من حسابك، وتكتب بس بيانات الطرف التاني.' }
   };
   /* اعتراض طلبات نصوص المكتبة كلها (توافق + تفسيرات + أنماط + عبورات ...) بقى في
      assets/js/astro-lock-v1.js — مش هنا، عشان مفيش تعارض ومفيش أي نسخة عامة للنصوص. */
   function user() { return (window.AqSession && window.AqSession.user) || null; }
+  function isAdmin() { return !!(window.AqSession && window.AqSession.isAdmin); }
+  var RET = 'aq-gate-return';
+  function remember() { try { sessionStorage.setItem(RET, location.hash || ''); } catch (e) {} }
+  function restore() {
+    if (!user()) return;
+    var r = null; try { r = sessionStorage.getItem(RET); } catch (e) {}
+    if (!r) return;
+    try { sessionStorage.removeItem(RET); } catch (e) {}
+    if (location.hash !== r) location.hash = r;
+  }
   function known() { return !!(window.AqSession && window.AqSession.known); }
   function kind() {
     var h = (location.hash || '').toLowerCase();
     if (h.indexOf('#today') === 0) return 'day';
+    if (/^#for-you(\?|\/|$)/.test(h)) return 'you';
     if (/^#(compat|synastry|composite|relationships|matrix-compat|lifepath-compat)(\?|\/|$)/.test(h)) return 'cmp';
     return null;
   }
@@ -26,6 +38,7 @@
     if (el || !document.body) return;
     el = document.createElement('div'); el.id = 'aqg'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<h2></h2><div class="g-card"><div class="g-in"><div class="g-moon"></div><h3></h3><p></p><a class="g-btn" href="#account">تسجيل الدخول</a></div></div>';
+    var b = el.querySelector('.g-btn'); if (b) b.addEventListener('click', remember);
     document.body.appendChild(el);
   }
   function p2(n) { return ('0' + n).slice(-2); }
@@ -97,9 +110,10 @@
   }
   function update() {
     build(); if (!el) return;
-    var k = kind(), out = k && mq.matches && known() && !user();
+    var k = kind(), out = k && mq.matches && known() && !user() && !isAdmin();
     if (out) { var c = COPY[k]; el.querySelector('h2').textContent = c.t; el.querySelector('.g-moon').textContent = c.i; el.querySelector('h3').textContent = c.h; el.querySelector('p').textContent = c.p; }
     el.classList.toggle('on', !!out);
+    if (user()) restore();
     var uu = user(), uid = uu ? (uu.id || uu.email || 'u') : null;
     if (lastUid && !uid) clearFirst();
     lastUid = uid;
