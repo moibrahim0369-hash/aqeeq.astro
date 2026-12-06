@@ -5,23 +5,23 @@ html body :is(#sky,#today,#for-you) .swg .swg-c:not(#_z0):not(#_z1):not(#_z2):no
   transform:translateY(-2px);
   box-shadow:0 1px 0 rgba(255,255,255,.95) inset,
              0 2px 4px rgba(106,32,56,.10),
-             0 10px 22px rgba(106,32,56,.16),
-             0 18px 34px rgba(106,32,56,.07)!important;
+             0 12px 24px rgba(106,32,56,.20),
+             0 20px 38px rgba(106,32,56,.10)!important;
   border-color:rgba(201,168,106,.62)!important;
   padding-inline-end:34px!important;
 }
 html body :is(#sky,#today,#for-you) .swg .swg-c:active:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6){transform:translateY(0)}
 html body :is(#sky,#today,#for-you) .swg .swg-c:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6)::after{
   content:"";position:absolute;inset-inline-end:9px;top:50%;
-  width:24px;height:24px;margin-top:-12px;border-radius:50%;
+  width:26px;height:26px;margin-top:-13px;border-radius:50%;
   background:#FFF8E8;border:1px solid #C9A85C;
   box-shadow:0 1px 2px rgba(106,32,56,.12);
   pointer-events:none;
 }
 html body :is(#sky,#today,#for-you) .swg .swg-c:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6)::before{
-  content:"";position:absolute;inset-inline-end:18px;top:50%;
-  width:7px;height:7px;margin-top:-4px;
-  border-inline-start:1.8px solid #8A5A2B;border-bottom:1.8px solid #8A5A2B;
+  content:"";position:absolute;inset-inline-end:18.5px;top:50%;
+  width:8px;height:8px;margin-top:-4px;
+  border-inline-start:2px solid #7A4A1E;border-bottom:2px solid #7A4A1E;
   transform:rotate(45deg);pointer-events:none;z-index:1;
 }
 /* زر زجاجي زي iOS: شفاف مع ضباب خفيف، بدل العنابي الغامق */
