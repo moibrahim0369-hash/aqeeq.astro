@@ -132,7 +132,7 @@
   var GLYPH_RE = /^[\u2600-\u27BF\u2648-\u2653\u2297]\uFE0E?$/;
 
   function styleWheelSvg(svg) {
-    if (!svg || svg.getAttribute('data-aqg') === '1') return;
+    if (!svg) return;
     var texts = svg.querySelectorAll('text');
     var circles = svg.querySelectorAll('circle');
     for (var i = 0; i < texts.length; i++) {
@@ -143,7 +143,7 @@
       var col = getComputedStyle(t).fill || '#8a5a22';
       var bb;
       try { bb = t.getBBox(); } catch (e) { bb = null; }
-      if (!bb || !bb.width) { t.setAttribute('data-aqg', '1'); continue; }
+      if (!bb || !bb.width) continue;
       var cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
       /* الدايرة الصغيرة حوالين الكوكب تتشال، والمربع المدور ياخد مكانها */
       for (var c = 0; c < circles.length; c++) {
@@ -174,7 +174,6 @@
       t.setAttribute('paint-order', 'stroke');
       t.setAttribute('data-aqg', '1');
     }
-    svg.setAttribute('data-aqg', '1');
   }
 
   function styleWheel() {
