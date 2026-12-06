@@ -70,6 +70,7 @@
     ['الفضي', '#B9B9B9'], ['فضي', '#B9B9B9']
   ];
 
+  var FLAG_D = /[?&]aqrd=1/.test(location.search);
   function inject() {
     var st = document.getElementById('aq-skyread');
     if (!st) { st = document.createElement('style'); st.id = 'aq-skyread'; document.head.appendChild(st); }
@@ -83,10 +84,17 @@
     if (!hero || !deg) return;
     var block = p.querySelector('.aqr-block');
     if (!block) { block = document.createElement('div'); block.className = 'aqr-block'; p.insertBefore(block, hero); }
-    if (p.firstElementChild !== block) p.insertBefore(block, p.firstElementChild);
-    if (hero.parentNode !== block) block.appendChild(hero);
-    if (deg && !deg.closest('.aqrd') && deg.parentNode !== block) block.appendChild(deg);
-    if (ing && !ing.closest('.aqrd') && ing.parentNode !== block) block.appendChild(ing);
+    if (FLAG_D) {
+      if (p.firstElementChild !== block) p.insertBefore(block, p.firstElementChild);
+      if (hero.parentNode !== block) block.appendChild(hero);
+      if (deg && !deg.closest('.aqrd') && deg.parentNode !== block) block.appendChild(deg);
+      if (ing && !ing.closest('.aqrd') && ing.parentNode !== block) block.appendChild(ing);
+    } else {
+      if (block.previousElementSibling !== null) p.insertBefore(block, p.firstElementChild);
+      if (hero.parentNode !== block) block.appendChild(hero);
+      if (deg.parentNode !== block) block.appendChild(deg);
+      if (ing && ing.parentNode !== block) block.appendChild(ing);
+    }
     if (ing) {
       var src = ing.classList.contains('swp-ing') ? ing : ing.querySelector('.swp-ing');
       if (src) src.style.setProperty('display', 'block', 'important');
@@ -236,6 +244,7 @@
     }
   }
   function details() {
+    if (!FLAG_D) return;
     var p = document.getElementById('sky-panel'); if (!p) return;
     var page = p.querySelector('.aqrd');
     if (!page) {
