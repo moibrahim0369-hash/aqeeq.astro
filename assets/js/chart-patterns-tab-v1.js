@@ -11,7 +11,9 @@
     var st = document.createElement('style');
     st.id = 'aq-cpt-css';
     /* لازم نطابق قوة المحدِّد الأصلي: html.ndr-on body #result .nd-list .nd-row */
-    st.textContent = 'html.ndr-on body #result .nd-list .nd-row,html body #result .nd-list .nd-row,#result .nd-row{background:#FFFDFA!important;background-image:none!important}';
+    st.textContent = 'html.ndr-on body #result .nd-list .nd-row,html body #result .nd-list .nd-row,#result .nd-row{background:#FFFDFA!important;background-image:none!important}' +
+      /* رقم البيت وعنوانه بدرجة وسط (#8A3350) — مش باهت ومش غامق */
+      ';html.ndr-on body #result .nd-list .nd-row .nd-rg,html.ndr-on body #result .nd-list .nd-row b{color:#8A3350!important}';
     document.head.appendChild(st);
   }
 
