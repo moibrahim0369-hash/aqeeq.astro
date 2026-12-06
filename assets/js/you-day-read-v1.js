@@ -63,7 +63,7 @@
   }
 
   function buildLayers(host, d) {
-    var p = d.paras.filter(Boolean);
+    var p = d.paras.filter(function (x) { return x && x !== d.lead; });
     var el = document.createElement('section');
     el.className = 'ydr';
     el.setAttribute('data-mode', 'layers');
