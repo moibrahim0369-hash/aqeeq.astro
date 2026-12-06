@@ -17,6 +17,7 @@
     + '#fy-body .ydr-q b{display:block!important;font:700 13px/1.5 Cairo,sans-serif!important;color:#8A6A3A!important;margin:0 0 4px!important}'
     + '#fy-body .ydr-q p{display:block!important;font:600 14.5px/1.85 Cairo,sans-serif!important;color:#3A0C1A!important;margin:0!important}'
     + '#fy-body .ydr-h4.ydr-first{margin-top:2px!important;padding-top:0!important;border-top:0!important}'
+    + '#fy-body .ydr-cta{display:block!important;margin:12px 0 2px!important;padding:14px 16px!important;border-radius:14px!important;background:#6A2038!important;color:#fff!important;font:700 15.5px/1.3 Cairo,sans-serif!important;text-align:center!important;text-decoration:none!important}'
     + '#fy-body .ydr-sg{font:700 12.5px/1.5 Cairo,sans-serif!important;color:#6A2038!important;background:#FBF4E6!important;border-radius:999px!important;padding:3px 10px!important;display:inline-block!important;margin:0 0 10px!important}';
 
   function inject() { if (document.getElementById('ydr-css')) return; var s = document.createElement('style'); s.id = 'ydr-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -50,6 +51,7 @@
 
   function layers() {
     if (/[?&]youdlayers=0/.test(location.search)) return null;
+    if (!signedIn()) return null;
     try {
       var L = window.AqDayLayers; if (!L || !L.compute) return null;
       var ctx = window.AqeeqChartContext, m = ctx && ctx.getMine && ctx.getMine();
@@ -76,12 +78,31 @@
     host.insertBefore(el, host.firstChild);
   }
 
+  function signedIn() {
+    try { if (window.AqSession && window.AqSession.user) return true; } catch (e) {}
+    return !!(document.querySelector('.yp-on') || document.body.classList.contains('yp-on'));
+  }
+
+  function buildInvite(host) {
+    var el = document.createElement('section');
+    el.className = 'ydr';
+    el.setAttribute('data-mode', 'invite');
+    el.innerHTML = '<span class="ydr-k">يومك · ' + esc(dateLine()) + '</span>'
+      + '<h4 class="ydr-h4 ydr-first">يومك من خريطتك</h4>'
+      + '<p class="ydr-p">نافذتك اليومية تُكتب من خريطة ميلادك وعبوراتك: منزلة قمرك اليوم، وبرج قمرك، ورقم يومك. أدخل بيانات ميلادك مرة واحدة، ونكتب لك يومك كل صباح.</p>'
+      + '<a class="ydr-cta" href="#chart">أدخل تاريخ ميلادك</a>';
+    host.insertBefore(el, host.firstChild);
+  }
+
   function build() {
     var host = document.getElementById('fy-body'); if (!host) return;
+    if (!signedIn()) { var g = host.querySelector('.ydr'); if (g) g.remove(); return; }
     var cur = host.querySelector('.ydr');
     var lay = layers();
     if (lay) { if (cur && cur.getAttribute('data-mode') === 'layers') return; if (cur) cur.remove(); buildLayers(host, lay); return; }
-    if (cur) return;
+    if (cur) { if (cur.getAttribute('data-mode') === 'invite') return; cur.remove(); }
+    buildInvite(host);
+    return;
     var D = window.AqSignDaily; if (!D || !D.compose) return;
     var i = signIdx(); if (i == null) return;
     var c = D.compose(i); if (!c || !c.paras || !c.paras.length) return;
