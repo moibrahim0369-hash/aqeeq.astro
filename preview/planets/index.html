@@ -20,6 +20,7 @@
   .swg-c{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,#FBF7EF 100%);border:1px solid rgba(214,185,125,.85);cursor:pointer;font-family:inherit;text-align:start}
   .swg-c b{display:block;font:700 .9rem/1.3 'El Messiri','Cairo',serif;color:#4A1224}
   .swg-g{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(160deg,#FFFFFF 0%,#F7F4ED 55%,#EFEBE1 100%);border:1px solid rgba(176,125,52,.45)}
+  .swg-gly{font:400 22px/1 'Segoe UI Symbol','Cairo',sans-serif;color:#6A2038}
   .swg-h{font-style:normal;font:600 .72rem/1.4 'Cairo',sans-serif;color:#9A7A3E}
 </style>
 </head>
@@ -32,9 +33,9 @@
   <p style="font:600 12px 'Cairo';color:#9A7A3E;margin:12px 0 0">اضغط أي كوكب لتقرأ أثره في بيتك</p>
 </div>
 <script>
-var P=[['القمر',12,'moon'],['الشمس',1,'sun'],['الزهرة',12,'venus'],['عطارد',1,'mercury'],['المشتري',9,'jupiter'],['المريخ',10,'mars'],['أورانوس',7,'uranus'],['زحل',5,'saturn'],['بلوتو',3,'pluto'],['نبتون',5,'neptune']];
+var P=[['القمر',12,'\u263D'],['الشمس',1,'\u2609'],['الزهرة',12,'\u2640'],['عطارد',1,'\u263F'],['المشتري',9,'\u2643'],['المريخ',10,'\u2642'],['أورانوس',7,'\u2645'],['زحل',5,'\u2644'],['بلوتو',3,'\u2647'],['نبتون',5,'\u2646']];
 var G=document.getElementById('grid');
-G.innerHTML=P.map(function(p){return '<button type="button" class="swg-c"><span class="swg-g"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#6A2038" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></span><b>'+p[0]+'</b><i class="swg-h">البيت '+p[1]+'</i></button>';}).join('');
+G.innerHTML=P.map(function(p){return '<button type="button" class="swg-c"><span class="swg-g"><span class="swg-gly">'+p[2]+'</span></span><b>'+p[0]+'</b><i class="swg-h">البيت '+p[1]+'</i></button>';}).join('');
 document.getElementById('t').addEventListener('click',function(){var l=document.getElementById('elev');if(l)l.remove();else{var n=document.createElement('link');n.id='elev';n.rel='stylesheet';n.href='/assets/css/planet-tiles-elev.css?v='+Date.now();document.head.appendChild(n);}});
 </script>
 </body>
