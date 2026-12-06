@@ -256,7 +256,7 @@
     return h;
   }
   /* كروت العبور تفتح صفحة مستقلة بالنص الكامل (تفاصيل العبور + التأثير العام) */
-  var PG_SLUG = { mercury: 1, venus: 1, mars: 1, jupiter: 1, saturn: 1, uranus: 1, neptune: 1, pluto: 1 };
+  var PG_SLUG = { sun: 1, moon: 1, mercury: 1, venus: 1, mars: 1, jupiter: 1, saturn: 1, uranus: 1, neptune: 1, pluto: 1 };
   var SG_EN = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
   function pageUrl(it) {
     if (!it || it.kind !== 'now' || !PG_SLUG[it.p]) return '';
