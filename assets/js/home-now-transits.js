@@ -255,14 +255,6 @@
     if (!h) h = '<p class="nt-empty">لا شيء في هذا القسم الآن.</p>';
     return h;
   }
-  /* كروت العبور تفتح صفحة مستقلة بالنص الكامل (تفاصيل العبور + التأثير العام) */
-  var PG_SLUG = { sun: 1, moon: 1, mercury: 1, venus: 1, mars: 1, jupiter: 1, saturn: 1, uranus: 1, neptune: 1, pluto: 1 };
-  var SG_EN = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
-  function pageUrl(it) {
-    if (!it || it.kind !== 'now' || !PG_SLUG[it.p]) return '';
-    var sg = SG_EN[it.s]; if (!sg) return '';
-    return '/transits/' + it.p + '-in-' + sg + '/';
-  }
   function openPage() {
     if (PAGE) return; var el = document.createElement('div'); el.id = 'nowtr-page'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = '<div class="nt-pg"><div class="nt-bar"><button type="button" class="nt-x" data-close aria-label="رجوع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><h2>العبورات الآن</h2></div><div class="nt-chips"><button type="button" data-f="all" class="on">الكل</button><button type="button" data-f="غربي">غربي</button><button type="button" data-f="فيدي">فيدي</button></div><div class="nt-body"></div></div>';
@@ -271,7 +263,7 @@
     el.addEventListener('click', function (e) {
       if (e.target.closest('[data-close]')) return closeBtn();
       var f = e.target.closest('[data-f]'); if (f) { FIL = f.dataset.f; [].forEach.call(el.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b === f); }); body.innerHTML = pageBody(); return; }
-      var c = e.target.closest('.nt-card'); if (c) { var it0 = ITEMS.filter(function (x) { return x.id === c.dataset.id; })[0]; var u = pageUrl(it0); if (u) { location.href = u; return; } openSheet(c.dataset.id); }
+      var c = e.target.closest('.nt-card'); if (c) openSheet(c.dataset.id);
     });
   }
   /* عداد المدة: بداية ونهاية ومتبقٍ، محسوب من المحرك */
@@ -417,7 +409,7 @@
     ts.parentNode.insertBefore(HOME, ts); renderHome();
     HOME.addEventListener('click', function (e) {
       if (e.target.closest('[data-open-page]')) return openPage();
-      var c = e.target.closest('.nt-card'); if (c) { var it0 = ITEMS.filter(function (x) { return x.id === c.dataset.id; })[0]; var u = pageUrl(it0); if (u) { location.href = u; return; } openSheet(c.dataset.id); }
+      var c = e.target.closest('.nt-card'); if (c) openSheet(c.dataset.id);
     });
     if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
     return true;
