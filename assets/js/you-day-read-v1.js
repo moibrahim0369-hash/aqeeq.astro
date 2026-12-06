@@ -16,11 +16,13 @@
     + '#fy-body .ydr-q{background:#FBF4E6!important;border:1px solid rgba(210,174,108,.5)!important;border-radius:14px!important;padding:12px 14px!important;margin:12px 0 0!important}'
     + '#fy-body .ydr-q b{display:block!important;font:700 13px/1.5 Cairo,sans-serif!important;color:#8A6A3A!important;margin:0 0 4px!important}'
     + '#fy-body .ydr-q p{display:block!important;font:600 14.5px/1.85 Cairo,sans-serif!important;color:#3A0C1A!important;margin:0!important}'
+    + '#fy-body .ydr-h4.ydr-first{margin-top:2px!important;padding-top:0!important;border-top:0!important}'
     + '#fy-body .ydr-sg{font:700 12.5px/1.5 Cairo,sans-serif!important;color:#6A2038!important;background:#FBF4E6!important;border-radius:999px!important;padding:3px 10px!important;display:inline-block!important;margin:0 0 10px!important}';
 
   function inject() { if (document.getElementById('ydr-css')) return; var s = document.createElement('style'); s.id = 'ydr-css'; s.textContent = CSS; document.head.appendChild(s); }
 
   function signIdx() {
+    try { var sk = window.AqSky && window.AqSky.getSign && window.AqSky.getSign(); if (sk != null && sk >= 0 && sk < 12) return sk; } catch (e) {}
     try {
       var ctx = window.AqeeqChartContext, m = ctx && ctx.getMine && ctx.getMine();
       var ch = m && m.ch, su = ch && (ch.bodies || []).filter(function (b) { return b.key === 'sun'; })[0];
@@ -50,6 +52,7 @@
     el.className = 'ydr';
     el.innerHTML = '<span class="ydr-k">يومك · ' + esc(dateLine()) + '</span>'
       + '<span class="ydr-sg">توقع برج ' + esc(SGN[i]) + ' اليوم</span>'
+      + '<h4 class="ydr-h4 ydr-first">رسالة اليوم</h4>'
       + (c.lead ? '<p class="ydr-lead">' + esc(c.lead) + '</p>' : '')
       + (p[0] ? '<p class="ydr-p">' + esc(p[0]) + '</p>' : '')
       + (p[1] ? '<h4 class="ydr-h4">تذكير بطبيعتك</h4><p class="ydr-p">' + esc(p[1]) + '</p>' : '')
