@@ -47,6 +47,8 @@
     '#sky-panel .swp-deg p{font:600 15px/1.85 Cairo,sans-serif!important;color:#2A1A14!important;-webkit-text-fill-color:#2A1A14!important}',
     '#sky-panel .swp-deg p b{color:#6A2038!important;-webkit-text-fill-color:#6A2038!important}',
     '#sky-panel .swp-deg .swp-scale span{font:600 12px/1 Cairo,sans-serif!important;color:#6B5B4C!important;-webkit-text-fill-color:#6B5B4C!important}',
+    '#sky-panel .swp-scale{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:0!important;padding:0 3px!important;box-sizing:border-box!important;overflow:visible!important}',
+    '#sky-panel .swp-scale span{white-space:nowrap!important;flex:0 0 auto!important;letter-spacing:0!important}',
     '#sky-panel .trm-lead,#sky-panel .swp-read,#sky-panel .swp-full,#sky-panel .swp-full p,#sky-panel .trm-tl p,#sky-panel .trm-full p{font:400 16px/2 Cairo,sans-serif!important;color:#14110F!important;-webkit-text-fill-color:#14110F!important;text-align:right!important}',
     '#sky-panel .trm-lead{font-weight:700!important}',
     '#sky-panel .swp-mv b{font:700 15px/1.8 Cairo,sans-serif!important;color:#14110F!important}',
@@ -193,22 +195,84 @@
 
   function arDigits(v) { return String(v).replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); }); }
   var remText = '';
+  var STEP = { moon: 0.25, sun: 1, mercury: 1, venus: 1, mars: 2, jupiter: 8, saturn: 20, uranus: 40, neptune: 60, pluto: 60 };
+  var CAP = { moon: 6, sun: 40, mercury: 60, venus: 90, mars: 120, jupiter: 450, saturn: 1300, uranus: 3200, neptune: 6500, pluto: 9500 };
+  var calcCache = { at: 0, v: '' };
+  function arNum(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
+  function spanText(left) {
+    var h = left / 36e5, d = h / 24;
+    if (d < 2) return 'نحو ' + arNum(Math.max(1, Math.round(h))) + ' ساعة';
+    if (d < 60) return arNum(Math.round(d)) + ' يومًا';
+    var mo = d / 30.44; if (mo < 24) return arNum(Math.round(mo)) + ' شهرًا';
+    return arNum(Math.round(d / 365.25 * 10) / 10) + ' سنة';
+  }
+  function heroKey() {
+    var p = document.getElementById('sky-panel'); if (!p) return '';
+    var h = p.querySelector('.swp-hero h3'), D = window.AqSky;
+    if (!h || !D || !D.PLANETS) return '';
+    var t = String(h.textContent).replace(/\s+/g, ' ').trim();
+    for (var k in D.PLANETS) { if (D.PLANETS[k] && D.PLANETS[k].n && t.indexOf(D.PLANETS[k].n) === 0) return k; }
+    return '';
+  }
+  /* جملة العد: من كارت المدة لو موجود، وإلا نحسبها بنفس أرقام الموقع */
+  function calcCountdown() {
+    if (calcCache.v && Date.now() - calcCache.at < 6e5) return calcCache.v;
+    var k = heroKey(), A = window.Astro, D = window.AqSky;
+    if (!k || !A || !D || !A.lonOf || !A.jdFromMs) return calcCache.v || '';
+    var out = '';
+    try {
+      var now = Date.now();
+      var at = function (ms) { var jd = A.jdFromMs(ms), jde = jd + A.deltaT(A.yearOf(jd)) / 86400; return Math.floor(A.norm(A.lonOf(k, jde)) / 30); };
+      var sg = at(now), DAY = 864e5, st = (STEP[k] || 1) * DAY, cap = (CAP[k] || 100) * DAY, a = now, b = now, n = 0;
+      while (n * st < cap) { b = now + (++n) * st; if (at(b) !== sg) break; a = b; }
+      if (n * st < cap) {
+        for (var i = 0; i < 11; i++) { var m = (a + b) / 2; if (at(m) === sg) a = m; else b = m; }
+        var end = (a + b) / 2, nx = at(b);
+        out = 'متبقٍّ ' + spanText(end - now) + ' حتى انتقال ' + D.PLANETS[k].n + ' إلى برج ' + D.SIGNS[nx].n;
+      }
+    } catch (e) { out = ''; }
+    calcCache.at = Date.now(); calcCache.v = out;
+    return out;
+  }
   function caption() {
     var p = document.getElementById('sky-panel'); if (!p) return;
-    var card = p.querySelector('.trm-ring-t');
-    if (card && !remText) {
+    var card = p.querySelector('.trm-ring-t'), t = '';
+    if (card) {
       var b = card.querySelector('b'), sm = card.querySelector('small');
       var head = b ? String(b.textContent).trim() : '';
       var tail = sm ? String(sm.textContent).split('\u00b7')[0].trim() : '';
-      remText = (head + ' ' + tail).replace(/\s+/g, ' ').trim();
+      t = (head + ' ' + tail).replace(/\s+/g, ' ').trim();
     }
+    if (!t) t = remText || calcCountdown();
+    if (!t) return;
+    remText = t;
     var cap = p.querySelector('.swp-deg p');
-    if (!cap || cap.getAttribute('data-split') === '1' || !remText) return;
+    if (!cap) return;
+    var ex = cap.querySelector('.swp-rem');
+    if (ex) { if (String(ex.textContent).trim() !== t) ex.textContent = t; return; }
     var leadEl = cap.querySelector('b');
     var lead = leadEl ? String(leadEl.textContent).trim() : '';
-    var rest = String(cap.textContent).replace(lead, '').replace(/^[\s\u00b7]+/, '').trim();
-    cap.innerHTML = '<b>' + lead + '</b><span class="swp-rem">' + remText + '</span><span class="swp-nrg">' + rest + '</span>';
-    cap.setAttribute('data-split', '1');
+    var rest = String(cap.textContent).trim();
+    if (lead) rest = rest.replace(lead, '').replace(/^[\s\u00b7]+/, '').trim();
+    var html = (lead ? '<b>' + lead + '</b>' : '') + '<span class="swp-rem">' + t + '</span>';
+    if (rest) html += '<span class="swp-nrg">' + rest + '</span>';
+    cap.innerHTML = html;
+  }
+  /* شريط الدرجة: ٣ ليبلات بس (البداية / المنتصف / النهاية) عشان مفيش ليبل يتقطع */
+  function scale3() {
+    var p = document.getElementById('sky-panel'); if (!p) return;
+    var ss = p.querySelectorAll('.swp-scale');
+    for (var i = 0; i < ss.length; i++) {
+      var s = ss[i], kids = [].slice.call(s.children);
+      if (kids.length < 4) continue;
+      var a = arDigits(kids[0].textContent).replace(/[^0-9]/g, '');
+      var z = arDigits(kids[kids.length - 1].textContent).replace(/[^0-9]/g, '');
+      if (!a || !z) { s.removeChild(kids[1]); continue; }
+      var unit = kids[kids.length - 1].textContent.replace(/[0-9\u0660-\u0669\s]/g, '');
+      var mid = Math.round((parseInt(a, 10) + parseInt(z, 10)) / 2);
+      kids[1].textContent = arNum(mid) + unit;
+      s.removeChild(kids[2]);
+    }
   }
   function progress() {
     var p = document.getElementById('sky-panel'); if (!p) return;
@@ -230,7 +294,7 @@
       bar.innerHTML = '<div class="swp-track"><span class="swp-dot" style="--p:' + pct + '%"></span></div><div class="swp-scale"><span>\u0627\u0644\u0628\u062f\u0627\u064a\u0629</span><span>\u0627\u0644\u0622\u0646</span><span>\u0627\u0644\u0627\u0646\u062a\u0642\u0627\u0644</span></div>';
       var t = r.querySelector('.trm-ring-t');
       if (t && t.nextSibling) r.insertBefore(bar, t.nextSibling); else r.appendChild(bar);
-      var tt = r.querySelector('.trm-ring-t'); if (tt && tt.parentNode) tt.parentNode.removeChild(tt);
+      var tt = r.querySelector('.trm-ring-t'); if (tt) { tt.setAttribute('data-hid', '1'); tt.style.setProperty('display', 'none', 'important'); }
       r.setAttribute('data-pbar', '1');
     }
   }
@@ -276,7 +340,7 @@
     }
     if (!page.hasAttribute('hidden')) buildRest(page, p);
   }
-  function build() { group(); swatches(); harden(); caption(); progress(); details(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
+  function build() { group(); swatches(); harden(); scale3(); caption(); progress(); details(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
 
   function boot() {
     inject(); build();
