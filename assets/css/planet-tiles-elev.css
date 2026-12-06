@@ -1,0 +1,36 @@
+/* كروت الكواكب: رفع عن الخلفية بظل ناعم + سهم واضح إن الكارت بيتداس.
+   نفس اللغة البصرية بتاعة شيفرون صفوف الزوايا (#sky .ax-chev). الألوان كما هي. */
+html body .swg .swg-c{
+  position:relative!important;
+  transform:translateY(-2px);
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,
+             0 2px 4px rgba(106,32,56,.10),
+             0 10px 22px rgba(106,32,56,.16),
+             0 18px 34px rgba(106,32,56,.07)!important;
+  border-color:rgba(201,168,106,.62)!important;
+  padding-inline-end:34px!important;
+}
+html body .swg .swg-c:active{transform:translateY(0)}
+html body .swg .swg-c::after{
+  content:"";position:absolute;inset-inline-end:9px;top:50%;
+  width:24px;height:24px;margin-top:-12px;border-radius:50%;
+  background:#FFF8E8;border:1px solid #C9A85C;
+  box-shadow:0 1px 2px rgba(106,32,56,.12);
+  pointer-events:none;
+}
+html body .swg .swg-c::before{
+  content:"";position:absolute;inset-inline-end:18px;top:50%;
+  width:7px;height:7px;margin-top:-4px;
+  border-inline-start:1.8px solid #8A5A2B;border-bottom:1.8px solid #8A5A2B;
+  transform:rotate(45deg);pointer-events:none;z-index:1;
+}
+/* زر زجاجي زي iOS: شفاف مع ضباب خفيف، بدل العنابي الغامق */
+html body .swm-day-more,html body .aqrd-open{
+  background:rgba(255,255,255,.34)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
+  backdrop-filter:blur(14px) saturate(150%)!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  box-shadow:0 6px 18px rgba(106,32,56,.14),0 1px 0 rgba(255,255,255,.85) inset!important;
+  color:#6A2038!important;-webkit-text-fill-color:#6A2038!important;
+  border-radius:16px!important;
+}

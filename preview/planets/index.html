@@ -16,24 +16,13 @@
 <iframe id="f" src="/?pv=1#sky" title="preview"></iframe>
 <script>
 (function(){
-  var CSS = `
-  /* رفع كروت الكواكب عن الخلفية: ظل ناعم فقط، بدون أي تغيير في الألوان */
-  #sky .swg .swg-c{
-    box-shadow:0 1px 0 rgba(255,255,255,.95) inset,
-               0 2px 4px rgba(106,32,56,.10),
-               0 10px 22px rgba(106,32,56,.16),
-               0 18px 34px rgba(106,32,56,.07)!important;
-    border-color:rgba(201,168,106,.6)!important;
-    transform:translateY(-2px);
-  }
-  #sky .swg .swg-c:active{transform:translateY(0)}
-  `;
+  var CSS = '';
   var f = document.getElementById('f');
   function inject(){
     try{
       var d = f.contentDocument; if(!d) return;
       if(d.getElementById('pv-shimmer')) return;
-      var st = d.createElement('style'); st.id='pv-shimmer'; st.textContent=CSS; d.head.appendChild(st);
+      var st = d.createElement('link'); st.id='pv-shimmer'; st.rel='stylesheet'; st.href='/assets/css/planet-tiles-elev.css?v='+Date.now(); d.head.appendChild(st);
       var grid = d.querySelector('#sky .swg');
       if(grid){ var c=grid.querySelector('.swg-c'); if(c) c.scrollIntoView({block:'center'}); }
     }catch(e){}
