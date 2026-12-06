@@ -311,8 +311,9 @@
       rest.appendChild(k.cloneNode(true));
     }
   }
+  /* محمد طلب شيت واحد كامل: مفيش زر «عرض التفاصيل» ولا صفحة مستقلة. */
   function details() {
-    if (!FLAG_D) return;
+    return;
     var p = document.getElementById('sky-panel'); if (!p) return;
     var page = p.querySelector('.aqrd');
     if (!page) {
