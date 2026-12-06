@@ -186,6 +186,8 @@
     return box;
   }
 
+  var SHOW_PATTERNS_ON_CHART = false;
+
   /* ---------- 1) الأنماط داخل نتيجة الخريطة الفلكية ---------- */
   var PAT_GROUPS = [['house', 'كواكبك في البيوت'], ['sign', 'كواكبك في الأبراج'], ['asp', 'الزوايا بين نقاط خريطتك'], ['pair', 'كواكب تشترك في بيت أو برج'], ['triple', 'ثلاثية في برج واحد'], ['ruler', 'حكام بيوتك'], ['pat', 'أنماط خريطتك'], ['retro', 'كواكب راجعة في ميلادك']];
   function patterns(host, ch) {
@@ -361,6 +363,8 @@
   /* ---------- ربط الصفحات ---------- */
   /* الخريطة الفلكية: تُضاف بطاقة الأنماط بعد كل حساب */
   function natalHook() {
+    /* محمد (6 ديسمبر): ممنوع أي تفريغ لمكتبة الأنماط تحت الخريطة — النصوص تظهر جوه أكورديوناتها بس */
+    if (!SHOW_PATTERNS_ON_CHART) return;
     var last = null;
     var tick = function () {
       var host = document.getElementById('result');
