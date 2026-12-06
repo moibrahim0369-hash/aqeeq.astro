@@ -48,15 +48,47 @@
     try { return new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; }
   }
 
+  function layers() {
+    if (/[?&]youdlayers=0/.test(location.search)) return null;
+    try {
+      var L = window.AqDayLayers; if (!L || !L.compute) return null;
+      var ctx = window.AqeeqChartContext, m = ctx && ctx.getMine && ctx.getMine();
+      var ch = m && m.ch; if (!ch || !ch.bodies || !ch.bodies.length) return null;
+      var d = L.compute(ch);
+      if (!d || !d.title || !d.paras || !d.paras.length) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+
+  function buildLayers(host, d) {
+    var p = d.paras.filter(Boolean);
+    var el = document.createElement('section');
+    el.className = 'ydr';
+    el.setAttribute('data-mode', 'layers');
+    el.innerHTML = '<span class="ydr-k">يومك · ' + esc(dateLine()) + '</span>'
+      + '<h4 class="ydr-h4 ydr-first">رسالة اليوم</h4>'
+      + '<p class="ydr-lead">' + esc(d.title) + '</p>'
+      + (d.lead ? '<p class="ydr-p">' + esc(d.lead) + '</p>' : '')
+      + (p[0] ? '<h4 class="ydr-h4">تذكير بطبيعتك</h4><p class="ydr-p">' + esc(p[0]) + '</p>' : '')
+      + (p[1] ? '<h4 class="ydr-h4">أهم ما تمر به الآن</h4><p class="ydr-p">' + esc(p[1]) + '</p>' : '')
+      + (p[2] ? '<p class="ydr-p">' + esc(p[2]) + '</p>' : '')
+      + (d.q ? '<div class="ydr-q"><b>سؤال اليوم</b><p>' + esc(d.q) + '</p></div>' : '');
+    host.insertBefore(el, host.firstChild);
+  }
+
   function build() {
     var host = document.getElementById('fy-body'); if (!host) return;
-    if (host.querySelector('.ydr')) return;
+    var cur = host.querySelector('.ydr');
+    var lay = layers();
+    if (lay) { if (cur && cur.getAttribute('data-mode') === 'layers') return; if (cur) cur.remove(); buildLayers(host, lay); return; }
+    if (cur) return;
     var D = window.AqSignDaily; if (!D || !D.compose) return;
     var i = signIdx(); if (i == null) return;
     var c = D.compose(i); if (!c || !c.paras || !c.paras.length) return;
     var p = c.paras.filter(Boolean);
     var el = document.createElement('section');
     el.className = 'ydr';
+    el.setAttribute('data-mode', 'sign');
     el.innerHTML = '<span class="ydr-k">يومك · ' + esc(dateLine()) + '</span>'
       + '<span class="ydr-sg">توقع برج ' + esc(SGN[i]) + ' اليوم</span>'
       + '<h4 class="ydr-h4 ydr-first">رسالة اليوم</h4>'
@@ -75,6 +107,8 @@
     var n = 0, t = setInterval(function () { inject(); build(); if (++n > 240) clearInterval(t); }, 500);
     window.addEventListener('aq:sky-texts', function () { setTimeout(build, 300); });
     document.addEventListener('aq:live-full', function () { setTimeout(build, 300); });
+    document.addEventListener('aqeeq:natal-ready', function () { setTimeout(build, 400); });
+    window.addEventListener('aqeeq:natal-ready', function () { setTimeout(build, 400); });
     document.addEventListener('click', function () { setTimeout(build, 500); }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
