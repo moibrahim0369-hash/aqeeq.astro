@@ -48,10 +48,10 @@
           var cls = n.getAttribute('class') || '';
           var txt = (n.textContent || '').trim();
           if (!txt) continue;
-          if (/\b(sg|aqr-c|swp-ing-ic|aqw-l)\b/.test(cls)) { ensure().push(atom(n, sh)); continue; }
+          if (/\b(sg|aqr-c|swp-ing-ic|aqw-l)\b/.test(cls)) { ensure().push(atom(n, sh)); flush(); continue; }
           var words = txt.split(/\s+/).length;
           if (n.children.length || words > 1) walk(n, sh || n.cloneNode(false));
-          else ensure().push(atom(n, sh));
+          else { ensure().push(atom(n, sh)); flush(); }
         }
       }
     }
@@ -89,7 +89,6 @@
   }
 
   var WRAP_SEL = [
-    '#sky-panel .swp-deg p',
     '#sky-panel .swp-ing',
     '#sky-panel .swp-read',
     '#sky-panel .swp-fold p',
