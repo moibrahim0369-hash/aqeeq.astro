@@ -33,7 +33,9 @@
     '#sky-panel .aqrd[hidden]{display:none!important}',
     '#sky-panel .aqrd-h{position:sticky!important;top:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;background:#6A2038!important;color:#fff!important;padding:14px 16px!important;font:700 16px/1.4 Cairo,sans-serif!important;z-index:2!important}',
     '#sky-panel .aqrd-x{background:#fff!important;color:#6A2038!important;border:0!important;border-radius:999px!important;padding:8px 16px!important;font:700 13.5px/1 Cairo,sans-serif!important}',
-    '#sky-panel .aqrd-b{padding:14px 14px 40px!important;display:flex!important;flex-direction:column!important;gap:12px!important}',
+    '#sky-panel .aqrd .swp-ingwrap:empty{display:none!important}'
+    + '#sky-panel .aqrd .trm-ring:empty{display:none!important}'
+    + '#sky-panel .aqrd-b{padding:14px 14px 40px!important;display:flex!important;flex-direction:column!important;gap:12px!important}',
     '#sky-panel .aqrd-open{display:block!important;width:100%!important;margin:16px 0 6px!important;padding:15px 16px!important;border:0!important;border-radius:14px!important;background:#6A2038!important;color:#fff!important;font:700 16px/1.3 Cairo,sans-serif!important}',
     '#sky-panel .trm-ring{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px 14px!important;border-radius:14px!important}',
     '#sky-panel .trm-ring-t{width:100%!important}',
@@ -239,7 +241,7 @@
     for (var i = 0; i < kids.length; i++) {
       var k = kids[i];
       if (k === page || k.classList.contains('aqrd') || k.classList.contains('aqrd-open')) continue;
-      if (k.classList.contains('swp-hero')) continue;
+      if (k.classList.contains('swp-hero') || k.classList.contains('aqr-block')) continue;
       rest.appendChild(k.cloneNode(true));
     }
   }
@@ -258,7 +260,12 @@
     var sels = ['.swp-deg', '.swp-ingwrap', '.swp-ing', '.trm-ring'];
     for (var si = 0; si < sels.length; si++) {
       var ns = p.querySelectorAll(sels[si]);
-      for (var ni = 0; ni < ns.length; ni++) { if (!ns[ni].closest('.aqrd')) top.appendChild(ns[ni]); }
+      for (var ni = 0; ni < ns.length; ni++) {
+        var nn = ns[ni];
+        if (nn.closest('.aqrd')) continue;
+        if (nn.classList.contains('swp-ingwrap') && !(nn.innerText || '').trim()) { nn.style.setProperty('display', 'none', 'important'); continue; }
+        top.appendChild(nn);
+      }
     }
     var btn = p.querySelector('.aqrd-open');
     if (!btn) {
