@@ -1,6 +1,29 @@
-/* عقيق أسترو — Service Worker: استقبال إشعارات الويب وعرضها */
+/* عقيق أسترو — Service Worker: إشعارات الويب + تحديث فوري للصفحات.
+   سياسة التخزين: شبكة-أولًا للصفحات (HTML). مفيش خدمة نسخة قديمة أبدًا.
+   الأصول الثابتة بأسماء فيها بصمة بتتخدم من الشبكة عادي، والكاش بيتشال عند كل تفعيل. */
+var CACHE = 'aq-sw-pages-202612071015';
+
 self.addEventListener('install', function () { self.skipWaiting(); });
-self.addEventListener('activate', function (event) { event.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', function (event) {
+  event.waitUntil(self.clients.claim().then(function () {
+    return caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    });
+  }));
+});
+
+/* شبكة-أولًا للصفحات: أي تحديث في الموقع بيوصل على طول. الكاش للطوارئ بس. */
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET' || req.mode !== 'navigate') return;
+  event.respondWith(
+    fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+      return res;
+    }).catch(function () { return caches.match(req).then(function (r) { return r || caches.match('/'); }); })
+  );
+});
 
 self.addEventListener('push', function (event) {
   var data = {};
