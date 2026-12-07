@@ -222,10 +222,13 @@
     return '<span class="nt-cons' + (it.kind === 'aspect' ? ' nt-two' : '') + '">' + h + '</span>';
   }
   function card(it) {
-    return '<button type="button" class="nt-card" data-id="' + esc(it.id) + '" style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
+    var u = trURL(it);
+    var open = u ? '<a class="nt-card" href="' + esc(u) + '" data-id="' + esc(it.id) + '"' : '<button type="button" class="nt-card" data-id="' + esc(it.id) + '"';
+    var shut = u ? '</a>' : '</button>';
+    return open + ' style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
       '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
-      '<span class="nt-vis">' + visual(it) + '</span></button>';
+      '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
   var PILL = '<div class="nt-head"><button type="button" class="nt-pill" data-open-page aria-label="العبورات الآن، افتح صفحة العبورات"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات الآن</h2></span><span class="nt-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></button></div>';
   function renderHome() {
