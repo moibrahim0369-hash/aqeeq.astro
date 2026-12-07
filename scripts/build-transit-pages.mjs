@@ -31,6 +31,23 @@ const THEME = {
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* لافتات المسرح التي تتكرر في كل صفحة: «مشهد من هذه الأيام:»، «ومشهد آخر:»، «نصيحة غريبة:»، «والوعد:».
+   تُزال من النص المعروض فتعود الجملة إلى سياقها، ولا يُحذف حرف من المتن. */
+const STAGE = /(^|[\n.؟!]\s*)(?:و?مشهد\s+(?:من هذه (?:الأيام|السنوات|السنة)|آخر|أخير يلخص العبور|صغير يلخص الدرس)|نصيحة غريبة|والوعد)\s*:\s*/g;
+const destage = (s) => String(s || '').replace(STAGE, '$1');
+
+/* جمل تنبيه المدة: واحدة في معظم الصفحات، وتتكرر حرفيًا. تُجمع في سطر واحد تحت «المدة» بدل أن تعود فقرة في كل صفحة. */
+const CAVEAT = /^(?:و?المدة (?:هنا|تقريبية)|ولا ينبغي أخذ هذه المدة)/;
+function splitCaveat(text) {
+  const body = [];
+  const caveat = [];
+  for (const s of String(text || '').split(/(?<=[.!؟])\s+/)) {
+    if (!s.trim()) continue;
+    (CAVEAT.test(s.trim()) ? caveat : body).push(s.trim());
+  }
+  return { body: body.join(' '), caveat: caveat.join(' ') };
+}
+
 /* تقسيم النص الطويل لفقرات عند نهايات الجمل، بحد أدنى للفقرة */
 function paras(text, min = 220) {
   const parts = String(text || '').split(/(?<=[.!؟])\s+/).filter(Boolean);
@@ -52,8 +69,9 @@ function page(t, all) {
   const desc = `ماذا يعني ${pAr} في ${sAr}: تفاصيل العبور ومدته، ثم تأثيره الكامل على مواليد ${sAr}.`;
   const url = `https://aqeeqastro.com/transits/${slug}/`;
 
-  const detailParas = paras(t.details, 180).map((p) => `<p>${esc(p)}</p>`).join('\n');
-  const effectParas = paras(t.effect, 260).map((p) => `<p>${esc(p)}</p>`).join('\n');
+  const det = splitCaveat(destage(t.details));
+  const detailParas = paras(det.body, 180).map((p) => `<p>${esc(p)}</p>`).join('\n');
+  const effectParas = paras(destage(t.effect), 260).map((p) => `<p>${esc(p)}</p>`).join('\n');
 
   const others = all
     .filter((x) => x.planet === t.planet && x.sign !== t.sign)
@@ -88,6 +106,7 @@ function page(t, all) {
 <h2>تفاصيل العبور</h2>
 ${detailParas}
 <p><b>المدة:</b> ${esc(t.duration || '')}</p>
+${det.caveat ? `<p class="note">${esc(det.caveat)}</p>` : ''}
 </section>
 
 <section id="effect">

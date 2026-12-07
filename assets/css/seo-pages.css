@@ -14,3 +14,6 @@ p{margin:.3em 0 1em}
 .faq h3{font-size:1.05rem;margin:1em 0 0;color:var(--bur)}.faq p{margin:.1em 0 1em}
 nav.o{margin-top:2em;padding-top:1em;border-top:1px solid #eadfcd;font-size:.95rem}nav.o a{color:var(--bur);margin-inline-end:14px}
 footer{text-align:center;color:var(--ink2);font-size:.85rem;padding:20px}
+.note{font-size:.9rem;color:var(--ink2);margin-top:.1em}
+nav.o a{display:inline-block;margin-inline-end:14px;margin-block-end:4px}
+nav.o a+a::before{content:"·";color:#cdb583;margin-inline-end:10px}
