@@ -53,6 +53,10 @@ html body #signs .sg-bn .sg-more{background:linear-gradient(180deg,rgba(255,255,
   box-shadow:0 6px 16px rgba(106,32,56,.14),inset 0 1px 0 rgba(255,255,255,.92)!important}
 
 /* ٧) كروت الزوايا أعمق (نفس الستايل، ظل أعمق بس) */
+/* لازم نتغلب على html body #sky .ax:not(#_a):not(#_b):not(#_c) اللي فيه !important */
 html body #sky #sky-asp .sky-asp-list > *{border-radius:18px!important;
+  box-shadow:0 1px 0 #fff inset,0 4px 8px rgba(106,32,56,.12),0 18px 34px rgba(106,32,56,.22)!important;
+  transform:translateY(-2px)}
+html body #sky#sky #sky-asp .sky-asp-list > .ax:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){border-radius:18px!important;
   box-shadow:0 1px 0 #fff inset,0 4px 8px rgba(106,32,56,.12),0 18px 34px rgba(106,32,56,.22)!important;
   transform:translateY(-2px)}
