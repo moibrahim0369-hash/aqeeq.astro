@@ -1,0 +1,18 @@
+/* صفحة /moon/ — القمر بالتفصيل. ملف مستقل، مش بيلمس أي CSS قديم. */
+.mn-live{background:linear-gradient(160deg,#fffdf8,#f8f1e3);border:1px solid #eadfcd;border-radius:18px;padding:16px 18px;margin:0 0 22px}
+.mn-live-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.mn-live-h h2{margin:0;font-size:1.05rem;color:var(--ink);font-weight:700}
+.mn-stamp{font-size:.78rem;color:var(--ink2)}
+.mn-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.mn-cell{border:1px solid #efe3ce;border-radius:14px;background:#fff;padding:10px 12px}
+.mn-cell b{display:block;font-size:.75rem;color:var(--ink2);font-weight:600;margin:0 0 4px}
+.mn-cell span{display:block;font-size:1.02rem;color:var(--ink);line-height:1.5}
+.mn-phase-line{margin:12px 0 0;font-size:.95rem;line-height:1.9;color:var(--ink)}
+.mn-next{display:grid;gap:8px}
+.mn-next-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border:1px solid #efe3ce;border-radius:12px;background:#fff;padding:9px 12px;font-size:.95rem}
+.mn-next-row b{color:var(--ink);font-weight:700}
+.mn-next-row.is-strong{background:#fffaf0;border-color:#e2d3b8}
+.mn-note{font-size:.78rem;color:var(--ink2);margin:10px 0 0}
+.mn-pending{color:var(--ink2);font-size:.9rem}
+.dn-grid a[aria-current="page"]{border-color:var(--bur);background:#fffaf0}
+.dn-grid a[aria-current="page"] b::after{content:" · الآن";color:var(--bur);font-weight:700}
