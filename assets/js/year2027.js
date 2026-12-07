@@ -73,7 +73,7 @@
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'عقيق · فترتي في 2027'});return;}catch(e){if(e.name==='AbortError')return;}}
   var a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);$('#y27-share-status').textContent='تم تجهيز الستوري للحفظ والمشاركة.';
  }
- function save(){var P=window.AqeeqPlatform;if(P&&P.saveReading){P.saveReading({type:'year2027',typeLabel:'تقرير سنة 2027',title:state.input.name||'سنتي في 2027',subtitle:state.input.date,route:'#year2027',inputs:state.input});}try{localStorage.setItem('aq-year2027-last',JSON.stringify(state.input));}catch(_){}var b=$('[data-y27-save]');if(b)b.textContent='تم الحفظ';}
+ function save(){var P=window.AqeeqPlatform;if(P&&P.saveReading){P.saveReading({type:'year2027',typeLabel:'تقرير سنة 2027 · من ٣٠ نوفمبر ٢٠٢٦ إلى ٣١ ديسمبر ٢٠٢٧',title:state.input.name||'سنتي في 2027',subtitle:state.input.date,route:'#year2027',inputs:state.input});}try{localStorage.setItem('aq-year2027-last',JSON.stringify(state.input));}catch(_){}var b=$('[data-y27-save]');if(b)b.textContent='تم الحفظ';}
  function edit(clear){closeSheet(true);out.hidden=true;out.innerHTML='';sec.classList.remove('y27-has');if(clear){form.reset();time.disabled=false;state=null;}sec.scrollTo({top:0});}
  function bind(){
   $('[data-y27-edit]').onclick=()=>edit(false);$('[data-y27-new]').onclick=()=>edit(true);$('[data-y27-save]').onclick=save;

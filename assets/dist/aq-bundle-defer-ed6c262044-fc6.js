@@ -3613,7 +3613,7 @@
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'عقيق · فترتي في 2027'});return;}catch(e){if(e.name==='AbortError')return;}}
   var a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);$('#y27-share-status').textContent='تم تجهيز الستوري للحفظ والمشاركة.';
  }
- function save(){var P=window.AqeeqPlatform;if(P&&P.saveReading){P.saveReading({type:'year2027',typeLabel:'تقرير سنة 2027',title:state.input.name||'سنتي في 2027',subtitle:state.input.date,route:'#year2027',inputs:state.input});}try{localStorage.setItem('aq-year2027-last',JSON.stringify(state.input));}catch(_){}var b=$('[data-y27-save]');if(b)b.textContent='تم الحفظ';}
+ function save(){var P=window.AqeeqPlatform;if(P&&P.saveReading){P.saveReading({type:'year2027',typeLabel:'تقرير سنة 2027 · من ٣٠ نوفمبر ٢٠٢٦ إلى ٣١ ديسمبر ٢٠٢٧',title:state.input.name||'سنتي في 2027',subtitle:state.input.date,route:'#year2027',inputs:state.input});}try{localStorage.setItem('aq-year2027-last',JSON.stringify(state.input));}catch(_){}var b=$('[data-y27-save]');if(b)b.textContent='تم الحفظ';}
  function edit(clear){closeSheet(true);out.hidden=true;out.innerHTML='';sec.classList.remove('y27-has');if(clear){form.reset();time.disabled=false;state=null;}sec.scrollTo({top:0});}
  function bind(){
   $('[data-y27-edit]').onclick=()=>edit(false);$('[data-y27-new]').onclick=()=>edit(true);$('[data-y27-save]').onclick=save;
@@ -4609,7 +4609,7 @@
       rows.forEach(function (x) {
         var li = document.createElement('li'); li.className = 'adm-row';
         var h = document.createElement('div'); h.className = 'adm-info';
-        [['', (x.full_name || '') + ' · ' + x.email], ['', /^year2027_/.test(x.product_code || '') ? 'تقرير سنة 2027' : (x.product_code === 'full_report' ? 'التقرير الشخصي الكامل' : x.product_code)], ['', (METHODS[x.method] || { label: x.method }).label + ' · ' + fmtPrice(x.amount_cents, x.currency)], ['ltr', x.reference], ['', new Date(x.created_at).toLocaleString('ar-EG')]].forEach(function (p, i) {
+        [['', (x.full_name || '') + ' · ' + x.email], ['', /^year2027_/.test(x.product_code || '') ? 'تقرير سنة 2027 · من ٣٠ نوفمبر ٢٠٢٦ إلى ٣١ ديسمبر ٢٠٢٧' : (x.product_code === 'full_report' ? 'القراءة الكاملة للخريطة الفلكية' : (/^karmic_tail_/.test(x.product_code || '') ? 'الذيل الكارمي' : x.product_code))], ['', (METHODS[x.method] || { label: x.method }).label + ' · ' + fmtPrice(x.amount_cents, x.currency)], ['ltr', x.reference], ['', new Date(x.created_at).toLocaleString('ar-EG')]].forEach(function (p, i) {
           var s = document.createElement(i === 0 ? 'strong' : 'span'); if (p[0]) s.dir = p[0]; s.textContent = p[1]; h.appendChild(s);
         });
         li.appendChild(h);
