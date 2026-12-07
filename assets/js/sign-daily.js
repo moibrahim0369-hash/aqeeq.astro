@@ -93,21 +93,6 @@
     document.body.appendChild(p); p.scrollTop = 0;
   }
   function skyCard(i) {
-    /* الكارت الجديد: مكوّن AqDayCard (جمل قوية + شيت كامل). لو مش محمّل نرجع للقديم. */
-    if (window.AqDayCard) {
-      var box = document.createElement('section'); box.className = 'swm-day';
-      var mount = function () {
-        var ch = window.AqSkyChart;
-        if (!ch || ch.sign !== i) return false;
-        window.AqDayCard.render(box, { sign: i, items: ch.items });
-        return true;
-      };
-      if (!mount()) {
-        var h = function () { if (mount()) document.removeEventListener('aq:chart-data', h); };
-        document.addEventListener('aq:chart-data', h);
-      }
-      box.setAttribute('data-sg', i); return box;
-    }
     var c = compose(i); if (!c) return null;
     var esc = function (t) { return String(t).replace(/[&<>]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]; }); };
     var d = document.createElement('section'); d.className = 'swm-day';
