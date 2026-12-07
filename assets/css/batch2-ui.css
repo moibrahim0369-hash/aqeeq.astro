@@ -61,9 +61,20 @@ html body #sky#sky #sky-asp .sky-asp-list > .ax:not(#_a):not(#_b):not(#_c):not(#
   box-shadow:0 1px 0 #fff inset,0 4px 8px rgba(106,32,56,.12),0 18px 34px rgba(106,32,56,.22)!important;
   transform:translateY(-2px)}
 
-/* ٨) زر «اقرأ التفاصيل» الحقيقي في صفحة الأبراج: كلاسه .sg-lmore مش .sg-more */
-html body #signs#signs .sg-bn .sg-lmore:not(#_a):not(#_b):not(#_c){background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,248,236,.5))!important;
+/* ٨) زر «اقرأ التفاصيل» في صفحة الأبراج: كلاسه .sg-lmore، وقواعده القديمة فيها !important بسلسلة :not فمحتاجين أقوى منها */
+html body #signs#signs#signs .sg-bn .sg-lmore:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14){background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,248,236,.5))!important;
   -webkit-backdrop-filter:blur(12px) saturate(165%)!important;backdrop-filter:blur(12px) saturate(165%)!important;
   border:1px solid rgba(201,168,106,.6)!important;border-radius:999px!important;
   color:#5A1A2E!important;-webkit-text-fill-color:#5A1A2E!important;font-weight:700!important;
   box-shadow:0 6px 16px rgba(106,32,56,.14),inset 0 1px 0 rgba(255,255,255,.92)!important}
+
+/* ٩) زر «تغيير البرج» في صفحة الأبراج: كلاسه .sg-chg */
+html body #signs#signs#signs .sg-bar .sg-chg:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14){position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,250,238,.42))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important;
+  border:1px solid rgba(201,168,106,.85)!important;border-radius:999px!important;
+  color:#5A1A2E!important;-webkit-text-fill-color:#5A1A2E!important;font-weight:700!important;
+  box-shadow:0 8px 20px rgba(106,32,56,.16),inset 0 1px 0 rgba(255,255,255,.95)!important}
+html body #signs#signs#signs .sg-bar .sg-chg:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14)::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-18deg);animation:aqShine 3.6s ease-in-out infinite;pointer-events:none}
