@@ -5098,7 +5098,8 @@
   var DISCOVER = ['#chart', '#matrix', '#lifepath', '#saju', '#sky', '#astro-maps', '#signs'];
   var ALIAS = { '#life-path-synastry': '#lifepath', '#lifepath-compat': '#lifepath', '#matrix-compat': '#matrix', '#matrix-child': '#matrix', '': '#home' };
 
-  function lock() { root.classList.toggle('aqn-lock', !!($('#aqn-sheet.is-open') || ($('#aqh-menu') && !$('#aqh-menu').hidden))); }
+  function lock() { root.classList.toggle('aqn-lock', !!($('#aqn-sheet.is-open') || $('#aqn-you-sheet.is-open') || ($('#aqh-menu') && !$('#aqh-menu').hidden))); }
+  window.AQNavLock = lock;
   function fadeIn(scrim) { scrim.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { scrim.classList.add('is-open'); }); }); }
   function fadeOut(scrim) { scrim.classList.remove('is-open'); setTimeout(function () { if (!scrim.classList.contains('is-open')) scrim.hidden = true; }, 260); }
   function trap(box, e) {
@@ -5147,13 +5148,23 @@
 
   /* ---- ورقة اكتشف ذاتك ---- */
   var btn = $('#aqn-discover-btn'), sheet = $('#aqn-sheet'), sScrim = $('#aqn-scrim');
+  var navPushed = false, navFromPop = false;
   function setSheet(v) {
     if (!btn || !sheet) return;
     btn.setAttribute('aria-expanded', v ? 'true' : 'false');
-    if (v) { sheet.hidden = false; sheet.removeAttribute('hidden'); void sheet.offsetWidth; sheet.classList.add('is-open'); fadeIn(sScrim); setTimeout(function () { var a = $('a', sheet); if (a) a.focus({ preventScroll: true }); }, 80); }
-    else { sheet.classList.remove('is-open'); fadeOut(sScrim); setTimeout(function () { if (!sheet.classList.contains('is-open')) sheet.hidden = true; }, 320); }
+    if (v) { sheet.hidden = false; sheet.removeAttribute('hidden'); void sheet.offsetWidth; sheet.classList.add('is-open'); fadeIn(sScrim); setTimeout(function () { var a = $('a', sheet); if (a) a.focus({ preventScroll: true }); }, 80);
+      if (!navPushed) { try { history.pushState({ aqSheet: 'discover' }, '', location.href); navPushed = true; } catch (e) {} } }
+    else { sheet.classList.remove('is-open'); fadeOut(sScrim); setTimeout(function () { if (!sheet.classList.contains('is-open')) sheet.hidden = true; }, 320);
+      var had = navPushed; navPushed = false;
+      if (!navFromPop && had && history.state && history.state.aqSheet === 'discover') { try { history.back(); } catch (e) {} } }
     lock();
   }
+  /* زر الرجوع في الموبايل: أي ورقة مفتوحة تتقفل، وقفل التمرير يتشال مهما كان الحال */
+  window.addEventListener('popstate', function () {
+    if (sheet && sheet.classList.contains('is-open')) { navFromPop = true; setSheet(false); navFromPop = false; }
+    if (window.AQCloseYouSheet) window.AQCloseYouSheet(true);
+    lock();
+  });
   if (btn && sheet && sScrim) {
     btn.addEventListener('click', function () { setSheet(!sheet.classList.contains('is-open')); });
     sScrim.addEventListener('click', function () { setSheet(false); });
@@ -5577,18 +5588,20 @@
   function buildSheet() {
     if (youSheet) return;
     youScrim = document.createElement('div'); youScrim.className = 'aqn-scrim'; youScrim.hidden = true;
-    youSheet = document.createElement('div'); youSheet.className = 'aqn-sheet aq-you-sheet'; youSheet.setAttribute('role', 'dialog'); youSheet.setAttribute('aria-modal', 'true'); youSheet.setAttribute('aria-label', 'انضم إلى مساحتك'); youSheet.hidden = true;
+    youSheet = document.createElement('div'); youSheet.id = 'aqn-you-sheet'; youSheet.className = 'aqn-sheet aq-you-sheet'; youSheet.setAttribute('role', 'dialog'); youSheet.setAttribute('aria-modal', 'true'); youSheet.setAttribute('aria-label', 'انضم إلى مساحتك'); youSheet.hidden = true;
     youSheet.innerHTML = '<span class="aqn-grab" aria-hidden="true"></span><h2>مساحتك أنت</h2>' +
       '<p class="aq-you-p">سجّل دخولك لتحصل على مميزات أكثر: نافذتك اليومية، توقعات برجك، تذكير بنمطك، وعبورات خريطتك في الوقت الحالي.</p>' +
       '<a class="aq-you-cta" href="#account">' + SVG('<path d="M4 6.500h16v11H4z"/><path d="m4 7 8 6 8-6"/>') + '<span>تسجيل الدخول بحساب Gmail</span></a>' +
       '<button type="button" class="aq-you-later" data-you-close>لاحقًا</button>';
     document.body.appendChild(youScrim); document.body.appendChild(youSheet);
-    youScrim.addEventListener('click', closeYou);
-    youSheet.addEventListener('click', function (e) { if (e.target.closest('a,[data-you-close]')) closeYou(); });
+    youScrim.addEventListener('click', function () { closeYou(false); });
+    youSheet.addEventListener('click', function (e) { if (e.target.closest('a,[data-you-close]')) closeYou(false); });
   }
-  function openYou() { buildSheet(); youSheet.hidden = false; youScrim.hidden = false; void youSheet.offsetWidth; youSheet.classList.add('is-open'); youScrim.classList.add('is-open'); }
-  function closeYou() { if (!youSheet) return; youSheet.classList.remove('is-open'); youScrim.classList.remove('is-open'); setTimeout(function () { youSheet.hidden = true; youScrim.hidden = true; }, 300); }
-  window.addEventListener('hashchange', closeYou);
+  var youPushed = false;
+  function openYou() { buildSheet(); youSheet.hidden = false; youScrim.hidden = false; void youSheet.offsetWidth; youSheet.classList.add('is-open'); youScrim.classList.add('is-open'); if (!youPushed) { try { history.pushState({ aqSheet: 'you' }, '', location.href); youPushed = true; } catch (e) {} } if (window.AQNavLock) window.AQNavLock(); }
+  function closeYou(fromPop) { if (!youSheet) return; youSheet.classList.remove('is-open'); youScrim.classList.remove('is-open'); setTimeout(function () { youSheet.hidden = true; youScrim.hidden = true; }, 300); var had = youPushed; youPushed = false; if (!fromPop && had && history.state && history.state.aqSheet === 'you') { try { history.back(); } catch (e) {} } if (window.AQNavLock) window.AQNavLock(); }
+  window.AQCloseYouSheet = function (fromPop) { if (youSheet && !youSheet.hidden) closeYou(!!fromPop); };
+  window.addEventListener('hashchange', function () { closeYou(true); });
   document.addEventListener('aq:wesync', function () { var a = document.querySelector('.bnav-item[data-we]'), me = document.querySelector('.bnav-item[data-nav="account"]'), on = !!window.__aqWeOn && location.hash === '#for-you'; if (a) a.classList.toggle('on', on); if (me && user && location.hash === '#for-you') me.classList.toggle('on', !on); });
   function renderBar() {
     if (!bar) return;

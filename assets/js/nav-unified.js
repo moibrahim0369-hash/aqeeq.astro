@@ -7,7 +7,8 @@
   var DISCOVER = ['#chart', '#matrix', '#lifepath', '#saju', '#sky', '#astro-maps', '#signs'];
   var ALIAS = { '#life-path-synastry': '#lifepath', '#lifepath-compat': '#lifepath', '#matrix-compat': '#matrix', '#matrix-child': '#matrix', '': '#home' };
 
-  function lock() { root.classList.toggle('aqn-lock', !!($('#aqn-sheet.is-open') || ($('#aqh-menu') && !$('#aqh-menu').hidden))); }
+  function lock() { root.classList.toggle('aqn-lock', !!($('#aqn-sheet.is-open') || $('#aqn-you-sheet.is-open') || ($('#aqh-menu') && !$('#aqh-menu').hidden))); }
+  window.AQNavLock = lock;
   function fadeIn(scrim) { scrim.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { scrim.classList.add('is-open'); }); }); }
   function fadeOut(scrim) { scrim.classList.remove('is-open'); setTimeout(function () { if (!scrim.classList.contains('is-open')) scrim.hidden = true; }, 260); }
   function trap(box, e) {
@@ -56,13 +57,23 @@
 
   /* ---- ورقة اكتشف ذاتك ---- */
   var btn = $('#aqn-discover-btn'), sheet = $('#aqn-sheet'), sScrim = $('#aqn-scrim');
+  var navPushed = false, navFromPop = false;
   function setSheet(v) {
     if (!btn || !sheet) return;
     btn.setAttribute('aria-expanded', v ? 'true' : 'false');
-    if (v) { sheet.hidden = false; sheet.removeAttribute('hidden'); void sheet.offsetWidth; sheet.classList.add('is-open'); fadeIn(sScrim); setTimeout(function () { var a = $('a', sheet); if (a) a.focus({ preventScroll: true }); }, 80); }
-    else { sheet.classList.remove('is-open'); fadeOut(sScrim); setTimeout(function () { if (!sheet.classList.contains('is-open')) sheet.hidden = true; }, 320); }
+    if (v) { sheet.hidden = false; sheet.removeAttribute('hidden'); void sheet.offsetWidth; sheet.classList.add('is-open'); fadeIn(sScrim); setTimeout(function () { var a = $('a', sheet); if (a) a.focus({ preventScroll: true }); }, 80);
+      if (!navPushed) { try { history.pushState({ aqSheet: 'discover' }, '', location.href); navPushed = true; } catch (e) {} } }
+    else { sheet.classList.remove('is-open'); fadeOut(sScrim); setTimeout(function () { if (!sheet.classList.contains('is-open')) sheet.hidden = true; }, 320);
+      var had = navPushed; navPushed = false;
+      if (!navFromPop && had && history.state && history.state.aqSheet === 'discover') { try { history.back(); } catch (e) {} } }
     lock();
   }
+  /* زر الرجوع في الموبايل: أي ورقة مفتوحة تتقفل، وقفل التمرير يتشال مهما كان الحال */
+  window.addEventListener('popstate', function () {
+    if (sheet && sheet.classList.contains('is-open')) { navFromPop = true; setSheet(false); navFromPop = false; }
+    if (window.AQCloseYouSheet) window.AQCloseYouSheet(true);
+    lock();
+  });
   if (btn && sheet && sScrim) {
     btn.addEventListener('click', function () { setSheet(!sheet.classList.contains('is-open')); });
     sScrim.addEventListener('click', function () { setSheet(false); });
