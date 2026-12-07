@@ -2,7 +2,7 @@
    الهيكل ثابت، والمحتوى الثابت بيتولد من جداول الموقع نفسها:
    assets/js/inline/page-06.js (PLANETS/SIGNS) وassets/data/transits/ (مقتطف قصير)
    وassets/js/daily-banner.js (سطر المباشر/المتراجع لكل كوكب).
-   الموضع الحسابي (البرج/الدرجة/البيت/الحالة) بيتحسب في المتصفح من sky-now-v1.js.
+   الموضع الحسابي (البرج/الدرجة/الحالة) بيتحسب في المتصفح من sky-now-v1.js.
    مفيش نص مقفول في الـHTML. التشغيل: node scripts/build-sky-planet-page.mjs (idempotent) */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -123,7 +123,8 @@ ${HEADER}
 <div class="sp-cell"><b>الحالة</b><span id="sp-state"><span class="sp-pending">…</span></span></div>
 <div class="sp-cell"><b>السرعة</b><span id="sp-speed">—</span></div>
 </div>
-<p class="sp-note" id="sp-place-note">الموضع بيتحسب لحظة فتح الصفحة من محرك الموقع نفسه.</p></section>
+<p class="sp-note" id="sp-place-note">الموضع بيتحسب لحظة فتح الصفحة من محرك الموقع نفسه.</p>
+</section>
 <div id="sp-body">${body}</div>
 <div class="dn-cta-box"><p id="sp-cta-note">عايز تعرف ${esc(p0.n)} فين في خريطتك أنت؟</p><a class="cta" href="../../#chart">احسب خريطتك</a></div>
 ${NAV}

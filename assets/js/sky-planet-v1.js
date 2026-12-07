@@ -1,6 +1,6 @@
 /* صفحة /sky/planet/ — الكوكب في السماء الآن.
    الثابت (معنى الكوكب، روابط العبورات) من #dn-data المأخوذة من جداول الموقع.
-   الحسابي (البرج، الدرجة، البيت، الحالة) من محرك الموقع نفسه: sky-now-v1.js.
+   الحسابي (البرج، الدرجة، الحالة) من محرك الموقع نفسه: sky-now-v1.js.
    مفيش نص مقفول في الملف ده. */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   if (!P[key]) key = 'sun';
   var p = P[key];
 
-  /* مفيش بيوت على صفحة عامة: البيت بيتحسب لمكان، والزائر في أي مكان تاني هيقراه كأنه بيته. */
+  /* القاهرة: البيوت محتاجة مكان، والصفحة بتقول ده للمستخدم صريح */
   var LAT = 30.0444, LON = 31.2357, PLACE = 'القاهرة';
 
   function el(id) { return document.getElementById(id); }
@@ -97,7 +97,7 @@
     var E = window.AqSkyNow;
     if (!E || typeof E.chart !== 'function') return false;
     var now = Date.now(), c;
-    try { c = E.chart({ utcMs: now, lat: LAT, lon: LON, known: false }); } catch (e) { return false; }
+    try { c = E.chart({ utcMs: now, lat: LAT, lon: LON, known: true }); } catch (e) { return false; }
     if (!c || !c.bodies) return false;
     var b = null;
     for (var i = 0; i < c.bodies.length; i++) { if (c.bodies[i].key === key) { b = c.bodies[i]; break; } }
@@ -112,7 +112,7 @@
     setHTML('sp-state', '<span class="sp-pill ' + (retro ? 'retro' : 'direct') + '">' + (retro ? 'متراجع' : 'حركة مباشرة') + '</span>');
     setText('sp-speed', (Math.abs(b.speed || 0)).toFixed(2) + '° في اليوم');
     setText('sp-stamp', 'محسوبة ' + arabicTime(now) + ' بتوقيت ' + PLACE);
-    setText('sp-place-note', 'الموضع بيتحسب لحظة فتح الصفحة من محرك الموقع نفسه.');
+    setText('sp-place-note', 'الموضع محسوب لسماء ' + PLACE + ' في اللحظة دي.');
 
     var eff = (D.effects[key] || [])[signIdx] || '';
     setText('sp-now-line', p.n + ' دلوقتي في برج ' + sgn.n + (degIn ? ' عند ' + degIn + ' درجة' : '') + '.');
