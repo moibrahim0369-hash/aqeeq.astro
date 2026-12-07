@@ -4,13 +4,13 @@
 @keyframes aqShine{0%,55%{left:-60%}85%,100%{left:130%}}
 
 /* ١) زر «تغيير البرج» */
-html body :is(#sky,#signs) .swm-chg{position:relative;overflow:hidden;border-radius:999px!important;
+html body :is(#sky,#signs) :is(.swm-chg,.sg-chg){position:relative;overflow:hidden;border-radius:999px!important;
   border:1px solid rgba(201,168,106,.85)!important;
   background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,250,238,.42))!important;
   -webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important;
   box-shadow:0 8px 20px rgba(106,32,56,.16),inset 0 1px 0 rgba(255,255,255,.95)!important;
   color:#5A1A2E!important;-webkit-text-fill-color:#5A1A2E!important;font-weight:700!important}
-html body :is(#sky,#signs) .swm-chg::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;
+html body :is(#sky,#signs) :is(.swm-chg,.sg-chg)::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
   transform:skewX(-18deg);animation:aqShine 3.6s ease-in-out infinite;pointer-events:none}
 
@@ -60,3 +60,10 @@ html body #sky #sky-asp .sky-asp-list > *{border-radius:18px!important;
 html body #sky#sky #sky-asp .sky-asp-list > .ax:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){border-radius:18px!important;
   box-shadow:0 1px 0 #fff inset,0 4px 8px rgba(106,32,56,.12),0 18px 34px rgba(106,32,56,.22)!important;
   transform:translateY(-2px)}
+
+/* ٨) زر «اقرأ التفاصيل» الحقيقي في صفحة الأبراج: كلاسه .sg-lmore مش .sg-more */
+html body #signs#signs .sg-bn .sg-lmore:not(#_a):not(#_b):not(#_c){background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,248,236,.5))!important;
+  -webkit-backdrop-filter:blur(12px) saturate(165%)!important;backdrop-filter:blur(12px) saturate(165%)!important;
+  border:1px solid rgba(201,168,106,.6)!important;border-radius:999px!important;
+  color:#5A1A2E!important;-webkit-text-fill-color:#5A1A2E!important;font-weight:700!important;
+  box-shadow:0 6px 16px rgba(106,32,56,.14),inset 0 1px 0 rgba(255,255,255,.92)!important}
