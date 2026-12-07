@@ -453,10 +453,13 @@
     if (window.AqUpGlyphs) window.AqUpGlyphs();
   }
   function renderOne(root, it) {
-    root.innerHTML = '<div class="nt-pg"><div class="nt-body"><article class="nt-one">' +
+    root.innerHTML = '<div class="nt-bg" style="--bg:url(' + esc(it.bg) + ')"></div><div class="nt-sin">' +
+      '<div class="nt-backbar"><a class="nt-back" href="/transits/now/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>كل العبورات</span></a></div>' +
+      '<article class="nt-one">' +
       '<div class="nt-top"><div class="nt-big">' + visual(it) + '</div><span class="nt-tg">' + it.school + (it.kind === 'aspect' ? ' · زاوية' : it.kind === 'phase' ? ' · طور القمر' : it.kind === 'retro' ? ' · تراجع' : '') + '</span>' +
       '<div class="nt-orn"><i></i><b>✦</b><i></i></div><h1>' + esc(it.title) + '</h1><p class="nt-ss">' + esc(it.sub) + '</p></div>' +
-      '<div class="nt-mtr"></div><div class="nt-pan"><div class="nt-txt"><p class="nt-wait">جارٍ تحميل النص…</p></div></div></article></div></div>';
+      '<div class="nt-mtr"></div><div class="nt-pan"><div class="nt-txt"><p class="nt-wait">جارٍ تحميل النص…</p></div></div>' +
+      '<div class="nt-foot"><a class="nt-b1" href="/transits/now/">كل العبورات الآن</a></div></article></div>';
     if (window.AqUpGlyphs) window.AqUpGlyphs();
     var mb = root.querySelector('.nt-mtr');
     try { var L = meters(it); if (mb) { mb.innerHTML = L.map(meterHTML).join(''); if (!L.length) mb.remove(); } } catch (e) { if (mb) mb.remove(); }
@@ -474,6 +477,7 @@
     var want = root.getAttribute('data-nowtr-item') || null; try { want = (new URLSearchParams(location.search)).get('t') || want; } catch (e) { }
     if (want) {
       var it = ITEMS.filter(function (x) { return x.id === want; })[0];
+      if (!it) { var k = root.getAttribute('data-nowtr-kind'); if (k) it = ITEMS.filter(function (x) { return x.kind === k; })[0]; }
       if (!it) { root.innerHTML = '<p class="nt-empty">هذا العبور لم يعد في السماء الآن. <a href="/transits/now/">كل العبورات الآن</a></p>'; return true; }
       renderOne(root, it); return true;
     }

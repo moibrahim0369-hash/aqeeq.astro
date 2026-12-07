@@ -690,7 +690,7 @@ const SITE_NAME = "عقيق أسترو";                       // اسم الم�
 const SITE_TAGLINE = "فلك وطاقة ومصفوفة القدر"; // الشعار
 const WA_URL = "https://wa.me/message/BWFSU4ZT25WKA1";               // رقم واتساب بالصيغة الدولية، بدون + وبدون صفر البداية (مصر: 20 ثم الرقم)
 const IG_USER = "mohamed.ibrahim.astro";                // يوزر انستجرام
-const FORECAST_LABEL = "توقعات أكتوبر ٢٠٢٦";    // عنوان الفترة في توقعات الأبراج، غيّره مع كل تحديث
+const FORECAST_LABEL = "توقعات " + new Date().toLocaleDateString("ar-EG", { month: "long", year: "numeric" });    // عنوان الفترة: الشهر الحالي تلقائيًا، فلا يتقادم
 
 /* الكورسات
    - soon:true  يظهر "قريبًا" وزر "بلغني لما ينزل" على واتساب

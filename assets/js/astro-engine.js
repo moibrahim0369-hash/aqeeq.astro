@@ -1,6 +1,8 @@
-/* محرّك الحساب الفلكي وحده، مقتطع من assets/js/inline/page-06.js كما هو.
+/* محرّك الحساب الفلكي وحده.
    يستعمله في صفحات مستقلة تحتاج حساب المواضع دون واجهة الصفحة الرئيسية.
-   يُعاد توليده بـ node scripts/build-astro-engine.mjs — لا يُحرَّر يدويًا. */
+   مقتطع من assets/js/inline/page-06.js كما هو. لا يُحرَّر يدويًا.
+   source-sha256: c911e0332ee3f53cd292193d6839000f0624aee59a88bd2c2331cfc6a3b72438
+   يُعاد توليده بـ node scripts/build-astro-engine.mjs */
 const Astro = (() => {
   const RAD = Math.PI / 180, DEG = 180 / Math.PI;
   const norm = x => ((x % 360) + 360) % 360;

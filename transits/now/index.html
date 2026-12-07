@@ -12,19 +12,27 @@
 <link rel="stylesheet" href="../../assets/css/home-now-transits.css">
 <link rel="stylesheet" href="../../assets/css/forecast-cards-cons.css">
 <style>
-html,body{margin:0;background:#fbf7ef;color:#241d1f}
-.sg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 6px;max-width:640px;margin:0 auto}
-.sg-bar a{color:#6b1e34;text-decoration:none;font-weight:700;font-size:.92rem}
-.sg-bar .sg-brand{display:flex;align-items:center;gap:8px;font-weight:800}
-.sg-bar .sg-brand img{width:28px;height:28px;border-radius:8px}
+html,body{margin:0;background:#fbf7ef;background-image:none!important;color:#241d1f}
 #nowtr-standalone{max-width:640px;margin:0 auto;min-height:100vh;background:#fbf7ef;direction:rtl;font-family:"Cairo",sans-serif;display:flex;flex-direction:column}
 #nowtr-standalone .nt-pg{display:flex;flex-direction:column;height:auto;width:100%;margin:0 auto}
 #nowtr-standalone .nt-body{flex:1;padding:4px 16px 60px}
+#nowtr-standalone{position:relative;min-height:100vh}
+#nowtr-standalone .nt-bg{position:fixed;inset:0;z-index:0}
+#nowtr-standalone .nt-sin{position:relative;inset:auto;min-height:100vh;overflow:visible;z-index:1}
+#nowtr-standalone .nt-pg{height:auto}
+.aqp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:640px;margin:0 auto;background:#fbf7ef;border-bottom:1px solid rgba(107,30,52,.12)}
+.aqp-bar a{color:#6b1e34;text-decoration:none;font-weight:700;font-size:.92rem}
+.aqp-bar .aqp-brand{display:flex;align-items:center;gap:8px;font-weight:800}
+.aqp-bar .aqp-brand img{width:28px;height:28px;border-radius:8px}
+.nt-h1{margin:18px 0 2px;font-size:1.5rem;font-weight:800;color:#6b1e34;text-align:center;background:none;box-shadow:none;padding:0}
+#nowtr-standalone .nt-backbar{position:relative;z-index:2;display:flex;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0}
+#nowtr-standalone .nt-back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:.95rem;font-weight:700;text-decoration:none;background:rgba(0,0,0,.34);padding:7px 14px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#nowtr-standalone .nt-b1{color:#fff;background:rgba(0,0,0,.34);border-color:rgba(255,255,255,.42)}
 #nowtr-standalone .nt-one .nt-big{display:flex;justify-content:center;margin:8px 0 4px}
 </style>
 </head><body>
-<div class="sg-bar"><a class="sg-brand" href="/"><img src="/assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="/transits/now/">العبورات الآن</a></div>
-<main id="nowtr-standalone"><p class="nt-empty">جارٍ تحميل العبورات…</p></main>
+<div class="aqp-bar"><a class="aqp-brand" href="/"><img src="/assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="/">الرئيسية</a></div>
+<h1 class="nt-h1">العبورات الآن</h1><main id="nowtr-standalone"><p class="nt-empty">جارٍ تحميل العبورات…</p></main>
 <script src="../../astronomy.min.js"></script>
 <script src="../../assets/js/astro-engine.js"></script>
 <script src="../../assets/js/transit-articles.js"></script>
