@@ -263,7 +263,7 @@
     el.addEventListener('click', function (e) {
       if (e.target.closest('[data-close]')) return closeBtn();
       var f = e.target.closest('[data-f]'); if (f) { FIL = f.dataset.f; [].forEach.call(el.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b === f); }); body.innerHTML = pageBody(); return; }
-      var c = e.target.closest('.nt-card'); if (c) openSheet(c.dataset.id);
+      var c = e.target.closest('.nt-card'); if (c) goTr(c.dataset.id);
     });
   }
   /* عداد المدة: بداية ونهاية ومتبقٍ، محسوب من المحرك */
@@ -378,6 +378,19 @@
     return h + '</div>';
   }
 
+  /* كل كارت عبور يفتح صفحته المستقلة /transits/<planet>-in-<sign>/ (١٢٠ صفحة موجودة) */
+  var SGS = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
+  function trURL(it) {
+    if (!it || it.vedic || it.ecl || it.kind === 'aspect' || it.kind === 'phase' || it.kind === 'retro') return null;
+    if (!PN[it.p] || it.s == null || it.s < 0 || it.s > 11) return null;
+    return '/transits/' + it.p + '-in-' + SGS[it.s] + '/';
+  }
+  function goTr(id) {
+    var it = ITEMS.filter(function (x) { return x.id === id; })[0];
+    var u = trURL(it);
+    if (u) { location.href = u; return true; }
+    openSheet(id); return false;
+  }
   function openSheet(id) {
     var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it) return;
     if (SHEET) { SHEET.remove(); SHEET = null; } else pushH();
@@ -409,7 +422,7 @@
     ts.parentNode.insertBefore(HOME, ts); renderHome();
     HOME.addEventListener('click', function (e) {
       if (e.target.closest('[data-open-page]')) return openPage();
-      var c = e.target.closest('.nt-card'); if (c) openSheet(c.dataset.id);
+      var c = e.target.closest('.nt-card'); if (c) goTr(c.dataset.id);
     });
     if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
     return true;
