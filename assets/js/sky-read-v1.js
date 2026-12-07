@@ -200,13 +200,13 @@
   var remText = '';
   var STEP = { moon: 0.25, sun: 1, mercury: 1, venus: 1, mars: 2, jupiter: 8, saturn: 20, uranus: 40, neptune: 60, pluto: 60 };
   var CAP = { moon: 6, sun: 40, mercury: 60, venus: 90, mars: 120, jupiter: 450, saturn: 1300, uranus: 3200, neptune: 6500, pluto: 9500 };
-  var calcCache = { at: 0, v: '' };
+  var calcCache = { at: 0, v: '', k: '' };
   function arNum(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
   function spanText(left) {
     var h = left / 36e5, d = h / 24;
-    if (d < 2) return 'نحو ' + arNum(Math.max(1, Math.round(h))) + ' ساعة';
-    if (d < 60) return arNum(Math.round(d)) + ' يومًا';
-    var mo = d / 30.44; if (mo < 24) return arNum(Math.round(mo)) + ' شهرًا';
+    if (d < 2) { var hh = Math.max(1, Math.round(h)); return hh === 2 ? 'ساعتان' : 'نحو ' + arNum(hh) + ' ساعة'; }
+    if (d < 60) { var dd = Math.round(d); return dd === 2 ? 'يومان' : arNum(dd) + ' يومًا'; }
+    var mo = d / 30.44; if (mo < 24) { var mm = Math.round(mo); return mm === 2 ? 'شهران' : arNum(mm) + ' شهرًا'; }
     return arNum(Math.round(d / 365.25 * 10) / 10) + ' سنة';
   }
   function heroKey() {
@@ -219,8 +219,9 @@
   }
   /* جملة العد: من كارت المدة لو موجود، وإلا نحسبها بنفس أرقام الموقع */
   function calcCountdown() {
-    if (calcCache.v && Date.now() - calcCache.at < 6e5) return calcCache.v;
-    var k = heroKey(), A = window.Astro, D = window.AqSky;
+    var k = heroKey();
+    if (calcCache.v && calcCache.k === k && Date.now() - calcCache.at < 6e5) return calcCache.v;
+    var A = window.Astro, D = window.AqSky;
     if (!k || !A || !D || !A.lonOf || !A.jdFromMs) return calcCache.v || '';
     var out = '';
     try {
@@ -231,10 +232,10 @@
       if (n * st < cap) {
         for (var i = 0; i < 11; i++) { var m = (a + b) / 2; if (at(m) === sg) a = m; else b = m; }
         var end = (a + b) / 2, nx = at(b);
-        out = 'متبقٍّ ' + spanText(end - now) + ' حتى انتقال ' + D.PLANETS[k].n + ' إلى برج ' + D.SIGNS[nx].n;
+        out = 'يتبقّى ' + spanText(end - now) + ' على انتقال ' + D.PLANETS[k].n + ' إلى برج ' + D.SIGNS[nx].n;
       }
     } catch (e) { out = ''; }
-    calcCache.at = Date.now(); calcCache.v = out;
+    calcCache.at = Date.now(); calcCache.v = out; calcCache.k = k;
     return out;
   }
   function caption() {
