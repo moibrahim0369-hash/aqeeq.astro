@@ -4354,7 +4354,7 @@
     });
   });
   function pickEv(e) { var n = e.target.closest('[data-k]'); if (n) openPlanet(n.getAttribute('data-k')); }
-  function wheelEv(e) { var n = e.target.closest('.swc-pl[data-k]'); if (!n) { if (!e.target.closest('.swc-cap')) clearFocus(); return; } var k = n.getAttribute('data-k'); if (e.isTrusted && ["sun","moon","mars","mercury","jupiter","venus","saturn"].indexOf(k) > -1) { location.href = "/chart/planet/?p=" + k; return; } if (foc === k) clearFocus(); else focusPlanet(k); }
+  function wheelEv(e) { var n = e.target.closest('.swc-pl[data-k]'); if (!n) { if (!e.target.closest('.swc-cap')) clearFocus(); return; } var k = n.getAttribute('data-k'); if (foc === k) clearFocus(); else focusPlanet(k); }
   svg.addEventListener('click', wheelEv); gridEl.addEventListener('click', pickEv);
   capEl.addEventListener('click', function (e) { var o = e.target.closest('[data-open]'); if (o) { openPlanet(o.getAttribute('data-open')); return; } if (e.target.closest('[data-clear]')) clearFocus(); });
   svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wheelEv(e); } });

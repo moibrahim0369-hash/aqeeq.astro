@@ -3373,7 +3373,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   SIGNS.forEach((s, i) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "sg-pick";
     b.innerHTML = `${bdg(s.g)}<span>${s.n}</span>`;
-    b.addEventListener("click", (ev) => { pickSign(i); toTop(); if (ev && ev.isTrusted) { var SL = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"]; location.href = "/signs/" + SL[i] + "/"; } }); picker.appendChild(b); pbtns.push(b);
+    b.addEventListener("click", () => { pickSign(i); toTop(); }); picker.appendChild(b); pbtns.push(b);
   });
   (function () {
     let d = -1; try { const v = parseInt(localStorage.getItem("aq-sky-sign"), 10); if (v >= 0 && v < 12) d = v; } catch (e) {}
