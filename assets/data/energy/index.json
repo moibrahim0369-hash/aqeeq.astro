@@ -1,0 +1,446 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-08",
+ "items": [
+  {
+   "id": "silence-need",
+   "category": "الصمت والتأمل",
+   "title": "الصمت: ماذا يحدث حين لا نملأ الفراغ؟",
+   "hook": "اطفئ الشاشة. اجلس دقيقة بلا كلام وبلا موسيقى وبلا هاتف في يدك. ولاحظ كم احتجت من الوقت قبل أن تمتد يدك إلى شيء.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-20261124/silence-need.json"
+  },
+  {
+   "id": "uncomfortable-home-energy",
+   "category": "طاقة المكان",
+   "title": "البيت الذي لا يريحك: ما الذي قد يكون وراء الشعور، وما الذي يمكن تغييره؟",
+   "hook": "تعرف هذا الشعور: بيت تدخله فيشدّ كتفيك من أول خطوة، ولا تستطيع أن تقول لماذا. يسميه الناس «طاقة المكان». ما الذي يحدث فعلًا، وماذا تفعل به؟",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-20261124/uncomfortable-home-energy.json"
+  },
+  {
+   "id": "sea-vs-crowd",
+   "category": "طاقة المكان",
+   "title": "لماذا يريحك البحر وتضيق بالزحام؟",
+   "hook": "ساعتان في الزحام تستنزفانك كأنهما يوم كامل، وساعة أمام البحر تريحك كأنها إجازة. مزاج؟ رومانسية زائدة؟ أم أن في الأمر شيئًا حقيقيًا يستحق أن يُسمع؟",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-20261124/sea-vs-crowd.json"
+  },
+  {
+   "id": "boundaries-not-walls",
+   "category": "الحدود ومن يستنزفك",
+   "title": "الحدود ليست جدرانًا: كيف تحمي مساحتك دون اعتذار",
+   "hook": "تقول «حاضر» وفي داخلك «لا»، ثم تمضي السهرة تستنزف نفسك وتلومها على الاستنزاف.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-20261124/boundaries-not-walls.json"
+  },
+  {
+   "id": "body-knows-decisions",
+   "category": "الطاقة والجسد",
+   "title": "ما تشعر به قبل القرار: إشارة تُفحص، لا نبوءة تُتبع",
+   "hook": "قبل التوقيع يمرّ بك انقباض خفيف، أو ارتياح مفاجئ لا تجد له سببًا. يقولون «إحساسك يعرف قبل عقلك». هل هذا صحيح؟",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-20261124/body-knows-decisions.json"
+  },
+  {
+   "id": "meditation-for-restless",
+   "category": "الصمت والتأمل",
+   "title": "التأمل لمن لا يستطيع الجلوس ساكنًا",
+   "hook": "جربت التأمل مرة واحدة: جلست وأغمضت عينيك، وبعد دقيقتين كان ذهنك في سبعة أماكن وجسمك يتململ كتلميذ في آخر حصة. خلصت إلى أن التأمل ليس لك. قبل أن تحكم، ربما فتحت بابًا واحدًا من بيت كبير.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-20261124/meditation-for-restless.json"
+  },
+  {
+   "id": "past-life-symbolic",
+   "category": "الحظ والتقليد",
+   "title": "الحياة السابقة: بين إيمان وتقليد، أين تقف الفكرة؟",
+   "hook": "تدخل زقاقًا لأول مرة فتعرف أين ينعطف. أو تخاف من شيء لا تتذكر له قصة. أو يشدك زمن لم تعشه. يجيبك أحدهم: «هذه ذكريات حياة سابقة»، وتبقى الإجابة أثقل من السؤال.",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-20261124/past-life-symbolic.json"
+  },
+  {
+   "id": "astrology-wellness-retreats",
+   "category": "الحظ والتقليد",
+   "title": "الخلوات الفلكية: أسبوع بين الجبال لأجل نجومك",
+   "hook": "إعلان فندق في الجبل: يوغا عند اكتمال القمر، وجلسة قراءة خريطة، وتدليك على ضوء الشموع. وسعر واحد يضم كل هذا.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-20261124/astrology-wellness-retreats.json"
+  },
+  {
+   "id": "astrology-resonance-meaning",
+   "category": "الحظ والتقليد",
+   "title": "«هذا بالضبط أنا!»: لماذا نشعر أن القراءة كُتبت لنا، وماذا يعني هذا",
+   "hook": "تقرأ وصف برجك فتقول «هذا أنا». ثم تقرأ وصف برج غيرك فتجد نفسك فيه أيضًا.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-20261124/astrology-resonance-meaning.json"
+  },
+  {
+   "id": "when-to-check-your-horoscope",
+   "category": "الحظ والتقليد",
+   "title": "متى ترجع إلى برجك؟ ومتى تتوقف؟ دليل استخدام يحفظ لك عقلك",
+   "hook": "بعضهم يفتح البرج كل صباح قبل أن يفتح بريده. وبعضهم يستشير فلكيًا قبل أن يشتري سيارة. ما هي الحدود المعقولة؟",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-20261124/when-to-check-your-horoscope.json"
+  },
+  {
+   "id": "luck-flow-and-your-own-kind-of-luck",
+   "category": "الحظ والتقليد",
+   "title": "كيف تغيّر مجرى حظك؟ عادات صغيرة وحظك الخاص الذي لا تلاحظه",
+   "hook": "الحظ في الغالب هو نتيجة أنك تفتح بابًا أكثر من غيرك. وهذا يمكن تدريبه. ولكل إنسان نوع من الحظ يتكرر معه، والمهم أن يلاحظه.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-release-20261124c/luck-flow-and-your-own-kind-of-luck.json"
+  },
+  {
+   "id": "advice-future-self-and-farewell-reflection",
+   "category": "الحظ والتقليد",
+   "title": "النصيحة التي تكررها، ورسالة نفسك المستقبلية، وماذا سيقولون في وداعك؟",
+   "hook": "النصيحة التي توزعها على الجميع بسخاء هي غالبًا الجملة التي لم يقلها لك أحد. وثلاث ورقات قصيرة تكفي لتسمعها.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-release-20261124c/advice-future-self-and-farewell-reflection.json"
+  },
+  {
+   "id": "bold-telepathy-call",
+   "category": "الحدس والخيوط",
+   "title": "لماذا يتصل بك من كنت تفكر فيه للتو",
+   "hook": "هذه المصادفة تتكرر عند بعضنا أكثر من غيره، وفيها ما يستحق أن ننتبه له.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-call.json"
+  },
+  {
+   "id": "bold-meditation-restless",
+   "category": "الصمت والتأمل",
+   "title": "لماذا يزداد صخب رأسك حين تجلس لتصمت",
+   "hook": "أول مرة تجلس فيها لتصمت، قد تقوم بعد ثلاث دقائق وتقول: لا أصلح لهذا. والحقيقة أنك سمعت لأول مرة ما كان يدور في رأسك كل يوم.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-meditation-restless.json"
+  },
+  {
+   "id": "bold-energy-drainers",
+   "category": "الحدود ومن يستنزفك",
+   "title": "من يتركك متعبًا دون أن يفعل شيئًا",
+   "hook": "مهذب، وضحك، وسأل عن أحوالك. ثم احتجت إلى نصف ساعة صمت لتعود إلى نفسك.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-drainers.json"
+  },
+  {
+   "id": "bold-energy-cords",
+   "category": "الحدس والخيوط",
+   "title": "الخيوط الخفية التي تبقى بينك وبين من ابتعد",
+   "hook": "تقول إنك طويت الصفحة. ومع ذلك تعرف أحيانًا أنه يمر بيوم سيئ، وتغضب من هذه المعرفة لأنك لم تطلبها.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-cords.json"
+  },
+  {
+   "id": "bold-night-dreams-body",
+   "category": "الحظ والتقليد",
+   "title": "الأحلام التي تترك أثرًا فيك حين تستيقظ",
+   "hook": "لماذا يبقى الشعور حين يضيع الحلم؟ تقوم وفي صدرك دفء أو ثقل، ولا تتذكر من الليل شيئًا.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-night-dreams-body.json"
+  },
+  {
+   "id": "rare-smell-memory",
+   "category": "الحظ والتقليد",
+   "title": "رائحة واحدة تعيدك إلى بيت لم تعد تملكه",
+   "hook": "أقوى ما يحفظه الإنسان ليس صورة ولا صوتًا، بل رائحة مرت عليه في لحظة لا يتذكرها.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-new/rare-smell-memory.json"
+  },
+  {
+   "id": "bold-telepathy-silence",
+   "category": "الحدس والخيوط",
+   "title": "حين تعرف ما سيقوله قبل أن يقوله",
+   "hook": "تنظر إلى صديقك في المجلس فتعرف أنه يريد أن يغادر، وقبل أن يتكلم تكون قد أجبت. بين اثنين طال بينهما القرب لغة لا تحتاج إلى فم، ولها شروطها وحدودها.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-silence.json"
+  },
+  {
+   "id": "bold-meditation-body",
+   "category": "الصمت والتأمل",
+   "title": "ما تقوله المعدة والكتفان حين تسكت",
+   "hook": "الصمت الحقيقي لا يبدأ في الرأس. يبدأ في أماكن لم تنتبه إليها منذ سنين: كتفان مرفوعان، وفك مشدود، وبطن مقبوض.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-meditation-body.json"
+  },
+  {
+   "id": "bold-energy-room",
+   "category": "طاقة المكان",
+   "title": "لماذا تشعر بأن غرفة ما ثقيلة حين تدخلها",
+   "hook": "دقيقة واحدة داخل الشقة كانت كافية لتعرف أنك لن تسكنها، ولم تجد جملة تشرح بها ذلك للوسيط.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-room.json"
+  },
+  {
+   "id": "bold-trust-body-signal",
+   "category": "الحدس والخيوط",
+   "title": "الشعور الذي يسبق الخبر: كيف تعرف قبل أن يُقال",
+   "hook": "ثقل غامض يسبق المكالمة بساعات، وخفة بلا سبب تسبق خبرًا حلوًا. لا أحد علّمك كيف تقرأ هذه الأشياء.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-trust-body-signal.json"
+  },
+  {
+   "id": "bold-meditation-night",
+   "category": "الصمت والتأمل",
+   "title": "ما يحدث لروحك في العشر دقائق قبل النوم",
+   "hook": "ليست الساعات الطويلة هي التي تصنع الهدوء. هي نافذة صغيرة تتركها كل ليلة قبل أن يأخذك النوم، فتقرر كيف ستنام.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-meditation-night.json"
+  },
+  {
+   "id": "rare-grief-birthdays",
+   "category": "الحظ والتقليد",
+   "title": "عيد ميلاد من رحل: اليوم الذي لا يعرف أحد كيف يمرّ فيه",
+   "hook": "يمرّ التاريخ كل عام بلا ضجيج، ويعرف قلبك وحده أنه عاد.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-new/rare-grief-birthdays.json"
+  },
+  {
+   "id": "bold-energy-after-crowd",
+   "category": "طاقة المكان",
+   "title": "لماذا تعود من بعض اللقاءات منهكًا كأنك حملت شيئًا",
+   "hook": "في السيارة وحدك يطبق الصمت أثقل مما كان الضجيج قبل ساعة. العشاء مرّ على ما يرام، وقوتك نفدت.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-after-crowd.json"
+  },
+  {
+   "id": "bold-telepathy-dream-call",
+   "category": "الحدس والخيوط",
+   "title": "حين تحلم بشخص فيتصل بك في الصباح",
+   "hook": "ثلاث مرات رأيته في الحلم، وفي كل مرة رنّ الهاتف قبل أن تشرب قهوتك.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-dream-call.json"
+  },
+  {
+   "id": "bold-silence-meditation-fear",
+   "category": "الصمت والتأمل",
+   "title": "ما يظهر في الدقيقة الخامسة من الصمت",
+   "hook": "الدقائق الأولى تمر في قائمة المهام. وفي الخامسة يظهر ما كنت تهرب منه، وتسمع فجأة صوتًا قديمًا يتكلم.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-silence-meditation-fear.json"
+  },
+  {
+   "id": "bold-energy-gifts-given",
+   "category": "طاقة المكان",
+   "title": "الهدية التي لا تستطيع أن ترميها وأنت تعرف من أعطاك إياها",
+   "hook": "في الدرج سوار أو كتاب أو وشاح، لا تلبسه ولا تتخلص منه. يدك تمر عليه كل مرة وتتجاوزه.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-gifts-given.json"
+  },
+  {
+   "id": "bold-energy-new-house",
+   "category": "طاقة المكان",
+   "title": "ما تشعر به في الليلة الأولى بعد الانتقال إلى بيت جديد",
+   "hook": "الصناديق في كل مكان، والجدران غريبة، وفي الظلام تسمع بيتًا لا يعرفك بعد.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-new-house.json"
+  },
+  {
+   "id": "bold-energy-silence-two",
+   "category": "الصمت والتأمل",
+   "title": "الصمت المريح بين شخصين: ماذا يعني أنكما لا تحتاجان إلى الكلام",
+   "hook": "نصف ساعة بلا كلمة، ولم يشعر أحدكما أن عليه أن يقول شيئًا. الهواء بينكما صار أوسع.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-silence-two.json"
+  },
+  {
+   "id": "bold-telepathy-pet-knows",
+   "category": "الحدس والخيوط",
+   "title": "حين يعرف حيوانك الأليف أنك حزين قبل أن تقول",
+   "hook": "جلست على الأريكة بصمت، فجاء الكلب ووضع رأسه على ركبتك.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-pet-knows.json"
+  },
+  {
+   "id": "bold-energy-after-argument-room",
+   "category": "طاقة المكان",
+   "title": "الغرفة التي بقيت ثقيلة بعد الشجار",
+   "hook": "انتهى الكلام منذ ساعة، لكن الهواء في الغرفة ما زال يحمل شيئًا لا تراه.",
+   "readingTime": 2,
+   "bodyUrl": "assets/data/articles-bold/bold-energy-after-argument-room.json"
+  },
+  {
+   "id": "bold-envy-of-close-circle",
+   "category": "الحسد",
+   "title": "الحسد الذي يأتي من أقرب مائدة",
+   "hook": "هنأتك بحرارة ثم سألتك عن المبلغ. ومنذ ذلك اليوم لم يعد أي شيء بينكما كما كان.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-envy-of-close-circle.json"
+  },
+  {
+   "id": "bold-being-the-envied",
+   "category": "الحسد",
+   "title": "أن تكون موضع الحسد وتشعر بالذنب لأنك سعيد",
+   "hook": "صرت تخفي جزءًا من يومك الجيد كي لا يتغير صوت من يسمعك. ومنذ متى تدفع ثمن فرحك مقدمًا؟",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-being-the-envied.json"
+  },
+  {
+   "id": "bold-envying-someone-you-love",
+   "category": "الحسد",
+   "title": "حين تغار من إنجاز صديقك وتخجل من نفسك",
+   "hook": "ابتسمت وأنت تقرأ الخبر، ثم أغلقت الهاتف وبقيت دقيقة في الظلام. ماذا كان ذلك الشعور؟",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-envying-someone-you-love.json"
+  },
+  {
+   "id": "bold-telepathy-shared-mood",
+   "category": "الحدس والخيوط",
+   "title": "يحزن أحدكما فيبكي الآخر دون أن يعرف السبب",
+   "hook": "استيقظت بثقل في صدرك دون سبب، وفي المساء عرفت أن شريكك مرّ بيوم لم يخبرك عنه.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-shared-mood.json"
+  },
+  {
+   "id": "bold-telepathy-mother-knows",
+   "category": "الحدس والخيوط",
+   "title": "أمك تعرف من نبرة «ألو» أنك لست بخير",
+   "hook": "قلت «أنا بخير» بنبرة عادية تمامًا. وجاءك السؤال التالي: ماذا حدث؟",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-mother-knows.json"
+  },
+  {
+   "id": "bold-telepathy-thinking-of-the-gone",
+   "category": "الحدس والخيوط",
+   "title": "تفكر فيمن رحل فتصلك إشارة منه: ماذا يحدث حقًا",
+   "hook": "لم تتحدثا منذ ثلاث سنوات. وفي المساء الذي أخرجت فيه صورته من درج قديم رنّ هاتفك.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-telepathy-thinking-of-the-gone.json"
+  },
+  {
+   "id": "bold-shadow-what-you-judge",
+   "category": "ما نراه في غيرنا",
+   "title": "ما تزدريه في الآخرين يسكنك أنت",
+   "hook": "لم يكن في تصرفه ما يستحق كل هذا الغضب، وأنت تعرف ذلك. ومع ذلك لم تنم تلك الليلة.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-shadow-what-you-judge.json"
+  },
+  {
+   "id": "bold-shadow-niceness-mask",
+   "category": "ما نراه في غيرنا",
+   "title": "الطيبة التي تخفي غضبًا لم يُسمح له بالكلام",
+   "hook": "يقولون عنك إنك لا تغضب أبدًا. وأنت تعرف أن هذا لا يعني ما يظنونه.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-shadow-niceness-mask.json"
+  },
+  {
+   "id": "bold-shadow-envy-of-the-free",
+   "category": "ما نراه في غيرنا",
+   "title": "من تحسده في صمت: الذي يعيش كما يشاء",
+   "hook": "قلت عنه إنه غير مسؤول. وكنت تشاهد صور رحلته للمرة الثالثة.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-shadow-envy-of-the-free.json"
+  },
+  {
+   "id": "bold-drain-only-calls-when-sad",
+   "category": "الحدود ومن يستنزفك",
+   "title": "الشخص الذي لا يتصل إلا حين يكون تعبانًا",
+   "hook": "كل مكالمة منه تبدأ بجملة: «فيك تتكلم شوية؟» وكل مكالمة تنتهي وهو أخف وأنا أثقل.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-drain-only-calls-when-sad.json"
+  },
+  {
+   "id": "bold-drain-family-gathering",
+   "category": "الحدود ومن يستنزفك",
+   "title": "البيت الذي تدخله منتعشًا وتخرج منه منهكًا",
+   "hook": "دخلت البيت الساعة سبع، وخرجت الساعة عشر، وأنا أحبهم كلهم، وكنت أتمنى أن أكون في أي مكان آخر.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-drain-family-gathering.json"
+  },
+  {
+   "id": "bold-drain-people-pleaser",
+   "category": "الحدود ومن يستنزفك",
+   "title": "من يوافق على كل شيء ثم يختفي",
+   "hook": "وافق على كل شيء، ثم في يوم العشاء لم يرد على أحد، ولم يقل لماذا.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-drain-people-pleaser.json"
+  },
+  {
+   "id": "bold-gut-stomach-before-meeting",
+   "category": "إشارات الجسد",
+   "title": "المعدة التي تتكلم قبل أن تفتح فمك",
+   "hook": "وقفت أمام الباب، وشعرت بشيء يسقط في معدتي، ولم يكن هناك سبب واضح.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-gut-stomach-before-meeting.json"
+  },
+  {
+   "id": "bold-gut-goosebumps-truth",
+   "category": "إشارات الجسد",
+   "title": "القشعريرة التي تأتي حين يقال الحق",
+   "hook": "قال جملة قصيرة في مجلس، وشعرت بالقشعريرة تنتشر في ذراعي، ولم يعرف أحد أن الجملة كانت عني.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-gut-goosebumps-truth.json"
+  },
+  {
+   "id": "bold-gut-ignored-signal",
+   "category": "إشارات الجسد",
+   "title": "الإشارة التي تجاهلتها ثلاث مرات",
+   "hook": "قلت لنفسي في المرة الأولى إنني أبالغ. وفي الثانية قلت إنني متوتر. وفي الثالثة سكتّ.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-bold/bold-gut-ignored-signal.json"
+  },
+  {
+   "id": "chakras-seven-map",
+   "category": "الشاكرات",
+   "title": "الشاكرات السبع: خريطة قديمة للجسد، وكيف تُقرأ اليوم",
+   "hook": "سبع نقاط على عمود الجسد، لكل واحدة موضع ولون وصوت في التقليد الهندي. السؤال ليس هل تراها، بل ماذا تفعل بها.",
+   "readingTime": 4,
+   "bodyUrl": "assets/data/articles-energy/chakras-seven-map.json"
+  },
+  {
+   "id": "root-chakra-first-question",
+   "category": "الشاكرات",
+   "title": "شاكرا الجذر: أول ما يسأل عنه الجسد",
+   "hook": "في التقليد تقف في أسفل العمود، وتُرتبط بالأرض والأمان والبقاء. وأكثر ما يقال عنها اليوم ليس من التقليد، بل من حاجة الناس إلى الأمان.",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-energy/root-chakra-first-question.json"
+  },
+  {
+   "id": "sacral-chakra-desire",
+   "category": "الشاكرات",
+   "title": "شاكرا الساكين: الرغبة، والذنب الذي يُلبَس مكانها",
+   "hook": "في التقليد موضعها أسفل البطن، ولونها البرتقالي، وما تُنسب إليه: الرغبة والمتعة والحدود بيني وبينك. وأكثر ما يعطّلها ليس انسداد، بل ذنب قديم.",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-energy/sacral-chakra-desire.json"
+  },
+  {
+   "id": "solar-plexus-will",
+   "category": "الشاكرات",
+   "title": "الضفيرة الشمسية: الإرادة، والفرق بينها وبين الشدّ",
+   "hook": "مركز يُوصف بأنه بيت الإرادة والكرامة. وكثير مما نسميه إرادة قوية ليس إلا شدًّا مستمرًا في المعدة، لا يعرف أن يستريح.",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-energy/solar-plexus-will.json"
+  },
+  {
+   "id": "heart-chakra-giving",
+   "category": "الشاكرات",
+   "title": "شاكرا القلب: العطاء الذي لا يُشترط به مقابل",
+   "hook": "وسط الخريطة، ولونه الأخضر، وما يُنسب إليه: الحب والرحمة. والسؤال الذي يتكرر: كيف أعطي بلا أن أفقد نفسي؟",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-energy/heart-chakra-giving.json"
+  },
+  {
+   "id": "aura-what-tradition-says",
+   "category": "الطاقة والجسد",
+   "title": "الهالة: ما يقوله التقليد وما لا يقوله",
+   "hook": "الهالة تُوصف في أكثر من تقليد. لكن ما يُقال لك اليوم عن لونك ليس وصفًا، بل ادعاء عنك.",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-energy/aura-what-tradition-says.json"
+  },
+  {
+   "id": "grounding-walking-the-earth",
+   "category": "الطاقة والجسد",
+   "title": "الأرضية: المشي، والوقوف على شيء لا يتحرك",
+   "hook": "الأرض لا تسحب شيئًا منك. الانتباه إلى قدميك يفعل شيئًا آخر، وهو أقل من الوعد وأكثر منه في الوقت نفسه.",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-energy/grounding-walking-the-earth.json"
+  },
+  {
+   "id": "breath-and-energy",
+   "category": "الطاقة والجسد",
+   "title": "النَفَس: أقدم أداة، وأصغرها وعدًا",
+   "hook": "لا تحتاج إلى خريطة ولا إلى معلّم: أن تبطئ زفيرك هو أول ما يستطيع كل إنسان فعله.",
+   "readingTime": 3,
+   "bodyUrl": "assets/data/articles-energy/breath-and-energy.json"
+  }
+ ]
+}
