@@ -120,7 +120,7 @@
     // Right (40 yo / الشرق): طاقة السنة (المادة، الفلوس، الصحة، المجتمع)
     const C = reduceArcana(digitSum(year));
 
-    // Bottom (60 yo / الجنوب): طاقة الذيل الكارمي الأساسية (الكارما السابقة، الدرس المتكرر)
+    // Bottom (60 yo / الجنوب): طاقة الذيل الكرمي الأساسية (الكارما السابقة، الدرس المتكرر)
     const D = reduceArcana(A + B + C);
 
     return buildMatrixFromAnchors(A, B, C, D, { year, month, day }, today);
@@ -156,7 +156,7 @@
     const fatherCombined = reduceArcana(F + H);
     // خط الأم: من G إلى I
     const motherCombined = reduceArcana(G + I);
-    // المركز الكارمي للأسلاف:
+    // المركز الكرمي للأسلاف:
     // يُحسب من مجموع الزوايا الأربع كاملًا ثم يُختزل مرة واحدة (مطابق للموقع الأصلي: 22+20+13+15 = 70 → 7)
     const ancestralCenter = reduceArcana(F + G + H + I);
     // المركز المشترك الإجمالي:
@@ -166,8 +166,8 @@
     const A2 = reduceArcana(A + E); // النقطة الداخلية على المحور الأفقي (الجانب الشخصي)
     const B2 = reduceArcana(B + E); // النقطة الداخلية على المحور الرأسي (الجانب الروحي)
     const C2 = reduceArcana(C + E); // النقطة الداخلية على المحور الأفقي (الجانب المالي)
-    const D2 = reduceArcana(D + E); // النقطة الداخلية على المحور الرأسي (الجانب الكارمي)
-    const D3 = reduceArcana(D + D2); // النقطة الثالثة في ثالوث الذيل الكارمي
+    const D2 = reduceArcana(D + E); // النقطة الداخلية على المحور الرأسي (الجانب الكرمي)
+    const D3 = reduceArcana(D + D2); // النقطة الثالثة في ثالوث الذيل الكرمي
 
     // نقاط أقطار الأسلاف الداخلية:
     const F2 = reduceArcana(F + E); // نقطة وسيطة لخط الأب

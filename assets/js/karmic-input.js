@@ -23,13 +23,13 @@ function ic(k){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="non
 function banner(){var r=el('kt-result');if(!r||r.hidden||r.querySelector('.kt-banner'))return;var head=r.querySelector('.y27-rhead'),tri=r.querySelector('.b3-kt-tri');if(!head||!tri)return;
 var nm=(el('kt-name')&&el('kt-name').value||'').trim(),ds=(el('kt-date')&&el('kt-date').value||'').trim();
 var b=document.createElement('header');b.className='kt-banner';
-var k=document.createElement('span');k.className='kt-bk';k.textContent='ذيلك الكارمي';
+var k=document.createElement('span');k.className='kt-bk';k.textContent='ذيلك الكرمي';
 var n=document.createElement('b');n.className='kt-bn';n.textContent=nm||'هذه أرقام ذيلك';
 var t=document.createElement('div');t.className='kt-tools';
 t.innerHTML='<button type="button" data-kt-edit aria-label="تعديل البيانات">'+ic('edit')+'<span>تعديل البيانات</span></button><button type="button" data-kt-save aria-label="حفظ القراءة">'+ic('save')+'<span>حفظ</span></button>';
 b.appendChild(k);b.appendChild(n);b.appendChild(tri);b.appendChild(t);head.parentNode.replaceChild(b,head);
 t.querySelector('[data-kt-edit]').onclick=function(){var x=el('kt-edit');if(x)x.click();};
-var sv=t.querySelector('[data-kt-save]');sv.onclick=function(){var P=window.AqeeqPlatform;if(P&&P.saveReading)P.saveReading({type:'karmic',typeLabel:'الذيل الكارمي',title:nm||'ذيلي الكارمي',subtitle:ds,route:'#karmic',inputs:{name:nm,date:ds}});sv.classList.add('is-saved');var sp=sv.querySelector('span');if(sp)sp.textContent='تم الحفظ';};}
+var sv=t.querySelector('[data-kt-save]');sv.onclick=function(){var P=window.AqeeqPlatform;if(P&&P.saveReading)P.saveReading({type:'karmic',typeLabel:'الذيل الكرمي',title:nm||'ذيلي الكرمي',subtitle:ds,route:'#karmic',inputs:{name:nm,date:ds}});sv.classList.add('is-saved');var sp=sv.querySelector('span');if(sp)sp.textContent='تم الحفظ';};}
 function watch2(){var r=el('kt-result');if(!r)return;banner();new MutationObserver(banner).observe(r,{attributes:true,attributeFilter:['hidden'],childList:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch2);else watch2();
 })();

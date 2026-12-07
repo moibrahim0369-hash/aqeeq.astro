@@ -25,7 +25,7 @@
     return load('arcana-' + String(id).padStart(2, '0') + '.json', d => d && d.id === id && d.chakras && typeof d.chakras === 'object');
   }
 
-  /* الذيول الكارمية المنظّفة (Schema v2). بتتحمّل بس لما أكورديون الذيل يتفتح. */
+  /* الذيول الكرمية المنظّفة (Schema v2). بتتحمّل بس لما أكورديون الذيل يتفتح. */
   function karmicTails() {
     return load('karmic-tails.json', d => d && d.schemaVersion === 2 && Array.isArray(d.tails));
   }

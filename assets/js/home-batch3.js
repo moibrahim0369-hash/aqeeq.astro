@@ -10,7 +10,7 @@
 
   /* ---------- 1) شريط العروض: يتبدل كل 3 ثوان ---------- */
   var ROT = [
-    { t: 'ما الكارما التي تحملها؟', s: 'اعرف ذيلك الكارمي من مصفوفة القدر، وما يريده منك', href: '#karmic', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
+    { t: 'ما الكارما التي تحملها؟', s: 'اعرف ذيلك الكرمي من مصفوفة القدر، وما يريده منك', href: '#karmic', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
   ];
   function buildRot() {
     var host = $('#b3-rot'); if (!host) return; if (ROT.length < 2) host.classList.add('one');
@@ -77,7 +77,7 @@
 
   /* ---------- 5) تقارير استثمر في ذاتك: بداية مشوقة ثم التقرير الكامل ---------- */
   var REPORTS = [
-    { k: 'karmic', t: 'الذيل الكارمي', hook: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', go: '#matrix', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
+    { k: 'karmic', t: 'الذيل الكرمي', hook: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', go: '#matrix', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
       part: function (r) { var tr = r.karm; return '<div class="b3-badges">' + tr.map(function (n) { return '<span><b>' + n + '</b>' + esc(r.name(n)) + '</span>'; }).join('') + '</div><p>هذه أرقام ذيلك: الجذر الذي تحمله، ثم ما يتفرع عنه، ثم ما يظهر في سلوكك. ' + esc(r.name(tr[0])) + ' هو أول الخيط عندك.</p>'; },
       more: 'التقرير الكامل يشرح من أين جاء هذا الدرس، وكيف يظهر في علاقاتك ومالك وقراراتك، ثم روشتة عملية للتخفف من ثقله.' },
     { k: 'love', t: 'مسار العلاقات', hook: 'لماذا تتكرر نفس القصة في قلبك؟', go: '#relationships', ic: '<path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.400A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>',
@@ -90,7 +90,7 @@
       part: function (r) { return '<div class="b3-badges"><span><b>' + esc(r.sun) + '</b>برجك الشمسي</span></div><p>هذا وجهك الظاهر للناس. أما ما تشعر به من الداخل فيحكيه القمر والطالع.</p>'; },
       more: 'التقرير الكامل يضم طالعك وقمرك وبيوتك وكل كوكب في خريطتك بقراءة شخصية.' },
     { k: 'y27', t: 'ما سيحدث في 2027', hook: 'ما الفصول التي ستُغلق في حياتك العام القادم؟', go: '#year2027', ic: '<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>', direct: true,
-      more: 'اكتب بياناتك لتقرأ فترتك الحاكمة وعلاقاتك الكارمية ونقاط الحذر وأفضل مسار للعمل والمال في 2027.' }
+      more: 'اكتب بياناتك لتقرأ فترتك الحاكمة وعلاقاتك الكرمية ونقاط الحذر وأفضل مسار للعمل والمال في 2027.' }
   ];
   function calcR(ds) {
     var AD = window.AqeeqMatrixMethodAdapter, m = AD.calculateDestinyMatrix(ds), nm = function (n) { var i = AD.getArcanaInfo ? AD.getArcanaInfo(n) : null; return i && i.name ? i.name : 'الطاقة ' + n; };
@@ -104,7 +104,7 @@
     var inv = $('#invest'), grid = inv && $('.inv-grid', inv); if (!grid || $('#b3-vip')) return;
     var cards = [
       { t: 'ما سيحدث في 2027', q: 'ما الفصول التي ستُغلق في حياتك العام القادم؟', href: '#year2027', cls: 'a', img: 'assets/images/content/photo-transits.jpg', ic: '<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>' },
-      { t: 'الذيل الكارمي', q: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', href: '#karmic', cls: 'b', img: 'assets/images/content/photo-mirror-dim.jpg', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
+      { t: 'الذيل الكرمي', q: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', href: '#karmic', cls: 'b', img: 'assets/images/content/photo-mirror-dim.jpg', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
     ];
     var box = document.createElement('section'); box.id = 'b3-vip'; box.className = 'b3-vip';
     box.innerHTML = '<div class="b3-vip-track" tabindex="0" role="region" aria-label="التقارير المميزة، مرّر أفقيًا">' + cards.map(function (c) {
@@ -113,7 +113,7 @@
     grid.parentNode.insertBefore(box, grid);
   }
 
-  /* صفحة الذيل الكارمي المستقلة */
+  /* صفحة الذيل الكرمي المستقلة */
   function buildKarmic() {
     var sec = $('#karmic'); if (!sec) return;
     var form = $('#kt-form'), out = $('#kt-result'), err = $('#kt-err');
@@ -124,7 +124,7 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) { show('اختر اليوم والشهر والسنة كاملة.'); return; }
       var r; try { r = calcR(ds); } catch (x) { show('تعذر الحساب. راجع التاريخ.'); return; }
       var nm = ($('#kt-name').value || '').trim(), t = r.karm, LK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
-      out.innerHTML = '<div class="y27-rhead"><span class="y27-kick">ذيلك الكارمي' + (nm ? ' · ' + esc(nm) : '') + '</span><h3>هذه أرقام ذيلك</h3></div>' +
+      out.innerHTML = '<div class="y27-rhead"><span class="y27-kick">ذيلك الكرمي' + (nm ? ' · ' + esc(nm) : '') + '</span><h3>هذه أرقام ذيلك</h3></div>' +
         '<div class="b3-kt-tri">' + ['الجذر', 'الفرع', 'الظهور'].map(function (l, i) { return '<div class="b3-kt-n"><i class="kt-step">' + (i + 1) + '</i><small>' + l + '</small><b>' + t[i] + '</b><span>' + esc(r.name(t[i])) + '</span></div>'; }).join('') + '</div>' +
         '<div class="y27-about"><p>' + esc(r.name(t[0])) + ' هو أول الخيط عندك. منه يبدأ الدرس الذي تعود إليه، ثم يتفرع في ' + esc(r.name(t[1])) + '، ويظهر في سلوكك اليومي بصورة ' + esc(r.name(t[2])) + '.</p></div>' +
         '<div class="b3-lock kt-lock"><div class="kt-lock-h"><span class="kt-lk kt-lk-big">'+LK+'</span><b>ما لا يظهر هنا</b></div><ul class="kt-rows"><li><span class="kt-lk">'+LK+'</span><b>من أين جاء هذا الدرس</b></li><li><span class="kt-lk">'+LK+'</span><b>كيف يلمس علاقاتك</b></li><li><span class="kt-lk">'+LK+'</span><b>كيف يلمس مالك</b></li><li><span class="kt-lk">'+LK+'</span><b>كيف يلمس قراراتك</b></li><li><span class="kt-lk">'+LK+'</span><b>روشتة عملية للتخفف من ثقله</b></li></ul><p class="kt-pdf">يصلك التقرير الكامل بصيغة PDF بعد الدفع.</p><div class="b3-acts"><a class="b3-b1" href="#pay">افتح التقرير الكامل</a><a class="b3-b2" href="#pay">تحميل PDF</a></div></div>';

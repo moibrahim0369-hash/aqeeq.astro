@@ -30,7 +30,7 @@
     const age30 = corners.G;     // الركن العلوي الأيمن / سن 30
     const age40 = anchors.C;     // نقطة اليمين (سنة الميلاد / سن 40)
     const age50 = corners.H;     // الركن السفلي الأيمن / سن 50
-    const age60 = anchors.D;     // نقطة الأسفل (الذيل الكارمي / سن 60)
+    const age60 = anchors.D;     // نقطة الأسفل (الذيل الكرمي / سن 60)
     const age70 = corners.I || corners.F; // الركن السفلي الأيسر I = D+A / سن 70
 
     // حساب النقاط الوسيطة (كل 5 سنوات و 2.5 سنة)
@@ -215,7 +215,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     return load('arcana-' + String(id).padStart(2, '0') + '.json', d => d && d.id === id && d.chakras && typeof d.chakras === 'object');
   }
 
-  /* الذيول الكارمية المنظّفة (Schema v2). بتتحمّل بس لما أكورديون الذيل يتفتح. */
+  /* الذيول الكرمية المنظّفة (Schema v2). بتتحمّل بس لما أكورديون الذيل يتفتح. */
   function karmicTails() {
     return load('karmic-tails.json', d => d && d.schemaVersion === 2 && Array.isArray(d.tails));
   }
@@ -632,7 +632,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     // Right (40 yo / الشرق): طاقة السنة (المادة، الفلوس، الصحة، المجتمع)
     const C = reduceArcana(digitSum(year));
 
-    // Bottom (60 yo / الجنوب): طاقة الذيل الكارمي الأساسية (الكارما السابقة، الدرس المتكرر)
+    // Bottom (60 yo / الجنوب): طاقة الذيل الكرمي الأساسية (الكارما السابقة، الدرس المتكرر)
     const D = reduceArcana(A + B + C);
 
     return buildMatrixFromAnchors(A, B, C, D, { year, month, day }, today);
@@ -668,7 +668,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     const fatherCombined = reduceArcana(F + H);
     // خط الأم: من G إلى I
     const motherCombined = reduceArcana(G + I);
-    // المركز الكارمي للأسلاف:
+    // المركز الكرمي للأسلاف:
     // يُحسب من مجموع الزوايا الأربع كاملًا ثم يُختزل مرة واحدة (مطابق للموقع الأصلي: 22+20+13+15 = 70 → 7)
     const ancestralCenter = reduceArcana(F + G + H + I);
     // المركز المشترك الإجمالي:
@@ -678,8 +678,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     const A2 = reduceArcana(A + E); // النقطة الداخلية على المحور الأفقي (الجانب الشخصي)
     const B2 = reduceArcana(B + E); // النقطة الداخلية على المحور الرأسي (الجانب الروحي)
     const C2 = reduceArcana(C + E); // النقطة الداخلية على المحور الأفقي (الجانب المالي)
-    const D2 = reduceArcana(D + E); // النقطة الداخلية على المحور الرأسي (الجانب الكارمي)
-    const D3 = reduceArcana(D + D2); // النقطة الثالثة في ثالوث الذيل الكارمي
+    const D2 = reduceArcana(D + E); // النقطة الداخلية على المحور الرأسي (الجانب الكرمي)
+    const D3 = reduceArcana(D + D2); // النقطة الثالثة في ثالوث الذيل الكرمي
 
     // نقاط أقطار الأسلاف الداخلية:
     const F2 = reduceArcana(F + E); // نقطة وسيطة لخط الأب
@@ -1107,7 +1107,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       const caps = [
         ['الجوهر', P.anchors.A],
         ['مسار الحياة', lifePathOf(dateStr)],
-        ['الذيل الكارمي', P.anchors.D],
+        ['الذيل الكرمي', P.anchors.D],
         ['خط المال', P.channels.moneyPoint],
         ['خط الحب', P.channels.heartPoint]
       ];
@@ -1332,9 +1332,9 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
         ${nodeG('aqm-node-corner', 'personal', 'طاقة الشخصية والجوهر (اليوم)', A, pos.west, 26, null, '#8E6E85', 'personal_A')}
         ${nodeG('aqm-node-corner', 'talents', 'طاقة الروح والمواهب (الشهر)', B, pos.north, 26, null, '#8E6E85', 'talents_B')}
         ${nodeG('aqm-node-corner', 'money_line', 'طاقة المادة والصحة (السنة)', C, pos.east, 26, null, '#8B263E', 'year_C')}
-        ${nodeG('aqm-node-corner', 'karmic_tail', 'الذيل الكارمي الأساسي (Past Karma)', D, pos.south, 26, null, '#8B263E', 'tail_entry')}
-        ${nodeG('aqm-node-corner', 'karmic_tail', 'الذيل الكارمي (نقطة وسطى D3)', intermediate.D3, pos.D3, 19, null, '#FFFFFF', 'tail_D3')}
-        ${nodeG('aqm-node-corner', 'karmic_tail', 'الذيل الكارمي (مدخل القلب D2)', intermediate.D2, pos.D2, 19, null, '#C06C54', 'tail_D2')}
+        ${nodeG('aqm-node-corner', 'karmic_tail', 'الذيل الكرمي الأساسي (Past Karma)', D, pos.south, 26, null, '#8B263E', 'tail_entry')}
+        ${nodeG('aqm-node-corner', 'karmic_tail', 'الذيل الكرمي (نقطة وسطى D3)', intermediate.D3, pos.D3, 19, null, '#FFFFFF', 'tail_D3')}
+        ${nodeG('aqm-node-corner', 'karmic_tail', 'الذيل الكرمي (مدخل القلب D2)', intermediate.D2, pos.D2, 19, null, '#C06C54', 'tail_D2')}
         ${nodeG('aqm-node-ancestral', 'father_line', 'سلالة الأب العليا (مواهب الأب)', F, pos.northWest, 23, null, null, 'father_top')}
         ${nodeG('aqm-node-ancestral', 'mother_line', 'سلالة الأم العليا (مواهب الأم)', G, pos.northEast, 23, null, null, 'mother_top')}
         ${nodeG('aqm-node-ancestral', 'father_line', 'سلالة الأب السفلى (كارما المادة)', H, pos.southEast, 23, null, null, 'father_bottom')}
@@ -1357,7 +1357,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
         <!-- مركز الأجداد والمركز المشترك على المحور الأيمن (مطابق للأصل: 7 ثم 15) -->
         ${P.pairAxis
           ? nodeG('aqm-node-money', 'money_line', 'الشراكة — النقطة الداخلية على المحور الأيمن', ax.right.inner, [466, 400], 19, '', T.lgreen, 'axis_right_inner')
-            + nodeG('aqm-node-karmic', 'karmic_tail', 'الشراكة — القناة الكارمية الداخلية', ax.bottom.inner, [400, 468], 19, '', T.lgreen, 'axis_bottom_inner')
+            + nodeG('aqm-node-karmic', 'karmic_tail', 'الشراكة — القناة الكرمية الداخلية', ax.bottom.inner, [400, 468], 19, '', T.lgreen, 'axis_bottom_inner')
           : nodeG('aqm-node-ancestral', 'ancestral_programs', 'مركز الأجداد (مجموع الزوايا الأربع)', generational.ancestralCenter, [466, 400], 14, '', null, 'ancestral_center')
             + nodeG('aqm-node-ancestral', 'ancestral_programs', 'المركز المشترك (مركز الأجداد + المركز)', generational.commonCenter, [497, 400], 14, '', null, 'common_center')}
         <!-- المحور الرأسي الأعلى: B(9) ← 7 ← B2(16) -->
@@ -1385,7 +1385,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       .replace(/'/g, '&#039;');
   }
 
-  /* ===== الذيل الكارمي من karmic-tails.json (Schema v2) =====
+  /* ===== الذيل الكرمي من karmic-tails.json (Schema v2) =====
      بيتحمّل لما أكورديون الذيل يتفتح بس. لو الملف مش متاح أو الشفرة مش مسجلة،
      النص الحالي (من destiny-matrix-data.js) بيفضل زي ما هو. */
   function karmicTailV2Html(res, gender) {
@@ -1447,7 +1447,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       if (practical && Array.isArray(res.tail.protocol)) {
         practical.innerHTML = `<ol class="aqm-kt-protocol">${res.tail.protocol.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`;
       }
-      if (title) title.textContent = `الذيل الكارمي — ${res.tail.title.ar}`;
+      if (title) title.textContent = `الذيل الكرمي — ${res.tail.title.ar}`;
       item.dataset.ktCode = res.tail.code;
       // مزامنة الكبسولات والنص التمهيدي مع شفرة الذيل المحمّل فعلاً (كانت تعرض أرقام ذيل مربوط قديم)
       if (res.match !== 'redirect') {
@@ -1464,7 +1464,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
           });
         }
         const primary = item.querySelector('[data-slot="primary"] .aqm-slot-p');
-        if (primary) primary.innerHTML = `يتشكل ثالوث ذيلك الكارمي من الطاقات <strong>(${digits.join(' - ')})</strong>.`;
+        if (primary) primary.innerHTML = `يتشكل ثالوث ذيلك الكرمي من الطاقات <strong>(${digits.join(' - ')})</strong>.`;
       }
     }).catch(() => { delete item.dataset.ktState; });
   }
@@ -1624,9 +1624,9 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   const GEMINI_POSITIONS = ['core', 'money', 'love', 'tail_entry', 'mission'];
   const POSITION_LABEL = {
     core: 'الجوهر ومركز الراحة', money: 'خط المال والوفرة', love: 'خط الحب والعلاقات',
-    tail_entry: 'مدخل الذيل الكارمي (قاع المصفوفة)', mission: 'خط الرسالة والقدر المجتمعي',
+    tail_entry: 'مدخل الذيل الكرمي (قاع المصفوفة)', mission: 'خط الرسالة والقدر المجتمعي',
     personal_A: 'طاقة اليوم (A)', talents_B: 'المواهب والروح (B)', year_C: 'المادة والصحة (C)',
-    tail_D2: 'الذيل الكارمي — نقطة D2', tail_D3: 'الذيل الكارمي — نقطة D3',
+    tail_D2: 'الذيل الكرمي — نقطة D2', tail_D3: 'الذيل الكرمي — نقطة D3',
     father_top: 'خط الأب العلوي (F)', father_bottom: 'خط الأب السفلي (H)',
     mother_top: 'خط الأم العلوي (G)', mother_bottom: 'خط الأم السفلي (I)',
     balance: 'نقطة التوازن بين الحب والمال',
@@ -1724,7 +1724,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     return loader.geminiTails().then(d => {
       const rev = code.split('-').reverse().join('-');
       const t = d.tails.find(x => x.code === code) || d.tails.find(x => x.code === rev);
-      if (!t) return `<article class="aqm-xr aqm-g" dir="rtl" data-g-tail="${escapeHtml(code)}"><header class="aqm-xr-head"><h4>الذيل الكارمي ${escapeHtml(code)}</h4></header>${geminiMissing('الذيل الكارمي ' + code, '', `هذا الذيل (${code}) غير موجود في ملفات Gemini (المصدر يغطي 26 ذيلًا).`)}</article>`;
+      if (!t) return `<article class="aqm-xr aqm-g" dir="rtl" data-g-tail="${escapeHtml(code)}"><header class="aqm-xr-head"><h4>الذيل الكرمي ${escapeHtml(code)}</h4></header>${geminiMissing('الذيل الكرمي ' + code, '', `هذا الذيل (${code}) غير موجود في ملفات Gemini (المصدر يغطي 26 ذيلًا).`)}</article>`;
       return `<article class="aqm-xr aqm-g" dir="rtl" data-g-tail="${escapeHtml(t.code)}"><header class="aqm-xr-head"><h4>${gInline(t.title.replace(/^عقيق أسترو \|\s*/, ''))}</h4></header><div class="aqm-g-panel">${geminiBlocksHtml(t.blocks)}</div></article>`;
     });
   }
@@ -1866,7 +1866,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       const nm = (i) => arcanaName(nums[i]);
       const para = t => t ? `<p class="aqm-g-p">${escapeHtml(t)}</p>` : '';
       return `<h5 class="aqm-g-h1">جذر الطفولة والبرمجة الأسرية</h5>${para(c[0].psychology)}${para(c[0].shadowTrap)}`
-        + `<h5 class="aqm-g-h1">السيناريو الكارمي القديم ونمط التكرار</h5>${para(c[1].shadowTrap)}${para(c[2].shadowTrap)}`
+        + `<h5 class="aqm-g-h1">السيناريو الكرمي القديم ونمط التكرار</h5>${para(c[1].shadowTrap)}${para(c[2].shadowTrap)}`
         + `<h5 class="aqm-g-h1">مسار التحرير وفك العقدة</h5>${para(c[1].growth)}${para(c[2].growth)}`
         + `<p class="aqm-g-p"><em>${escapeHtml(nm(0))} · ${escapeHtml(nm(1))} · ${escapeHtml(nm(2))}</em></p>`;
     });
@@ -1930,11 +1930,11 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
         if (cfg.tail) {
           const code = tailTriad.map(Number).join('-'), rev = tailTriad.map(Number).reverse().join('-');
           const t = td.tails.find(x => x.code === code) || td.tails.find(x => x.code === rev);
-          html += `<h4 class="aqm-slot-title aqm-g-tail-title">${t ? gInline(t.title.replace(/^عقيق أسترو \|\s*/, '')) : 'الذيل الكارمي ' + escapeHtml(code)}</h4>`;
+          html += `<h4 class="aqm-slot-title aqm-g-tail-title">${t ? gInline(t.title.replace(/^عقيق أسترو \|\s*/, '')) : 'الذيل الكرمي ' + escapeHtml(code)}</h4>`;
           html += t ? geminiBlocksHtml(t.blocks) : await composeTailFallback(tailTriad).catch(() => '');
         }
         grid.querySelector('[data-slot="gemini"]').innerHTML = html;
-        if (cfg.tail && window.AqeeqMatrixCompletion) window.AqeeqMatrixCompletion.mount(grid.querySelector('[data-slot="gemini"]'), [{kind:'tail',code:tailTriad.map(Number).join('-'),label:'الذيل الكارمي'}], loader.authoredCompletion, geminiBlocksHtml);
+        if (cfg.tail && window.AqeeqMatrixCompletion) window.AqeeqMatrixCompletion.mount(grid.querySelector('[data-slot="gemini"]'), [{kind:'tail',code:tailTriad.map(Number).join('-'),label:'الذيل الكرمي'}], loader.authoredCompletion, geminiBlocksHtml);
       }).catch(() => {
         grid.querySelector('[data-slot="gemini"]').innerHTML = '<p class="aqm-slot-p aqm-pending-note">تعذّر تحميل النص الآن. حاول مرة أخرى.</p>';
       });
@@ -2118,7 +2118,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   /* واجهة الأكورديون: الاسم القياسي للقسم + سؤال افتتاحي + تسميات الأرقام (عرض فقط) */
   const SECTION_UI = {
     center: ['الجوهر والمركز', 'أين تجد سكونك وقوتك حين تعود إلى نفسك؟', ['المركز']],
-    karmic_tail: ['الذيل الكارمي', 'ما الذي يتكرر في حياتك ولا تفهم سببه؟', ['الذيل ١', 'الذيل ٢', 'الذيل ٣']],
+    karmic_tail: ['الذيل الكرمي', 'ما الذي يتكرر في حياتك ولا تفهم سببه؟', ['الذيل ١', 'الذيل ٢', 'الذيل ٣']],
     purposes: ['المهمة والغاية', 'ما الذي جئت لتحققه في كل مرحلة من حياتك؟', ['غاية شخصية', 'غاية اجتماعية', 'غاية روحية', 'غاية كونية']],
     personal: ['الشخصية', 'كيف يراك الناس في أول لقاء؟', ['جوهر الشخصية']],
     talents: ['المواهب', 'ما الهبة التي وُلدت بها، وما الذي وصلك منها من الله ومن أمك ومن أبيك؟', ['موهبة من الله', 'موهبة من الأم', 'موهبة من الأب']],
@@ -2238,7 +2238,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
               <p class="aqm-slot-p"><strong>النموذج الأصلي:</strong> ${arcE.archetype || ''}</p>
               <p class="aqm-slot-p"><strong>مفارقة الطاقة:</strong> ${arcE.paradox || ''}</p>
               ${arcE.psychosomatics ? `<p class="aqm-slot-p"><strong>لغة الجسد وما يريحه:</strong> ${arcE.psychosomatics}</p>` : ''}
-              ${arcE.pastLifeRoot ? `<p class="aqm-slot-p"><strong>الجذر الكارمي:</strong> ${arcE.pastLifeRoot}</p>` : ''}
+              ${arcE.pastLifeRoot ? `<p class="aqm-slot-p"><strong>الجذر الكرمي:</strong> ${arcE.pastLifeRoot}</p>` : ''}
               ${arcE.mirror ? `<p class="aqm-slot-p aqm-mirror"><strong>المرآة:</strong> ${arcE.mirror}</p>` : ''}
             </div>
           ` : `طاقة المركز هي الحاكم الفعلي لاستقرارك الداخلي. عندما تعيش في تناغم مع ${getInfo(E).name}، تشعر بالسكينة والقدرة على توجيه كل الطاقات الأخرى بمصفوفتك.`,
@@ -2248,17 +2248,17 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
         }
       },
 
-      // 2. الذيل الكارمي
+      // 2. الذيل الكرمي
       {
         id: 'karmic_tail',
         icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 11h8"/></svg>',
-        title: ktData && ktData.title ? `الذيل الكارمي — ${ktData.title}` : 'الذيل الكارمي — دروس التناسخ والتحديات المتوارثة',
+        title: ktData && ktData.title ? `الذيل الكرمي — ${ktData.title}` : 'الذيل الكرمي — دروس التناسخ والتحديات المتوارثة',
         subtitle: 'الأنماط النفسية المتكررة والمواقف التي تختبر وعيك حتى تحررها (Karmic Tail)',
         arcanaList: tailNums.map(n => ({ num: n, name: getInfo(n).name })),
         contentKey: 'matrix.section.karmic_tail',
         ktRedirect: tailMapped ? ktData.code : '',
         slots: {
-          primary: `يتشكل ثالوث ذيلك الكارمي من الطاقات <strong>(${tailNums.join(' - ')})</strong>${tailMapped ? '.' : ` بقيادة طاقة الأساس <strong>${getInfo(D).name}</strong>.`}`,
+          primary: `يتشكل ثالوث ذيلك الكرمي من الطاقات <strong>(${tailNums.join(' - ')})</strong>${tailMapped ? '.' : ` بقيادة طاقة الأساس <strong>${getInfo(D).name}</strong>.`}`,
           detailed: ktData ? `
             <div class="aqm-kt-box">
               <p class="aqm-slot-p"><strong>شفرة الذيل:</strong> ${ktData.code || tailNums.join('-')}</p>
@@ -2267,11 +2267,11 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
               ${ktData.tracks ? `<p class="aqm-slot-p"><strong>مسار التحرر:</strong> ${ktData.tracks.trackTwo || ''}</p>` : ''}
               ${ktData.psychosomatics ? `<p class="aqm-slot-p"><strong>أين يظهر في جسدك ويومك:</strong> ${ktData.psychosomatics}</p>` : ''}
             </div>
-          ` : `الذيل الكارمي هو أكبر محفز للتطور الروحي؛ تظهر دروسه في صورة أنماط متكررة تختبرك حتى تعيها وتفك ارتباطك بالجانب السلبي لطاقة ${getInfo(D).name}.`,
+          ` : `الذيل الكرمي هو أكبر محفز للتطور الروحي؛ تظهر دروسه في صورة أنماط متكررة تختبرك حتى تعيها وتفك ارتباطك بالجانب السلبي لطاقة ${getInfo(D).name}.`,
           strengths: `تحويل خبرات الماضي إلى حكمة عميقة، واكتساب مناعة نفسية عالية ترشدك وتلهم المحيطين بك.`,
           challenges: `الوقوع المتكرر في ردود الأفعال القديمة، الشعور بالإحباط عند مواجهة نفس العقبة، أو الاستسلام لنزعات التدمير الذاتي.`,
           practical: ktData && ktData.transformationProtocol && Array.isArray(ktData.transformationProtocol) ?
-            ktData.transformationProtocol.join(' • ') : `راقب تصرفاتك في لحظات الضغط الشديد. عندما تشعر برغبة في تكرار النمط الكارمي لـ ${getInfo(D).name}، توقف وخذ خياراً واعياً مختلفاً.`
+            ktData.transformationProtocol.join(' • ') : `راقب تصرفاتك في لحظات الضغط الشديد. عندما تشعر برغبة في تكرار النمط الكرمي لـ ${getInfo(D).name}، توقف وخذ خياراً واعياً مختلفاً.`
         }
       },
 
@@ -2367,7 +2367,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       {
         id: 'father_line',
         icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
-        title: 'خط الأب — التراث الكارمي لسلالة الذكور',
+        title: 'خط الأب — التراث الكرمي لسلالة الذكور',
         subtitle: 'المحور الممتد من زاوية الأب الروحية (F) إلى زاوية الأب المادية (H)',
         arcanaList: [
           { num: F, name: getInfo(F).name },
@@ -2388,7 +2388,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       {
         id: 'mother_line',
         icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 5 14 5 12 9.5M14.5 12c4.5-2 4.5 2 0 0M12 14.5c2 4.5-2 4.5 0 0M9.5 12C5 14 5 10 9.5 12"/></svg>',
-        title: 'خط الأم — التراث الكارمي لسلالة الإناث',
+        title: 'خط الأم — التراث الكرمي لسلالة الإناث',
         subtitle: 'المحور الممتد من زاوية الأم الروحية (G) إلى زاوية الأم المادية (I)',
         arcanaList: [
           { num: G, name: getInfo(G).name },
@@ -2626,7 +2626,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
               <h4>بروتوكول التحول من الظل إلى النور:</h4>
               <ol class="aqm-rx-list">
                 <li><strong>الوعي بطاقة المركز (${E}):</strong> لا تسمح لضغوط الحياة بإخراجك من سكينة ${getInfo(E).name}.</li>
-                <li><strong>تحرير الذيل الكارمي (${D}):</strong> تذكر دائماً ألا تكرر ردود الأفعال القديمة عندما تواجه عقبات مشابهة.</li>
+                <li><strong>تحرير الذيل الكرمي (${D}):</strong> تذكر دائماً ألا تكرر ردود الأفعال القديمة عندما تواجه عقبات مشابهة.</li>
                 <li><strong>تفعيل نقطة التوازن (${P.transformationKeys.balancePoint}):</strong> وازن بين احتياجاتك المادية وتطلعاتك الروحية.</li>
               </ol>
             </div>
@@ -2694,7 +2694,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       { ar: 'الشخصية والمظهر', en: 'Personality Essence (A)', num: anchors.A },
       { ar: 'الاتصال الروحي', en: 'Spiritual Link (B)', num: anchors.B },
       { ar: 'المادة والصحة', en: 'Material Power (C)', num: anchors.C },
-      { ar: 'الذيل الكارمي', en: 'Karmic Tail (D)', num: anchors.D },
+      { ar: 'الذيل الكرمي', en: 'Karmic Tail (D)', num: anchors.D },
       { ar: 'مركز راحة الروح', en: 'Soul Comfort (E)', num: anchors.E },
       { ar: 'مواهب الأب', en: 'Paternal Talents (F)', num: corners.F },
       { ar: 'مواهب الأم', en: 'Maternal Talents (G)', num: corners.G },
@@ -2898,7 +2898,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     host.hidden = false;
     host.dataset.aqmGender = gender || '';
 
-    // تحميل المحتوى عند فتح الأكورديون (الذيل الكارمي من karmic-tails.json)
+    // تحميل المحتوى عند فتح الأكورديون (الذيل الكرمي من karmic-tails.json)
     // ترتيب الأرشيف هو عكس ترتيب المحرك (D, D3, D2)، فنعكس الثلاثية قبل البحث.
     const tailTriad = [P.intermediate && P.intermediate.D2, P.intermediate && P.intermediate.D3, P.anchors.D];
     applyGeminiAccordions(host, P, tailTriad);

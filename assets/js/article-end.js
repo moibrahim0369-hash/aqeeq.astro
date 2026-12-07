@@ -3,7 +3,7 @@
   'use strict';
   var SRC = 'assets/data/featured-content.json', DATA = null, pending = null;
   var TOOLS = [
-    [/كارمي|karmic|العقدة|العقد القمرية|nodes|راهو|كيتو/i, '#karmic', 'اكتشف ذيلك الكارمي'],
+    [/كرمي|karmic|العقدة|العقد القمرية|nodes|راهو|كيتو/i, '#karmic', 'اكتشف ذيلك الكرمي'],
     [/2027/, '#year2027', 'اكتشف ما تحمله لك 2027'],
     [/ساجو|saju|الأعمدة الأربعة|bazi/i, '#saju', 'احسب أعمدتك'],
     [/كي ?غاكو|kigaku|النجوم التسع/i, '#kigaku', 'احسب نجمك'],

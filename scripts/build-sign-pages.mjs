@@ -109,8 +109,8 @@ function page(r) {
 <p class="sg-lead">${esc(lead)}</p></div>
 </div>
 <div class="np-card" id="np-card" data-sign-index="${r.i}"><h2>نبض اليوم</h2><p class="np-text">…</p></div>
-<div class="sg-index"><h2>محتويات الصفحة</h2><ol id="sg-index-list"></ol></div>
-<div id="sg-body" class="sg-body" data-sign="${r.slug}"><p class="sg-loading">بنجهّز قراءة برج ${r.n}…</p></div>
+<div class="sg-index" hidden><h2>محتويات الصفحة</h2><ol id="sg-index-list"></ol></div>
+<div id="sg-body" class="sg-body" data-sign="${r.slug}"></div>
 <div class="sg-cta-box" id="sg-nudge" hidden><p>اللي فوق ملخص الزائر. القراءة الكاملة (١١ قسم) بتفتح بحساب مجاني.</p><a class="cta" href="${base}#sign-traits">اعمل حسابك واقرأ الكامل</a></div>
 <div class="sg-cta-box" id="sg-fallback" hidden><p>القراءة الكاملة بتفتح بالحساب. اعمل حساب مجاني وشوف كل الأقسام.</p><a class="cta" href="${base}#sign-traits">افتح حسابك</a></div>
 <div class="sg-cta-box"><p>عايز قراءة خريطتك أنت، مش برجك بس؟</p><a class="cta" href="${base}#chart">احسب خريطتك</a></div>

@@ -59,7 +59,7 @@
     if (cheat) { var tb = cheat.querySelector('table'), hh = cheat.querySelector('h4'); cheat.replaceWith(card(text(hh) || 'ملخص سريع', tb ? tableToRows(tb) : cheat.cloneNode(true))); }
     var proto = root.querySelector('.aqm-protocol-box');
     if (proto) { var ph = proto.querySelector('h4'), ol = proto.querySelector('ol'); proto.replaceWith(card(text(ph) || 'خريطة التحول العملي', ol ? ol : proto.cloneNode(true), { tone: 'light' })); }
-    /* القمم والتحديات والديون الكارمية */
+    /* القمم والتحديات والديون الكرمية */
     var pc = root.querySelector('.aqeq-pc-wrap');
     if (pc) {
       var kids = [].slice.call(pc.children), cur = null, out = [];

@@ -189,7 +189,7 @@ function getCompatibilityLabel(score) {
   if (score >= 80) return { label: 'توافق عميق', color: 'emerald' };
   if (score >= 70) return { label: 'توافق قوي', color: 'teal' };
   if (score >= 60) return { label: 'توافق واعد', color: 'blue' };
-  return { label: 'تحدي كارمي', color: 'amber' };
+  return { label: 'تحدي كرمي', color: 'amber' };
 }
 
 function getMasterOverlays(path1, path2, rawBaseSum, masterData = {}) {
