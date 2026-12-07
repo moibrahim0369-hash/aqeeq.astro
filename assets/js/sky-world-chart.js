@@ -444,17 +444,23 @@
   if ('MutationObserver' in window) { var skyEl = document.getElementById('sky'); if (skyEl) new MutationObserver(queueUp).observe(skyEl, { childList: true, subtree: true }); new MutationObserver(queueUp).observe(document.body, { childList: true }); queueUp(); }
 
   var initTries = 0;
+  function skyVis() { var s = document.getElementById('sky'); return !!(s && s.offsetParent !== null && s.clientHeight > 0); }
   function init() {
+    /* السبب الحقيقي للشريط الأحمر: أول نداء بيسبق تحميل AqSky/AqReadings أو بيحصل والسكشن مخفي.
+       بنستنى الـdeps والظهور بدل ما نستسلم، ولو فشل فعلًا بنكتب الخطأ في الكونسول مش على الشاشة. */
+    if ((!window.AqSky || !window.AqReadings || !skyVis()) && initTries < 60) {
+      initTries++; setTimeout(init, initTries < 10 ? 150 : 300); return;
+    }
     try {
       setInputs(nowLocal(CITIES[0])); render(); toWorld(); upgradeGlyphs();
       initTries = 0; if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
     } catch (e) {
-      /* أول نداء ممكن يسبق تجهيز الصفحة: نعيد المحاولة قبل ما نعرض رسالة للمستخدم، ونحتفظ بالخطأ الحقيقي */
-      if (errEl) errEl.dataset.err = String((e && e.message) || e) + ' @' + (initTries + 1);
-      if (initTries < 3) { initTries++; setTimeout(init, 400 * initTries); return; }
-      errEl.textContent = 'تعذر حساب الخريطة حاليًا.'; errEl.hidden = false;
+      if (initTries < 30) { initTries++; setTimeout(init, 300); return; }
+      console.error('[sky-chart] init failed after retries:', e);
+      if (errEl) errEl.hidden = true;
     }
   }
+  window.addEventListener('hashchange', function () { initTries = 0; init(); });
   window.addEventListener('load', init);
   if (document.readyState === 'complete') init();
   setInterval(function () { if (live && !document.hidden) { setInputs(nowLocal(CITIES[+citySel.value])); render(); } }, 60000);

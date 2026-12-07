@@ -1,43 +1,58 @@
-/* صفحة السما: زر تغيير البرج زجاجي بلمعة، تابات زجاجية أكبر، بانر قصير عريض، وبانر «تأثير سمائك» مميز.
-   كل القواعد محصورة جوّه #sky — مفيش قاعدة بتلمس أي صفحة تانية. مفيش تغيير ألوان، ظل وعمق ولمعة بس. */
+/* صفحتا السما والأبراج: زر تغيير البرج زجاجي بلمعة، تابات زجاجية، بانر قصير عريض،
+   «تأثير سمائك» مميز، زر «اقرأ التفاصيل» زجاجي، وكروت الزوايا أعمق.
+   كل القواعد محصورة في #sky و#signs — مفيش أي صفحة تانية. مفيش تغيير ألوان، ظل وعمق ولمعة بس. */
 @keyframes aqShine{0%,55%{left:-60%}85%,100%{left:130%}}
 
 /* ١) زر «تغيير البرج» */
-html body #sky .swm-chg{position:relative;overflow:hidden;border-radius:999px!important;
+html body :is(#sky,#signs) .swm-chg{position:relative;overflow:hidden;border-radius:999px!important;
   border:1px solid rgba(201,168,106,.85)!important;
   background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,250,238,.42))!important;
   -webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important;
   box-shadow:0 8px 20px rgba(106,32,56,.16),inset 0 1px 0 rgba(255,255,255,.95)!important;
   color:#5A1A2E!important;-webkit-text-fill-color:#5A1A2E!important;font-weight:700!important}
-/* اللمعة جوّه الزرار نفسه، فمفيش قص من الأب */
-html body #sky .swm-chg::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;
+html body :is(#sky,#signs) .swm-chg::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
   transform:skewX(-18deg);animation:aqShine 3.6s ease-in-out infinite;pointer-events:none}
 
-/* ٢) تابات أكبر زجاجية (السهم مش هنا — مفيش أيقونة ::before أصلاً فمفيش خطر سهمين) */
-html body #sky .swt-bar{position:relative;padding-inline:20px}
-html body #sky .swt-bar .swt-t{position:relative;overflow:hidden;border-radius:14px!important;
+/* ٢) تابات أكبر زجاجية */
+html body :is(#sky,#signs) .swt-bar{position:relative;padding-inline:20px}
+html body :is(#sky,#signs) .swt-bar .swt-t{position:relative;overflow:hidden;border-radius:14px!important;
   border:1px solid rgba(201,168,106,.7)!important;
   background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,248,236,.4))!important;
   -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
   box-shadow:0 6px 16px rgba(106,32,56,.12),inset 0 1px 0 #fff!important;
   padding:12px 8px!important;font-size:13.5px!important}
-html body #sky .swt-bar .swt-t.is-on{background:linear-gradient(180deg,#7A2036,#5A182A)!important;color:#F8E6BC!important;border-color:rgba(232,204,142,.9)!important}
-html body #sky .swt-bar .swt-t::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-60%;
+html body :is(#sky,#signs) .swt-bar .swt-t.is-on{background:linear-gradient(180deg,#7A2036,#5A182A)!important;color:#F8E6BC!important;border-color:rgba(232,204,142,.9)!important}
+html body :is(#sky,#signs) .swt-bar .swt-t::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-60%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
   transform:skewX(-18deg);animation:aqShine 4.2s ease-in-out infinite;pointer-events:none}
 
-/* ٣) البانر: قصير عريض. الارتفاع بالبكسل: أرضية 46px وسقف 60px، والنص مقصوص على سطرين كحد أقصى */
-html body #sky .swm-ban{position:relative;overflow:hidden;min-height:46px;max-height:60px;line-height:1.4;
+/* ٣) البانر: قصير عريض — الارتفاع بالبكسل، والنص سطرين بحد أقصى */
+html body :is(#sky,#signs) .swm-ban{position:relative;overflow:hidden;min-height:46px;max-height:60px;line-height:1.4;
   padding:10px 14px!important;border-radius:14px!important;
   background:linear-gradient(120deg,#7A2036,#5A182A)!important;
   box-shadow:0 10px 24px rgba(106,32,56,.28)!important}
-html body #sky .swm-ban small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
-/* ٤) «تأثير سمائك»: نسخة مميزة */
-html body #sky #swc-mine .swm-ban{border:1px solid rgba(232,204,142,.95)!important;
-  background:linear-gradient(120deg,#8C2A45 0%,#6A2038 55%,#4E1226 100%)!important;
-  box-shadow:0 14px 34px rgba(106,32,56,.34),inset 0 1px 0 rgba(255,255,255,.22)!important}
-html body #sky .swm-ban::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
+html body :is(#sky,#signs) .swm-ban small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body :is(#sky,#signs) .swm-ban::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.26),transparent);
   transform:skewX(-18deg);animation:aqShine 5s ease-in-out infinite;pointer-events:none}
+
+/* ٤) «تأثير سمائك»: نسخة مميزة */
+html body :is(#sky,#signs) #swc-mine .swm-ban{border:1px solid rgba(232,204,142,.95)!important;
+  background:linear-gradient(120deg,#8C2A45 0%,#6A2038 55%,#4E1226 100%)!important;
+  box-shadow:0 14px 34px rgba(106,32,56,.34),inset 0 1px 0 rgba(255,255,255,.22)!important}
+
+/* ٥) «البرج التالي» في صفحة الأبراج: مش عايزينه */
+html body #signs .sg-nxt{display:none!important}
+
+/* ٦) زر «اقرأ التفاصيل»: زجاجي زي iOS بدل العنابي الممتلئ */
+html body #signs .sg-bn .sg-more{background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,248,236,.5))!important;
+  -webkit-backdrop-filter:blur(12px) saturate(165%)!important;backdrop-filter:blur(12px) saturate(165%)!important;
+  border:1px solid rgba(201,168,106,.6)!important;border-radius:999px!important;
+  color:#5A1A2E!important;-webkit-text-fill-color:#5A1A2E!important;font-weight:700!important;
+  box-shadow:0 6px 16px rgba(106,32,56,.14),inset 0 1px 0 rgba(255,255,255,.92)!important}
+
+/* ٧) كروت الزوايا أعمق (نفس الستايل، ظل أعمق بس) */
+html body #sky #sky-asp .sky-asp-list > *{border-radius:18px!important;
+  box-shadow:0 1px 0 #fff inset,0 4px 8px rgba(106,32,56,.12),0 18px 34px rgba(106,32,56,.22)!important;
+  transform:translateY(-2px)}
