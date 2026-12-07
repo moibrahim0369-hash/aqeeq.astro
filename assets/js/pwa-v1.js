@@ -39,7 +39,42 @@
     if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
     return Math.min(window.innerWidth, window.innerHeight) <= 820;
   }
-  function hide() { if (btn) btn.hidden = true; }
+  function hide() { if (btn) btn.hidden = true; document.body.classList.remove('aq-install-on'); }
+
+  /* مفيش زرار فوق شيت أو منبثق: أي طبقة ثابتة بتغطي أغلب الشاشة تعني إن في شيت مفتوح */
+  function overlayOpen() {
+    if (document.querySelector('dialog[open],[aria-modal="true"]')) return true;
+    var vw = window.innerWidth, vh = window.innerHeight, kids = document.body.children, i, el, cs, r;
+    for (i = 0; i < kids.length; i++) {
+      el = kids[i];
+      if (el === btn) continue;
+      cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) continue;
+      if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+      if (parseFloat(cs.zIndex || 0) < 900) continue;
+      r = el.getBoundingClientRect();
+      if (r.width >= vw * 0.75 && r.height >= vh * 0.5) return true;
+    }
+    return false;
+  }
+
+  var styleAdded = false;
+  function reserveSpace(on) {
+    if (!styleAdded) {
+      var st = document.createElement('style');
+      st.textContent = 'body.aq-install-on{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))!important}';
+      document.head.appendChild(st);
+      styleAdded = true;
+    }
+    document.body.classList.toggle('aq-install-on', !!on);
+  }
+
+  function sync() {
+    if (!btn || !deferred) return;
+    var blocked = isStandalone() || !isPhoneLike() || overlayOpen();
+    btn.hidden = blocked;
+    reserveSpace(!blocked);
+  }
 
   function build() {
     if (btn) return btn;
@@ -66,9 +101,20 @@
     deferred = e;
     if (isStandalone() || !isPhoneLike()) return;
     build().hidden = false;
+    sync();
+    if (!window.__aqInstallWatch) {
+      window.__aqInstallWatch = 1;
+      var t = null;
+      var kick = function () { clearTimeout(t); t = setTimeout(sync, 160); };
+      new MutationObserver(kick).observe(document.body, { childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'data-k'] });
+      setInterval(sync, 1200);
+      window.addEventListener('resize', kick);
+    }
   });
 
   window.addEventListener('appinstalled', function () { deferred = null; hide(); });
+
+  window.addEventListener('pageshow', function () { sync(); });
 
   if (isStandalone()) hide();
 })();
