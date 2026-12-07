@@ -115,7 +115,7 @@ function page(r) {
 <div class="sg-cta-box" id="sg-fallback" hidden><p>القراءة الكاملة بتفتح بالحساب. اعمل حساب مجاني وشوف كل الأقسام.</p><a class="cta" href="${base}#sign-traits">افتح حسابك</a></div>
 <div class="sg-cta-box"><p>عايز قراءة خريطتك أنت، مش برجك بس؟</p><a class="cta" href="${base}#chart">احسب خريطتك</a></div>
 <section class="sg-related"><h2>العبورات على برج ${r.n}</h2><ul class="sg-links">${transitLinks}</ul></section>
-<section class="sg-related"><h2>الأبراج التانية</h2><ul class="sg-links">${otherLinks}</ul></section>
+<section class="sg-related"><h2>الأبراج الأخرى</h2><ul class="sg-links">${otherLinks}</ul></section>
 <div class="faq"><h2>أسئلة سريعة</h2>
 <h3>ما تاريخ برج ${r.n}؟</h3><p>${r.d}.</p>
 <h3>ما عنصر برج ${r.n} وكوكبه الحاكم؟</h3><p>عنصره ${r.element.n} (${r.element.adj})، ونمطه ${r.modality}، ويحكمه ${r.rulerName}.</p>
