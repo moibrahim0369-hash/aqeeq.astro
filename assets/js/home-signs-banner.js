@@ -83,11 +83,13 @@
   }
 
   /* popups + pills */
+  var SGT_SLUGS = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
+  function sgtURL(n) { return '/signs/' + SGT_SLUGS[((n % 12) + 12) % 12] + '/today/'; }
+  function sgtSaved() { var i = -1; try { i = parseInt(localStorage.getItem('aq-sky-sign'), 10); } catch (e) { } return (i >= 0 && i < 12) ? sgtURL(i) : '/signs/'; }
+
   function openSkyItem(idx) {
     if (!items.length) return; idx = (idx + items.length) % items.length; k = idx;
-    var key = items[idx].k;
-    if (window.AqForecast && window.AqForecast.open(key)) { setTimeout(addNext, 60); setTimeout(addNext, 400); }
-    else location.hash = '#sky';
+    location.href = sgtSaved();
   }
   function addNext() {
     var sh = document.querySelector('.fc-sheet'); if (!sh) return; sh.classList.add('y27-modal'); var f = $('.aqm-sheet-foot', sh); if (!f || $('.hsk-next', f)) return;
@@ -122,11 +124,11 @@
     var a = document.getElementById('hsb'), c = document.getElementById('hsk'); if (!a || !c) return;
     a.addEventListener('click', function (e) {
       if (e.target.closest('.hsb-go')) { e.preventDefault(); goSign(i); return; }
-      if (e.target.closest('.hsb-slide')) signSheet(i);
+      if (e.target.closest('.hsb-slide')) { location.href = sgtURL(i); return; }
     });
     c.addEventListener('click', function (e) {
       if (e.target.closest('.hsb-go')) return;
-      if (e.target.closest('.hsk-slide')) openSkyItem(k);
+      if (e.target.closest('.hsk-slide')) { location.href = sgtSaved(); return; }
     });
   }
   /* Never give up and never stay stale: if #home is re-rendered (login, session or sign change, refresh restore) and the banners vanish,

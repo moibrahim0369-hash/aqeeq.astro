@@ -430,6 +430,56 @@
     if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
     return true;
   }
+
+  /* ---- صفحة مستقلة: /transits/now/ (كل العبورات) و ?t=<id> (عبور واحد) ----
+     نفس المكوّنات ونفس الأنماط، لكن في تدفّق الصفحة لا في نافذة فوقها. */
+  function oneCard(it) {
+    var u = trURL(it), href = u || ('?t=' + encodeURIComponent(it.id));
+    return '<a class="nt-card" href="' + esc(href) + '" style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
+      '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
+      '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') +
+      '<span class="nt-more">' + (u ? 'الصفحة' : 'التفاصيل') + '<i>←</i></span></span>' +
+      '<span class="nt-vis">' + visual(it) + '</span></a>';
+  }
+  function renderAll(root) {
+    var now = ITEMS.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
+    var rest = ITEMS.filter(function (i) { return now.indexOf(i) < 0; });
+    var h = '<div class="nt-pg"><div class="nt-body">';
+    if (now.length) h += '<h2 class="nt-sec">الآن</h2><div class="nt-list">' + now.map(oneCard).join('') + '</div>';
+    if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(oneCard).join('') + '</div>';
+    if (!ITEMS.length) h += '<p class="nt-empty">لا توجد عبورات الآن.</p>';
+    h += '</div></div>';
+    root.innerHTML = h;
+    if (window.AqUpGlyphs) window.AqUpGlyphs();
+  }
+  function renderOne(root, it) {
+    root.innerHTML = '<div class="nt-pg"><div class="nt-body"><article class="nt-one">' +
+      '<div class="nt-top"><div class="nt-big">' + visual(it) + '</div><span class="nt-tg">' + it.school + (it.kind === 'aspect' ? ' · زاوية' : it.kind === 'phase' ? ' · طور القمر' : it.kind === 'retro' ? ' · تراجع' : '') + '</span>' +
+      '<div class="nt-orn"><i></i><b>✦</b><i></i></div><h1>' + esc(it.title) + '</h1><p class="nt-ss">' + esc(it.sub) + '</p></div>' +
+      '<div class="nt-mtr"></div><div class="nt-pan"><div class="nt-txt"><p class="nt-wait">جارٍ تحميل النص…</p></div></div></article></div></div>';
+    if (window.AqUpGlyphs) window.AqUpGlyphs();
+    var mb = root.querySelector('.nt-mtr');
+    try { var L = meters(it); if (mb) { mb.innerHTML = L.map(meterHTML).join(''); if (!L.length) mb.remove(); } } catch (e) { if (mb) mb.remove(); }
+    ensure().then(function () {
+      var t = root.querySelector('.nt-txt'); if (!t) return;
+      var m = text(it), o = '';
+      m.forEach(function (x, i) { o += x.charAt(0) === '#' ? '<h4>' + esc(x.slice(2)) + '</h4>' : '<p' + (i === 0 ? ' class="nt-lead"' : '') + '>' + esc(x) + '</p>'; });
+      t.innerHTML = o || '<p class="nt-empty">لا يوجد نص لهذا العبور.</p>';
+    });
+  }
+  function standalone() {
+    var root = document.getElementById('nowtr-standalone');
+    if (!root || !window.Astro) return false;
+    if (!ITEMS.length) { try { ITEMS = build(); } catch (e) { return false; } }
+    var want = root.getAttribute('data-nowtr-item') || null; try { want = (new URLSearchParams(location.search)).get('t') || want; } catch (e) { }
+    if (want) {
+      var it = ITEMS.filter(function (x) { return x.id === want; })[0];
+      if (!it) { root.innerHTML = '<p class="nt-empty">هذا العبور لم يعد في السماء الآن. <a href="/transits/now/">كل العبورات الآن</a></p>'; return true; }
+      renderOne(root, it); return true;
+    }
+    renderAll(root); return true;
+  }
+
   window.AqNowTr = { meters: meters, build: build, text: text, ensure: ensure, items: function () { return ITEMS; } };
-  var tries = 0, iv = setInterval(function () { if (mount() || ++tries > 80) clearInterval(iv); }, 400);
+  var tries = 0, iv = setInterval(function () { if (standalone() || mount() || ++tries > 80) clearInterval(iv); }, 400);
 })();

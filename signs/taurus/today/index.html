@@ -1,0 +1,50 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض اليوم: برج الثور | عقيق أسترو</title>
+<meta name="description" content="نبض اليوم لبرج الثور: قراءة اليوم كاملة في صفحتها.">
+<link rel="canonical" href="https://aqeeqastro.com/signs/taurus/today/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../../../assets/css/seo-pages.css">
+<link rel="stylesheet" href="../../../assets/css/now-pulse-v1.css">
+<link rel="stylesheet" href="../../../assets/css/sign-pages-v1.css">
+<style>
+html,body{margin:0;background:#fbf7ef;color:#241d1f}
+.sgt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 6px;max-width:680px;margin:0 auto}
+.sgt-bar a{color:#6b1e34;text-decoration:none;font-weight:700;font-size:.92rem}
+.sgt-bar .sgt-brand{display:flex;align-items:center;gap:8px;font-weight:800}
+.sgt-bar .sgt-brand img{width:28px;height:28px;border-radius:8px}
+.sgt-main{max-width:680px;margin:0 auto;padding:8px 16px 60px}
+.sgt-main h1{font-size:1.5rem;color:#6b1e34;margin:10px 0 14px}
+.sgt-foot{margin:26px 0 0;font-size:.9rem}
+.sgt-foot a{color:#6b1e34;font-weight:700;text-decoration:none}
+</style>
+</head><body>
+<div class="sgt-bar"><a class="sgt-brand" href="/"><img src="/assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="../">برج الثور</a></div>
+<main class="sgt-main">
+<h1>نبض اليوم · برج الثور</h1>
+<div class="np-card" id="np-card" data-sign-index="1"><h2>نبض اليوم</h2><div id="sgt-body"><p class="np-text">جارٍ تحضير نبض اليوم…</p></div></div>
+<p class="sgt-foot"><a href="../">صفات برج الثور كاملة</a> · <a href="/signs/">كل الأبراج</a></p>
+</main>
+<script src="../../../astronomy.min.js"></script>
+<script src="../../../assets/js/astro-engine.js"></script>
+<script src="../../../assets/js/sign-live-texts.js"></script>
+<script src="../../../assets/js/sign-daily.js"></script>
+<script>
+(function () {
+  var i = 1, box = document.getElementById('sgt-body'), tries = 0;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function run() {
+    var D = window.AqSignDaily;
+    if (!D) { if (tries++ < 40) return setTimeout(run, 150); box.innerHTML = '<p class="np-text">تعذّر تحميل نبض اليوم الآن.</p>'; return; }
+    var c = null; try { c = D.compose(i); } catch (e) { }
+    if (!c || !c.paras || !c.paras.length) { box.innerHTML = '<p class="np-text">لا يوجد نبض لهذا اليوم بعد.</p>'; return; }
+    var h = '';
+    if (c.lead) h += '<p class="np-text"><b>' + esc(c.lead) + '</b></p>';
+    h += c.paras.map(function (t) { return '<p class="np-text">' + esc(t) + '</p>'; }).join('');
+    if (c.q) h += '<p class="np-text"><b>سؤال اليوم:</b> ' + esc(c.q) + '</p>';
+    box.innerHTML = h;
+  }
+  run();
+})();
+</script>
+</body></html>
