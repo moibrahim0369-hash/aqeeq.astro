@@ -234,6 +234,7 @@
     pk.classList.toggle('is-open', mineOpen);
     [].forEach.call(pk.querySelectorAll('.sky-sg'), function (b, i) { b.classList.toggle('is-on', i === sg); b.setAttribute('aria-pressed', i === sg); });
     var top = host.querySelector('.swm-top'), body = host.querySelector('.swm-body');
+    try { window.AqSkyChart = { sign: sg, items: st.items }; document.dispatchEvent(new CustomEvent('aq:chart-data')); } catch (e) {}
     if (sg === null) { top.innerHTML = ''; body.innerHTML = '<p class="swt-empty">اختر برجك لنعرض لك تقرير اليوم: أين يقف كل كوكب في حياتك.</p>'; sigs.mine = ''; return; }
     top.innerHTML = '<div class="swm-ban"><div class="swm-ban-r"><span class="swm-ban-g"><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[sg].g) + '</span></span><div><small>تأثير سماء هذه اللحظة على</small><b>برج ' + A.SIGNS[sg].n + '</b></div>' +
       '<button type="button" class="swm-chg" data-chg aria-expanded="' + mineOpen + '">' + (mineOpen ? 'إخفاء' : 'تغيير البرج') + '</button></div>' +
