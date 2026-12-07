@@ -1,7 +1,7 @@
 /* A presentation model only. Every choice stays linked to its real annual periods. */
 (function(root){'use strict';
  const norm=x=>(x%360+360)%360;
- const definitions=[['dasha','الفترة التي تحكم سنتك'],['sadeSati','ثقل زحل على قمرك'],['nodes','علاقاتك الكرمية'],['caution','نقاط الحذر'],['opportunity','أفضل مسار للعمل والمال'],['months','أشهر سنتك: متى تتحرك ومتى تتمهل'],['covenant','ميثاقك لعام ٢٠٢٧']];
+ const definitions=[['dasha','الفترة التي تحكم سنتك'],['sadeSati','ثقل زحل على قمرك'],['nodes','علاقاتك الكارمية'],['caution','نقاط الحذر'],['opportunity','أفضل مسار للعمل والمال'],['months','أشهر سنتك: متى تتحرك ومتى تتمهل'],['covenant','ميثاقك لعام ٢٠٢٧']];
  function assemble(report,natal,snippets){
   if(!report?.groups||!report?.periods||!natal?.known)throw Error('A known natal chart and the calculated annual report are required.');
   const moon=(natal.bodies||[]).find(b=>b.key==='moon');if(!Number.isFinite(moon?.lon))throw Error('Natal Moon longitude missing.');

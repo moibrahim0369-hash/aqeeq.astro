@@ -26,7 +26,7 @@ for (let id = 1; id <= 22; id++) {
   }
   for (const k of ['fatherLine', 'motherLine']) if (typeof d.ancestral?.[k] !== 'string') err(f, `ancestral.${k} لازم نص`);
 }
-// الذيول الكرمية (Schema v2) — karmic-tails.json
+// الذيول الكارمية (Schema v2) — karmic-tails.json
 const KT = 'karmic-tails.json';
 const CODE_RE = /^([1-9]|1[0-9]|2[0-2])-([1-9]|1[0-9]|2[0-2])-([1-9]|1[0-9]|2[0-2])$/;
 const KT_TEXT = ['psychologicalDepth', 'paradox', 'childhoodRoots', 'symbolicBodyNote'];
@@ -116,4 +116,4 @@ for (const [section, spec] of Object.entries(SECTION_DEEP)) {
   sectionCount++;
 }
 if (errors.length) { console.error(errors.join('\n')); console.error(`\n✖ ${errors.length} خطأ`); process.exit(1); }
-console.log(`✔ الملفات سليمة. نصوص الشاكرات المكتوبة: ${filled} من ${total}. الذيول الكرمية: ${tailCount}. ملفات الأقسام: ${sectionCount}`);
+console.log(`✔ الملفات سليمة. نصوص الشاكرات المكتوبة: ${filled} من ${total}. الذيول الكارمية: ${tailCount}. ملفات الأقسام: ${sectionCount}`);

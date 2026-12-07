@@ -3371,7 +3371,7 @@
 (function(root){'use strict';
  const recapIntro="قراءة سنة ٢٠٢٦ كاملة، من يناير إلى ديسمبر.";
  const ids=['dasha','sadeSati','nodes','caution','opportunity','months','covenant'];
- const titles=['الفترة التي تحكم سنتك','ثقل زحل على قمرك (ساديه ساتي)','علاقاتك الكرمية','نقاط الحذر وكيف تتجاوزها','أفضل مسار للعمل والمال','أشهر سنتك: متى تتحرك ومتى تتمهل','ميثاقك لعام 2027: ما تلتزم به وما تتجنبه'];
+ const titles=['الفترة التي تحكم سنتك','ثقل زحل على قمرك (ساديه ساتي)','علاقاتك الكارمية','نقاط الحذر وكيف تتجاوزها','أفضل مسار للعمل والمال','أشهر سنتك: متى تتحرك ومتى تتمهل','ميثاقك لعام 2027: ما تلتزم به وما تتجنبه'];
  const phaseNotes={outside:'زحل خارج نطاق البرج السابق لبرج قمر الميلاد، وبرج القمر نفسه، والبرج التالي. العدّ بالأبراج؛ والخروج لا يحكم على سهولة التجربة.',rising:'زحل في البرج السابق لبرج قمر الميلاد، وهي المرحلة الأولى. العدّ هنا بالأبراج، وليس بدرجة اقتران دقيقة.',peak:'زحل في برج قمر الميلاد نفسه، وهي المرحلة الوسطى. العدّ هنا بالأبراج، وليس بدرجة اقتران دقيقة.',setting:'زحل في البرج التالي لبرج قمر الميلاد، وهي المرحلة الأخيرة، لا الخروج النهائي. العدّ بالأبراج؛ وقد يعيد التراجع مرحلة سابقة.'};
 
  function transitEntries(report,planets){
@@ -3496,7 +3496,7 @@
    const Y0=localMidnight(2027,1,1),Y1=localMidnight(2028,1,1),span=Y1-Y0;
    const bar=sat.map(p=>{const a=Math.max(p.s,Y0),b=Math.min(p.e,Y1);return b>a?'<i class="ph-'+ph(p.sign)+'" style="width:'+(100*(b-a)/span).toFixed(2)+'%"></i>':'';}).join('');
    satChapter=chapter('saturnweight','ثقل زحل على قمرك','متى يبدأ ومتى ينتهي','<div class="card"><h3>مسار زحل في سنة ٢٠٢٧</h3><div class="sbar">'+bar+'</div><div class="smonths">'+monthNames.map(n=>'<span>'+E(n)+'</span>').join('')+'</div><p class="meta"><i class="dot ph-peak"></i> زحل في برج قمرك &nbsp; <i class="dot ph-rise"></i> البرج السابق &nbsp; <i class="dot ph-set"></i> البرج التالي &nbsp; <i class="dot ph-out"></i> خارج النطاق</p></div>'+secOf('sadeSati').entries.map(entryCard).join(''),'dark');}
-  const nodesChapter=complete?chapter('nodes','علاقاتك الكرمية','راهو وكيتو: ما يتكرر معك ومن يمرّ فيه',secOf('nodes').entries.map(entryCard).join(''),'brick'):'';
+  const nodesChapter=complete?chapter('nodes','علاقاتك الكارمية','راهو وكيتو: ما يتكرر معك ومن يمرّ فيه',secOf('nodes').entries.map(entryCard).join(''),'brick'):'';
   // best times / caution
   let bestChapter='';
   if(complete){
@@ -3521,7 +3521,7 @@
   }
   const covChapter=complete?chapter('covenant','ميثاقك لعام ٢٠٢٧','ما تلتزم به وما تتجنبه',secOf('covenant').entries.map(entryCard).join(''),'dark'):'';
   let tc=0;
-  const toc2='<ol class="toc2">'+[['yearmap','خريطتك وخريطة شهورك',!!mapChapter],['dasha','الفترة التي تحكم سنتك',true],['saturnweight','ثقل زحل على قمرك',!!satChapter],['nodes','علاقاتك الكرمية',!!nodesChapter],['best','أفضل أوقاتك وأوقات الحذر',!!bestChapter],['month-1','الشهور، شهرًا بشهر',!!monthsHtml],['covenant','ميثاقك لعام ٢٠٢٧',!!covChapter],['readings','بقية العبورات ومواعيدها',true],['recap','ملخص ٢٠٢٦',true],['profile','بيانات الميلاد والخريطة',true],['method','كيف حُسب تقريرك',true]].filter(x=>x[2]).map(x=>{const m=x[0]==='month-1';if(!m)tc++;return '<li><span class="tn">'+(m?'':AR(tc))+'</span>'+link(x[0],x[1])+'</li>';}).join('')+'</ol>';
+  const toc2='<ol class="toc2">'+[['yearmap','خريطتك وخريطة شهورك',!!mapChapter],['dasha','الفترة التي تحكم سنتك',true],['saturnweight','ثقل زحل على قمرك',!!satChapter],['nodes','علاقاتك الكارمية',!!nodesChapter],['best','أفضل أوقاتك وأوقات الحذر',!!bestChapter],['month-1','الشهور، شهرًا بشهر',!!monthsHtml],['covenant','ميثاقك لعام ٢٠٢٧',!!covChapter],['readings','بقية العبورات ومواعيدها',true],['recap','ملخص ٢٠٢٦',true],['profile','بيانات الميلاد والخريطة',true],['method','كيف حُسب تقريرك',true]].filter(x=>x[2]).map(x=>{const m=x[0]==='month-1';if(!m)tc++;return '<li><span class="tn">'+(m?'':AR(tc))+'</span>'+link(x[0],x[1])+'</li>';}).join('')+'</ol>';
   function rings(){let o='';for(let i=0;i<30;i++){const r=14+i*9.5,pts=[];for(let a=0;a<=360;a+=6){const t=a*Math.PI/180,w=1+.07*Math.sin(3*t+i*.7)+.05*Math.sin(5*t+i*1.3)+.03*Math.sin(2*t+i*.2)+i*.0035*Math.sin(t*1.5);pts.push((300+r*w*Math.cos(t)*1.08).toFixed(1)+' '+(300+r*w*Math.sin(t)*.93).toFixed(1));}o+='<path d="M'+pts.join('L')+'Z" fill="none" stroke="'+(i%5===0?'#5a4636':'#a97b63')+'" stroke-width="'+(i%5===0?1.4:.8)+'" opacity="'+(.45+.25*(i%3))+'"/>';}return '<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+o+'<circle cx="300" cy="300" r="4" fill="#3e342e"/></svg>';}
   const cover='<section class="cover"><div class="cv-art">'+rings()+'</div><div class="cv-brand">عقيق أسترو</div><div class="cv-body"><span class="pill">تقرير</span><p class="cv-k">سنتك</p><strong>٢٠٢٧</strong><p class="cv-sub">بالفلك الفيدي النجمي</p><div class="cv-line"></div><p class="cv-for">أُعدّ خصيصًا لـ</p><h2>'+E(input.name||'قراءة شخصية')+'</h2><p class="cv-meta">'+E(input.date)+' · '+E(input.time)+' · '+E(options.cityLabel||input.city)+'</p><p class="cv-note">قراءة للتأمل والتفكّر، وليست توقعات لما سيحدث، ولا تحكم عليك.</p></div></section>';
   let html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عقيق · سنتك ٢٠٢٧ · '+E(input.name||'قراءة شخصية')+'</title><style>'+css+'</style></head><body><div class="toolbar"><p>لحفظ تقريرك: اضغط الزر، واختر «حفظ كملف PDF»، وفعّل رسومات الخلفية لتبقى الألوان كما هي.</p><button type="button" onclick="window.print()">طباعة أو حفظ PDF</button><span id="font-status">الخطوط قيد التحميل…</span></div>'+cover+'<section id="contents" class="chapter"><div class="bn plain-bn"><div><h2>الفهرس</h2></div></div>'+toc2+'</section>'+mapChapter+dashaChapter+satChapter+nodesChapter+bestChapter+monthsHtml+covChapter+readings+recap+part('profile','بيانات الميلاد والخريطة',profile)+method+'<script>document.fonts.ready.then(function(){document.getElementById("font-status").textContent="الخطوط جاهزة، يمكنك الحفظ";});<\/script></body></html>';
@@ -3568,9 +3568,9 @@
  function originalHeader(){var S=state,disp=S.input.name||'صديق عقيق',dateC=S.input.date.split('-').reverse().join('/'),cityO=city.options[city.selectedIndex],cityC=cityO?cityO.textContent.trim():'',timeC=S.input.unknown?'وقت الميلاد غير معروف':S.input.time;
  return '<div class="y27-rintro"><span class="eyebrow">من علم الفلك الفيدي</span><h2>قراءتك لعام٢٠٢٧</h2></div><header class="y27-banner"><span class="y27b-k">قراءة سنة 2027 · فلك فيدي</span><div class="y27b-id"><span class="y27b-n">27</span><span class="y27b-cap"><small>سنتك كما تراها الكواكب</small><b>'+esc(disp)+'</b></span></div><div class="y27b-m"><span>'+esc(dateC)+'</span><span>'+esc(cityC)+'</span><span>'+esc(timeC)+'</span></div><div class="y27b-tools"><button type="button" data-y27-edit aria-label="تعديل البيانات">'+hIc('edit')+'<span>تعديل</span></button><button type="button" data-y27-save aria-label="حفظ القراءة">'+hIc('save')+'<span>حفظ</span></button><button type="button" data-y27-new aria-label="قراءة جديدة">'+hIc('add')+'<span>قراءة جديدة</span></button></div></header>';
  }
- var HOOKS={"ملخص 2026":"ما الذي خرجت به من هذه السنة، وما الذي ما زلت تريد أن تفهمه عمّا عشته؟","الفترة التي تحكم سنتك":"الفترة الكبيرة التي تقود سنتك، بمواعيدها وسؤال كل مرحلة منها.","ثقل زحل على قمرك (ساديه ساتي)":"إن كان الحمل ثقيلًا، فما الذي يسندك، وما الذي تحتاج فيه إلى شخص أو مساعدة؟","علاقاتك الكرمية":"إن تكرر موقف مع أناس مختلفين، فماذا تختار في القرب والبعد؟","نقاط الحذر وكيف تتجاوزها":"قبل أن ترد بالطريقة نفسها، ما الذي تستطيع تغييره، وما الذي لم تفهمه بعد؟","أفضل مسار للعمل والمال":"أين تريد أن تبذل جهدك، وما الذي تحتاج أن تعرفه عن الوقت والمقابل والشروط قبل أن توافق؟","ميثاقك لعام 2027: ما تلتزم به وما تتجنبه":"ما الذي تختار أن تتمسك به، وما الذي تريد أن تتوقف عنده؟ اتفاق تعود إليه مع نفسك حين تحتار.","أشهر سنتك: متى تتحرك ومتى تتمهل":"أي الشهور تصلح للتحرك، وأيها تتمهل فيه؟ ترتيب السنة بحسب تراجع عطارد والخسوفات.","بقية عبورات سنتك":"المريخ وعطارد والزهرة والشمس والقمر، بتواريخ كل زيارة وما تعنيه لخريطتك."};
- var ROWHOOK={'تفاصيل خريطتك':'أين يمر زحل والمشتري وراهو وكيتو في بيوتك خلال السنة، وأي الشهور أخف وأيها أثقل؟','ملخص 2026':'ما الذي خرجت به من هذه السنة؟','الفترة التي تحكم سنتك':'أي فترة تحكم سنتك، ومتى؟','ثقل زحل على قمرك (ساديه ساتي)':'هل يثقل زحل على قمرك هذا العام؟','علاقاتك الكرمية':'نمط يتكرر معك… فلماذا؟','نقاط الحذر وكيف تتجاوزها':'ما الذي تتوقف عنده قبل أن تقرر؟','أفضل مسار للعمل والمال':'متى يتحرك مالك، ومتى تنتظر؟','أشهر سنتك: متى تتحرك ومتى تتمهل':'أي شهر يصلح لبدايتك؟','ميثاقك لعام 2027: ما تلتزم به وما تتجنبه':'ما الذي ستعاهد نفسك عليه؟','بقية عبورات سنتك':'متى تزورك بقية العبورات؟'};
- var sections=[['الفترة التي تحكم سنتك','g','clock'],['ثقل زحل على قمرك (ساديه ساتي)','s','sat'],['علاقاتك الكرمية','n','link'],['نقاط الحذر وكيف تتجاوزها','s','warn'],['أفضل مسار للعمل والمال','n','coin'],['أشهر سنتك: متى تتحرك ومتى تتمهل','g','clock'],['ميثاقك لعام 2027: ما تلتزم به وما تتجنبه','g','check']];
+ var HOOKS={"ملخص 2026":"ما الذي خرجت به من هذه السنة، وما الذي ما زلت تريد أن تفهمه عمّا عشته؟","الفترة التي تحكم سنتك":"الفترة الكبيرة التي تقود سنتك، بمواعيدها وسؤال كل مرحلة منها.","ثقل زحل على قمرك (ساديه ساتي)":"إن كان الحمل ثقيلًا، فما الذي يسندك، وما الذي تحتاج فيه إلى شخص أو مساعدة؟","علاقاتك الكارمية":"إن تكرر موقف مع أناس مختلفين، فماذا تختار في القرب والبعد؟","نقاط الحذر وكيف تتجاوزها":"قبل أن ترد بالطريقة نفسها، ما الذي تستطيع تغييره، وما الذي لم تفهمه بعد؟","أفضل مسار للعمل والمال":"أين تريد أن تبذل جهدك، وما الذي تحتاج أن تعرفه عن الوقت والمقابل والشروط قبل أن توافق؟","ميثاقك لعام 2027: ما تلتزم به وما تتجنبه":"ما الذي تختار أن تتمسك به، وما الذي تريد أن تتوقف عنده؟ اتفاق تعود إليه مع نفسك حين تحتار.","أشهر سنتك: متى تتحرك ومتى تتمهل":"أي الشهور تصلح للتحرك، وأيها تتمهل فيه؟ ترتيب السنة بحسب تراجع عطارد والخسوفات.","بقية عبورات سنتك":"المريخ وعطارد والزهرة والشمس والقمر، بتواريخ كل زيارة وما تعنيه لخريطتك."};
+ var ROWHOOK={'تفاصيل خريطتك':'أين يمر زحل والمشتري وراهو وكيتو في بيوتك خلال السنة، وأي الشهور أخف وأيها أثقل؟','ملخص 2026':'ما الذي خرجت به من هذه السنة؟','الفترة التي تحكم سنتك':'أي فترة تحكم سنتك، ومتى؟','ثقل زحل على قمرك (ساديه ساتي)':'هل يثقل زحل على قمرك هذا العام؟','علاقاتك الكارمية':'نمط يتكرر معك… فلماذا؟','نقاط الحذر وكيف تتجاوزها':'ما الذي تتوقف عنده قبل أن تقرر؟','أفضل مسار للعمل والمال':'متى يتحرك مالك، ومتى تنتظر؟','أشهر سنتك: متى تتحرك ومتى تتمهل':'أي شهر يصلح لبدايتك؟','ميثاقك لعام 2027: ما تلتزم به وما تتجنبه':'ما الذي ستعاهد نفسك عليه؟','بقية عبورات سنتك':'متى تزورك بقية العبورات؟'};
+ var sections=[['الفترة التي تحكم سنتك','g','clock'],['ثقل زحل على قمرك (ساديه ساتي)','s','sat'],['علاقاتك الكارمية','n','link'],['نقاط الحذر وكيف تتجاوزها','s','warn'],['أفضل مسار للعمل والمال','n','coin'],['أشهر سنتك: متى تتحرك ومتى تتمهل','g','clock'],['ميثاقك لعام 2027: ما تلتزم به وما تتجنبه','g','check']];
  function lock(){return '<p class="y27-loading-reading">نجهز هذا الجزء من قراءتك…</p>';}
  /* The locked tail of every section: a blurred skeleton (no real paid text is ever in the page) and one clear way to unlock. */
  var HOURGLASS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 20h10M8 4c0 5 4 5 4 8s-4 3-4 8M16 4c0 5-4 5-4 8s4 3 4 8"/></svg>';
@@ -3741,7 +3741,7 @@
 
   /* ---------- 1) شريط العروض: يتبدل كل 3 ثوان ---------- */
   var ROT = [
-    { t: 'ما الكارما التي تحملها؟', s: 'اعرف ذيلك الكرمي من مصفوفة القدر، وما يريده منك', href: '#karmic', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
+    { t: 'ما الكارما التي تحملها؟', s: 'اعرف ذيلك الكارمي من مصفوفة القدر، وما يريده منك', href: '#karmic', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
   ];
   function buildRot() {
     var host = $('#b3-rot'); if (!host) return; if (ROT.length < 2) host.classList.add('one');
@@ -3808,7 +3808,7 @@
 
   /* ---------- 5) تقارير استثمر في ذاتك: بداية مشوقة ثم التقرير الكامل ---------- */
   var REPORTS = [
-    { k: 'karmic', t: 'الذيل الكرمي', hook: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', go: '#matrix', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
+    { k: 'karmic', t: 'الذيل الكارمي', hook: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', go: '#matrix', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
       part: function (r) { var tr = r.karm; return '<div class="b3-badges">' + tr.map(function (n) { return '<span><b>' + n + '</b>' + esc(r.name(n)) + '</span>'; }).join('') + '</div><p>هذه أرقام ذيلك: الجذر الذي تحمله، ثم ما يتفرع عنه، ثم ما يظهر في سلوكك. ' + esc(r.name(tr[0])) + ' هو أول الخيط عندك.</p>'; },
       more: 'التقرير الكامل يشرح من أين جاء هذا الدرس، وكيف يظهر في علاقاتك ومالك وقراراتك، ثم روشتة عملية للتخفف من ثقله.' },
     { k: 'love', t: 'مسار العلاقات', hook: 'لماذا تتكرر نفس القصة في قلبك؟', go: '#relationships', ic: '<path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.400A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>',
@@ -3821,7 +3821,7 @@
       part: function (r) { return '<div class="b3-badges"><span><b>' + esc(r.sun) + '</b>برجك الشمسي</span></div><p>هذا وجهك الظاهر للناس. أما ما تشعر به من الداخل فيحكيه القمر والطالع.</p>'; },
       more: 'التقرير الكامل يضم طالعك وقمرك وبيوتك وكل كوكب في خريطتك بقراءة شخصية.' },
     { k: 'y27', t: 'ما سيحدث في 2027', hook: 'ما الفصول التي ستُغلق في حياتك العام القادم؟', go: '#year2027', ic: '<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>', direct: true,
-      more: 'اكتب بياناتك لتقرأ فترتك الحاكمة وعلاقاتك الكرمية ونقاط الحذر وأفضل مسار للعمل والمال في 2027.' }
+      more: 'اكتب بياناتك لتقرأ فترتك الحاكمة وعلاقاتك الكارمية ونقاط الحذر وأفضل مسار للعمل والمال في 2027.' }
   ];
   function calcR(ds) {
     var AD = window.AqeeqMatrixMethodAdapter, m = AD.calculateDestinyMatrix(ds), nm = function (n) { var i = AD.getArcanaInfo ? AD.getArcanaInfo(n) : null; return i && i.name ? i.name : 'الطاقة ' + n; };
@@ -3835,7 +3835,7 @@
     var inv = $('#invest'), grid = inv && $('.inv-grid', inv); if (!grid || $('#b3-vip')) return;
     var cards = [
       { t: 'ما سيحدث في 2027', q: 'ما الفصول التي ستُغلق في حياتك العام القادم؟', href: '#year2027', cls: 'a', img: 'assets/images/content/photo-transits.jpg', ic: '<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>' },
-      { t: 'الذيل الكرمي', q: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', href: '#karmic', cls: 'b', img: 'assets/images/content/photo-mirror-dim.jpg', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
+      { t: 'الذيل الكارمي', q: 'ما الدرس الذي يعود إليك كلما ظننت أنك تجاوزته؟', href: '#karmic', cls: 'b', img: 'assets/images/content/photo-mirror-dim.jpg', ic: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>' }
     ];
     var box = document.createElement('section'); box.id = 'b3-vip'; box.className = 'b3-vip';
     box.innerHTML = '<div class="b3-vip-track" tabindex="0" role="region" aria-label="التقارير المميزة، مرّر أفقيًا">' + cards.map(function (c) {
@@ -3844,7 +3844,7 @@
     grid.parentNode.insertBefore(box, grid);
   }
 
-  /* صفحة الذيل الكرمي المستقلة */
+  /* صفحة الذيل الكارمي المستقلة */
   function buildKarmic() {
     var sec = $('#karmic'); if (!sec) return;
     var form = $('#kt-form'), out = $('#kt-result'), err = $('#kt-err');
@@ -3855,7 +3855,7 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) { show('اختر اليوم والشهر والسنة كاملة.'); return; }
       var r; try { r = calcR(ds); } catch (x) { show('تعذر الحساب. راجع التاريخ.'); return; }
       var nm = ($('#kt-name').value || '').trim(), t = r.karm, LK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
-      out.innerHTML = '<div class="y27-rhead"><span class="y27-kick">ذيلك الكرمي' + (nm ? ' · ' + esc(nm) : '') + '</span><h3>هذه أرقام ذيلك</h3></div>' +
+      out.innerHTML = '<div class="y27-rhead"><span class="y27-kick">ذيلك الكارمي' + (nm ? ' · ' + esc(nm) : '') + '</span><h3>هذه أرقام ذيلك</h3></div>' +
         '<div class="b3-kt-tri">' + ['الجذر', 'الفرع', 'الظهور'].map(function (l, i) { return '<div class="b3-kt-n"><i class="kt-step">' + (i + 1) + '</i><small>' + l + '</small><b>' + t[i] + '</b><span>' + esc(r.name(t[i])) + '</span></div>'; }).join('') + '</div>' +
         '<div class="y27-about"><p>' + esc(r.name(t[0])) + ' هو أول الخيط عندك. منه يبدأ الدرس الذي تعود إليه، ثم يتفرع في ' + esc(r.name(t[1])) + '، ويظهر في سلوكك اليومي بصورة ' + esc(r.name(t[2])) + '.</p></div>' +
         '<div class="b3-lock kt-lock"><div class="kt-lock-h"><span class="kt-lk kt-lk-big">'+LK+'</span><b>ما لا يظهر هنا</b></div><ul class="kt-rows"><li><span class="kt-lk">'+LK+'</span><b>من أين جاء هذا الدرس</b></li><li><span class="kt-lk">'+LK+'</span><b>كيف يلمس علاقاتك</b></li><li><span class="kt-lk">'+LK+'</span><b>كيف يلمس مالك</b></li><li><span class="kt-lk">'+LK+'</span><b>كيف يلمس قراراتك</b></li><li><span class="kt-lk">'+LK+'</span><b>روشتة عملية للتخفف من ثقله</b></li></ul><p class="kt-pdf">يصلك التقرير الكامل بصيغة PDF بعد الدفع.</p><div class="b3-acts"><a class="b3-b1" href="#pay">افتح التقرير الكامل</a><a class="b3-b2" href="#pay">تحميل PDF</a></div></div>';
@@ -5319,8 +5319,8 @@
       if (id === 'matrix' && !sec.querySelector('.aq-mx-about')) {
         var ab = document.createElement('div'); ab.className = 'aq-mx-about';
         ab.innerHTML = "<section class=\"aq-mx-def\"><h3><span></span>ما هي مصفوفة القدر؟<span></span></h3><p>مصفوفة القدر خريطة هندسية تُبنى من يوم ميلادك وشهره وسنته، فتتحول الأرقام إلى ثماني نقاط كبرى تحيط بمركز واحد. كل نقطة تحمل طاقة من الاثنتين والعشرين طاقة، وتحكي جانبًا من حياتك: من أنت في الداخل، وكيف تحب، وكيف تكسب، وأين تتعثر.</p><p>هي مرآة تريك الأنماط التي تتكرر معك والمواهب التي لم تستخدمها بعد، لتفهم نفسك أولًا ثم تختار خطوتك بوعي.</p></section>"
-          + '<section class="aq-mx-read"><h3><span></span>كيف تقرأ مصفوفتك<span></span></h3><ol class="aq-mx-num"><li><b>١</b><div><strong>الجوهر</strong><p>النقطة المركزية في الخريطة، وهي من أنت حين تخلع الأدوار، والطاقة التي تعود إليها كلما ضللت طريقك.</p></div></li><li><b>٢</b><div><strong>المحاور الأربعة</strong><p>الروح والمادة والمواهب والعلاقات. حين تتوازن هذه الاتجاهات تهدأ حياتك، وحين يختل أحدها تظهر الأزمات التي تتكرر معك.</p></div></li><li><b>٣</b><div><strong>الدروس الكرمية</strong><p>أرقام تشير إلى الدرس الذي جئت لتتعلمه، والنمط الذي تعيده حتى تفهمه. معرفته أول خطوة في التحرر منه.</p></div></li><li><b>٤</b><div><strong>قنوات المال والعلاقات</strong><p>قناتان تكشفان كيف تتدفق الوفرة إليك، وما الذي يجذبك إلى أشخاص بعينهم دون غيرهم.</p></div></li></ol></section>'
-          + '<section class="aq-mx-gold"><h3><span></span>استثمر في ذاتك<span></span></h3><a class="aq-gold" href="#featured-content/matrix-22-arcana"><span class="aq-gold-i">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.2 1.2-1.8 2.500-1.800s2.500.7 2.500 1.800-1.200 1.600-2.500 1.900-2.500.8-2.500 2 1.200 1.800 2.500 1.800 2.500-.6 2.500-1.800"/>') + '</span><span class="aq-gold-t"><b>افتح مسارات المال من مصفوفتك</b><small>اعرف أين تتعثر وفرتك وكيف تُفتح لك أبواب الرزق</small></span></a><a class="aq-gold" href="#featured-content/matrix-22-arcana"><span class="aq-gold-i">' + ic('<circle cx="12" cy="12" r="9"/><path d="M8.500 12a3.500 3.500 0 0 1 6-2.400M15.500 12a3.500 3.500 0 0 1-6 2.400"/>') + '</span><span class="aq-gold-t"><b>فكّ الدين الكرمي من مصفوفتك</b><small>افهم الدرس الذي يتكرر في علاقاتك وقراراتك وتحرّر منه</small></span></a></section>';
+          + '<section class="aq-mx-read"><h3><span></span>كيف تقرأ مصفوفتك<span></span></h3><ol class="aq-mx-num"><li><b>١</b><div><strong>الجوهر</strong><p>النقطة المركزية في الخريطة، وهي من أنت حين تخلع الأدوار، والطاقة التي تعود إليها كلما ضللت طريقك.</p></div></li><li><b>٢</b><div><strong>المحاور الأربعة</strong><p>الروح والمادة والمواهب والعلاقات. حين تتوازن هذه الاتجاهات تهدأ حياتك، وحين يختل أحدها تظهر الأزمات التي تتكرر معك.</p></div></li><li><b>٣</b><div><strong>الدروس الكارمية</strong><p>أرقام تشير إلى الدرس الذي جئت لتتعلمه، والنمط الذي تعيده حتى تفهمه. معرفته أول خطوة في التحرر منه.</p></div></li><li><b>٤</b><div><strong>قنوات المال والعلاقات</strong><p>قناتان تكشفان كيف تتدفق الوفرة إليك، وما الذي يجذبك إلى أشخاص بعينهم دون غيرهم.</p></div></li></ol></section>'
+          + '<section class="aq-mx-gold"><h3><span></span>استثمر في ذاتك<span></span></h3><a class="aq-gold" href="#featured-content/matrix-22-arcana"><span class="aq-gold-i">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.2 1.2-1.8 2.500-1.800s2.500.7 2.500 1.800-1.200 1.600-2.500 1.900-2.500.8-2.500 2 1.200 1.800 2.500 1.800 2.500-.6 2.500-1.800"/>') + '</span><span class="aq-gold-t"><b>افتح مسارات المال من مصفوفتك</b><small>اعرف أين تتعثر وفرتك وكيف تُفتح لك أبواب الرزق</small></span></a><a class="aq-gold" href="#featured-content/matrix-22-arcana"><span class="aq-gold-i">' + ic('<circle cx="12" cy="12" r="9"/><path d="M8.500 12a3.500 3.500 0 0 1 6-2.400M15.500 12a3.500 3.500 0 0 1-6 2.400"/>') + '</span><span class="aq-gold-t"><b>فكّ الدين الكارمي من مصفوفتك</b><small>افهم الدرس الذي يتكرر في علاقاتك وقراراتك وتحرّر منه</small></span></a></section>';
         var ft0 = sec.querySelector(':scope > footer'); if (ft0) sec.insertBefore(ab, ft0); else sec.appendChild(ab);
       }
       if (id === 'matrix' || id === 'chart' || id === 'lifepath') return;
@@ -7349,7 +7349,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     var btn = $('[data-aqh-search]'); if (!btn) return;
     var DEST = [
       { t: 'الخريطة الفلكية', k: 'خريطة الميلاد الطالع الكواكب البيوت', h: '#chart' },
-      { t: 'مصفوفة القدر', k: 'ماتريكس اركانا الشاكرات الذيل الكرمي', h: '#matrix' },
+      { t: 'مصفوفة القدر', k: 'ماتريكس اركانا الشاكرات الذيل الكارمي', h: '#matrix' },
       { t: 'مسار الحياة', k: 'علم الارقام رقم المسار القمم', h: '#lifepath' },
       { t: 'التوافق', k: 'سينسترى علاقة شريك', h: '#compat' },
       { t: 'السماء', k: 'ترانزيت عبور مرصد كواكب', h: '#sky' },
@@ -7724,7 +7724,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   var CTA = {
     chart: { ico: 'الفلك', t: 'استخرج خريطتك الفلكية', x: 'اكتشف تموضع كواكبك وبيوتك الفلكية بالتفصيل', href: '#chart', b: 'احسب خريطتي الفلكية' },
     life: { ico: 'مسار الحياة', t: 'احسب مسار حياتك', x: 'اكتشف أرقام القمم والتحديات ودورات العمر', href: '#lifepath', b: 'احسب مسار حياتي' },
-    matrix: { ico: 'مصفوفة القدر', t: 'احسب مصفوفة قدرك', x: 'اكتشف طاقتك المركزية وذيولك الكرمية', href: '#matrix', b: 'احسب مصفوفتي' },
+    matrix: { ico: 'مصفوفة القدر', t: 'احسب مصفوفة قدرك', x: 'اكتشف طاقتك المركزية وذيولك الكارمية', href: '#matrix', b: 'احسب مصفوفتي' },
     rel: { ico: 'العلاقات', t: 'استكشف ديناميكية العلاقة', x: 'عبر حواسب التوافق الفلكي والعددي في مركز العلاقات والشراكات', href: '#relationships', b: 'افتح مركز العلاقات' }
   };
   var CAT_CTA = { 'الأبراج': 'chart', 'الكواكب': 'chart', 'القمر': 'chart', 'العبور': 'chart', 'التراجعات': 'chart', 'الرموز': 'chart', 'مسار الحياة': 'life', 'مصفوفة القدر': 'matrix', 'العلاقات': 'rel' };
@@ -9299,7 +9299,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     if (cheat) { var tb = cheat.querySelector('table'), hh = cheat.querySelector('h4'); cheat.replaceWith(card(text(hh) || 'ملخص سريع', tb ? tableToRows(tb) : cheat.cloneNode(true))); }
     var proto = root.querySelector('.aqm-protocol-box');
     if (proto) { var ph = proto.querySelector('h4'), ol = proto.querySelector('ol'); proto.replaceWith(card(text(ph) || 'خريطة التحول العملي', ol ? ol : proto.cloneNode(true), { tone: 'light' })); }
-    /* القمم والتحديات والديون الكرمية */
+    /* القمم والتحديات والديون الكارمية */
     var pc = root.querySelector('.aqeq-pc-wrap');
     if (pc) {
       var kids = [].slice.call(pc.children), cur = null, out = [];
@@ -9614,7 +9614,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
 
 ;
 /* assets/js/autofill-bars.js */
-/* شريط "تعبئة تلقائية من حسابي" موحّد لنماذج 2027 والذيل الكرمي والخرائط المتقدمة. شكل فقط، لا يغيّر الحساب. */
+/* شريط "تعبئة تلقائية من حسابي" موحّد لنماذج 2027 والذيل الكارمي والخرائط المتقدمة. شكل فقط، لا يغيّر الحساب. */
 (function () {
   'use strict';
   var CFG = [
@@ -11768,7 +11768,7 @@ window.addEventListener('hashchange',function(){setTimeout(go,200);});setTimeout
     'mxk-form': ['قبل قراءة مصفوفة الطفل', "مصفوفة الطفل وقراءة موجهة للأهل. لا تشخّص الطفل ولا تحدد قدرته أو مستقبله.", 'تاريخ ميلاد الطفل. الاسم اختياري.'],
     'eam-form': ['ما الذي ستجده في الخرائط الفيدية؟', 'أدوات الخرائط والتقسيمات والفترات الفيدية المتاحة في هذه الصفحة. اختر الأداة التي تريدها بعد الحساب.', 'تاريخ ووقت ومكان الميلاد. راجع الإحداثيات والمنطقة الزمنية قبل الحساب.'],
     'cp-form': ['قبل مقارنة الخريطتين', "خريطتا الميلاد والاتصالات المتبادلة والخريطة المركبة. ", 'تاريخ ووقت ومدينة ميلاد كل طرف، أو تحديد أن وقت الميلاد غير معروف.'],
-    'kt-form': ['قبل قراءة الذيل الكرمي', "أرقام الذيل من مصفوفة الميلاد والقراءة المتاحة لها. ", 'تاريخ الميلاد. لا تحتاج وقت الولادة.']
+    'kt-form': ['قبل قراءة الذيل الكارمي', "أرقام الذيل من مصفوفة الميلاد والقراءة المتاحة لها. ", 'تاريخ الميلاد. لا تحتاج وقت الولادة.']
   };
   function node(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function addBrief(form, data) {
@@ -12101,7 +12101,7 @@ window.addEventListener('hashchange',function(){setTimeout(go,200);});setTimeout
     { art: 'wheel', kicker: 'الغربي والفيدي', t1: 'خريطتان', t2: 'لسماء واحدة',
       body: 'تُحسب مواقع كواكبك بالمدرستين الغربية والفيدية، وتُعرض جنبًا إلى جنب.' },
     { art: 'matrix', kicker: 'مصفوفة القدر ومسار الحياة', t1: 'يوم ميلادك،', t2: 'في ٢٢ طاقة',
-      body: 'مصفوفة القدر ومسار الحياة والذيل الكرمي تُحسب كلها من تاريخ ميلادك.' },
+      body: 'مصفوفة القدر ومسار الحياة والذيل الكارمي تُحسب كلها من تاريخ ميلادك.' },
     { art: 'book', kicker: 'منهجنا في القراءة', t1: 'كلمات', t2: 'تفتح باب التأمل',
       body: 'نصوص مكتوبة بعناية لكل موضع في خريطتك، تدعوك لتعرف ذاتك أعمق.', last: true }
   ];

@@ -176,7 +176,7 @@
     sheet.hidden = true;
     sheet.innerHTML = '<div class="aqm-sheet-scrim" data-kt-close></div><div class="aqm-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="kt-modal-title" tabindex="-1"><span class="aqm-sheet-grip"></span>' +
       '<button type="button" class="aqm-sheet-x" data-kt-close aria-label="إغلاق"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-      '<div class="aqm-sheet-body y27-modal-body"><header class="y27-modal-head"><span class="y27-modal-icon" aria-hidden="true"></span><div><small>الذيل الكرمي</small><h3 id="kt-modal-title"></h3><p></p></div></header><div class="y27-section-data" hidden></div><div class="y27-modal-content"></div></div>' +
+      '<div class="aqm-sheet-body y27-modal-body"><header class="y27-modal-head"><span class="y27-modal-icon" aria-hidden="true"></span><div><small>الذيل الكارمي</small><h3 id="kt-modal-title"></h3><p></p></div></header><div class="y27-section-data" hidden></div><div class="y27-modal-content"></div></div>' +
       '<div class="aqm-sheet-foot"><button type="button" class="aqm-foot-next" data-kt-next><span class="aqm-foot-l"><small>القسم التالي</small><b></b></span><span aria-hidden="true">←</span></button><button type="button" class="aqm-foot-close" data-kt-close>إغلاق</button></div></div>';
     document.body.appendChild(sheet);
     sheet.addEventListener('click', function (e) {
