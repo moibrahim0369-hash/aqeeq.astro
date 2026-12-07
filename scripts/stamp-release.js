@@ -4,7 +4,7 @@
    - writes version.json and the self-update bootstrap (reloads once if a cached page is older than version.json). */
 const fs = require('fs');
 const rel = process.argv[2] || new Date().toISOString().replace(/\D/g, '').slice(0, 12);
-const BOOT = (r) => '<script id="aq-release-boot">(function(){var R="' + r + '";window.AQ_RELEASE=R;function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){if(!j||!j.release||j.release===R)return;var k="aq-rel-try",t=sessionStorage.getItem(k);if(t===j.release)return;sessionStorage.setItem(k,j.release);var u=new URL(location.href);u.searchParams.set("_r",j.release);location.replace(u.href)}).catch(function(){})}catch(e){}}window.addEventListener("pageshow",function(e){if(e.persisted)chk()});document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});chk()})();</script>';
+const BOOT = (r) => '<script id="aq-release-boot">(function(){var R="' + r + '";window.AQ_RELEASE=R;function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){if(!j||!j.release||j.release===R)return;var k="aq-rel-try",t=sessionStorage.getItem(k);if(t===j.release)return;sessionStorage.setItem(k,j.release);var u=new URL(location.href);u.searchParams.set("_r",j.release);location.replace(u.href)}).catch(function(){})}catch(e){}}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});chk()})();</script>';
 for (const f of ['index.html', 'index.src.html']) {
   let s = fs.readFileSync(f, 'utf8');
   s = s.replace(/<script id="aq-release-boot">[\s\S]*?<\/script>/, '');
