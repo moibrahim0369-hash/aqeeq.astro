@@ -1162,24 +1162,4 @@
     <priority>0.7</priority>
   </url>
 <!-- signs:end -->
-<!-- dyn:start -->
-  <url>
-    <loc>https://aqeeqastro.com/chart/planet/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aqeeqastro.com/aspects/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aqeeqastro.com/you/planet/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<!-- dyn:end -->
 </urlset>
