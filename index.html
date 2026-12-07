@@ -18,10 +18,10 @@ html.aq-ready #aq-boot{opacity:0;visibility:hidden;pointer-events:none}
 var b=d.createElement("div");b.id="aq-boot";b.setAttribute("aria-hidden","true");
 b.innerHTML='<div class="bar"><div class="b" style="width:84px"></div><div class="b" style="width:120px"></div><div class="b" style="width:34px"></div></div><div class="b hero"></div><div class="row"><div class="b"></div><div class="b"></div><div class="b"></div></div><div class="b ln"></div><div class="b ln s"></div><div class="esc"><button type="button" id="aq-boot-reload">تحديث</button><button type="button" id="aq-boot-open">افتح الصفحة</button></div>';
 h.appendChild(b);
-function reveal(){if(done)return;done=true;h.classList.add("aq-ready");try{b.remove()}catch(e){}}
+function reveal(){if(done)return;done=true;h.classList.add("aq-ready");try{b.style.transition="opacity .22s ease";b.style.opacity="0";setTimeout(function(){try{b.remove()}catch(e){}},240)}catch(e){try{b.remove()}catch(e2){}}}
 function firstOpenPending(){try{return localStorage.getItem("aq-firstopen-v1")!=="1"&&matchMedia("(max-width:1100px)").matches&&!/[?&]code=/.test(location.search)}catch(e){return false}}
 function check(){if(!loaded||!verified||done)return;reveal()}
-function onDom(){loaded=Date.now();reveal()}if(d.readyState!=="loading")onDom();else d.addEventListener("DOMContentLoaded",onDom);
+function styled(){try{var ff=getComputedStyle(d.body).fontFamily||"";return /Plex|Amiri|Cairo|Tajawal|system-ui|-apple/i.test(ff)&&!!d.getElementById("home")}catch(e){return false}}function onDom(){loaded=Date.now();if(styled())reveal();else{var n=0,iv=setInterval(function(){if(styled()||++n>120){clearInterval(iv);reveal()}},100)}}if(d.readyState!=="loading")onDom();else d.addEventListener("DOMContentLoaded",onDom);
 try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){
  if(j&&j.release&&R&&j.release!==R){verified=true;check();var k=sessionStorage.getItem("aq-rel-try");if(k!==j.release)return;setTimeout(check,4000);return} /* النسخة قديمة: سكربت aq-release-boot هيعيد التحميل والهيكل يفضل ظاهر */
  verified=true;check()}).catch(function(){verified=true;check()})}catch(e){verified=true}
