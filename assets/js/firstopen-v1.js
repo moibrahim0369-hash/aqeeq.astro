@@ -43,7 +43,7 @@
             '<h1>عقيق أسترو</h1>' +
             '<p>منصة عربية تجمع لك علم الفلك في تطبيق واحد: خريطتك، وبرجك، وتوقعاتك، وعلاقاتك، تحت سماء واحدة.</p>' +
           '</div>' +
-          '<div class="actions">' + dots(0) + '<button class="btn" data-next>التالي</button></div>' +
+          '<div class="actions">' + dots(0) + '<button class="btn" data-next>التالي</button><button class="skip" type="button" data-skip>تخطّي التعريف</button></div>' +
         '</section>' +
         '<section class="s">' +
           '<div class="body">' +
@@ -52,7 +52,7 @@
             '<p>تُدخل تاريخ ميلادك مرة واحدة، فنَبني لك خريطتك. بعد ذلك تجد كل يوم توقعاتك، وعبوراتك، وكل ما يهمك في مكان واحد.</p>' +
             '<p>وإن أردت، تربط شخصًا قريبًا منك وتطّلع على التوافق بينكما.</p>' +
           '</div>' +
-          '<div class="actions">' + dots(1) + '<button class="btn" data-next>التالي</button></div>' +
+          '<div class="actions">' + dots(1) + '<button class="btn" data-next>التالي</button><button class="skip" type="button" data-skip>تخطّي التعريف</button></div>' +
         '</section>' +
         '<section class="s">' +
           '<div class="body">' +
@@ -71,7 +71,7 @@
             '</div>' +
             '<p class="note" style="text-align:start">يؤثر وقت الميلاد ومكانه في حساب الخريطة. إن لم تكن متأكدًا، يمكنك المتابعة وضبطهما لاحقًا.</p>' +
           '</div>' +
-          '<div class="actions">' + dots(2) + '<button class="btn" data-next>التالي</button></div>' +
+          '<div class="actions">' + dots(2) + '<button class="btn" data-next>التالي</button><button class="skip" type="button" data-skip>تخطّي التعريف</button></div>' +
         '</section>' +
         '<section class="s">' +
           '<div class="body">' +
@@ -90,7 +90,7 @@
             '<h1>هذه صفحتك</h1>' +
             '<p>من هنا تصل إلى كل شيء. سأعرض لك التبويبات في الأسفل.</p>' +
           '</div>' +
-          '<div class="actions">' + dots(4) + '<button class="btn" id="aqfo-tourbtn">اعرض التبويبات</button></div>' +
+          '<div class="actions">' + dots(4) + '<button class="btn" id="aqfo-tourbtn">اعرض التبويبات</button><button class="skip" type="button" data-skip>ابدأ الاستخدام</button></div>' +
         '</section>' +
       '</div>' +
       '<div id="aqfo-tour" role="dialog" aria-live="polite">' +
@@ -191,6 +191,7 @@
   function build() {
     if (root || seen() || !isMobile()) return;
     if (/[?&]code=/.test(location.search)) return;
+    if (/[?&]nointro=1/.test(location.search)) { markSeen(); return; }
     root = document.createElement('div');
     root.id = 'aqfo';
     root.setAttribute('role', 'dialog');
@@ -198,6 +199,7 @@
     root.setAttribute('aria-label', 'التعريف بعقيق أسترو');
     root.innerHTML = markup();
     document.body.appendChild(root);
+    markSeen();
     tourEl = document.getElementById('aqfo-tour');
     spotEl = document.getElementById('aqfo-spot');
     html.classList.add('aqfo');
@@ -208,6 +210,7 @@
       if (e.target.closest('#aqfo-tourbtn')) { e.preventDefault(); startTour(); return; }
       if (e.target.closest('#aqfo-done')) { e.preventDefault(); nextStep(); return; }
       if (e.target.closest('#aqfo-skip')) { e.preventDefault(); finish(); }
+      if (e.target.closest('[data-skip]')) { e.preventDefault(); finish(); }
     });
     window.addEventListener('resize', placeSpot);
     window.addEventListener('orientationchange', placeSpot);
