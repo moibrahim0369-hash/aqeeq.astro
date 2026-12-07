@@ -7287,7 +7287,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     function fmt(a) { var parts = []; if (a.category) parts.push(esc(a.category)); if (a.date) parts.push(esc(a.date)); if (a.readMinutes) parts.push(a.readMinutes + ' دقائق قراءة'); return parts.join(' · '); }
     function card(a) {
       return '<article class="aqh-article" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '"><img src="' + esc(a.image) + '" alt="' + esc(a.imageAlt || '') + '" loading="lazy" decoding="async" draggable="false">' +
-        '<div class="aqh-article-txt"><time>' + esc(a.category) + '</time><h3><a class="aqh-article-link" href="#featured-content/' + esc(a.slug) + '" data-slug="' + esc(a.slug) + '">' + esc(a.title) + '</a></h3>' + (a.hook ? '<p class="aqh-hook">' + esc(a.hook) + '</p>' : '') + '<p class="aqh-intro">' + esc(a.intro) + '</p></div>' +
+        '<div class="aqh-article-txt"><time>' + esc(a.category) + '</time><h3><a class="aqh-article-link" href="#featured-content/' + esc(a.slug) + '" data-slug="' + esc(a.slug) + '">' + esc(a.title) + '</a></h3>' + (a.hook ? '<p class="aqh-hook">' + esc(a.hook) + '</p>' : '') + (a.intro ? '<p class="aqh-intro">' + esc(a.intro) + '</p>' : '') + '</div>' +
         '<span class="aqh-go" aria-hidden="true">' + ARROW + '</span></article>';
     }
     function load() {
@@ -7607,7 +7607,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   function card(a, i, tile) {
     return '<article class="fc-card' + (tile ? ' fc-tile' : '') + '" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '" style="--d:' + Math.min(i, 8) * 70 + 'ms;--img:url(\'' + esc(new URL(a.coverImage, document.baseURI).href) + '\')">' +
       '<div class="fc-card-img"><img src="' + esc(a.coverImage) + '" alt="' + esc(a.coverAlt) + '" loading="lazy" decoding="async" width="470" height="180"></div>' +
-      '<div class="fc-card-b">' + topic(a) + '<h3><a href="#featured-content/' + esc(a.slug) + '">' + esc(a.title) + '</a></h3><p>' + esc(a.excerpt) + '</p>' +
+      '<div class="fc-card-b">' + topic(a) + '<h3><a href="#featured-content/' + esc(a.slug) + '">' + esc(a.title) + '</a></h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') +
       '<div class="fc-card-f"><div class="fc-meta">' + meta(a) + '</div><span class="fc-go" aria-hidden="true">' + ARROW + '</span></div></div></article>';
   }
   /* ---------- البانر: ثابت، والجملة تحته هي اللي تتبدل ---------- */
@@ -7617,7 +7617,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   function pick() {
     var a = pickA(); if (!a) return '';
     return '<section class="fc-pick" aria-labelledby="fc-pick-t" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '">' +
-      '<div class="fc-pick-main"><div class="fc-pick-txt"><span class="fc-flag">الأبرز الآن</span><h2 id="fc-pick-t">' + esc(a.title) + '</h2><p>' + esc(a.excerpt) + '</p>' +
+      '<div class="fc-pick-main"><div class="fc-pick-txt"><span class="fc-flag">الأبرز الآن</span><h2 id="fc-pick-t">' + esc(a.title) + '</h2>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') +
       '<div class="fc-pick-row"><a class="fc-btn" href="#featured-content/' + esc(a.slug) + '"><span>اقرأ المحتوى</span>' + ARROW + '</a><div class="fc-meta">' + meta(a) + '</div></div></div>' +
       '<div class="fc-pick-img"><img src="' + esc(a.coverImage) + '" alt="' + esc(a.coverAlt) + '" decoding="async"></div></div>' +
       '<div class="fc-pick-q" aria-hidden="true">' + STAR + '<span id="fc-quote">' + esc(QUOTES[quoteI]) + '</span>' + STAR + '</div></section>';
@@ -7898,7 +7898,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       '<span class="fc-stat">' + ICO.tag + '<span>' + esc(a.category) + '</span></span>' +
       '<span class="fc-stat">' + ICO.clock + '<span>' + esc(a.readingTime) + ' دقائق قراءة</span></span>' +
       '<span class="fc-stat">' + ICO.cal + '<span>' + esc(fmtDate(a.publishedAt)) + '</span></span></div>' +
-      '<p class="fc-pop-lead">' + esc(a.excerpt) + '</p><div class="fc-body">' + body(a) + '</div>' +
+      (a.excerpt ? '<p class="fc-pop-lead">' + esc(a.excerpt) + '</p>' : '') + '<div class="fc-body">' + body(a) + '</div>' +
       nextBar(a) +
       '<div class="fc-pop-end"><a class="fc-pop-full" href="#featured-content/' + esc(a.slug) + '">فتح في صفحة كاملة</a><button type="button" class="fc-pop-close" data-fc-pop-x>إغلاق</button></div></div></div>';
     document.body.appendChild(el); document.documentElement.style.overflow = 'hidden';
@@ -7992,7 +7992,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       '<span class="fc-stat">' + ICO.tag + '<span>' + esc(a.category) + '</span></span>' +
       '<span class="fc-stat">' + ICO.clock + '<span>' + esc(a.readingTime) + ' دقائق قراءة</span></span>' +
       '<span class="fc-stat">' + ICO.cal + '<span>' + esc(fmtDate(a.publishedAt)) + '</span></span></div>' +
-      '<p class="fc-intro">' + esc(a.excerpt) + '</p>' +
+      (a.excerpt ? '<p class="fc-intro">' + esc(a.excerpt) + '</p>' : '') +
       '<div class="fc-body">' + body(a) + '</div>' +
       '<div class="fc-actions"><span class="fc-saved" role="status"></span></div></div></article>' +
       nextBar(a) +

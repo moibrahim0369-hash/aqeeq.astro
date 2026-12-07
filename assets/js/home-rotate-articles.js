@@ -44,7 +44,7 @@
         var tm = c.querySelector('time'); if (tm) tm.textContent = a.category || '';
         var l = c.querySelector('.aqh-article-link'); if (l) { l.href = '#featured-content/' + a.slug; l.setAttribute('data-slug', a.slug); l.textContent = a.title; }
         var h = c.querySelector('.aqh-hook'); if (h) { if (hc[a.hook] > 1) h.parentNode.removeChild(h); else h.textContent = a.hook || ''; }
-        var it = c.querySelector('.aqh-intro'); if (it) it.textContent = a.excerpt || '';
+        var it = c.querySelector('.aqh-intro'); if (it) { var tx = a.excerpt || ''; it.textContent = tx; it.style.display = tx.trim() ? '' : 'none'; }
         tr.appendChild(c);
       });
     });

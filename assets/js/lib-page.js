@@ -17,7 +17,7 @@
       (src ? '<div class="fc-card-img"><img src="' + esc(src) + '" alt="' + esc(a && a.coverAlt || '') + '" loading="lazy" decoding="async" width="470" height="180"></div>' : '') +
       '<div class="fc-card-b"><span class="fc-cat">' + esc(a && a.category || '') + '</span>' +
       '<h3><a href="./#featured-content/' + esc(a && a.slug || '') + '">' + esc(a && a.title || '') + '</a></h3>' +
-      '<p>' + esc(a && a.excerpt || '') + '</p>' +
+      ((a && a.excerpt) ? '<p>' + esc(a.excerpt) + '</p>' : '') +
       '<div class="fc-card-f"><div class="fc-meta">' + (a && a.words ? '<span>' + Math.max(1, Math.round(a.words / 200)) + ' دقيقة قراءة</span>' : '') + '</div><span class="fc-go" aria-hidden="true">' + ARROW + '</span></div>' +
       '</div></article>';
   }
