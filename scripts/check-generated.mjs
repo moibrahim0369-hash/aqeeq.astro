@@ -31,4 +31,30 @@ for (const [out, blockRe] of PAIRS) {
   if (!blockRe.test(srcText)) { console.error('✗ الكتلة المقتطعة لم تعد موجودة في ' + SRC + ' — راجع scripts/build-astro-engine.mjs'); bad++; continue; }
   console.log('✓ ' + out + ' محدّث (' + srcHash.slice(0, 12) + '…)');
 }
+/* حرس الانزلاق: صفحة-06 مصدرها index.src.html، لكن الصفحة الحيّة تحمّل حزمة assets/dist مولّدة.
+   طالما البناء مقفول (README_LOCK) الحزمة تُرقّع يدويًا، فتختلف النسختان بصمت. هنا نلزم الحزمة
+   المشحونة فعليًا (المذكورة في index.html) بأن تحمل تعبير FORECAST_LABEL نفسه الموجود في المصدر. */
+{
+  const labelRe = /const FORECAST_LABEL = [^;]+;/;
+  const srcLabel = (srcText.match(labelRe) || [])[0];
+  const norm = s => s.replace(/\s+/g, '');
+  if (!srcLabel) { console.error('✗ FORECAST_LABEL غير موجود في ' + SRC + ' — حدّث حرس الانزلاق في هذا الملف'); bad++; }
+  else {
+    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const shipped = [...html.matchAll(/src="(assets\/dist\/[^"?]+\.js)/g)].map(m => m[1]);
+    const carriers = shipped.filter(rel => fs.existsSync(path.join(ROOT, rel)) && fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('FORECAST_LABEL'));
+    if (carriers.length !== 1) {
+      console.error('✗ حزمة FORECAST_LABEL في index.html: وجدت ' + carriers.length + ' — لا أستطيع التحقق من تطابق التسمية');
+      bad++;
+    } else {
+      const text = fs.readFileSync(path.join(ROOT, carriers[0]), 'utf8');
+      if (!norm(text).includes(norm(srcLabel))) {
+        console.error('✗ ' + carriers[0] + ' يحمل تسمية فترة تختلف عن المصدر ' + SRC + '.');
+        console.error('  المصدر: ' + srcLabel);
+        console.error('  رقّع الحزمة بنفس التعبير أو أعد البناء.');
+        bad++;
+      } else console.log('✓ ' + carriers[0] + ' يحمل نفس تسمية الفترة');
+    }
+  }
+}
 if (bad) { console.error('\nالبناء متوقف: ' + bad + ' ملف مولّد لا يطابق مصدره.'); process.exit(1); }
