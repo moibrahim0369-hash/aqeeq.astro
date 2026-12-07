@@ -393,7 +393,7 @@
   }
   function closeAx() { closeSh(axSheet); }
   var axHost = document.getElementById('sky-asp');
-  if (axHost) axHost.addEventListener('click', function (e) { var b = e.target.closest('.ax-s'); if (!b) return; if (e.isTrusted) { var ap = String(b.parentNode.getAttribute('data-pair') || '').split('|'); var ASL = { conj: 'conjunction', sext: 'sextile', square: 'square', trine: 'trine', opp: 'opposition' }; if (ap.length === 3 && ap[0] && ap[1] && ASL[ap[2]]) { location.href = '/aspects/?a=' + ap[0] + '-' + ASL[ap[2]] + '-' + ap[1]; return; } } var L = axList(), i = L.indexOf(b.parentNode); if (i > -1) renderAx(i); });
+  if (axHost) axHost.addEventListener('click', function (e) { var b = e.target.closest('.ax-s'); if (!b) return; var L = axList(), i = L.indexOf(b.parentNode); if (i > -1) renderAx(i); });
 
   function setQuick(btn) { [].forEach.call(form.querySelectorAll('.swc-quick button'), function (b) { b.classList.toggle('is-on', b === btn); }); }
   form.addEventListener('submit', function (e) { e.preventDefault(); live = false; setQuick(null); render(); });

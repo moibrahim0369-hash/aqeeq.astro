@@ -73,12 +73,6 @@
   }
   document.addEventListener('click', function (e) {
     var row = e.target.closest && e.target.closest('#result .nd-list .nd-row'); if (!row) return;
-    var pnl = row.closest('[data-nd-panel]'), knd = pnl ? pnl.getAttribute('data-nd-panel') : '';
-    if (e.isTrusted && knd !== 'aspects' && knd !== 'houses' && !row.classList.contains('il-row')) {
-      var nm = ($('b', row) || {}).textContent || '', PM = { 'الشمس': 'sun', 'القمر': 'moon', 'عطارد': 'mercury', 'الزهرة': 'venus', 'المريخ': 'mars', 'المشتري': 'jupiter', 'زحل': 'saturn', 'أورانوس': 'uranus', 'نبتون': 'neptune', 'بلوتو': 'pluto' }, pk = null;
-      for (var nk in PM) { if (nm.indexOf(nk) === 0) { pk = PM[nk]; break; } }
-      if (pk) { location.href = '/chart/planet/?p=' + pk; return; }
-    }
     if (!row.querySelector('template.il-content') && !window.matchMedia('(max-width:820px)').matches) return;
     rowClick(row);
   });
