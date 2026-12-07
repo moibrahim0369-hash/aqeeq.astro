@@ -36,7 +36,7 @@ Deno.serve(async req=>{
   const url=Deno.env.get('SUPABASE_URL')!,anon=Deno.env.get('SUPABASE_ANON_KEY')!,admin=createClient(url,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
   const ip=req.headers.get('x-forwarded-for')?.split(',')[0].trim()||'unknown';const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('karmic|'+ip+'|'+new Date().toISOString().slice(0,10))))).map(b=>b.toString(16).padStart(2,'0')).join('');
   const rate=await admin.rpc('year2027_rate_limit',{p_key:digest,p_limit:60});if(rate.error||rate.data!==true)return response({error:'too_many_requests'},429);
-  /* وضع المراجعة: body.review=true يفتح الذيل الكارمي لأي زائر. القفل الأصلي زي ما هو تحته. */
+  /* وضع المراجعة: body.review=true يفتح الذيل الكرمي لأي زائر. القفل الأصلي زي ما هو تحته. */
   const OPEN=(await admin.from('astro_public_flags').select('open').eq('id','open_all').maybeSingle()).data?.open===true;
   const review=body?.review===true&&OPEN;
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();

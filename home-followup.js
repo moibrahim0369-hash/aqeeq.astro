@@ -16,9 +16,9 @@ var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
   TICO['العبور'] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="3.8"/><path d="M13.5 12h6.5M17 8.8l3.2 3.2-3.2 3.2"/></svg>';
   TICO['التراجعات'] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9"/><path d="M17 3.4v3.7h-3.7M7 20.6v-3.7h3.7"/></svg>';
   TICO['أحدث'] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
-    function card(a) {
+    function card(a, noHook) {
       return '<article class="aqh-article" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '"><img src="' + esc(a.image) + '" alt="' + esc(a.imageAlt || '') + '" loading="lazy" decoding="async" draggable="false">' +
-        '<div class="aqh-article-txt"><time>' + esc(a.category) + '</time><h3><a class="aqh-article-link" href="#featured-content/' + esc(a.slug) + '" data-slug="' + esc(a.slug) + '">' + esc(a.title) + '</a></h3>' + (a.hook ? '<p class="aqh-hook">' + esc(a.hook) + '</p>' : '') + '<p class="aqh-intro">' + esc(a.intro) + '</p></div>' +
+        '<div class="aqh-article-txt"><time>' + esc(a.category) + '</time><h3><a class="aqh-article-link" href="#featured-content/' + esc(a.slug) + '" data-slug="' + esc(a.slug) + '">' + esc(a.title) + '</a></h3>' + (a.hook && !noHook ? '<p class="aqh-hook">' + esc(a.hook) + '</p>' : '') + '<p class="aqh-intro">' + esc(a.intro) + '</p></div>' +
         '<span class="aqh-go" aria-hidden="true">' + ARROW + '</span></article>';
     }
 
@@ -29,7 +29,7 @@ function start(){
  var all=(j.articles||[]).map(function(a,n){return {a:{id:a.id,slug:a.slug,category:a.category,title:a.title,date:a.publishedAt,readMinutes:a.readingTime,image:a.coverImage,imageAlt:a.coverAlt,intro:a.excerpt,hook:a.hook},n:n}}).sort(function(x,y){return String(y.a.date).localeCompare(String(x.a.date))||y.n-x.n}).map(function(x){return x.a});
  var top=all.slice(0,4),rest=['sade-sati','saturn-over-moon','saturn-hermetic-path','symbol-and-reading'].map(function(s){return all.find(function(a){return a.slug===s})}).filter(function(a){return a&&!top.some(function(x){return x.slug===a.slug})});
  if(top.length!==4||rest.length!==4||top.concat(rest).some(function(a){return !a.slug||!a.title||!a.image}))return;
- function apply(){if(!t.querySelector('.aqh-article'))return;watch.disconnect();t.innerHTML=top.map(card).join('');two.innerHTML=rest.map(card).join('');document.getElementById('aqh-row2').hidden=!rest.length;var sec=t.closest('.aqh-articles');if(sec&&!sec.querySelector('.aqh-row-h')){var title=document.createElement('h3');title.className='aqh-row-h';title.textContent='أحدث ما نُشر';sec.insertBefore(title,sec.querySelector('.aqh-carousel'))}document.dispatchEvent(new CustomEvent('home:latest-ready'))}
+ function apply(){if(!t.querySelector('.aqh-article'))return;watch.disconnect();var hc={};top.concat(rest).forEach(function(a){if(a.hook)hc[a.hook]=(hc[a.hook]||0)+1});function cc(a){return card(a,!!(a.hook&&hc[a.hook]>1))}t.innerHTML=top.map(cc).join('');two.innerHTML=rest.map(cc).join('');document.getElementById('aqh-row2').hidden=!rest.length;var sec=t.closest('.aqh-articles');if(sec&&!sec.querySelector('.aqh-row-h')){var title=document.createElement('h3');title.className='aqh-row-h';title.textContent='أحدث ما نُشر';sec.insertBefore(title,sec.querySelector('.aqh-carousel'))}document.dispatchEvent(new CustomEvent('home:latest-ready'))}
  var watch=new MutationObserver(apply);watch.observe(t,{childList:true});apply();
  }).catch(function(e){console.warn('[home-followup]',e.message)});
  icons();new MutationObserver(icons).observe(document.getElementById('featured-content')||document.body,{childList:true,subtree:true});

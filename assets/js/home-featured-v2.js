@@ -3,7 +3,7 @@
 var HREF='#featured-content';
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function card(a){return '<article class="aqh-article" data-content-id="'+esc(a.id)+'" data-content-type="article" data-slug="'+esc(a.slug)+'" data-category="'+esc(a.category)+'"><img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||'')+'" loading="lazy" decoding="async" draggable="false"><div class="aqh-article-txt"><time>'+esc(a.category)+'</time><h3><a class="aqh-article-link" href="#featured-content/'+esc(a.slug)+'" data-slug="'+esc(a.slug)+'">'+esc(a.title)+'</a></h3>'+(a.hook?'<p class="aqh-hook">'+esc(a.hook)+'</p>':'')+'<p class="aqh-intro">'+esc(a.intro)+'</p></div><span class="aqh-go" aria-hidden="true">'+ARROW+'</span></article>'}
+function card(a,noHook){return '<article class="aqh-article" data-content-id="'+esc(a.id)+'" data-content-type="article" data-slug="'+esc(a.slug)+'" data-category="'+esc(a.category)+'"><img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||'')+'" loading="lazy" decoding="async" draggable="false"><div class="aqh-article-txt"><time>'+esc(a.category)+'</time><h3><a class="aqh-article-link" href="#featured-content/'+esc(a.slug)+'" data-slug="'+esc(a.slug)+'">'+esc(a.title)+'</a></h3>'+(a.hook&&!noHook?'<p class="aqh-hook">'+esc(a.hook)+'</p>':'')+'<p class="aqh-intro">'+esc(a.intro)+'</p></div><span class="aqh-go" aria-hidden="true">'+ARROW+'</span></article>'}
 
 var IC={
  signs:'<path d="M12 3l2.1 5.2 5.4.4-4.1 3.5 1.3 5.3L12 14.5 7.3 17.4l1.3-5.3L4.5 8.6l5.4-.4z"/>',
@@ -29,8 +29,11 @@ function build(list){
  var rest=[];PICK.forEach(function(s){var a=list.find(function(x){return x.slug===s});if(a&&top.indexOf(a)<0)rest.push(a)});
  var cats={};top.forEach(function(a){cats[a.category]=(cats[a.category]||0)+1});
  list.forEach(function(a){if(rest.length>=10||top.indexOf(a)>=0||rest.indexOf(a)>=0)return;if(rest.filter(function(x){return x.category===a.category}).length>=1)return;rest.push(a)});
- t.innerHTML=top.map(card).join('');t.setAttribute('data-v2','1');
- two.innerHTML=rest.map(card).join('');two.setAttribute('data-v2','1');if(row2)row2.hidden=!rest.length;
+ /* سطر واحد لا يتكرر: هوك متطابق على أكثر من بطاقة يظهر كقالب جاهز، فيُخفى ويبقى المتن الخاص بكل مقال */
+ var hc={};top.concat(rest).forEach(function(a){if(a.hook)hc[a.hook]=(hc[a.hook]||0)+1});
+ function cc(a){return card(a,!!(a.hook&&hc[a.hook]>1))}
+ t.innerHTML=top.map(cc).join('');t.setAttribute('data-v2','1');
+ two.innerHTML=rest.map(cc).join('');two.setAttribute('data-v2','1');if(row2)row2.hidden=!rest.length;
  shortcuts(sec);
  /* top link instead of the heading */
  var h=sec.querySelector('.aqh-row-h');
