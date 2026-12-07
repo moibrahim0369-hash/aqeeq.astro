@@ -6,7 +6,9 @@
   /* ---------- ١) التسجيل والتحديث ---------- */
   if ('serviceWorker' in navigator) {
     var reloading = false;
+    var hadController = !!navigator.serviceWorker.controller; /* أول تثبيت: مفيش تحميل سابق يستحق إعادة التحميل */
     navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController) return;
       if (reloading) return;
       reloading = true;
       try {
@@ -26,7 +28,6 @@
       }).catch(function () {});
     });
 
-    try { sessionStorage.removeItem('aq-sw-reloaded'); } catch (e) {}
   }
 
   /* ---------- ٢) زرار التثبيت ---------- */
