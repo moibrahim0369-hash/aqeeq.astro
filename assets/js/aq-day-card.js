@@ -9,7 +9,7 @@
     jupiter: '\u2643', saturn: '\u2644', uranus: '\u2645', neptune: '\u2646', pluto: '\u2647' };
   var NAMES = { sun: 'الشمس', moon: 'القمر', mercury: 'عطارد', venus: 'الزهرة', mars: 'المريخ',
     jupiter: 'المشتري', saturn: 'زحل', uranus: 'أورانوس', neptune: 'نبتون', pluto: 'بلوتو' };
-  var ORD = ['moon', 'sun']; /* ثم حاكم البرج */
+  var ORD = ['sun', 'moon']; /* الشمس أولًا ثم القمر ثم حاكم البرج */
   var cache = {};
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
@@ -54,10 +54,12 @@
     Promise.all(jobs).then(function (list) {
       list = list.filter(Boolean);
       if (!list.length) { host.innerHTML = ''; return; }
-      var lines = list.map(function (d) {
-        return '<li><span class="aqdc-g">' + GLY[d.k] + '</span><span>' + esc(d.lead) + '</span></li>';
-      }).join('');
-      host.innerHTML = '<div class="aqdc"><h5>توقع يومك</h5><ul class="aqdc-strong">' + lines + '</ul>' +
+      /* نص واحد متصل ~٥٠ كلمة، ويقطع عند كلمة فيها فضول (مش نهاية جملة) */
+      var main = list[0], words = main.paras.join(' ').split(/\s+/), N = opts.words || 50;
+      var w = words.slice(0, N);
+      while (w.length > 12 && /[.؟!]$/.test(w[w.length - 1])) w.pop();
+      var lead = w.join(' ');
+      host.innerHTML = '<div class="aqdc"><h5>توقع يومك</h5><p class="aqdc-lead">' + esc(lead) + '</p>' +
         '<button type="button" class="aqdc-more">اقرأ التوقع كامل</button></div>';
       host.querySelector('.aqdc-more').addEventListener('click', function () { openSheet(list); });
     });
