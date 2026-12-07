@@ -34,6 +34,7 @@ if (SIGNS.some(s => !s.n || !s.g || !s.d || !s.ruler)) throw new Error('sign row
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rows = SIGNS.map((s, i) => ({
   ...s,
+  i,
   slug: SLUGS[i],
   element: ELEMENTS[s.el],
   modality: MODALITIES[s.mod].n,
@@ -93,6 +94,7 @@ function page(r) {
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="stylesheet" href="${base}assets/css/seo-pages.css?v=${STAMP}">
 <link rel="stylesheet" href="${base}assets/css/sign-pages-v1.css?v=${STAMP}">
+<link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=202612071100">
 <script type="application/ld+json">${ld}</script>
 </head><body>
 <header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="${base}#sign-traits">افتح التطبيق</a></header>
@@ -105,6 +107,7 @@ function page(r) {
 <ul class="sg-chips"><li>${r.element.n}</li><li>${r.modality}</li><li>يحكمه ${r.rulerName}</li></ul>
 <p class="sg-lead">${esc(lead)}</p></div>
 </div>
+<div class="np-card" id="np-card" data-sign-index="${r.i}"><h2>نبض اليوم</h2><p class="np-text">…</p></div>
 <div class="sg-index"><h2>محتويات الصفحة</h2><ol id="sg-index-list"></ol></div>
 <div id="sg-body" class="sg-body" data-sign="${r.slug}"><p class="sg-loading">بنجهّز قراءة برج ${r.n}…</p></div>
 <div class="sg-cta-box" id="sg-nudge" hidden><p>اللي فوق ملخص الزائر. القراءة الكاملة (١١ قسم) بتفتح بحساب مجاني.</p><a class="cta" href="${base}#sign-traits">اعمل حسابك واقرأ الكامل</a></div>
@@ -121,6 +124,9 @@ function page(r) {
 <footer>© 2026 عقيق. جميع الحقوق محفوظة</footer>
 <script src="${base}assets/js/astro-lock-v1.js?v=202612062355"></script>
 <script defer src="${base}assets/js/sign-pages-v1.js?v=${STAMP}"></script>
+<script defer src="${base}astronomy.min.js"></script>
+<script defer src="${base}assets/js/sky-now-v1.js?v=202612071100"></script>
+<script defer src="${base}assets/js/now-pulse-v1.js?v=202612071100"></script>
 </body></html>`;
 }
 
@@ -153,6 +159,7 @@ function hub() {
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="stylesheet" href="${base}assets/css/seo-pages.css?v=${STAMP}">
 <link rel="stylesheet" href="${base}assets/css/sign-pages-v1.css?v=${STAMP}">
+<link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=202612071100">
 <script type="application/ld+json">${ld}</script>
 </head><body>
 <header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="${base}#sign-traits">افتح التطبيق</a></header>
