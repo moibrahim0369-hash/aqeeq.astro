@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'assets/js/inline/page-06.js');
-const STAMP = '202612070900';
+const STAMP = '202612071130';
 const LASTMOD = '2026-12-07';
 const SLUGS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
 const PLANET_ORDER = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
@@ -99,12 +99,13 @@ function page(r) {
 </head><body>
 <header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="${base}#sign-traits">افتح التطبيق</a></header>
 <main class="sg-wrap">
-<nav class="sg-crumbs" aria-label="مسار التنقل"><a href="${base}">الرئيسية</a> › <a href="../">الأبراج</a> › ${r.n}</nav>
+<nav class="sg-crumbs" aria-label="مسار التنقل"><a href="${base}">الرئيسية</a> › <a href="../">الأبراج</a> › برج ${r.n}</nav>
 <nav class="sg-tabs" aria-label="الأبراج الاثنا عشر">${tabs(r.slug, '../')}</nav>
 <div class="sg-hero"><span class="g" aria-hidden="true">${r.g}</span>
 <div class="sg-hero-t"><h1>برج ${r.n}: الشخصية والصفات</h1>
-<p class="d">${r.d} · برج ${r.element.adj} ${r.modality}</p>
-<ul class="sg-chips"><li>${r.element.n}</li><li>${r.modality}</li><li>يحكمه ${r.rulerName}</li></ul>
+<p class="d">${r.d}</p>
+<p class="sg-stat">${r.element.adj} · ${r.modality} · يحكمه ${r.rulerName}</p>
+<button type="button" class="sg-chg-hero" data-chg>تغيير البرج</button>
 <p class="sg-lead">${esc(lead)}</p></div>
 </div>
 <div class="np-card" id="np-card" data-sign-index="${r.i}"><h2>نبض اليوم</h2><p class="np-text">…</p></div>
