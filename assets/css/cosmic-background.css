@@ -30,7 +30,7 @@ main, header.top, footer.foot, nav.bnav, .sec {
 }
 
 /* بطاقات ولوحة كوكبات الأبراج الاثني عشر بالهوية العاجية */
-#signs .picker button,
+#signs .picker :is(button,a),
 #signs .arch {
   background: #FFFFFF !important;
   border: 1px solid rgba(197, 164, 109, 0.42) !important;
@@ -38,8 +38,8 @@ main, header.top, footer.foot, nav.bnav, .sec {
   color: #2D2522 !important;
 }
 
-#signs .picker button:hover,
-#signs .picker button.active {
+#signs .picker :is(button,a):hover,
+#signs .picker :is(button,a).active {
   border-color: #6B263D !important;
   background: #FAF6EE !important;
 }

@@ -89,12 +89,12 @@ section#signs{background:linear-gradient(180deg,#FFFBF2,#F8EFDD 60%,#FFFBF2)!imp
 #signs .picker{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px!important;margin:18px 0!important}
 @media(max-width:800px){#signs .picker{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}}
 @media(max-width:420px){#signs .picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-#signs .picker button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:10px 4px!important;border-radius:14px!important;background:linear-gradient(180deg,#FFFDF8,#F8EFDD)!important;border:1px solid var(--sp-line)!important;color:var(--sp-wine)!important;font:700 .86rem 'Cairo',sans-serif!important;box-shadow:0 3px 10px rgba(94,34,52,.07)!important;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s!important}
-#signs .picker button .sg{width:30px;height:30px;display:grid;place-items:center;color:var(--sp-wine2)!important;font-size:1.6rem;filter:none!important;opacity:1!important}
-#signs .picker button .sg svg{width:28px;height:28px;stroke:currentColor}
-#signs .picker button:hover{border-color:var(--sp-gold)!important;transform:translateY(-2px);box-shadow:0 10px 20px rgba(94,34,52,.15)!important}
-#signs .picker button[aria-pressed=true]{background:linear-gradient(160deg,#7A3449,var(--sp-wine))!important;border-color:var(--sp-gold)!important;color:#FFF8EA!important;box-shadow:0 10px 22px rgba(94,34,52,.32)!important}
-#signs .picker button[aria-pressed=true] .sg,#signs .picker button[aria-pressed=true] .sg svg{color:var(--sp-gold2)!important}
+#signs .picker :is(button,a){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:10px 4px!important;border-radius:14px!important;background:linear-gradient(180deg,#FFFDF8,#F8EFDD)!important;border:1px solid var(--sp-line)!important;color:var(--sp-wine)!important;font:700 .86rem 'Cairo',sans-serif!important;box-shadow:0 3px 10px rgba(94,34,52,.07)!important;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s!important}
+#signs .picker :is(button,a) .sg{width:30px;height:30px;display:grid;place-items:center;color:var(--sp-wine2)!important;font-size:1.6rem;filter:none!important;opacity:1!important}
+#signs .picker :is(button,a) .sg svg{width:28px;height:28px;stroke:currentColor}
+#signs .picker :is(button,a):hover{border-color:var(--sp-gold)!important;transform:translateY(-2px);box-shadow:0 10px 20px rgba(94,34,52,.15)!important}
+#signs .picker :is(button,a)[aria-pressed=true]{background:linear-gradient(160deg,#7A3449,var(--sp-wine))!important;border-color:var(--sp-gold)!important;color:#FFF8EA!important;box-shadow:0 10px 22px rgba(94,34,52,.32)!important}
+#signs .picker :is(button,a)[aria-pressed=true] .sg,#signs .picker :is(button,a)[aria-pressed=true] .sg svg{color:var(--sp-gold2)!important}
 #signs .signs-back{display:none;align-items:center;gap:8px;min-height:42px;padding:0 18px;margin:0 0 14px;border-radius:999px;background:#FFFDF8!important;border:1px solid var(--sp-gold)!important;color:var(--sp-wine)!important;font:700 .86rem 'Cairo',sans-serif;cursor:pointer}
 #signs .signs-back:hover{background:var(--sp-wine)!important;color:#fff!important}
 #signs.signs-detail .signs-back{display:inline-flex}

@@ -3623,8 +3623,8 @@ footer.foot {
 /* ---- صفحة الأبراج (#signs): نفس هوية الصفحات الفاتحة بدل الخلفية الداكنة القديمة ---- */
 section#signs { background: linear-gradient(180deg, #F4EFE5 0%, #FAF7F0 100%) !important; }
 #signs .picker { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-#signs .picker button { min-width: 92px; padding: 12px 10px; white-space: nowrap; background: #fff !important; border: 1px solid var(--aqh-line, #E5DED2) !important; border-radius: 14px !important; color: var(--charcoal, #29252A) !important; box-shadow: 0 4px 14px rgba(56, 49, 45, .05); }
-#signs .picker button:hover, #signs .picker button.active { border-color: var(--antique-gold, #B8964F) !important; box-shadow: 0 6px 18px rgba(184, 150, 79, .2); }
+#signs .picker :is(button,a) { min-width: 92px; padding: 12px 10px; white-space: nowrap; background: #fff !important; border: 1px solid var(--aqh-line, #E5DED2) !important; border-radius: 14px !important; color: var(--charcoal, #29252A) !important; box-shadow: 0 4px 14px rgba(56, 49, 45, .05); }
+#signs .picker :is(button,a):hover, #signs .picker :is(button,a).active { border-color: var(--antique-gold, #B8964F) !important; box-shadow: 0 6px 18px rgba(184, 150, 79, .2); }
 #signs .arch { background: #fff !important; border: 1px solid var(--aqh-line, #E5DED2) !important; border-radius: 22px !important; box-shadow: 0 10px 30px rgba(56, 49, 45, .06); color: var(--charcoal, #29252A) !important; }
 #signs .arch h3 { color: var(--burgundy, #642B3C); }
 #signs .arch p { color: var(--muted-text, #746C68); }

@@ -137,11 +137,11 @@ html body section#invest:not(#_a):not(#_b){background:radial-gradient(ellipse at
 .b3-card{border-color:var(--b3-gold)!important}
 html body a.aqh-tool-y27:not(#_a):not(#_b) em.y27-year:not(#_c):not(#_d){font-size:13px!important;-webkit-text-fill-color:#E8CF98!important;color:#E8CF98!important;background:none!important;font-weight:700}
 /* v3: كروت الأبراج النبيتي */
-html body #signs .picker button.sign:not(#_a):not(#_b){background:linear-gradient(160deg,#7A2E48,#5E2234 60%,#4A1524)!important;border:1.5px solid var(--b3-gold)!important;box-shadow:0 6px 16px rgba(74,21,36,.28)!important;color:#FFF3D6!important}
-html body #signs .picker button.sign:not(#_a):not(#_b) *:not(#_c){color:#FFF3D6!important}
-html body #signs .picker button.sign:not(#_a):not(#_b) span:first-child:not(#_c){background:rgba(232,207,152,.12)!important;border:1.5px solid rgba(232,207,152,.7)!important;color:#E8CF98!important}
-html body #signs .picker button.sign:not(#_a):not(#_b) span:first-child:not(#_c) *{color:#E8CF98!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):is(:hover,.on,.active,[aria-pressed=true]):not(#_c){border-color:#F3DFA8!important;box-shadow:0 0 0 3px rgba(197,160,89,.35),0 8px 20px rgba(74,21,36,.35)!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b){background:linear-gradient(160deg,#7A2E48,#5E2234 60%,#4A1524)!important;border:1.5px solid var(--b3-gold)!important;box-shadow:0 6px 16px rgba(74,21,36,.28)!important;color:#FFF3D6!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b) *:not(#_c){color:#FFF3D6!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b) span:first-child:not(#_c){background:rgba(232,207,152,.12)!important;border:1.5px solid rgba(232,207,152,.7)!important;color:#E8CF98!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b) span:first-child:not(#_c) *{color:#E8CF98!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):is(:hover,.on,.active,[aria-pressed=true]):not(#_c){border-color:#F3DFA8!important;box-shadow:0 0 0 3px rgba(197,160,89,.35),0 8px 20px rgba(74,21,36,.35)!important}
 /* v3: النافذة المنبثقة بانحناء من كل الجهات */
 html body .aqm-sheet-panel:not(#_a):not(#_b){inset-inline:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;max-height:88vh!important;border-radius:28px!important;border:1px solid rgba(197,160,89,.7)!important;overflow:hidden}
 html body .aqm-sheet-foot:not(#_a):not(#_b){border-top:0!important;background:transparent!important;padding:8px 14px 14px!important}
@@ -198,15 +198,15 @@ html body a.aqh-tool-y27:not(#_a):not(#_b):not(#_d) .aqh-tool-ico:not(#_c){backg
 html body a.aqh-tool-y27:not(#_a):not(#_b):not(#_d) .aqh-go:not(#_c){color:#9A7424!important}
 html body a.aqh-tool-y27:not(#_a):not(#_b):not(#_d)::after{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%)}
 /* v6: كروت الأبراج: كريمية فاتحة، وتصير نبيتي عند الضغط */
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d){background:linear-gradient(180deg,#FFFFFF,#FBF3E4)!important;border:1px solid #E3CFA3!important;box-shadow:0 2px 8px rgba(94,34,52,.06)!important;color:#5E2234!important;transition:background .15s,transform .15s}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d) *:not(#_c){color:#5E2234!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c){background:none!important;border:0!important;color:#6A2038!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c) *{color:#6A2038!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d):is(:hover,:active,:focus-visible,.on,.active,[aria-pressed=true]):not(#_c){background:linear-gradient(160deg,#7A2E48,#4A1524)!important;border-color:#C5A059!important;box-shadow:0 6px 16px rgba(74,21,36,.3)!important;transform:scale(.97)}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d):is(:hover,:active,:focus-visible,.on,.active,[aria-pressed=true]):not(#_c) *{color:#F3DFA8!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c),html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d) span:first-child *{opacity:1!important;color:#5E2234!important;stroke:#5E2234!important;-webkit-text-stroke:.4px #5E2234}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c){font-size:34px!important;line-height:1}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d) span:first-child svg{width:34px!important;height:34px!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d){background:linear-gradient(180deg,#FFFFFF,#FBF3E4)!important;border:1px solid #E3CFA3!important;box-shadow:0 2px 8px rgba(94,34,52,.06)!important;color:#5E2234!important;transition:background .15s,transform .15s}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d) *:not(#_c){color:#5E2234!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c){background:none!important;border:0!important;color:#6A2038!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c) *{color:#6A2038!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d):is(:hover,:active,:focus-visible,.on,.active,[aria-pressed=true]):not(#_c){background:linear-gradient(160deg,#7A2E48,#4A1524)!important;border-color:#C5A059!important;box-shadow:0 6px 16px rgba(74,21,36,.3)!important;transform:scale(.97)}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d):is(:hover,:active,:focus-visible,.on,.active,[aria-pressed=true]):not(#_c) *{color:#F3DFA8!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c),html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d) span:first-child *{opacity:1!important;color:#5E2234!important;stroke:#5E2234!important;-webkit-text-stroke:.4px #5E2234}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d) span:first-child:not(#_c){font-size:34px!important;line-height:1}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d) span:first-child svg{width:34px!important;height:34px!important}
 /* v7: بانر 2027 نبيتي مميز + شعاع يدور على الإطار */
 @property --b3a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes b3spin{to{--b3a:360deg}}
@@ -226,12 +226,12 @@ html body a.aqh-tool-y27 .aqh-tool-ico:not(#_a):not(#_b):not(#_c):not(#_d){flex:
 html body a.aqh-tool-y27:not(#_a):not(#_b):not(#_d):not(#_e)::before{content:none!important;animation:none!important}
 html body a.aqh-tool-y27:not(#_a):not(#_b):not(#_d):not(#_e)::after{background:linear-gradient(110deg,transparent 40%,rgba(255,226,150,.4) 50%,transparent 60%);animation-duration:5s!important;will-change:transform}
 html body .b3-rot-a:not(#_a):not(#_b):not(#_d){background:linear-gradient(180deg,#FBF3E4,#F3E4C4)!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d){transition:none!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c){transform:none!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c) span:first-child:not(#_c),
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c) span:first-child *:not(#_c){color:#F3DFA8!important;stroke:#F3DFA8!important;-webkit-text-stroke:.4px #F3DFA8;opacity:1!important}
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c) *:not(#_c){color:#F3DFA8!important}
-@media(hover:none){html body #signs .picker button.sign:not(#_a):not(#_b):not(#_d):hover:not(:active):not(.on):not(.active):not([aria-pressed=true]):not(#_c){background:linear-gradient(180deg,#FFFFFF,#FBF3E4)!important}}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d){transition:none!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c){transform:none!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c) span:first-child:not(#_c),
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c) span:first-child *:not(#_c){color:#F3DFA8!important;stroke:#F3DFA8!important;-webkit-text-stroke:.4px #F3DFA8;opacity:1!important}
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d):is(:active,.on,.active,[aria-pressed=true]):not(#_c) *:not(#_c){color:#F3DFA8!important}
+@media(hover:none){html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_d):hover:not(:active):not(.on):not(.active):not([aria-pressed=true]):not(#_c){background:linear-gradient(180deg,#FFFFFF,#FBF3E4)!important}}
 /* النوافذ: بدون ضبابية ثقيلة لتخفيف الهنج */
 html body .aqm-sheet-panel:not(#_a):not(#_b):not(#_c){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,#FFFDF7,#F8EFD9)!important}
 html body .aqm-sheet-scrim:not(#_a){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

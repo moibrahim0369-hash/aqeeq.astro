@@ -66,9 +66,9 @@ section#astro-maps:target{color:var(--sz-ink)!important}
 #signs .sx a,#signs .zd-acc a{color:var(--sz-wine)!important;text-decoration:underline;text-decoration-color:var(--sz-gold);text-underline-offset:3px}
 #signs .picker{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;justify-content:stretch}
 @media(max-width:800px){#signs .picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#signs .picker button{display:flex!important;flex-direction:column;align-items:center;gap:4px;min-width:0!important;padding:14px 6px!important;border-radius:12px!important;background:var(--sz-bg)!important;border:1px solid var(--sz-bd)!important;color:var(--sz-wine)!important;font-weight:700;box-shadow:var(--sz-sh)!important;transition:border-color .2s,box-shadow .2s,transform .2s!important}
-#signs .picker button .sg{font-size:1.7rem;color:var(--sz-gold)!important;opacity:.95}
-#signs .picker button:hover,#signs .picker button[aria-pressed=true]{background:#F6EEDF!important;border-color:var(--sz-gold)!important;color:var(--sz-wine)!important;box-shadow:var(--sz-sh-h)!important;transform:translateY(-1px)}
+#signs .picker :is(button,a){display:flex!important;flex-direction:column;align-items:center;gap:4px;min-width:0!important;padding:14px 6px!important;border-radius:12px!important;background:var(--sz-bg)!important;border:1px solid var(--sz-bd)!important;color:var(--sz-wine)!important;font-weight:700;box-shadow:var(--sz-sh)!important;transition:border-color .2s,box-shadow .2s,transform .2s!important}
+#signs .picker :is(button,a) .sg{font-size:1.7rem;color:var(--sz-gold)!important;opacity:.95}
+#signs .picker :is(button,a):hover,#signs .picker :is(button,a)[aria-pressed=true]{background:#F6EEDF!important;border-color:var(--sz-gold)!important;color:var(--sz-wine)!important;box-shadow:var(--sz-sh-h)!important;transform:translateY(-1px)}
 .zd-stack,.zd-daily{display:grid;gap:10px;margin:14px 0}
 .zd-acc .lpa-body ul{margin:.4rem 0;padding-inline-start:1.2rem}
 .zd-acc .rd{margin:10px 0;padding:0;border:0;background:none;box-shadow:none}
@@ -106,4 +106,4 @@ footer.foot.sec-foot{margin-top:40px;position:relative;z-index:1;background:#FAF
 #sky .btn:hover,#signs .btn:hover,#astro-maps .btn:hover{border-color:var(--sz-gold)!important;box-shadow:var(--sz-sh-h)}
 .aq-obs-feature-box{border:1px solid var(--sz-bd);box-shadow:var(--sz-sh);transition:border-color .2s,box-shadow .2s}
 .aq-obs-feature-box:hover{border-color:var(--sz-gold);box-shadow:var(--sz-sh-h)}
-@media(prefers-reduced-motion:reduce){.sky-sg,.aq-back-home-btn,#sky .chips .chip,#signs .picker button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.sky-sg,.aq-back-home-btn,#sky .chips .chip,#signs .picker :is(button,a){transition:none!important}}

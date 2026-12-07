@@ -9,7 +9,7 @@ html body:has(section.sec:is(#sky,#signs):target) header.top:not(#_a):not(#_b):n
 html body #sky .swc:not(#_a):not(#_b):not(#_c),
 html body #sky .sky-asp-item:not(#_a):not(#_b):not(#_c),
 html body #signs .arch:not(#_a):not(#_b):not(#_c),
-html body #signs .picker button.sign:not(#_a):not(#_b):not(#_c):not(:hover):not(:active):not(:focus-visible):not(.on):not(.active):not([aria-pressed=true]){
+html body #signs .picker :is(button,a).sign:not(#_a):not(#_b):not(#_c):not(:hover):not(:active):not(:focus-visible):not(.on):not(.active):not([aria-pressed=true]){
   background:var(--sk-card)!important;border:1px solid var(--sk-line)!important;box-shadow:var(--sk-shadow)!important}
 
 /* ===== الشريط العلوي: رجوع عنابي + اسم الصفحة + كبسولة تنقل بيضاء ===== */
