@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-08T01:15:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -25268,6 +25268,166 @@
    "featured": false,
    "bodyUrl": "assets/data/articles-20261205b/eso-four-humors.json",
    "readingTime": 5
+  },
+  {
+   "id": "article-chakras-seven-map",
+   "slug": "chakras-seven-map",
+   "title": "الشاكرات السبع: خريطة قديمة للجسد، وكيف تُقرأ اليوم",
+   "category": "الروح والطاقة",
+   "excerpt": "الفكرة قديمة جدًا، والجديد هو ما فُعل بها في السنوات الأخيرة: صارت وعدًا بالشفاء السريع. هذا المقال يفصل بين التقليد وبين ما أُضيف عليه.",
+   "keywords": [
+    "الشاكرات",
+    "الجسد والطاقة",
+    "التأمل",
+    "الشاكرا السابعة"
+   ],
+   "coverAlt": "دوائر ضوء على خلفية داكنة تصعد في خط واحد.",
+   "coverImage": "assets/images/articles/library-art/rare-always-first-to-apologize.jpg",
+   "hook": "سبع نقاط على عمود الجسد، لكل واحدة موضع ولون وصوت في التقليد الهندي. السؤال ليس هل تراها، بل ماذا تفعل بها.",
+   "publishedAt": "2026-12-08",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/chakras-seven-map.json"
+  },
+  {
+   "id": "article-root-chakra-first-question",
+   "slug": "root-chakra-first-question",
+   "title": "شاكرا الجذر: أول ما يسأل عنه الجسد",
+   "category": "الروح والطاقة",
+   "excerpt": "أقدم مركز في الخريطة، وأكثرها خلطًا بالحديث عن المال والاستقرار. ما يقوله الوصف، وما أضافه عصر كامل من القلق.",
+   "keywords": [
+    "شاكرا الجذر",
+    "الأمان",
+    "الجسد",
+    "التأمل"
+   ],
+   "coverAlt": "قدمان حافيتان على أرض ترابية في ضوء الصباح.",
+   "coverImage": "assets/images/articles/library-art/rare-bathroom-party-escape.jpg",
+   "hook": "في التقليد تقف في أسفل العمود، وتُرتبط بالأرض والأمان والبقاء. وأكثر ما يقال عنها اليوم ليس من التقليد، بل من حاجة الناس إلى الأمان.",
+   "publishedAt": "2026-12-08",
+   "readingTime": 3,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/root-chakra-first-question.json"
+  },
+  {
+   "id": "article-sacral-chakra-desire",
+   "slug": "sacral-chakra-desire",
+   "title": "شاكرا الساكين: الرغبة، والذنب الذي يُلبَس مكانها",
+   "category": "الروح والطاقة",
+   "excerpt": "مركز يُقال إنه بيت الرغبة. هذا المقال يتحدث عن الرغبة كما يصفها التقليد، وعن الذنب الذي يجعل كثيرين يسمّون رغبتهم خللًا.",
+   "keywords": [
+    "الشاكرا الثانية",
+    "الساكين",
+    "الرغبة",
+    "الذنب"
+   ],
+   "coverAlt": "مركز يُقال إنه بيت الرغبة. هذا المقال يتحدث عن الرغبة كما يص",
+   "coverImage": "assets/images/articles/library-art/rare-dream-slipping-away.jpg",
+   "hook": "في التقليد موضعها أسفل البطن، ولونها البرتقالي، وما تُنسب إليه: الرغبة والمتعة والحدود بيني وبينك. وأكثر ما يعطّلها ليس انسداد، بل ذنب قديم.",
+   "publishedAt": "2026-12-08",
+   "readingTime": 3,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/sacral-chakra-desire.json"
+  },
+  {
+   "id": "article-solar-plexus-will",
+   "slug": "solar-plexus-will",
+   "title": "الضفيرة الشمسية: الإرادة، والفرق بينها وبين الشدّ",
+   "category": "الروح والطاقة",
+   "excerpt": "الثالث في الخريطة، وأكثرها خلطًا بين القوة والانقباض. ما يقوله الوصف، وكيف يبدو الفرق في الجسد.",
+   "keywords": [
+    "الشاكرا الثالثة",
+    "الضفيرة الشمسية",
+    "الإرادة",
+    "الثقة"
+   ],
+   "coverAlt": "الثالث في الخريطة، وأكثرها خلطًا بين القوة والانقباض. ما يقو",
+   "coverImage": "assets/images/articles/library-art/rare-elevator-silence.jpg",
+   "hook": "مركز يُوصف بأنه بيت الإرادة والكرامة. وكثير مما نسميه إرادة قوية ليس إلا شدًّا مستمرًا في المعدة، لا يعرف أن يستريح.",
+   "publishedAt": "2026-12-08",
+   "readingTime": 3,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/solar-plexus-will.json"
+  },
+  {
+   "id": "article-heart-chakra-giving",
+   "slug": "heart-chakra-giving",
+   "title": "شاكرا القلب: العطاء الذي لا يُشترط به مقابل",
+   "category": "الروح والطاقة",
+   "excerpt": "مركز يُقال إنه بيت الحب. هذا المقال عن العطاء كما يصفه التقليد، وعن الفرق بين عطاء يوسّع وعطاء يُستنزف.",
+   "keywords": [
+    "الشاكرا الرابعة",
+    "القلب",
+    "العطاء",
+    "الحدود"
+   ],
+   "coverAlt": "مركز يُقال إنه بيت الحب. هذا المقال عن العطاء كما يصفه التقل",
+   "coverImage": "assets/images/articles/library-art/rare-hair-cut-breakup.jpg",
+   "hook": "وسط الخريطة، ولونه الأخضر، وما يُنسب إليه: الحب والرحمة. والسؤال الذي يتكرر: كيف أعطي بلا أن أفقد نفسي؟",
+   "publishedAt": "2026-12-08",
+   "readingTime": 3,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/heart-chakra-giving.json"
+  },
+  {
+   "id": "article-aura-what-tradition-says",
+   "slug": "aura-what-tradition-says",
+   "title": "الهالة: ما يقوله التقليد وما لا يقوله",
+   "category": "الروح والطاقة",
+   "excerpt": "وصف قديم للجسد تحوّل في السنوات الأخيرة إلى خدمة تُباع: من يقرأ لونك، ومن ينظّف هالتك بمقابل. أين ينتهي الوصف ويبدأ الادعاء.",
+   "keywords": [
+    "الهالة",
+    "الطاقة",
+    "التقليد",
+    "القراءة"
+   ],
+   "coverAlt": "دائرة ذهبية صغيرة في وسط خلفية داكنة، تنبعث منها ثلاثة أقواس متتابعة إلى اليمين.",
+   "coverImage": "assets/images/articles/library-art/rare-talking-to-yourself.jpg",
+   "hook": "الهالة تُوصف في أكثر من تقليد. لكن ما يُقال لك اليوم عن لونك ليس وصفًا، بل ادعاء عنك.",
+   "publishedAt": "2026-12-08",
+   "readingTime": 3,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/aura-what-tradition-says.json"
+  },
+  {
+   "id": "article-grounding-walking-the-earth",
+   "slug": "grounding-walking-the-earth",
+   "title": "الأرضية: المشي، والوقوف على شيء لا يتحرك",
+   "category": "الروح والطاقة",
+   "excerpt": "كلمة تُقال قبل كل مقابلة وكل خصام. ما يفعله الانتباه إلى القدمين فعلًا، وأين يتحول التمرين إلى وعد لا يقف عليه دليل.",
+   "keywords": [
+    "الأرضية",
+    "المشي",
+    "القلق",
+    "الجسد"
+   ],
+   "coverAlt": "إطار مستطيل ذهبي على خلفية داكنة، بداخله نقطة مضيئة، وإلى يساره خط متعرّج ينتهي بدائرة صغيرة.",
+   "coverImage": "assets/images/articles/library-art/rare-lost-in-own-house.jpg",
+   "hook": "الأرض لا تسحب شيئًا منك. الانتباه إلى قدميك يفعل شيئًا آخر، وهو أقل من الوعد وأكثر منه في الوقت نفسه.",
+   "publishedAt": "2026-12-08",
+   "readingTime": 3,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/grounding-walking-the-earth.json"
+  },
+  {
+   "id": "article-breath-and-energy",
+   "slug": "breath-and-energy",
+   "title": "النَفَس: أقدم أداة، وأصغرها وعدًا",
+   "category": "الروح والطاقة",
+   "excerpt": "إبطاء النَفَس هو أصل معظم ما يُقال في هذا الباب، وأكثره نفعًا وأقلّه إثارة. ما يحدث في الجسد، وأين ينتهي دور الأداة.",
+   "keywords": [
+    "التنفس",
+    "الهدوء",
+    "التوتر",
+    "الجسد"
+   ],
+   "coverAlt": "دائرتان ذهبيتان متجاورتان على خلفية داكنة، داخل كل واحدة قوس صغير مفتوح إلى أسفل، ويقطع كل دائرة خط مائل.",
+   "coverImage": "assets/images/articles/library-art/rare-yawning-contagion.jpg",
+   "hook": "لا تحتاج إلى خريطة ولا إلى معلّم: أن تبطئ زفيرك هو أول ما يستطيع كل إنسان فعله.",
+   "publishedAt": "2026-12-08",
+   "readingTime": 3,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-energy/breath-and-energy.json"
   }
  ]
 }
