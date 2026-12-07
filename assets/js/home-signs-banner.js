@@ -97,25 +97,6 @@
     b.addEventListener('click', function () { openSkyItem(k + 1); });
     f.insertBefore(b, f.firstChild);
   }
-  var shS = null, sIdx = 0;
-  function signSheet(n) {
-    sIdx = (n + 12) % 12;
-    if (!shS) {
-      shS = document.createElement('div'); shS.className = 'aqm-sheet swp-sheet y27-modal hsb-sheet'; shS.hidden = true;
-      shS.innerHTML = '<div class="aqm-sheet-scrim" data-hc></div><div class="aqm-sheet-panel" role="dialog" aria-modal="true"><span class="aqm-sheet-grip"></span><button type="button" class="aqm-sheet-x" data-hc aria-label="إغلاق"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="aqm-sheet-body hsb-sbody"></div><div class="aqm-sheet-foot"><button type="button" class="aqm-foot-next" data-hn>التالي</button><button type="button" class="aqm-foot-close" data-hc>إغلاق</button></div></div>';
-      document.body.appendChild(shS);
-      shS.addEventListener('click', function (e) {
-        if (e.target.closest('[data-hc]')) { shS.classList.add('is-closing'); setTimeout(function () { shS.hidden = true; shS.classList.remove('is-closing'); document.documentElement.classList.remove('aqm-sheet-open'); }, 230); }
-        else if (e.target.closest('[data-hn]')) { signSheet(sIdx + 1); show(sIdx, 1); start(); }
-      });
-    }
-    var b = $('.hsb-sbody', shS);
-    var DD = window.AqSignDaily && window.AqSignDaily.compose(sIdx), esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
-    if (DD) b.innerHTML = '<h4 class="hsb-sh">' + NAMES[sIdx] + '</h4>' + (DD.lead ? '<p class="hsb-lead">' + esc(DD.lead) + '</p>' : '') + DD.paras.map(function (t) { return '<p class="hsb-st">' + esc(t) + '</p>'; }).join('') + (DD.q ? '<div class="hsb-q"><small>سؤال اليوم</small><p>' + esc(DD.q) + '</p></div>' : '');
-    else { b.innerHTML = '<h4 class="hsb-sh">' + NAMES[sIdx] + '</h4><p class="hsb-st"></p>'; $('.hsb-st', b).textContent = window.AqLive.SIGNDAY[sIdx]; }
-    b.scrollTop = 0;
-    shS.classList.remove('is-closing'); shS.hidden = false; document.documentElement.classList.add('aqm-sheet-open');
-  }
   function goSign(n) {
     location.hash = '#signs'; var t = 0;
     (function go() { var pk = document.querySelectorAll('#signs .sg-pick'); if (pk.length > n) { pk[n].click(); setTimeout(function () { window.scrollTo(0, 0); }, 150); } else if (t++ < 30) setTimeout(go, 150); })();
