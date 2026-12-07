@@ -266,7 +266,7 @@
     el.addEventListener('click', function (e) {
       if (e.target.closest('[data-close]')) return closeBtn();
       var f = e.target.closest('[data-f]'); if (f) { FIL = f.dataset.f; [].forEach.call(el.querySelectorAll('[data-f]'), function (b) { b.classList.toggle('on', b === f); }); body.innerHTML = pageBody(); return; }
-      var c = e.target.closest('.nt-card'); if (c) goTr(c.dataset.id);
+      var c = e.target.closest('.nt-card'); if (c) { cardTap(e, c); return; }
     });
   }
   /* عداد المدة: بداية ونهاية ومتبقٍ، محسوب من المحرك */
@@ -388,11 +388,14 @@
     if (!PN[it.p] || it.s == null || it.s < 0 || it.s > 11) return null;
     return '/transits/' + it.p + '-in-' + SGS[it.s] + '/';
   }
-  function goTr(id) {
-    var it = ITEMS.filter(function (x) { return x.id === id; })[0];
-    var u = trURL(it);
-    if (u) { location.href = u; return true; }
-    openSheet(id); return false;
+  /* الكارت رابط حقيقي للصفحة (للبحث، وللفتح في تبويب جديد، وللضغط المطوّل)،
+     لكن اللمس العادي يفتح الورقة داخل نفس الصفحة فورًا بنفس الستايل، بلا تحميل صفحة. */
+  function cardTap(e, c) {
+    if (!c || !c.dataset.id) return false;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button != null && e.button !== 0)) return false;
+    e.preventDefault();
+    openSheet(c.dataset.id);
+    return true;
   }
   function openSheet(id) {
     var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it) return;
@@ -425,7 +428,7 @@
     ts.parentNode.insertBefore(HOME, ts); renderHome();
     HOME.addEventListener('click', function (e) {
       if (e.target.closest('[data-open-page]')) return openPage();
-      var c = e.target.closest('.nt-card'); if (c) goTr(c.dataset.id);
+      cardTap(e, e.target.closest('.nt-card'));
     });
     if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
     return true;

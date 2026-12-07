@@ -1,4 +1,4 @@
-@import url('../assets/css/fonts-local.css');
+@import url('fonts-local.css');
 :root{--cream:#FBF8F2;--sand:#F7F1E4;--ink:#2B1B1F;--ink2:#6F5D54;--bur:#6B1F2E;--agate:#8A3A2A}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.95;font-size:17px}
 header.t{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eadfcd}
