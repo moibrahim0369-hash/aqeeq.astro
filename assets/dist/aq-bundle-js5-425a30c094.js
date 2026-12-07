@@ -660,5 +660,5 @@ window.AQ_REVIEW_OPEN=false;document.documentElement.classList.add("aq-review-op
     });
   })();
   window.AqEam={engineChart,siderealChart,ayanamsa,norm};
-  setMode('hub');
+  (function(){var m0=modeFromHash();setMode(m0&&PAGE[m0]?m0:'hub');})();
 })();

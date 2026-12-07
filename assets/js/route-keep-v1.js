@@ -39,9 +39,29 @@
       } catch (e) { try { location.replace(c); } catch (e2) {} }
     }, 90);
   };
+  /* مسار فرعي: #astro-maps/transit معناه قسم astro-maps بوضع transit.
+     مفيش عنصر اسمه «astro-maps/transit»، فالـ:target لوحده ما بيعرضش أي حاجة،
+     والضغط على «العبور» في المنيو كان بيغيّر العنوان وبس. هنا بنعرض القسم بنفس
+     قواعد :target (نفس كلاس .aq-route-on) ونسيب الاسم في العنوان زي ما هو،
+     عشان سكربت الأدوات يقرأ الوضع من الهاش. */
+  function subSection() {
+    var m = /^#([A-Za-z0-9_-]+)\//.exec(location.hash || '');
+    if (!m) return null;
+    var el = document.getElementById(m[1]);
+    return (el && el.classList && el.classList.contains('sec')) ? el : null;
+  }
+  function syncSub() {
+    var el = subSection();
+    if (!el) return false;
+    show(el.id);
+    return true;
+  }
   /* أي انتقال لمسار عادي بيرجّع الشاشة الطبيعية، عشان ما يفضلش فيه شاشة مفروضة */
   window.addEventListener('hashchange', function () {
+    if (syncSub()) return;
     if (ALIASES.indexOf(location.hash) === -1) clear();
   });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncSub);
+  else syncSub();
   document.addEventListener('aq:session', function () { if (document.documentElement.getAttribute('data-aq-route') === 'for-you') appSync(); });
 })();
