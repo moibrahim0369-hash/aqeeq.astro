@@ -3386,10 +3386,10 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   SIGNS.forEach((s, i) => {
     const a = (-90 + i * 30) * Math.PI / 180, x = (200 + Math.cos(a) * 148).toFixed(2), y = (200 + Math.sin(a) * 148).toFixed(2);
     const g = document.createElementNS(NS, "g");
-    g.setAttribute("class", "wg"); g.setAttribute("role", "button"); g.setAttribute("tabindex", "0"); g.setAttribute("aria-label", "توقعات برج " + s.n);
+    g.setAttribute("class", "wg"); g.setAttribute("role", "button"); g.setAttribute("tabindex", "0"); g.setAttribute("aria-label", "صفات برج " + s.n);
     g.style.setProperty("--i", i);
     g.innerHTML = `<circle class="hit" cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${gl(s.g)}</text>`;
-    const go = () => { signsMode = "forecast"; setMode("forecast"); pickSign(i); location.hash = "#signs"; };
+    const go = () => { signsMode = "traits"; setMode("traits"); try { sessionStorage.setItem("aq-signs-page", "traits"); } catch (e) {} pickSign(i); location.hash = "#signs"; };
     g.addEventListener("click", go);
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     glyphs.appendChild(g);

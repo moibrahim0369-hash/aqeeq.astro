@@ -7147,7 +7147,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
         html: closeBtn + '<div class="aqh-panel-body"><p class="aqh-kicker" dir="ltr">ZODIAC</p><h3 id="aqh-panel-title"><span class="aqh-panel-glyph" aria-hidden="true">' + esc(info.glyph) + '</span> ' + esc(info.name) + '</h3>' +
           '<ul class="aqh-facts">' + (info.el ? '<li><small>العنصر</small><b>' + esc(info.el) + '</b></li><li><small>الصفة</small><b>' + esc(info.mode) + '</b></li>' : '') + (info.dates ? '<li><small>الفترة</small><b>' + esc(info.dates) + '</b></li>' : '') + '</ul>' +
           (info.sum ? '<p class="aqh-panel-sum">' + esc(info.sum) + '</p>' : '') +
-          '<div class="aqh-panel-actions"><button type="button" class="aqh-solid" data-go-sign><span>اقرأ توقعات البرج</span>' + ARROW + '</button><a class="aqh-link" href="#chart" data-natal hidden>استكشف في خريطة الولادة</a></div></div>'
+          '<div class="aqh-panel-actions"><button type="button" class="aqh-solid" data-go-sign><span>شخصية وصفات البرج</span>' + ARROW + '</button><a class="aqh-link" href="#chart" data-natal hidden>استكشف في خريطة الولادة</a></div></div>'
       });
       $('[data-go-sign]', box).addEventListener('click', function () {
         closeLayer(true);
