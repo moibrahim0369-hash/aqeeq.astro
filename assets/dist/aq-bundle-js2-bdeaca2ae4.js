@@ -3279,6 +3279,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       { svg: AICs.sun, t: "السماء الآن", sub: "المواقع والحركات الحالية", html: `<p>المواقع والحركات الفلكية الحالية تُعرض في <a href="#sky">قسم السماء الآن</a>. هذه القراءة عامة لبرج الشمس، وخريطتك الشخصية تضيف التفاصيل: <a href="#chart">خريطتك الفلكية</a> · <a href="#services">استكشف العلاقة بينكما</a>.</p>` }
     ];
   }
+  const SIGN_SLUGS = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
   const subTabs = [["pulse", "نبض اليوم"], ["transits", "العبورات والزوايا"], ["periods", "خريطة الفترات"]];
   const moonDay = h => liveText("moon", h);
   /* أقسام الكارت الستة تُبنى في assets/js/pulse-core.js المشترك بين الرئيسية وصفحة العنصر */
@@ -3300,7 +3301,7 @@ const pvLead = x => {
         const bn = (k, pos) => {
       const x = secs[k], isAsk = x.t === "سؤال اليوم", ic = isAsk ? AICs.tip : x.svg;
       const cls = "pv-card" + (pos === 0 ? " pv-hero" : pos === 1 ? " pv-feat" : (isAsk ? " pv-ask" : ""));
-      return `<article class="${cls}" data-sgrow="fc:${k}" role="button" tabindex="0"><span class="pv-ar" aria-hidden="true">\u2039</span><div class="pv-h"><span class="pv-ic" aria-hidden="true">${bdi(ic)}</span><div class="pv-ht"><div class="pv-t">${x.t}</div>${x.sub ? `<div class="pv-s">${x.sub}</div>` : ""}</div></div><div class="pv-x" style="display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important">${pvLead(x)}</div><span class="sg-lmore">تعمق في القراءة<i aria-hidden="true">${AICs.more.replace("<svg ", '<svg style="background:transparent !important;border-radius:0 !important;box-shadow:none !important" ').replace("<path ", '<path style="background:transparent !important" ')}</i></span></article>`;
+      return `<article class="${cls}" data-pvlink="/signs/${SIGN_SLUGS[i]}/today/?item=${x.k}" role="button" tabindex="0"><span class="pv-ar" aria-hidden="true">\u2039</span><div class="pv-h"><span class="pv-ic" aria-hidden="true">${bdi(ic)}</span><div class="pv-ht"><div class="pv-t">${x.t}</div>${x.sub ? `<div class="pv-s">${x.sub}</div>` : ""}</div></div><div class="pv-x" style="display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important">${pvLead(x)}</div><a class="sg-lmore" href="/signs/${SIGN_SLUGS[i]}/today/?item=${x.k}">تعمق في القراءة<i aria-hidden="true">${AICs.more.replace("<svg ", '<svg style="background:transparent !important;border-radius:0 !important;box-shadow:none !important" ').replace("<path ", '<path style="background:transparent !important" ')}</i></a></article>`;
     };
     return `<section class="sg-sec pv-list">${ordL.map((k, pos) => bn(k, pos)).join("")}</section>`;
     return `
@@ -3359,6 +3360,7 @@ const pvLead = x => {
   panel.addEventListener("click", e => {
     const u = e.target.closest("[data-sgsub]"); if (u) { if (u.dataset.sgsub !== signsSub) { signsSub = u.dataset.sgsub; renderSign(); toTop(); } return; }
     const pt = e.target.closest("[data-sgper]"); if (pt) { if (pt.dataset.sgper !== signsPer) { signsPer = pt.dataset.sgper; renderSign(); } return; }
+    const pv = e.target.closest("[data-pvlink]"); if (pv) { location.href = pv.dataset.pvlink; return; }
     const r = e.target.closest("[data-sgrow]"); if (r) { const [key, n] = r.dataset.sgrow.split(":"); sgShow(curList[key], +n); }
   });
   function pickSign(i, lazy) {

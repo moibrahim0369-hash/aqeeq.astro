@@ -4,9 +4,9 @@
 <link rel="canonical" href="https://aqeeqastro.com/signs/libra/today/">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../../../assets/css/seo-pages.css?v=202612081100">
-<link rel="stylesheet" href="../../../assets/css/now-pulse-v1.css?v=202612081100">
-<link rel="stylesheet" href="../../../assets/css/sign-pages-v1.css?v=202612081100">
+<link rel="stylesheet" href="../../../assets/css/seo-pages.css?v=202612081110">
+<link rel="stylesheet" href="../../../assets/css/now-pulse-v1.css?v=202612081110">
+<link rel="stylesheet" href="../../../assets/css/sign-pages-v1.css?v=202612081110">
 <style>
 html,body{margin:0;background:#fbf7ef;color:#241d1f}
 .sgt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 6px;max-width:680px;margin:0 auto}
@@ -17,6 +17,11 @@ html,body{margin:0;background:#fbf7ef;color:#241d1f}
 .sgt-main h1{font-size:1.5rem;color:#6b1e34;margin:10px 0 14px}
 .sgt-foot{margin:26px 0 0;font-size:.9rem}
 .sgt-foot a{color:#6b1e34;font-weight:700;text-decoration:none}
+.np-h{font-size:1.15rem;color:#6b1e34;margin:4px 0 6px}
+.np-sub{font-size:.92rem;color:#8a6b52;margin:0 0 12px}
+.np-flow p{font-size:1.02rem;line-height:1.95;margin:0 0 14px}
+.np-flow ul{margin:0 0 14px;padding-inline-start:20px}
+.np-flow li{line-height:1.9;margin:0 0 8px}
 </style>
 </head><body>
 <div class="sgt-bar"><a class="sgt-brand" href="/"><img src="/assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="../">برج الميزان</a></div>
@@ -25,11 +30,11 @@ html,body{margin:0;background:#fbf7ef;color:#241d1f}
 <div class="np-card" id="np-card" data-sign-index="6"><h2>نبض اليوم</h2><div id="sgt-body"><p class="np-text">جارٍ تحضير نبض اليوم…</p></div></div>
 <p class="sgt-foot"><a href="../">صفات برج الميزان كاملة</a> · <a href="/signs/">كل الأبراج</a></p>
 </main>
-<script src="../../../astronomy.min.js?v=202612081100"></script>
-<script src="../../../assets/js/astro-engine.js?v=202612081100"></script>
-<script src="../../../assets/js/sign-live-texts.js?v=202612081100"></script>
-<script src="../../../assets/js/sign-question.js?v=202612081100"></script>
-<script src="../../../assets/js/sign-daily.js?v=202612081100"></script>
+<script src="../../../astronomy.min.js?v=202612081110"></script>
+<script src="../../../assets/js/astro-engine.js?v=202612081110"></script>
+<script src="../../../assets/js/sign-live-texts.js?v=202612081110"></script>
+<script src="../../../assets/js/sign-question.js?v=202612081110"></script>
+<script src="../../../assets/js/sign-daily.js?v=202612081110"></script>
 <script>
 (function () {
   var i = 6, box = document.getElementById('sgt-body'), tries = 0;
@@ -45,7 +50,24 @@ html,body{margin:0;background:#fbf7ef;color:#241d1f}
     if (c.q) h += '<p class="np-text"><b>سؤال اليوم:</b> ' + esc(c.q) + '</p>';
     box.innerHTML = h;
   }
-  run();
+  var ITEM = ""; try { ITEM = new URLSearchParams(location.search).get("item") || ""; } catch (e) { }
+  function item() {
+    var C = window.AqPulseCore;
+    if (!C) { if (tries++ < 80) return setTimeout(item, 150); box.innerHTML = '<p class="np-text">تعذّر تحميل القراءة الآن.</p>'; return; }
+    var it = null; try { it = C.item(i, ITEM); } catch (e) { }
+    if (!it || it.error) { box.innerHTML = '<p class="np-text">لا توجد قراءة لهذا العنصر اليوم.</p>'; return; }
+    try { document.title = it.t + " · برج الميزان | عقيق أسترو"; } catch (e) { }
+    var h1 = document.querySelector(".sgt-main h1"); if (h1) h1.textContent = it.t;
+    box.innerHTML = '<h2 class="np-h">' + esc(it.t) + '</h2>' + (it.sub ? '<p class="np-sub">' + esc(it.sub) + '</p>' : '') + '<div class="np-flow">' + it.html + '</div>';
+  }
+  /* pulse-core.js بيتحمّل بس لما يكون فيه ?item= — الصفحة العادية تفضل بنفس السكربتات ونفس عدد الطلبات */
+  if (ITEM) {
+    var sc = document.createElement("script");
+    sc.src = "../../../assets/js/pulse-core.js";
+    sc.onload = function () { setTimeout(item, 300); };
+    sc.onerror = function () { box.innerHTML = '<p class="np-text">تعذّر تحميل القراءة الآن.</p>'; };
+    document.head.appendChild(sc);
+  } else { run(); }
 })();
 </script>
 </body></html>

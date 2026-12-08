@@ -2,7 +2,7 @@
    يستعمله bundle الصفحة الرئيسية عبر window.AqPulseCore، وتستعمله صفحة العنصر
    /signs/<sign>/today/?item=… بدل تحميل الـbundle كله.
    مقتطع من assets/js/inline/page-06.js كما هو. لا يُحرَّر يدويًا.
-   source-sha256: 716d484526c8cd7da2c330222fffd8207bf3ade666459e5a16cd16f257c90a46
+   source-sha256: 97f77fada874a1b746e94130c2cca4a525464b4ddc2be8439fdb1b97275d78d8
    يُعاد توليده بـ node scripts/build-pulse-core.mjs */
 
 (function () {
