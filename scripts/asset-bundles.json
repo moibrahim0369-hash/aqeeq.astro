@@ -193,10 +193,9 @@
     "assets/css/moon-sheet-v2.css",
     "assets/css/signs-unify.css",
     "assets/css/home-tidy-nov28.css",
-    "assets/css/aq-soft-img.css",
-    "assets/css/home-dfx-landscape.css"
+    "assets/css/aq-soft-img.css"
    ],
-   "file": "assets/css/aq-bundle-14-68db1eb7b4.css"
+   "file": "assets/css/aq-bundle-14-3fc458503f.css"
   },
   {
    "sources": [
@@ -393,7 +392,7 @@
     "assets/js/anchor-retry.js"
    ],
    "defer": true,
-   "file": "assets/js/aq-bundle-9-419f4e7ac7.js"
+   "file": "assets/js/aq-bundle-9-45adcf46aa.js"
   },
   {
    "sources": [
