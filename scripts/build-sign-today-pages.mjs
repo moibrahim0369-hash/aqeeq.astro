@@ -31,7 +31,7 @@ html,body{margin:0;background:#fbf7ef;color:#241d1f}
 .sgt-main h1{font-size:1.5rem;color:#6b1e34;margin:10px 0 14px}
 .sgt-foot{margin:26px 0 0;font-size:.9rem}
 .sgt-foot a{color:#6b1e34;font-weight:700;text-decoration:none}
-.np-h{font-size:1.15rem;color:#6b1e34;margin:4px 0 6px}
+.np-card.sgt-item>h2{font-size:.78rem;color:#8a6b52;font-weight:700;letter-spacing:.04em;margin:0 0 10px}
 .np-sub{font-size:.92rem;color:#8a6b52;margin:0 0 12px}
 .np-flow p{font-size:1.02rem;line-height:1.95;margin:0 0 14px}
 .np-flow ul{margin:0 0 14px;padding-inline-start:20px}
@@ -72,7 +72,8 @@ html,body{margin:0;background:#fbf7ef;color:#241d1f}
     if (!it || it.error) { box.innerHTML = '<p class="np-text">لا توجد قراءة لهذا العنصر اليوم.</p>'; return; }
     try { document.title = it.t + " · برج ${name} | عقيق أسترو"; } catch (e) { }
     var h1 = document.querySelector(".sgt-main h1"); if (h1) h1.textContent = it.t;
-    box.innerHTML = '<h2 class="np-h">' + esc(it.t) + '</h2>' + (it.sub ? '<p class="np-sub">' + esc(it.sub) + '</p>' : '') + '<div class="np-flow">' + it.html + '</div>';
+    var card = document.getElementById('np-card'); if (card) card.classList.add('sgt-item');
+    box.innerHTML = (it.sub ? '<p class="np-sub">' + esc(it.sub) + '</p>' : '') + '<div class="np-flow">' + it.html + '</div>';
   }
   /* pulse-core.js بيتحمّل بس لما يكون فيه ?item= — الصفحة العادية تفضل بنفس السكربتات ونفس عدد الطلبات */
   if (ITEM) {
