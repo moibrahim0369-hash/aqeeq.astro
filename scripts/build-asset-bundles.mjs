@@ -16,8 +16,12 @@ const hashOf = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(
 
 const TOKEN_RE = /<link\b[^>]*>|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>/gi;
 
+/* ملفات لازم تفضل لوحدها: سكربتات الصفحة بتتعرف عليها بالاسم (home-final-embedded) */
+const KEEP_ALONE = new Set(['home-final-embedded.css']);
 function isStylesheet(t) {
-  return /^<link/i.test(t) && /rel=["']stylesheet["']/i.test(t) && !/media=/i.test(t) && !/integrity=/i.test(t);
+  if (!/^<link/i.test(t) || !/rel=["']stylesheet["']/i.test(t) || /media=/i.test(t) || /integrity=/i.test(t)) return false;
+  const href = /href=["']([^"']+)["']/i.exec(t);
+  return !(href && KEEP_ALONE.has(href[1].split('?')[0]));
 }
 function scriptInfo(t) {
   if (!/^<script/i.test(t)) return null;
@@ -45,8 +49,16 @@ function inlineImports(src, depth = 0) {
   });
 }
 
+/* url() النسبية بتتحسب من مكان الحزمة (assets/css)، فنعيد كتابتها من مجلد الملف الأصلي */
+function rewriteUrls(cssText, srcDir) {
+  return cssText.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (all, q, target) => {
+    if (/^(data:|https?:|\/\/|#|\/)/i.test(target)) return all;
+    const abs = path.posix.normalize(path.posix.join(srcDir, target));
+    return `url(${q}${path.posix.relative('assets/css', abs)}${q})`;
+  });
+}
 function cssBundleContent(sources) {
-  return sources.map((s) => `/* ==== ${s} ==== */\n` + inlineImports(s).replace(/\s*$/, '\n')).join('\n');
+  return sources.map((s) => `/* ==== ${s} ==== */\n` + rewriteUrls(inlineImports(s), path.posix.dirname(s)).replace(/\s*$/, '\n')).join('\n');
 }
 function jsBundleContent(sources) {
   return sources.map((s) => `/* ==== ${s} ==== */\n` + read(s).replace(/\s*$/, '')).join('\n;\n') + '\n';

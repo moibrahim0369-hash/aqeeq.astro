@@ -1,0 +1,436 @@
+{
+ "css": [
+  {
+   "sources": [
+    "assets/dist/aq-bundle-css1-a10817b941.css"
+   ],
+   "file": "assets/css/aq-bundle-0-ffcdfb50d7.css"
+  },
+  {
+   "sources": [
+    "assets/dist/aq-bundle-css2-2b2664e18c.css"
+   ],
+   "file": "assets/css/aq-bundle-1-37dac89bcd.css"
+  },
+  {
+   "sources": [
+    "assets/dist/aq-bundle-css3-7209da45fe.css",
+    "assets/css/chart-clean.css"
+   ],
+   "file": "assets/css/aq-bundle-2-eeba0065cc.css"
+  },
+  {
+   "sources": [
+    "assets/css/matrix-compact-glass.css",
+    "assets/css/two-person-forms.css",
+    "assets/css/astro-compat-form.css",
+    "assets/css/matrix-tab-light.css",
+    "assets/css/vedic-ask.css",
+    "assets/css/explain-plain.css",
+    "assets/css/lifepath-plain.css",
+    "assets/css/natal-howto.css",
+    "assets/css/natal-input-sample.css",
+    "assets/css/lifepath-unified-glass.css",
+    "assets/css/matrix-field-clarity.css",
+    "assets/css/vedic-input-clarity.css"
+   ],
+   "file": "assets/css/aq-bundle-3-5e3b81ca14.css"
+  },
+  {
+   "sources": [
+    "assets/css/astro-extra-inputs.css",
+    "assets/css/saju.css",
+    "assets/css/saju-matrix.css",
+    "assets/css/maps2-glass.css",
+    "assets/css/maps2-base.css",
+    "assets/css/maps2.css",
+    "assets/css/karmic-input.css"
+   ],
+   "file": "assets/css/aq-bundle-4-352115252a.css"
+  },
+  {
+   "sources": [
+    "assets/css/menu-airy.css",
+    "assets/css/you-menu.css",
+    "assets/css/you-settings-restyle.css",
+    "assets/css/notif-light.css",
+    "assets/css/menu-slim.css",
+    "assets/css/home-featured-v2.css",
+    "assets/css/bar-fixed.css",
+    "assets/css/home-same.css",
+    "assets/css/featured-fix.css",
+    "assets/css/featured-redesign.css",
+    "assets/css/card-titles-unify.css",
+    "assets/css/featured-page-tidy.css",
+    "assets/css/featured-cards-image.css",
+    "assets/css/explore-tidy.css",
+    "assets/css/signs-split.css",
+    "assets/css/sign-traits.css",
+    "assets/css/signs-old-look.css",
+    "assets/css/home-old-sky.css",
+    "assets/css/home-old-sky-look.css"
+   ],
+   "file": "assets/css/aq-bundle-5-7796054c05.css"
+  },
+  {
+   "sources": [
+    "assets/css/article-polish.css",
+    "assets/css/article-unify.css",
+    "assets/css/soft-shadows.css",
+    "assets/css/form-unify.css",
+    "assets/css/topic-badge.css",
+    "assets/css/home-featured-fix.css"
+   ],
+   "file": "assets/css/aq-bundle-6-340e2ae0ba.css"
+  },
+  {
+   "sources": [
+    "assets/css/sky-layout.css",
+    "assets/css/settings-layout.css",
+    "assets/css/horo-page.css",
+    "assets/css/no-star-question.css",
+    "assets/css/no-tabbar.css",
+    "assets/css/nav-v3-bar.css",
+    "assets/css/gate-v1.css",
+    "assets/css/firstopen-v1.css",
+    "assets/css/home-signs-banner.css",
+    "assets/css/home-banners-nov29.css",
+    "assets/css/menu-compact.css",
+    "assets/css/sky-top.css",
+    "assets/css/signs-lists.css",
+    "assets/css/no-sparkle.css",
+    "assets/css/sky-tabs.css",
+    "assets/css/sky-planets-c.css",
+    "assets/css/sky-influence-tiles.css",
+    "assets/css/sky-day-v2.css",
+    "assets/css/signs-page-sky.css",
+    "assets/css/signs-shortcuts.css",
+    "assets/css/related-remove.css",
+    "assets/css/aq-person-card.css",
+    "assets/css/aq-acc-unify.css",
+    "assets/css/signs-more-flat.css",
+    "assets/css/aq-question.css",
+    "assets/css/matrix-path-sheet-clear.css",
+    "assets/css/lp-challenges-compact.css",
+    "assets/css/lp-sheet-clear.css",
+    "assets/css/home-cardswap.css",
+    "assets/css/journey-intro.css",
+    "assets/css/invest-intro.css",
+    "assets/css/overlay-type.css",
+    "assets/css/journey-invest-preview.css",
+    "assets/css/invest-bg-b.css",
+    "assets/css/journey-bg.css"
+   ],
+   "file": "assets/css/aq-bundle-7-371fe87449.css"
+  },
+  {
+   "sources": [
+    "assets/css/topbar-nov29.css",
+    "assets/css/topbar-glass-thin.css"
+   ],
+   "file": "assets/css/aq-bundle-8-87b80f172f.css"
+  },
+  {
+   "sources": [
+    "assets/css/for-you-guest.css"
+   ],
+   "file": "assets/css/aq-bundle-9-853590d83e.css"
+  },
+  {
+   "sources": [
+    "assets/css/popup-readable.css",
+    "assets/css/home-daily-moonly.css",
+    "assets/css/home-dfx-small.css",
+    "assets/css/home-lib-soma.css",
+    "assets/css/home-soma-cards.css",
+    "assets/css/home-daily-moonly.css",
+    "assets/css/forecast-fonts-preview.css"
+   ],
+   "file": "assets/css/aq-bundle-10-fcbce9fe92.css"
+  },
+  {
+   "sources": [
+    "assets/css/forecast-cards-cons.css"
+   ],
+   "file": "assets/css/aq-bundle-11-7b904063ac.css"
+  },
+  {
+   "sources": [
+    "assets/css/home-forecast-sheet.css",
+    "assets/css/home-forecast-advice-cream.css",
+    "assets/css/home-forecast-polish.css",
+    "assets/css/home-forecast-cons-banner.css"
+   ],
+   "file": "assets/css/aq-bundle-12-c8a8488dfc.css"
+  },
+  {
+   "sources": [
+    "assets/css/gk.css",
+    "assets/css/tol.css",
+    "assets/css/home-reads-pill.css",
+    "assets/css/home-now-transits.css",
+    "assets/css/bold-reader.css",
+    "assets/css/bold-reader-fc.css",
+    "assets/css/auth-bg.css",
+    "assets/css/energy-secrets.css",
+    "assets/css/hub-newentries.css",
+    "assets/css/home-pill-links.css"
+   ],
+   "file": "assets/css/aq-bundle-13-54760b9aa7.css"
+  },
+  {
+   "sources": [
+    "assets/css/you-tab.css",
+    "assets/css/forecast-sheet-glass.css",
+    "assets/css/bold-articles.css",
+    "assets/css/account-logo.css",
+    "assets/css/login-bg.css",
+    "assets/css/pay-flow.css",
+    "assets/css/pay-old-retire.css",
+    "assets/css/y27-compact.css",
+    "assets/css/sky-tidy.css",
+    "assets/css/sky-moon-page.css",
+    "assets/css/moon-sheet-v2.css",
+    "assets/css/signs-unify.css",
+    "assets/css/home-tidy-nov28.css",
+    "assets/css/aq-soft-img.css"
+   ],
+   "file": "assets/css/aq-bundle-14-3fc458503f.css"
+  },
+  {
+   "sources": [
+    "assets/css/aq-lite.css"
+   ],
+   "file": "assets/css/aq-bundle-15-75413e5982.css"
+  },
+  {
+   "sources": [
+    "assets/css/vedic-doshas.css",
+    "assets/css/qa-articles-grid.css",
+    "assets/css/qa-chart-form.css",
+    "assets/css/qa-footer-dots.css",
+    "assets/css/qa-transit-date.css",
+    "assets/css/qa-home-cards.css",
+    "assets/css/qa-bottom-bar.css",
+    "assets/css/qa-mobile-scrollbar.css",
+    "assets/css/qa-compat-account.css",
+    "assets/css/route-alias.css",
+    "assets/css/guest-review-v1.css"
+   ],
+   "file": "assets/css/aq-bundle-16-9b2e05345f.css"
+  },
+  {
+   "sources": [
+    "assets/css/planet-tiles-elev.css",
+    "assets/css/aq-day-card.css",
+    "assets/css/batch2-ui.css",
+    "assets/css/star-shine-v1.css"
+   ],
+   "file": "assets/css/aq-bundle-17-339524c8f6.css"
+  },
+  {
+   "sources": [
+    "assets/css/pulse-hierarchy-v1.css"
+   ],
+   "file": "assets/css/aq-bundle-18-93db475a26.css"
+  }
+ ],
+ "js": [
+  {
+   "sources": [
+    "assets/js/astro-lock-v1.js",
+    "assets/js/ar-digits-v1.js"
+   ],
+   "defer": false,
+   "file": "assets/js/aq-bundle-0-9960f5e141.js"
+  },
+  {
+   "sources": [
+    "assets/js/route-keep-v1.js",
+    "assets/js/fresh-data.js"
+   ],
+   "defer": false,
+   "file": "assets/js/aq-bundle-1-da09945132.js"
+  },
+  {
+   "sources": [
+    "assets/js/featured-store.js",
+    "assets/js/library-hide-signs-v1.js"
+   ],
+   "defer": false,
+   "file": "assets/js/aq-bundle-2-b97f3b5d6e.js"
+  },
+  {
+   "sources": [
+    "assets/js/signs-split.js",
+    "assets/js/sign-traits-lib.js",
+    "assets/js/home-old-sky.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-3-ba05644b79.js"
+  },
+  {
+   "sources": [
+    "assets/js/forecast-constellations.js",
+    "assets/js/forecast-constellations-ui.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-4-f55648f8a5.js"
+  },
+  {
+   "sources": [
+    "assets/js/touch-targets-v1.js",
+    "assets/js/pwa-v1.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-5-7f5941ba80.js"
+  },
+  {
+   "sources": [
+    "name_engine.js",
+    "pinnacles_challenges.js",
+    "name_readings.js",
+    "assets/js/locked-texts.js",
+    "assets/js/pulse-core.js",
+    "assets/dist/aq-bundle-js2-bdeaca2ae4.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-6-995afc90e2.js"
+  },
+  {
+   "sources": [
+    "assets/dist/aq-bundle-js4-d9194418bb.js",
+    "assets/js/natal-controls-recovery.js",
+    "assets/dist/aq-bundle-defer-ed6c262044-fc6.js",
+    "assets/js/lib-reader-flag.js",
+    "assets/js/article-end.js",
+    "assets/js/pay-flow.js",
+    "assets/js/pay-old-retire.js",
+    "assets/js/karmic-checkout.js",
+    "home-followup.js",
+    "assets/js/home-same.js",
+    "assets/js/featured-fix.js",
+    "assets/js/you-settings-restyle.js",
+    "assets/js/you-menu.js",
+    "assets/js/home-featured-v2.js",
+    "assets/js/vedic-ask-hero.js",
+    "assets/js/you-day-layers.js",
+    "assets/js/you-library.js",
+    "assets/js/astro-texts.js",
+    "assets/js/you-tab.js",
+    "assets/js/you-v2.js",
+    "assets/dist/aq-bundle-js5-425a30c094.js",
+    "assets/dist/aq-bundle-js6-189ac70903.js",
+    "assets/js/home-rotate.js",
+    "assets/js/energy-secrets.js",
+    "assets/js/home-restructure-pv.js",
+    "assets/js/home-pv2.js",
+    "assets/js/home-footer-links.js",
+    "assets/js/home-blur-pv4.js",
+    "assets/js/home-pv5.js",
+    "assets/js/daily-sheet-pv6.js",
+    "assets/js/home-hook-color-pv7.js",
+    "assets/js/daily-sheet-pv8.js",
+    "assets/js/sky-layer2-render.js",
+    "assets/js/lifepath-modes.js",
+    "assets/js/vendor/supabase-umd.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-7-3abbe1f5c1.js"
+  },
+  {
+   "sources": [
+    "assets/js/aqeeq-platform.js",
+    "assets/js/chart-prefill.js",
+    "assets/js/readings-v2.js",
+    "assets/js/synastry-interpretations.js",
+    "assets/js/composite-interpretations.js",
+    "assets/js/session-guard.js",
+    "assets/js/inline/page-15.js",
+    "assets/js/astro-extra-inputs.js",
+    "assets/js/kigaku-engine.js",
+    "assets/js/ziwei-engine.js",
+    "assets/js/kg-texts.js",
+    "assets/js/maps2-kigaku.js",
+    "assets/js/zw-texts.js",
+    "assets/js/maps2-ziwei.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-8-5c747a668f.js"
+  },
+  {
+   "sources": [
+    "assets/js/sky-moon-nav.js",
+    "assets/js/y27-polish.js",
+    "assets/js/karmic-sheet.js",
+    "assets/js/sky-sheet-tidy.js",
+    "assets/js/no-star.js",
+    "assets/js/sign-daily.js",
+    "assets/js/home-signs-banner.js",
+    "assets/js/home-transits-card.js",
+    "assets/js/home-flow-nov29.js",
+    "assets/js/home-rotate-articles.js",
+    "assets/js/sky-top.js",
+    "assets/js/no-sparkle.js",
+    "assets/js/aq-person-card.js",
+    "assets/js/aq-wheel-sky.js",
+    "assets/js/home-cardswap.js",
+    "assets/js/journey-intro.js",
+    "assets/js/overlay-fix.js",
+    "assets/js/invest-intro.js",
+    "assets/js/home-cue-motion.js",
+    "assets/js/transit-articles.js",
+    "assets/js/transit-lib.js",
+    "assets/js/transit-lib2.js",
+    "assets/js/article-audio.js",
+    "assets/js/transit-lib3.js",
+    "assets/js/transit-lib4.js",
+    "assets/js/transit-long1.js",
+    "assets/js/transit-long2.js",
+    "assets/js/transit-long3.js",
+    "assets/js/transit-lib5.js",
+    "assets/js/home-daily-moonly.js",
+    "assets/js/home-now-transits.js",
+    "assets/js/anchor-retry.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-9-45adcf46aa.js"
+  },
+  {
+   "sources": [
+    "assets/js/gk-main.js",
+    "assets/js/tol-main.js",
+    "assets/js/smooth-nav.js",
+    "assets/js/nav-v3-bar.js",
+    "assets/js/gate-v1.js",
+    "assets/js/firstopen-v1.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-10-2b9f7b6ead.js"
+  },
+  {
+   "sources": [
+    "assets/js/energy-in-readings.js",
+    "assets/js/signs-home-card.js",
+    "assets/js/year2027-detail.js",
+    "assets/js/year2027-parts.js",
+    "assets/js/year2027-more.js",
+    "assets/js/vedic-doshas-core.js",
+    "assets/js/vedic-doshas-data.js",
+    "assets/js/vedic-doshas-ui.js",
+    "assets/js/vedic-pairs-inchart.js",
+    "assets/js/moon-drag-fix-v1.js",
+    "assets/js/sky-sheet-glass-v1.js",
+    "assets/js/sky-cta-v1.js",
+    "assets/js/sky-read-v1.js",
+    "assets/js/aq-style-preview.js",
+    "i18n/i18n.js",
+    "assets/js/chart-patterns-tab-v1.js",
+    "assets/js/you-day-read-v1.js",
+    "assets/js/aq-day-card.js"
+   ],
+   "defer": true,
+   "file": "assets/js/aq-bundle-11-8ea9d1d92b.js"
+  }
+ ]
+}

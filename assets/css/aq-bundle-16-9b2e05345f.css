@@ -1,0 +1,220 @@
+/* ==== assets/css/vedic-doshas.css ==== */
+.dq .dq-lead{margin:0 0 10px;opacity:.75;font-size:14px}
+.dq .dq-gh{margin:18px 0 8px;font-size:15px;font-weight:700}
+.dq .dq-it{border:1px solid rgba(120,90,60,.22);border-radius:14px;margin:8px 0;background:rgba(255,255,255,.55)}
+.dq .dq-it>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;align-items:center}
+.dq .dq-it>summary::-webkit-details-marker{display:none}
+.dq .dq-n{font-weight:700;font-size:15px}
+.dq .dq-t{grid-column:1;font-size:12.5px;opacity:.7}
+.dq .dq-s{grid-row:1/3;grid-column:2;font-size:12px;padding:3px 10px;border-radius:999px;background:#eee;white-space:nowrap}
+.dq .dq-on .dq-s{background:#f6d9d3;color:#7a2a1c}
+.dq .dq-part .dq-s{background:#f7ead0;color:#7a5a12}
+.dq .dq-off .dq-s{background:#e3efe3;color:#2d5a30}
+.dq .dq-mk .dq-s,.dq .dq-g .dq-s{background:#e8e2f3;color:#4a3a7a}
+.dq .dq-b{padding:0 14px 14px;line-height:1.85;font-size:14.5px}
+.dq .dq-b p{margin:8px 0}
+.dq .dq-y,.dq .dq-c{border-radius:10px;padding:8px 12px;margin:8px 0;background:rgba(140,100,60,.09)}
+.dq .dq-c{background:rgba(60,120,70,.09)}
+.dq .dq-y p,.dq .dq-c p{margin:4px 0}
+.dq .dq-none{opacity:.75}
+
+/* ==== assets/css/qa-articles-grid.css ==== */
+/* QA fix 1 — featured articles grid: every row fills, no half-empty last row */
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even):not(#_a):not(#_b):not(#_c){grid-column:1/-1!important;aspect-ratio:16/10!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) h3:not(#_a):not(#_b):not(#_c){font-size:16.5px!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) .fc-mini-x:not(#_a):not(#_b):not(#_c){font-size:12px!important}
+@media(min-width:700px){
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even):not(#_a):not(#_b):not(#_c){aspect-ratio:21/9!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) h3:not(#_a):not(#_b):not(#_c){font-size:21px!important}
+html body .fc-page .fc-sec-grid.fc-fit>.fc-mini:last-child:nth-child(even) .fc-mini-x:not(#_a):not(#_b):not(#_c){font-size:14px!important}
+}
+
+/* ==== assets/css/qa-chart-form.css ==== */
+/* QA fix 2 — chart form: balanced two-column cards, no stretched empty card, tighter intro gap */
+@media(min-width:700px){
+html body main section#chart#chart#chart.ntx.sec:target:not(#_a) #cform .ntx-pans{grid-template-columns:1fr 1fr!important}
+html body main section#chart#chart#chart.ntx.sec:target:not(#_a) #cform .ntx-pans>.ntx-pan:nth-child(4){grid-column:1/-1!important}
+html body main section#chart#chart#chart.ntx.sec:target:not(#_a) #cform .ntx-pans>.ntx-pan:nth-child(4) .two.ntx-set{grid-template-columns:1fr 1fr!important;gap:12px!important}
+html body section#chart.ntx .ntx-head:not(#_a){min-height:0!important}
+}
+
+/* ==== assets/css/qa-footer-dots.css ==== */
+/* QA fix 3 — home footer: wrapped link rows no longer start with a stray separator dot */
+@media(max-width:640px){
+html body nav#aq-sitemap .g{column-gap:14px!important;row-gap:8px!important}
+html body nav#aq-sitemap .g>i{display:none!important}
+}
+
+/* ==== assets/css/qa-transit-date.css ==== */
+/* QA fix 4 — transit date field reads like the Arabic heading (Arabic-Indic digits, day/month, ص/م).
+   The native input stays in place and clickable; its own value text is painted out and the
+   Arabic label sits on top. Specificity has to beat vedic-input-clarity.css (5 :not ids). */
+html body section#astro-maps .eam-dt-wrap:not(#_a){position:relative;display:block;width:100%}
+html body section#astro-maps .eam-dt-wrap>input#eam-date:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;background:transparent!important}
+html body section#astro-maps .eam-dt-wrap>input#eam-date:not(#_a)::-webkit-datetime-edit{color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body section#astro-maps .eam-dt-wrap>input#eam-date:not(#_a)::-webkit-calendar-picker-indicator{opacity:.7}
+html body section#astro-maps .eam-dt-wrap>.eam-dt-lbl:not(#_a):not(#_b){position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;pointer-events:none;font:inherit;font-size:15px;font-weight:600;color:#3E2A1E;letter-spacing:0;white-space:nowrap;overflow:hidden}
+
+/* ==== assets/css/qa-home-cards.css ==== */
+/* QA fix 5 — home: readable type scale in the karma/2027 and tool cards (desktop only).
+   Matches the winning rules in aq-bundle-css3 (.aqh-system-body h3/p, .aqh-tool-t b/small). */
+@media(min-width:900px){
+html body #home.aqh .aqh-fuse .aqh-system .aqh-system-body h3:not(#_a):not(#_b){font-size:clamp(16px,1.15vw,18px)!important;line-height:1.4!important}
+html body #home.aqh .aqh-fuse .aqh-system .aqh-system-body p:not(#_a):not(#_b){font-size:clamp(13px,.95vw,14.5px)!important;line-height:1.7!important}
+html body #home.aqh .aqh-fuse #aqh-tools .aqh-tool-t b:not(#_a):not(#_b){font-size:clamp(20px,1.6vw,26px)!important;line-height:1.25!important}
+html body #home.aqh .aqh-fuse #aqh-tools .aqh-tool-t small:not(#_a):not(#_b){font-size:clamp(12.5px,.95vw,14px)!important;line-height:1.65!important}
+}
+
+/* ==== assets/css/qa-bottom-bar.css ==== */
+/* QA fix 7 — fixed bottom nav bar: nothing sits hidden under it */
+@media(max-width:900px){
+html body main>section.sec>.wrap:not(#_a){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+html body #chart .wrap:not(#_a),html body #astro-maps .wrap:not(#_a){padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* ==== assets/css/qa-mobile-scrollbar.css ==== */
+/* QA fix 6 — mobile: the section's own scrollbar (RTL puts it on the left) painted a stray vertical
+   bar over the card column. Hide the scrollbar on the internal scroll containers at mobile only. */
+@media(max-width:900px){
+html body main section.sec{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html body main section.sec::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+}
+
+/* ==== assets/css/qa-compat-account.css ==== */
+/* QA 2026-12-05 — توافق الموبايل، سطر صياغة التقرير، بطاقة «أنت»، ومكتبة التقارير المحفوظة.
+   آخر ملف CSS في الترتيب، فقواعده تكسب التعادل في الأولوية مع ملفات الفورم السابقة. */
+
+/* 1) فورم التوافق على الموبايل: عمود واحد بدل عمودين متزنقين */
+@media (max-width:700px){
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important;row-gap:12px!important;padding:12px 12px 14px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form>#cp1,
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form>#cp2{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form fieldset.cp-person legend{margin:0 0 8px!important;font-size:15px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form .field{margin:0 0 9px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form .field>label{text-align:start!important;font-size:12.5px!important;line-height:1.5!important;margin:0 0 5px!important}
+  html body:not(#tq1):not(#tq2):not(#tq3):not(#tq4):not(#tq5):not(#tq6):not(#tq7):not(#tq8):not(#tq9):not(#tq10):not(#tq11):not(#tq12):not(#tq13):not(#tq14):not(#tq15):not(#tq16):not(#tq17):not(#tq18):not(#tq19):not(#tq20):not(#tq21):not(#tq22):not(#tq23):not(#tq24):not(#tq25):not(#tq26):not(#tq27):not(#tq28):not(#tq29):not(#tq30) section#compat #cp-form .chk{margin:0 0 10px!important}
+}
+
+/* 2) سطر «صياغة مذكّرة» في نتيجة التوافق: كان فاتح جدًا على الكريمي */
+html body #cp-out .gender-voice-note,
+html body #cp-out .gender-voice-note:not(#_a){color:#6F4E1C!important;background:rgba(200,161,90,.16)!important;border-inline-start-color:#B8903F!important;font-weight:600!important}
+
+/* 3) بطاقة «أنت» في فورم التوافق: لينك إكمال البيانات لما الحساب من غير تاريخ ميلاد */
+html body #aqg-me .aqg-me-a{display:none}
+html body #aqg-me.aqg-me-empty .aqg-me-a{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:600;color:#8A5A2B;text-decoration:underline;text-underline-offset:3px}
+
+/* 4) تقارير محفوظة داخل «أنت» → الحفظ */
+html body section#for-you .yp-svr{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--cream);text-align:right;box-shadow:0 4px 14px rgba(74,21,33,.05);flex-wrap:wrap}
+html body section#for-you .yp-svr-i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--wine);color:#fff}
+html body section#for-you .yp-svr-i svg{width:21px;height:21px}
+html body section#for-you .yp-svr-t{flex:1;min-width:0;display:grid;gap:3px}
+html body section#for-you .yp-svr-t b{color:var(--wine);font:700 1rem/1.5 'Cairo',sans-serif;overflow-wrap:anywhere}
+html body section#for-you .yp-svr-t small{color:#7a5a4c;font-size:.78rem}
+html body section#for-you .yp-svr-b{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--wine);background:var(--wine);color:#fff;font:700 .85rem 'Cairo',sans-serif;cursor:pointer}
+html body section#for-you .yp-svr-x{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#8a5a4c;font:600 .82rem 'Cairo',sans-serif;cursor:pointer}
+
+/* 5) توست الحفظ: لينك «افتح مكتبتي» قابل للضغط + وميض على لوحة المكتبة */
+html body #aq-global-toast:has(.aq-toast-link){pointer-events:auto}
+html body #aq-global-toast .aq-toast-link{display:inline-block;margin-inline-start:10px;color:#F0D9A6;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+html body .aq-library-panel.aq-lib-flash{box-shadow:0 0 0 3px rgba(200,161,90,.55),0 10px 30px rgba(74,21,33,.14)!important;transition:box-shadow .35s ease}
+
+/* 6) توست الحفظ على الموبايل: فوق الشريط السفلي الثابت (76px) وبفاصل، وفوقه في الترتيب */
+@media (max-width:1099.98px){
+  html body #aq-global-toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;z-index:1300!important;max-width:calc(100% - 24px)!important;text-align:center;line-height:1.7}
+}
+
+/* 7) سطر توضيحي تحت قائمة التقارير المحفوظة */
+html body section#for-you .yp-svr-note{margin:0 4px 8px;color:#7a5a4c;font-size:.78rem;line-height:1.8}
+
+/* 8) مكتبة التقارير على سطح المكتب (تبويب «أنت») */
+html body .yt-saved{margin:14px 0 6px}
+html body .yt-saved .yp-lab{margin:0 4px 6px;font-weight:700;color:var(--wine)}
+
+/* 9) زي وي/كيجاكو: كارت الشرح الوحيد يتمدد لعرض السطر بدل ما ياخد عمود واحد من تلاتة */
+html body #kigaku.mxp:not(#mx-unused-a):not(#mx-unused-b):not(#mx-unused-c):not(#mx-unused-d):not(#mx-unused-e):not(#mx-unused-f):not(#mx-unused-g):not(:has(#kg-result .aqm-shell)) .mxp-axes ul:has(> li:only-child),
+html body #ziwei.mxp:not(#mx-unused-a):not(#mx-unused-b):not(#mx-unused-c):not(#mx-unused-d):not(#mx-unused-e):not(#mx-unused-f):not(#mx-unused-g):not(:has(#zw-result .aqm-shell)) .mxp-axes ul:has(> li:only-child){grid-template-columns:1fr!important}
+
+/* ==== assets/css/route-alias.css ==== */
+/* مسار بديل: نفس قواعد :target لكن على كلاس .aq-route-on، عشان #library و#saved و#my-reports
+   و#account يفضلوا في العنوان والشاشة تفضل ظاهرة. مفيش قاعدة هنا بتشتغل غير لما
+   <html> ياخد data-aq-route (سكربت route-keep-v1.js)، وكل القواعد منسوخة حرفيًا من
+   قواعد :target الموجودة في ملفات الستايل المحمّلة. */
+html[data-aq-route] #account.sec:target:not(.aq-route-on),
+html[data-aq-route] #for-you.sec:target:not(.aq-route-on){display:none!important}
+html[data-aq-route] .sec.aq-route-on{display:block!important;position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(900px 600px at 80% 0%,rgba(30,58,138,.35),transparent 60%),var(--ink)!important;padding:0 0 130px;animation:sheetIn .3s ease both}
+html[data-aq-route] .sec.aq-route-on>.wrap{width:min(680px,100% - 40px);padding-top:76px}
+@media(min-width:900px) {html[data-aq-route] .sec.aq-route-on>.wrap{width:min(900px,100% - 64px)}}
+html[data-aq-route] .sec.aq-route-on::before{content:"";position:absolute;left:0;top:0;width:1px;height:1px;box-shadow:var(--stars1);animation:starDrift 420s linear infinite;pointer-events:none;z-index:0}
+html[data-aq-route] .sec.aq-route-on::after{content:"";position:absolute;left:0;top:0;width:1px;height:1px;box-shadow:var(--stars2);animation:starDrift 260s linear infinite;opacity:.8;pointer-events:none;z-index:0}
+html[data-aq-route] section.sec.aq-route-on{background:radial-gradient(900px 600px at 80% 0%,rgba(30,58,138,.35),transparent 60%),var(--ink)!important}
+html[data-aq-route] #account.sec.aq-route-on{display: flex !important;align-items: center !important;justify-content: center !important;padding: 24px 16px 90px !important;background: radial-gradient(circle at 50% 20%,rgba(30,41,74,0.5) 0%,rgba(6,9,18,0.94) 80%) !important}
+html[data-aq-route] .sec.aq-route-on{overflow-x: hidden !important;max-width: 100vw !important}
+html[data-aq-route] #account.sec.aq-route-on{align-items: flex-start !important;padding-top: clamp(104px,12vh,132px) !important}
+@media (max-width: 960px) {html[data-aq-route] #account.sec.aq-route-on{padding-top: 96px !important}}
+html[data-aq-route] section#account.acx.sec.aq-route-on{background:rgba(52,22,34,.52)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);display:flex!important;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px) 12px 96px!important;overflow-y:auto}
+@media(max-width:820px) {html[data-aq-route] section#account.acx.sec.aq-route-on{align-items:flex-start}}
+html[data-aq-route] section#account.acx.sec.aq-route-on{padding-top:clamp(112px,14vh,140px)!important}
+@media(max-width:820px) {html[data-aq-route] section#account.acx.sec.aq-route-on{padding-top:96px!important}}
+html[data-aq-route] .sec.aq-route-on{position:fixed!important;inset:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom;scroll-behavior:auto}
+html[data-aq-route] html:has(.sec.aq-route-on), html[data-aq-route] html:has(.sec.aq-route-on) body{overflow:hidden!important;overscroll-behavior:none}
+html[data-aq-route] html body.pac-auth-active section.sec#account.acct-modal.acx.aq-route-on{background:#fff!important;z-index:2400!important}
+@media(max-width:760px) {html[data-aq-route] html body.pac-auth-active section.sec.aq-route-on#account.acx>.wrap.acct-wrap{padding-top:calc(76px + env(safe-area-inset-top,0px))!important}}
+html[data-aq-route] html:root body.pac-auth-active section.sec.alt.acct-modal.acx#account.aq-route-on{background:#fff!important;z-index:2500!important}
+html[data-aq-route] html body section.sec.aq-route-on#account.acx>.wrap.acct-wrap{width:100%!important;max-width:none!important;min-height:100dvh;box-sizing:border-box;padding:72px 24px 32px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+@media(max-height:740px) {html[data-aq-route] html body section.sec.aq-route-on#account.acx>.wrap.acct-wrap{padding-top:65px!important}}
+html[data-aq-route] html[data-aqr="account"] body section#account.sec.acct-modal.acx.aq-route-on{opacity:1!important;visibility:visible!important;animation:none!important}
+html[data-aq-route] html body section.sec.aq-route-on#account.acx>.wrap.acct-wrap{padding:90px 35px 35px!important}
+@media(max-height:760px) {html[data-aq-route] html body section.sec.aq-route-on#account.acx>.wrap.acct-wrap{padding:70px 28px 24px!important}}
+html[data-aq-route] section#for-you.aq-route-on{background:#FDFBF7!important}
+@media(max-width:820px) {html[data-aq-route] section#for-you.aq-route-on{padding-bottom:90px}}
+html[data-aq-route] html:has(#for-you.yp-on.aq-route-on) footer.foot, html[data-aq-route] html:has(#for-you.yp-on.aq-route-on) .fc-foot{display:none!important}
+html[data-aq-route] html body section.sec#for-you.yp-on.aq-route-on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background-color:#F1E2C6!important;background-image:radial-gradient(520px 420px at 100% 0,rgba(181,83,47,.34),transparent 70%),radial-gradient(460px 520px at 0 42%,rgba(107,31,46,.20),transparent 72%),radial-gradient(560px 460px at 100% 100%,rgba(201,156,98,.38),transparent 70%),linear-gradient(180deg,#F7ECD6,#F1E2C6 62%,#E9D3AE)!important;background-attachment:scroll!important;background-size:auto!important;background-repeat:no-repeat!important}
+html[data-aq-route] html body section.sec#for-you.yp-on.aq-route-on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background:#F8F6F2!important;background-image:none!important}
+html[data-aq-route] html body section.sec#for-you.yp-on.aq-route-on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background:linear-gradient(180deg,#F6F0E4 0%,#F1E8D8 100%)!important;background-attachment:local!important}
+html[data-aq-route] html:has(#for-you.yp-on.aq-route-on) #aqn-bnav, html[data-aq-route] html:has(#for-you.yp-on.aq-route-on) .bnav{background:rgba(248,241,229,.62)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4)!important;backdrop-filter:blur(22px) saturate(1.4)!important;border-top:1px solid rgba(255,255,255,.7)!important;box-shadow:0 -8px 30px rgba(107,31,46,.08)!important}
+html[data-aq-route] html:has(#for-you.yp-on.aq-route-on) header.top{background:rgba(248,241,229,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.6)!important}
+html[data-aq-route] html body section.sec#for-you.yp-on.aq-route-on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background:linear-gradient(180deg,#F3EADA 0%,#EADCC4 100%)!important}
+html[data-aq-route] html body section.sec#for-you.yp-on.aq-route-on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background:linear-gradient(180deg,var(--aq-cream,#FBF8F2) 0%,#F7F2E8 100%)!important}
+html[data-aq-route] }html:has(#for-you.yp-on.aq-route-on) #aqn-bnav, html[data-aq-route] html:has(#for-you.yp-on.aq-route-on) .bnav{background:rgba(251,245,234,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5)!important;backdrop-filter:blur(16px) saturate(1.5)!important;border-top:1px solid rgba(184,150,90,.18)!important;box-shadow:0 -10px 30px -18px rgba(107,31,46,.25)!important}
+html[data-aq-route] html body section.sec.aq-route-on#account.acx>.wrap.acct-wrap{padding-top:56px!important;padding-bottom:130px!important}
+
+/* ==== assets/css/guest-review-v1.css ==== */
+/* وضع المراجعة (AQ_REVIEW_OPEN): شاشات الزائر تُفتح زي المسجّل بدل شاشة الدخول.
+   1) مكتبة القراءات داخل #account تظهر للزائر في وضع المراجعة.
+   2) عنوان «ما هو …؟» في زي وي وكيجاكو يمتد على صف الشبكة كامل بدل عمود واحد.
+   3) أهداف اللمس أصغر من 36px تتظبط على 36px بدون تغيير الشكل. */
+
+/* 1) مكتبة #account للزائر في وضع المراجعة */
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) #aq-personal-observatory-hub,
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-recovery:not([hidden])) #aq-personal-observatory-hub {
+  display: grid !important;
+}
+
+/* 2) عنوان محاور زي وي / كيجاكو يمتد على الصف كامل */
+html body #ziwei.mxp .mxp-axes > h4,
+html body #kigaku.mxp .mxp-axes > h4 {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* 3) أهداف اللمس 36px على الأقل */
+html body .aqh-join { min-height: 36px; min-width: 36px; }
+html body #aq-lang-toggle,
+html body .aq-lang-switch { min-height: 36px; min-width: 36px; }
+html body .aqh-menu .sheet-x,
+html body .aqh-menu [data-aqh-close],
+html body .aqn-sheet [data-aqn-close] { min-height: 36px; min-width: 36px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* 1ب) تباين المكتبة على خلفية الزائر الكريمية: النصوص كانت بيضاء على كريمي */
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) .aq-library-title span {
+  color: #6B2640 !important;
+}
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) .aq-library-header > span {
+  color: #7a6a5e !important;
+}
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) #aq-lib-grid p {
+  color: #55463f !important;
+}
+html.aq-review-open section#account.acx .acct-card-shell:has(#acct-guest:not([hidden])) #aq-lib-grid .aq-section-pill {
+  color: #6B2640 !important;
+}
