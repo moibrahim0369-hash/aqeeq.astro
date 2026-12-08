@@ -5,7 +5,9 @@
    الواجهة بترجع للنص القديم بهدوء. */
 (function () {
   'use strict';
-  var MAP = [['AQ_ZW', 'texts-small/zw-texts.json'], ['AQ_KG', 'texts-small/kg-texts.json'], ['AQ_SJ', 'texts-small/sj-texts.json']];
+  /* ملفات texts-small/*.json غير موجودة في المستودع ولا على الموقع، فكل طلب لها كان يفشل. النسخ المعروضة
+     في الواجهات كاملة بذاتها. عند نشر الملفات أرجِع الخريطة من تاريخ git. */
+  var MAP = [];
   var done = {};
   function one(g, path) {
     if (done[path] || window[g]) return;

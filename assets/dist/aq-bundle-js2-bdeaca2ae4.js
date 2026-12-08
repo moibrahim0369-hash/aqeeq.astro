@@ -3304,7 +3304,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const bn = (k, pos) => {
       const x = secs[k], isAsk = x.t === "سؤال اليوم", ic = isAsk ? AICs.tip : x.svg;
       const cls = "pv-card" + (pos === 0 ? " pv-hero" : pos === 1 ? " pv-feat" : (isAsk ? " pv-ask" : ""));
-      return `<article class="${cls}" data-sgrow="fc:${k}" role="button" tabindex="0"><span class="pv-ar" aria-hidden="true">\u2039</span><div class="pv-h"><span class="pv-ic" aria-hidden="true">${bdi(ic)}</span><div class="pv-ht"><div class="pv-t">${x.t}</div>${x.sub ? `<div class="pv-s">${x.sub}</div>` : ""}</div></div><div class="pv-x">${x.html}</div></article>`;
+      return `<article class="${cls}" data-sgrow="fc:${k}" role="button" tabindex="0"><span class="pv-ar" aria-hidden="true">\u2039</span><div class="pv-h"><span class="pv-ic" aria-hidden="true">${bdi(ic)}</span><div class="pv-ht"><div class="pv-t">${x.t}</div>${x.sub ? `<div class="pv-s">${x.sub}</div>` : ""}</div></div><div class="pv-x">${x.html}</div><span class="sg-lmore">اقرأ التفاصيل<i aria-hidden="true">${AICs.more.replace("<svg ", '<svg style="background:transparent !important;border-radius:0 !important;box-shadow:none !important" ').replace("<path ", '<path style="background:transparent !important" ')}</i></span></article>`;
     };
     return `<section class="sg-sec pv-list">${ordL.map((k, pos) => bn(k, pos)).join("")}</section>`;
     return `
