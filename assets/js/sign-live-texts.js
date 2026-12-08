@@ -28,21 +28,10 @@ function merge(F,j){
   return true;
 }
 var FAM=['HEAD','AREA','NMB','NMV','FMB','FMV','DAYB','DAYV','SIGNDAY','RTHB','RTHV'], busy=false, wantAgain=false;
-function load(){
-  if(typeof fetch!=='function') return;
-  if(busy){ wantAgain=true; return; } busy=true; var got=0;
-  Promise.all(FAM.map(function(F){
-    return fetch('assets/data/sky-live/'+F+'.json').then(function(r){return r.ok?r.json():null;}).then(function(j){ if(merge(F,j)) got++; }).catch(function(){});
-  })).then(function(){
-    busy=false;
-    if(got){
-      try{ document.dispatchEvent(new CustomEvent('aq:live-full')); }catch(e){}
-      try{ document.dispatchEvent(new CustomEvent('aq:sky-texts')); }catch(e){}
-      try{ if(window.__aqSignsRerender) window.__aqSignsRerender(); }catch(e){}
-    }
-    if(wantAgain){ wantAgain=false; load(); }
-  });
-}
+/* لا نطلب ملفات sky-live: العائلات الإحدى عشرة (HEAD, AREA, NMB, NMV, FMB, FMV, DAYB, DAYV, SIGNDAY, RTHB, RTHV)
+   غير موجودة في المستودع ولا على الموقع، فكل طلب لها كان يفشل. المعروض الآن هو نص الـhook أعلاه، وهو كامل بذاته.
+   عند نشر النص الكامل: استعد جسم الدالة من تاريخ git قبل هذا التغيير وأزل هذا التعليق. */
+function load(){ return; }
 load();
 /* بعد تسجيل الدخول/الخروج: astro-lock بيفضّي الكاش، فنعيد الجلب (الـhook <-> الكامل) */
 (function watch(){

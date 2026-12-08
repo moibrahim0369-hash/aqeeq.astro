@@ -16,12 +16,9 @@
     function same(a,b){if(Array.isArray(a))return Array.isArray(b)&&a.length===b.length&&a.every(function(x,i){return same(x,b[i]);});if(a&&typeof a==='object')return !!b&&typeof b==='object'&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(function(k){return k in b&&same(a[k],b[k]);});return typeof a===typeof b;}
     function put(d,s){Object.keys(d).forEach(function(k){if(d[k]&&typeof d[k]==='object')put(d[k],s[k]);else{try{d[k]=s[k];}catch(e){}}});}
     var busy=false,again=false;
-    function load(){if(typeof fetch!=='function')return;if(busy){again=true;return;}busy=true;
-      fetch('assets/data/texts-small/sign-daily.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
-        if(j&&Object.keys(T).every(function(k){return same(T[k],j[k]);})){Object.keys(T).forEach(function(k){put(T[k],j[k]);});
-          try{document.dispatchEvent(new CustomEvent('aq:texts-full',{detail:'texts-small/sign-daily.json'}));}catch(e){}
-          try{document.dispatchEvent(new CustomEvent('aq:sky-texts'));}catch(e){}}
-      }).catch(function(){}).then(function(){busy=false;if(again){again=false;load();}});}
+    /* لا نطلب texts-small/sign-daily.json: الملف غير موجود في المستودع ولا على الموقع، فكل طلب له كان يفشل.
+      النصوص المعروضة هي الجداول أعلاه، وهي كاملة بذاتها. عند نشر النص الكامل استعد جسم الدالة من تاريخ git. */
+      function load(){ return; }
     load();
     (function watch(){var sb=window.aqeeqSupabase;if(!sb||!sb.auth||!sb.auth.onAuthStateChange){if((watch.n=(watch.n||0)+1)<40)setTimeout(watch,500);return;}sb.auth.onAuthStateChange(function(){setTimeout(load,400);});})();
   })();
