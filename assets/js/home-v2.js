@@ -474,6 +474,8 @@
 
   /* =============== Reveal عند التمرير: مرة واحدة، 15%، 16px، 500ms =============== */
   (function reveal() {
+    /* ما تخفيش حاجة ظاهرة في أول شاشة: علّم اللي فوق كـis-in قبل ما نفعّل الإخفاء */
+    try{var vh=window.innerHeight+140;$$('.aqh-reveal').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<vh)e.classList.add('is-in');});}catch(e){}
     root.classList.add('aqh-js');
     var ready = function () { requestAnimationFrame(function () { root.classList.add('aqh-ready'); }); };
     if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
