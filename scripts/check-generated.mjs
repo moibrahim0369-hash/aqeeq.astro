@@ -57,4 +57,30 @@ for (const [out, blockRe] of PAIRS) {
     }
   }
 }
+
+/* حرس الختم: كل صفحة لازم تحمل ختم الإصدار الحالي في version.json، وإلا البناء متوقف.
+   ده بيمنع أي إعادة توليد (سكربتات build-*) إنها ترجّع ختم قديم لصفحة اتختمت قبل كده. */
+{
+  const rel = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).release;
+  const walk = (dir, out = []) => {
+    for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (d.isDirectory()) { if (['node_modules', '.git', '.github'].includes(d.name)) continue; walk(path.join(dir, d.name), out); }
+      else if (d.name.endsWith('.html')) out.push(path.join(dir, d.name));
+    }
+    return out;
+  };
+  const stale = [];
+  for (const p of walk(ROOT)) {
+    const s = fs.readFileSync(p, 'utf8');
+    for (const m of s.matchAll(/(?:src|href)="((?!https?:|\/\/|#|data:|mailto:|tel:)[^"?#]+\.(?:js|css|webmanifest))(\?[^"#]*)?"/g)) {
+      if ((m[2] || '') !== '?v=' + rel) stale.push(path.relative(ROOT, p) + ' → ' + m[1] + (m[2] || ' (بلا ختم)'));
+    }
+  }
+  if (stale.length) {
+    console.error('✗ ' + stale.length + ' أصل محلي بختم غير ' + rel + ' — شغّل: node scripts/stamp-release.js ' + rel);
+    stale.slice(0, 8).forEach(x => console.error('  ' + x));
+    bad++;
+  } else console.log('✓ كل الصفحات تحمل ختم الإصدار ' + rel);
+}
+
 if (bad) { console.error('\nالبناء متوقف: ' + bad + ' ملف مولّد لا يطابق مصدره.'); process.exit(1); }

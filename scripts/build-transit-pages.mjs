@@ -9,6 +9,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DATA = path.join(ROOT, 'assets/data/transits');
 const OUT = path.join(ROOT, 'transits');
+const STAMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).release;
 
 const SIGNS = [
   ['aries', 'الحمل'], ['taurus', 'الثور'], ['gemini', 'الجوزاء'], ['cancer', 'السرطان'],
@@ -94,7 +95,7 @@ function page(t, all) {
 <meta property="og:type" content="article"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="عقيق أسترو">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../../assets/css/seo-pages.css?v=202612061500">
+<link rel="stylesheet" href="../../assets/css/seo-pages.css?v=${STAMP}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head><body>
 <header class="t"><a href="../../"><img src="../../assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="../../#signs">افتح التطبيق</a></header>

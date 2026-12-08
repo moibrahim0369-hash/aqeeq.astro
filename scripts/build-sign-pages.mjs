@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'assets/js/inline/page-06.js');
-const STAMP = '202612071130';
+const STAMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).release;
 const LASTMOD = '2026-12-07';
 const SLUGS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
 const PLANET_ORDER = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
@@ -94,7 +94,7 @@ function page(r) {
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="stylesheet" href="${base}assets/css/seo-pages.css?v=${STAMP}">
 <link rel="stylesheet" href="${base}assets/css/sign-pages-v1.css?v=${STAMP}">
-<link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=202612071100">
+<link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=${STAMP}">
 <script type="application/ld+json">${ld}</script>
 </head><body>
 <header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="${base}#sign-traits">افتح التطبيق</a></header>
@@ -123,11 +123,11 @@ function page(r) {
 <nav class="o">${NAV_LINKS}</nav>
 </main>
 <footer>© 2026 عقيق. جميع الحقوق محفوظة</footer>
-<script src="${base}assets/js/astro-lock-v1.js?v=202612062355"></script>
+<script src="${base}assets/js/astro-lock-v1.js?v=${STAMP}"></script>
 <script defer src="${base}assets/js/sign-pages-v1.js?v=${STAMP}"></script>
 <script defer src="${base}astronomy.min.js"></script>
-<script defer src="${base}assets/js/sky-now-v1.js?v=202612071100"></script>
-<script defer src="${base}assets/js/now-pulse-v1.js?v=202612071100"></script>
+<script defer src="${base}assets/js/sky-now-v1.js?v=${STAMP}"></script>
+<script defer src="${base}assets/js/now-pulse-v1.js?v=${STAMP}"></script>
 </body></html>`;
 }
 
@@ -160,7 +160,7 @@ function hub() {
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="stylesheet" href="${base}assets/css/seo-pages.css?v=${STAMP}">
 <link rel="stylesheet" href="${base}assets/css/sign-pages-v1.css?v=${STAMP}">
-<link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=202612071100">
+<link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=${STAMP}">
 <script type="application/ld+json">${ld}</script>
 </head><body>
 <header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="${base}#sign-traits">افتح التطبيق</a></header>

@@ -98,7 +98,7 @@ else {
 fs.writeFileSync(hubPath, hub);
 
 /* ---------- 3) كسر الكاش لسكربت الربط في كل صفحة بتحمّله ---------- */
-const VER = '202612070830';
+const VER = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).release;
 let stamped = 0;
 function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
