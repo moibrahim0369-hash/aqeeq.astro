@@ -16,7 +16,7 @@
     return '';
   }
   document.addEventListener('click', function (e) {
-    var c = e.target.closest && e.target.closest('#dfx .dfx-card'); if (!c) return;
+    var c = e.target.closest && e.target.closest('.dfx-card'); if (!c) return;
     img = cardImg(c); isSign = c.classList.contains('dfx-daily') && !c.classList.contains('dfx-an');
   }, true);
   function fix() {
