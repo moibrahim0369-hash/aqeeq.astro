@@ -31,7 +31,36 @@ var FAM=['HEAD','AREA','NMB','NMV','FMB','FMV','DAYB','DAYV','SIGNDAY','RTHB','R
 /* لا نطلب ملفات sky-live: العائلات الإحدى عشرة (HEAD, AREA, NMB, NMV, FMB, FMV, DAYB, DAYV, SIGNDAY, RTHB, RTHV)
    غير موجودة في المستودع ولا على الموقع، فكل طلب لها كان يفشل. المعروض الآن هو نص الـhook أعلاه، وهو كامل بذاته.
    عند نشر النص الكامل: استعد جسم الدالة من تاريخ git قبل هذا التغيير وأزل هذا التعليق. */
-function load(){ return; }
+function load(tryNo){
+  if(typeof fetch!=='function') return;
+  if(busy){ wantAgain=true; return; } busy=true; var got=0;
+  Promise.all(FAM.map(function(F){
+    return fetch('assets/data/sky-live/'+F+'.json').then(function(r){return r.ok?r.json():null;}).then(function(j){ if(merge(F,j)) got++; }).catch(function(){});
+  })).then(function(){
+    busy=false;
+    if(got){
+      try{ document.dispatchEvent(new CustomEvent('aq:live-full')); }catch(e){}
+      try{ document.dispatchEvent(new CustomEvent('aq:sky-texts')); }catch(e){}
+      try{ if(window.__aqSignsRerender) window.__aqSignsRerender(); }catch(e){}
+    }
+    if(!got && !tryNo){ setTimeout(function(){ load(1); },500); return; }
+    if(!got) showFail();
+    if(wantAgain){ wantAgain=false; load(); }
+  });
+}
+/* لو النص الكامل ماوصلش: سطر واضح مكان النص بدل هوك صامت */
+function showFail(){
+  try{
+    var host=document.getElementById('swc-mine')||document.getElementById('dfx');
+    if(!host||host.querySelector('.aq-full-fail')) return;
+    var d=document.createElement('p'); d.className='aq-full-fail'; d.setAttribute('role','status');
+    d.style.cssText='margin:10px 0 0;font-size:.85rem;line-height:1.7;color:#8a2b3f;cursor:pointer';
+    d.textContent='النص الكامل مش متاح دلوقتي — إعادة المحاولة';
+    d.addEventListener('click',function(){ d.remove(); load(0); });
+    var box=host.querySelector('.swm-day')||host;
+    box.parentNode.insertBefore(d, box.nextSibling);
+  }catch(e){}
+}
 load();
 /* بعد تسجيل الدخول/الخروج: astro-lock بيفضّي الكاش، فنعيد الجلب (الـhook <-> الكامل) */
 (function watch(){

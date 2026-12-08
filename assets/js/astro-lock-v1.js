@@ -145,6 +145,8 @@
 
   /* تجميع الطلبات: الصفحة بتطلب عشرات المسارات في نفس اللحظة، فكان كل مسار بيطلع طلب لوحده.
      بنجمع اللي بيوصل في نفس الـ60ms في طلب واحد (بحد أقصى 8 مسارات للطلب) — نفس الراوت، نفس الشكل. */
+  /* السطحان اللي محمد فتحهم لكل زائر: النص الكامل من السيرفر (open_all مفتوح بقراره) */
+  var FREE_FULL = /^(sky-live|sky-readings)\//;
   var BATCH_MAX = 8, BATCH_WAIT = 60;
   var bq = [], bt = null;
   window.__aqLockStats = { paths: 0, reqs: 0 };
@@ -152,7 +154,7 @@
   function batchPost(path, auth, birth) {
     window.__aqLockStats.paths++;
     return new Promise(function (resolve) {
-      bq.push({ path: path, auth: auth || null, birth: birth || null, resolve: resolve });
+      bq.push({ path: path, auth: auth || null, birth: birth || null, rev: FREE_FULL.test(path) ? 1 : 0, resolve: resolve });
       if (!bt) bt = setTimeout(flushBatch, BATCH_WAIT);
     });
   }
@@ -161,7 +163,7 @@
     bt = null;
     var all = bq.splice(0), groups = {};
     all.forEach(function (it) {
-      var k = (it.auth ? 'u' : 'g') + '|' + (it.birth || '');
+      var k = (it.auth ? 'u' : 'g') + '|' + (it.birth || '') + '|' + it.rev;
       (groups[k] = groups[k] || []).push(it);
     });
     Object.keys(groups).forEach(function (k) {
@@ -176,6 +178,7 @@
     if (first.auth) h.Authorization = 'Bearer ' + first.auth;
     var body = { paths: paths };
     if (first.birth) body.birth = first.birth;
+    if (first.rev) body.review = true;
     if (REVIEW_OPEN || (window.AqSession && window.AqSession.isAdmin)) body.review = true;
     document.addEventListener('aq:admin', function () { body.review = true; });
     window.__aqLockStats.reqs++;
