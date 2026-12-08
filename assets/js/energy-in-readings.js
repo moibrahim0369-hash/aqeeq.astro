@@ -18,9 +18,18 @@
   function card(it) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'dfx-card';
     b.style.setProperty('--img', grad(it.category));
+    b.setAttribute('data-eid', it.id);
     b.innerHTML = '<span class="dfx-top"><b>علوم الطاقة</b></span><span class="dfx-mid"><strong>' + esc(it.title) + '</strong><span class="dfx-lead">' + esc(it.hook || '') + '</span></span><span class="dfx-more">عرض المزيد<i aria-hidden="true">←</i></span>';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (window.AqEnergy) window.AqEnergy.open(it.id); }, true);
     return b;
+  }
+  function delegated() {
+    if (window.__enRowClick) return; window.__enRowClick = true;
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('[data-eid]'); if (!c) return;
+      e.preventDefault(); e.stopPropagation();
+      if (window.AqEnergy) window.AqEnergy.open(c.getAttribute('data-eid'));
+    }, true);
   }
   function ensure(items) {
     var trk = document.querySelector('#dfx-tr .dfx-track'); if (!trk) return;
@@ -37,6 +46,7 @@
   function build(items) {
     var trk = document.querySelector('#dfx-tr .dfx-track'); if (!trk) return;
     style();
+    delegated();
     if (!document.getElementById('en-merged')) { var mark = document.createElement('span'); mark.id = 'en-merged'; mark.hidden = true; document.body.appendChild(mark); }
     ensure(items);
     if (window.MutationObserver) {

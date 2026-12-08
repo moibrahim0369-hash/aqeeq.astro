@@ -30,10 +30,11 @@ function openAll(){var F='الكل',N=30;
  draw();
  o.addEventListener('click',function(e){var c=e.target.closest('.esx-chip');if(c){F=c.dataset.c;N=30;[].forEach.call(o.querySelectorAll('.esx-chip'),function(b){b.classList.toggle('on',b===c)});draw();o.scrollTop=0;return}
   if(e.target.closest('.esx-moreb')){N+=30;draw();return}var k=e.target.closest('.esx-card');if(k)openArt(k.dataset.id)})}
-function openArt(id){var a=ITEMS.filter(function(i){return i.id===id})[0];if(!a)return;
+function openArt(id){if(!ITEMS.length){fetch(IDX).then(function(r){return r.json()}).then(function(d){ITEMS=d.items||[];openArt(id)}).catch(function(){});return}
+ var a=ITEMS.filter(function(i){return i.id===id})[0];if(!a)return;
  var o=mk('<div class="esx-bar"><button type="button" class="esx-x" data-x aria-label="رجوع">'+X+'</button><h2>أسرار علوم الطاقة</h2></div><div class="esx-art"><span class="esx-cat">'+esc(a.category)+'</span><h1>'+esc(a.title)+'</h1><div class="esx-rt">'+rt(a.readingTime||2)+'</div><div class="esx-body">...</div></div>');
  fetch(a.bodyUrl).then(function(r){return r.json()}).then(function(d){o.querySelector('.esx-body').innerHTML=(d.body||[]).map(function(b){return b.t==='h2'?'<h2>'+esc(b.x)+'</h2>':'<p>'+esc(b.x)+'</p>'}).join('')}).catch(function(){o.querySelector('.esx-body').textContent='تعذر التحميل، حاول مرة أخرى.'})}
-function init(){var sec=document.getElementById('energy-secrets');if(!sec||sec.dataset.ready)return;sec.dataset.ready='1';
+function init(){var sec=document.getElementById('energy-secrets');if(!sec){if(!ITEMS.length)fetch(IDX).then(function(r){return r.json()}).then(function(d){ITEMS=d.items||[]}).catch(function(){});return}if(sec.dataset.ready)return;sec.dataset.ready='1';
  fetch(IDX).then(function(r){return r.json()}).then(function(d){ITEMS=d.items||[];var seen={};ITEMS.forEach(function(i){if(!seen[i.category]){seen[i.category]=1;CATS.push(i.category)}});build(sec)}).catch(function(){sec.hidden=true})}
 window.AqEnergy={open:openArt,all:openAll};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

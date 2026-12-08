@@ -1095,7 +1095,7 @@
         var an = e.target.closest('.dfx-an'); if (an) return open(0, angleCard(an.dataset.asp));
         var pl = e.target.closest('.dfx-pl'); if (pl) return open(0, planetCard(pl.dataset.pl));
         var dd = e.target.closest('.dfx-daily'); if (dd) { dtab = 1; return open(0, dailyCard(dsign)); }
-        var b = e.target.closest('.dfx-card'); if (b) return open(+b.dataset.i);
+        var b = e.target.closest('.dfx-card'); if (b) { if (b.dataset.i == null || b.dataset.i === '') return; return open(+b.dataset.i); }
         var c = e.target.closest('.dfx-chip'); if (c && !c.disabled) return window.AqDay.set(+c.dataset.ms);
         if (e.target.closest('.dfx-calbtn')) openCal();
       }
