@@ -33,5 +33,5 @@ html body #signs .sg-bar .sg-bar-id{grid-column:1 !important;grid-row:1 !importa
 html body #signs .sg-bar .sg-chg{grid-column:1 !important;grid-row:2 !important;justify-self:center !important}
 }
 html body #signs .sg-bar .sg-chg{background:#FFFCF6!important}
-html body #signs .sg-bar .sg-chg-ar{display:inline-block;margin-inline-start:6px;font-size:.9em;opacity:.85}
+html body #signs .sg-bar .sg-chg .sg-chg-ar{display:inline-block!important;width:6px!important;height:6px!important;min-width:6px!important;margin-inline-start:7px!important;border:0!important;border-bottom:1.7px solid #5A182A!important;border-left:1.7px solid #5A182A!important;transform:rotate(45deg);vertical-align:middle;opacity:.95}
 }
