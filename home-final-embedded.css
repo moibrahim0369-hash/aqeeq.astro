@@ -546,3 +546,10 @@ html[data-aqr="home"] body #home.aqh .aqh-hero .aqh-hero-band.hs-band .aqh-eyebr
 }
 /* scroll fix: the first-run overlay is hidden on the home page, so its scroll lock must not apply there */
 html[data-aqr="home"].aq-fr-open:not(#_a),html[data-aqr="home"].aq-fr-open:not(#_a) body{overflow:visible!important;overflow-y:auto!important}
+
+/* كارت توقع اليوم: النص الكامل بقى أطول بعد فتح sky-live، فالكارت بيتقصّر لسطرين بعلامة حذف
+   والشيت (openDayPanel) بيعرض c.paras كاملة زي ما هو. */
+html body .swm-day > p:not(.swm-day-lead){
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+  overflow:hidden!important;
+}
