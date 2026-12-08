@@ -6,11 +6,15 @@
   function run() {
     if (done) return;
     var e = document.getElementById('aqh-energy'), strip = document.getElementById('aqhc');
-    if (!e || !strip) return;
+    if (!e) return;
+    /* شريط #aqhc اتشال من الرئيسية: البلوك القديم بيتبني في نفس مكانه بدون الاعتماد عليه،
+       لأن home-signs-banner.js بيحتاج #sp-old-sky كنقطة إرساء، وبوابة data-hsb-ready بتفتح عليه. */
+    var anchor = strip || document.getElementById('aqh-band') || document.querySelector('#home .aqh-band-arts');
+    if (!anchor || !anchor.parentNode) return;
     done = true;
     var host = document.createElement('div');
     host.id = 'sp-old-sky'; host.className = 'aqh-wrap aqh-skyb';
-    strip.parentNode.insertBefore(host, strip);
+    anchor.parentNode.insertBefore(host, anchor);
     host.appendChild(e);
     var link = document.querySelector('#aqh-skyb .aqh-sky-link') || document.querySelector('#home .aqh-sky-link');
     if (link) { link.setAttribute('data-sp-moved', '1'); host.appendChild(link); }
