@@ -16,7 +16,7 @@ const page = (slug, name, i) => `<!DOCTYPE html><html dir="rtl" lang="ar"><head>
 <title>نبض اليوم: برج ${name} | عقيق أسترو</title>
 <meta name="description" content="نبض اليوم لبرج ${name}: قراءة اليوم كاملة في صفحتها.">
 <link rel="canonical" href="https://aqeeqastro.com/signs/${slug}/today/">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="../../../assets/css/seo-pages.css">
 <link rel="stylesheet" href="../../../assets/css/now-pulse-v1.css">
