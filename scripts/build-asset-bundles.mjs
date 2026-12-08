@@ -18,6 +18,7 @@ const TOKEN_RE = /<link\b[^>]*>|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>
 
 /* ملفات لازم تفضل لوحدها: سكربتات الصفحة بتتعرف عليها بالاسم (home-final-embedded) */
 const KEEP_ALONE = new Set(['home-final-embedded.css']);
+const JS_KEEP_ALONE = new Set(['assets/js/pulse-core.js', 'assets/js/astro-engine.js']);
 function isStylesheet(t) {
   if (!/^<link/i.test(t) || !/rel=["']stylesheet["']/i.test(t) || /media=/i.test(t) || /integrity=/i.test(t)) return false;
   const href = /href=["']([^"']+)["']/i.exec(t);
@@ -101,12 +102,12 @@ if (manifest) {
       continue;
     }
     const info = scriptInfo(t.text);
-    if (info && info.kind !== 'module' && !startsStrict(cleanSrc(info.src))) {
+    if (info && info.kind !== 'module' && !startsStrict(cleanSrc(info.src)) && !JS_KEEP_ALONE.has(cleanSrc(info.src))) {
       const kind = info.kind;
       const run = [];
       while (i < tokens.length) {
         const inf = scriptInfo(tokens[i].text);
-        if (!inf || inf.kind !== kind || startsStrict(cleanSrc(inf.src))) break;
+        if (!inf || inf.kind !== kind || startsStrict(cleanSrc(inf.src)) || JS_KEEP_ALONE.has(cleanSrc(inf.src))) break;
         run.push(tokens[i]); i++;
       }
       if (run.length > 1) jsGroups.push({ sources: run.map((r) => cleanSrc(scriptInfo(r.text).src)), defer: kind === 'defer', run });

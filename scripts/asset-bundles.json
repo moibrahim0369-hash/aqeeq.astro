@@ -290,12 +290,10 @@
     "name_engine.js",
     "pinnacles_challenges.js",
     "name_readings.js",
-    "assets/js/locked-texts.js",
-    "assets/js/pulse-core.js",
-    "assets/dist/aq-bundle-js2-bdeaca2ae4.js"
+    "assets/js/locked-texts.js"
    ],
    "defer": true,
-   "file": "assets/js/aq-bundle-6-995afc90e2.js"
+   "file": "assets/js/aq-bundle-6-ff60eb33a9.js"
   },
   {
    "sources": [
