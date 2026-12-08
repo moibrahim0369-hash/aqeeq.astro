@@ -250,7 +250,8 @@
       var key = Object.keys(LABEL).filter(function (k) { return LABEL[k] === nm; })[0];
       if (key && S.planetTpl[key]) r.insertAdjacentHTML('beforeend', S.planetTpl[key]);
     });
-    if (ph) ph.querySelectorAll('.nd-row').forEach(function (r, i) { if (S.houseTpl[i + 1]) r.insertAdjacentHTML('beforeend', S.houseTpl[i + 1]); });
+    function houseNoOf(r){var el=r.querySelector('.nd-hnum')||r.querySelector('b')||r.querySelector('.nd-rg');var t=el?(el.textContent||''):'';t=t.replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var m=t.match(/\d{1,2}/);var n=m?parseInt(m[0],10):0;return (n>=1&&n<=12)?n:0;}
+    if (ph) { var hrows = ph.querySelectorAll('.nd-row'); hrows.forEach(function (r, i) { var n = houseNoOf(r); if (!n && hrows.length === 12) n = i + 1; if (!n || !S.houseTpl[n]) return; r.insertAdjacentHTML('beforeend', S.houseTpl[n]); }); }
     if (pa) pa.innerHTML = S.aspects || '<p class="nd-warn">لا جوانب رئيسية ضمن الحدود المعتادة.</p>';
     if (pp && S.points) pp.insertAdjacentHTML('beforeend', '<h4 class="il-gt il-pointhead">العقد القمرية والنقاط الحساسة</h4>' + S.points);
     if (pp && S.note) pp.insertAdjacentHTML('beforeend', '<div class="il-wrap">' + S.note + '</div>');
