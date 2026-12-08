@@ -432,10 +432,10 @@ if (want()) boot(); else {
     var mid = items.querySelector('a.n3-mid');
     var nx = mid ? (mid.offsetLeft + mid.offsetWidth / 2) : (W / 2);
     nav.style.setProperty('--nx', nx + 'px');
-    var R = 26, NW = 43, ND = 28;
+    var R = 26, NW = 34, ND = 42;
     /* التجويف كان 86px حوالين زر 42px، فكان محتوى الصفحة بيبان في الفراغ فوق الشريط.
        بقى ملاصق للزر. ?navfix=0 يرجّع التجويف القديم. */
-    if (!/[?&]navfix=0/.test(location.search)) { NW = 23; ND = 25; }
+    if (!/[?&]navfix=0/.test(location.search)) { NW = 34; ND = 42; }
     var d = 'M ' + R + ' 0 L ' + (nx - NW) + ' 0 C ' + (nx - 32) + ' 0 ' + (nx - 27) + ' ' + ND + ' ' + nx + ' ' + ND +
       ' C ' + (nx + 27) + ' ' + ND + ' ' + (nx + 32) + ' 0 ' + (nx + NW) + ' 0 L ' + (W - R) + ' 0 Q ' + W + ' 0 ' + W + ' ' + R +
       ' L ' + W + ' ' + H + ' L 0 ' + H + ' L 0 ' + R + ' Q 0 0 ' + R + ' 0 Z';
