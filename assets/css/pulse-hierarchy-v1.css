@@ -39,5 +39,7 @@ html body #signs .sg-bar .sg-chg .sg-chg-ar{display:inline-block!important;width
 @layer pv-fix {
   .pv-card .pv-x{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important}
   .pv-card .sg-lmore{margin-top:10px!important}
+  .pv-card .sg-lmore{font-weight:800!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important}
+  .pv-card .sg-lmore i{opacity:1!important}
   .pv-hero .sg-lmore,.pv-hero .sg-lmore i,.pv-hero .sg-lmore svg{color:#FFFCF6!important;background:rgba(255,252,246,.16)!important;border-color:rgba(255,252,246,.5)!important;fill:currentColor!important}
 }

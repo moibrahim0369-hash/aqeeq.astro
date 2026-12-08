@@ -3301,7 +3301,16 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     secs.push({ svg: ZI.sparkorb, t: "سؤال اليوم", sub: "للتأمل بهدوء", html: qBox(q) });
     curList = { fc: secs };
     const ordL = secs.map((_, k) => k);
-const pvLead = x => { const t = String(x.html || "").replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim(); const cut = t.length > 72 ? t.slice(0, 72).replace(/\s+\S*$/, "") + "\u2026" : t; return "<p>" + cut + "</p>"; };
+const pvLead = x => {
+      const t = String(x.html || "").replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim();
+      if (t.length <= 72) return "<p>" + t + "</p>";
+      const win = t.slice(0, 118);
+      const sent = ["\. ", "\u061F ", "! ", "\u2026 "], clause = ["\u060C ", "\u061B ", ": "];
+      let cut = "";
+      for (const set of [sent, clause]) { for (const m of set) { const i = win.lastIndexOf(m); if (i > 34 && i + 1 > cut.length) cut = win.slice(0, i + 1).trim(); } if (cut) break; }
+      if (!cut) cut = t.slice(0, 72).replace(/\s+\S*$/, "");
+      return "<p>" + cut + "\u2026</p>";
+    };
         const bn = (k, pos) => {
       const x = secs[k], isAsk = x.t === "سؤال اليوم", ic = isAsk ? AICs.tip : x.svg;
       const cls = "pv-card" + (pos === 0 ? " pv-hero" : pos === 1 ? " pv-feat" : (isAsk ? " pv-ask" : ""));
