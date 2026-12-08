@@ -96,6 +96,7 @@ for (const [out, blockRe] of PAIRS) {
     console.error('✗ ' + carriers[0] + ' ما زال يحمل نسخته من pulseSections بدل استدعاء window.AqPulseCore.');
     bad++;
   } else console.log('✓ ' + carriers[0] + ' يستدعي pulse-core بدل نسخته من الأقسام');
+  if (!/<script defer src="assets\/js\/pulse-core\.js\?v=\d+"><\/script>/.test(html)) { console.error('✗ وسم pulse-core.js في index.html ناقص أو غير مغلق'); bad++; }
   if (html.indexOf('pulse-core.js') < 0) { console.error('✗ index.html لا يحمّل assets/js/pulse-core.js'); bad++; }
   else if (html.indexOf('pulse-core.js') > html.indexOf('aq-bundle-js2-bdeaca2ae4.js')) { console.error('✗ pulse-core.js يجب أن يُحمّل قبل حزمة النبض في index.html'); bad++; }
 }
