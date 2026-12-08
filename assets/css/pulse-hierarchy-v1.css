@@ -32,5 +32,6 @@ html body #signs .sg-bar{grid-template-columns:1fr !important;grid-template-rows
 html body #signs .sg-bar .sg-bar-id{grid-column:1 !important;grid-row:1 !important}
 html body #signs .sg-bar .sg-chg{grid-column:1 !important;grid-row:2 !important;justify-self:center !important}
 }
+html body #signs .sg-bar .sg-chg{background:#FFFCF6!important}
 html body #signs .sg-bar .sg-chg-ar{display:inline-block;margin-inline-start:6px;font-size:.9em;opacity:.85}
 }
