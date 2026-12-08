@@ -2558,12 +2558,12 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   /* ---- ستارة الأبراج والتنقل ---- */
   let signCur = -1, signsMode = "forecast", curList = {};
   const cur = document.createElement("div"); cur.className = "sg-cur"; cur.id = "sg-cur"; cur.setAttribute("data-open", "true");
-  cur.innerHTML = '<div class="sg-tabs sg-tabs-main" role="tablist" aria-label="أقسام البرج"><button type="button" role="tab" data-sgtab="forecast" aria-selected="true"><span class="sg-ti" aria-hidden="true">' + ZI.crescent + '</span>توقعات وطاقة البرج</button><button type="button" role="tab" data-sgtab="traits" aria-selected="false"><span class="sg-ti" aria-hidden="true">' + ZI.gem + '</span>شخصية وصفات البرج</button></div><div class="sg-bar" hidden><span class="sg-bar-id"></span><button type="button" class="sg-chg" data-sgchg aria-expanded="false">تغيير البرج</button></div><div class="sg-pk"><div class="sg-pk-in"></div></div>';
+  cur.innerHTML = '<div class="sg-tabs sg-tabs-main" role="tablist" aria-label="أقسام البرج"><button type="button" role="tab" data-sgtab="forecast" aria-selected="true"><span class="sg-ti" aria-hidden="true">' + ZI.crescent + '</span>توقعات وطاقة البرج</button><button type="button" role="tab" data-sgtab="traits" aria-selected="false"><span class="sg-ti" aria-hidden="true">' + ZI.gem + '</span>شخصية وصفات البرج</button></div><div class="sg-bar" hidden><span class="sg-bar-id"></span><button type="button" class="sg-chg" data-sgchg aria-expanded="false">تغيير البرج<span class="sg-chg-ar" aria-hidden="true"></span></button></div><div class="sg-pk"><div class="sg-pk-in"></div></div>';
   picker.parentNode.insertBefore(cur, picker); cur.querySelector(".sg-pk-in").appendChild(picker);
   const sgBar = cur.querySelector(".sg-bar"); cur.insertBefore(sgBar, cur.firstChild);
   function setCurtain(open) {
     cur.setAttribute("data-open", open ? "true" : "false");
-    const c = cur.querySelector("[data-sgchg]"); c.setAttribute("aria-expanded", open ? "true" : "false"); c.textContent = open ? "إخفاء الأبراج" : "تغيير البرج";
+    const c = cur.querySelector("[data-sgchg]"); c.setAttribute("aria-expanded", open ? "true" : "false"); c.innerHTML = (open ? "إخفاء الأبراج" : "تغيير البرج") + '<span class="sg-chg-ar" aria-hidden="true"></span>';
   }
   function alignTabs() { return; /* try { const t = panel.querySelector(".sg-tabs-main"), r = t.getBoundingClientRect(), bb = sgBar.getBoundingClientRect(); const d = r.top - (bb.bottom + 10); if (d < 0) { if (signsSec.scrollHeight > signsSec.clientHeight + 2) signsSec.scrollTop += d; else window.scrollBy(0, d); } } catch (e) {} */ }
   function toTop() { try { signsSec.scrollTo && signsSec.scrollTo(0, 0); window.scrollTo(0, 0); } catch (e) {} }
@@ -2619,12 +2619,14 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const sd = (AL && AL.SIGNDAY && AL.SIGNDAY[i]) || "";
     secs.push({ svg: ZI.gem, t: `طاقة برجك ${s.n}`, sub: `${s.d}`, html: `<div class="sg-flow">${sd ? P(sd) : `<p>استخدم ${s.strength} في أول موقف يحتاجك اليوم، واختر شيئًا واحدًا وأنهِه بهدوء.</p><p>وانتبه إلى ${s.shadow}، وخذ نفسًا قبل أن ترد.</p><p>ونصيحة يومك: ${s.growth}.</p>`}</div>` });
     secs.push({ svg: ZI.sparkorb, t: "سؤال اليوم", sub: "للتأمل بهدوء", html: qBox(q) });
-    secs.forEach((x, n) => { if (n) x.sub = `قسم ${nAr(n + 1)} من ${nAr(secs.length)}` + (x.sub ? " · " + x.sub : ""); });
     curList = { fc: secs };
-    const ord = [5, 0, 1, 2, 3, 4, 6].filter(k => k < secs.length), qi = secs.length - 1;
-    const ordL = ord.length === secs.length ? ord : secs.map((_, k) => k);
-    const bn = k => { const x = secs[k], ic = (x.t === "سؤال اليوم") ? AICs.tip : x.svg; return `<article class="sg-bn" data-sgrow="fc:${k}" role="button" tabindex="0"><div class="sg-bn-h">${bdi(ic)}<div><h5>${x.t}</h5>${x.sub ? `<small>${x.sub}</small>` : ""}</div></div><div class="sg-bn-x">${x.html}</div><span class="sg-lmore">اقرأ التفاصيل<i aria-hidden="true">${AICs.more.replace("<svg ", '<svg style="background:transparent !important;border-radius:0 !important;box-shadow:none !important" ').replace("<path ", '<path style="background:transparent !important" ')}</i></span></article>`; };
-    return `<section class="sg-sec sg-bns">${ordL.map(bn).join("")}</section>`;
+    const ordL = secs.map((_, k) => k);
+    const bn = (k, pos) => {
+      const x = secs[k], isAsk = x.t === "سؤال اليوم", ic = isAsk ? AICs.tip : x.svg;
+      const cls = "pv-card" + (pos === 0 ? " pv-hero" : pos === 1 ? " pv-feat" : (isAsk ? " pv-ask" : ""));
+      return `<article class="${cls}" data-sgrow="fc:${k}" role="button" tabindex="0"><span class="pv-ar" aria-hidden="true">\u2039</span><div class="pv-h"><span class="pv-ic" aria-hidden="true">${bdi(ic)}</span><div class="pv-ht"><div class="pv-t">${x.t}</div>${x.sub ? `<div class="pv-s">${x.sub}</div>` : ""}</div></div><div class="pv-x">${x.html}</div></article>`;
+    };
+    return `<section class="sg-sec pv-list">${ordL.map((k, pos) => bn(k, pos)).join("")}</section>`;
     return `
       <section class="sg-sec">
       <article class="sg-card sg-fc" data-sgrow="fc:0" role="button" tabindex="0"><div class="sg-fc-h">${bdi(ZI.sparkorb)}<div><h5>توقع يومك</h5><span class="sg-live"><i class="sg-dot" aria-hidden="true"></i>مباشر · طاقة اليوم</span></div></div>
@@ -2687,7 +2689,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     signCur = i; try { localStorage.setItem("aq-sky-sign", i); } catch (e) {}
     pbtns.forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
     sgBar.hidden = false; signsSec.classList.add("sg-picked");
-    sgBar.querySelector(".sg-bar-id").innerHTML = `${bdg(SIGNS[i].g)}<span class="sg-bar-t"><span class="sg-bar-l1"><b>${SIGNS[i].n}</b><small>${SIGNS[i].d}</small></span><span class="sg-bar-l2"><i>${ELEMENTS[SIGNS[i].el].adj}</i><i>الحاكم: ${PLANETS[SIGNS[i].ruler].n}</i></span></span>`;
+    sgBar.querySelector(".sg-bar-id").innerHTML = `${bdg(SIGNS[i].g)}<span class="sg-bar-t"><span class="sg-bar-l1"><b>برج ${SIGNS[i].n}</b><small>${SIGNS[i].d}</small></span><span class="sg-bar-l2"><i>${ELEMENTS[SIGNS[i].el].adj}</i><i>الحاكم: ${PLANETS[SIGNS[i].ruler].n}</i></span></span>`;
     setCurtain(false); if (lazy) signsDirty = true; else renderSign();
   }
   SIGNS.forEach((s, i) => {

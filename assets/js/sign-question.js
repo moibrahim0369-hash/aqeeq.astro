@@ -1,7 +1,7 @@
 /* أسئلة اليوم الاثنا عشر.
    sign-daily.js يقرأ window.AqSky.HQ؛ هذه الصفحات لا تحمّل سكربت الصفحة الرئيسية.
    مقتطع من assets/js/inline/page-06.js كما هو. لا يُحرَّر يدويًا.
-   source-sha256: c911e0332ee3f53cd292193d6839000f0624aee59a88bd2c2331cfc6a3b72438
+   source-sha256: b49294ceb0fb4bee3248ddfc35290316bae8650bb3a14edeb79eee1a12ba662f
    يُعاد توليده بـ node scripts/build-astro-engine.mjs */
 (function () {
 const HQ = [
