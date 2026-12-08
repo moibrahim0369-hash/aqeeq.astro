@@ -30,7 +30,7 @@ html[data-aqr="home"] body #home.aqh .aqh-hero{padding:0!important}
 /* band: flat page-cream base, photo dissolves into it, soft short fade */
 html[data-aqr="home"] body #home.aqh .aqh-hero .aqh-hero-band.hs-band{
   position:relative!important;height:158px!important;min-height:0!important;
-  background:#f7f3ec!important;overflow:visible!important;
+  background-color:#f7f3ec!important;background-image:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAEAAPAAD//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgSEhUSFRgYGBgYGB0bHR4eHh0dHR0eHh4gICAmJiYgICAeHiAgJCQmJikqKScnJicqKi0tLTY2MzM/P0FNTV3/xABhAAADAQEBAAAAAAAAAAAAAAACBQcDBgQBAQEBAQAAAAAAAAAAAAAAAAMEAQIQAAICAQIHAQAAAAAAAAAAAAEAAgMxITJBcVEEMxESgREBAQAAAAAAAAAAAAAAAAAAAAH/wAARCAAIADADASIAAhEAAxEA/9oADAMBAAIRAxEAPwADA2SER1aN2sTXEAvC0+WPNooY4qpjlxkPTrBC3aVRlpsA1BVFk/rVPgf18hw8tf/Z")!important;background-size:cover!important;background-position:12% 50%!important;background-repeat:no-repeat!important;overflow:visible!important;
 }
 html[data-aqr="home"] body #home.aqh .aqh-hero .hs-band::before{content:none!important}
 html[data-aqr="home"] body #home.aqh .aqh-hero .hs-band::after{
