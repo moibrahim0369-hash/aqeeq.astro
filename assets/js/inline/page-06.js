@@ -2489,6 +2489,8 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const WANT = /sky-|signs|zodiac|page-art|aqeeq-design|lifepath|field-cards|internal-pages|cosmic/;
     [].forEach.call(document.styleSheets, ss => { try { if (ss.ownerNode && ss.ownerNode.tagName === "LINK" && /aq-bundle-css/.test(ss.href || "")) { let on = false; for (const r of ss.cssRules) { if (r.selectorText === ".aqsrc") on = WANT.test(r.style.getPropertyValue("--f")); else if (on) walk([r], out); } } else if (ss.ownerNode && ss.ownerNode.tagName === "LINK" && WANT.test(ss.href || "")) walk(ss.cssRules, out); else if (ss.ownerNode && ss.ownerNode.tagName === "STYLE" && ss.ownerNode !== st) walk(ss.cssRules, out); } catch (e) {} });
     if (VARS.length) out.insertRule("#sgs-sheet{" + VARS.join(";") + "}", out.cssRules.length);
+    const extra = document.createElement("style"); extra.id = "sgs-hero-css"; document.head.appendChild(extra);
+    extra.textContent = "@layer sgs-hero{#sgs-sheet .sgs-hero{display:block!important;padding:14px 16px!important;margin:0 0 14px!important;border-radius:18px!important;background:#FFFCF6!important;border:1px solid rgba(201,162,74,.40)!important;box-shadow:0 6px 18px rgba(74,18,36,.06)!important;text-align:right!important}#sgs-sheet .sgs-hero .swp-ht{display:block!important;gap:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}#sgs-sheet .sgs-hero h3{margin:0!important;padding:0!important;font-family:Amiri,serif!important;font-weight:700!important;font-size:1.12rem!important;line-height:1.45!important;color:#5A182A!important;-webkit-text-fill-color:#5A182A!important;background:transparent!important;border:0!important}#sgs-sheet .sgs-hero small{display:block!important;margin:6px 0 0!important;padding:0!important;font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:.78rem!important;font-weight:500!important;line-height:1.7!important;letter-spacing:0!important;color:#8A6A2F!important;-webkit-text-fill-color:#8A6A2F!important;background:transparent!important;border:0!important}#sgs-sheet .sgs-hero .sgs-time{margin:10px 0 0!important;padding:10px 0 0!important;border-top:1px solid rgba(201,162,74,.28)!important;font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:.78rem!important;font-weight:600!important;line-height:1.7!important;color:#6B5A52!important;-webkit-text-fill-color:#6B5A52!important;background:transparent!important}}";
   }
   function sgParas(t, max) { const out = []; let c = ""; String(t || "").split(/(?<=[.؟!])\s+/).forEach(x => { if (c && (c + " " + x).length > (max || 100)) { out.push(c); c = x; } else c = c ? c + " " + x : x; }); if (c) out.push(c); return out; }
   function sgReveal() {
@@ -2520,13 +2522,17 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     b.querySelector("span").textContent = open ? "إخفاء التفاصيل" : "تعمّق في القراءة كاملة";
     if (open) wrap.appendChild(b); else wrap.insertBefore(b, full);
   });
+  function sgHero() {
+    const it = sgList[sgIdx];
+    return `<header class="swp-hero sgs-hero"><div class="swp-ht"><h3>${it.t}</h3>${it.sub ? `<small>${it.sub}</small>` : ""}</div>${(it.span || it.nxt) ? `<div class="sgs-time">${it.span ? `<span>${it.span}</span>` : ""}${it.nxt ? `<span>${it.nxt}</span>` : ""}</div>` : ""}</header>`;
+  }
   function sgFill() {
     const it = sgList[sgIdx];
     const tmp = document.createElement("div"); tmp.innerHTML = it.html || "";
     if (tmp.querySelector("[data-aqrich]")) {
       const rows0 = (it.span ? `<p class="swp-ing"><span>${it.span}</span></p>` : "") + (it.nxt ? `<p class="swp-ing"><span>${it.nxt}</span></p>` : "");
       sgBody.className = "aqm-sheet-body swp-body sgs-body";
-      sgBody.innerHTML = `<header class="swp-hero"><div class="swp-ht">${it.sub ? `<small>${it.sub}</small>` : ""}<h3>${it.t}</h3></div></header>${rows0}${it.html}`;
+      sgBody.innerHTML = sgHero() + it.html;
       sgRewind();
       const nb0 = sgSheet.querySelector("[data-sgn]"); nb0.hidden = sgList.length < 2; const nx0 = sgList[(sgIdx + 1) % sgList.length]; nb0.querySelector("b").textContent = nx0 ? nx0.t : "";
       return;
@@ -2536,7 +2542,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const lead = ps.shift();
     const rows = (it.span ? `<p class="swp-ing"><span>${it.span}</span></p>` : "") + (it.nxt ? `<p class="swp-ing"><span>${it.nxt}</span></p>` : "");
     sgBody.className = "aqm-sheet-body swp-body sgs-body";
-    sgBody.innerHTML = `<header class="swp-hero"><div class="swp-ht">${it.sub ? `<small>${it.sub}</small>` : ""}<h3>${it.t}</h3></div></header>${rows}<div class="swp-fold">${lead ? `<p class="trm-lead">${lead}</p>` : ""}${ps.map(x => `<p class="swp-read">${x}</p>`).join("")}${qs.length ? `<div class="swp-psy swp-story">${qs.join("")}</div>` : ""}${it.q ? `<div class="swp-q"><p>${it.q}</p></div>` : ""}</div>`;
+    sgBody.innerHTML = sgHero() + `<div class="swp-fold">${lead ? `<p class="trm-lead">${lead}</p>` : ""}${ps.map(x => `<p class="swp-read">${x}</p>`).join("")}${qs.length ? `<div class="swp-psy swp-story">${qs.join("")}</div>` : ""}${it.q ? `<div class="swp-q"><p>${it.q}</p></div>` : ""}</div>`;
     sgRewind();
     const nb = sgSheet.querySelector("[data-sgn]"); nb.hidden = sgList.length < 2; const nx = sgList[(sgIdx + 1) % sgList.length]; nb.querySelector("b").textContent = nx ? nx.t : "";
   }
