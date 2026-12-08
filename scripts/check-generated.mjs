@@ -14,6 +14,7 @@ const srcHash = sha(srcText);
 const PAIRS = [
   ['assets/js/astro-engine.js', /const Astro = \(\(\) => \{[\s\S]*?\n\}\)\(\);/],
   ['assets/js/sign-question.js', /const HQ = \[[\s\S]*?\n  \];/],
+  ['assets/js/pulse-core.js', /function pulseSections\(i, L\) \{[\s\S]*?\n  \}/],
 ];
 let bad = 0;
 for (const [out, blockRe] of PAIRS) {
@@ -81,6 +82,22 @@ for (const [out, blockRe] of PAIRS) {
     stale.slice(0, 8).forEach(x => console.error('  ' + x));
     bad++;
   } else console.log('✓ كل الصفحات تحمل ختم الإصدار ' + rel);
+}
+
+/* حرس نبض اليوم: الحزمة المشحونة لا تحمل نسختها من أقسام الكارت، بل تستدعي pulse-core.js.
+   وpulse-core.js نفسه مولّد من page-06.js ومحمول في index.html قبل الحزمة. */
+{
+  const stubRe = /function pulseSections\(i, L\) \{ return window\.AqPulseCore\.sections\(i, L\); \}/;
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const shipped = [...html.matchAll(/src="(assets\/dist\/[^"?]+\.js)/g)].map(m => m[1]);
+  const carriers = shipped.filter(rel => fs.existsSync(path.join(ROOT, rel)) && fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('function pulseSections'));
+  if (carriers.length !== 1) { console.error('✗ حزمة أقسام النبض في index.html: وجدت ' + carriers.length); bad++; }
+  else if (!stubRe.test(fs.readFileSync(path.join(ROOT, carriers[0]), 'utf8'))) {
+    console.error('✗ ' + carriers[0] + ' ما زال يحمل نسخته من pulseSections بدل استدعاء window.AqPulseCore.');
+    bad++;
+  } else console.log('✓ ' + carriers[0] + ' يستدعي pulse-core بدل نسخته من الأقسام');
+  if (html.indexOf('pulse-core.js') < 0) { console.error('✗ index.html لا يحمّل assets/js/pulse-core.js'); bad++; }
+  else if (html.indexOf('pulse-core.js') > html.indexOf('aq-bundle-js2-bdeaca2ae4.js')) { console.error('✗ pulse-core.js يجب أن يُحمّل قبل حزمة النبض في index.html'); bad++; }
 }
 
 if (bad) { console.error('\nالبناء متوقف: ' + bad + ' ملف مولّد لا يطابق مصدره.'); process.exit(1); }
