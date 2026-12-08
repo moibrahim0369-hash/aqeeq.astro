@@ -3279,9 +3279,10 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       { svg: AICs.sun, t: "السماء الآن", sub: "المواقع والحركات الحالية", html: `<p>المواقع والحركات الفلكية الحالية تُعرض في <a href="#sky">قسم السماء الآن</a>. هذه القراءة عامة لبرج الشمس، وخريطتك الشخصية تضيف التفاصيل: <a href="#chart">خريطتك الفلكية</a> · <a href="#services">استكشف العلاقة بينكما</a>.</p>` }
     ];
   }
+  const SIGN_SLUGS = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
   const subTabs = [["pulse", "نبض اليوم"], ["transits", "العبورات والزوايا"], ["periods", "خريطة الفترات"]];
   const moonDay = h => liveText("moon", h);
-  function pulseTab(i, L) {
+  function pulseSections(i, L) {
     const s = SIGNS[i], hq = HQ[(L.moonH || 0) - 1], q = (hq && hq[0]) || `ما الموقف الذي تستطيع أن تطبّق فيه اليوم: ${s.growth}؟`, G = guideList(s);
     const AL = window.AqLive, day = (AL && AL.DAY && AL.DAY[L.moonH - 1]) || "", head = (AL && AL.HEAD && AL.HEAD[L.moonH - 1]) || "";
     const guide = `استخدم ${s.strength} في أول موقف يحتاجك اليوم، واختر شيئًا واحدًا وأنهِه بهدوء. وانتبه إلى ${s.shadow}، وخذ نفسًا قبل أن ترد. ونصيحة يومك: ${s.growth}.`;
@@ -3291,14 +3292,18 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const mAsp = (L.near || []).slice(1).find(x => x.pair) || (L.aspects || [])[0], pRx = (L.planets || []).find(x => x.rx && ["mercury", "venus", "mars"].includes(x.k));
     const P = t => paras(t).map(x => `<p>${x}</p>`).join("");
     const secs = [];
-    secs.push({ svg: ZI.crescent, t: "نبض القمر وحركته", span: (L.near[0] || {}).span, nxt: (L.near[0] || {}).nxt, sub: (L.near[0] || {}).sub, html: `<div class="sg-flow">${head ? `<p class="sg-lead">${head}</p>` : ""}${P(day)}</div>` });
-    if (mAsp) secs.push({ svg: ZI.conj, t: "أهم زاوية اليوم", sub: mAsp.t, html: `<div class="sg-flow">${mAsp.html}</div>` });
-    secs.push({ svg: AICs.sun, t: "خلفية أسبوعك", sub: `الشمس في بيتك ${HOUSES[L.sunH - 1].n}`, html: `<div class="sg-flow">${P(liveText("sun", L.sunH))}</div>` });
-    if (pRx) secs.push({ svg: ZI.orbit, t: "حالة التراجع", sub: pRx.t, html: `<div class="sg-flow">${pRx.html}</div>` });
-    if (L.lun && L.lun.txt) secs.push({ svg: ZI.star, t: L.lun.t, sub: L.lun.cap, html: `<div class="sg-flow">${P(L.lun.txt)}</div>` });
+    secs.push({ k: "moon", svg: ZI.crescent, t: "نبض القمر وحركته", span: (L.near[0] || {}).span, nxt: (L.near[0] || {}).nxt, sub: (L.near[0] || {}).sub, html: `<div class="sg-flow">${head ? `<p class="sg-lead">${head}</p>` : ""}${P(day)}</div>` });
+    if (mAsp) secs.push({ k: "aspect", svg: ZI.conj, t: "أهم زاوية اليوم", sub: mAsp.t, html: `<div class="sg-flow">${mAsp.html}</div>` });
+    secs.push({ k: "week", svg: AICs.sun, t: "خلفية أسبوعك", sub: `الشمس في بيتك ${HOUSES[L.sunH - 1].n}`, html: `<div class="sg-flow">${P(liveText("sun", L.sunH))}</div>` });
+    if (pRx) secs.push({ k: "rx", svg: ZI.orbit, t: "حالة التراجع", sub: pRx.t, html: `<div class="sg-flow">${pRx.html}</div>` });
+    if (L.lun && L.lun.txt) secs.push({ k: "lun", svg: ZI.star, t: L.lun.t, sub: L.lun.cap, html: `<div class="sg-flow">${P(L.lun.txt)}</div>` });
     const sd = (AL && AL.SIGNDAY && AL.SIGNDAY[i]) || "";
-    secs.push({ svg: ZI.gem, t: `طاقة برجك ${s.n}`, sub: `${s.d}`, html: `<div class="sg-flow">${sd ? P(sd) : `<p>استخدم ${s.strength} في أول موقف يحتاجك اليوم، واختر شيئًا واحدًا وأنهِه بهدوء.</p><p>وانتبه إلى ${s.shadow}، وخذ نفسًا قبل أن ترد.</p><p>ونصيحة يومك: ${s.growth}.</p>`}</div>` });
-    secs.push({ svg: ZI.sparkorb, t: "سؤال اليوم", sub: "للتأمل بهدوء", html: qBox(q) });
+    secs.push({ k: "sign", svg: ZI.gem, t: `طاقة برجك ${s.n}`, sub: `${s.d}`, html: `<div class="sg-flow">${sd ? P(sd) : `<p>استخدم ${s.strength} في أول موقف يحتاجك اليوم، واختر شيئًا واحدًا وأنهِه بهدوء.</p><p>وانتبه إلى ${s.shadow}، وخذ نفسًا قبل أن ترد.</p><p>ونصيحة يومك: ${s.growth}.</p>`}</div>` });
+    secs.push({ k: "ask", svg: ZI.sparkorb, t: "سؤال اليوم", sub: "للتأمل بهدوء", html: qBox(q) });
+    return secs;
+  }
+  function pulseTab(i, L) {
+    const secs = pulseSections(i, L);
     curList = { fc: secs };
     const ordL = secs.map((_, k) => k);
 const pvLead = x => {
@@ -3314,7 +3319,7 @@ const pvLead = x => {
         const bn = (k, pos) => {
       const x = secs[k], isAsk = x.t === "سؤال اليوم", ic = isAsk ? AICs.tip : x.svg;
       const cls = "pv-card" + (pos === 0 ? " pv-hero" : pos === 1 ? " pv-feat" : (isAsk ? " pv-ask" : ""));
-      return `<article class="${cls}" data-sgrow="fc:${k}" role="button" tabindex="0"><span class="pv-ar" aria-hidden="true">\u2039</span><div class="pv-h"><span class="pv-ic" aria-hidden="true">${bdi(ic)}</span><div class="pv-ht"><div class="pv-t">${x.t}</div>${x.sub ? `<div class="pv-s">${x.sub}</div>` : ""}</div></div><div class="pv-x" style="display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important">${pvLead(x)}</div><span class="sg-lmore">تعمق في القراءة<i aria-hidden="true">${AICs.more.replace("<svg ", '<svg style="background:transparent !important;border-radius:0 !important;box-shadow:none !important" ').replace("<path ", '<path style="background:transparent !important" ')}</i></span></article>`;
+      return `<article class="${cls}" data-pvlink="/signs/${SIGN_SLUGS[i]}/today/?item=${x.k}" role="button" tabindex="0"><span class="pv-ar" aria-hidden="true">\u2039</span><div class="pv-h"><span class="pv-ic" aria-hidden="true">${bdi(ic)}</span><div class="pv-ht"><div class="pv-t">${x.t}</div>${x.sub ? `<div class="pv-s">${x.sub}</div>` : ""}</div></div><div class="pv-x" style="display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important">${pvLead(x)}</div><a class="sg-lmore" href="/signs/${SIGN_SLUGS[i]}/today/?item=${x.k}">تعمق في القراءة<i aria-hidden="true">${AICs.more.replace("<svg ", '<svg style="background:transparent !important;border-radius:0 !important;box-shadow:none !important" ').replace("<path ", '<path style="background:transparent !important" ')}</i></a></article>`;
     };
     return `<section class="sg-sec pv-list">${ordL.map((k, pos) => bn(k, pos)).join("")}</section>`;
     return `
@@ -3366,6 +3371,14 @@ const pvLead = x => {
     cur.querySelectorAll("[data-sgtab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.sgtab === main)));
     panel.innerHTML = `${sub}${body}${foot}`; if (foot) panel.style.setProperty("background", "transparent", "important"); else panel.style.removeProperty("background");
   }
+  /* قراءة عنصر واحد من نبض اليوم في صفحته المستقلة: نفس النص الكامل، من غير أي قص */
+  window.AqPulseItem = function (i, key) {
+    try {
+      const secs = pulseSections(i, signLive(i));
+      for (let n = 0; n < secs.length; n++) if (secs[n].k === key) return { t: secs[n].t, sub: secs[n].sub || "", html: secs[n].html };
+    } catch (e) { }
+    return null;
+  };
   window.__aqSignsRerender = () => { try { if (panel && panel.innerHTML) renderSign(); } catch (e) {} };
   cur.addEventListener("click", e => {
     const t = e.target.closest("[data-sgtab]"); if (t && t.dataset.sgtab !== signsMode) { setMode(t.dataset.sgtab); toTop(); }
@@ -3373,6 +3386,7 @@ const pvLead = x => {
   panel.addEventListener("click", e => {
     const u = e.target.closest("[data-sgsub]"); if (u) { if (u.dataset.sgsub !== signsSub) { signsSub = u.dataset.sgsub; renderSign(); toTop(); } return; }
     const pt = e.target.closest("[data-sgper]"); if (pt) { if (pt.dataset.sgper !== signsPer) { signsPer = pt.dataset.sgper; renderSign(); } return; }
+    const pv = e.target.closest("[data-pvlink]"); if (pv) { location.href = pv.dataset.pvlink; return; }
     const r = e.target.closest("[data-sgrow]"); if (r) { const [key, n] = r.dataset.sgrow.split(":"); sgShow(curList[key], +n); }
   });
   function pickSign(i, lazy) {
