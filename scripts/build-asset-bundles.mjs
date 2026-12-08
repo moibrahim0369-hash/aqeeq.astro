@@ -133,6 +133,25 @@ function writeBundle(kind, idx, content, defer) {
   return { name, defer };
 }
 
+const CHECK = process.argv.includes('--check');
+if (CHECK) {
+  // فحص فقط: احسب هاش كل مجموعة من مصادرها وقارنه بالملف الموجود
+  let bad = 0;
+  for (const [i, g] of cssGroups.entries()) {
+    const h = hashOf(cssBundleContent(g.sources));
+    const f = `assets/css/aq-bundle-${i}-${h}.css`;
+    if (!fs.existsSync(path.join(ROOT, f))) { console.error(`✗ حزمة CSS ${i} قديمة — شغّل: node scripts/build-asset-bundles.mjs`); bad++; }
+  }
+  for (const [i, g] of jsGroups.entries()) {
+    const h = hashOf(jsBundleContent(g.sources));
+    const f = `assets/js/aq-bundle-${i}-${h}.js`;
+    if (!fs.existsSync(path.join(ROOT, f))) { console.error(`✗ حزمة JS ${i} قديمة — شغّل: node scripts/build-asset-bundles.mjs`); bad++; }
+  }
+  if (bad) process.exit(1);
+  console.log(`✓ الحزم مطابقة لمصادرها (${cssGroups.length} CSS / ${jsGroups.length} JS)`);
+  process.exit(0);
+}
+
 const newCssManifest = [];
 cssGroups.forEach((g, idx) => {
   const content = cssBundleContent(g.sources);

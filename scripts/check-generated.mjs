@@ -101,4 +101,17 @@ for (const [out, blockRe] of PAIRS) {
   else if (html.indexOf('pulse-core.js') > html.indexOf('aq-bundle-js2-bdeaca2ae4.js')) { console.error('✗ pulse-core.js يجب أن يُحمّل قبل حزمة النبض في index.html'); bad++; }
 }
 
+/* حرس الحزم: أي تعديل CSS/JS من غير إعادة بناء الحزم لازم يوقف البناء */
+{
+  try {
+    const { execFileSync } = await import('node:child_process');
+    const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-asset-bundles.mjs'), '--check'], { encoding: 'utf8' });
+    process.stdout.write(out);
+  } catch (e) {
+    const msg = (e.stdout || '') + (e.stderr || '');
+    console.error(msg.trim() || '✗ فحص حزم الأصول فشل');
+    bad++;
+  }
+}
+
 if (bad) { console.error('\nالبناء متوقف: ' + bad + ' ملف مولّد لا يطابق مصدره.'); process.exit(1); }
