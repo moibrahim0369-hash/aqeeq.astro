@@ -211,3 +211,24 @@
   margin-bottom: 14px !important;
 }
 #lifepath .lp-sections-intro p { color: #3A2A26 !important; font-size: 13px !important; line-height: 1.85 !important; }
+
+/* شبكة «مسارك بين السطور» (lpg): عمود واحد زي المعاينة */
+#lpresult.lpm-on .lpg {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+}
+#lpresult.lpm-on .lpg > * { margin-bottom: 10px !important; }
+#lpresult.lpm-on .lpg-row {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(198, 168, 124, .22) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 20px rgba(90, 24, 42, .06), 0 1px 3px rgba(90, 24, 42, .04) !important;
+  width: 100% !important;
+  padding: 14px 16px !important;
+}
+#lpresult.lpm-on .lpg-h {
+  font-family: Amiri, Georgia, serif !important;
+  font-size: 15px !important;
+  color: #6B1F2A !important;
+  margin: 18px 4px 8px !important;
+}
