@@ -1,6 +1,6 @@
 /* Home "محتوى مميز": compact swipe rows, more cards, small links. Look and selection only; texts come from the same JSON. */
 (function(){'use strict';if(window.__aqFeatV2)return;window.__aqFeatV2=true;
-var HREF='#featured-content';
+var HREF='/library/';
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function card(a,noHook){return '<article class="aqh-article" data-content-id="'+esc(a.id)+'" data-content-type="article" data-slug="'+esc(a.slug)+'" data-category="'+esc(a.category)+'"><img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||'')+'" loading="lazy" decoding="async" draggable="false"><div class="aqh-article-txt"><time>'+esc(a.category)+'</time><h3><a class="aqh-article-link" href="#featured-content/'+esc(a.slug)+'" data-slug="'+esc(a.slug)+'">'+esc(a.title)+'</a></h3>'+(a.hook&&!noHook?'<p class="aqh-hook">'+esc(a.hook)+'</p>':'')+(a.intro?'<p class="aqh-intro">'+esc(a.intro)+'</p>':'')+'</div><span class="aqh-go" aria-hidden="true">'+ARROW+'</span></article>'}
@@ -38,7 +38,7 @@ function build(list){
  /* top link instead of the heading */
  var h=sec.querySelector('.aqh-row-h');
  if(!h){h=document.createElement('h3');h.className='aqh-row-h';sec.insertBefore(h,sec.querySelector('.aqh-carousel'))}
- h.innerHTML='<a class="aqh-row-link" href="'+HREF+'"><span>عرض المكتبة</span><i class="aqh-lib-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></i></a>';
+ h.innerHTML='<a class="aqh-row-link" href="'+HREF+'"><span>عرض مكتبة عقيق</span><i class="aqh-lib-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></i></a>';
  /* "show all featured" text link sits just above the lower row */
  var allw=document.querySelector('.aqh-band-arts .aqh-all-wrap'),allb=document.getElementById('aqh-all-articles'),mv=allw||allb;
  if(mv&&row2&&!sec.querySelector('.aqh-all-up')){var up=document.createElement('div');up.className='aqh-all-up';row2.parentNode.insertBefore(up,row2);up.appendChild(mv)}

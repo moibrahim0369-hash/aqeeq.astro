@@ -22,6 +22,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function fmtDate(d) {
+    try { return new Date(String(d) + 'T12:00:00').toLocaleDateString('ar-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }); }
+    catch (e) { return String(d || ''); }
+  }
 
   // a url() inside a custom property resolves against the stylesheet that uses
   // it, not the page, so hand it an absolute url
@@ -38,12 +42,15 @@
     return 'm-s';
   }
   function card(a, cls) {
-    var img = a.coverImage ? ' style="--img:url(\'' + absImg(a.coverImage).replace(/'/g, '%27') + '\')"' : '';
-    var tag = a.category ? '<span class="bg-tag">' + esc(a.category) + '</span>' : '';
-    return '<a class="bg-card ' + (cls || '') + '" href="./#featured-content/' + esc(a.slug) + '"' + img + '>' +
-      '<span class="bg-body">' + tag +
+    var src = (a.coverImage && !/placeholder/i.test(String(a.coverImage))) ? absImg(a.coverImage) : '';
+    var mins = a.readingTime ? (a.readingTime + ' دقائق قراءة') : '';
+    var date = a.publishedAt ? fmtDate(a.publishedAt) : '';
+    var meta = [mins, date].filter(Boolean).join(' \u00b7 ');
+    return '<a class="bg-card2 ' + (cls || '') + '" href="/articles/' + esc(a.slug) + '">' +
+      (src ? '<span class="bg-card2-img"><img src="' + esc(src) + '" alt="' + esc(a.coverAlt || '') + '" loading="lazy" decoding="async"></span>' : '<span class="bg-card2-img bg-card2-ph"></span>') +
+      '<span class="bg-card2-b">' + (a.category ? '<span class="bg-cat">' + esc(a.category) + '</span>' : '') +
       '<strong>' + esc(a.title) + '</strong>' +
-      '<span class="bg-more">اقرأ' + ARROW + '</span>' +
+      (meta ? '<span class="bg-meta">' + esc(meta) + '</span>' : '') +
       '</span></a>';
   }
 
@@ -63,33 +70,30 @@
       bold = bold.filter(function (x) { if (seen[x.slug]) return false; seen[x.slug] = 1; return true; });
       var by = {};
       bold.forEach(function (a) { var k = SEC.map[a.slug] || SEC.order[SEC.order.length - 1]; (by[k] = by[k] || []).push(a); });
-      var CH = 11; // cards per block: 1 lead + a swipe row of up to 10
-      function sq(a) { return card(a, 'm-s'); }
-      function block(list, v) {
+      var PER = 12;
+      function section(title, list) {
         if (!list.length) return '';
-        var lead = list[0], rest = list.slice(1), h = '';
-        var row = rest.length ? '<div class="bg-rowwrap"><div class="bg-row">' + rest.map(sq).join('') + '</div></div>' : '';
-        if (v === 0) h = '<div class="bg-grid bg-mix">' + card(lead, 'm-w') + '</div>' + row;
-        else if (v === 1) { /* swipe row first, wide card under it */
-          var r1 = list.slice(1, 1 + 10);
-          h = (r1.length ? '<div class="bg-rowwrap"><div class="bg-row">' + r1.map(sq).join('') + '</div></div>' : '') + '<div class="bg-grid bg-mix">' + card(lead, 'm-w') + '</div>';
-        } else { /* 2 x 2 squares, then a swipe row */
-          var q = list.slice(0, 4), r2 = list.slice(4);
-          h = '<div class="bg-grid bg-mix bg-quad">' + q.map(sq).join('') + '</div>' + (r2.length ? '<div class="bg-rowwrap"><div class="bg-row">' + r2.map(sq).join('') + '</div></div>' : '');
-        }
-        return h;
+        var key = 'k' + (++sectionN);
+        store[key] = { list: list, shown: Math.min(list.length, PER) };
+        var head = '<h2 class="bg-sh"><span>' + esc(title) + '</span><i>' + list.length + '</i></h2>';
+        var grid = '<div class="bg-grid2" data-more="' + key + '">' + list.slice(0, PER).map(function (a) { return card(a, ''); }).join('') + '</div>';
+        var more = list.length > PER ? '<div class="bg-morewrap"><button type="button" class="bg-more-btn" data-more-btn="' + key + '">عرض المزيد <i>' + (list.length - PER) + '</i></button></div>' : '';
+        return '<section class="bg-sec" aria-label="' + esc(title) + '">' + head + grid + more + '</section>';
       }
-      var VAR = [0, 0, 1, 2, 0, 1, 2];
-      function section(title, list, n0) {
-        var out = '', bi = 0;
-        for (var i = 0; i < list.length; i += CH) {
-          var v = (n0 === 0 && bi === 0) ? 0 : VAR[(n0 + bi) % VAR.length];
-          out += block(list.slice(i, i + CH), v); bi++;
-        }
-        return '<section class="bg-sec" aria-label="' + esc(title) + '"><h2 class="bg-sh"><span>' + esc(title) + '</span><i>' + list.length + '</i></h2>' + out + '</section>';
-      }
+      var sectionN = 0, store = {};
+      grid.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-more-btn]'); if (!b) return;
+        var k = b.getAttribute('data-more-btn'), st = store[k]; if (!st) return;
+        var box = grid.querySelector('.bg-grid2[data-more="' + k + '"]'); if (!box) return;
+        var next = st.list.slice(st.shown, st.shown + PER);
+        box.insertAdjacentHTML('beforeend', next.map(function (a) { return card(a, ''); }).join(''));
+        st.shown += next.length;
+        var left = st.list.length - st.shown;
+        if (left > 0) { b.innerHTML = 'عرض المزيد <i>' + left + '</i>'; }
+        else if (b.parentNode && b.parentNode.parentNode) { b.parentNode.parentNode.removeChild(b.parentNode); }
+      });
       var n = 0;
-      grid.innerHTML = SEC.order.filter(function (k) { return by[k]; }).map(function (k) { return section(TT[k] || k, by[k], n++); }).join('');
+      grid.innerHTML = SEC.order.filter(function (k) { return by[k]; }).map(function (k) { return section(TT[k] || k, by[k]); }).join('');
       // energy secrets: same cards, grouped under their own themed headings (each id once)
       fetch('assets/data/energy/index.json').then(function (r) { return r.json(); }).then(function (d) {
         var items = (d.items || []).slice().sort(function (x, y) { return String(y.publishedAt || '') < String(x.publishedAt || '') ? -1 : 1; });
@@ -98,11 +102,11 @@
         var NAME = {"البيوت والأماكن": "طاقة المكان"};
         var html = cats.map(function (c) {
           var lst = bc[c].map(function (it) {
-            var x = '<a class="bg-card m-s" data-eid="' + esc(it.id) + '" href="#" style="--img:' + grad(c) + '"><span class="bg-body"><strong>' + esc(it.title) + '</strong></span></a>';
+            var x = '<a class="bg-card2" data-eid="' + esc(it.id) + '" href="#"><span class="bg-card2-img bg-card2-ph"></span><span class="bg-card2-b"><span class="bg-cat">' + esc(c) + '</span><strong>' + esc(it.title) + '</strong></span></a>';
             return {it: it, html: x};
           });
           var cl = lst.map(function (z) { return z.html; });
-          var out = '<section class="bg-sec bg-energy" aria-label="' + esc(NAME[c] || c) + '"><h2 class="bg-sh"><span>' + esc(NAME[c] || c) + '</span><i>' + cl.length + '</i></h2><div class="bg-rowwrap"><div class="bg-row">' + cl.join('') + '</div></div></section>';
+          var out = '<section class="bg-sec bg-energy" aria-label="' + esc(NAME[c] || c) + '"><h2 class="bg-sh"><span>' + esc(NAME[c] || c) + '</span><i>' + cl.length + '</i></h2><div class="bg-grid2">' + cl.join('') + '</div></section>';
           return out;
         }).join('');
         grid.insertAdjacentHTML('beforeend', '<h2 class="bg-sh bg-big"><span>أسرار علوم الطاقة</span></h2>' + html);
