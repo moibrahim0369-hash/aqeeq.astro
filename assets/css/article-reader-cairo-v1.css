@@ -112,3 +112,46 @@ html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-body em.fc-hl{
   text-decoration:underline!important;text-decoration-color:rgba(201,162,39,.85)!important;
   text-decoration-thickness:1.5px!important;text-underline-offset:4px!important;
 }
+
+/* ٧) صفوف مقالات الرئيسية (#aqh-articles): كارت زي كروت المكتبة — صورة الغلاف فوق، وتحتها القسم والعنوان والمدة والتاريخ */
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4){
+  flex:0 0 45%!important;width:45%!important;min-width:45%!important;max-width:45%!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  height:auto!important;min-height:0!important;
+  background:#fffdf8!important;border:1px solid rgba(200,161,90,.45)!important;border-radius:18px!important;
+  box-shadow:0 4px 12px rgba(120,90,30,.08)!important;overflow:hidden!important;padding:0!important;gap:0!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) > img{
+  width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;margin:0!important;border-radius:0!important;
+  flex:0 0 auto!important;filter:none!important;box-shadow:none!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) .aqh-article-txt{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;
+  padding:10px 11px 12px!important;flex:1 1 auto!important;text-align:right!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) time{
+  position:static!important;inset:auto!important;display:block!important;
+  background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+  width:auto!important;max-width:none!important;font:700 10.5px/1.2 Cairo,sans-serif!important;color:#a8802f!important;
+  text-align:right!important;transform:none!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) h3,
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) h3 a{
+  font:700 12.5px/1.55 Cairo,sans-serif!important;color:#17110f!important;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;
+  margin:0!important;max-height:none!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) .aqh-meta{
+  display:block!important;font:600 10px/1.4 Cairo,sans-serif!important;color:#a08b74!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) p.aqh-hook,
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) p.aqh-intro{
+  display:none!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4) .aqh-go{
+  display:none!important;
+}
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4)::after{
+  display:none!important;
+}

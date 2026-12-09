@@ -254,3 +254,22 @@ html body .bg-energy .bg-row .bg-body strong{color:#3a1f2a!important;text-shadow
   font:800 12.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .bg-more-btn i{font-style:normal;font-size:11px;color:#a08b74}
 .bg-more-btn:hover{background:#6A2038;color:#F8E6BC;border-color:#6A2038}
+
+/* أغلفة المقالات اللي مالهاش صورة: هيرو بلون العلامة بدل مستطيل فاضي */
+.bg-card2 .bg-card2-img.bg-card2-ph,.bg-card2-img.bg-card2-ph{
+  background:
+    radial-gradient(115% 85% at 78% 6%,rgba(201,162,74,.34),transparent 60%),
+    radial-gradient(95% 80% at 10% 98%,rgba(90,24,42,.20),transparent 62%),
+    linear-gradient(158deg,#FBF3E4 0%,#F1E1C9 50%,#EAD8BC 100%)!important;
+  position:relative!important;overflow:hidden!important;
+}
+.bg-card2-img.bg-card2-ph::after{
+  content:"";position:absolute!important;left:10px!important;bottom:10px!important;
+  width:30px!important;height:30px!important;opacity:.5!important;
+  background:url("../images/brand/aqeeq-header-emblem.png") center/contain no-repeat!important;
+}
+.bg-card2-img.bg-card2-ph::before{
+  content:"";position:absolute!important;inset:0!important;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 2px,transparent 2px 9px)!important;
+  opacity:.5!important;
+}
