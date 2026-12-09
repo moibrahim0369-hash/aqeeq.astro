@@ -385,6 +385,8 @@
     setTimeout(function () { if (el.parentNode) el.remove(); }, reduce ? 0 : 240);
   }
   function popOpen(slug) {
+    /* كل المقالات تفتح في صفحة المكتبة نفسها بدل النافذة المنبثقة */
+    location.hash = '#featured-content/' + slug; return;
     var a = bySlug(slug); if (!a) { location.hash = '#featured-content/' + slug; return; }
     if (a.bodyUrl && !Array.isArray(a.body)) { location.hash = '#featured-content/' + slug; return; }
     var old = document.getElementById('fc-pop'); if (old) old.remove();
@@ -478,6 +480,7 @@
       return;
     }
     document.title = a.title + ' | AQEQ ASTRO';
+    try { document.documentElement.setAttribute('data-aq-lib', ''); } catch (e) { }
     var rel = related(a);
     var backLbl = backTarget() ? backTarget()[1] : 'رجوع إلى المحتوى المميز';
     var shareMenu = shareMenuFor(a);
