@@ -144,12 +144,12 @@
       '</g>' +
       '<path d="' + leaves + '" fill="#9C7A3B" opacity=".26" transform="translate(-7,7)"/>' +
       '<path d="' + leaves + '" fill="#C9A469" opacity=".88"/>' +
-      '<g fill="#8A6435" font-family="Cairo,system-ui,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" opacity=".95">' +
-      '<text x="450" y="140">الأوراق</text>' +
-      '<text x="700" y="300">الفروع</text>' +
-      '<text x="356" y="470">الجذع</text>' +
-      '<text x="706" y="566">الأرض</text>' +
-      '<text x="450" y="676">الجذور</text>' +
+      '<g class="lpt-lbls" font-family="Cairo,system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle">' +
+      [['الأوراق',450,140,61],['الفروع',700,300,58],['الجذع',356,470,53],['الأرض',706,566,59],['الجذور',450,676,60]].map(function (L) {
+        var w = L[3];
+        return '<rect x="' + (L[1] - w / 2) + '" y="' + (L[2] - 16) + '" width="' + w + '" height="22" rx="11" fill="#fff" fill-opacity=".92" stroke="rgba(183,138,82,.45)" stroke-width=".9"/>' +
+          '<text x="' + L[1] + '" y="' + L[2] + '" fill="#7A5320">' + L[0] + '</text>';
+      }).join('') +
       '</g>' +
       '</svg>';
   }
@@ -251,8 +251,8 @@
     '#lpresult .lpt-tree{position:relative;width:100%;max-width:560px;margin:0 auto}',
     '#lpresult .lpt-svg{display:block;width:100%;height:auto}',
     '#lpresult .lpt-bdg{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:999px;background:#fff;border:1.4px solid rgba(183,138,82,.65);box-shadow:0 8px 18px -10px rgba(53,27,40,.45),0 0 0 5px rgba(255,255,255,.75);color:#8A6435;font:700 20px/1 Amiri,serif;font-variant-numeric:lining-nums}',
-    '#lpresult .lpt-bdg .lpt-nm{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font:700 9px/1.5 Cairo,sans-serif;color:#8A6435;background:rgba(255,255,255,.92);border:1px solid rgba(210,174,108,.55);border-radius:7px;padding:0 5px;white-space:nowrap;letter-spacing:.02em}',
-    '#lpresult .lpt-c .lpt-nm{top:-12px;font-size:8px;padding:0 4px}',
+    '#lpresult .lpt-bdg .lpt-nm{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font:700 10px/1.5 Cairo,sans-serif;color:#6B4A1E;background:rgba(255,255,255,.92);border:1px solid rgba(210,174,108,.55);border-radius:7px;padding:0 5px;white-space:nowrap;letter-spacing:.02em}',
+    '#lpresult .lpt-c .lpt-nm{top:-13px;font-size:9px;padding:0 5px}',
     '#lpresult .lpt-bdg .lpt-lb{font:500 9.5px/1.2 Cairo,sans-serif;color:#8d7a6a;margin-top:2px;letter-spacing:.02em}',
     '#lpresult .lpt-p{width:54px;height:54px}',
     '#lpresult .lpt-c{width:28px;height:28px;font-size:14px;color:#642B3C;border-color:rgba(100,43,60,.42)}',
@@ -312,6 +312,40 @@
       '<path d="M17.6 12.8l-1.9 1.9"></path>';
   }
 
+  /* the site's component styles sit in @layer with !important, which beats any
+     stylesheet rule from here — so the burgundy result card is forced inline */
+  function paintCards() {
+    var BURG = 'linear-gradient(160deg,#6F3045 0%,#642B3C 55%,#4A1F2D 100%)';
+    var cards = document.querySelectorAll('#lpresult .chart-summary-card,#lpresult .lpj-top');
+    Array.prototype.forEach.call(cards, function (c) {
+      c.style.setProperty('background', BURG, 'important');
+      c.style.setProperty('border', '1px solid rgba(217,185,121,.45)', 'important');
+      c.style.setProperty('box-shadow', '0 10px 26px rgba(74,18,36,.22)', 'important');
+      c.style.setProperty('color', '#FFF3D6', 'important');
+      var soft = '.lph-k,.lph-cap,.lph-cap *,.lpd-k,small,.lph-lbl';
+      Array.prototype.forEach.call(c.querySelectorAll(soft), function (e) {
+        e.style.setProperty('color', 'rgba(255,243,214,.8)', 'important');
+      });
+      var chips = '.lph-m>span,.lpd-chip';
+      Array.prototype.forEach.call(c.querySelectorAll(chips), function (e) {
+        e.style.setProperty('background', 'rgba(255,255,255,.14)', 'important');
+        e.style.setProperty('border', '1px solid rgba(217,185,121,.5)', 'important');
+        e.style.setProperty('color', '#FFF3D6', 'important');
+      });
+      var acts = '.lph-tools button,.lph-tools a,.lpd-acts button,.lpd-acts a';
+      Array.prototype.forEach.call(c.querySelectorAll(acts), function (e) {
+        e.style.setProperty('background', 'rgba(255,255,255,.14)', 'important');
+        e.style.setProperty('border', '1px solid rgba(217,185,121,.5)', 'important');
+        e.style.setProperty('color', '#FFF3D6', 'important');
+      });
+      var num = c.querySelectorAll('.lph-n');
+      Array.prototype.forEach.call(num, function (e) {
+        e.style.setProperty('color', '#4A1224', 'important');
+        e.style.setProperty('border-color', '#F3DDA0', 'important');
+      });
+    });
+  }
+
   function render() {
     var host = document.getElementById('lpresult');
     if (!host || host.hasAttribute('hidden') || host.children.length < 3) return;
@@ -327,6 +361,7 @@
       el.style.setProperty('background-image', 'none', 'important');
     });
     swapIcon();
+    paintCards();
     var d = readData();
     if (!d.lp) return;
     var sig = d.lp + '|' + d.peaks.map(function (p) { return p.v + p.age; }).join(',') + '|' +
