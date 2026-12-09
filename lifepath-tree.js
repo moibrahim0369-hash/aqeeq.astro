@@ -226,8 +226,8 @@
   }
 
   var CSS = [
-    'html body section#lifepath{background:#fff !important;background-image:none !important}',
-    'html body section#lifepath:has(#lpresult:not([hidden])){background:#fff !important;background-image:none !important}',
+    'html body section.sec#lifepath#lifepath{background:#fff !important;background-image:none !important}',
+    'html body section.sec#lifepath#lifepath:has(#lpresult:not([hidden])){background:#fff !important;background-image:none !important}',
     '#lpresult .lpt-card{order:1;position:relative;margin:0 auto 4px;padding:14px 12px 10px;border-radius:24px;border:1px solid rgba(210,174,108,.55);background:radial-gradient(760px 420px at 50% 30%,#FFFDF8,#fff 72%);box-shadow:0 1px 0 #fff inset,0 10px 26px rgba(74,18,36,.07)}',
     '#lpresult .lpt-head{text-align:center;margin:0 0 6px}',
     '#lpresult .lpt-k{display:block;font:700 11px/1.6 Cairo,sans-serif;letter-spacing:.14em;color:#9a7435}',
