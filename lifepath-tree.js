@@ -144,12 +144,12 @@
       '</g>' +
       '<path d="' + leaves + '" fill="#9C7A3B" opacity=".26" transform="translate(-7,7)"/>' +
       '<path d="' + leaves + '" fill="#C9A469" opacity=".88"/>' +
-      '<g fill="#9a7435" font-family="Cairo,system-ui,sans-serif" font-size="11" text-anchor="middle" opacity=".85">' +
-      '<text x="450" y="120">الأوراق</text>' +
+      '<g fill="#8A6435" font-family="Cairo,system-ui,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" opacity=".95">' +
+      '<text x="450" y="140">الأوراق</text>' +
       '<text x="700" y="300">الفروع</text>' +
       '<text x="356" y="470">الجذع</text>' +
       '<text x="706" y="566">الأرض</text>' +
-      '<text x="450" y="692">الجذور</text>' +
+      '<text x="450" y="676">الجذور</text>' +
       '</g>' +
       '</svg>';
   }
@@ -244,14 +244,15 @@
     'html.lpr-on body section#lifepath.lpx .wrap,html.lpr-on body section#lifepath.lpx .lpx-bottom{background:transparent !important}',
     'html.lpr-on body section#lifepath.lpx:has(#lpresult:not([hidden])){background:#fff !important;background-image:none !important}',
     '#lpresult .lpt-card{order:1;position:relative;contain:layout paint style;content-visibility:auto;contain-intrinsic-size:auto 700px;margin:0 auto 14px;padding:16px 14px 12px;border-radius:24px;border:1px solid #E7E6DE;background:rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(37,43,53,.063),0 1px 0 #fff inset}',
-    '#lpresult .lpt-tree{border-radius:18px;background:radial-gradient(120% 82% at 50% 14%,#FFFFFF 0%,#FBFBF9 62%,#F6F6F3 100%)}',
+    '#lpresult .lpt-tree{padding:6px 0;border-radius:18px;background:radial-gradient(120% 82% at 50% 14%,#FFFFFF 0%,#FBFBF9 62%,#F6F6F3 100%)}',
     '#lpresult .lpt-head{text-align:center;margin:0 0 6px}',
     '#lpresult .lpt-k{display:block;font:700 11px/1.6 Cairo,sans-serif;letter-spacing:.14em;color:#9a7435}',
     '#lpresult .lpt-h{margin:2px 0 0;font:700 1.28rem/1.5 Amiri,serif;color:#4A1224}',
     '#lpresult .lpt-tree{position:relative;width:100%;max-width:560px;margin:0 auto}',
     '#lpresult .lpt-svg{display:block;width:100%;height:auto}',
     '#lpresult .lpt-bdg{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:999px;background:#fff;border:1.4px solid rgba(183,138,82,.65);box-shadow:0 8px 18px -10px rgba(53,27,40,.45),0 0 0 5px rgba(255,255,255,.75);color:#8A6435;font:700 20px/1 Amiri,serif;font-variant-numeric:lining-nums}',
-    '#lpresult .lpt-bdg .lpt-nm{font:700 8.5px/1.2 Cairo,sans-serif;color:#9a7435;margin-bottom:1px;letter-spacing:.02em}',
+    '#lpresult .lpt-bdg .lpt-nm{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font:700 9px/1.5 Cairo,sans-serif;color:#8A6435;background:rgba(255,255,255,.92);border:1px solid rgba(210,174,108,.55);border-radius:7px;padding:0 5px;white-space:nowrap;letter-spacing:.02em}',
+    '#lpresult .lpt-c .lpt-nm{top:-12px;font-size:8px;padding:0 4px}',
     '#lpresult .lpt-bdg .lpt-lb{font:500 9.5px/1.2 Cairo,sans-serif;color:#8d7a6a;margin-top:2px;letter-spacing:.02em}',
     '#lpresult .lpt-p{width:54px;height:54px}',
     '#lpresult .lpt-c{width:28px;height:28px;font-size:14px;color:#642B3C;border-color:rgba(100,43,60,.42)}',
