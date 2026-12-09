@@ -11100,7 +11100,14 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     }).catch(function (e) { delete bodyRequests[a.slug]; throw e; });
     return bodyRequests[a.slug];
   }
-  function url(slug) { return location.origin + location.pathname + '#featured-content/' + slug; }
+  function currentSlug(){
+    var m = /^#featured-content\/([\w-]+)/.exec(location.hash || '');
+    if (m) return m[1];
+    return document.documentElement.getAttribute('data-aq-article') || '';
+  }
+  function isArticlePage(){ return !!document.documentElement.getAttribute('data-aq-article'); }
+  function url(slug) { return location.origin + '/articles/' + slug; }
+
 
   /* ---------- البيانات: شبكة ← كاش محلي ---------- */
   function load() {
@@ -11491,9 +11498,9 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     if (a.bodyUrl && !Array.isArray(a.body)) {
       host.innerHTML = '<div class="fc-art"><p role="status">جارٍ تحميل المقال...</p></div>';
       ensureBody(a).then(function () {
-        if (location.hash.split('?')[0] === '#featured-content/' + slug) showReader(slug);
+        if (currentSlug() === slug) showReader(slug);
       }).catch(function () {
-        if (location.hash.split('?')[0] !== '#featured-content/' + slug) return;
+        if (currentSlug() !== slug) return;
         host.innerHTML = '<div class="fc-art"><p role="status">تعذّر تحميل المقال. حاول مرة أخرى.</p><button type="button" class="fc-btn" data-body-retry>إعادة المحاولة</button></div>';
         $('[data-body-retry]', host).addEventListener('click', function () { showReader(slug); });
       });
@@ -11534,7 +11541,15 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     featured: ['#featured-content', 'العودة إلى المحتوى المميز'], home: ['#home', 'العودة إلى الرئيسية']
   };
   function backTarget() { return FROM[fromKey] || null; }
-  function goBack() { var t = backTarget(); if (t) { fromKey = ''; location.hash = t[0]; return; } if (internal > 0) { internal--; history.back(); } else location.hash = '#featured-content'; }
+  function goBack() { if (isArticlePage()) { location.href = '/#featured-content'; return; } var t = backTarget(); if (t) { fromKey = ''; location.hash = t[0]; return; } if (internal > 0) { internal--; history.back(); } else location.hash = '#featured-content'; }
+  if (document.documentElement.getAttribute('data-aq-article')) {
+    reader.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#featured-content"]'); if (!a) return;
+      var m = /^#featured-content\/([\w-]+)/.exec(a.getAttribute('href') || '');
+      e.preventDefault(); e.stopPropagation();
+      location.href = m ? ('/articles/' + m[1]) : '/#featured-content';
+    }, true);
+  }
   reader.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#featured-content/"]'); if (a) internal++;
     if (!e.target.closest('.fc-share')) { var m = $('.fc-menu', reader); if (m && !m.hidden) { m.hidden = true; var b = $('[data-fc-share]', reader); if (b) b.setAttribute('aria-expanded', 'false'); } }
@@ -11543,6 +11558,8 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
 
   /* ---------- التوجيه ---------- */
   function route() {
+    var art = document.documentElement.getAttribute('data-aq-article');
+    if (art) { list.classList.add('fc-open'); if (loadState === 'ready') showReader(art); else reader.classList.add('fc-open'); return; }
     var h = decodeURIComponent(location.hash || ''), m;
     if ((m = /^#article-([\w-]+)$/.exec(h))) { location.replace('#featured-content/' + m[1]); return; }
     if ((m = /^#featured-content\/([\w-]+)(?:\?from=([\w-]+))?$/.exec(h))) {
