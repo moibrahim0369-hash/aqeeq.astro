@@ -291,13 +291,21 @@
         applyZoom(root);
       });
     });
+    var dl = root.querySelector('.lpt-dl');
+    if (dl && dl.getAttribute('data-lpt-dl') !== '1') {
+      dl.setAttribute('data-lpt-dl', '1');
+      dl.addEventListener('click', function (e) { e.preventDefault(); downloadTreeCard(); });
+    }
     applyZoom(root);
   }
 
   function buildCard(d) {
     var html = '<div class="lpt-card">';
     html += '<div class="lpt-head"><span class="lpt-k">خريطة مسارك</span><h3 class="lpt-h">شجرة مسار الحياة</h3></div>';
-    html += '<div class="lpt-banner"><div class="lpt-zoom" role="group" aria-label="التحكم في العرض">' +
+    html += '<div class="lpt-banner"><button type="button" class="lpt-dl" aria-label="استخراج بطاقة الشجرة">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 18h14"/></svg>' +
+      '<span>استخراج بطاقة الشجرة</span></button>' +
+      '<div class="lpt-zoom" role="group" aria-label="التحكم في العرض">' +
       '<button type="button" class="lpt-zbtn" data-lpt-zoom="in" aria-label="تكبير">+</button>' +
       '<button type="button" class="lpt-zbtn" data-lpt-zoom="out" aria-label="تصغير">−</button>' +
       '<button type="button" class="lpt-zbtn" data-lpt-zoom="reset" aria-label="إعادة الضبط">⟲</button>' +
@@ -335,6 +343,13 @@
   var CSS = [
     'html.lpr-on,html.lpr-on body{background:#fff !important;background-image:none !important}',
     'html.lpr-on body section#lifepath.lpx{background:#fff !important;background-image:none !important}',
+    /* the reading card is gone: the tree is the first thing in the result */
+    '#lpresult .lptree-root{order:1 !important}',
+    '#lpresult .chart-summary-card{display:none !important}',
+    '#lpresult .lpt-dl{position:absolute;top:10px;inset-inline-end:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.95);border:1px solid rgba(197,164,109,.55);color:#6A4A22;font:600 11.5px/1.3 "IBM Plex Sans Arabic",Cairo,sans-serif;cursor:pointer;box-shadow:0 6px 16px -12px rgba(53,27,40,.5);white-space:nowrap}',
+    '#lpresult .lpt-dl svg{width:13px;height:13px;flex:0 0 auto}',
+    '#lpresult .lpt-dl:hover{background:#FBF4E4}',
+    '@media(max-width:820px){#lpresult .lpt-dl{padding:6px 9px;font-size:10.5px}}',
     'html.lpr-on body section#lifepath.lpx .wrap,html.lpr-on body section#lifepath.lpx .lpx-bottom{background:transparent !important}',
     'html.lpr-on body section#lifepath.lpx:has(#lpresult:not([hidden])){background:#fff !important;background-image:none !important}',
 
@@ -361,7 +376,7 @@
     '#lpresult .lpt-head{text-align:center;margin:0 0 8px}',
     '#lpresult .lpt-k{display:block;font:700 11px/1.6 Cairo,sans-serif;letter-spacing:.14em;color:#9a7435}',
     '#lpresult .lpt-h{margin:2px 0 0;font:700 1.28rem/1.5 Amiri,serif;color:#4A1224}',
-    '#lpresult .lpt-banner{position:relative;margin:0 0 10px;padding:16px 12px 12px;border-radius:20px;border:1px solid rgba(197,164,109,.4);background:linear-gradient(180deg,#FFFEFB 0%,#FBF6EC 100%);overflow-x:auto;overflow-y:hidden}',
+    '#lpresult .lpt-banner{position:relative;margin:0 0 10px;padding:46px 12px 12px;border-radius:20px;border:1px solid rgba(197,164,109,.4);background:linear-gradient(180deg,#FFFEFB 0%,#FBF6EC 100%);overflow-x:auto;overflow-y:hidden}',
     '#lpresult .lpt-zoom{position:absolute;top:10px;inset-inline-start:10px;z-index:4;display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(197,164,109,.5);box-shadow:0 6px 16px -10px rgba(53,27,40,.4)}',
     '#lpresult .lpt-zbtn{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(197,164,109,.45);background:#fff;color:#6A4A22;font:700 15px/1 Cairo,sans-serif;cursor:pointer}',
     '#lpresult .lpt-zbtn:hover{background:#FBF4E4}',
@@ -417,7 +432,7 @@
     'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button{padding:9px 4px !important;border-radius:11px !important;font:700 13.44px/1.9 "IBM Plex Sans Arabic",sans-serif !important}',
     'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button[aria-selected="true"],html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button.is-on{background:linear-gradient(135deg,#8A3350,#6A2038 55%,#4A1224) !important;color:#FFF3D6 !important;border-color:transparent !important;box-shadow:0 3px 10px rgba(74,18,36,.25) !important}',
 
-    '@media(max-width:820px){#lpresult .lpt-card{padding:12px 8px 10px;border-radius:20px}#lpresult .lpt-p{width:44px;height:44px;font-size:17px}#lpresult .lpt-p .lpt-lb{font-size:8px}#lpresult .lpt-trunk{width:58px;height:58px;font-size:26px}#lpresult .lpt-c{width:24px;height:24px;font-size:12px}#lpresult .lpt-h{font-size:1.14rem}#lpresult .lpt-dgrid{grid-template-columns:1fr}#lpresult .lpt-banner{padding:14px 8px 10px}}'
+    '@media(max-width:820px){#lpresult .lpt-card{padding:12px 8px 10px;border-radius:20px}#lpresult .lpt-p{width:44px;height:44px;font-size:17px}#lpresult .lpt-p .lpt-lb{font-size:8px}#lpresult .lpt-trunk{width:58px;height:58px;font-size:26px}#lpresult .lpt-c{width:24px;height:24px;font-size:12px}#lpresult .lpt-h{font-size:1.14rem}#lpresult .lpt-dgrid{grid-template-columns:1fr}#lpresult .lpt-banner{padding:44px 8px 10px}}'
   ].join('\n');
   function ensureStyle() {
     var s = document.getElementById('lptree-css');
@@ -851,8 +866,8 @@
     swapIcon();
     var card = host.querySelector('.chart-summary-card');
     decorateCard(card);
-    paintCard(card);
     readMeta();
+    if (card) card.style.setProperty('display', 'none', 'important');
     var d = readData();
     if (!d.lp) return;
     var sig = d.lp + '|' + d.peaks.map(function (p) { return p.v + p.age; }).join(',') + '|' +
@@ -910,7 +925,8 @@
       window.addEventListener('resize', function () {
         clearTimeout(rt);
         rt = setTimeout(function () {
-          paintCard(document.querySelector('#lpresult .chart-summary-card'));
+          var c = document.querySelector('#lpresult .chart-summary-card');
+          if (c) c.style.setProperty('display', 'none', 'important');
           applyZoom(document.querySelector('.' + ROOT_ID));
         }, 150);
       });
