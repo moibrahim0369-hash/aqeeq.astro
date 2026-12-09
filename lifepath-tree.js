@@ -133,12 +133,24 @@
       '<path d="M130 540 Q450 524 770 540" stroke="rgba(183,138,82,.34)" stroke-width="1.6" fill="none" stroke-dasharray="8 9"/>' +
       '<path d="' + woodPath + '" fill="url(#lptWood)"/>' +
       '<path d="M434 540 C434 470 434 400 434 320 C434 300 434 285 434 272" stroke="rgba(255,255,255,.30)" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<g stroke="rgba(126,90,42,.20)" stroke-width="2.2" fill="none" stroke-linecap="round">' +
+      '<path d="M432 534 C437 470 439 408 441 348"/><path d="M462 530 C463 474 465 416 466 354"/>' +
+      '<path d="M447 498 C449 468 449 438 450 408"/><path d="M418 512 C424 486 430 466 438 448"/>' +
+      '<path d="M478 510 C474 484 468 464 460 446"/></g>' +
       '<g filter="url(#lptBlur)" fill="rgba(217,185,121,.20)">' +
       '<ellipse cx="444" cy="200" rx="120" ry="86"/><ellipse cx="330" cy="280" rx="105" ry="80"/>' +
       '<ellipse cx="576" cy="272" rx="105" ry="80"/><ellipse cx="262" cy="378" rx="92" ry="70"/>' +
       '<ellipse cx="646" cy="366" rx="92" ry="70"/><ellipse cx="450" cy="286" rx="120" ry="80"/>' +
       '</g>' +
+      '<path d="' + leaves + '" fill="#9C7A3B" opacity=".26" transform="translate(-7,7)"/>' +
       '<path d="' + leaves + '" fill="#C9A469" opacity=".88"/>' +
+      '<g fill="#9a7435" font-family="Cairo,system-ui,sans-serif" font-size="11" text-anchor="middle" opacity=".85">' +
+      '<text x="450" y="120">الأوراق</text>' +
+      '<text x="700" y="300">الفروع</text>' +
+      '<text x="356" y="470">الجذع</text>' +
+      '<text x="706" y="566">الأرض</text>' +
+      '<text x="450" y="692">الجذور</text>' +
+      '</g>' +
       '</svg>';
   }
 
@@ -184,9 +196,10 @@
   var PEAK_POS = [[238, 392], [668, 378], [276, 256], [618, 252]];
   var CHAL_POS = [[250, 600], [650, 600], [390, 654], [512, 654]];
 
-  function badge(pos, val, label, cls) {
+  function badge(pos, val, label, cls, name) {
     var p = pct(pos[0], pos[1]);
     return '<div class="lpt-bdg ' + cls + '" style="left:' + p.l + ';top:' + p.t + '">' +
+      (name ? '<span class="lpt-nm">' + name + '</span>' : '') +
       '<span class="lpt-n">' + val + '</span>' + (label ? '<span class="lpt-lb" dir="ltr">' + label + '</span>' : '') + '</div>';
   }
 
@@ -201,10 +214,10 @@
     }
     var i, cur = -1;
     for (i = 0; i < d.peaks.length && i < 4; i++) {
-      html += badge(PEAK_POS[i], d.peaks[i].v, d.peaks[i].age, 'lpt-p');
+      html += badge(PEAK_POS[i], d.peaks[i].v, d.peaks[i].age, 'lpt-p', 'قمة ' + (i + 1));
       if (d.peaks[i].current) cur = i;
     }
-    for (i = 0; i < d.chal.length && i < 4; i++) html += badge(CHAL_POS[i], d.chal[i].v, '', 'lpt-c');
+    for (i = 0; i < d.chal.length && i < 4; i++) html += badge(CHAL_POS[i], d.chal[i].v, '', 'lpt-c', 'تحدي ' + (i + 1));
 
     if (cur >= 0) {
       var hp = pct(PEAK_POS[cur][0], PEAK_POS[cur][1] + 52);
@@ -226,15 +239,19 @@
   }
 
   var CSS = [
+    'html.lpr-on,html.lpr-on body{background:#fff !important;background-image:none !important}',
     'html.lpr-on body section#lifepath.lpx{background:#fff !important;background-image:none !important}',
+    'html.lpr-on body section#lifepath.lpx .wrap,html.lpr-on body section#lifepath.lpx .lpx-bottom{background:transparent !important}',
     'html.lpr-on body section#lifepath.lpx:has(#lpresult:not([hidden])){background:#fff !important;background-image:none !important}',
-    '#lpresult .lpt-card{order:1;position:relative;contain:layout paint style;content-visibility:auto;contain-intrinsic-size:auto 700px;margin:0 auto 4px;padding:14px 12px 10px;border-radius:24px;border:1px solid rgba(210,174,108,.55);background:radial-gradient(760px 420px at 50% 30%,#FFFDF8,#fff 72%);box-shadow:0 1px 0 #fff inset,0 10px 26px rgba(74,18,36,.07)}',
+    '#lpresult .lpt-card{order:1;position:relative;contain:layout paint style;content-visibility:auto;contain-intrinsic-size:auto 700px;margin:0 auto 14px;padding:16px 14px 12px;border-radius:24px;border:1px solid #E7E6DE;background:rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(37,43,53,.063),0 1px 0 #fff inset}',
+    '#lpresult .lpt-tree{border-radius:18px;background:radial-gradient(120% 82% at 50% 14%,#FFFFFF 0%,#FBFBF9 62%,#F6F6F3 100%)}',
     '#lpresult .lpt-head{text-align:center;margin:0 0 6px}',
     '#lpresult .lpt-k{display:block;font:700 11px/1.6 Cairo,sans-serif;letter-spacing:.14em;color:#9a7435}',
     '#lpresult .lpt-h{margin:2px 0 0;font:700 1.28rem/1.5 Amiri,serif;color:#4A1224}',
     '#lpresult .lpt-tree{position:relative;width:100%;max-width:560px;margin:0 auto}',
     '#lpresult .lpt-svg{display:block;width:100%;height:auto}',
     '#lpresult .lpt-bdg{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:999px;background:#fff;border:1.4px solid rgba(183,138,82,.65);box-shadow:0 8px 18px -10px rgba(53,27,40,.45),0 0 0 5px rgba(255,255,255,.75);color:#8A6435;font:700 20px/1 Amiri,serif;font-variant-numeric:lining-nums}',
+    '#lpresult .lpt-bdg .lpt-nm{font:700 8.5px/1.2 Cairo,sans-serif;color:#9a7435;margin-bottom:1px;letter-spacing:.02em}',
     '#lpresult .lpt-bdg .lpt-lb{font:500 9.5px/1.2 Cairo,sans-serif;color:#8d7a6a;margin-top:2px;letter-spacing:.02em}',
     '#lpresult .lpt-p{width:54px;height:54px}',
     '#lpresult .lpt-c{width:28px;height:28px;font-size:14px;color:#642B3C;border-color:rgba(100,43,60,.42)}',
@@ -266,6 +283,12 @@
     'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs{padding:6px !important;border-radius:16px !important;gap:8px !important;background:rgba(255,253,248,.8) !important;border:1px solid rgba(183,138,82,.32) !important;box-shadow:inset 0 1px 3px rgba(74,26,43,.12) !important;margin:16px 0 !important}',
     'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button{padding:9px 4px !important;border-radius:11px !important;font:700 13.44px/1.9 "IBM Plex Sans Arabic",sans-serif !important}',
     'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button[aria-selected="true"],html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button.is-on{background:linear-gradient(135deg,#8A3350,#6A2038 55%,#4A1224) !important;color:#FFF3D6 !important;border-color:transparent !important;box-shadow:0 3px 10px rgba(74,18,36,.25) !important}',
+    '/* burgundy result card (same wine as the site report cards) */',
+    'html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card,html.lpr-on body #lifepath.lpx #lpresult .lpj-top{background:linear-gradient(160deg,#6F3045 0%,#642B3C 55%,#4A1F2D 100%) !important;border:1px solid rgba(217,185,121,.45) !important;color:#FFF3D6 !important;box-shadow:0 10px 26px rgba(74,18,36,.22) !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-k,html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-cap,html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-cap *,html.lpr-on body #lifepath.lpx #lpresult .lpj-top .lpd-k,html.lpr-on body #lifepath.lpx #lpresult .lpj-top small{color:rgba(255,243,214,.78) !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-m>span,html.lpr-on body #lifepath.lpx #lpresult .lpj-top .lpd-chip{background:rgba(255,255,255,.14) !important;border-color:rgba(217,185,121,.5) !important;color:#FFF3D6 !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-tools button,html.lpr-on body #lifepath.lpx #lpresult .lpj-top .lpd-acts button,html.lpr-on body #lifepath.lpx #lpresult .lpj-top .lpd-acts a{background:rgba(255,255,255,.14) !important;border-color:rgba(217,185,121,.5) !important;color:#FFF3D6 !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-n{color:#4A1224 !important;border-color:#F3DDA0 !important}',
     '@media(max-width:820px){#lpresult .lpt-card{padding:10px 6px 8px;border-radius:20px}#lpresult .lpt-p{width:44px;height:44px;font-size:17px}#lpresult .lpt-p .lpt-lb{font-size:8px}#lpresult .lpt-trunk{width:58px;height:58px;font-size:26px}#lpresult .lpt-c{width:24px;height:24px;font-size:12px}#lpresult .lpt-h{font-size:1.14rem}}'
   ].join('\n');
 
@@ -277,6 +300,17 @@
     document.head.appendChild(s);
   }
 
+  /* the four-point sparkle is off-brand here: use a key glyph for "شفرة الروح والجوهر" */
+  function swapIcon() {
+    var ic = document.querySelector('#lpresult .lpg-row[data-lpg="d:0"] .lpg-ic svg');
+    if (!ic || ic.getAttribute('data-lpt')) return;
+    ic.setAttribute('data-lpt', '1');
+    ic.innerHTML = '<circle cx="8.4" cy="8.4" r="3.6"></circle>' +
+      '<path d="M11.1 11.1 18.6 18.6"></path>' +
+      '<path d="M15.3 15.3l1.9 1.9"></path>' +
+      '<path d="M17.6 12.8l-1.9 1.9"></path>';
+  }
+
   function render() {
     var host = document.getElementById('lpresult');
     if (!host || host.hasAttribute('hidden') || host.children.length < 3) return;
@@ -285,6 +319,13 @@
     var sec = document.getElementById('lifepath');
     if (sec) { sec.style.setProperty('background', '#fff', 'important'); sec.style.setProperty('background-image', 'none', 'important'); }
     host.style.setProperty('background', '#fff', 'important');
+    /* the site paints the page cream; when the life-path reading is up, the page goes white */
+    [document.documentElement, document.body].forEach(function (el) {
+      if (!el) return;
+      el.style.setProperty('background', '#fff', 'important');
+      el.style.setProperty('background-image', 'none', 'important');
+    });
+    swapIcon();
     var d = readData();
     if (!d.lp) return;
     var sig = d.lp + '|' + d.peaks.map(function (p) { return p.v + p.age; }).join(',') + '|' +
