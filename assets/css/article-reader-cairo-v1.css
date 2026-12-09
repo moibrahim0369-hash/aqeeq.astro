@@ -84,3 +84,31 @@ html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-body h3::after{
   content:"";display:block;width:54px;height:3px;border-radius:3px;margin:10px 0 0;
   background:linear-gradient(90deg,#C9A227,#E7CE8C);
 }
+
+/* ٥) المقالات اللي غلافها الصورة المؤقتة: هيرو فاتح بلون العلامة بدل البني الغامق، والعنوان عنابي */
+html body #featured-reader.fc-reader .fc-hero-card.fc-hero-ph{
+  position:relative!important;
+  background:linear-gradient(135deg,#fffdf8 0%,#f9f0dd 52%,#fdf7ec 100%)!important;
+  border-bottom:1px solid rgba(183,138,82,.35)!important;
+}
+html body #featured-reader.fc-reader .fc-hero-card.fc-hero-ph img{opacity:0!important;visibility:hidden!important}
+html body #featured-reader.fc-reader .fc-hero-card.fc-hero-ph .fc-hero-ov{
+  background:none!important;background-image:none!important;
+}
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-hero-card.fc-hero-ph .fc-hero-ov h1,
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-hero-card.fc-hero-ph .fc-hero-ov h1#fc-art-title,
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-hero-card.fc-hero-ph #fc-art-title,
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-hero-card.fc-hero-ph h1{
+  color:#5A1426!important;text-shadow:none!important;-webkit-text-fill-color:#5A1426!important;
+}
+html body #featured-reader.fc-reader .fc-hero-card.fc-hero-ph::after{
+  content:"";position:absolute;inset-inline-start:50%;bottom:18px;transform:translateX(50%);
+  width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,#C9A227,#E7CE8C);z-index:3;
+}
+
+/* ٦) تنويع جسم المقال: كلمات مفتاحية ملوّنة وتحتها خط ذهبي (بدون أي تغيير في النص) */
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-body em.fc-hl{
+  font-style:normal!important;color:#8A1F3D!important;
+  text-decoration:underline!important;text-decoration-color:rgba(201,162,39,.85)!important;
+  text-decoration-thickness:1.5px!important;text-underline-offset:4px!important;
+}
