@@ -43,7 +43,7 @@
         var im = c.querySelector('img'); if (im) { im.src = a.coverImage; im.alt = a.coverAlt || ''; }
         var tm = c.querySelector('time'); if (tm) tm.textContent = a.category || '';
         var l = c.querySelector('.aqh-article-link'); if (l) { l.href = '#featured-content/' + a.slug; l.setAttribute('data-slug', a.slug); l.textContent = a.title; }
-        var h = c.querySelector('.aqh-hook'); if (h) { if (hc[a.hook] > 1) h.parentNode.removeChild(h); else h.textContent = a.hook || ''; }
+        var h = c.querySelector('.aqh-hook'); if (h) h.parentNode.removeChild(h);
         var it = c.querySelector('.aqh-intro'); if (it) { var tx = a.excerpt || ''; it.textContent = tx; it.style.display = tx.trim() ? '' : 'none'; }
         tr.appendChild(c);
       });

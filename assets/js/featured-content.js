@@ -439,14 +439,31 @@
     (DATA || []).filter(function (x) { return a.bodyUrl || !x.bodyUrl; }).forEach(add);
     return out;
   }
+  /* تنويع داخل النص من غير تغيير أي كلمة: أول ظهور لعدد محدود من كلمات المقال المفتاحية
+     يتلف في <em class="fc-hl"> فيطلع ملوّن وتحته خط. لو مفيش كلمات مفتاحية، النص يفضل زي ما هو. */
+  function fcHl(text, kws, used) {
+    var out = esc(text), k, e, i, pos = 0;
+    for (k = 0; k < (kws || []).length && used.n < 4; k++) {
+      e = esc(String(kws[k] == null ? '' : kws[k])).replace(/^\s+|\s+$/g, '');
+      if (e.length < 3 || used.m[e]) continue;
+      i = out.indexOf(e, pos);
+      if (i < 0) continue;
+      if (out.lastIndexOf('<', i) > out.lastIndexOf('>', i)) continue;
+      out = out.slice(0, i) + '<em class="fc-hl">' + e + '</em>' + out.slice(i + e.length);
+      pos = i + e.length + 24;
+      used.m[e] = 1; used.n++;
+    }
+    return out;
+  }
   function body(a) {
-    var rel = related(a)[0], h2n = 0, did = false;
+    var rel = related(a)[0], h2n = 0, did = false, used = { n: 0, m: {} };
+    var kws = (a.keywords || []).slice();
     return (a.body || []).map(function (b) {
       if (b.t === 'h2') { h2n++; var pre = ''; if (h2n === 2 && rel && !did) { did = true; pre = '<aside class="fc-inline" data-content-type="article"><small>اقرأ أيضًا</small><a href="#featured-content/' + esc(rel.slug) + '">' + esc(rel.title) + '</a></aside>'; } return pre + '<h2>' + esc(b.x) + '</h2>'; }
       if (b.t === 'quote') return '<blockquote>' + esc(b.x) + '</blockquote>';
       if (b.t === 'ul') return '<ul>' + b.x.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
       if (b.t === 'cta') return '';
-      return '<p>' + esc(b.x) + '</p>';
+      return '<p>' + fcHl(b.x, kws, used) + '</p>';
     }).join('');
   }
   function savedKey(uid) { return 'aqh-saved:' + (uid || 'guest'); }
@@ -494,7 +511,7 @@
     host.innerHTML =
       '<ol class="fc-crumb" aria-label="مسار التنقل" style="width:min(1000px,100%);margin-inline:auto;margin-bottom:14px"><li><a href="#home">الرئيسية</a></li><li><a href="#featured-content">محتوى مميز</a></li><li aria-current="page">' + esc(a.category) + '</li></ol>' +
       '<article class="fc-art2" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '">' +
-      '<div class="fc-hero-card"><img src="' + esc(a.coverImage) + '" alt="' + esc(a.coverAlt) + '" decoding="async">' +
+      '<div class="fc-hero-card' + (/placeholder/i.test(String(a.coverImage || '')) ? ' fc-hero-ph' : '') + '"><img src="' + esc(a.coverImage) + '" alt="' + esc(a.coverAlt) + '" decoding="async">' +
       '<div class="fc-hero-tools"><button type="button" class="fc-fab" data-fc-back aria-label="' + esc(backLbl) + '">' + ARROW + '</button>' +
       '<span class="fc-hero-tools-g"><button type="button" class="fc-fab" data-fc-save aria-pressed="false" aria-label="حفظ المقال">' + ICO.save + '<span class="fc-sr">حفظ المقال</span></button>' +
       '<span class="fc-share"><button type="button" class="fc-fab" data-fc-share aria-haspopup="menu" aria-expanded="false" aria-label="مشاركة المقال">' + ICO.share + '</button>' + shareMenu + '</span></span></div>' +
