@@ -20,3 +20,23 @@ function start(){setTimeout(sample,5000)}
 function go(){if(h.classList.contains("aq-ready"))start();else{var i=setInterval(function(){if(h.classList.contains("aq-ready")){clearInterval(i);start()}},400);setTimeout(function(){clearInterval(i)},60000)}}
 if(document.readyState==="complete")go();else window.addEventListener("load",go);
 })();
+
+/* مسار الحياة: تحميل طبقة الكروت البيضاء الزجاجية (بتشتغل بس لما تكون صفحة النتيجة موجودة) */
+(function () {
+  function go() {
+    try {
+      if (!document.getElementById('lpresult')) return;
+      if (!document.querySelector('link[data-lpm]')) {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet'; l.href = 'assets/css/lp-matrix-cards.css'; l.setAttribute('data-lpm', '1');
+        document.head.appendChild(l);
+      }
+      if (!document.querySelector('script[data-lpm]')) {
+        var s = document.createElement('script');
+        s.src = 'assets/js/lp-matrix-cards.js'; s.defer = true; s.setAttribute('data-lpm', '1');
+        document.head.appendChild(s);
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
