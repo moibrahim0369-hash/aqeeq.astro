@@ -30,8 +30,8 @@
   #aqn-v3 a.n3-midbtn.on::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,#c8963a,#e9cf9a,#b8862b,#f0d9a8,#c8963a,#a9781f,#e6c78e,#cf9f45,#c8963a);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 3.4px),#000 calc(100% - 2.9px));mask:radial-gradient(circle closest-side,transparent calc(100% - 3.4px),#000 calc(100% - 2.9px));filter:drop-shadow(0 0 1px rgba(120,80,20,.5)) drop-shadow(0 0 12px rgba(200,150,58,.6));animation:aqn3spin 7s linear infinite;pointer-events:none}
   @media (prefers-reduced-motion:reduce){#aqn-v3 a.on .n3-ico::before,#aqn-v3 a.n3-midbtn.on::before{animation:none}}
 
-  /* مسافة أسفل كل صفحة عشان آخر عنصر يبان فوق الشريط */
-  html body::after{content:"";display:block;height:calc(76px + env(safe-area-inset-bottom,0px));width:100%}
+  /* مسافة كافية أسفل محتوى الصفحة، تتجاوز ارتفاع شريط التنقل 76px حتى لا يُغطّي آخر عنصر */
+  html body::after{content:"";display:block;height:calc(112px + env(safe-area-inset-bottom,0px));width:100%}
   html body section.sec:target:not(#_a):not(#_b):not(#_c){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
   /* زر رفيق عقيق العائم: فوق الشريط الجديد بدل ما يركبه */
   html body .cmp-fab:not(#_a):not(#_b):not(#_c):not(#_d){bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
