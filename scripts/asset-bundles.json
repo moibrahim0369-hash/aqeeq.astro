@@ -131,7 +131,7 @@
     "assets/css/invest-bg-b.css",
     "assets/css/journey-bg.css"
    ],
-   "file": "assets/css/aq-bundle-9-94fe203e9e.css"
+   "file": "assets/css/aq-bundle-9-44d263bd63.css"
   },
   {
    "sources": [
@@ -206,7 +206,7 @@
     "assets/css/aq-soft-img.css",
     "assets/css/home-dfx-cards-landscape.css"
    ],
-   "file": "assets/css/aq-bundle-16-d1c6cf439d.css"
+   "file": "assets/css/aq-bundle-16-2d53a6f157.css"
   },
   {
    "sources": [
@@ -345,7 +345,7 @@
     "assets/js/vendor/supabase-umd.js"
    ],
    "defer": true,
-   "file": "assets/js/aq-bundle-7-edea3c8785.js"
+   "file": "assets/js/aq-bundle-7-7c0095ea3d.js"
   },
   {
    "sources": [
@@ -403,7 +403,7 @@
     "assets/js/anchor-retry.js"
    ],
    "defer": true,
-   "file": "assets/js/aq-bundle-9-45adcf46aa.js"
+   "file": "assets/js/aq-bundle-9-0ec2323718.js"
   },
   {
    "sources": [
