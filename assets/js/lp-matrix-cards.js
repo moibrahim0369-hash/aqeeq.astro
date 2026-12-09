@@ -59,11 +59,17 @@
 
     /* 2) الأقسام الإضافية: فاصل «أقسام إضافية من خريطتك» فوقهم */
     var pinn = res.querySelector('.aq-lp-pinnacles-wrap') || res.querySelector('.aqeq-pc-wrap');
-    if (pinn && pinn.offsetParent !== null && !res.querySelector('[data-lpm-div="extra"]')) {
+    if (pinn && pinn.offsetParent !== null && pinn.querySelector('details') && !res.querySelector('[data-lpm-div="extra"]')) {
       var de = divider('أقسام إضافية من خريطتك');
       de.setAttribute('data-lpm-div', 'extra');
       pinn.parentNode.insertBefore(de, pinn);
     }
+
+    /* 2b) شبكة lpg: عمود واحد بالستايل المتفق عليه (inline عشان يغلب أي قاعدة في الموقع) */
+    [].slice.call(res.querySelectorAll('.lpg')).forEach(function (g) {
+      g.style.setProperty('display', 'block', 'important');
+      g.style.setProperty('grid-template-columns', '1fr', 'important');
+    });
 
     /* 3) الكروت تتفتح في مكانها (أكورديون) مش في نافذة سفلية، وأول كارت في كل مجموعة مفتوح */
     var groups = [
