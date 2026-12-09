@@ -99,3 +99,97 @@
   setTimeout(run, 600);
   setTimeout(run, 1800);
 })();
+
+/* ٥) الصفوف تفتح بانل زجاجي في مكانها بدل المودال — نفس نص الموقع بالحرف، من غير أي تغيير */
+(function () {
+ 'use strict';
+ try {
+ var res = document.getElementById('lpresult');
+ if (!res) return;
+ var cache = {}, openKind = null;
+
+ var css = document.createElement('style');
+ css.textContent = '#lpresult .lpm-panel{background:#FFFEFA;border:1px solid rgba(198,168,124,.28);border-radius:20px;box-shadow:0 10px 30px rgba(80,60,30,.07);padding:18px 20px;margin:8px 0 14px;color:#2f2a24;font-size:15.5px;line-height:2;text-align:right}' +
+ '#lpresult .lpm-panel[hidden]{display:none!important}' +
+ '#lpresult .lpm-panel p{margin:0 0 10px}' +
+ '#lpresult .lpm-panel .lpm-h{font-family:Amiri,serif;font-weight:700;font-size:17px;color:#7b2a2a;margin:16px 0 6px}' +
+ '#lpresult .lpm-panel ul.lpm-ul{margin:0 0 12px;padding-inline-start:20px}' +
+ '#lpresult .lpm-panel ul.lpm-ul li{margin:0 0 6px}' +
+ '#lpresult .lpm-panel table{width:100%;border-collapse:collapse;margin:10px 0}' +
+ '#lpresult .lpm-panel td,#lpresult .lpm-panel th{border:1px solid rgba(198,168,124,.3);padding:6px 8px}' +
+ '#lpresult .lpg-row[aria-expanded="true"]{background:#FFFEFA}';
+ document.head.appendChild(css);
+
+ function panelFor(row) {
+ var p = row.nextElementSibling;
+ if (p && p.className && String(p.className).indexOf('lpm-panel') > -1) return p;
+ p = document.createElement('div');
+ p.className = 'lpm-panel';
+ p.hidden = true;
+ row.parentNode.insertBefore(p, row.nextSibling);
+ return p;
+ }
+
+ function tidy(root) {
+ [].slice.call(root.querySelectorAll('p')).forEach(function (p) {
+ if (p.closest('.lpa-rows, .aqeq-pc-grid, .lpa-row, li, table')) return;
+ var t = (p.textContent || '').replace(/\s+/g, ' ').trim();
+ if (!t) return;
+ var m = /^[•●▪◦]\s*/.exec(t);
+ if (m) {
+ var rest = t.replace(/^[•●▪◦]\s*/, '');
+ if (rest.length < 120 && /[:：]\s*$/.test(rest)) { p.textContent = rest; p.classList.add('lpm-h'); }
+ else {
+ var ul = document.createElement('ul'); ul.className = 'lpm-ul';
+ var li = document.createElement('li'); li.textContent = rest; ul.appendChild(li);
+ p.parentNode.replaceChild(ul, p);
+ }
+ } else if (t.length < 95 && /[:：]\s*$/.test(t) && !p.querySelector('b, strong')) {
+ p.classList.add('lpm-h');
+ }
+ });
+ }
+
+ function hideSheet() {
+ var s = document.querySelector('.aqm-sheet.lps-sheet');
+ if (s) s.style.setProperty('display', 'none', 'important');
+ document.body.style.removeProperty('overflow');
+ document.documentElement.style.removeProperty('overflow');
+ }
+
+ function show(row, panel, kind) {
+ if (openKind === kind && !panel.hidden) {
+ panel.hidden = true; row.setAttribute('aria-expanded', 'false'); openKind = null; return;
+ }
+ [].slice.call(document.querySelectorAll('#lpresult .lpm-panel')).forEach(function (x) { x.hidden = true; });
+ [].slice.call(document.querySelectorAll('#lpresult .lpg-row')).forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+ if (cache[kind]) { panel.innerHTML = cache[kind]; tidy(panel); }
+ panel.hidden = false;
+ row.setAttribute('aria-expanded', 'true');
+ openKind = kind;
+ }
+
+ document.addEventListener('click', function (e) {
+ var row = e.target && e.target.closest ? e.target.closest('.lpg-row') : null;
+ if (!row || !res.contains(row)) return;
+ var kind = row.getAttribute('data-lpg') || ('k' + [].indexOf.call(document.querySelectorAll('#lpresult .lpg-row'), row));
+ var panel = panelFor(row);
+ if (cache[kind]) { e.preventDefault(); e.stopImmediatePropagation(); show(row, panel, kind); return; }
+ /* أول مرة: نخلي الموقع يبني الشيت، نلقط نصه، نخفيه قبل الرسم، ونعرضه في البانل */
+ var done = false;
+ var mo = new MutationObserver(function () {
+ if (done) return;
+ var s = document.querySelector('.aqm-sheet.lps-sheet');
+ var body = s && s.querySelector('.lps-body');
+ if (!body) return;
+ done = true; mo.disconnect();
+ cache[kind] = body.innerHTML;
+ hideSheet();
+ panel.innerHTML = cache[kind]; tidy(panel);
+ });
+ mo.observe(document.body, { childList: true, subtree: true });
+ show(row, panel, kind);
+ setTimeout(function () { if (!done) { done = true; mo.disconnect(); hideSheet(); } }, 3000);
+ }, true);
+ } catch (err) {}
+})();
