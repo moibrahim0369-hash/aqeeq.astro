@@ -50,7 +50,8 @@
 
     /* 1) الكروت الستة القصيرة: فاصل «لمحة سريعة عن خريطتك» فوقهم */
     var quickStack = res.querySelector('.aq-lp-blueprint-summary .lpa-stack');
-    if (quickStack && !res.querySelector('[data-lpm-div="quick"]')) {
+    var quickVisible = quickStack && quickStack.offsetParent !== null;
+    if (quickVisible && !res.querySelector('[data-lpm-div="quick"]')) {
       var dq = divider('لمحة سريعة عن خريطتك');
       dq.setAttribute('data-lpm-div', 'quick');
       quickStack.parentNode.insertBefore(dq, quickStack);
@@ -58,7 +59,7 @@
 
     /* 2) الأقسام الإضافية: فاصل «أقسام إضافية من خريطتك» فوقهم */
     var pinn = res.querySelector('.aq-lp-pinnacles-wrap') || res.querySelector('.aqeq-pc-wrap');
-    if (pinn && !res.querySelector('[data-lpm-div="extra"]')) {
+    if (pinn && pinn.offsetParent !== null && !res.querySelector('[data-lpm-div="extra"]')) {
       var de = divider('أقسام إضافية من خريطتك');
       de.setAttribute('data-lpm-div', 'extra');
       pinn.parentNode.insertBefore(de, pinn);
