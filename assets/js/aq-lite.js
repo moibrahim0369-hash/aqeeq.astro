@@ -28,12 +28,12 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go)
       if (!document.getElementById('lpresult')) return;
       if (!document.querySelector('link[data-lpm]')) {
         var l = document.createElement('link');
-        l.rel = 'stylesheet'; l.href = 'assets/css/lp-matrix-cards.css?v=3'; l.setAttribute('data-lpm', '1');
+        l.rel = 'stylesheet'; l.href = 'assets/css/lp-matrix-cards.css?v=4'; l.setAttribute('data-lpm', '1');
         document.head.appendChild(l);
       }
       if (!document.querySelector('script[data-lpm]')) {
         var s = document.createElement('script');
-        s.src = 'assets/js/lp-matrix-cards.js?v=3'; s.defer = true; s.setAttribute('data-lpm', '1');
+        s.src = 'assets/js/lp-matrix-cards.js?v=4'; s.defer = true; s.setAttribute('data-lpm', '1');
         document.head.appendChild(s);
       }
     } catch (e) {}
