@@ -52,3 +52,8 @@ html body #featured-reader.fc-reader:not(#_a):not(#_b):not(#_c) .fc-sheet{
 html body #featured-reader.fc-reader:not(#_a):not(#_b):not(#_c) .fc-sheet{
   box-shadow:0 2px 26px rgba(20,16,10,.10)!important;
 }
+
+/* صفحة المقال المستقلة: الصورة تبدأ من أول الشاشة (مفيش فراغ فوق) */
+html[data-aq-article] #featured-reader .fc-wrap{padding-top:0!important}
+html[data-aq-article] #featured-reader .fc-art2{margin-top:0!important;padding-top:0!important}
+html[data-aq-article] #featured-reader .fc-hero-card{margin-top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
