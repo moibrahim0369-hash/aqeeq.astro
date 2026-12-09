@@ -313,9 +313,21 @@
   }
 
   /* the site's component styles sit in @layer with !important, which beats any
-     stylesheet rule from here — so the burgundy result card is forced inline */
+     stylesheet rule from here — so the burgundy result card is forced inline.
+     Layout chosen by the user: compact card, number on the side, details in a
+     column, chips row, three equal buttons. */
   function paintCards() {
     var BURG = 'linear-gradient(160deg,#6F3045 0%,#642B3C 55%,#4A1F2D 100%)';
+    var GOLD = 'linear-gradient(160deg,#F6E7C1 0%,#E3C88D 45%,#C9A45F 100%)';
+    var CREAM = '#FFF3D6';
+    var MOB = window.innerWidth < 600;
+    function P(el, props) {
+      if (!el) return;
+      for (var k in props) {
+        if (Object.prototype.hasOwnProperty.call(props, k)) el.style.setProperty(k, props[k], 'important');
+      }
+    }
+    function each(list, fn) { Array.prototype.forEach.call(list || [], fn); }
     var cards = document.querySelectorAll('#lpresult .chart-summary-card,#lpresult .lpj-top');
     Array.prototype.forEach.call(cards, function (c) {
       c.style.setProperty('background', BURG, 'important');
@@ -323,25 +335,191 @@
       c.style.setProperty('box-shadow', '0 10px 26px rgba(74,18,36,.22)', 'important');
       c.style.setProperty('color', '#FFF3D6', 'important');
       var soft = '.lph-k,.lph-cap,.lph-cap *,.lpd-k,small,.lph-lbl';
-      Array.prototype.forEach.call(c.querySelectorAll(soft), function (e) {
+      each(c.querySelectorAll(soft), function (e) {
         e.style.setProperty('color', 'rgba(255,243,214,.8)', 'important');
       });
       var chips = '.lph-m>span,.lpd-chip';
-      Array.prototype.forEach.call(c.querySelectorAll(chips), function (e) {
+      each(c.querySelectorAll(chips), function (e) {
         e.style.setProperty('background', 'rgba(255,255,255,.14)', 'important');
         e.style.setProperty('border', '1px solid rgba(217,185,121,.5)', 'important');
         e.style.setProperty('color', '#FFF3D6', 'important');
       });
       var acts = '.lph-tools button,.lph-tools a,.lpd-acts button,.lpd-acts a';
-      Array.prototype.forEach.call(c.querySelectorAll(acts), function (e) {
+      each(c.querySelectorAll(acts), function (e) {
         e.style.setProperty('background', 'rgba(255,255,255,.14)', 'important');
         e.style.setProperty('border', '1px solid rgba(217,185,121,.5)', 'important');
         e.style.setProperty('color', '#FFF3D6', 'important');
       });
-      var num = c.querySelectorAll('.lph-n');
-      Array.prototype.forEach.call(num, function (e) {
+      each(c.querySelectorAll('.lph-n'), function (e) {
         e.style.setProperty('color', '#4A1224', 'important');
         e.style.setProperty('border-color', '#F3DDA0', 'important');
+      });
+
+      /* compact head only where the head block exists; every part is optional */
+      var idRow = c.querySelector('.lph-id');
+      if (!idRow) return;
+      var k = c.querySelector('.lph-k');
+      var about = c.querySelector('.lph-about');
+      var num = c.querySelector('.lph-n');
+      var cap = c.querySelector('.lph-cap');
+      var small = cap ? cap.querySelector('small') : null;
+      var nm = cap ? cap.querySelector('b') : null;
+      var mRow = c.querySelector('.lph-m');
+      var tools = c.querySelector('.lph-tools');
+
+      P(c, {
+        'display': 'grid',
+        'grid-template-columns': '1fr auto',
+        'grid-template-areas': '"k about" "id id" "m m" "tools tools"',
+        'gap': MOB ? '6px 8px' : '7px 10px',
+        'align-items': 'center',
+        'padding': MOB ? '11px 13px' : '12px 14px',
+        'border-radius': '16px',
+        'width': MOB ? '100%' : 'min(340px,100%)',
+        'max-width': MOB ? 'none' : '340px',
+        'height': 'auto',
+        'min-height': '0',
+        'margin': '0 auto',
+        'direction': 'rtl'
+      });
+      P(k, {
+        'grid-area': 'k',
+        'justify-self': 'start',
+        'font-size': '9px',
+        'letter-spacing': '.6px',
+        'text-align': 'right',
+        'line-height': '1',
+        'margin': '0',
+        'padding': '0',
+        'color': 'rgba(255,243,214,.62)'
+      });
+      P(about, {
+        'grid-area': 'about',
+        'justify-self': 'end',
+        'position': 'static',
+        'width': 'auto',
+        'height': 'auto',
+        'padding': '2px 7px',
+        'border-radius': '999px',
+        'background': 'rgba(255,255,255,.10)',
+        'border': '1px solid rgba(217,185,121,.38)',
+        'display': 'inline-flex',
+        'align-items': 'center',
+        'gap': '4px',
+        'font-size': '8.5px',
+        'line-height': '1',
+        'color': 'rgba(255,243,214,.92)',
+        'white-space': 'nowrap',
+        'box-shadow': 'none',
+        'transform': 'none',
+        'margin': '0'
+      });
+      P(about ? about.querySelector('svg') : null, { 'width': '11px', 'height': '11px' });
+      P(idRow, {
+        'grid-area': 'id',
+        'display': 'flex',
+        'align-items': 'center',
+        'gap': '10px',
+        'justify-content': 'flex-start',
+        'margin': '0',
+        'padding': '0'
+      });
+      P(num, {
+        'width': '46px',
+        'height': '46px',
+        'min-width': '46px',
+        'border-radius': '50%',
+        'background': GOLD,
+        'color': '#4A1224',
+        'display': 'grid',
+        'place-items': 'center',
+        'font-size': '22px',
+        'font-weight': '800',
+        'border': '1px solid rgba(255,255,255,.40)',
+        'line-height': '1',
+        'margin': '0',
+        'padding': '0'
+      });
+      P(cap, {
+        'display': 'flex',
+        'flex-direction': 'column',
+        'align-items': 'flex-start',
+        'gap': '3px',
+        'text-align': 'right',
+        'width': 'auto',
+        'min-width': '0',
+        'margin': '0',
+        'padding': '0 0 0 10px',
+        'border-right': '1px solid rgba(255,255,255,.13)',
+        'padding-right': '10px'
+      });
+      P(small, {
+        'font-size': '9px',
+        'line-height': '1',
+        'font-weight': '400',
+        'color': 'rgba(255,243,214,.62)',
+        'margin': '0',
+        'padding': '0'
+      });
+      P(nm, {
+        'font-size': '16px',
+        'line-height': '1.1',
+        'font-weight': '700',
+        'color': CREAM,
+        'white-space': 'nowrap',
+        'margin': '0',
+        'padding': '0'
+      });
+      P(mRow, {
+        'grid-area': 'm',
+        'display': 'flex',
+        'flex-wrap': 'wrap',
+        'gap': '6px',
+        'align-items': 'center',
+        'margin': '0',
+        'padding': '0'
+      });
+      each(mRow ? mRow.children : [], function (e) {
+        P(e, {
+          'font-size': '9.5px',
+          'padding': '2px 8px',
+          'border-radius': '999px',
+          'background': 'rgba(255,255,255,.12)',
+          'border': '1px solid rgba(255,255,255,.16)',
+          'color': CREAM,
+          'line-height': '1.35',
+          'white-space': 'nowrap',
+          'margin': '0'
+        });
+      });
+      P(tools, {
+        'grid-area': 'tools',
+        'display': 'flex',
+        'gap': '6px',
+        'width': '100%',
+        'margin': '0',
+        'padding': '0'
+      });
+      each(tools ? tools.querySelectorAll('button,a') : [], function (b) {
+        P(b, {
+          'flex': '1 1 0',
+          'display': 'inline-flex',
+          'align-items': 'center',
+          'justify-content': 'center',
+          'gap': '4px',
+          'padding': '6px 8px',
+          'border-radius': '9px',
+          'background': 'rgba(255,255,255,.12)',
+          'border': '1px solid rgba(255,255,255,.18)',
+          'color': CREAM,
+          'font-size': '10px',
+          'line-height': '1',
+          'white-space': 'nowrap',
+          'min-width': '0',
+          'margin': '0'
+        });
+        P(b.querySelector('svg'), { 'width': '11px', 'height': '11px' });
+        P(b.querySelector('span'), { 'font-size': '10px', 'line-height': '1', 'white-space': 'nowrap', 'margin': '0' });
       });
     });
   }
@@ -386,6 +564,13 @@
         pending = true;
         setTimeout(function () { pending = false; render(); }, 60);
       }).observe(host, { childList: true, subtree: true });
+    }
+    if (window.addEventListener) {
+      var rt = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(paintCards, 150);
+      });
     }
   }
 
