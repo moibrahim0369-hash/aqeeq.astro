@@ -57,3 +57,30 @@ html body #featured-reader.fc-reader:not(#_a):not(#_b):not(#_c) .fc-sheet{
 html[data-aq-article] #featured-reader .fc-wrap{padding-top:0!important}
 html[data-aq-article] #featured-reader .fc-art2{margin-top:0!important;padding-top:0!important}
 html[data-aq-article] #featured-reader .fc-hero-card{margin-top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
+
+/* ===== تنظيم صفحة المقال ===== */
+/* ١) شيل حبتين التصنيف/القراءة (والورقة تبدأ بالنص) */
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-sheet > .fc-stats{display:none!important}
+/* ٢) أدوات الصورة (رجوع/حفظ/شير) تتشال من فوق — بتتنقل آخر المقال بالجافاسكريبت */
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-hero-tools{display:none!important}
+/* ٣) سطر الأدوات الصغير آخر المقال */
+.fc-end-tools{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 0 4px;padding-top:18px;border-top:1px solid rgba(100,43,60,.12)}
+.fc-end-tools .fc-fab{width:38px;height:38px;opacity:.72}
+.fc-end-tools .fc-fab:hover{opacity:1}
+.fc-end-tools .fc-fab::before{inset:4px;border-radius:10px;background:rgba(253,250,245,.95);border:1px solid rgba(100,43,60,.14);box-shadow:none}
+.fc-end-tools .fc-menu{top:auto!important;bottom:calc(100% + 10px)!important;inset-inline-start:50%!important;inset-inline-end:auto!important;transform:translateX(50%)}
+/* ٤) العناوين الفرعية: عنابي أوضح + شرطة ذهبية قصيرة، والفاصل الرفيع يفضل */
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-body h2{
+  color:#5A1426!important;font:700 1.6rem/1.55 'Amiri',serif!important;
+  margin:38px 0 16px!important;padding:24px 0 0!important;
+  border-top:1px solid rgba(183,138,82,.28)!important;text-shadow:none!important;
+}
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-body h3{
+  color:#5A1426!important;font:700 1.3rem/1.6 'Amiri',serif!important;
+  margin:26px 0 12px!important;padding:0!important;border:0!important;text-shadow:none!important;
+}
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-body h2::after,
+html body #featured-reader.fc-reader:not(#_a):not(#_b) .fc-body h3::after{
+  content:"";display:block;width:54px;height:3px;border-radius:3px;margin:10px 0 0;
+  background:linear-gradient(90deg,#C9A227,#E7CE8C);
+}

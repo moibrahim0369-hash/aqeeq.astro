@@ -510,9 +510,20 @@
       '<div class="fc-art fc-art-cta">' + ctaCard(CAT_CTA[a.category] || 'chart', 'article') + '</div>' +
       '<section class="fc-related" aria-labelledby="fc-rel-t"><h2 id="fc-rel-t">محتوى ذو صلة</h2><div class="fc-grid">' + rel.map(function (x, i) { return card(x, i, true); }).join('') + '</div></section>' +
       '<div class="fc-back-cta"><a class="fc-btn" href="' + (backTarget() ? backTarget()[0] : '#featured-content') + '"><span>' + (backTarget() ? backTarget()[1] : 'العودة إلى المحتوى المميز') + '</span>' + ARROW + '</a></div>';
+    try {
+      var _ht = $('.fc-hero-tools', host), _sw = $('.fc-hero-tools .fc-share', host), _sv = $('.fc-hero-tools [data-fc-save]', host), _act = $('.fc-actions', host);
+      var _bt = $('[data-fc-back]', host); if (_bt && _bt.parentNode) _bt.parentNode.removeChild(_bt);
+      if (_act && (_sw || _sv)) {
+        var _row = document.createElement('div'); _row.className = 'fc-end-tools';
+        if (_sv) _row.appendChild(_sv);
+        if (_sw) _row.appendChild(_sw);
+        _act.appendChild(_row);
+      }
+      if (_ht && _ht.parentNode) _ht.parentNode.removeChild(_ht);
+    } catch (e) { }
     wireSave(host, slug, false);
     wireShare(host, a);
-    $('[data-fc-back]', host).addEventListener('click', goBack);
+    var _be = $('[data-fc-back]', host); if (_be) _be.addEventListener('click', goBack);
     var h1 = $('#fc-art-title', host); if (h1) h1.focus({ preventScroll: true });
   }
   var FROM = {
