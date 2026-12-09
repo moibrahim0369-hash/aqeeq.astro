@@ -41,12 +41,22 @@
     "assets/css/astro-extra-inputs.css",
     "assets/css/saju.css",
     "assets/css/saju-matrix.css",
-    "assets/css/maps2-glass.css",
-    "assets/css/maps2-base.css",
+    "assets/css/maps2-glass.css"
+   ],
+   "file": "assets/css/aq-bundle-4-187d4d53aa.css"
+  },
+  {
+   "sources": [
+    "assets/css/maps2-base.css"
+   ],
+   "file": "assets/css/aq-bundle-5-b28f25659e.css"
+  },
+  {
+   "sources": [
     "assets/css/maps2.css",
     "assets/css/karmic-input.css"
    ],
-   "file": "assets/css/aq-bundle-4-352115252a.css"
+   "file": "assets/css/aq-bundle-6-d95326a938.css"
   },
   {
    "sources": [
@@ -70,7 +80,7 @@
     "assets/css/home-old-sky.css",
     "assets/css/home-old-sky-look.css"
    ],
-   "file": "assets/css/aq-bundle-5-7796054c05.css"
+   "file": "assets/css/aq-bundle-7-7796054c05.css"
   },
   {
    "sources": [
@@ -81,7 +91,7 @@
     "assets/css/topic-badge.css",
     "assets/css/home-featured-fix.css"
    ],
-   "file": "assets/css/aq-bundle-6-340e2ae0ba.css"
+   "file": "assets/css/aq-bundle-8-340e2ae0ba.css"
   },
   {
    "sources": [
@@ -121,20 +131,20 @@
     "assets/css/invest-bg-b.css",
     "assets/css/journey-bg.css"
    ],
-   "file": "assets/css/aq-bundle-7-552b7db090.css"
+   "file": "assets/css/aq-bundle-9-552b7db090.css"
   },
   {
    "sources": [
     "assets/css/topbar-nov29.css",
     "assets/css/topbar-glass-thin.css"
    ],
-   "file": "assets/css/aq-bundle-8-87b80f172f.css"
+   "file": "assets/css/aq-bundle-10-87b80f172f.css"
   },
   {
    "sources": [
     "assets/css/for-you-guest.css"
    ],
-   "file": "assets/css/aq-bundle-9-853590d83e.css"
+   "file": "assets/css/aq-bundle-11-853590d83e.css"
   },
   {
    "sources": [
@@ -146,13 +156,13 @@
     "assets/css/home-daily-moonly.css",
     "assets/css/forecast-fonts-preview.css"
    ],
-   "file": "assets/css/aq-bundle-10-fcbce9fe92.css"
+   "file": "assets/css/aq-bundle-12-fcbce9fe92.css"
   },
   {
    "sources": [
     "assets/css/forecast-cards-cons.css"
    ],
-   "file": "assets/css/aq-bundle-11-7b904063ac.css"
+   "file": "assets/css/aq-bundle-13-7b904063ac.css"
   },
   {
    "sources": [
@@ -161,7 +171,7 @@
     "assets/css/home-forecast-polish.css",
     "assets/css/home-forecast-cons-banner.css"
    ],
-   "file": "assets/css/aq-bundle-12-c8a8488dfc.css"
+   "file": "assets/css/aq-bundle-14-c8a8488dfc.css"
   },
   {
    "sources": [
@@ -176,7 +186,7 @@
     "assets/css/hub-newentries.css",
     "assets/css/home-pill-links.css"
    ],
-   "file": "assets/css/aq-bundle-13-54760b9aa7.css"
+   "file": "assets/css/aq-bundle-15-54760b9aa7.css"
   },
   {
    "sources": [
@@ -196,13 +206,13 @@
     "assets/css/aq-soft-img.css",
     "assets/css/home-dfx-cards-landscape.css"
    ],
-   "file": "assets/css/aq-bundle-14-d1c6cf439d.css"
+   "file": "assets/css/aq-bundle-16-d1c6cf439d.css"
   },
   {
    "sources": [
     "assets/css/aq-lite.css"
    ],
-   "file": "assets/css/aq-bundle-15-75413e5982.css"
+   "file": "assets/css/aq-bundle-17-75413e5982.css"
   },
   {
    "sources": [
@@ -218,7 +228,7 @@
     "assets/css/route-alias.css",
     "assets/css/guest-review-v1.css"
    ],
-   "file": "assets/css/aq-bundle-16-9b2e05345f.css"
+   "file": "assets/css/aq-bundle-18-9b2e05345f.css"
   },
   {
    "sources": [
@@ -227,13 +237,13 @@
     "assets/css/batch2-ui.css",
     "assets/css/star-shine-v1.css"
    ],
-   "file": "assets/css/aq-bundle-17-339524c8f6.css"
+   "file": "assets/css/aq-bundle-19-339524c8f6.css"
   },
   {
    "sources": [
     "assets/css/pulse-hierarchy-v1.css"
    ],
-   "file": "assets/css/aq-bundle-18-93db475a26.css"
+   "file": "assets/css/aq-bundle-20-93db475a26.css"
   }
  ],
  "js": [
