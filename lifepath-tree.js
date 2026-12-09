@@ -226,8 +226,8 @@
   }
 
   var CSS = [
-    'html body section.sec#lifepath#lifepath{background:#fff !important;background-image:none !important}',
-    'html body section.sec#lifepath#lifepath:has(#lpresult:not([hidden])){background:#fff !important;background-image:none !important}',
+    'html.lpr-on body section#lifepath.lpx{background:#fff !important;background-image:none !important}',
+    'html.lpr-on body section#lifepath.lpx:has(#lpresult:not([hidden])){background:#fff !important;background-image:none !important}',
     '#lpresult .lpt-card{order:1;position:relative;contain:layout paint style;content-visibility:auto;contain-intrinsic-size:auto 700px;margin:0 auto 4px;padding:14px 12px 10px;border-radius:24px;border:1px solid rgba(210,174,108,.55);background:radial-gradient(760px 420px at 50% 30%,#FFFDF8,#fff 72%);box-shadow:0 1px 0 #fff inset,0 10px 26px rgba(74,18,36,.07)}',
     '#lpresult .lpt-head{text-align:center;margin:0 0 6px}',
     '#lpresult .lpt-k{display:block;font:700 11px/1.6 Cairo,sans-serif;letter-spacing:.14em;color:#9a7435}',
@@ -251,6 +251,21 @@
     '#lpresult .lpt-fpi{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid rgba(210,174,108,.7)}',
     '#lpresult .lpt-fpi b{font:700 15px/1 Amiri,serif;color:#642B3C}',
     '#lpresult .lpt-fpi small{font:500 10.5px/1.3 Cairo,sans-serif;color:#8d7a6a}',
+    '/* matrix parity: same metrics as the destiny-matrix page */',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpg-row{padding:20px 18px !important;margin:0 0 12px !important;gap:14px !important;background:linear-gradient(#FFFEFA,#F8F2E6) !important;border:1px solid rgba(198,168,124,.22) !important;border-radius:20px !important;box-shadow:0 6px 20px rgba(90,24,42,.06),0 1px 3px rgba(90,24,42,.04) !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpg-row .lpg-ic{width:44px !important;height:44px !important;border-radius:15px !important;border:1px solid rgba(197,160,89,.7) !important;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(232,207,152,.35)) !important;color:#8A6A1E !important;font-size:19.2px !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpg-row .lpg-tx{gap:3px !important;font-family:Amiri,Georgia,serif !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpg-row .lpg-tx b{font:700 18.4px/1.5 Amiri,Georgia,serif !important;color:#4A1521 !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpg-row .lpg-tx small{font:500 15px/1.85 Amiri,Georgia,serif !important;color:#2D2D2D !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpg-row .lpg-go{font-size:26px !important;color:#C5A059 !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpg-row[aria-expanded="true"]+.lpm-panel{padding:20px 16px 24px !important;background:#FFFEFA !important;border:1px solid rgba(198,168,124,.22) !important;border-top:0 !important;border-radius:0 0 20px 20px !important;margin:-12px 0 12px !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-m>span{padding:3px 9px !important;border-radius:999px !important;font:600 10.88px/1.5 "IBM Plex Sans Arabic",sans-serif !important;color:#4A1224 !important;background:rgba(255,255,255,.6) !important;border:1px solid rgba(200,161,90,.45) !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .chart-summary-card .lph-tools button{padding:5px 10px !important;border-radius:999px !important;font:600 11.52px/1.5 "IBM Plex Sans Arabic",sans-serif !important;color:#6A2038 !important;background:rgba(255,255,255,.6) !important;border:1px solid rgba(200,161,90,.55) !important;box-shadow:none !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpd-chips .lpd-chip{padding:3px 9px !important;border-radius:999px !important;font:600 10.88px/1.5 "IBM Plex Sans Arabic",sans-serif !important;color:#4A1224 !important;background:rgba(255,255,255,.6) !important;border:1px solid rgba(200,161,90,.45) !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpd-acts button,html.lpr-on body #lifepath.lpx #lpresult .lpd-acts a{padding:5px 10px !important;border-radius:999px !important;font:600 11.52px/1.5 "IBM Plex Sans Arabic",sans-serif !important;color:#6A2038 !important;background:rgba(255,255,255,.6) !important;border:1px solid rgba(200,161,90,.55) !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs{padding:6px !important;border-radius:16px !important;gap:8px !important;background:rgba(255,253,248,.8) !important;border:1px solid rgba(183,138,82,.32) !important;box-shadow:inset 0 1px 3px rgba(74,26,43,.12) !important;margin:16px 0 !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button{padding:9px 4px !important;border-radius:11px !important;font:700 13.44px/1.9 "IBM Plex Sans Arabic",sans-serif !important}',
+    'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button[aria-selected="true"],html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button.is-on{background:linear-gradient(135deg,#8A3350,#6A2038 55%,#4A1224) !important;color:#FFF3D6 !important;border-color:transparent !important;box-shadow:0 3px 10px rgba(74,18,36,.25) !important}',
     '@media(max-width:820px){#lpresult .lpt-card{padding:10px 6px 8px;border-radius:20px}#lpresult .lpt-p{width:44px;height:44px;font-size:17px}#lpresult .lpt-p .lpt-lb{font-size:8px}#lpresult .lpt-trunk{width:58px;height:58px;font-size:26px}#lpresult .lpt-c{width:24px;height:24px;font-size:12px}#lpresult .lpt-h{font-size:1.14rem}}'
   ].join('\n');
 
@@ -266,6 +281,10 @@
     var host = document.getElementById('lpresult');
     if (!host || host.hasAttribute('hidden') || host.children.length < 3) return;
     var existing = host.querySelector('.' + ROOT_ID) || document.getElementById(ROOT_ID);
+    /* the site's own !important rules win over stylesheet selectors, so force white inline */
+    var sec = document.getElementById('lifepath');
+    if (sec) { sec.style.setProperty('background', '#fff', 'important'); sec.style.setProperty('background-image', 'none', 'important'); }
+    host.style.setProperty('background', '#fff', 'important');
     var d = readData();
     if (!d.lp) return;
     var sig = d.lp + '|' + d.peaks.map(function (p) { return p.v + p.age; }).join(',') + '|' +
