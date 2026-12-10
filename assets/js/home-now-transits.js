@@ -231,9 +231,30 @@
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
   var PILL = '<div class="nt-head"><button type="button" class="nt-pill" data-open-page aria-label="العبورات الآن، افتح صفحة العبورات"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات الآن</h2></span><span class="nt-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></button></div>';
+  /* شريط التواريخ: نفس شريط قسم التوقعات بالحرف (نفس الشيبس ونفس زر الشهر)
+     الاختيار يمر على window.AqDay، فالعبورات تُحسب من جديد على التاريخ المختار. */
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var CAL_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
+  function selectedMs() { return window.AqDay ? window.AqDay.get() : Date.now(); }
+  function endToday() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1).getTime(); }
+  function chips() {
+    var sel = new Date(selectedMs()), today = new Date(), out = '';
+    for (var k = -3; k < 2; k++) {
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + k), lock = d.getTime() >= endToday(),
+        on = d.getFullYear() === sel.getFullYear() && d.getMonth() === sel.getMonth() && d.getDate() === sel.getDate();
+      out += '<button type="button" class="nt-chip' + (on ? ' on' : '') + (lock ? ' lock' : '') + '" data-ms="' + (d.getTime() + 9 * 36e5) + '"' + (lock ? ' disabled aria-disabled="true"' : '') + '><b>' + d.getDate() + '</b></button>';
+    }
+    return out;
+  }
+  function daysBar() {
+    var cal = !!document.querySelector('#dfx .dfx-calbtn');
+    return '<div class="nt-days"><div class="nt-chips">' + chips() + '</div>' +
+      (cal ? '<button type="button" class="nt-calbtn" aria-label="فتح تقويم الشهر">' + CAL_ICO + '<small class="nt-mon">' + MONTHS[new Date(selectedMs()).getMonth()] + '</small></button>' : '') +
+      '</div>';
+  }
   function renderHome() {
     var main = ITEMS.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
-    HOME.innerHTML = PILL + '<div class="nt-track" tabindex="0">' + main.map(card).join('') + '</div>';
+    HOME.innerHTML = PILL + daysBar() + '<div class="nt-track" tabindex="0">' + main.map(card).join('') + '</div>';
   }
   function pushH() { try { history.pushState({ nt: 1 }, ''); pushed++; } catch (e) { } }
   function closeTop() {
@@ -428,6 +449,10 @@
     ts.parentNode.insertBefore(HOME, ts); renderHome();
     HOME.addEventListener('click', function (e) {
       if (e.target.closest('[data-open-page]')) return openPage();
+      /* زر الشهر يفتح نفس تقويم قسم التوقعات، والشيبس تختار اليوم من نفس المفتاح */
+      if (e.target.closest('.nt-calbtn')) { var cb = document.querySelector('#dfx .dfx-calbtn'); if (cb) cb.click(); return; }
+      var ch = e.target.closest('.nt-chip');
+      if (ch) { if (!ch.disabled && window.AqDay) window.AqDay.set(+ch.getAttribute('data-ms')); return; }
       cardTap(e, e.target.closest('.nt-card'));
     });
     if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });

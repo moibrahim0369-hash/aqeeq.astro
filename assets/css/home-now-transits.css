@@ -3,7 +3,7 @@
 @keyframes ntsw{0%{transform:translateX(-160%)}60%,100%{transform:translateX(420%)}}
 @keyframes ntin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 html body #nowtr{direction:rtl;margin:34px 0 30px;font-family:"Cairo",sans-serif}
-html body #nowtr .nt-head{display:flex;justify-content:flex-start;padding:0 16px}
+html body #nowtr .nt-head{display:flex;justify-content:center;padding:0 16px;margin:0 0 2px;--aq-font-title:"Cairo",sans-serif}
 html body .nt-pill{box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;padding:5px 8px 5px 6px;border-radius:999px;direction:rtl;font-family:"Cairo",sans-serif;background:linear-gradient(135deg,#fffefb,#fbf3e3 60%,#fffdf8);border:1px solid rgba(200,150,58,.55);box-shadow:0 6px 14px rgba(120,80,40,.13),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent;color:#111}
 html body .nt-pill::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);animation:ntsw3 3s ease-in-out infinite;pointer-events:none}
 html body .nt-pi{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6b1e34;background:linear-gradient(160deg,#fff,#f3dfae);border:1px solid rgba(200,150,58,.7);box-shadow:0 4px 10px rgba(150,100,40,.22),inset 0 1px 0 #fff}
@@ -11,6 +11,20 @@ html body .nt-pt h2{margin:0;font-size:1.05rem;font-weight:800;color:#111;font-f
 html body .nt-pc{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(107,30,52,.09);color:#6b1e34}
 html body .nt-pc svg{width:14px;height:14px;stroke-width:2.4}
 html body #nowtr .nt-track{display:flex;gap:12px;overflow-x:auto;padding:16px 16px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+/* عنوان القسم: نفس عنوان قسم التوقعات بالحرف (Cairo 800، #111) بدل كلمة بتلمع */
+html body #nowtr .nt-head .nt-pt h2{font-family:"Cairo",sans-serif!important;font-size:1.05rem;font-weight:800;line-height:1.2;color:#111;background:none;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#111;animation:none;text-shadow:none}
+/* شريط التواريخ: نفس صندوق وشيبس قسم التوقعات (المقاسات مأخوذة من #dfx .dfx-days/.dfx-chip) */
+html body #nowtr .nt-days{box-sizing:border-box;display:flex;align-items:center;gap:6px;margin:12px 16px 0;padding:8px;border:1px solid rgba(176,141,70,.2);border-radius:20px;background:#fffdf9;box-shadow:0 8px 22px rgba(120,80,60,.08);direction:rtl}
+html body #nowtr .nt-chips{display:flex;flex:1;min-width:0;gap:5px}
+html body #nowtr .nt-chip{box-sizing:border-box;flex:1;min-width:0;height:46px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(176,141,70,.3);border-radius:20px;background:linear-gradient(160deg,#fff,#f7f1e6);box-shadow:0 6px 16px rgba(120,80,60,.1),inset 0 1px 0 #fff;color:#3b1a24;-webkit-tap-highlight-color:transparent;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+html body #nowtr .nt-chip b{font:700 1.05rem/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#3b1a24}
+html body #nowtr .nt-chip.on{position:relative;overflow:hidden;background:linear-gradient(160deg,#a02a4c 0%,#6b1e34 45%,#3b0d1c 100%);border:1px solid #8c2a47;box-shadow:0 10px 22px rgba(107,30,52,.45),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(0,0,0,.25)}
+html body #nowtr .nt-chip.on::before{content:"";position:absolute;left:6%;right:6%;top:3%;height:46%;border-radius:16px 16px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.04))}
+html body #nowtr .nt-chip.on b{position:relative;color:#fff}
+html body #nowtr .nt-chip.lock{opacity:.45;cursor:default;box-shadow:none}
+html body #nowtr .nt-calbtn{box-sizing:border-box;flex:0 0 auto;width:44px;height:48px;margin:0;padding:4px 0;display:grid;place-items:center;gap:2px;cursor:pointer;border:1px solid rgba(176,141,70,.3);border-radius:20px;background:linear-gradient(160deg,#fff,#f7f1e6);box-shadow:0 6px 16px rgba(120,80,60,.1),inset 0 1px 0 #fff;color:#6b1e34;-webkit-tap-highlight-color:transparent}
+html body #nowtr .nt-calbtn svg{width:22px;height:22px}
+html body #nowtr .nt-calbtn small{font:600 9.6px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#8a6a2f;text-align:center}
 html body #nowtr .nt-track::-webkit-scrollbar{display:none}
 /* البطاقة العريضة */
 html body .nt-card{box-sizing:border-box;position:relative;flex:none;width:318px;height:148px;border:0;padding:0;border-radius:24px;overflow:hidden;cursor:pointer;text-align:right;direction:rtl;font-family:"Cairo",sans-serif;color:#fff;background:#3a2530 var(--bg) center/cover;box-shadow:0 10px 22px rgba(80,40,30,.28),inset 0 0 0 1px rgba(255,255,255,.22);scroll-snap-align:center;-webkit-tap-highlight-color:transparent;isolation:isolate}
