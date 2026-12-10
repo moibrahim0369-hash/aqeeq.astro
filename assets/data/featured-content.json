@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T21:15:00+02:00",
+ "updatedAt": "2026-12-10T21:48:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -16307,7 +16307,7 @@
    "coverImage": "assets/images/covers-new/bold-new-dress-you-hesitate-to-leave-in.jpg",
    "hook": "الثوب الجديد يعرض عليك نسخة منك لم تقابلها بعد، وأنت لم تقرر إن كنت تريد مقابلتها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-new-dress-you-hesitate-to-leave-in.json"
   },
@@ -16324,7 +16324,7 @@
    "coverImage": "assets/images/covers-new/bold-hand-reaching-in-crowd.jpg",
    "hook": "ثانية واحدة من الإمساك، ثم يبقى المشهد يدور في رأسك طوال اليوم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hand-reaching-in-crowd.json"
   },
@@ -16341,7 +16341,7 @@
    "coverImage": "assets/images/covers-new/bold-hiccups-laugh-close.jpg",
    "hook": "أحيانًا يقرّبكما الضحك أكثر مما تفعل أصدق الكلمات، وأحيانًا لا تعرفان من منكما بدأ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hiccups-laugh-close.json"
   },
@@ -16443,7 +16443,7 @@
    "coverImage": "assets/images/covers-new/bold-deep-breath-before-he-says-i-love-you.jpg",
    "hook": "ثانية واحدة بين النفَس والكلمة تحمل أكثر مما تحمله الكلمة نفسها. من يعبرها يعرف أنه يخاطر بشيء لا يُسترد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-deep-breath-before-he-says-i-love-you.json"
   },
@@ -16460,7 +16460,7 @@
    "coverImage": "assets/images/covers-new/bold-photo-taken-unaware.jpg",
    "hook": "ما نخفيه عن أنفسنا قد يكون أجمل ما فينا، وأحيانًا يلتقطه شخص آخر قبل أن ننتبه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-photo-taken-unaware.json"
   },
@@ -16477,7 +16477,7 @@
    "coverImage": "assets/images/covers-new/bold-sofa-closer-movie.jpg",
    "hook": "لم يقرر أحدكما أن يقترب، ومع ذلك اقترب كل منكما.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sofa-closer-movie.json"
   },
@@ -16494,7 +16494,7 @@
    "coverImage": "assets/images/covers-new/bold-morning-tea-made-for-you.jpg",
    "hook": "...وبين النوم واليقظة تصلك الرائحة قبل أي صوت، وتفهم أن أحدًا فكّر فيك قبل أن تفكر في نفسك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-morning-tea-made-for-you.json"
   },
@@ -16511,7 +16511,7 @@
    "coverImage": "assets/images/covers-new/bold-waiting-outside-door.jpg",
    "hook": "ثوانٍ قليلة بين وصوله ودخوله، وفيها كل ما يخاف أن يقوله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-waiting-outside-door.json"
   },
@@ -16528,7 +16528,7 @@
    "coverImage": "assets/images/covers-new/bold-goodnight-said-twice-on-the-phone.jpg",
    "hook": "جملة وداع تتكرر بصوت أخفض في كل مرة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-goodnight-said-twice-on-the-phone.json"
   },
@@ -16613,7 +16613,7 @@
    "coverImage": "assets/images/covers-new/bold-forehead-to-forehead.jpg",
    "hook": "لا قبلة ولا كلام، فقط جبهتان تتلامسان وأنفاس تتشابك، ودقيقة يبتعد فيها العالم قليلًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-forehead-to-forehead.json"
   },
@@ -16630,7 +16630,7 @@
    "coverImage": "assets/images/covers-new/bold-ankle-glance.jpg",
    "hook": "تفصيلة لا ينتبه إليها صاحبها، وهو ينتبه إليها قبل كل شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-ankle-glance.json"
   },
@@ -16647,7 +16647,7 @@
    "coverImage": "assets/images/covers-new/bold-half-open-door-you-stand-and-do-not-enter.jpg",
    "hook": "شق ضوء على الأرض، وصوته في الداخل، وقدماك لا تقرران.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-half-open-door-you-stand-and-do-not-enter.json"
   },
@@ -16664,7 +16664,7 @@
    "coverImage": "assets/images/covers-new/bold-hair-washing-help.jpg",
    "hook": "ماء دافئ وأصابع حذرة، وعناية لا يمنحها إلا من يحبك حقًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hair-washing-help.json"
   },
@@ -16681,7 +16681,7 @@
    "coverImage": "assets/images/covers-new/bold-necklace-clasp-help.jpg",
    "hook": "ثوانٍ قليلة وأنت تدير له ظهرك، وفيها ما يكفي لتغيير المساء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-necklace-clasp-help.json"
   },
@@ -16800,7 +16800,7 @@
    "coverImage": "assets/images/covers-new/bold-eyebrow-raised-smirk.jpg",
    "hook": "حاجب واحد يرتفع وابتسامة لا تكتمل، ويصلك سؤال كامل بلا كلمة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-eyebrow-raised-smirk.json"
   },
@@ -16817,7 +16817,7 @@
    "coverImage": "assets/images/covers-new/bold-towel-after-sea.jpg",
    "hook": "ماء مالح على الجلد، وشمس تميل إلى الغروب، وذراعان تحيطان بك بقماش دافئ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-towel-after-sea.json"
   },
@@ -16834,7 +16834,7 @@
    "coverImage": "assets/images/covers-new/bold-warm-palms-on-your-neck-winter.jpg",
    "hook": "اليدان الدافئتان لغة أقدم من الكلام، وأصدق منه في الشتاء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-warm-palms-on-your-neck-winter.json"
   },
@@ -16851,7 +16851,7 @@
    "coverImage": "assets/images/covers-new/bold-chin-lifted-finger.jpg",
    "hook": "لم يقل كلمة، ومع ذلك فهمت أن عليك أن تنظر إليه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-chin-lifted-finger.json"
   },
@@ -16868,7 +16868,7 @@
    "coverImage": "assets/images/covers-new/bold-gift-wrapped-by-him.jpg",
    "hook": "ورق متجعد وشريط معقود بعناء، وتكتشف أن الهدية الحقيقية هي الجهد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-gift-wrapped-by-him.json"
   },
@@ -16987,7 +16987,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لقمة واحدة على شوكته، ونظرة تنتظر أن تفتح فمك، وحرارة صغيرة تصعد إلى وجنتيك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-fork-shared-bite.json"
   },
