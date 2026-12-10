@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
 
+# مجلدات داخلية: مستندات المشروع والسكربتات والاستوديو ومعاينات التصميم
+Disallow: /docs/
+Disallow: /scripts/
+Disallow: /reports/
+Disallow: /tests/
+Disallow: /supabase/
+Disallow: /studio/
+Disallow: /preview/
+Disallow: /preview-app/
+Disallow: /i18n/
+Disallow: /*.md$
+
 Sitemap: https://aqeeqastro.com/sitemap.xml
