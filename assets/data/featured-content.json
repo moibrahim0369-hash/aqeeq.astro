@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T22:31:00+02:00",
+ "updatedAt": "2026-12-10T22:36:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -29336,6 +29336,606 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-series-screen/the-moment-you-put-the-phone-face-down.json"
+  },
+  {
+   "id": "article-the-home-you-lock-and-breathe-in",
+   "slug": "the-home-you-lock-and-breathe-in",
+   "title": "البيت اللي بتقفل بابه وبتتنفس",
+   "category": "يوميات وهوية",
+   "excerpt": "إغلاق باب البيت في نهاية اليوم لحظة يلاحظها قليلون. فيها ينتقل الإنسان من ضجيج الشارع إلى مساحة تخصه، وقد تكشف ما يطلبه من بيته بعد أن يسكن فيه.",
+   "keywords": [
+    "البيت الرابع",
+    "البيت",
+    "الراحة",
+    "المساحة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تغلق باب الشقة، وتضع المفتاح، وتسمع صوت البيت من غير أحد، فتتنفس بعمق كأنك كنت تحبس نفسك ساعات.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-home-you-lock-and-breathe-in.json"
+  },
+  {
+   "id": "article-the-room-that-does-not-feel-yours",
+   "slug": "the-room-that-does-not-feel-yours",
+   "title": "الغرفة اللي بتحس إنها مش بتاعتك",
+   "category": "يوميات وهوية",
+   "excerpt": "غرفة يسكنها المرء سنوات وتبقى غريبة عنه ليست حالة نادرة. الملكية وحدها لا تصنع الألفة، والألفة تحتاج إلى شيء يفعله الساكن في المكان لا إلى ورقة تثبت أنه له.",
+   "keywords": [
+    "القمر في الرابع",
+    "الغرفة",
+    "الألفة",
+    "الملكية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل الغرفة، وتضع حقيبتك، وتجلس على السرير، ثم تنظر حولك كأنك في مكان مستعار.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-room-that-does-not-feel-yours.json"
+  },
+  {
+   "id": "article-when-you-return-to-your-parents-house-after-years",
+   "slug": "when-you-return-to-your-parents-house-after-years",
+   "title": "لما ترجع بيت أهلك بعد سنين",
+   "category": "يوميات وهوية",
+   "excerpt": "العودة إلى بيت الأهل بعد سنوات طويلة تجربة تحمل شيئين في وقت واحد: المكان الذي لم يتغير، والشخص الذي تغير كثيرًا. وبينهما يتضح ما بقي من البداية وما انتهى.",
+   "keywords": [
+    "البيت الرابع",
+    "العودة",
+    "الأهل",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح باب البيت القديم، فتشمّ نفس الرائحة، وتسمع نفس الصوت، ثم تدرك أنك لا تعرف أين تضع حقيبتك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/when-you-return-to-your-parents-house-after-years.json"
+  },
+  {
+   "id": "article-the-flat-you-tidy-when-you-are-upset",
+   "slug": "the-flat-you-tidy-when-you-are-upset",
+   "title": "الشقة اللي بترتبها كل ما تتضايق",
+   "category": "يوميات وهوية",
+   "excerpt": "ترتيب البيت بعد خلاف ليس نظافة فقط. الحركة بين الغرف تعطي الجسم شيئًا يفعله حين يعجز عن الكلام، والسؤال ما الذي يحاول المرء أن يرتبه فعلًا في تلك الساعة.",
+   "keywords": [
+    "البيت السادس",
+    "الترتيب",
+    "التحكم",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تغلق الهاتف بعد خلاف، ثم تقف، وتفتح الدولاب، وتبدأ في ترتيب الملابس.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-flat-you-tidy-when-you-are-upset.json"
+  },
+  {
+   "id": "article-the-corner-nobody-sits-in",
+   "slug": "the-corner-nobody-sits-in",
+   "title": "الركن اللي في الشقة اللي محدش بيقعد فيه",
+   "category": "يوميات وهوية",
+   "excerpt": "في معظم البيوت ركن مهيأ ولا يستخدمه أحد، ويبقى سنوات على حاله. وجوده يقول إن البيت أكبر من حاجة ساكنيه، أو إن فيه شيئًا مؤجلًا لم يُقرر بعد.",
+   "keywords": [
+    "القمر في الرابع",
+    "الركن",
+    "البيت",
+    "المساحة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "في كل شقة ركن لا يجلس فيه أحد: كرسي في الصالون، أو زاوية فيها نبات، أو مقعد قريب من الباب.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-corner-nobody-sits-in.json"
+  },
+  {
+   "id": "article-when-you-move-house-and-you-do-not-want-to",
+   "slug": "when-you-move-house-and-you-do-not-want-to",
+   "title": "لما تنقل بيتًا وانت مش عايز",
+   "category": "يوميات وهوية",
+   "excerpt": "الانتقال إلى بيت أفضل لا يعني بالضرورة أن يقتنع المرء به. بعض الانتقالات تنجح في الورق وتفشل في الشعور، لأن ما يجعل المكان بيتًا ليس مواصفاته ولا سعره.",
+   "keywords": [
+    "الرابع في الثور",
+    "الانتقال",
+    "البيت",
+    "الخسارة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تحمل أول كرتون إلى الشقة الجديدة، وتقفه في المدخل، وتنظر إلى الغرفة الفارغة، وتضع الكرتون على الأرض.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/when-you-move-house-and-you-do-not-want-to.json"
+  },
+  {
+   "id": "article-the-house-that-is-never-quiet",
+   "slug": "the-house-that-is-never-quiet",
+   "title": "البيت اللي فيه صوت دائمًا",
+   "category": "يوميات وهوية",
+   "excerpt": "بيت لا يهدأ فيه الصوت طوال اليوم له مزاجه الخاص. الأصوات تعطي المكان حياة وتأخذ منه السكون في الوقت نفسه، والساكن هو من يحدد أي الاثنين يحتاجه الآن.",
+   "keywords": [
+    "الرابع في الجوزاء",
+    "الصوت",
+    "البيت",
+    "الضجيج"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الباب فتسمع التلفاز، وصوت أحد يتكلم في المطبخ، وراديو من غرفة أخرى، وكل هذا في وقت واحد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-house-that-is-never-quiet.json"
+  },
+  {
+   "id": "article-the-street-where-you-talk-to-yourself",
+   "slug": "the-street-where-you-talk-to-yourself",
+   "title": "الشارع اللي بتمشي فيه وانت بتحكي مع نفسك",
+   "category": "يوميات وهوية",
+   "excerpt": "الحديث مع النفس في شارع مألوف عادة يمر بها كثيرون. الكلام هنا ليس جنونًا ولا حكمة، بل طريقة يفكر بها الإنسان حين يظن أن أحدًا لا ينتبه إليه ولا يقاطع أفكاره.",
+   "keywords": [
+    "عطارد في الثالث",
+    "الحديث",
+    "الشارع",
+    "التفكير"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تخرج من البيت بلا هدف، وتبدأ في الكلام مع نفسك بصوت منخفض، وتكمل الحديث حتى تنتبه فجأة أنك في منتصف الشارع.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-street-where-you-talk-to-yourself.json"
+  },
+  {
+   "id": "article-the-place-you-go-when-you-need-to-cry",
+   "slug": "the-place-you-go-when-you-need-to-cry",
+   "title": "المكان اللي بتروح له لما تحتاج تبكي",
+   "category": "يوميات وهوية",
+   "excerpt": "لكل واحد تقريبًا مكان يذهب إليه ليبكي بعيدًا عن بيته. اختيار المكان يكشف ما لا يستطيع الإنسان فعله أمام أهله، ولماذا تصير المسافة شرطًا لبعض الدموع.",
+   "keywords": [
+    "الثاني عشر",
+    "البكاء",
+    "المكان",
+    "الخصوصية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تخرج من البيت في وقت متأخر، وتذهب إلى مكان تعرفه وحدك، وتجلس فيه حتى تهدأ.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-place-you-go-when-you-need-to-cry.json"
+  },
+  {
+   "id": "article-the-roof-you-go-up-to",
+   "slug": "the-roof-you-go-up-to",
+   "title": "السطح اللي بتطلع له",
+   "category": "يوميات وهوية",
+   "excerpt": "السطح مساحة غريبة في المدينة: قريبة من البيت وبعيدة عن الناس. من يصعد إليه يبحث عن هواء أو مسافة، ويرى مدينته من زاوية تجعل حجم يومه أصغر قليلًا.",
+   "keywords": [
+    "الرابع والعاشر",
+    "السطح",
+    "المسافة",
+    "المدينة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تصعد السلالم الأخيرة، وتفتح الباب، فتجد الهواء والسماء، ومدينة كاملة تحتك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-roof-you-go-up-to.json"
+  },
+  {
+   "id": "article-when-you-feel-trapped-in-your-house",
+   "slug": "when-you-feel-trapped-in-your-house",
+   "title": "لما تحس إنك محبوس في بيتك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يصير البيت أصغر في الشعور مما هو في الواقع، ويصير الخروج منه خطوة ثقيلة. هذا الشعور لا يخص مساحة المكان بقدر ما يخص ما ينتظر المرء خارجه.",
+   "keywords": [
+    "زحل في الرابع",
+    "البيت",
+    "الحبس",
+    "الخروج"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الباب لتخرج، فتتراجع، وتغلق الباب، وتقف في المدخل من غير أن تعرف لماذا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/when-you-feel-trapped-in-your-house.json"
+  },
+  {
+   "id": "article-the-house-that-is-always-cold",
+   "slug": "the-house-that-is-always-cold",
+   "title": "البيت اللي بتحس فيه بالبرد مهما كان الجو",
+   "category": "يوميات وهوية",
+   "excerpt": "برودة البيت ليست دائمًا في درجة الحرارة. بعض البيوت دافئة في الشتاء وباردة في الشعور، وما تحتاجه ليس تدفئة بل شيء آخر لا تعطيه الجدران.",
+   "keywords": [
+    "القمر في الجدي",
+    "البرد",
+    "البيت",
+    "الدفء"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل البيت في يوم حار، وتجلس، وتشعر ببرد في كتفيك، وتذهب لتحضر بطانية في شهر يوليو.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-house-that-is-always-cold.json"
+  },
+  {
+   "id": "article-the-kitchen-with-no-sound",
+   "slug": "the-kitchen-with-no-sound",
+   "title": "المطبخ اللي فيه سكات",
+   "category": "يوميات وهوية",
+   "excerpt": "المطبخ مكان كلام في معظم البيوت، وفيه تُقال أشياء لا تُقال في غيره. وحين يصمت المطبخ سنوات، يكون السكوت خبرًا عن البيت أكثر من أي خلاف معلن.",
+   "keywords": [
+    "الرابع والثاني عشر",
+    "المطبخ",
+    "السكوت",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل المطبخ لتحضر كوب شاي، فتجد أحدًا واقفًا أمام الحوض، ولا يقول شيئًا، ولا ترفع أنت صوتك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-kitchen-with-no-sound.json"
+  },
+  {
+   "id": "article-the-hotel-room-where-you-sleep-while-travelling",
+   "slug": "the-hotel-room-where-you-sleep-while-travelling",
+   "title": "غرفة الفندق اللي بتنام فيها وانت مسافر",
+   "category": "يوميات وهوية",
+   "excerpt": "غرفة الفندق تجربة غريبة: سرير مريح ومساحة نظيفة ولا شيء فيها يخصك. بعض الناس ينامون فيها أفضل من بيتهم، وهذا وحده يستحق سؤالًا عن معنى الراحة.",
+   "keywords": [
+    "الرابع في التاسع",
+    "الفندق",
+    "السفر",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل الغرفة، وتضع الحقيبة، وتجلس على السرير، وتسمع صوت التكييف، وتدرك أنك في مكان لا يعرفك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-hotel-room-where-you-sleep-while-travelling.json"
+  },
+  {
+   "id": "article-the-desk-you-arrange-before-you-start",
+   "slug": "the-desk-you-arrange-before-you-start",
+   "title": "المكتب اللي بترتبه قبل ما تبدأ",
+   "category": "يوميات وهوية",
+   "excerpt": "ترتيب المكتب قبل البدء عادة يظنها الناس استعدادًا. غالبًا هي تأجيل مرتب: عمل صغير واضح يُنجز بدلًا من العمل الكبير الذي لا يعرف المرء من أين يبدأه.",
+   "keywords": [
+    "البيت السادس",
+    "المكتب",
+    "البدء",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تجلس لتكتب، ثم تقوم لتغسل الكوب، ثم تعيد ترتيب الأوراق، ثم تفتح التطبيق الذي كنت ستبدأ منه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-desk-you-arrange-before-you-start.json"
+  },
+  {
+   "id": "article-the-place-where-you-feel-like-someone-else",
+   "slug": "the-place-where-you-feel-like-someone-else",
+   "title": "المكان اللي بتحس فيه إنك حد تاني",
+   "category": "يوميات وهوية",
+   "excerpt": "بعض الأماكن تغيّر طريقة الكلام والحركة من غير قرار من أحد. من يعرف نفسه في مكانين يعرف أن الشخصية ليست ثابتة تمامًا، وأن للمكان يدًا في من نكون.",
+   "keywords": [
+    "الطالع",
+    "المكان",
+    "الهوية",
+    "الشخصية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل الحي القديم، فتجد نفسك تمشي بخطوات مختلفة، وتتكلم بنبرة لم تسمعها من سنوات.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-place-where-you-feel-like-someone-else.json"
+  },
+  {
+   "id": "article-the-sea-you-return-to-every-year",
+   "slug": "the-sea-you-return-to-every-year",
+   "title": "البحر اللي بترجع له كل سنة",
+   "category": "يوميات وهوية",
+   "excerpt": "عودة سنوية إلى البحر لا تحتاج إلى سبب واضح. الماء يعطي الجسم شيئًا لا تعطيه المدينة، ومن يعود إليه كل سنة يعرف أن بعض الأماكن تُزار لا لأنها جديدة بل لأنها ثابتة.",
+   "keywords": [
+    "القمر في الحوت",
+    "البحر",
+    "العودة",
+    "الماء"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تصل إلى البحر قبل أن تراه، تشمّ الهواء من بعيد، وتسرع الخطوات من غير أن تقرر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-sea-you-return-to-every-year.json"
+  },
+  {
+   "id": "article-the-house-that-speaks-at-night",
+   "slug": "the-house-that-speaks-at-night",
+   "title": "البيت اللي بيتكلم: أصواته في الليل",
+   "category": "يوميات وهوية",
+   "excerpt": "البيت في الليل يسمع أكثر مما يتكلم. أصواته الصغيرة، من الثلاجة إلى خطوة في الشارع، تعرف عن ساكنيه ما لا يُقال في النهار، وتصير ذاكرة مسموعة.",
+   "keywords": [
+    "الرابع في العقرب",
+    "البيت",
+    "الليل",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنطفئ الأنوار، ويبدأ البيت في الكلام: طقطقة في الخشب، وصوت ماسورة، وخطوة فوقك لا تعرف مصدرها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-house-that-speaks-at-night.json"
+  },
+  {
+   "id": "article-when-you-stay-home-a-week-and-nobody-asks",
+   "slug": "when-you-stay-home-a-week-and-nobody-asks",
+   "title": "لما تفضل في البيت أسبوع ومحدش يسأل",
+   "category": "يوميات وهوية",
+   "excerpt": "أسبوع كامل يمضي ولا يسأل أحد عن غيابك، ويكتشف المرء أنه اختفى من غير أن يقرر. الوحدة لا تصنعها الأحداث الكبيرة، بل يمرّ الصمت سنوات ثم يصير عادة.",
+   "keywords": [
+    "البيت الثاني عشر",
+    "الوحدة",
+    "الاختفاء",
+    "الصمت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تمر أيام، وتفتح الهاتف فلا تجد رسالة، وتدرك أن أحدًا لم يسأل عنك منذ أسبوع.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/when-you-stay-home-a-week-and-nobody-asks.json"
+  },
+  {
+   "id": "article-the-balcony-where-you-stand-every-morning",
+   "slug": "the-balcony-where-you-stand-every-morning",
+   "title": "الشرفة اللي بتقف فيها كل صباح",
+   "category": "يوميات وهوية",
+   "excerpt": "الوقوف في الشرفة كل صباح من غير أن يفعل المرء شيئًا طقس صغير. الدقائق القليلة قبل أن يبدأ اليوم تعطيه ترتيبًا، وتذكّره أن النهار لم يبدأ بعد.",
+   "keywords": [
+    "الطالع في الهواء",
+    "الشرفة",
+    "الصباح",
+    "الوقفة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح باب الشرفة، وتخرج بكوب الشاي، وتقف عند السور، ولا تفعل شيئًا لعشر دقائق.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-balcony-where-you-stand-every-morning.json"
+  },
+  {
+   "id": "article-when-you-feel-out-of-place-at-work",
+   "slug": "when-you-feel-out-of-place-at-work",
+   "title": "لما تحس إنك مش في مكانك في شغلك",
+   "category": "يوميات وهوية",
+   "excerpt": "وظيفة مناسبة لا تعني بالضرورة أن المرء في مكانه. الشعور بالغربة في العمل يخص المكانة أكثر مما يخص الكفاءة، والفرق بين الاثنين يستحق أن يُعرف.",
+   "keywords": [
+    "البيت العاشر",
+    "العمل",
+    "المكانة",
+    "الانتماء"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تجلس في الاجتماع، وتسمع الكلام، وتعرف أنك تستطيع أن تضيف شيئًا، ولا تقول.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/when-you-feel-out-of-place-at-work.json"
+  },
+  {
+   "id": "article-the-house-that-feels-bigger-than-you",
+   "slug": "the-house-that-feels-bigger-than-you",
+   "title": "البيت اللي بتحس إنه أكبر منك",
+   "category": "يوميات وهوية",
+   "excerpt": "بيت واسع وجميل قد يجعل صاحبه يشعر أنه ضيف. الاتساع لا يساوي الألفة، وحين يكون المكان أكبر من حياة ساكنه، يصير السؤال من يسكن من؟",
+   "keywords": [
+    "الرابع في الأسد",
+    "البيت",
+    "الهيبة",
+    "المساحة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل الصالة الواسعة، وتضع حقيبتك على الكرسي، وتجلس في طرفه، وتشعر أنك تأخذ مساحة لا تخصك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-house-that-feels-bigger-than-you.json"
+  },
+  {
+   "id": "article-the-place-where-you-like-to-work-unseen",
+   "slug": "the-place-where-you-like-to-work-unseen",
+   "title": "المكان اللي بتحب تشتغل فيه ومحدش يعرفه",
+   "category": "يوميات وهوية",
+   "excerpt": "بعض الناس يعملون أفضل في مكان لا يعرف فيه أحد أنهم يعملون. الورشة الخفية، من مقهى إلى غرفة صغيرة، تعطي العمل حماية من الأعين ومن الأسئلة في الوقت نفسه.",
+   "keywords": [
+    "الثاني عشر",
+    "العمل",
+    "الخصوصية",
+    "الورشة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تخرج من البيت بحقيبة، وتذهب إلى مقهى بعيد، وتجلس في الطرف، وتعمل ساعات من غير أن يعرف أحد أين أنت.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-place-where-you-like-to-work-unseen.json"
+  },
+  {
+   "id": "article-the-mosque-you-enter-without-praying",
+   "slug": "the-mosque-you-enter-without-praying",
+   "title": "المسجد اللي بتدخله ومش بتصلي",
+   "category": "يوميات وهوية",
+   "excerpt": "دخول المسجد في غير وقت صلاة والجلوس من غير صلاة فعل يفهمه كثيرون. المكان يعطي صمتًا لا يوجد في الشارع، وفيه يجد المرء صيغة لكلام لم يعرف كيف يبدأه.",
+   "keywords": [
+    "التاسع والثاني عشر",
+    "المسجد",
+    "السكينة",
+    "البحث"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل المسجد في وقت لا تكون فيه صلاة، وتجلس في الخلف، ولا تفتح مصحفًا، ولا تقول شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-mosque-you-enter-without-praying.json"
+  },
+  {
+   "id": "article-the-cafe-where-you-go-to-think",
+   "slug": "the-cafe-where-you-go-to-think",
+   "title": "القهوة اللي بتروح لها عشان تعرف نفسك",
+   "category": "يوميات وهوية",
+   "excerpt": "مقهى يُزار للتفكير لا للقهوة ظاهرة معروفة في المدن. الحركة حول الطاولة تساعد على هدوء الداخل، ومن يحتاج أن يفكر يبحث عن ضجيج خفيف لا عن صمت كامل.",
+   "keywords": [
+    "البيت الثالث",
+    "القهوة",
+    "التفكير",
+    "المكان"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تطلب قهوتك، وتجلس في الطاولة نفسها، وتفتح دفترًا، ولا تكتب شيئًا لعشر دقائق.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-cafe-where-you-go-to-think.json"
+  },
+  {
+   "id": "article-when-you-want-to-leave-everything-and-go",
+   "slug": "when-you-want-to-leave-everything-and-go",
+   "title": "لما تحس إنك عايز تسيب كل حاجة وتمشي",
+   "category": "يوميات وهوية",
+   "excerpt": "رغبة مفاجئة في ترك كل شيء والرحيل تظهر في أهدأ الأوقات. قد تكون طلبًا للمسافة فقط، لا للسفر، والفرق بينهما يحدد ما إذا كانت الرحلة حلًا أم مجرد تأجيل.",
+   "keywords": [
+    "القمر في القوس",
+    "السفر",
+    "الهروب",
+    "الحرية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الخريطة على الهاتف، وتكبر المدينة، وترى طريقًا خارجها، وتتخيل نفسك تسلكه الليلة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/when-you-want-to-leave-everything-and-go.json"
+  },
+  {
+   "id": "article-the-house-you-lived-in-for-a-year-without-seeing",
+   "slug": "the-house-you-lived-in-for-a-year-without-seeing",
+   "title": "البيت اللي سكنت فيه سنة ومش عارف شكله",
+   "category": "يوميات وهوية",
+   "excerpt": "سنة كاملة في بيت لا يتذكر المرء شكله ليست نادرة. العين تتعود على المكان فتصير الجدران خلفية، والانتباه هو ما يعيد البيت إلى النظر بعد أن غاب.",
+   "keywords": [
+    "الرابع في العذراء",
+    "الانتباه",
+    "البيت",
+    "التفاصيل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقف في الصالة، وتدرك أنك لا تعرف لون الحائط، ولا عدد النوافذ، ولا شكل الباب من الخارج.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-house-you-lived-in-for-a-year-without-seeing.json"
+  },
+  {
+   "id": "article-the-childhood-place-that-changed",
+   "slug": "the-childhood-place-that-changed",
+   "title": "مكان الطفولة اللي اتغير",
+   "category": "يوميات وهوية",
+   "excerpt": "مكان الطفولة يتغير غالبًا أكثر مما نتوقع، والعودة إليه مقارنة بين نسختين: المكان كما كان في الذاكرة، والمكان كما هو الآن، ولا يتفقان. وبين الاثنين يعرف المرء ما تغير فيه هو.",
+   "keywords": [
+    "القمر والرابع",
+    "الطفولة",
+    "الذاكرة",
+    "التغيير"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقف أمام البيت القديم، فتجده بلون آخر، وبابًا آخر، وشجرة لم تكن هناك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/the-childhood-place-that-changed.json"
+  },
+  {
+   "id": "article-in-the-house-but-not-in-the-house",
+   "slug": "in-the-house-but-not-in-the-house",
+   "title": "لما تحس إنك في البيت ومش في البيت",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يكون الجسد في البيت والعقل في مكان آخر أمر يعرفه كثيرون. هذا الغياب لا يلاحظه أحد، ويصل إلى من حولك قبل أن تصل إليه أنت، لأنهم يتحدثون ولا يجدون من يسمع.",
+   "keywords": [
+    "الرابع والثاني عشر",
+    "الغياب",
+    "الحضور",
+    "الانتباه"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكون في البيت، والهاتف في يدك، والساعة تمشي، وأنت في مكان آخر تمامًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/in-the-house-but-not-in-the-house.json"
+  },
+  {
+   "id": "article-coming-home-at-night-and-the-door-key",
+   "slug": "coming-home-at-night-and-the-door-key",
+   "title": "العودة بالليل ومفتاح الباب",
+   "category": "يوميات وهوية",
+   "excerpt": "العودة في آخر الليل لها طقسها: مفتاح يجد مكانه في الظلام، وباب يعرف صاحبه. وقد يقول هذا الطقس الصغير شيئًا عن معنى أن يكون لك مكان تعود إليه.",
+   "keywords": [
+    "الرابع",
+    "العودة",
+    "الليل",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الباب في الظلام، فيعرفك القفل قبل أن تعرف أنت أنك وصلت.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-space/coming-home-at-night-and-the-door-key.json"
   }
  ]
 }
