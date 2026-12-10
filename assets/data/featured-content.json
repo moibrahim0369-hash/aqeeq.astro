@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T00:45:00+02:00",
+ "updatedAt": "2026-12-11T01:20:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -17535,8 +17535,8 @@
    "keywords": [
     "العلاقات"
    ],
-   "coverAlt": "وردة حمراء على أصابع ممدودة في خلفية سوداء، وشوكة وقطرة حمراء.",
-   "coverImage": "assets/images/articles/2026-12-11/rose-thorn-blood-drop.jpg",
+   "coverAlt": "نسيج أحمر داكن بقطرات",
+   "coverImage": "/assets/images/articles/2026-12-11/red-dark-texture-drops.jpg",
    "hook": "الرف عالٍ، والكتاب واحد، واليدان تقفان في منتصف الحركة كأن أحدًا ضغط على زر الإيقاف.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -17862,8 +17862,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يقشر لك برتقالة ويقدم إليك الفصوص واحدة واحدة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "سيلويت أحمر بشعر متطاير",
+   "coverImage": "/assets/images/articles/2026-12-11/red-silhouette-flowing-hair.jpg",
    "hook": "رائحة القشر تصل قبل الفص الأول، وتفتح في الذاكرة بابًا لا تعرف أنه كان مغلقًا.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18103,8 +18103,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يمد ذراعه عبرك ليشد حزام الأمان ولا يتعجل",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "يد تلمس كرة بنفسجية",
+   "coverImage": "/assets/images/articles/2026-12-11/hand-on-purple-orb.jpg",
    "hook": "وحين انتهى من الحزام لم يتراجع فورًا، وفي هذه الثواني الزائدة كان الكلام كله.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18414,8 +18414,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال لعبة ورق وأصابع تتلامس عند سحب كل ورقة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "أيدٍ متقاربة ووجه أحمر",
+   "coverImage": "/assets/images/articles/2026-12-11/hands-and-red-face.jpg",
    "hook": "يدك تمتد إلى الورقة فتلتقي بيده. مرة، ومرتين، وفي الثالثة لا تتحرك أي من اليدين.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -18568,8 +18568,8 @@
    "keywords": [
     "الشخصية والسمات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يترك محفظته مفتوحة أمامك على الطاولة بلا حذر",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "كولاج فيه طير وزهور",
+   "coverImage": "/assets/images/articles/2026-12-11/collage-bird-flowers.jpg",
    "hook": "بطاقات وأوراق وصورة صغيرة، وثقة لم يقصد صاحبها أن يعلنها.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18619,8 +18619,8 @@
    "keywords": [
     "العلاقات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تمسكين طرف قميصه في سوق مزدحم كي لا تضيعي",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "طير ملفوف بقماش",
+   "coverImage": "/assets/images/articles/2026-12-11/bird-in-cloth.jpg",
    "hook": "ثم يأتي الزحام، فتعود اليد إلى ما كانت عليه في الطفولة: قماش بين إصبعين وظهر تتبعه بثقة.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18927,8 +18927,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يمسك أصابعك وينفخ على طلاء أظافرك الرطب",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "فراشة بنفسجية",
+   "coverImage": "/assets/images/articles/2026-12-11/purple-butterfly.jpg",
    "hook": "كنت قد انتهيت للتو من طلاء أظافرك، ورأيته يدخل الغرفة. ثم حدث ما لم تتوقعه: نفَس دافئ على أطراف الأصابع.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -18944,8 +18944,8 @@
    "keywords": [
     "العلاقات"
    ],
-   "coverAlt": "دوائر بيضاء وبنفسجية متداخلة مع أيدٍ تمسك أشياء صغيرة.",
-   "coverImage": "assets/images/articles/2026-12-11/white-violet-circles.jpg",
+   "coverAlt": "شخص في وهج برتقالي",
+   "coverImage": "/assets/images/articles/2026-12-11/amber-figure-glow.jpg",
    "hook": "ثم ترى الفرشاة الثانية، وتفهم من غير أن يقول أحد شيئًا.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -18997,8 +18997,8 @@
    "keywords": [
     "الطاقة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يمد يده ويسرق بطاطسك دون أن يستأذن",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "عينان على خلفية صفراء",
+   "coverImage": "/assets/images/articles/2026-12-11/yellow-eyes-painting.jpg",
    "hook": "لقيمة صغيرة، وإحساس كبير بأنه صار من بيتك.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -19290,8 +19290,8 @@
    "keywords": [
     "العلاقات"
    ],
-   "coverAlt": "شخص يجلس أعلى هيكل معدني أحمر في ضباب رمادي.",
-   "coverImage": "assets/images/articles/2026-12-11/figure-on-red-frame.jpg",
+   "coverAlt": "حقل أحمر ضبابي",
+   "coverImage": "/assets/images/articles/2026-12-11/red-blur-field.jpg",
    "hook": "لا أريكة ولا ترتيب، فقط ظهران إلى الحائط وحديث يمتد حتى تتعب الساعة قبلكما.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -19326,8 +19326,8 @@
    "keywords": [
     "الطاقة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تطبخان في مطبخ ضيق ومرفقاكما يتلامسان",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "جسد برتقالي في ضوء",
+   "coverImage": "/assets/images/articles/2026-12-11/orange-shadow-figure.jpg",
    "hook": "بصل يُقطع، وملعقة تدور، ومرفقان لا يجدان مكانًا آخر.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -19428,8 +19428,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال صوته يصير أعمق وأبطأ حين يتصل متعباً آخر الليل",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "وجه شاحب قريب",
+   "coverImage": "/assets/images/articles/2026-12-11/pale-face-close.jpg",
    "hook": "الحادية عشرة ليلًا ساعة لها صوت خاص، وهو صوت لا يملكه النهار.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -19584,8 +19584,8 @@
    "keywords": [
     "العلاقات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يمد لك الشوكة بآخر لقمة ولا يأكلها",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "حصان من أسلاك حمراء",
+   "coverImage": "/assets/images/articles/2026-12-11/red-wire-horse.jpg",
    "hook": "من يترك لك آخر قطعة في الطبق يقول شيئًا لا تحمله الكلمات.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -19912,8 +19912,8 @@
    "keywords": [
     "العلاقات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تغسلان أسنانكما معاً أمام مرآة واحدة ونظراتكما تتلاقى",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "بورتريه وردي بتشويش",
+   "coverImage": "/assets/images/articles/2026-12-11/pink-glitch-portrait.jpg",
    "hook": "وجه دون ترتيب، وشعر منفوش، ورغوة تسيل على الذقن. ومع ذلك لا أحد منكما يتحرك ليخفي نفسه.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20274,8 +20274,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يتعلم كلمة من لهجتك ويقولها لك بنطق مضحك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "ظل وجه أحمر",
+   "coverImage": "/assets/images/articles/2026-12-11/red-shadow-portrait.jpg",
    "hook": "حرف لا يخرج كما ينبغي، وقلب يفهم رغم ذلك.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20291,8 +20291,8 @@
    "keywords": [
     "الذات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يضع كتبه على رف مكتبتك بجانب كتبك لأول مرة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صخور أبيض وأسود",
+   "coverImage": "/assets/images/articles/2026-12-11/black-white-rocks.jpg",
    "hook": "هل تدري متى يصير شخص جزءًا من بيتك؟ حين تجد ما يملكه بجانب ما تملكه دون أن يشرح أحد السبب.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20463,8 +20463,8 @@
    "keywords": [
     "الطاقة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تراقبين إبهامه يطرق على المقود وأنتِ بجانبه في الطريق",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "مشهد داكن فيه شخص",
+   "coverImage": "/assets/images/articles/2026-12-11/dark-landscape-figure.jpg",
    "hook": "اترك الموسيقى منخفضة، ولا تلتفت إلى اليد على المقود. هذا ما أمرت به نفسك طوال الطريق.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20583,8 +20583,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تعدّلين له ربطة العنق قبل الباب وهو يمسك بالمفاتيح",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "تمثال رخامي",
+   "coverImage": "/assets/images/articles/2026-12-11/marble-statue.jpg",
    "hook": "ياقة وعقدة ووجهان قريبان، وساعة على الجدار لم تعد مهمة لأحد.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20617,8 +20617,8 @@
    "keywords": [
     "الطاقة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تضعين يدك على بطن صديقتك الحامل فتشعرين بركلة صغيرة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "زهرة بضباب ناعم",
+   "coverImage": "/assets/images/articles/2026-12-11/flower-soft-blur.jpg",
    "hook": "دهشة قصيرة، وضحكة مختنقة، وحياة تتحرك تحت راحة يدك.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -20737,8 +20737,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "صورة تعبيرية لمقال ترتدين سترته الثقيلة في البرد وتشمّين رائحته في الياقة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "سيلويت أزرق ناعم",
+   "coverImage": "/assets/images/articles/2026-12-11/blue-soft-silhouette.jpg",
    "hook": "تقول: تدفأت. والحقيقة أن الدفء لم يعد من القماش وحده.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20754,8 +20754,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يلمس أنفه خدّك وهو يسلّم عليك عند الباب",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "وجهان متقاربان",
+   "coverImage": "/assets/images/articles/2026-12-11/two-faces-close.jpg",
    "hook": "تحية قصيرة عند الباب، وأنفاس قريبة، وانحراف بسيط عن المعتاد لم يُعلَّق عليه.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20806,8 +20806,8 @@
    "keywords": [
     "الطاقة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يدفعك بخفة بوركه في المطبخ وتضحكان كمراهقين",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "شخص بظل برتقالي",
+   "coverImage": "/assets/images/articles/2026-12-11/orange-silhouette-figure.jpg",
    "hook": "مقلاة على النار، ومعلقة في اليد، وحركة صغيرة تدفعك جانبًا فتضحكان كأنكما في السادسة عشرة.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20908,8 +20908,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يمسك قدمك المتعبة ويدلّكها دون أن تطلبي",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "جسد أزرق على وردي",
+   "coverImage": "/assets/images/articles/2026-12-11/blue-figure-on-pink.jpg",
    "hook": "القدمان تحملان اليوم كله ولا يسأل عنهما أحد. فماذا يعني أن يلتفت إليهما إنسان دون أن تطلب؟",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -20943,8 +20943,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يقبّل صدغك وهو يمرّ خلفك دون أن يتوقف",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "وجه أخضر ضبابي",
+   "coverImage": "/assets/images/articles/2026-12-11/blurred-green-face.jpg",
    "hook": "قبلة خفيفة، وخطوات مستمرة، ودهشة تبقى في مكانها.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -20960,8 +20960,8 @@
    "keywords": [
     "الشخصية والسمات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يمسك لك المعطف مفتوحاً وتدخلين فيه وكأنه يحتضنك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "كوبري قزح فوق الماء",
+   "coverImage": "/assets/images/articles/2026-12-11/rainbow-bridge.jpg",
    "hook": "الذراعان الممدودتان لم تحملا هدية، وقد كانتا أجمل من هدية.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -21079,8 +21079,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "تجريد كهرماني دافئ يظهر فيه شكل قلب وشرايين دقيقة.",
-   "coverImage": "assets/images/articles/2026-12-11/amber-heart-anatomy.jpg",
+   "coverAlt": "جذع تشريحي بأوعية",
+   "coverImage": "/assets/images/articles/2026-12-11/anatomical-torso-vessels.jpg",
    "hook": "النبض لا يعرف المجاملة. حين تمسك يد معصمك وتصمت، يصل إلى صاحبها ما حاولت أن تخفيه لسنوات في الكلام.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -21813,8 +21813,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تستيقظين على رائحة قهوة وصينية صغيرة على طرف السرير",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "ضوء دافئ على بيت قديم",
+   "coverImage": "/assets/images/articles/2026-12-11/sepia-village-light.jpg",
    "hook": "لا مناسبة اليوم. لا عيد ولا ذكرى ولا اعتذار. فقط صينية، وزهرة في كوب ماء، ووجه ينتظر عند الباب.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -21970,8 +21970,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يقرّب إليك ملعقة من القدر لتتذوقي ويده الأخرى تحت ذقنك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "جسد أحمر برتقالي",
+   "coverImage": "/assets/images/articles/2026-12-11/red-orange-figure.jpg",
    "hook": "بخار يتصاعد، وعينان تنتظران حكمك، وفم يفتح قبل أن تقرر.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -21988,8 +21988,8 @@
    "keywords": [
     "العلاقات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يدير كرسيه نحوك قليلًا في الاجتماع وكأن الغرفة فارغة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "تكوين أحمر وأخضر فيه شخص",
+   "coverImage": "/assets/images/articles/2026-12-11/red-green-abstract-figure.jpg",
    "hook": "في غرفة مليئة بالناس يستدير كرسي واحد نحوك بزاوية صغيرة. ولا أحد غيرك يلاحظ.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -22145,8 +22145,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "عيون وشفاه ضبابية على ورق مجعّد بألوان باهتة.",
-   "coverImage": "assets/images/articles/2026-12-11/blurred-eyes-on-paper.jpg",
+   "coverAlt": "عين حمراء مكبرة",
+   "coverImage": "/assets/images/articles/2026-12-11/red-eye-macro.jpg",
    "hook": "الصوت الذي يهدئ لا يحتاج إلى حكاية جيدة، يكفيه أن يكون ثابتًا وقريبًا.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -22199,8 +22199,8 @@
    "keywords": [
     "الشخصية والسمات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال ينزع قبعته ويضعها على رأسك ثم يتراجع خطوة ليراك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "شخص وردي بحبيبات",
+   "coverImage": "/assets/images/articles/2026-12-11/pink-grain-figure.jpg",
    "hook": "يحدث أن يعطيك أحدهم شيئًا من نفسه بلا سبب، فتدرك أنك أخذت أكثر من قبعة.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -22319,8 +22319,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يقف خلفك في المطبخ فتشعرين بأنفاسه الدافئة على عنقك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "تجويف أحمر داكن",
+   "coverImage": "/assets/images/articles/2026-12-11/dark-red-cave.jpg",
    "hook": "تتوقف يدك عن التقطيع. لا تلتفت، ولا تريد أن تلتفت. الثانية التالية هي التي تقرر كل شيء.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -22373,8 +22373,8 @@
    "keywords": [
     "الشخصية والسمات"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يضع نظارة القراءة على أنفه فتكتشفين وجهاً لم تعرفيه من قبل",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "شخص في حقل تحت الشمس",
+   "coverImage": "/assets/images/articles/2026-12-11/figure-in-field-sun.jpg",
    "hook": "وضع النظارة وعاد إلى الكتاب، وتحول في ثانية إلى شخص جديد يجلس في الغرفة نفسها.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -23032,8 +23032,8 @@
    "keywords": [
     "الخيانة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال الساعة الأولى بعد أن تعرف",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "جسد باهت بجناح",
+   "coverImage": "/assets/images/articles/2026-12-11/pale-angel-figure.jpg",
    "hook": "وضعت الهاتف على الطاولة بهدوء مخيف. ثم جلست على أرض المطبخ دون أن تعرف كيف وصلت إليها.",
    "publishedAt": "2026-12-05",
    "readingTime": 5,
@@ -23120,8 +23120,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تدعو للوفرة وفي رأسك حساب العجز",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "تكوين أحمر ووردي",
+   "coverImage": "/assets/images/articles/2026-12-11/red-pink-abstract.jpg",
    "hook": "تكتب في دفترك أنك تستحق الكثير، ثم تفتح تطبيق البنك وتشعر بانقباض في المعدة. من منهما تصدّق؟",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
