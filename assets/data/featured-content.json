@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T22:36:00+02:00",
+ "updatedAt": "2026-12-10T22:50:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -19143,7 +19143,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال يلاحظ أن عينيك نزلتا إلى شفتيه وهو يتكلم",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-caught-looking-at-his-lips.jpg",
    "hook": "كان يحكي عن مشروعه. وعيناك، دون إذن منك، نزلتا إلى فمه. وحين رفعتهما كانت عيناه هناك.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -21574,7 +21574,7 @@
     "الحنين"
    ],
    "coverAlt": "صورة تعبيرية لمقال يضع كفه على خدك ويقول إنك متعبة قبل أن تقوليها",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-palm-cradles-your-cheek.jpg",
    "hook": "أصعب ما في التعب أن تخفيه جيدًا، حتى تأتي يد تراه.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -22084,7 +22084,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال تشعرين بنظره يتبعك عبر الغرفة قبل أن تلتفتي",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-his-eyes-follow-you-across-the-room.jpg",
    "hook": "أعترف: كنت أعرف أنه ينظر قبل أن أتأكد. شيء في ظهري أخبرني.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -22903,7 +22903,7 @@
     "الخيانة"
    ],
    "coverAlt": "صورة تعبيرية لمقال خيانة بلا لمس: الرسائل التي لا تُحذف والاسم الذي يُحفظ بلا لقب",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-betrayal-without-touch.jpg",
    "hook": "لم يحدث شيء، هكذا يقول. ومع ذلك تعرف أن شيئًا غادر الغرفة قبل أن يغادر هو.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23141,7 +23141,7 @@
     "الاستغلال"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين يصير الذنب حبلًا في يد من يحبك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-guilt-as-leash.jpg",
    "hook": "قلت إنك لن تحضر، فصمت قليلًا ثم قال: «لا بأس، لا تقلق علي». وقضيت الأسبوع كله في العتاب.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23209,7 +23209,7 @@
     "الظل"
    ],
    "coverAlt": "صورة تعبيرية لمقال ما تزدريه في الآخرين يسكنك أنت",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-shadow-what-you-judge.jpg",
    "hook": "لم يكن في تصرفه ما يستحق كل هذا الغضب، وأنت تعرف ذلك. ومع ذلك لم تنم تلك الليلة.",
    "publishedAt": "2026-12-05",
    "readingTime": 5,
@@ -23226,7 +23226,7 @@
     "الظل"
    ],
    "coverAlt": "صورة تعبيرية لمقال الطيبة التي تخفي غضبًا لم يُسمح له بالكلام",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-shadow-niceness-mask.jpg",
    "hook": "يقولون عنك إنك لا تغضب أبدًا. وأنت تعرف أن هذا لا يعني ما يظنونه.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23260,7 +23260,7 @@
     "الغيرة"
    ],
    "coverAlt": "صورة تعبيرية لمقال الغيرة من صديق قديم لا يعرف أنك تغار",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-jealousy-old-friend.jpg",
    "hook": "يضحكان على جملة من ثلاث كلمات لا تفهمها، وأنت تبتسم بطريقة تظن أنها طبيعية.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23277,7 +23277,7 @@
     "الغيرة"
    ],
    "coverAlt": "صورة تعبيرية لمقال الوقوف الطويل أمام صورة لا تخصك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-jealousy-scroll.jpg",
    "hook": "بدأت بنظرة سريعة. وبعد أربعين دقيقة كنت تعرف اسم أخته وتاريخ رحلتها الأخيرة وما ترتديه في كل مناسبة.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23430,7 +23430,7 @@
     "الحب اللي بيخوّف"
    ],
    "coverAlt": "صورة تعبيرية لمقال الخوف من أن يعرفك أحد حقًا",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-love-fear-of-being-known.jpg",
    "hook": "كانت تحكي له كل شيء عن يومها، إلا الشيء الذي يهم.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23464,7 +23464,7 @@
     "الطاقة اللي بتسحب منك"
    ],
    "coverAlt": "صورة تعبيرية لمقال الشخص الذي لا يتصل إلا حين يكون تعبانًا",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-drain-only-calls-when-sad.jpg",
    "hook": "كل مكالمة منه تبدأ بجملة: «فيك تتكلم شوية؟» وكل مكالمة تنتهي وهو أخف وأنا أثقل.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23911,7 +23911,7 @@
     "الطاقة اللي بتسحب منك"
    ],
    "coverAlt": "صورة تعبيرية لمقال البيت الذي تدخله منتعشًا وتخرج منه منهكًا",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-drain-family-gathering.jpg",
    "hook": "دخلت البيت الساعة سبع، وخرجت الساعة عشر، وأنا أحبهم كلهم، وكنت أتمنى أن أكون في أي مكان آخر.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24030,7 +24030,7 @@
     "الحدس الجسدي"
    ],
    "coverAlt": "صورة تعبيرية لمقال الإشارة التي تجاهلتها ثلاث مرات",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-gut-ignored-signal.jpg",
    "hook": "قلت لنفسي في المرة الأولى إنني أبالغ. وفي الثانية قلت إنني متوتر. وفي الثالثة سكتّ.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24115,7 +24115,7 @@
     "الكذب الصغير"
    ],
    "coverAlt": "صورة تعبيرية لمقال الشيء الذي تظاهرت بحبه ثلاث سنوات",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-lie-pretending-to-like.jpg",
    "hook": "قلت في أول لقاء إنني أحب القهوة السادة، وأنا لا أحبها. وشربتها ثلاث سنوات.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24132,7 +24132,7 @@
     "الكذب الصغير"
    ],
    "coverAlt": "صورة تعبيرية لمقال الكذبة التي لم تقلها",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-lie-omission.jpg",
    "hook": "سألني: «كنت فين؟» فقلت: «خرجت مع الشلة». ولم أذكر أن معهم كان هناك شخص واحد يعرف كل شيء.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24166,7 +24166,7 @@
     "الاحتياج"
    ],
    "coverAlt": "صورة تعبيرية لمقال الخوف من أن تكون عبئًا على أحد",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-need-fear-of-burden.jpg",
    "hook": "في المستشفى قلت لهم لا تتعبوا أنفسكم، وأنا أحتاج أحدًا يجلس بجانبي.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24200,7 +24200,7 @@
     "الوحدة وسط الناس"
    ],
    "coverAlt": "صورة تعبيرية لمقال الوحدة في قاعة فيها ثلاث مئة شخص",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-lonely-in-wedding-hall.jpg",
    "hook": "وقفت في طرف القاعة، وكأس الشاي في يدي، ونظرت إلى الوجوه، ولم أجد من أذهب إليه.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24217,7 +24217,7 @@
     "الوحدة وسط الناس"
    ],
    "coverAlt": "صورة تعبيرية لمقال الوحدة في بيت فيه شخصان",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/covers-new/bold-lonely-inside-marriage.jpg",
    "hook": "كنا نتكلم عن الأولاد والفلوس والبقالة، وفي يوم من الأيام سألته سؤالًا حقيقيًا، فصمت.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
