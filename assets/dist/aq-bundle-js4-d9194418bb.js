@@ -2811,7 +2811,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
           <div class="aqm-actions">
             <button class="aqm-btn" type="button" id="aqm-btn-edit">تعديل البيانات</button>
             <button class="aqm-btn" type="button" id="aqm-btn-print">حفظ كـ PDF / طباعة</button>
-            <button class="aqm-btn aqm-btn-primary" type="button" id="aqm-btn-story">استخراج بطاقة القصة</button>
+            <button class="aqm-btn aqm-btn-primary" type="button" id="aqm-btn-story">استخراج بطاقة المصفوفة</button>
           </div>
         </header>
             ${summaryRows.some(r => r[1] === '—') ? '<p class="aqm-notice" role="status">بعض القيم غير متاحة حاليًا، وتظهر «—» بدل أي رقم غير محسوب.</p>' : ''}

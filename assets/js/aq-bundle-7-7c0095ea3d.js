@@ -2812,7 +2812,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
           <div class="aqm-actions">
             <button class="aqm-btn" type="button" id="aqm-btn-edit">تعديل البيانات</button>
             <button class="aqm-btn" type="button" id="aqm-btn-print">حفظ كـ PDF / طباعة</button>
-            <button class="aqm-btn aqm-btn-primary" type="button" id="aqm-btn-story">استخراج بطاقة القصة</button>
+            <button class="aqm-btn aqm-btn-primary" type="button" id="aqm-btn-story">استخراج بطاقة المصفوفة</button>
           </div>
         </header>
             ${summaryRows.some(r => r[1] === '—') ? '<p class="aqm-notice" role="status">بعض القيم غير متاحة حاليًا، وتظهر «—» بدل أي رقم غير محسوب.</p>' : ''}
@@ -11940,11 +11940,9 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       '<section class="nd-over"><h4>نظرة عامة</h4><p>' + esc(D.overview || 'تقدم خريطة ولادتك صورة فريدة للطاقة الكونية لحظة ميلادك، مما يكشف عن ملامح شخصيتك ودوافعك العميقة ومسارك في الحياة.') + '</p>' +
       '<div class="nd-tiles">' + (known ? tile(ic('<path d="M12 4v16M12 4l-5 5M12 4l5 5"/>'), 'الطالع', aSign, false) : '') + tile(ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'), 'الشمس', sSign) + tile(ic('<path d="M15.500 4.500a8 8 0 1 0 4 14 9 9 0 0 1-4-14z"/>'), 'القمر', mSign) + '</div>' +
       '<div class="nd-sum"><h5>' + ic('<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3"/>') + 'خلاصة سريعة</h5><p>' + esc(summary) + '</p></div></section>' +
-      '<section class="nd-wcard"><header><div><h4>' + esc(D.wheelTitle || 'خريطة الميلاد الفلكية') + '</h4><small>نظام البيوت: ' + esc(hs) + '</small></div><div class="nd-coords" dir="ltr"><span>' + Math.abs(lat).toFixed(4) + '° ' + ns + '</span><span>' + Math.abs(lon).toFixed(4) + '° ' + ew + '</span></div></header>' +
+      '<section class="nd-wcard"><header><div><h4>' + esc(D.wheelTitle || 'خريطة الميلاد الفلكية') + '</h4><small>نظام البيوت: ' + esc(hs) + '</small></div><div class="nd-coords" dir="ltr"><span>' + Math.abs(lat).toFixed(4) + '° ' + ns + '</span><span>' + Math.abs(lon).toFixed(4) + '° ' + ew + '</span></div><button type="button" class="nd-extract" data-nd-extract aria-label="استخراج الخريطة كصورة">' + ic('<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 19.500h14"/>') + '<span>استخراج الخريطة</span></button></header>' +
       '<div class="nd-wslot"></div><p class="nd-pick" aria-live="polite">اضغط على أي كوكب لعرض موضعه.</p>' +
       '<ul class="nd-legend"><li><i style="background:' + ASPCOL.h + '"></i>اتصال منسجم</li><li><i style="background:' + ASPCOL.t + '"></i>اتصال متوتر</li><li><i style="background:' + ASPCOL.n + '"></i>اتصال محايد</li></ul>' +
-      '<div class="nd-tools"><button type="button" class="nd-tool" data-nd-dl>' + ic('<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 19.500h14"/>') + '<span>تنزيل الصورة</span></button>' +
-      '<button type="button" class="nd-tool" data-nd-copy>' + ic('<rect x="8.500" y="8.500" width="11" height="11" rx="2.200"/><path d="M15.500 8.500v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>') + '<span>نسخ البيانات</span></button></div>' +
       '</section></div></div>';
     // لوحات القوائم
     h += '<div class="nd-main nd-list" data-nd-panel="planets" hidden><div class="nd-rows">' + planets.map(function (p, i) { var f = fmtLon(p.lon); return '<div class="nd-row" style="--i:' + i + '"><span class="nd-rg">' + gl(p.g) + '</span><b>' + p.n + (p.retro ? ' <em>R</em>' : '') + '</b><span>' + gl(SG[f.s][1]) + ' ' + SG[f.s][0] + ' ' + f.txt + '</span><span class="nd-rh">' + (known && p.house ? 'البيت ' + p.house : '—') + '</span></div>'; }).join('') + '</div></div>';
@@ -11990,70 +11988,41 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     tabs.innerHTML = defs.map(function (t) { return '<button type="button" role="tab" data-nd-tab="' + t[0] + '" aria-selected="' + (t[0] === first) + '">' + t[2] + '<span>' + t[1] + '</span></button>'; }).join('');
   }
 
-  /* ---------- نسخ البيانات وتنزيل الصورة ---------- */
-  function plainLon(lon) { var s = Math.floor(norm(lon) / 30), r = norm(lon) - s * 30, d = Math.floor(r), m = Math.floor((r - d) * 60); return SG[s][0] + ' ' + d + '°' + n2(m) + '′'; }
-  var XN = { node: 'العقدة الشمالية (متوسطة)', truenode: 'العقدة الشمالية (حقيقية)', lilith: 'ليليث' };
-  function chartText(S, data) {
-    var ch = data.ch, known = data.known, L = [];
-    var hs = ch.hs === 'placidus' ? 'بلاسيدوس' : ch.hs === 'whole' || ch.hs === 'whole-fallback' ? 'البيوت الكاملة' : ch.hs === 'equal' ? 'البيوت المتساوية' : ch.hs === 'porphyry' ? 'بورفيري' : (ch.hs || '');
-    L.push((S.dash && S.dash.wheelTitle) || ('خريطة الميلاد الفلكية' + (S.name ? ' — ' + S.name : '')));
-    if (S.dash && S.dash.chips) S.dash.chips.forEach(function (c) { L.push(c[1] + ': ' + c[2]); });
-    else {
-    L.push('تاريخ الميلاد: ' + S.y + '/' + n2(S.m) + '/' + n2(S.d));
-    L.push('وقت الميلاد: ' + (S.known ? n2(S.hh) + ':' + n2(S.mm) : 'غير معروف'));
-    if (S.placeName) L.push('مكان الميلاد: ' + S.placeName);
-    }
-    L.push('الإحداثيات: ' + Math.abs(Number(S.lat)).toFixed(4) + '° ' + (Number(S.lat) >= 0 ? 'N' : 'S') + ' · ' + Math.abs(Number(S.lon)).toFixed(4) + '° ' + (Number(S.lon) >= 0 ? 'E' : 'W'));
-    if (known) L.push('نظام البيوت: ' + hs);
-    L.push('', 'الكواكب');
-    data.planets.forEach(function (p) { L.push(p.n + ': ' + plainLon(p.lon) + (p.retro ? ' (متراجع)' : '') + (known && p.house ? ' — البيت ' + p.house : '')); });
-    Object.keys(XN).forEach(function (k) { var b = bodyOf(ch, k); if (b) L.push(XN[k] + ': ' + plainLon(b.lon) + (known && b.house ? ' — البيت ' + b.house : '')); });
-    if (known) {
-      L.push('', 'الزوايا');
-      L.push('الطالع (ASC): ' + plainLon(ch.asc)); L.push('وسط السماء (MC): ' + plainLon(ch.mc));
-      L.push('الغروب (DSC): ' + plainLon(ch.asc + 180)); L.push('قاع السماء (IC): ' + plainLon(ch.mc + 180));
-      L.push('', 'البيوت');
-      ch.cusps.forEach(function (c, i) { L.push('البيت ' + (i + 1) + ' (' + HA[i] + '): ' + plainLon(c)); });
-    } else L.push('', 'ملاحظة: وقت الميلاد غير معروف، لذلك لا طالع ولا بيوت في هذه الخريطة.');
-    L.push('', 'الجوانب');
-    if (data.asps.length) data.asps.slice().sort(function (a, b) { return a.orb - b.orb; }).forEach(function (x) { L.push(x.a.n + ' ' + x.A.n + ' ' + x.b.n + ' — فارق ' + x.orb.toFixed(1) + '°'); });
-    else L.push('لا جوانب رئيسية ضمن الحدود المعتادة.');
-    L.push('', 'عقيق أسترو (Aqeq Astro)');
-    return L.join('\n');
-  }
-  function copyText(t) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
-    return new Promise(function (res, rej) {
-      var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;inset-inline-start:0;opacity:0';
-      document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
-      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); ok ? res() : rej(new Error('copy'));
-    });
-  }
+  /* ---------- استخراج صورة الخريطة ---------- */
   function flash(btn, txt) {
     var sp = btn.querySelector('span'); if (!sp) return; var old = btn.getAttribute('data-l') || sp.textContent; btn.setAttribute('data-l', old);
     sp.textContent = txt; btn.classList.add('is-done'); clearTimeout(btn._t);
     btn._t = setTimeout(function () { sp.textContent = old; btn.classList.remove('is-done'); }, 1900);
   }
+  /* صورة الخريطة: تُرسم من نفس SVG المعروض بمقاس ٣× ثم على كانفس كبير، وعليها علامة عقيق المائية */
   function savePNG(box, S, data, btn) {
     var src = box.querySelector('.nd-wheel'); if (!src) return Promise.resolve();
-    var svg = src.cloneNode(true); svg.setAttribute('width', 1232); svg.setAttribute('height', 1224);
+    var CW = 1896, CH = 1872;   /* viewBox 632×624 × 3 */
+    var svg = src.cloneNode(true); svg.setAttribute('width', CW); svg.setAttribute('height', CH);
     var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' }));
-    var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 56px Amiri'), document.fonts.load('600 30px "IBM Plex Sans Arabic"')]).catch(function () {}) : Promise.resolve();
+    var fonts = document.fonts && document.fonts.load ? Promise.all([
+      document.fonts.load('700 84px Amiri'), document.fonts.load('600 40px "IBM Plex Sans Arabic"'),
+      document.fonts.load('700 190px Amiri'), document.fonts.load('700 46px Amiri')
+    ]).catch(function () {}) : Promise.resolve();
     return fonts.then(function () { return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = url; }); }).then(function (im) {
-      var W = 1400, H = 1790, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
+      var W = 2160, H = 2620, wy = 360, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
       var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FBF6EC'); g.addColorStop(1, '#F3E9D8'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      x.strokeStyle = '#D2AE6C'; x.lineWidth = 3; x.strokeRect(28, 28, W - 56, H - 56);
+      x.strokeStyle = '#D2AE6C'; x.lineWidth = 5; x.strokeRect(46, 46, W - 92, H - 92);
       x.direction = 'rtl'; x.textAlign = 'center';
-      x.fillStyle = '#4A1A2B'; x.font = '700 62px Amiri, "IBM Plex Sans Arabic", serif'; x.fillText((S.dash && S.dash.wheelTitle) || (S.name ? 'خريطة ' + S.name : 'خريطة الميلاد الفلكية'), W / 2, 130);
-      x.fillStyle = '#6a5760'; x.font = '600 30px "IBM Plex Sans Arabic", Amiri, sans-serif';
-      if (S.dash && S.dash.chips) { x.fillText(S.dash.chips.slice(0, 2).map(function (c) { return c[2]; }).join('  ·  '), W / 2, 190); if (S.dash.chips[2]) x.fillText(S.dash.chips[2][2], W / 2, 238); }
-      else { x.fillText(S.y + '/' + n2(S.m) + '/' + n2(S.d) + '  ·  ' + (S.known ? n2(S.hh) + ':' + n2(S.mm) : 'وقت غير معروف'), W / 2, 190);
-      if (S.placeName) x.fillText(S.placeName, W / 2, 238); }
-      x.drawImage(im, 84, 280, 1232, 1224);
-      var lg = [[ASPCOL.h, 'اتصال منسجم'], [ASPCOL.t, 'اتصال متوتر'], [ASPCOL.n, 'اتصال محايد']], lx = W / 2 + 330;
-      x.font = '600 26px "IBM Plex Sans Arabic", sans-serif'; x.textAlign = 'right';
-      lg.forEach(function (l, i) { var xr = lx - i * 330; x.strokeStyle = l[0]; x.lineWidth = 5; x.beginPath(); x.moveTo(xr, 1562); x.lineTo(xr - 56, 1562); x.stroke(); x.fillStyle = '#4a3a42'; x.fillText(l[1], xr - 70, 1572); });
-      x.textAlign = 'center'; x.fillStyle = '#70263F'; x.font = '700 30px Amiri, serif'; x.fillText('عقيق أسترو  ·  Aqeq Astro', W / 2, 1700);
+      x.fillStyle = '#4A1A2B'; x.font = '700 84px Amiri, "IBM Plex Sans Arabic", serif'; x.fillText((S.dash && S.dash.wheelTitle) || (S.name ? 'خريطة ' + S.name : 'خريطة الميلاد الفلكية'), W / 2, 176);
+      x.fillStyle = '#6a5760'; x.font = '600 40px "IBM Plex Sans Arabic", Amiri, sans-serif';
+      if (S.dash && S.dash.chips) { x.fillText(S.dash.chips.slice(0, 2).map(function (c) { return c[2]; }).join('  ·  '), W / 2, 258); if (S.dash.chips[2]) x.fillText(S.dash.chips[2][2], W / 2, 320); }
+      else { x.fillText(S.y + '/' + n2(S.m) + '/' + n2(S.d) + '  ·  ' + (S.known ? n2(S.hh) + ':' + n2(S.mm) : 'وقت غير معروف'), W / 2, 258);
+      if (S.placeName) x.fillText(S.placeName, W / 2, 320); }
+      x.drawImage(im, (W - CW) / 2, wy, CW, CH);
+      /* العلامة المائية: اسم عقيق بخط مائل خفيف فوق الخريطة نفسها */
+      x.save(); x.globalAlpha = .075; x.fillStyle = '#4A1A2B'; x.font = '700 190px Amiri, serif';
+      x.translate(W / 2, wy + CH / 2); x.rotate(-Math.PI / 7); x.fillText('عقيق أسترو', 0, 0); x.restore();
+      var lg = [[ASPCOL.h, 'اتصال منسجم'], [ASPCOL.t, 'اتصال متوتر'], [ASPCOL.n, 'اتصال محايد']], lx = W / 2 + 470, ly = 2330;
+      x.font = '600 36px "IBM Plex Sans Arabic", sans-serif'; x.textAlign = 'right';
+      lg.forEach(function (l, i) { var xr = lx - i * 460; x.strokeStyle = l[0]; x.lineWidth = 7; x.beginPath(); x.moveTo(xr, ly); x.lineTo(xr - 76, ly); x.stroke(); x.fillStyle = '#4a3a42'; x.fillText(l[1], xr - 94, ly + 13); });
+      x.textAlign = 'center'; x.fillStyle = '#70263F'; x.font = '700 46px Amiri, serif'; x.fillText('عقيق أسترو  ·  Aqeeq Astro', W / 2, H - 168);
+      x.fillStyle = '#8a6a4e'; x.font = '600 32px "IBM Plex Sans Arabic", sans-serif'; x.fillText('aqeeqastro.com', W / 2, H - 112);
       URL.revokeObjectURL(url);
       return new Promise(function (res) {
         cv.toBlob(function (b) {
@@ -12096,9 +12065,8 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
         box.querySelectorAll('[data-nd-panel]').forEach(function (p) { var on = p.getAttribute('data-nd-panel') === t.getAttribute('data-nd-tab'); p.hidden = !on; if (on) { p.classList.remove('nd-anim'); void p.offsetWidth; p.classList.add('nd-anim'); } });
       });
     });
-    var dl = box.querySelector('[data-nd-dl]'), cp = box.querySelector('[data-nd-copy]');
-    if (dl) dl.addEventListener('click', function () { if (dl.disabled) return; dl.disabled = true; flash(dl, 'جارٍ تجهيز الصورة…'); savePNG(box, S, data, dl).then(function () { flash(dl, 'تم تنزيل الصورة'); }, function () { flash(dl, 'تعذر التنزيل، حاول مرة أخرى'); }).then(function () { dl.disabled = false; }); });
-    if (cp) cp.addEventListener('click', function () { copyText(chartText(S, data)).then(function () { flash(cp, 'تم نسخ البيانات'); }, function () { flash(cp, 'تعذر النسخ'); }); });
+    var ex = box.querySelector('[data-nd-extract]');
+    if (ex) ex.addEventListener('click', function () { if (ex.disabled) return; ex.disabled = true; flash(ex, 'جارٍ تجهيز الصورة…'); savePNG(box, S, data, ex).then(function () { flash(ex, 'تم تنزيل الصورة'); }, function () { flash(ex, 'تعذر التنزيل، حاول مرة أخرى'); }).then(function () { ex.disabled = false; }); });
     // حركة النسب
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       box.classList.add('nd-go');
