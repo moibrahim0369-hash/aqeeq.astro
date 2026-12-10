@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T22:56:00+02:00",
+ "updatedAt": "2026-12-10T22:57:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -29936,6 +29936,606 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-series-space/coming-home-at-night-and-the-door-key.json"
+  },
+  {
+   "id": "article-glad-at-bad-news-for-someone-you-love",
+   "slug": "glad-at-bad-news-for-someone-you-love",
+   "title": "بتفرح بخبر وحش لحد بتحبه",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يمرّ في القلب ارتياح صغير عند خبر سيئ يصيب من نحب أمر يعرفه كثيرون ولا يقولونه. والنظر في هذا الارتياح قد يكشف ما تقيسه النفس في العلاقات القريبة، وما تخاف أن تعترف به.",
+   "keywords": [
+    "بلوتو في الثامن",
+    "الغيرة",
+    "العلاقات",
+    "الصدق"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك: ما أخدتش الوظيفة. فتقول: معلش، خيرها في غيرها. وفي الداخل شيء صغير ارتاح لثانية، ثم شعرت بالخجل منه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/glad-at-bad-news-for-someone-you-love.json"
+  },
+  {
+   "id": "article-guilt-for-being-happy-among-unhappy-people",
+   "slug": "guilt-for-being-happy-among-unhappy-people",
+   "title": "بتحس بالذنب لأنك مبسوط وسط ناس مش مبسوطة",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يخفت الفرح لأن من حولنا ليسوا مبسوطين أمر يعرفه كثيرون. والنظر في هذا الذنب قد يكشف ما نظنه واجبًا نحو الآخرين، وما نحتاج أن نتعلم فصله عنهم.",
+   "keywords": [
+    "نبتون في السابع",
+    "الذنب",
+    "الفرح",
+    "العلاقات"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تضحك على شيء صغير، ثم تنظر حولك فتجد وجهًا متعبًا، فينطفئ الضحك في منتصفه كأنك أطفأت ضوءًا في غرفة مظلمة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/guilt-for-being-happy-among-unhappy-people.json"
+  },
+  {
+   "id": "article-wish-someone-succeeds-but-not-more-than-you",
+   "slug": "wish-someone-succeeds-but-not-more-than-you",
+   "title": "بتتمنى حد ينجح، بس مش أكتر منك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تتمنى النجاح لمن تحب بشرط ألا يسبقك أمر يقوله كثيرون في السر ولا يقوله أحد في العلن. والنظر في هذه الأمنية قد يكشف كيف نقيس قيمتنا بمن حولنا، ولماذا يقلقنا أن يسبقنا قريب.",
+   "keywords": [
+    "الشمس في الأسد",
+    "زحل",
+    "المكانة",
+    "المقارنة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول له: تستاهل كل خير، وأنت صادق. ثم تضيف في سرك جملة صغيرة: بس ما توصلش قبل ما أوصل أنا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/wish-someone-succeeds-but-not-more-than-you.json"
+  },
+  {
+   "id": "article-love-your-mother-and-feel-need-not-love",
+   "slug": "love-your-mother-and-feel-need-not-love",
+   "title": "بتحب أمك وبتحس ناحيتها بحاجة مش حب في لحظة",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يختلط الحب بالحاجة في علاقة الأم أمر يعرفه كثيرون ولا يقولونه. والنظر في هذا الاختلاط قد يكشف ما نطلبه من العلاقة الأولى، وما بقي منها في كل علاقة بعدها.",
+   "keywords": [
+    "القمر في العقرب",
+    "الأم",
+    "الحاجة",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتصل بها كل أسبوع، وتقول لها الأخبار، وتسمع صوتها، ثم تُغلق الخط وتحس أن ما في صدرك ليس حبًا فقط، بل شيء أثقل وأقدم.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/love-your-mother-and-feel-need-not-love.json"
+  },
+  {
+   "id": "article-relief-when-your-competitor-fails",
+   "slug": "relief-when-your-competitor-fails",
+   "title": "بتحس براحة لما منافسك يفشل",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يهدأ شيء في الصدر حين يتعثر منافس أمر لا يعترف به أحد في العمل. والنظر في هذه الراحة قد يكشف ما تعنيه المنافسة لصاحبها، وما يخافه من أن يُقاس بغيره.",
+   "keywords": [
+    "المريخ في العاشر",
+    "المنافسة",
+    "العمل",
+    "المكانة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يخرج من الاجتماع وجهه متغير، ويقول: المشروع اتأجل. فتقول: معلش. وفي الداخل شيء يهدأ، ثم تنظر إلى نفسك باستغراب.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/relief-when-your-competitor-fails.json"
+  },
+  {
+   "id": "article-jealous-of-your-sister-and-not-saying",
+   "slug": "jealous-of-your-sister-and-not-saying",
+   "title": "بتغير من أختك ومش بتقول",
+   "category": "يوميات وهوية",
+   "excerpt": "الغيرة بين الأخوات من أكثر ما يُخفى في البيوت. والنظر في هذه الغيرة قد يكشف ما نراه في أنفسنا من خلال من يشبهنا، ولماذا يكون القريب أثقل من الغريب في المقارنة.",
+   "keywords": [
+    "البيت الثالث",
+    "الغيرة",
+    "الأخت",
+    "المقارنة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتكلم في التليفون مع أمك، وتسمع خبرًا عن أختك، فتقول: ما شاء الله، ربنا يوفقها. ثم تُغلق الخط وتجد في صدرك شيئًا لا يشبه الفرح.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/jealous-of-your-sister-and-not-saying.json"
+  },
+  {
+   "id": "article-love-your-friend-and-get-bored-of-him",
+   "slug": "love-your-friend-and-get-bored-of-him",
+   "title": "بتحب صاحبك وبتمل منه في نفس الوقت",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يجتمع الحب والملل في صداقة واحدة أمر يعرفه كثيرون ولا يعترفون به. والنظر في هذا الازدواج قد يكشف حاجتنا إلى الصحبة، وما يحدث حين تصير الصحبة واجبًا لا اختيارًا.",
+   "keywords": [
+    "القمر في الجوزاء",
+    "الصداقة",
+    "الملل",
+    "المسافة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تجلس معه ساعتين، وتضحك، وتقول لنفسك: هذا أقرب الناس إليّ. ثم تعود إلى البيت وتشعر برغبة في ألا يتصل بك أحد هذا الأسبوع، حتى هو.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/love-your-friend-and-get-bored-of-him.json"
+  },
+  {
+   "id": "article-afraid-to-be-happy-in-front-of-people",
+   "slug": "afraid-to-be-happy-in-front-of-people",
+   "title": "بتخاف إنك تكون سعيد قدام الناس",
+   "category": "يوميات وهوية",
+   "excerpt": "أن نخفي الفرح عن أعين الناس أمر يبدو غريبًا ويفعله كثيرون. والنظر في هذا الخوف قد يكشف ما تعلمناه عن السعادة أمام الآخرين، ولماذا يبدو الفرح العلني مخاطرة تحتاج إلى حساب.",
+   "keywords": [
+    "زحل في الثاني عشر",
+    "الفرح",
+    "الخوف",
+    "الحسد"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يأتيك خبر يسعدك، وأول ما تفكر فيه ليس الفرح نفسه، بل من سيعرف، وماذا سيقول، وكيف تحكي الخبر من غير أن تبدو أكثر من اللازم.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/afraid-to-be-happy-in-front-of-people.json"
+  },
+  {
+   "id": "article-laughing-at-a-painful-joke-and-cannot",
+   "slug": "laughing-at-a-painful-joke-and-cannot",
+   "title": "بتضحك على نكتة مؤلمة وانت مش قادر",
+   "category": "يوميات وهوية",
+   "excerpt": "ضحكة تخرج في وقتها ولا تشبه الفرح مألوفة أكثر مما نظن. والنظر في هذا الضحك قد يكشف ما نفعله حين يكون الحزن غير مسموح، وكيف تصير الضحكة واجبًا في بعض المجالس.",
+   "keywords": [
+    "نبتون في الخامس",
+    "الضحك",
+    "الحزن",
+    "المجاملات"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول أحدهم نكتة عن الطلاق أو الفلوس أو الأهل، والجميع يضحك، فتضحك معهم، وأنت تحس أن الضحكة خرجت من مكان لا يشبه الفرح.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/laughing-at-a-painful-joke-and-cannot.json"
+  },
+  {
+   "id": "article-feeling-hatred-toward-a-small-child",
+   "slug": "feeling-hatred-toward-a-small-child",
+   "title": "بتحس بالكره لطفل صغير",
+   "category": "يوميات وهوية",
+   "excerpt": "شعور قاسٍ تجاه طفل صغير يمرّ على كثيرين ولا يقولونه لأحد. والنظر في هذا الشعور قد يكشف ما يخسره الكبير حين يصل طفل جديد، ولماذا يخاف من نفسه بعد ذلك.",
+   "keywords": [
+    "البيت الخامس",
+    "الأطفال",
+    "الغيرة",
+    "الخوف"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يجلس الطفل على الأرض، ويصرخ، ويأخذ كل الانتباه في الغرفة، وتجد في صدرك شعورًا لا تحب أن تسميه، ثم تخاف من نفسك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/feeling-hatred-toward-a-small-child.json"
+  },
+  {
+   "id": "article-missing-someone-you-should-not-miss",
+   "slug": "missing-someone-you-should-not-miss",
+   "title": "بتفتقد شخصًا مش المفروض تفتقده",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يفتقد القلب شخصًا لا يليق به أن يفتقده أمر لا يُقال في المجالس. والنظر في هذه الافتقاد قد يكشف ما يبقى بعد العلاقات المنتهية، ولماذا لا تتبع الرغبة أحكام العقل.",
+   "keywords": [
+    "الزهرة في الثامن",
+    "الافتقاد",
+    "الرغبة",
+    "العلاقات"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يمرّ اسمه في حديث عابر، فيتغير شيء في صدرك، ثم تنتبه أنك لم تتحدث عنه منذ سنوات، وأنك لا يحق لك أن تفتقده.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/missing-someone-you-should-not-miss.json"
+  },
+  {
+   "id": "article-wanting-him-back-to-see-him-tired",
+   "slug": "wanting-him-back-to-see-him-tired",
+   "title": "بتتمنى يرجع بس عشان تشوفه تعبان",
+   "category": "يوميات وهوية",
+   "excerpt": "رغبة في أن يرى المرء من آذاه متعبًا تمرّ في القلب ولا تُقال. والنظر في هذه الرغبة قد يكشف ما تبقى من جرح، ولماذا نريد دليلًا على أن من رحل قد خسر شيئًا.",
+   "keywords": [
+    "بلوتو في السابع",
+    "الجرح",
+    "الرغبة",
+    "التعويض"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك أحدهم إنه تعب في الفترة الأخيرة، فتشعر بشيء يشبه الارتياح، ثم تسأل نفسك: هل أنا أتمنى له التعب؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/wanting-him-back-to-see-him-tired.json"
+  },
+  {
+   "id": "article-loving-someone-available-but-not-to-you",
+   "slug": "loving-someone-available-but-not-to-you",
+   "title": "بتحب حدًا متاحًا، بس مش متاحًا ليك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يبدو شخص قريبًا وهو ليس لك أمر يحدث كثيرًا ويؤلم بهدوء. والنظر في هذه الحالة قد يكشف ما نبنيه على القرب اليومي، ولماذا يخدعنا الحديث الكثير عن حقيقة العلاقة.",
+   "keywords": [
+    "الزهرة مع نبتون",
+    "الحب",
+    "الوهم",
+    "الحدود"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتكلم معه كل يوم، وتضحك، وتقول لنفسك إنه قريب. ثم تسمع أنه ارتبط، فتكتشف أن القرب لم يكن قربًا، وأن المتاح لم يكن متاحًا لك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/loving-someone-available-but-not-to-you.json"
+  },
+  {
+   "id": "article-pity-for-your-father-and-cannot-say-it",
+   "slug": "pity-for-your-father-and-cannot-say-it",
+   "title": "بتشعر بالشفقة على أبوك ومش بتقدر تقولها",
+   "category": "يوميات وهوية",
+   "excerpt": "الشفقة على الأب شعور لا يجد لغة في بيوت كثيرة. والنظر فيه قد يكشف ما يحدث حين يضعف من كان قويًا، ولماذا يصعب على الأبناء أن يقولوا ما يشعرون به.",
+   "keywords": [
+    "زحل في الرابع",
+    "الأب",
+    "الشفقة",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تراه يجلس وحده في الصالة، ويحاول أن يفتح علبة دواء، ولا يريد مساعدة، فتريد أن تقول شيئًا، ولا تجد الكلمة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/pity-for-your-father-and-cannot-say-it.json"
+  },
+  {
+   "id": "article-afraid-for-someone-and-want-to-get-rid-of-them",
+   "slug": "afraid-for-someone-and-want-to-get-rid-of-them",
+   "title": "بتخاف على حد وبتحس في نفس الوقت إنك عايز تخلص منه",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يجتمع الخوف على شخص مع الرغبة في التخلص من ثقله شعور يعرفه من يعتني بأحد. والنظر فيه قد يكشف ما تفعله الرعاية الطويلة بصاحبها، ولماذا يخجل من تعبه.",
+   "keywords": [
+    "القمر في الثاني عشر",
+    "الرعاية",
+    "التعب",
+    "الخوف"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يبدأ التليفون يرن في وقت متأخر، فتخاف أن يكون خبرًا سيئًا، وتتمنى في اللحظة نفسها ألا يرن أبدًا، ثم تخجل من نفسك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/afraid-for-someone-and-want-to-get-rid-of-them.json"
+  },
+  {
+   "id": "article-pride-when-someone-tires-for-you",
+   "slug": "pride-when-someone-tires-for-you",
+   "title": "بتحس بالفخر لما حد يتعب عشانك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يشعر المرء بالفخر حين يتعب أحد من أجله أمر لا يُقال بسهولة. والنظر فيه قد يكشف كيف نقيس قيمتنا بما يقدمه الآخرون لنا، ولماذا يبدو التعب دليلًا على المحبة.",
+   "keywords": [
+    "الشمس في الثامن",
+    "القيمة",
+    "التعب",
+    "الاعتراف"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك أحدهم: سهرت الليل كله عشان موضوعك. فتحس بشيء يشبه الفخر، ثم تسأل نفسك: لماذا يفرحني أن أحدًا تعب من أجلي؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/pride-when-someone-tires-for-you.json"
+  },
+  {
+   "id": "article-hating-the-one-who-helps-you",
+   "slug": "hating-the-one-who-helps-you",
+   "title": "بتكره اللي بيساعدك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يضايقنا من يساعدنا شعور محرج يعرفه كثيرون ولا يعترفون به. والنظر فيه قد يكشف ما تفعله المساعدة المستمرة بصاحبها، ولماذا تشبه الوصاية أكثر مما تشبه العون.",
+   "keywords": [
+    "البيت السادس",
+    "المساعدة",
+    "الاستقلال",
+    "العلاقات"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يسألك عن حالك كل يوم، ويعرف مواعيدك، ويذكّرك بما نسيت، وأنت تشكره في كل مرة، ثم تجد في صدرك شيئًا يشبه الضيق منه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/hating-the-one-who-helps-you.json"
+  },
+  {
+   "id": "article-love-someone-so-much-you-wish-they-fail-without-you",
+   "slug": "love-someone-so-much-you-wish-they-fail-without-you",
+   "title": "بتحب شخصًا لدرجة تتمنى يفشل بدونك",
+   "category": "يوميات وهوية",
+   "excerpt": "حب يصاحبه تمنٍّ خفي بأن يبقى الآخر محتاجًا إلينا أمر يعرفه من أحب بشدة. والنظر فيه قد يكشف كيف يصير القرب شكلًا من التمسك، ولماذا نخاف من استقلال من نحب.",
+   "keywords": [
+    "بلوتو في الرابع",
+    "التمسك",
+    "الاستقلال",
+    "الحب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك إنه سيتدبر أمره وحده، فتفرح له، ثم تمرّ في صدرك فكرة صغيرة: لو احتاجني مرة أخرى، لأثبت أنه لا يستغني عني.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/love-someone-so-much-you-wish-they-fail-without-you.json"
+  },
+  {
+   "id": "article-happy-when-someone-asks-for-your-help",
+   "slug": "happy-when-someone-asks-for-your-help",
+   "title": "بتفرح لما حد يطلب منك مساعدة",
+   "category": "يوميات وهوية",
+   "excerpt": "فرح صغير يأتي حين يطلب منا أحد المساعدة شعور لا يُقال في العادة. والنظر فيه قد يكشف كيف نصير ضروريين في حياة الناس، وما نبنيه على أن يكون لنا دور لا يستغني عنه أحد.",
+   "keywords": [
+    "البيت السادس والسابع",
+    "المساعدة",
+    "القيمة",
+    "الدور"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يتصل بك أحدهم ويقول: عندك وقت؟ فتقول: طبعًا، وأنت تحس بشيء يشبه الفرح، ثم تسأل نفسك لماذا يفرحك أن أحدًا يحتاجك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/happy-when-someone-asks-for-your-help.json"
+  },
+  {
+   "id": "article-guilt-after-pleasure",
+   "slug": "guilt-after-pleasure",
+   "title": "بتحس بالذنب بعد المتعة",
+   "category": "يوميات وهوية",
+   "excerpt": "ذنب يأتي بعد ساعات من الراحة أو الترفيه شعور يعرفه كثيرون. والنظر فيه قد يكشف ما تعلمناه عن المتعة، ولماذا يبدو الوقت الذي لا ينتج شيئًا وقتًا مسروقًا.",
+   "keywords": [
+    "زحل في الخامس",
+    "المتعة",
+    "الذنب",
+    "الراحة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقضي ساعتين في شيء لا ينفع، ثم تنظر إلى الساعة، ويأتيك شيء يشبه الذنب، كأنك أخذت شيئًا ليس لك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/guilt-after-pleasure.json"
+  },
+  {
+   "id": "article-jealous-of-your-sons-success",
+   "slug": "jealous-of-your-sons-success",
+   "title": "بتغار من نجاح ابنك",
+   "category": "يوميات وهوية",
+   "excerpt": "غيرة الأب من نجاح ابنه من أكثر ما يُخفى في البيوت. والنظر فيها قد يكشف ما يبقى من أحلام لم تكتمل، ولماذا يرى الأب في ابنه نسخة من نفسه لا شخصًا آخر.",
+   "keywords": [
+    "الشمس في الخامس",
+    "الأبناء",
+    "الغيرة",
+    "الأحلام"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يخبرك ابنك أنه نجح في شيء كنت تتمناه لنفسك، فتقول: مبروك يا حبيبي، وأنت صادق، ثم تحس بشيء في صدرك لا يشبه الفرح الكامل.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/jealous-of-your-sons-success.json"
+  },
+  {
+   "id": "article-fear-of-someones-death-and-relief",
+   "slug": "fear-of-someones-death-and-relief",
+   "title": "بتخاف من موت حد وبتحس في نفس الوقت براحة",
+   "category": "يوميات وهوية",
+   "excerpt": "خوف على قريب من الموت يصاحبه أحيانًا ارتياح لا يُعترف به. والنظر في هذا الارتياح قد يكشف ما يفعله انتظار طويل بصاحبه، ولماذا يخجل من تعبه أمام من يحب.",
+   "keywords": [
+    "بلوتو في الثامن",
+    "الخوف",
+    "الراحة",
+    "الرعاية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "ينام في الغرفة الأخرى، وتستمع إلى نفسه في الظلام، وتخاف أن يتوقف، ثم تجد في صدرك شيئًا آخر يشبه الراحة، وتخجل منه في الحال.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/fear-of-someones-death-and-relief.json"
+  },
+  {
+   "id": "article-preferring-the-noisy-house-to-loneliness",
+   "slug": "preferring-the-noisy-house-to-loneliness",
+   "title": "بتحب الرجوع للبيت اللي فيه خناق بدل الوحدة",
+   "category": "يوميات وهوية",
+   "excerpt": "اختيار بيت فيه خناق على بيت هادئ خالٍ يبدو غريبًا لمن ينظر من الخارج. والنظر في هذا الاختيار قد يكشف ما تعنيه الأصوات في حياة من نشأ بينها، ولماذا تصير الوحدة أثقل من الخلاف.",
+   "keywords": [
+    "الرابع في برج ناري",
+    "البيت",
+    "الخلاف",
+    "الوحدة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "ينتهي اليوم، وتفكر في البيت الذي فيه صوت عالٍ وملاحظات وانتقاد، فتجد نفسك تشتاق إليه أكثر من الشقة الهادئة التي تسكنها وحدك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/preferring-the-noisy-house-to-loneliness.json"
+  },
+  {
+   "id": "article-wishing-someone-would-apologize-and-unsure-you-forgive",
+   "slug": "wishing-someone-would-apologize-and-unsure-you-forgive",
+   "title": "بتتمنى حد يطلب السماح ومش متأكد إنك هتسامح",
+   "category": "يوميات وهوية",
+   "excerpt": "انتظار اعتذار لا نعرف إن كنا سنقبله حالة يعرفها من جُرح. والنظر فيها قد يكشف ما نريده فعلًا من الاعتذار، ولماذا لا يكفي أحيانًا أن يقول أحدهم إنه آسف.",
+   "keywords": [
+    "زحل في السابع",
+    "الاعتذار",
+    "الصفح",
+    "الجرح"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تمرّ الأيام وأنت تنتظر كلمة واحدة، وتتخيلها وهي تُقال، ثم تتخيل نفسك وأنت ترد، فلا تجد في قلبك ردًا واضحًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/wishing-someone-would-apologize-and-unsure-you-forgive.json"
+  },
+  {
+   "id": "article-loving-someone-and-wishing-they-were-different",
+   "slug": "loving-someone-and-wishing-they-were-different",
+   "title": "بتحب شخصًا وبتتمنى لو كان شخصًا تاني",
+   "category": "يوميات وهوية",
+   "excerpt": "حب يصاحبه تمنٍّ بأن يكون المحبوب مختلفًا قليلًا أمر لا يُقال. والنظر فيه قد يكشف ما نطلبه من العلاقة، والفرق بين أن نحب شخصًا وأن نحب صورة نتمناها له.",
+   "keywords": [
+    "الزهرة في الميزان",
+    "الحب",
+    "التوقع",
+    "الصورة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تضحك معه، وتحكي له، ثم تمرّ في ذهنك صورة أخرى له، صورة لو كان فيها أهدأ أو أوضح أو أقرب، وتشعر بالخجل من هذه الصورة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/loving-someone-and-wishing-they-were-different.json"
+  },
+  {
+   "id": "article-happy-when-someone-says-you-were-right",
+   "slug": "happy-when-someone-says-you-were-right",
+   "title": "بتفرح لما حد يقولك إنك كنت صح",
+   "category": "يوميات وهوية",
+   "excerpt": "فرح كبير يأتي حين يُعترف بأننا كنا على صواب شعور مألوف. والنظر فيه قد يكشف ما نحتاجه من الآخرين، ولماذا يبدو الاعتراف بالصواب أهم من النتيجة نفسها.",
+   "keywords": [
+    "الشمس في الأسد",
+    "الاعتراف",
+    "الصواب",
+    "المكانة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك أحدهم: كلامك كان صح، ولو سمعته من الأول كان أفضل. فتفرح فرحًا أكبر من الخبر نفسه، ثم تسأل: لماذا يفرحني هذا إلى هذه الدرجة؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/happy-when-someone-says-you-were-right.json"
+  },
+  {
+   "id": "article-satisfaction-when-someone-ignores-your-warning",
+   "slug": "satisfaction-when-someone-ignores-your-warning",
+   "title": "بتحس بالرضا لما حد يخطئ في حاجة انت حذرت منها",
+   "category": "يوميات وهوية",
+   "excerpt": "رضا صامت يأتي حين يخطئ أحد في أمر حذرناه منه شعور يعرفه كثيرون. والنظر فيه قد يكشف ما نطلبه من كوننا على صواب، ولماذا يصعب أن نتعاطف حين نكون محقين.",
+   "keywords": [
+    "زحل في السادس",
+    "الصواب",
+    "التوقع",
+    "التعاطف"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يحكي لك ما حدث، وأنت تسمع، ثم تمرّ في صدرك جملة جاهزة: أنا قلت لك. ولا تقولها، لكن الرضا الذي جاء معها يبقى في الغرفة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/satisfaction-when-someone-ignores-your-warning.json"
+  },
+  {
+   "id": "article-liking-being-needed-more-than-you-love-them",
+   "slug": "liking-being-needed-more-than-you-love-them",
+   "title": "بتحب إن حد يحتاجك أكتر من ما بتحبه",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يكون أحدهم محتاجًا إلينا أكثر مما نحبه شعور لا يُقال. والنظر فيه قد يكشف ما نبنيه على الحاجة، ولماذا يبدو الاعتماد دليلًا على المحبة أكثر من الحب نفسه.",
+   "keywords": [
+    "بلوتو في الثامن",
+    "الحاجة",
+    "الحب",
+    "الضمان"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يسألك عن رأيك في كل شيء، ويتصل بك قبل أي قرار، وأنت تستمتع بهذا، ثم تسأل نفسك: هل أحبه، أم أحب أنني مطلوب؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/liking-being-needed-more-than-you-love-them.json"
+  },
+  {
+   "id": "article-afraid-to-say-i-am-hurt-so-you-say-i-am-tired",
+   "slug": "afraid-to-say-i-am-hurt-so-you-say-i-am-tired",
+   "title": "بتخاف تقول «أنا زعلان» فبتقول «أنا تعبان»",
+   "category": "يوميات وهوية",
+   "excerpt": "استبدال الزعل بالتعب عادة يعرفها من يخاف أن يبدو حساسًا. والنظر فيها قد يكشف لماذا نحتاج إلى سبب مقبول للحزن، وما يخسره القلب حين لا يجد كلمة يقول بها ما يشعر.",
+   "keywords": [
+    "القمر في العذراء",
+    "الزعل",
+    "الكلام",
+    "التعب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تسأله: مالك؟ فتقول: تعبان. وهذا صحيح، لكن تحته شيء آخر، شيء كنت تريد أن تقوله ولم تجد له سببًا مقبولًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/afraid-to-say-i-am-hurt-so-you-say-i-am-tired.json"
+  },
+  {
+   "id": "article-resentment-toward-someone-who-did-good-in-front-of-you",
+   "slug": "resentment-toward-someone-who-did-good-in-front-of-you",
+   "title": "بتحس بالحقد على حد عمل خيرًا قدامك",
+   "category": "يوميات وهوية",
+   "excerpt": "ضيق يأتي حين يفعل أحد خيرًا أمامنا شعور قاسٍ يعرفه كثيرون ولا يقولونه. والنظر فيه قد يكشف ما يعنيه الخير حين يُعلن، ولماذا يبدو كأنه يقول شيئًا عنا لا عنه.",
+   "keywords": [
+    "البيت الثاني عشر",
+    "الخير",
+    "المقارنة",
+    "النية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يساعد أحدهم أمامك، والجميع يشكره، وأنت تشكره أيضًا، ثم تحس بشيء في صدرك لا يشبه الإعجاب، وتخجل منه أشد الخجل.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-forbidden/resentment-toward-someone-who-did-good-in-front-of-you.json"
   }
  ]
 }
