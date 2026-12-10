@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T22:57:00+02:00",
+ "updatedAt": "2026-12-10T22:55:13+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -18398,7 +18398,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "يدك تمتد إلى الورقة فتلتقي بيده. مرة، ومرتين، وفي الثالثة لا تتحرك أي من اليدين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-card-game-hands-touch.json"
   },
@@ -18415,7 +18415,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "خصلة تسقط، وأخرى تنفلت، والضفيرة الثالثة تنهار على نصفها. ويد كبيرة لا تتعب من المحاولة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-braids-your-hair.json"
   },
@@ -18432,7 +18432,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أكثر اللحظات حميمية تحدث أحيانًا في أكثر الأعمال عملية. سحاب يصعد ببطء، وأصابع تتوقف عند آخره ثانية واحدة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-zip-back-of-dress.json"
   },
@@ -18534,7 +18534,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "عينان ثقيلتان، وكوبا شاي بارد، ولون برتقالي يملأ الأفق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sunrise-after-all-night.json"
   },
@@ -18551,7 +18551,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بطاقات وأوراق وصورة صغيرة، وثقة لم يقصد صاحبها أن يعلنها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-wallet-left-open-trust.json"
   },
@@ -18568,7 +18568,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "انقطع الضوء في منتصف الطبق. وأضاءت شمعة واحدة وجهين بدا كلاهما أجمل في نصف عتمة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-candle-dinner-power-cut.json"
   },
@@ -18585,7 +18585,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "قلة من الناس تجرؤ على أن تكون سيئة في شيء أمام الجميع، وهو يفعلها ويضحك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-karaoke-bad-singing.json"
   },
@@ -18602,7 +18602,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثم يأتي الزحام، فتعود اليد إلى ما كانت عليه في الطفولة: قماش بين إصبعين وظهر تتبعه بثقة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-holding-the-corner-of-his-shirt-in-the-market.json"
   },
@@ -18704,7 +18704,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ملاءة باردة وفراغ بحجم إنسان، وسؤال لا تجرؤ على قوله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-empty-side-of-bed-cold.json"
   },
@@ -18721,7 +18721,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "حركة لا تستغرق ثلاث ثوانٍ، وأثر يبقى ساعة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-tag-fixed-by-him.json"
   },
@@ -18738,7 +18738,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "يد على الزر، وأذن تميل إليك، وجملة صغيرة تتكرر مرتين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-lowers-the-music-to-hear-you.json"
   },
@@ -18755,7 +18755,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثمانية طوابق، وصمت كامل، وأرقام تضيء واحدًا واحدًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-tight-elevator-shoulders-touching.json"
   },
@@ -18772,7 +18772,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كوب واحد يتسع لأربع أيدٍ إذا أراد أصحابها، وبخار يعلو بين وجهين لا يريد أحدهما أن يكسر الصمت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-two-hands-around-the-same-warm-mug.json"
   },
@@ -18789,7 +18789,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "جملة واحدة غيّرت خزانتك دون أن تنتبه. والسؤال الذي يبقى: هل تحب اللون أم تحب أن يلاحظك؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-dress-compliment-made-you-change.json"
   },
@@ -18908,7 +18908,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كنت قد انتهيت للتو من طلاء أظافرك، ورأيته يدخل الغرفة. ثم حدث ما لم تتوقعه: نفَس دافئ على أطراف الأصابع.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-nail-polish-blown-dry-by-him.json"
   },
@@ -18925,7 +18925,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثم ترى الفرشاة الثانية، وتفهم من غير أن يقول أحد شيئًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-two-toothbrushes-one-cup.json"
   },
@@ -18942,7 +18942,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الخوف من أن يُرى الوجه كما هو أقدم من هذه العلاقة بسنوات، وقد يسقط في صباح واحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-first-time-without-makeup-with-him.json"
   },
@@ -18959,7 +18959,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تصلك رسالة بعد منتصف الليل: رابط وجملة واحدة. ثم أربعون دقيقة لا يقول فيها أحد شيئًا بصوته، ويقول كل شيء بالموسيقى.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-playlist-made-for-you.json"
   },
@@ -18976,7 +18976,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لقيمة صغيرة، وإحساس كبير بأنه صار من بيتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-fries-stolen-from-your-plate.json"
   },
@@ -19078,7 +19078,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ما كنت تتمنى أن يختفي من الليل هو أول ما تبحث عنه حين يختفي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-snoring-you-miss.json"
   },
@@ -19095,7 +19095,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أقرب الأسرار ما لا يعرف صاحبه أنه يحمله، ولا يراه إلا من اقترب بما يكفي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-small-birthmark-noticed.json"
   },
@@ -19112,7 +19112,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مساحة ضيقة، وطريق طويل، وإحساس يزداد عند كل منعطف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-taxi-knees-touching-back-seat.json"
   },
@@ -19129,7 +19129,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هل يمكن لثانية واحدة عند باب الغرفة أن تقول عن الحب أكثر من عام من الكلام؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-forehead-kiss-goodnight.json"
   },
@@ -19146,7 +19146,7 @@
    "coverImage": "assets/images/covers-new/bold-caught-looking-at-his-lips.jpg",
    "hook": "كان يحكي عن مشروعه. وعيناك، دون إذن منك، نزلتا إلى فمه. وحين رفعتهما كانت عيناه هناك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-caught-looking-at-his-lips.json"
   },
@@ -19231,7 +19231,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "حكّة خفيفة على البشرة، وابتسامة لا تخفيها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-stubble-cheek-brush.json"
   },
@@ -19248,7 +19248,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الضجيج أكرم عذر عرفه المحبون. يتيح لك أن تقترب دون أن تشرح، ولمن بجانبك أن يصغي دون أن يعترف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-loud-cafe-lean-in-to-hear.json"
   },
@@ -19265,7 +19265,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لا أريكة ولا ترتيب، فقط ظهران إلى الحائط وحديث يمتد حتى تتعب الساعة قبلكما.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sitting-on-floor-talking-till-late.json"
   },
@@ -19282,7 +19282,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بدأت تصف مكانًا بنصف جملة، فأكمل الآخر الوصف كاملًا، بالإضاءة وصوت الجاز.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-finishing-your-sentence.json"
   },
@@ -19299,7 +19299,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بصل يُقطع، وملعقة تدور، ومرفقان لا يجدان مكانًا آخر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-cooking-elbows-touching-kitchen.json"
   },
@@ -19384,7 +19384,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "شبر واحد بينكما، ثم نصف شبر، ثم لا شيء. والمدفأة الصغيرة تتحمل المسؤولية كلها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-winter-heater-sitting-close.json"
   },
@@ -19401,7 +19401,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الحادية عشرة ليلًا ساعة لها صوت خاص، وهو صوت لا يملكه النهار.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-voice-deepens-tired-call.json"
   },
@@ -19418,7 +19418,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أكثر لحظات الحب صدقًا تحدث قرب الحوض، حيث لا أحد يتصنع شيئًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-washing-dishes-side-by-side.json"
   },
@@ -19435,7 +19435,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مجلس مليء بالناس، وكف مفتوحة تحت الطاولة، وإصبع يرسم عليها حرفًا بعد حرف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-finger-writing-on-your-palm.json"
   },
@@ -19452,7 +19452,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لا تقول شيئًا، لكنك تشعر بقربه قبل أن تصل يده إلى الرف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-tiptoe-shelf-he-reaches.json"
   },
@@ -19537,7 +19537,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "المشبك أصغر من أن يحتاج كل هذا الوقت. لكن أصابعه لا تستعجل، وأنت تعرف تمامًا لماذا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-bracelet-fastened-by-him.json"
   },
@@ -19554,7 +19554,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يترك لك آخر قطعة في الطبق يقول شيئًا لا تحمله الكلمات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-last-bite-on-his-fork.json"
   },
@@ -19571,7 +19571,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "اقرأ الرسالة كما هي. ثلاث كلمات، ولا شيء آخر. هذا يكفي ليومك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-first-miss-you-text.json"
   },
@@ -19588,7 +19588,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أغنية تحبها في الراديو، ومطبخ فيه رائحة العشاء، وقدمان تتحركان قبل أن تقرر. ثم ترفع رأسك فتجد من يتابعك بابتسامة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-dancing-alone-while-he-watches.json"
   },
@@ -19605,7 +19605,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مظروف في درج، وأرقام صغيرة بخطه، وجملة قالها بخجل: كنت أريد مفاجأتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-saved-money-quietly-for-your-trip.json"
   },
@@ -19707,7 +19707,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ملعقة سكر واحدة وقليل من الحليب، وتفصيلة لم تذكرها له أبدًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-knows-your-coffee-order.json"
   },
