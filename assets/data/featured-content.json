@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T23:53:17+02:00",
+ "updatedAt": "2026-12-11T00:10:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -17001,7 +17001,7 @@
     "الشخصية والسمات"
    ],
    "coverAlt": "صورة تعبيرية لمقال يسحب لك الكرسي ويبقى واقفًا حتى تجلسي",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-pulled-chair-out.jpg",
    "hook": "يمكن أن يقول لك سحب كرسي واحد شيئًا عن شخص قبل أن يفتح فمه.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -17187,8 +17187,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال ترين نظرته إليك في زجاج واجهة المحل",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال تراه ينظر إليك في زجاج واجهة المحل",
+   "coverImage": "assets/images/articles/2026-12-11/bold-glance-shop-window-reflection.jpg",
    "hook": "لم تلتفت، لكن الانعكاس كشف كل شيء.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -17731,8 +17731,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يستند إلى إطار الباب وينظر إليك وأنت تعدين الشاي",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال يستند إلى إطار الباب وينظر إليك وأنت تعدّ الشاي",
+   "coverImage": "assets/images/articles/2026-12-11/bold-leans-doorframe-watching.jpg",
    "hook": "صمت المطبخ، وبخار الإبريق، وعينان عليك دون أن يقول أحد شيئًا.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -17885,7 +17885,7 @@
     "الذات"
    ],
    "coverAlt": "صورة تعبيرية لمقال همس في الظلام قبل النوم يحكي ما لا يُحكى في الضوء",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-sleepover-whispers-dark.jpg",
    "hook": "عينان مغمضتان، وصوت منخفض، وأسرار تخرج بلا حذر.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -17919,7 +17919,7 @@
     "الحنين"
    ],
    "coverAlt": "صورة تعبيرية لمقال يلتقط رمشًا سقط على خدك ويطلب منك أمنية",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-eyelash-wish.jpg",
    "hook": "إصبعه يرفع شعرة صغيرة عن خدك، وأنفاسك تتوقف قبل أن تنفخ.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18054,8 +18054,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تلاحظين عطرًا جديدًا عليه ولا تقولين شيئًا",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال عطر جديد على شريكك تلاحظه ولا تقول شيئًا",
+   "coverImage": "assets/images/articles/2026-12-11/bold-new-cologne-you-notice.jpg",
    "hook": "رائحة خشبية دافئة بلمسة حمضية عند العنق، وسؤال لم تنطق به: لماذا تغيّر؟",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18191,7 +18191,7 @@
     "الحنين"
    ],
    "coverAlt": "صورة تعبيرية لمقال وردة واحدة على مكتبك بلا مناسبة وبلا بطاقة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-single-flower-no-reason.jpg",
    "hook": "ساق خضراء قصيرة ولون أحمر خجول يفتح يومًا عاديًا. لا اسم ولا بطاقة، ومع ذلك عرفت.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18531,7 +18531,7 @@
     "الحنين"
    ],
    "coverAlt": "صورة تعبيرية لمقال تسهران حتى الفجر وتريان الشمس تطلع من فوق السطح",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-sunrise-after-all-night.jpg",
    "hook": "عينان ثقيلتان، وكوبا شاي بارد، ولون برتقالي يملأ الأفق.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18565,7 +18565,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال ينقطع الكهرباء فتشعل شمعة ويصير العشاء سرًّا بينكما",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-candle-dinner-power-cut.jpg",
    "hook": "انقطع الضوء في منتصف الطبق. وأضاءت شمعة واحدة وجهين بدا كلاهما أجمل في نصف عتمة.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -18582,7 +18582,7 @@
     "الشخصية والسمات"
    ],
    "coverAlt": "صورة تعبيرية لمقال يغني بصوت نشاز أمام الجميع ولا يخجل",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-karaoke-bad-singing.jpg",
    "hook": "قلة من الناس تجرؤ على أن تكون سيئة في شيء أمام الجميع، وهو يفعلها ويضحك.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -18939,7 +18939,7 @@
     "الذات"
    ],
    "coverAlt": "صورة تعبيرية لمقال يراك لأول مرة بوجه عارٍ بلا أي زينة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-first-time-without-makeup-with-him.jpg",
    "hook": "الخوف من أن يُرى الوجه كما هو أقدم من هذه العلاقة بسنوات، وقد يسقط في صباح واحد.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -19125,8 +19125,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "صورة تعبيرية لمقال قبلة على الجبين قبل النوم تقول أكثر مما ظننتِ",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال قبلة على الجبين قبل النوم تقول أكثر مما ظننت",
+   "coverImage": "assets/images/articles/2026-12-11/bold-forehead-kiss-goodnight.jpg",
    "hook": "هل يمكن لثانية واحدة عند باب الغرفة أن تقول عن الحب أكثر من عام من الكلام؟",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -19228,7 +19228,7 @@
     "الجسد"
    ],
    "coverAlt": "صورة تعبيرية لمقال خده الخشن بعد يوم طويل يلامس وجهك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-stubble-cheek-brush.jpg",
    "hook": "حكّة خفيفة على البشرة، وابتسامة لا تخفيها.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -19584,8 +19584,8 @@
    "keywords": [
     "الطاقة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال ترقصين وحدك في المطبخ فتلاحظين أنه يراقبك من الباب",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال ترقص وحدك في المطبخ فتلاحظ أن أحدًا يراقبك من الباب",
+   "coverImage": "assets/images/articles/2026-12-11/bold-dancing-alone-while-he-watches.jpg",
    "hook": "أغنية تحبها في الراديو، ومطبخ فيه رائحة العشاء، وقدمان تتحركان قبل أن تقرر. ثم ترفع رأسك فتجد من يتابعك بابتسامة.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -19721,7 +19721,7 @@
     "الجسد"
    ],
    "coverAlt": "صورة تعبيرية لمقال تمشيان في صباح بارد وأنفاسكما تتحول إلى غيوم صغيرة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-breath-clouds-cold-morning-walk.jpg",
    "hook": "الصباح قارس، والشارع فارغ، ومن فمك يخرج شيء أبيض يتلاشى. وفي الهواء، قبل أن تقول كلمة، تظهر أنفاس شخص آخر.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -19941,8 +19941,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "صورة تعبيرية لمقال قبلة هادئة على كتفك العاري وأنتِ تنظرين من النافذة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال قبلة هادئة على كتفك العاري وأنت تنظر من النافذة",
+   "coverImage": "assets/images/articles/2026-12-11/bold-bare-shoulder-kiss-window.jpg",
    "hook": "لم يطلب إذنًا بالكلام، وسأل بالسكون الذي سبق القبلة.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20060,8 +20060,8 @@
    "keywords": [
     "الحنين"
    ],
-   "coverAlt": "صورة تعبيرية لمقال ينطق اسمك وهو نائم بصوت غائم فتبقين مستيقظة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال ينطق اسمك في نومه بصوت غائم فيهرب النوم منك",
+   "coverImage": "assets/images/articles/2026-12-11/bold-he-says-your-name-in-his-sleep.jpg",
    "hook": "بضعة أحرف في الظلام تغير ليلة كاملة.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20077,8 +20077,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال تمران في ممر ضيق فيتوقف صدره قريباً من كتفك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال تمران في ممر ضيق فيصير بينكما شبر واحد",
+   "coverImage": "assets/images/articles/2026-12-11/bold-narrow-corridor-pass-close.jpg",
    "hook": "أضيق ممر في المكتب قد يصير أوسع مكان في اليوم، إذا التقى فيه شخصان يريدان المرور ولا يريد أحدهما المرور فعلًا.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20401,7 +20401,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال تلمس أصابعه أصابعك وهو يناولك الملح على المائدة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-hands-brush-passing-salt.jpg",
    "hook": "لمسة عابرة قد تكون صدفة، وقد تكون أطول مما ينبغي بثانية واحدة.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -21047,7 +21047,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال يهمس في أذنك وسط الزحام ويصل صوته أقرب من الجميع",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-earlobe-whisper-in-crowd.jpg",
    "hook": "ضجيج من كل جانب، وشفتان قرب شحمة الأذن، وجملة واحدة تخصك وحدك.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -21377,7 +21377,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال تتشابك أصابعكما تحت الطاولة بينما الجميع يتحدث",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-fingers-interlaced-under-table.jpg",
    "hook": "أصدق ما قيل على تلك المائدة لم يُقل بصوت. حدث تحت غطاء الطاولة، بين يدين لم تنظرا إلى بعضهما.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -21727,7 +21727,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال يضع خصلة شعرك خلف أذنك ويده تتأخر عند خدك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-hair-tucked-behind-your-ear.jpg",
    "hook": "ريح خفيفة، وخصلة متمردة، ولمسة تحمل أكثر مما تبدو.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -21973,8 +21973,8 @@
    "keywords": [
     "الطاقة"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يغمض عينيه حين تضعين كفك على وجهه ويستسلم لثانية",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال يغمض عينيه حين تضع كفك على وجهه ويستسلم لثانية",
+   "coverImage": "assets/images/articles/2026-12-11/bold-closes-eyes-when-you-touch-his-face.jpg",
    "hook": "خد خشن، ونفس طويل، وإنسان يترك دفاعاته عند راحة يدك.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -22478,8 +22478,8 @@
    "keywords": [
     "الجذب"
    ],
-   "coverAlt": "صورة تعبيرية لمقال يغمض عينيه ويقترب منك ليخمّن أي عطر وضعتِ اليوم",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال يغمض عينيه ويقترب منك ليخمّن أي عطر وضعت اليوم",
+   "coverImage": "assets/images/articles/2026-12-11/bold-guess-your-perfume-eyes-closed.jpg",
    "hook": "لعبة بسيطة تجعل الأنف أقرب من أي وقت مضى.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -22497,7 +22497,7 @@
     "الحنين"
    ],
    "coverAlt": "صورة تعبيرية لمقال تمشيان في الليل وذراعه تستقر حول كتفيك دون أن يطلب أحدكما شيئاً",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-arm-around-shoulder-night-walk.jpg",
    "hook": "شارع شبه فارغ، وخطوات متناسقة، وذراع تحيط بما لم يطلب أحد منكما أن يُحاط.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -22841,7 +22841,7 @@
     "الرغبة"
    ],
    "coverAlt": "صورة تعبيرية لمقال تريد من لا ينبغي أن تريده، وتشرح لنفسك الأمر كل ليلة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-wanting-what-you-should-not.jpg",
    "hook": "تعرف الأسباب كلها: لماذا لا يصلح، ولماذا سينتهي الأمر بك متعبًا. ومع ذلك يضيء هاتفك فتنسى كل ما حفظته.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -22858,7 +22858,7 @@
     "الرغبة"
    ],
    "coverAlt": "صورة تعبيرية لمقال الرغبة التي لا علاقة لها بالجسد",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-desire-as-a-question.jpg",
    "hook": "كان يوم عمل سيئًا، وعدت إلى البيت ترغب في شخص لا في أحد بعينه. ما الذي كنت تطلبه حقًا؟",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -22892,7 +22892,7 @@
     "الطاقة"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين يشتعل الجسد وينسحب العقل: من يقود من",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-mind-body-heat.jpg",
    "hook": "تقول لنفسك إنك لن تفعل، ثم تجد نفسك أمام الباب نفسه. من الذي اتخذ القرار هذه المرة؟",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -22926,7 +22926,7 @@
     "الجسد"
    ],
    "coverAlt": "صورة تعبيرية لمقال الرغبة التي تختفي حين ترى نفسك بعين غيرك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-desire-and-self-image.jpg",
    "hook": "أطفأت الضوء قبل أن يراك. وفي الظلام لم تكن تفكر فيه، كنت تفكر في كل ما قد يراه لو أضاءت الغرفة.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -22960,7 +22960,7 @@
     "الخيانة"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين تخون نفسك قبل أن يخونك أحد",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-betrayal-of-the-self.jpg",
    "hook": "لم يخدعك أحد في تلك الليلة. أنت من رأى العلامة وقرر ألا يراها.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23096,7 +23096,7 @@
     "التخاطر"
    ],
    "coverAlt": "صورة تعبيرية لمقال يحزن أحدكما فيبكي الآخر دون أن يعرف السبب",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-telepathy-shared-mood.jpg",
    "hook": "استيقظت بثقل في صدرك دون سبب، وفي المساء عرفت أن شريكك مرّ بيوم لم يخبرك عنه.",
    "publishedAt": "2026-12-05",
    "readingTime": 5,
@@ -23113,7 +23113,7 @@
     "التخاطر"
    ],
    "coverAlt": "صورة تعبيرية لمقال أمك تعرف من نبرة «ألو» أنك لست بخير",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-telepathy-mother-knows.jpg",
    "hook": "قلت «أنا بخير» بنبرة عادية تمامًا. وجاءك السؤال التالي: ماذا حدث؟",
    "publishedAt": "2026-12-05",
    "readingTime": 5,
@@ -23130,7 +23130,7 @@
     "التخاطر"
    ],
    "coverAlt": "صورة تعبيرية لمقال تفكر فيمن رحل فتصلك إشارة منه: ماذا يحدث حقًا",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-telepathy-thinking-of-the-gone.jpg",
    "hook": "لم تتحدثا منذ ثلاث سنوات. وفي المساء الذي أخرجت فيه صورته من درج قديم رنّ هاتفك.",
    "publishedAt": "2026-12-05",
    "readingTime": 5,
@@ -23198,7 +23198,7 @@
     "الكارما"
    ],
    "coverAlt": "صورة تعبيرية لمقال الوجه الجديد والقصة القديمة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-karmic-same-pattern.jpg",
    "hook": "تغيرت المدينة والاسم والعمر، وبقيت جملتك الأخيرة هي نفسها: «كنت أعرف أن هذا سيحدث».",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23215,7 +23215,7 @@
     "الكارما"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا تعود إلى من تعرف أنه يؤذيك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-karmic-cannot-leave.jpg",
    "hook": "حزمت حقيبتك مرتين وأعدت ترتيبها في الخزانة مرتين. فما الذي أعادك؟",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23232,7 +23232,7 @@
     "الكارما"
    ],
    "coverAlt": "صورة تعبيرية لمقال الحبيب الذي جاء ليعلّمك ثم رحل",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-karmic-teacher-lover.jpg",
    "hook": "لم تدم أكثر من سنة، ومع ذلك غيّرت طريقتك في الجلوس والكلام والطلب. فهل كانت فاشلة حقًا؟",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23334,7 +23334,7 @@
     "الغيرة"
    ],
    "coverAlt": "صورة تعبيرية لمقال الغيرة التي تكشف ما تريده أنت",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-jealousy-mirror.jpg",
    "hook": "لم تغر من أنه تحدث إليها بل من أنه بدا حرًّا وأنت لا تعرف كيف تكون هكذا.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23368,7 +23368,7 @@
     "الفقد"
    ],
    "coverAlt": "صورة تعبيرية لمقال اليوم الذي يتذكرك فيه جسدك قبل أن تتذكر",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-loss-date-body-remembers.jpg",
    "hook": "استيقظت متضايقًا ولم تعرف لماذا. ثم نظرت إلى التقويم وفهمت.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -23436,7 +23436,7 @@
     "الرغبة في السيطرة"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين يصير الاهتمام طريقة للسيطرة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-control-caretaking-that-chokes.jpg",
    "hook": "قالت له إنها سعيدة، فقال: «لا، أنت متعبة». ولم يكن يسأل، كان يخبرها.",
    "publishedAt": "2026-12-05",
    "readingTime": 5,
@@ -23487,7 +23487,7 @@
     "الحب اللي بيخوّف"
    ],
    "coverAlt": "صورة تعبيرية لمقال أول مرة تحب قبل أن تفهم ما يحدث",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-love-first-without-acting.jpg",
    "hook": "كنت أعرف مواعيده دون أن أسأله، وأعرف صوت سيارته من بين عشر سيارات.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24019,7 +24019,7 @@
     "الجذب الجسدي"
    ],
    "coverAlt": "صورة تعبيرية لمقال جسدك يريده وعقلك يعرف أنه لا يصلح",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-attraction-wrong-person-body.jpg",
    "hook": "كل شيء فيه يخبرني أنه سيجعلني أتعب، وكل شيء فيّ يريد أن أجلس بجانبه مرة أخرى.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24087,7 +24087,7 @@
     "النوم مع حد مش مناسب"
    ],
    "coverAlt": "صورة تعبيرية لمقال الصباح الذي تعرف فيه أنك في المكان الخطأ",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-wrong-bed-morning-after.jpg",
    "hook": "فتحت عيني على سقف لا أعرفه، وسمعت صوتًا في المطبخ، وشعرت بشيء يشبه الرغبة في الاختفاء.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
@@ -24189,7 +24189,7 @@
     "الاحتياج"
    ],
    "coverAlt": "صورة تعبيرية لمقال الطلب الذي لا تطلبه",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-need-ask-without-asking.jpg",
    "hook": "قلت: «أنا تعبان»، وانتظرت أن يطلب مني أن أجلس، فلم يقل، فغضبت.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
