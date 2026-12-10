@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T22:55:13+02:00",
+ "updatedAt": "2026-12-10T22:59:48+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -19724,7 +19724,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الصباح قارس، والشارع فارغ، ومن فمك يخرج شيء أبيض يتلاشى. وفي الهواء، قبل أن تقول كلمة، تظهر أنفاس شخص آخر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-breath-clouds-cold-morning-walk.json"
   },
@@ -19741,7 +19741,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رائحة المنظف، وصوت القماش، وتنهيدة واحدة خرجت من اثنين في اللحظة نفسها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-fresh-sheets-night-both-notice.json"
   },
@@ -19758,7 +19758,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "طريق طويل بلا موسيقى، ومسافة بين يدين لا تتجاوز عرض إصبع، وكلاكما يتقن دور من لم ينتبه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-quiet-car-ride-his-hand-resting.json"
   },
@@ -19775,7 +19775,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "حركة لا يدري بها، وكل ما فيك يتبعها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-thumb-circles-on-your-knuckle.json"
   },
@@ -19877,7 +19877,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وجه دون ترتيب، وشعر منفوش، ورغوة تسيل على الذقن. ومع ذلك لا أحد منكما يتحرك ليخفي نفسه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-brushing-teeth-side-by-side-mirror.json"
   },
@@ -19894,7 +19894,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وجوه غريبة وأسئلة كثيرة، وكف دافئ يطمئنك في الخفاء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-friends-meet-you-his-hand-under-table.json"
   },
@@ -19911,7 +19911,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لماذا يبقى أحدهم جالسًا في الظلام نصف ساعة، كي لا يقطع نومك؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-asleep-in-car-he-waits.json"
   },
@@ -19928,7 +19928,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مساء ثقيل، وأصابع تعرف أين يكمن التعب دون أن تسأل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-feet-in-his-lap-on-the-sofa.json"
   },
@@ -19945,7 +19945,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لم يطلب إذنًا بالكلام، وسأل بالسكون الذي سبق القبلة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-bare-shoulder-kiss-window.json"
   },
@@ -20047,7 +20047,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كلمة واحدة، أمام ثلاثة أشخاص، وبعدها ثوانٍ من الصمت يسمع فيها كل منكما قلبه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-pet-name-slips-in-public.json"
   },
@@ -20064,7 +20064,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بضعة أحرف في الظلام تغير ليلة كاملة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-says-your-name-in-his-sleep.json"
   },
@@ -20081,7 +20081,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أضيق ممر في المكتب قد يصير أوسع مكان في اليوم، إذا التقى فيه شخصان يريدان المرور ولا يريد أحدهما المرور فعلًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-narrow-corridor-pass-close.json"
   },
@@ -20098,7 +20098,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "افتح النافذة قبل أن تنظر في أي شاشة. قد يكون في الشرفة المقابلة من يرفع كوب قهوته إليك دون سبب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-window-wave-across-the-street.json"
   },
@@ -20115,7 +20115,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثلاث نقاط تتحرك ثم تتوقف ثم تعود. والرد الذي يأتي أخيرًا لا يشبه ما توقعته.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-flirty-text-misread-then-laugh.json"
   },
@@ -20200,7 +20200,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ابتسامة جانبية، وحفرة صغيرة على الخد تنتظرها دون أن تعترف. وجملة تقول لك: أراك قريبًا بما يكفي لأغيظك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-dimple-shows-when-he-teases.json"
   },
@@ -20217,7 +20217,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "عشاء عائلي طويل، وحديث يدور للمرة الثالثة. ثم يلمس أحدكما شحمة أذنه فيفهم الآخر كل شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-secret-sign-between-you-two.json"
   },
@@ -20234,7 +20234,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "حرف لا يخرج كما ينبغي، وقلب يفهم رغم ذلك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-learns-a-word-in-your-dialect.json"
   },
@@ -20251,7 +20251,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هل تدري متى يصير شخص جزءًا من بيتك؟ حين تجد ما يملكه بجانب ما تملكه دون أن يشرح أحد السبب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-books-beside-yours-on-shelf.json"
   },
@@ -20268,7 +20268,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أحيانًا يكون الحنان علبة صغيرة في جيب معطف، تُمدّ إليك دون تعليق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-lip-balm-from-his-pocket.json"
   },
@@ -20353,7 +20353,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "خطوط صغيرة على الجلد، وقصة لم تُحكَ بعد، وفضول يقترب من أصابعك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-tattoo-forearm-trace.json"
   },
