@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T21:10:00+02:00",
+ "updatedAt": "2026-12-10T21:15:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -15678,7 +15678,7 @@
    "coverImage": "assets/images/covers-new/bold-awkward-dance-he-learned-for-you.jpg",
    "hook": "قدماه تخطئان العدّ، ووجهه يحمرّ، وهو لا يتراجع.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-awkward-dance-he-learned-for-you.json"
   },
@@ -15695,7 +15695,7 @@
    "coverImage": "assets/images/covers-new/bold-wedding-dance-invite.jpg",
    "hook": "الدعوة إلى الرقص أمام الناس اعتراف علني، وإن بدت لعبة. من يمد يده في قاعة مزدحمة يقول شيئًا لا يستطيع سحبه بعد أن يراه الجميع.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-wedding-dance-invite.json"
   },
@@ -15712,7 +15712,7 @@
    "coverImage": "assets/images/covers-new/bold-his-watch-laid-beside-you.jpg",
    "hook": "في الحكايات القديمة يضع الفارس سيفه عند الباب قبل أن يدخل بيت من يحب. وهو يضع ساعته.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-watch-laid-beside-you.json"
   },
@@ -15729,7 +15729,7 @@
    "coverImage": "assets/images/covers-new/bold-eating-from-his-plate.jpg",
    "hook": "شوكة تمتد وتأخذ قطعة، ولا يعترض أحد، كأن الأمر اتفاق قديم لم يوقّعه أحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-eating-from-his-plate.json"
   },
@@ -15746,7 +15746,7 @@
    "coverImage": "assets/images/covers-new/bold-nape-glance.jpg",
    "hook": "تتظاهر بأنك لم تلاحظ، وأنت لاحظت قبل أن تكتمل الحركة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-nape-glance.json"
   },
@@ -15865,7 +15865,7 @@
    "coverImage": "assets/images/covers-new/bold-opening-car-door-for-you.jpg",
    "hook": "حركة قديمة جدًا، ما زالت تجعل القلب يتوقف لحظة عند الرصيف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-opening-car-door-for-you.json"
   },
@@ -15882,7 +15882,7 @@
    "coverImage": "assets/images/covers-new/bold-ring-turning-nervous.jpg",
    "hook": "أنت تسمع الكلام الذي يقوله، لكن ما يقوله حقًا يُقال بإبهامه وهو يدير الخاتم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-ring-turning-nervous.json"
   },
@@ -15899,7 +15899,7 @@
    "coverImage": "assets/images/covers-new/bold-patient-through-the-clothes-shopping.jpg",
    "hook": "وجه يخفي الملل، وعينان لا تخفيان شيئًا آخر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-patient-through-the-clothes-shopping.json"
   },
@@ -15916,7 +15916,7 @@
    "coverImage": "assets/images/covers-new/bold-he-brings-tea-after-the-silent-argument.jpg",
    "hook": "كوب بالسكر الذي تحبه، ويد تتأخر على الطاولة لحظة أطول مما يلزم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-brings-tea-after-the-silent-argument.json"
   },
@@ -15933,7 +15933,7 @@
    "coverImage": "assets/images/covers-new/bold-sleeve-smell-hug.jpg",
    "hook": "رائحة قماش لامس شخصًا تحبه، وطمأنينة لا تشرحها العبارات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sleeve-smell-hug.json"
   },
@@ -15950,7 +15950,7 @@
    "coverImage": "assets/images/covers-new/bold-secret-smile-meeting-text.jpg",
    "hook": "الاجتماع في أوله، والهاتف يهتز تحت الطاولة. تتغير ملامحك قبل أن تنتهي من قراءة الرسالة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-secret-smile-meeting-text.json"
   },
@@ -16069,7 +16069,7 @@
    "coverImage": "assets/images/covers-new/bold-glasses-taken-off-his-face.jpg",
    "hook": "حركة صغيرة جريئة، وتتغير كل الأشياء في ثانية واحدة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-glasses-taken-off-his-face.json"
   },
@@ -16086,7 +16086,7 @@
    "coverImage": "assets/images/covers-new/bold-after-gym-flushed.jpg",
    "hook": "أنفاس سريعة، وجنتان دافئتان، وحضور يملأ الغرفة قبل أن يقول شيئًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-after-gym-flushed.json"
   },
@@ -16103,7 +16103,7 @@
    "coverImage": "assets/images/covers-new/bold-watching-him-shave.jpg",
    "hook": "رغوة بيضاء على وجه، ونصل يمر ببطء، وأنت على العتبة لا يطلب منك أحد أن تدخل ولا أن تبتعد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-watching-him-shave.json"
   },
@@ -16120,7 +16120,7 @@
    "coverImage": "assets/images/covers-new/bold-your-face-between-his-palms-after-a-hard-day.jpg",
    "hook": "لا شيء يشبه أن يُمسك وجهك بين كفين لا تطلبان منك شرحًا. يوم كامل يصل إلى الباب على ملامحك، ومن ينتظرك يقرؤه كما هو.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-your-face-between-his-palms-after-a-hard-day.json"
   },
@@ -16137,7 +16137,7 @@
    "coverImage": "assets/images/covers-new/bold-bike-holding-waist.jpg",
    "hook": "الإمساك هنا ليس اختيارًا، وهذا بالضبط ما يجعله صادقًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-bike-holding-waist.json"
   },
@@ -16154,7 +16154,7 @@
    "coverImage": "assets/images/covers-new/bold-flour-on-cheek-wiped.jpg",
    "hook": "الحب يحب العمل العادي: مطبخ، ودقيق، وأيدٍ مشغولة، وإبهام يتأخر نصف ثانية زيادة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-flour-on-cheek-wiped.json"
   },
@@ -16256,7 +16256,7 @@
    "coverImage": "assets/images/covers-new/bold-fever-forehead-check.jpg",
    "hook": "لمسة عناية خالصة، تحمل من الحنان ما لا تحمله الورود.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-fever-forehead-check.json"
   },
@@ -16273,7 +16273,7 @@
    "coverImage": "assets/images/covers-new/bold-sharing-earphones.jpg",
    "hook": "اسمع هذه الأغنية معي. سماعة واحدة تكفي، لكن السلك قصير، فيصير القرب ضرورة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sharing-earphones.json"
   },
@@ -16290,7 +16290,7 @@
    "coverImage": "assets/images/covers-new/bold-he-learned-where-your-home-treasures-are.jpg",
    "hook": "يمرّ بيده على كتاب وفنجان ووسادة، ويتعلم من كل شيء جزءًا منك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-learned-where-your-home-treasures-are.json"
   },
