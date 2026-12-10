@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T23:12:00+02:00",
+ "updatedAt": "2026-12-10T23:12:03+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -20370,7 +20370,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثلاث ثوانٍ تكفي لعقدة، وهو أخذ أكثر منها بكثير.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-apron-strings-tied.json"
   },
@@ -20404,7 +20404,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لمسة عابرة قد تكون صدفة، وقد تكون أطول مما ينبغي بثانية واحدة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hands-brush-passing-salt.json"
   },
@@ -20421,7 +20421,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "اترك الموسيقى منخفضة، ولا تلتفت إلى اليد على المقود. هذا ما أمرت به نفسك طوال الطريق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-thumb-on-steering-wheel.json"
   },
@@ -20523,7 +20523,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لم يوقظه. اكتفى بالعدّ: ستة، سبعة، ثم ضاع الرقم حين تحرك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-freckles-counted-quietly.json"
   },
@@ -20540,7 +20540,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ياقة وعقدة ووجهان قريبان، وساعة على الجدار لم تعد مهمة لأحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-necktie-fixed-for-him.json"
   },
@@ -20557,7 +20557,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ضوء خافت، وهاتف بينكما، ونظرة تتسلل بعيدًا عن الكلمات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-lashes-close-in-light.json"
   },
@@ -20591,7 +20591,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "يقول «طبعًا» وهو يعني «لا»، وعضلة تحت أذنه تقول الباقي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-jaw-clench-when-jealous.json"
   },
@@ -20693,7 +20693,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تقول: تدفأت. والحقيقة أن الدفء لم يعد من القماش وحده.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hoodie-smell-borrowed.json"
   },
@@ -20710,7 +20710,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تحية قصيرة عند الباب، وأنفاس قريبة، وانحراف بسيط عن المعتاد لم يُعلَّق عليه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-nose-brush-greeting.json"
   },
@@ -20727,7 +20727,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لمسة خفيفة من الأعلى إلى الأسفل، وماء يجري، وقشعريرة لا تفسرها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-spine-fingertip-trace.json"
   },
@@ -20744,7 +20744,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وجه بين كفين، ودموع هادئة، وحنان لا يطلب شرحًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-tear-wiped-by-thumb.json"
   },
@@ -20761,7 +20761,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مقلاة على النار، ومعلقة في اليد، وحركة صغيرة تدفعك جانبًا فتضحكان كأنكما في السادسة عشرة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hip-bump-kitchen-laugh.json"
   },
@@ -20863,7 +20863,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "القدمان تحملان اليوم كله ولا يسأل عنهما أحد. فماذا يعني أن يلتفت إليهما إنسان دون أن تطلب؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-foot-massage-after-long-day.json"
   },
@@ -20880,7 +20880,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "جمّع شعرك. دقيقة بطيئة عند مؤخرة العنق قد تقول أكثر من حديث كامل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-ponytail-tied-for-you.json"
   },
@@ -20897,7 +20897,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "قبلة خفيفة، وخطوات مستمرة، ودهشة تبقى في مكانها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-temple-kiss-passing.json"
   },
@@ -20914,7 +20914,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الذراعان الممدودتان لم تحملا هدية، وقد كانتا أجمل من هدية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-coat-held-open-for-you.json"
   },
@@ -20931,7 +20931,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "يد تمسك يدًا، وتأمل أطول من اللازم، وسر يُحاك بصمت وأنت تتظاهر بأنك لا تلاحظ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-ring-size-guessed-by-fingers.json"
   },
@@ -21033,7 +21033,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "النبض لا يعرف المجاملة. حين تمسك يد معصمك وتصمت، يصل إلى صاحبها ما حاولت أن تخفيه لسنوات في الكلام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-wrist-held-feeling-pulse.json"
   },
@@ -21050,7 +21050,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ضجيج من كل جانب، وشفتان قرب شحمة الأذن، وجملة واحدة تخصك وحدك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-earlobe-whisper-in-crowd.json"
   },
@@ -21067,7 +21067,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "«أعطني يدك، سأخبرك بمستقبلك.» ضحكة، ثم كف مفتوحة، ثم شيء من الصدق يتسلل من تحت الدعابة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-palm-read-by-him-playfully.json"
   },
