@@ -287,7 +287,7 @@
    "category": "الحدس والخيوط",
    "title": "يحزن أحدكما فيبكي الآخر دون أن يعرف السبب",
    "hook": "استيقظت بثقل في صدرك دون سبب، وفي المساء عرفت أن شريكك مرّ بيوم لم يخبرك عنه.",
-   "readingTime": 4,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-bold/bold-telepathy-shared-mood.json"
   },
   {
@@ -295,7 +295,7 @@
    "category": "الحدس والخيوط",
    "title": "أمك تعرف من نبرة «ألو» أنك لست بخير",
    "hook": "قلت «أنا بخير» بنبرة عادية تمامًا. وجاءك السؤال التالي: ماذا حدث؟",
-   "readingTime": 4,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-bold/bold-telepathy-mother-knows.json"
   },
   {
@@ -303,7 +303,7 @@
    "category": "الحدس والخيوط",
    "title": "تفكر فيمن رحل فتصلك إشارة منه: ماذا يحدث حقًا",
    "hook": "لم تتحدثا منذ ثلاث سنوات. وفي المساء الذي أخرجت فيه صورته من درج قديم رنّ هاتفك.",
-   "readingTime": 4,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-bold/bold-telepathy-thinking-of-the-gone.json"
   },
   {
@@ -311,7 +311,7 @@
    "category": "ما نراه في غيرنا",
    "title": "ما تزدريه في الآخرين يسكنك أنت",
    "hook": "لم يكن في تصرفه ما يستحق كل هذا الغضب، وأنت تعرف ذلك. ومع ذلك لم تنم تلك الليلة.",
-   "readingTime": 4,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-bold/bold-shadow-what-you-judge.json"
   },
   {
@@ -423,7 +423,7 @@
    "category": "الطاقة والجسد",
    "title": "الهالة: ما يقوله التقليد وما لا يقوله",
    "hook": "الهالة تُوصف في أكثر من تقليد. لكن ما يُقال لك اليوم عن لونك ليس وصفًا، بل ادعاء عنك.",
-   "readingTime": 3,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-energy/aura-what-tradition-says.json"
   },
   {
@@ -431,7 +431,7 @@
    "category": "الطاقة والجسد",
    "title": "الأرضية: المشي، والوقوف على شيء لا يتحرك",
    "hook": "الأرض لا تسحب شيئًا منك. الانتباه إلى قدميك يفعل شيئًا آخر، وهو أقل من الوعد وأكثر منه في الوقت نفسه.",
-   "readingTime": 3,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-energy/grounding-walking-the-earth.json"
   },
   {
@@ -439,7 +439,7 @@
    "category": "الطاقة والجسد",
    "title": "النَفَس: أقدم أداة، وأصغرها وعدًا",
    "hook": "لا تحتاج إلى خريطة ولا إلى معلّم: أن تبطئ زفيرك هو أول ما يستطيع كل إنسان فعله.",
-   "readingTime": 3,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-energy/breath-and-energy.json"
   }
  ]
