@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T21:48:00+02:00",
+ "updatedAt": "2026-12-10T22:08:18+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -17004,7 +17004,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "يمكن أن يقول لك سحب كرسي واحد شيئًا عن شخص قبل أن يفتح فمه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-pulled-chair-out.json"
   },
@@ -17021,7 +17021,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رمل ثقيل ودافئ، ويداه تغطيان كاحليك، وعيناه ترفعان إليك سؤالًا لم يُطرح.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-feet-buried-in-warm-sand-beach.json"
   },
@@ -17038,7 +17038,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لا أحد يضع حدًّا لهذه الثواني. باب مفتوح، وذراع مرفوعة، وفسحة ضيقة تمرّ منها أقرب مما اعتدت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-held-door-brush-past.json"
   },
@@ -17157,7 +17157,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "نخطط ليومنا بعناية، وأحيانًا يأتي أجمل ما فيه حين تنهار الخطة كلها تحت سماء مفتوحة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-rain-without-umbrella-clothes-cling.json"
   },
@@ -17174,7 +17174,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أصابعك متجمدة ولا تقوى على الزر الأول. فيقترب، وينحني قليلًا، ويبدأ من الأسفل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-buttons-your-coat.json"
   },
@@ -17191,7 +17191,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لم تلتفت، لكن الانعكاس كشف كل شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-glance-shop-window-reflection.json"
   },
@@ -17208,7 +17208,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تبدأ الجملة ثلاث مرات ولا تكملها، وتظن أن الارتجاف في صوتك يفضحك. لكن أول ما يسمعه من يصغي إليك هو شجاعتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-your-voice-trembles-before-the-confession.json"
   },
@@ -17225,7 +17225,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثوانٍ طويلة تسأل فيها: ماذا كتب ثم مسح؟ والجواب غالبًا أرق مما تتخيل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-text-typing-dots.json"
   },
@@ -17344,7 +17344,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هل يزعجك أن يقرر أحد عنك ثانيتين من الطريق؟ أحيانًا تفضحك الضحكة قبل أن تجيب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-lifted-over-puddle.json"
   },
@@ -17361,7 +17361,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تماس بسيط تحت سطح الخشب، وحديث عادي يعلو فوقه، وأذنان لا تسمعان إلا ما يجري بالأسفل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-knee-touches-yours.json"
   },
@@ -17378,7 +17378,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لقب صغير خرج من مزحة عابرة، ثم صار يخرج من فمه كلما رآك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-nickname-he-invents.json"
   },
@@ -17395,7 +17395,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "...وذراعه على مسند مقعدك، وجسمه نصف ملتفت إلى الخلف، والسيارة تتراجع ببطء في ممر ضيق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-arm-on-your-seat-while-reversing-the-car.json"
   },
@@ -17412,7 +17412,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ملامح بلا قناع، وأنفاس منتظمة، ومشاعر لم تكن تنتظرها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-unwatched-sleeping-face.json"
   },
@@ -17514,7 +17514,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "طرقة على الباب، وبخار يتصاعد، ورائحة تعيدك إلى طفولتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-soup-when-sick.json"
   },
@@ -17531,7 +17531,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الرف عالٍ، والكتاب واحد، واليدان تقفان في منتصف الحركة كأن أحدًا ضغط على زر الإيقاف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-fingers-meet-on-same-library-book.json"
   },
@@ -17548,7 +17548,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تظن أنه ينظر إلى الطريق، ثم تلتقي بعينيه في الزجاج الصغير فتتوقف الثانية في مكانها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-side-mirror-glance-car.json"
   },
@@ -17565,7 +17565,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "قلتها مرة عابرة، وكنت قد نسيت، لكنه احتفظ بها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-plays-your-song-for-you.json"
   },
@@ -17582,7 +17582,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بعض الكرم يمرّ خلف ظهرك، ولا تعرف به إلا حين تعود فتجد الطاولة نظيفة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-pays-bill-quietly.json"
   },
@@ -17684,7 +17684,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثانية واحدة بين الانزلاق والأرض. وفي تلك الثانية كان أحدهم قد مدّ ذراعه قبل أن يفكر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-catches-your-stumble.json"
   },
@@ -17701,7 +17701,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ظلام دافئ، ورائحة صابون على كفين، وخطوات صغيرة نحو ما لا تراه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hand-over-eyes-surprise.json"
   },
