@@ -28137,6 +28137,605 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-series-friendship/quietly-leaving-a-friendship.json"
+  },
+  {
+   "id": "article-born-on-the-same-day",
+   "slug": "born-on-the-same-day",
+   "title": "خريطة اللي اتولد في نفس يومك",
+   "category": "يوميات وهوية",
+   "excerpt": "تطابق تاريخ الميلاد نقطة مشتركة، لا نسخة كاملة من الخريطة. وتظهر الفروق حين تنظر إلى الساعة والمدينة والقمر، ثم تترك لكل شخص أن يروي حياته بدل أن تقرأها بالنيابة عنه.",
+   "keywords": [
+    "الخريطة الفلكية",
+    "الشمس",
+    "القمر",
+    "الطالع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتبان التاريخ نفسه، ثم يصل كل منكما إلى ساعة ميلاد مختلفة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/born-on-the-same-day.json"
+  },
+  {
+   "id": "article-map-of-the-home-you-left",
+   "slug": "map-of-the-home-you-left",
+   "title": "خريطة البيت اللي سيبته",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تترك بيتًا وتكتشف أنك حملت معك عاداته الصغيرة، من صوت الباب إلى طريقة استقبال الضيوف. وتساعدك هذه التفاصيل على تمييز ما تشتاق إليه مما تستطيع أن تصنعه في مكانك الجديد.",
+   "keywords": [
+    "البيت",
+    "الذاكرة",
+    "القمر",
+    "البيت الرابع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم تعد تفتح الباب القديم، لكنك تعرف حتى الآن في أي درج كنت تبحث عن كيس الشاي.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-home-you-left.json"
+  },
+  {
+   "id": "article-map-of-the-person-who-is-absent",
+   "slug": "map-of-the-person-who-is-absent",
+   "title": "خريطة الشخص اللي مش موجود",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يبقى للغائب مكان في طريقة اختيارك للكلام، حتى بعد أن تنتهي اللقاءات. وقراءة هذا الأثر تساعدك على معرفة ما تفتقده من العلاقة وما بقي عندك بوصفه عادة تخصك.",
+   "keywords": [
+    "الغائب",
+    "القمر",
+    "البيت الثاني عشر",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لا تتصل به، لكنك ما زلت تعرف ما الذي كنت ستقوله له بعد هذا اليوم.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-person-who-is-absent.json"
+  },
+  {
+   "id": "article-map-of-the-city-you-lived-in-for-a-year",
+   "slug": "map-of-the-city-you-lived-in-for-a-year",
+   "title": "خريطة المدينة اللي عشت فيها سنة",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تغيرك مدينة عشت فيها سنة من غير أن تصبح مدينتك إلى الأبد. وتبدو آثارها في ما تعلمت فعله وحدك، وفي العادات التي أخذتها معك بعد أن غادرتها.",
+   "keywords": [
+    "المدينة",
+    "السفر",
+    "المشتري",
+    "البيت الرابع",
+    "البيت التاسع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تستطيع أن تصف الطريق في المدينة، لكنك لا تستطيع أن تعود ساعة واحدة إلى يومك هناك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-city-you-lived-in-for-a-year.json"
+  },
+  {
+   "id": "article-map-of-a-friendship-that-ended",
+   "slug": "map-of-a-friendship-that-ended",
+   "title": "خريطة الصداقة اللي خلصت",
+   "category": "يوميات وهوية",
+   "excerpt": "انتهاء الصداقة لا يمحو ما أتاحته لكل منكما. وحين ترسم مراحلها من أول موعد إلى آخر عادة مشتركة، قد ترى بوضوح ما بقي منها معك وما لم يعد جزءًا من يومك.",
+   "keywords": [
+    "الصداقة",
+    "الزهرة",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تعثر على اسم صديق قديم في صورة، فتتذكر حياةً كنتما تعرفان كيف ترتبانها معًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-a-friendship-that-ended.json"
+  },
+  {
+   "id": "article-map-of-the-job-you-left",
+   "slug": "map-of-the-job-you-left",
+   "title": "خريطة الشغل اللي سيبته",
+   "category": "يوميات وهوية",
+   "excerpt": "قد ينتهي العمل ويبقى أثره في طريقة ترتيب يومك أو الحكم على ما تنجزه. وبين ما تعلمته وما تعودت احتماله فرصة لتقرر أي جزء من المهنة القديمة يستحق أن يصحبك الآن.",
+   "keywords": [
+    "العمل",
+    "الشمس",
+    "البيت العاشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب اسم الوظيفة الجديدة، ثم تمد يدك إلى عادة قديمة لا تزال تبدأ بها صباحك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-job-you-left.json"
+  },
+  {
+   "id": "article-map-of-the-person-you-might-have-been",
+   "slug": "map-of-the-person-you-might-have-been",
+   "title": "خريطة الشخص اللي كنت هتبقى",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تتخيل حياة كاملة من قرار واحد لم تتخذه. وتصبح هذه الصورة أفيد حين تسأل عما يجذبك فيها اليوم، بدل أن تعاملها بوصفها طريقًا مفقودًا تعرف مسبقًا كيف كان سينتهي.",
+   "keywords": [
+    "الطالع",
+    "المريخ",
+    "البيت الأول",
+    "الاختيار"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تجد قبولًا قديمًا في بريدك، فتتخيل شخصًا يحمل اسمك ويستيقظ في مدينة أخرى.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-person-you-might-have-been.json"
+  },
+  {
+   "id": "article-map-of-what-you-inherited-before-words",
+   "slug": "map-of-what-you-inherited-before-words",
+   "title": "خريطة الحاجة اللي اتولدت بيها ومش عارفها",
+   "category": "يوميات وهوية",
+   "excerpt": "نحمل من بداياتنا عادات لا نتذكر متى تعلمناها، فنحسب بعضها جزءًا ثابتًا منا. وملاحظة المواقف التي تستدعيها تساعدنا على الاحتفاظ بما ينفع، وتجربة رد مختلف حين تتغير الظروف حولنا.",
+   "keywords": [
+    "البدايات",
+    "القمر",
+    "البيت الرابع",
+    "العائلة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تعرف متى يخفت الصوت في الغرفة، قبل أن تعرف لماذا تنتبه إليه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-what-you-inherited-before-words.json"
+  },
+  {
+   "id": "article-map-of-your-family-the-home-you-entered",
+   "slug": "map-of-your-family-the-home-you-entered",
+   "title": "خريطة أهلك: البيت اللي دخلته",
+   "category": "يوميات وهوية",
+   "excerpt": "تدخل العائلة وهي تحمل عادات وقصصًا بدأت قبل ولادتك. وقد تساعدك معرفة ما سبقك على التمييز بين ما منحك مكانًا فيها وما لا تريد أن تكرره في البيت الذي تصنعه اليوم.",
+   "keywords": [
+    "العائلة",
+    "البيت الرابع",
+    "القمر",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "حين تسأل عن ترتيب البيت قبل مجيئك، يفتح أحدهم صورة لا تظهر فيها بعد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-your-family-the-home-you-entered.json"
+  },
+  {
+   "id": "article-map-of-your-day",
+   "slug": "map-of-your-day",
+   "title": "خريطة يومك",
+   "category": "يوميات وهوية",
+   "excerpt": "يبدو اليوم كأنه سلسلة مطالب متلاحقة، لكن له إيقاعًا يتكرر أكثر مما نظن. وملاحظة موضع القمر في خريطتك قد تساعدك على معرفة الوقت الذي تحتاج فيه إلى هدوء، والوقت الذي تنطلق فيه.",
+   "keywords": [
+    "القمر",
+    "العبورات",
+    "اليوم",
+    "الروتين"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح هاتفك صباحًا فتجد ثلاثة أشخاص يحتاجون جوابًا قبل أن تشرب قهوتك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-your-day.json"
+  },
+  {
+   "id": "article-map-of-the-home-you-will-live-in",
+   "slug": "map-of-the-home-you-will-live-in",
+   "title": "خريطة البيت اللي هتسكنه",
+   "category": "يوميات وهوية",
+   "excerpt": "نتخيل البيت القادم قبل أن نجده، ونقيس كل شقة بما يحمله الخيال من صور قديمة. وقد يساعدك النظر في خريطتك على فصل ما تحتاجه فعلًا في المكان عما ورثته عن بيوت سكنتها من قبل.",
+   "keywords": [
+    "البيت الرابع",
+    "العبورات",
+    "السكن",
+    "المستقبل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقف في شرفة خالية وتقول للوسيط إنك تحتاج أن تفكر، وأنت تعرف أنك ستحلم بها الليلة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-home-you-will-live-in.json"
+  },
+  {
+   "id": "article-map-of-your-child",
+   "slug": "map-of-your-child",
+   "title": "خريطة ابنك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تقرأ خريطة ابنك وأنت تبحث عن نفسك فيها، فتجد شخصًا يبدأ من مكان آخر. وملاحظة ما يختلف بينكما تساعدك على أن تربي من أمامك لا صورة كنت تنتظرها قبل أن يولد.",
+   "keywords": [
+    "البيت الخامس",
+    "الأبناء",
+    "التربية",
+    "الخريطة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تطبع خريطة ابنك في أول أسبوع، ثم تضعها على الطاولة وتقرأ فيها ما تتوقع أن تجده.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-your-child.json"
+  },
+  {
+   "id": "article-map-of-someone-who-loved-you-without-knowing",
+   "slug": "map-of-someone-who-loved-you-without-knowing",
+   "title": "خريطة اللي حبك ومش عارف",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يصل إليك بعد سنوات أن أحدهم أحبك في صمت، فتتغير صورتك عن ماضٍ ظننت أنك تعرفه. ومراجعة ما لم تقله أنت أيضًا قد تكشف حبًا ينتظر كلمة، لا تفسيرًا جديدًا لما حدث.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثاني عشر",
+    "الحب",
+    "الصمت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تسمع في مناسبة قديمة أن أحدهم كان يسأل عنك كل أسبوع، وأنت لم تعرف بذلك إلا الآن.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-someone-who-loved-you-without-knowing.json"
+  },
+  {
+   "id": "article-map-of-someone-you-met-once",
+   "slug": "map-of-someone-you-met-once",
+   "title": "خريطة الشخص اللي قابلته مرة وافتكرته سنين",
+   "category": "يوميات وهوية",
+   "excerpt": "يبقى بعض الناس في الذاكرة بعد لقاء قصير، وقد لا يكون السبب ما قالوه بل ما وضعناه فيهم. وملاحظة الفرق بين الانطباع والشخص الحقيقي تريح الذاكرة من حمل لا يلزمها.",
+   "keywords": [
+    "بلوتو",
+    "البيت السابع",
+    "اللقاء",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتذكر شخصًا قابلته في محطة قطار مرة واحدة، ولا تتذكر اسمه، لكنك تتذكر ما قاله عن والده.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-someone-you-met-once.json"
+  },
+  {
+   "id": "article-map-of-the-word-that-hurts-you",
+   "slug": "map-of-the-word-that-hurts-you",
+   "title": "خريطة الكلمة اللي بتجرحك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تكون كلمة صغيرة أثقل من خلاف كامل، لأنها تلمس شيئًا قديمًا فيك. وملاحظة اللحظة التي تجرح فيها تساعدك على فهم ما تحمله، وعلى اختيار رد لا يضيف جرحًا جديدًا.",
+   "keywords": [
+    "عطارد",
+    "البيت الرابع",
+    "الكلام",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول أحدهم جملة عادية على الطاولة، فتشعر أن الغرفة صمتت قبل أن يسكت أحد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-word-that-hurts-you.json"
+  },
+  {
+   "id": "article-map-of-the-trip-that-never-happened",
+   "slug": "map-of-the-trip-that-never-happened",
+   "title": "خريطة السفر اللي محصلش",
+   "category": "يوميات وهوية",
+   "excerpt": "يبقى مكان لم تزره حاضرًا في ذاكرتك أكثر من أماكن زرتها. والنظر في سبب بقائه قد يكشف رغبة ما زالت تخصك، أو وعدًا لم يعد يشبه حياتك اليوم.",
+   "keywords": [
+    "البيت التاسع",
+    "السفر",
+    "الرحلة",
+    "الانتظار"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تبقى حقيبة صغيرة في أعلى الدولاب، وفيها قميص لم تلبسه منذ سنوات وشاحن قديم.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-trip-that-never-happened.json"
+  },
+  {
+   "id": "article-map-of-the-eid-you-will-remember",
+   "slug": "map-of-the-eid-you-will-remember",
+   "title": "خريطة العيد اللي هتفتكره",
+   "category": "يوميات وهوية",
+   "excerpt": "تعود الأعياد كل سنة بالطقوس نفسها، لكن البيت الذي تعود إليه يتغير قليلًا في كل مرة. وملاحظة ما يبقى وما يختفي قد تخبرك بما تحب أن تحمله إلى العيد القادم.",
+   "keywords": [
+    "الشمس",
+    "البيت الرابع",
+    "العيد",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل البيت في أول يوم عيد، فتشعر برائحة لم تتغير، وبأن كل شيء تحرك خطوة واحدة إلى الوراء.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-eid-you-will-remember.json"
+  },
+  {
+   "id": "article-map-of-the-family-that-scattered",
+   "slug": "map-of-the-family-that-scattered",
+   "title": "خريطة العيلة اللي اتفرقت",
+   "category": "يوميات وهوية",
+   "excerpt": "تتفرق العائلة بين مدن ودول، ويبقى البيت الذي جمعها في الذاكرة أكبر مما هو. والنظر في طريقة بقاء العلاقات بعد التفرق يساعدك على معرفة ما تريد أن تحمله، وما تريد أن تبنيه من جديد.",
+   "keywords": [
+    "البيت الرابع",
+    "البيت الثامن",
+    "العائلة",
+    "الغربة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح مكالمة جماعية في يوم عادي، فتجد أربعة أرقام في أربع دول، وكلهم يسألون عن الطقس.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-family-that-scattered.json"
+  },
+  {
+   "id": "article-map-of-the-money-that-is-not-there",
+   "slug": "map-of-the-money-that-is-not-there",
+   "title": "خريطة المال اللي مش موجود",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يكون القلق من المال أكبر من الرقم نفسه، لأننا نقيس الأمان بما تعلمناه في بيتنا. وملاحظة ما يقوله لك المال عن قيمتك قد تخفف عنك ضغطًا لا يخص الحساب وحده.",
+   "keywords": [
+    "البيت الثاني",
+    "البيت الثامن",
+    "المال",
+    "الأمان"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنظر إلى رصيدك فتراه رقمًا تعرفه، ثم تنظر إلى الشهر القادم فتشعر أن الرقم لا يكفي مهما كان.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-money-that-is-not-there.json"
+  },
+  {
+   "id": "article-map-of-the-dream-that-returns",
+   "slug": "map-of-the-dream-that-returns",
+   "title": "خريطة الحلم اللي بتشوفه متكرر",
+   "category": "يوميات وهوية",
+   "excerpt": "يعود بعض الأحلام بالصورة نفسها سنوات، فنظن أنها تحمل رسالة تنتظر التفسير. وقد يكون الأجدى أن نلاحظ ما نشعر به بعدها، بدل أن نطلب من الحلم جوابًا قاطعًا عن حياتنا.",
+   "keywords": [
+    "نبتون",
+    "البيت الثاني عشر",
+    "الأحلام",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تستيقظ قبل المنبه وأنت تعرف أنك كنت في المكان نفسه، مع الشخص نفسه، وأن الحلم انتهى عند الباب المغلق.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-dream-that-returns.json"
+  },
+  {
+   "id": "article-map-of-the-person-who-left",
+   "slug": "map-of-the-person-who-left",
+   "title": "خريطة الشخص اللي سابك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يبقى أثر من رحل في تفاصيل لا تخصه، كطريقة تفكير أو خوف من تكرار ما حدث. وملاحظة ما بقي منه فيك تساعدك على أن تختار ما تحمله إلى علاقاتك القادمة، وما تتركه خلفك.",
+   "keywords": [
+    "البيت السابع",
+    "البيت الثامن",
+    "الرحيل",
+    "العلاقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تجد في هاتفك محادثة قديمة، فتقف دقيقة قبل أن تفتحها، ثم تقرأ رسالة كتبتها ولم ترسلها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-person-who-left.json"
+  },
+  {
+   "id": "article-map-of-what-is-inside-you-that-no-one-saw",
+   "slug": "map-of-what-is-inside-you-that-no-one-saw",
+   "title": "خريطة اللي جواك ومحدش شافه",
+   "category": "يوميات وهوية",
+   "excerpt": "هناك جزء منك لا يظهر في الحديث اليومي ولا في الصور، وقد تشعر أنه لا يُرى. والنظر في هذا الجزء بهدوء قد يكشف ما تحتاجه، وما تحب أن يحتفظ به لنفسك وحدك.",
+   "keywords": [
+    "البيت الثاني عشر",
+    "الخصوصية",
+    "الذات",
+    "الوحدة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك أحدهم إنه يعرفك تمامًا، فتبتسم، وتفكر في الغرفة التي لم تدخلها فيها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-what-is-inside-you-that-no-one-saw.json"
+  },
+  {
+   "id": "article-map-of-the-home-you-dream-of",
+   "slug": "map-of-the-home-you-dream-of",
+   "title": "خريطة البيت اللي بتحلم بيه",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تحمل في ذهنك صورة بيت لم تره، وتقيس كل مكان تسكنه بها. والنظر في هذه الصورة قد يخبرك بما تحتاجه فعلًا من السكن، وبأي جزء منها حنين إلى شيء غير الجدران.",
+   "keywords": [
+    "البيت الرابع",
+    "الحوت",
+    "البيت",
+    "الحنين"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتخيل بيتًا فيه نافذة كبيرة ومطبخ هادئ، ولا تعرف في أي مدينة يوجد، ولا إن كان موجودًا فعلًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-home-you-dream-of.json"
+  },
+  {
+   "id": "article-map-of-your-first-birthday",
+   "slug": "map-of-your-first-birthday",
+   "title": "خريطة يوم ميلادك الأول",
+   "category": "يوميات وهوية",
+   "excerpt": "تبدأ حياتك في يوم لا تتذكره، وتصل إليك أخباره من صور وحكايات. والنظر في هذا اليوم قد يخبرك بما حمله أهلك عنك قبل أن تتكلم، وبما تحب أن تعرفه عن بدايتك.",
+   "keywords": [
+    "القمر",
+    "الميلاد",
+    "البدايات",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح ألبوم الصور فتجد صورة لك في يوم ميلادك الأول، ولا تتذكر شيئًا عنها، ومع ذلك تشعر بشيء.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-your-first-birthday.json"
+  },
+  {
+   "id": "article-map-of-the-year-that-passed",
+   "slug": "map-of-the-year-that-passed",
+   "title": "خريطة السنة اللي فاتت",
+   "category": "يوميات وهوية",
+   "excerpt": "تنتهي السنة بأشياء كثيرة لم تكتمل، وقد تشعر أنك لم تفعل ما وعدت به. ومراجعة ما حدث فعلًا قد تكون أرحم من حساب ما لم يحدث، وأقرب إلى ما تريد أن تحمله إلى العام القادم.",
+   "keywords": [
+    "الشمس",
+    "العودة",
+    "المراجعة",
+    "السنة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقلب تقويم العام الماضي، فترى مواعيد كثيرة لم تعد تعرف لماذا وضعتها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-year-that-passed.json"
+  },
+  {
+   "id": "article-map-of-the-person-you-love-and-cannot-say",
+   "slug": "map-of-the-person-you-love-and-cannot-say",
+   "title": "خريطة الشخص اللي بتحبه ومش قادر تقوله",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يكون أصعب ما في الحب أن تجد الكلمة المناسبة في وقت لا تجد فيه الشجاعة. والنظر في سبب التأجيل قد يكشف خوفًا قديمًا، أو حاجة إلى أن تعرف ما تريد قبل أن تطلب جوابًا.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثاني عشر",
+    "الحب",
+    "الكلام"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب رسالة في الليل ثم تحذفها قبل أن ترسل، وتقول لنفسك إن الوقت لم يحن بعد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-person-you-love-and-cannot-say.json"
+  },
+  {
+   "id": "article-map-of-what-happened-in-childhood-and-you-forgot",
+   "slug": "map-of-what-happened-in-childhood-and-you-forgot",
+   "title": "خريطة اللي حصل في الطفولة ونسيته",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يحتفظ الجسم بأثر أحداث لا نتذكرها، فيظهر في صوت أو انقباض لا نعرف أصله. وملاحظة هذه الإشارات بهدوء قد تساعدك على فهم نفسك، من غير أن تطلب من الماضي ما لا يستطيع تقديمه.",
+   "keywords": [
+    "القمر",
+    "العقرب",
+    "الطفولة",
+    "الجسم"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يدخل أحدهم الغرفة بصوت معين، فيتغير جسمك قبل أن تعرف السبب، وتقول لنفسك إن الأمر لا يعني شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-what-happened-in-childhood-and-you-forgot.json"
+  },
+  {
+   "id": "article-map-of-the-father-who-was-and-was-not-there",
+   "slug": "map-of-the-father-who-was-and-was-not-there",
+   "title": "خريطة الأب اللي كان ومش موجود",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يكون الأب حاضرًا في البيت وغائبًا في الوقت نفسه، ويترك ذلك أثرًا يصعب وصفه. والنظر في شكل هذا الغياب قد يساعدك على فهم ما احتجته، وما تريد أن تقدمه أنت.",
+   "keywords": [
+    "الشمس",
+    "البيت الرابع",
+    "الأب",
+    "الغياب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يجلس أبوك في الغرفة نفسها، وتشعر أنك تتكلم مع شخص بعيد، ثم تخرج وتسأل نفسك كيف يكون هذا ممكنًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-the-father-who-was-and-was-not-there.json"
+  },
+  {
+   "id": "article-map-of-who-you-will-be-in-ten-years",
+   "slug": "map-of-who-you-will-be-in-ten-years",
+   "title": "خريطة اللي هتكون بعد عشر سنين",
+   "category": "يوميات وهوية",
+   "excerpt": "نتخيل أنفسنا بعد سنوات كأن الطريق واضح، ثم تتغير الحياة بطرق لم تكن في الحسبان. والنظر في ما تريد أن تبقى عليه قد يكون أنفع من رسم صورة كاملة لمن ستكون.",
+   "keywords": [
+    "زحل",
+    "العودة",
+    "المستقبل",
+    "الوقت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب في مفكرة قديمة وعدًا لنفسك بعد عشر سنوات، ثم تقرأه اليوم ولا تعرف إن كنت الشخص الذي كتبه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-who-you-will-be-in-ten-years.json"
+  },
+  {
+   "id": "article-map-of-where-you-are-now",
+   "slug": "map-of-where-you-are-now",
+   "title": "خريطة اللي انت فيه دلوقتي",
+   "category": "يوميات وهوية",
+   "excerpt": "تتغير الخريطة ببطء وأنت تتغير معها، وقد لا تلاحظ الفرق لأنك تعيشه كل يوم. والنظر في مكانك الحالي قد يكشف ما تحتاجه الآن، بدل أن تقيس نفسك بما ظننته في الماضي.",
+   "keywords": [
+    "الطالع",
+    "العبورات",
+    "الآن",
+    "الخريطة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الخريطة التي رسمتها قبل سنوات، فترى أن الشخص الذي كان يقرأها ليس هو من يقرأها الآن.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-maps/map-of-where-you-are-now.json"
   }
  ]
 }
