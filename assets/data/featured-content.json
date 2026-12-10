@@ -28736,6 +28736,606 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-series-maps/map-of-where-you-are-now.json"
+  },
+  {
+   "id": "article-the-story-you-watch-and-never-comment-on",
+   "slug": "the-story-you-watch-and-never-comment-on",
+   "title": "الستوري اللي بتتفرج عليها ومش بتعلّق",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تتابع شخصًا كل يوم من غير أن تعطي إشارة واحدة، وتحسب ذلك اهتمامًا يكفي. والنظر في هذا الصمت قد يخبرك بما تخاف أن يظهر، وبما تحتاج أن تقوله فعلًا.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثاني عشر",
+    "السوشيال",
+    "الاهتمام"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الستوري في اللحظة التي تنزل فيها، وتشاهدها مرتين، ثم تخرج من دون أن تترك أثرًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-story-you-watch-and-never-comment-on.json"
+  },
+  {
+   "id": "article-when-you-delete-a-whole-conversation",
+   "slug": "when-you-delete-a-whole-conversation",
+   "title": "لما تحذف محادثة كاملة من هاتفك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تحذف محادثة كاملة لتغلق بابًا، ثم تجد أن الذاكرة لم تحذف شيئًا. والنظر في سبب الحذف قد يكشف ما تحاول إنهاءه، وما تحتاج أن تقوله لنفسك بدل أن تمحوه.",
+   "keywords": [
+    "عطارد",
+    "البيت الثاني عشر",
+    "الحذف",
+    "الذاكرة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تضغط على «حذف» فيقف الهاتف ثانية كأنه يسألك، ثم تختفي المحادثة كأنها لم تكن.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-delete-a-whole-conversation.json"
+  },
+  {
+   "id": "article-when-an-old-photo-of-you-shows-a-stranger",
+   "slug": "when-an-old-photo-of-you-shows-a-stranger",
+   "title": "لما تشوف صورة قديمة ليك وتبطل تعرف نفسك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تعود إليك صورة قديمة فتكشف أنك تغيرت أكثر مما لاحظت. والنظر في هذا التغير قد يخفف الخوف من أنك خسرت نفسك، ويجعله سؤالًا عن ما تريد أن تحمله إلى الأمام.",
+   "keywords": [
+    "الشمس",
+    "البيت الثاني عشر",
+    "الذات",
+    "الصور"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تظهر صورة لك من سنوات في ذكريات الهاتف، فتتوقف عندها وتقول: هل هذا أنا فعلًا؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-an-old-photo-of-you-shows-a-stranger.json"
+  },
+  {
+   "id": "article-who-opens-a-profile-every-day-and-never-writes",
+   "slug": "who-opens-a-profile-every-day-and-never-writes",
+   "title": "اللي بيفتح بروفايل شخص كل يوم ومش بيبعت",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تفتح حساب شخص كل يوم من غير أن ترسل رسالة، وتظن أنك تعرف عنه أكثر مما تعرف. والنظر في سبب هذا التتبع قد يكشف حاجة إلى اليقين، أو خوفًا من مواجهة ما تعرفه فعلًا.",
+   "keywords": [
+    "بلوتو",
+    "البيت الثامن",
+    "التتبع",
+    "الغموض"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الحساب في الصباح، وترى آخر منشور من أسبوعين، ثم تغلق التطبيق من غير أن تفعل شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/who-opens-a-profile-every-day-and-never-writes.json"
+  },
+  {
+   "id": "article-when-you-post-a-story-and-wait-for-one-person",
+   "slug": "when-you-post-a-story-and-wait-for-one-person",
+   "title": "لما تحط ستوري ومستني حد معين يرد",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تنشر شيئًا صغيرًا وتنتظر رد شخص بعينه، فتتحول الصورة إلى سؤال معلق. والنظر في هذا الانتظار قد يكشف ما تريد أن يقوله لك، وما تستطيع أن تقوله أنت بدل أن تنتظر.",
+   "keywords": [
+    "الشمس",
+    "البيت الخامس",
+    "الستوري",
+    "الانتظار"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنشر الصورة، ثم تفتح قائمة المشاهدين كل دقيقة، وتبحث عن اسم واحد بين الأسماء.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-post-a-story-and-wait-for-one-person.json"
+  },
+  {
+   "id": "article-the-group-that-is-all-news-and-no-questions",
+   "slug": "the-group-that-is-all-news-and-no-questions",
+   "title": "الجروب اللي كله أخبار ومحدش بيسأل عن حد",
+   "category": "يوميات وهوية",
+   "excerpt": "تبقى في مجموعات كثيرة تدور فيها الأخبار من غير أن يعرف أحد عن أحد شيئًا. والنظر في هذا الصمت قد يكشف ما تحتاجه من الجماعة، وما يمكن أن تبدأه أنت بسؤال واحد.",
+   "keywords": [
+    "البيت الحادي عشر",
+    "الجماعة",
+    "الصمت",
+    "الأخبار"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الجروب فتجد خمسة روابط وصورتين، ولا أحد يسأل: كيف حالك؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-group-that-is-all-news-and-no-questions.json"
+  },
+  {
+   "id": "article-when-you-reply-to-a-message-a-week-later",
+   "slug": "when-you-reply-to-a-message-a-week-later",
+   "title": "لما ترد على رسالة بعد أسبوع",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تتأخر في الرد لا لأنك لا تهتم، بل لأن الرد صار في ذهنك مهمة تحتاج إلى وقت. والنظر في سبب التأجيل قد يكشف معيارًا صارمًا تطلبه من نفسك، وما يمكن أن تخففه.",
+   "keywords": [
+    "عطارد",
+    "الجدي",
+    "الرد",
+    "التأجيل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح المحادثة فترى أن الرسالة وصلت يوم الثلاثاء، وأنت ترد اليوم الأربعاء من الأسبوع الذي بعده.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-reply-to-a-message-a-week-later.json"
+  },
+  {
+   "id": "article-the-message-you-send-your-mother-every-two-days",
+   "slug": "the-message-you-send-your-mother-every-two-days",
+   "title": "الرسالة اللي بتبعت لأمك كل يومين",
+   "category": "يوميات وهوية",
+   "excerpt": "تبقى بينك وبين أمك رسائل قصيرة متكررة، وتظن أنها كافية لأنها تحدث بانتظام. والنظر في هذه العادة قد يكشف ما تحمله من صلة، وما لا تقوله لأنه يبدو صغيرًا أو ثقيلًا.",
+   "keywords": [
+    "القمر",
+    "البيت الرابع",
+    "الأم",
+    "الصلة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "ترسل لها نفس الجملة كل يومين: «عاملة إيه؟» وتأتي الإجابة نفسها: «الحمد لله، وأنت؟»",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-message-you-send-your-mother-every-two-days.json"
+  },
+  {
+   "id": "article-when-you-follow-someone-you-dislike",
+   "slug": "when-you-follow-someone-you-dislike",
+   "title": "لما تتابع حساب حد بكره",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تتابع شخصًا لا تحبه أكثر مما تتابع من تحب، وتظن أنك تريد أن تعرف أخباره. والنظر في سبب هذا التتبع قد يكشف ما يشدك إليه، وما تحتاجه نفسك بدل أن تنتظر سقوطه.",
+   "keywords": [
+    "المريخ",
+    "البيت الثامن",
+    "الكراهية",
+    "المتابعة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح حسابه في الليل، وتقرأ ما كتبه، ثم تغلق التطبيق وأنت في مزاج أسوأ من قبل.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-follow-someone-you-dislike.json"
+  },
+  {
+   "id": "article-the-search-you-do-for-your-own-name",
+   "slug": "the-search-you-do-for-your-own-name",
+   "title": "البحث اللي بتبحث بيه عن اسمك",
+   "category": "يوميات وهوية",
+   "excerpt": "تبحث عن اسمك لتعرف كيف يراك الناس، فتجد صورة ناقصة أو قديمة. والنظر في هذه العادة قد يكشف حاجتك إلى تقدير خارجي، وما تريد أن تقوله عن نفسك بنفسك.",
+   "keywords": [
+    "الشمس",
+    "البيت العاشر",
+    "السمعة",
+    "الصورة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب اسمك في محرك البحث، ثم تقرأ ما يظهر عنك كما لو كنت تقرأ عن شخص آخر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-search-you-do-for-your-own-name.json"
+  },
+  {
+   "id": "article-when-someone-sees-your-message-and-does-not-reply",
+   "slug": "when-someone-sees-your-message-and-does-not-reply",
+   "title": "لما حد يشوف رسالتك وميردش",
+   "category": "يوميات وهوية",
+   "excerpt": "قد ترى أن رسالتك قُرئت ولم تُجَب، فتبدأ في بناء حكاية كاملة من علامة صغيرة. والنظر في هذا الانتظار قد يكشف ما تفترضه عن الآخرين، وما تحتاج أن تسأله بدل أن تخمنه.",
+   "keywords": [
+    "البيت الثالث",
+    "زحل",
+    "الرسائل",
+    "التفسير"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح المحادثة فتجد كلمة «تم العرض» تحت رسالتك، ثم تمر ساعة، ثم تمر ساعة أخرى.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-someone-sees-your-message-and-does-not-reply.json"
+  },
+  {
+   "id": "article-who-writes-a-post-and-deletes-it-two-minutes-later",
+   "slug": "who-writes-a-post-and-deletes-it-two-minutes-later",
+   "title": "اللي بيكتب بوست ويمسحه بعد دقيقتين",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تنشر شيئًا ثم تحذفه بسرعة لأنك تتخيل كيف سيقرأه الناس. والنظر في هذا التردد قد يكشف حاجتك إلى أن تُرى، وخوفك من أن تُرى أكثر مما أردت.",
+   "keywords": [
+    "القمر",
+    "الأسد",
+    "النشر",
+    "الاعتراف"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب سطرين عن شيء حدث لك، تنشر، ثم تعود إلى الهاتف بعد دقيقتين لتحذف.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/who-writes-a-post-and-deletes-it-two-minutes-later.json"
+  },
+  {
+   "id": "article-when-you-are-the-one-who-reads-and-never-shares",
+   "slug": "when-you-are-the-one-who-reads-and-never-shares",
+   "title": "لما تبقى انت اللي بتقرا ومش بتشارك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تبقى في الخلف تقرأ وتشاهد من غير أن يظهر لك أثر. والنظر في هذا الحضور الصامت قد يكشف ما تخاف أن يقال عنك، وما تحتاجه كي تصير جزءًا من الحديث لا متفرجًا عليه.",
+   "keywords": [
+    "نبتون",
+    "البيت الحادي عشر",
+    "الحضور",
+    "الصمت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تمر ساعة وأنت تقرأ منشورات الناس، ثم تضع الهاتف من غير أن تكتب كلمة واحدة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-are-the-one-who-reads-and-never-shares.json"
+  },
+  {
+   "id": "article-the-photo-you-open-and-never-like",
+   "slug": "the-photo-you-open-and-never-like",
+   "title": "صورة اللي بتحبه اللي بتفتحها ومش بتعمل لايك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تفتح صورة شخص تحبه مرات ولا تترك عليها أثرًا، لأن الإعجاب عندك صار اعترافًا علنيًا. والنظر في هذا التردد قد يكشف ما تريد أن يقوله أحد، وما تخاف أن يعرفه الآخرون.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثامن",
+    "الصورة",
+    "الإعجاب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الصورة فتراها بحجم الشاشة، وتمر إصبعك على القلب، ثم ترفعها من غير أن تضغط.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-photo-you-open-and-never-like.json"
+  },
+  {
+   "id": "article-when-your-life-feels-smaller-than-the-screen",
+   "slug": "when-your-life-feels-smaller-than-the-screen",
+   "title": "لما تحس إن حياتك أقل من اللي على الشاشة",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تشعر أن حياتك أصغر مما تراه على الشاشة، مع أنك لا تعرف ما وراء الصور. والنظر في هذه المقارنة قد يكشف ما تريده فعلًا، وما تطلبه من نفسك بسبب صور الآخرين.",
+   "keywords": [
+    "البيت الثاني عشر",
+    "المقارنة",
+    "الحياة",
+    "الشاشة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقلب الصفحة، فترى بيتًا أوسع من بيتك، وسفرًا لم تفكر فيه، ووجوهًا مرتاحة أكثر من وجهك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-your-life-feels-smaller-than-the-screen.json"
+  },
+  {
+   "id": "article-the-message-you-send-while-angry",
+   "slug": "the-message-you-send-while-angry",
+   "title": "الرسالة اللي بتبعتها وانت غضبان وبعدين تندم",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تكتب في لحظة غضب ما لا تقوله في يوم هادئ، ثم تحتاج إلى أن تصلح أثره. والنظر في هذه اللحظة قد يكشف ما تحمله من كلام قديم، وكيف تعطي نفسك وقتًا قبل الإرسال.",
+   "keywords": [
+    "المريخ",
+    "البيت الثالث",
+    "الغضب",
+    "الرسائل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب الرسالة في دقيقة، وترسلها في ثانية، ثم تقرأها بعد عشر دقائق كأنها كتبها شخص آخر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-message-you-send-while-angry.json"
+  },
+  {
+   "id": "article-the-call-you-refuse-and-promise-to-return",
+   "slug": "the-call-you-refuse-and-promise-to-return",
+   "title": "المكالمة اللي بترفضها وبتكتب «هرد عليك»",
+   "category": "يوميات وهوية",
+   "excerpt": "قد ترفض مكالمة وتعد بالرد لاحقًا، ثم يمر الوقت ولا تعود. والنظر في هذا التأجيل قد يكشف ما تخافه من الكلام المباشر، وما تحتاجه كي لا يبقى وعدك معلقًا.",
+   "keywords": [
+    "البيت السابع",
+    "المكالمات",
+    "التأجيل",
+    "العلاقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يرن الهاتف، فتضغط على الرفض، ثم تكتب: «مش قادر أتكلم، هرد عليك بعدين».",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-call-you-refuse-and-promise-to-return.json"
+  },
+  {
+   "id": "article-the-one-who-tells-everything-and-nothing",
+   "slug": "the-one-who-tells-everything-and-nothing",
+   "title": "اللي بيحكي كل حاجة على الشاشة ومش بيقول حاجة",
+   "category": "يوميات وهوية",
+   "excerpt": "ثمة من ينشر كل شيء عن يومه ولا يقول شيئًا يُذكر. والوقوف عند هذا النشر الكثير قد يكشف حاجة إلى أن يراه أحد، وخوفًا من أن يُرى على حقيقته في وقت واحد.",
+   "keywords": [
+    "الشمس في الجوزاء",
+    "الكلام",
+    "الشاشة",
+    "التعبير"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يفتح التطبيق فيكتب: «أسبوع صعب». ثم يمسحها، ويكتب صورة لغروب.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-one-who-tells-everything-and-nothing.json"
+  },
+  {
+   "id": "article-when-you-find-out-someone-blocked-you",
+   "slug": "when-you-find-out-someone-blocked-you",
+   "title": "لما تكتشف إن حد عمل لك بلوك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تكتشف فجأة أن بابًا كان مفتوحًا قد أُغلق من غير كلمة. والوقوف عند هذه اللحظة قد يكشف ما تفعله بالرفض حين لا يأتي منه تفسير، وما تحتاجه لتتركه يمضي.",
+   "keywords": [
+    "البيت الحادي عشر",
+    "بلوك",
+    "الرفض",
+    "الصداقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح المحادثة فتجد الصورة الرمادية، والرسالة التي أرسلتها أمس لم تصل.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-find-out-someone-blocked-you.json"
+  },
+  {
+   "id": "article-the-one-who-measures-his-day-in-likes",
+   "slug": "the-one-who-measures-his-day-in-likes",
+   "title": "اللي بيقيس يومه بعدد الإعجابات",
+   "category": "يوميات وهوية",
+   "excerpt": "ثمة من يحوّل يومه إلى رقم ينتظر أن يكبر. والنظر في هذا القياس قد يكشف ما يمنحه الشعور بالقيمة، وهل يحتاج إلى أن يمر يومه على ميزان غيره.",
+   "keywords": [
+    "الشمس في الأسد",
+    "الإعجابات",
+    "التقدير",
+    "الشاشة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "ينشر الصورة في التاسعة صباحًا، ويعود إليها بعد ساعة، فيجد سبعة إعجابات، فيشعر أن اليوم بدأ ضعيفًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-one-who-measures-his-day-in-likes.json"
+  },
+  {
+   "id": "article-when-you-see-your-friend-somewhere-he-did-not-mention",
+   "slug": "when-you-see-your-friend-somewhere-he-did-not-mention",
+   "title": "لما تشوف صورة صاحبك في مكان مش قايلك عليه",
+   "category": "يوميات وهوية",
+   "excerpt": "قد ترى صورة صديق في مكان لم يذكره لك، فتسأل نفسك لماذا لم يقل. والنظر في هذا السؤال قد يكشف ما تتوقعه من الصداقة، وأي شيء تريده منها فعلًا.",
+   "keywords": [
+    "البيت الثالث",
+    "الصداقة",
+    "الشفافية",
+    "الثقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الهاتف فتجد صورة صاحبك في مطعم بعيد، والتاريخ يقول إنه كان هناك أمس.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-see-your-friend-somewhere-he-did-not-mention.json"
+  },
+  {
+   "id": "article-the-voice-note-you-listen-to-twice",
+   "slug": "the-voice-note-you-listen-to-twice",
+   "title": "الرسالة الصوتية اللي بتسمعها مرتين",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تعيد رسالة صوتية أكثر من مرة، لا لأنك لم تسمعها، بل لأن الصوت نفسه يطمئنك. والنظر في هذه العادة قد يكشف ما يفعله بك صوت إنسان تعرفه.",
+   "keywords": [
+    "القمر في الثاني عشر",
+    "الرسائل الصوتية",
+    "الصوت",
+    "الطمأنينة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تصل الرسالة الصوتية وأنت في مكان مزدحم، فتضع الهاتف على أذنك وتستمع، ثم تعيدها من البداية.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-voice-note-you-listen-to-twice.json"
+  },
+  {
+   "id": "article-when-you-write-a-comment-and-delete-it",
+   "slug": "when-you-write-a-comment-and-delete-it",
+   "title": "لما تكتب تعليق وتشيله",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تكتب تعليقًا جيدًا ثم تحذفه قبل أن يظهر. والنظر في هذه اللحظة قد يكشف ما تخشاه من الكلام أمام الناس، وما الذي تحاول أن تحميه حين تتراجع.",
+   "keywords": [
+    "عطارد في العذراء",
+    "التعليقات",
+    "التدقيق",
+    "الظهور"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب تعليقًا طويلًا تحت منشور صديقك، ثم تحدد الكلام كله وتحذفه قبل أن ترسل.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-write-a-comment-and-delete-it.json"
+  },
+  {
+   "id": "article-the-family-group-that-went-quiet",
+   "slug": "the-family-group-that-went-quiet",
+   "title": "الجروب العائلي اللي بقى بلا رسائل",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يصمت جروب عائلي كان يومًا مليئًا بالرسائل، ولا يعرف أحد متى توقف. والنظر في هذا الصمت قد يكشف ما تحتاجه العائلة على الشاشة، وما لا تستطيع الشاشة أن تعطيه.",
+   "keywords": [
+    "البيت الرابع",
+    "العائلة",
+    "الجروب",
+    "الصمت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الجروب العائلي فتجد آخر رسالة من شهرين، وصورة قديمة لم يجب عليها أحد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-family-group-that-went-quiet.json"
+  },
+  {
+   "id": "article-the-one-who-reads-and-does-not-reply",
+   "slug": "the-one-who-reads-and-does-not-reply",
+   "title": "اللي بيقرأ الرسائل ومش بيرد عليها",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تُقرأ رسالتك ولا تأتي منها كلمة واحدة. والنظر في هذا الصمت قد يكشف ما يعنيه التأجيل للطرفين، وما الذي يجعله أحيانًا موقفًا لا مجرد نسيان.",
+   "keywords": [
+    "زحل في الثالث",
+    "الرسائل",
+    "الصمت",
+    "التواصل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يفتح الرسالة، ويقرأها، ويضع الهاتف، ولا يكتب حرفًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-one-who-reads-and-does-not-reply.json"
+  },
+  {
+   "id": "article-when-you-open-your-partners-phone",
+   "slug": "when-you-open-your-partners-phone",
+   "title": "لما تفتح هاتف شريكك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تجد نفسك أمام هاتف شريكك في لحظة لا تعرف فيها ماذا تبحث عنه. والنظر في هذه اللحظة قد يكشف ما تريده فعلًا: يقينًا، أم طمأنينة لا يعطيها أي دليل.",
+   "keywords": [
+    "بلوتو في السابع",
+    "الثقة",
+    "الشك",
+    "الشريك"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "ينام، ويبقى الهاتف على الطاولة، وأنت تنظر إليه كأنه سؤال لم يُطرح.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-open-your-partners-phone.json"
+  },
+  {
+   "id": "article-when-you-find-an-old-conversation-while-archiving",
+   "slug": "when-you-find-an-old-conversation-while-archiving",
+   "title": "لما تلاقي محادثة قديمة وانت بتحوّل أرشيف",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تظهر محادثة قديمة وأنت ترتب هاتفك، فتتوقف عندها طويلًا. والنظر في هذه اللحظة قد يكشف ما تحفظه الشاشة من عمرك، وما تريد أن تقوله لشخص أصبح في الماضي.",
+   "keywords": [
+    "عطارد في الرابع",
+    "الأرشيف",
+    "الذاكرة",
+    "المحادثات"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تحوّل صور الهاتف إلى الأرشيف، فتظهر محادثة قديمة مع شخص لم تكلمه منذ سنوات.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-find-an-old-conversation-while-archiving.json"
+  },
+  {
+   "id": "article-the-one-who-watches-stories-without-following",
+   "slug": "the-one-who-watches-stories-without-following",
+   "title": "اللي بيشوف ستوري حد من غير ما يكون متابع",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تشاهد ستوري شخص لا تتابعه، وتعود إليها كل يوم. والنظر في هذا الاهتمام الصامت قد يكشف ما تريده من شخص لا تعرف، ولماذا تفضّل أن تبقى خارج الصورة.",
+   "keywords": [
+    "البيت الثامن",
+    "الستوري",
+    "الاهتمام",
+    "المراقبة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الستوري من حساب لا تتابعه، وتشاهدها كاملة، ثم تخرج من غير أن تظهر لك علامة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-one-who-watches-stories-without-following.json"
+  },
+  {
+   "id": "article-when-you-feel-you-must-reply-fast",
+   "slug": "when-you-feel-you-must-reply-fast",
+   "title": "لما تحس إنك لازم ترد بسرعة",
+   "category": "يوميات وهوية",
+   "excerpt": "قد ترد على رسالة في ثوانٍ قبل أن تعرف ماذا تريد أن تقول. والنظر في هذه السرعة قد يكشف ما تحمله من شعور بأن التأخير خطأ، وأن التأجيل يحتاج إلى تبرير.",
+   "keywords": [
+    "المريخ في السادس",
+    "السرعة",
+    "الرد",
+    "الواجب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تصل رسالة، وتفتحها فورًا، وتكتب الرد قبل أن تفكر، ثم ترسله في ثوانٍ.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/when-you-feel-you-must-reply-fast.json"
+  },
+  {
+   "id": "article-the-moment-you-put-the-phone-face-down",
+   "slug": "the-moment-you-put-the-phone-face-down",
+   "title": "اللحظة اللي بتحط فيها الهاتف على وشه",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تضع هاتفك على وجهه وتشعر بشيء يشبه الراحة. والنظر في هذه اللحظة قد يكشف ما تحتاجه من انسحاب، وما تخافه أن يضيع إن غاب عنك يومًا واحدًا.",
+   "keywords": [
+    "زحل في الحادي عشر",
+    "الانسحاب",
+    "الهاتف",
+    "الراحة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تضع الهاتف على الطاولة بوجهه لأسفل، وتتنفس مرة واحدة، ثم تنظر إلى الغرفة كأنك تراها أول مرة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-screen/the-moment-you-put-the-phone-face-down.json"
   }
  ]
 }
