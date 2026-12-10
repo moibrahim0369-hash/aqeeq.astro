@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T23:11:00+02:00",
+ "updatedAt": "2026-12-10T23:12:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -30536,6 +30536,606 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-series-forbidden/resentment-toward-someone-who-did-good-in-front-of-you.json"
+  },
+  {
+   "id": "article-the-promotion-your-colleague-got",
+   "slug": "the-promotion-your-colleague-got",
+   "title": "الترقية اللي خدها اللي جنبك",
+   "category": "يوميات وهوية",
+   "excerpt": "الترقية التي تذهب إلى من يجلس بجانبك تفتح سؤالًا لا يُقال في الاجتماع، ولا يُكتب في أي مكان: لماذا يبدو نجاح القريب أثقل من نجاح البعيد، ولو لم يكن بينكما خلاف؟",
+   "keywords": [
+    "الشمس في العاشر",
+    "الترقية",
+    "المقارنة",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يُعلن في الاجتماع أن الترقية ذهبت إلى زميلك، والجميع يصفق، وأنت تصفق أيضًا، ثم تجد أن يديك تتحركان وحدك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-promotion-your-colleague-got.json"
+  },
+  {
+   "id": "article-boss-praises-you-in-public-and-calls-you-in-private",
+   "slug": "boss-praises-you-in-public-and-calls-you-in-private",
+   "title": "لما مديرك يمدحك قدام الناس ويحاسبك في مكتبه",
+   "category": "يوميات وهوية",
+   "excerpt": "مدح أمام الفريق وحساب في غرفة مغلقة. بين الصورتين يقف الموظف ولا يعرف أي وجه يصدّق، وأي جملة يحملها معه إلى البيت في المساء، وأي صورة يصدّقها.",
+   "keywords": [
+    "زحل في العاشر",
+    "المدير",
+    "السلطة",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول عنك في الاجتماع إنك أفضل من في الفريق، وبعد الاجتماع بساعة يستدعيك ويعدّد أخطاءك، فتخرج من مكتبه وأنت لا تعرف أين تقف.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/boss-praises-you-in-public-and-calls-you-in-private.json"
+  },
+  {
+   "id": "article-the-meeting-where-you-say-nothing",
+   "slug": "the-meeting-where-you-say-nothing",
+   "title": "الاجتماع اللي بتحضره ومش بتتكلم فيه",
+   "category": "يوميات وهوية",
+   "excerpt": "تحضر الاجتماع كاملًا ولا تقول كلمة واحدة، ثم تخرج وأنت تعرف أن رأيك كان يستحق أن يُسمع. ما الذي يُسكت الناس في الغرف الرسمية، ولو كان كلامهم صحيحًا؟",
+   "keywords": [
+    "عطارد في السادس",
+    "الاجتماعات",
+    "الصمت",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تجلس ساعة كاملة، وتسمع، وتكتب ملاحظتين، ثم ينتهي الاجتماع وأنت لم تقل كلمة، وتخرج وأنت تحس أنك كنت في الغرفة ولم تكن فيها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-meeting-where-you-say-nothing.json"
+  },
+  {
+   "id": "article-the-resignation-you-prepare-every-month",
+   "slug": "the-resignation-you-prepare-every-month",
+   "title": "الاستقالة اللي بتحضرلها كل شهر ومش بتقدمها",
+   "category": "يوميات وهوية",
+   "excerpt": "استقالة تُكتب كل شهر في ملف ولا تُقدَّم. بين الكتابة والتقديم مسافة طويلة، وهي المسافة التي تحتاج أن تُقرأ بهدوء قبل أن يصير القرار متأخرًا.",
+   "keywords": [
+    "زحل في السادس",
+    "الاستقالة",
+    "الخوف",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح ملفًا جديدًا، وتكتب: أتقدم باستقالتي، ثم تقرأ الجملة، وتنظر إلى الراتب، وتغلق الملف من غير أن تحفظه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-resignation-you-prepare-every-month.json"
+  },
+  {
+   "id": "article-colleague-takes-your-idea-and-claims-it",
+   "slug": "colleague-takes-your-idea-and-claims-it",
+   "title": "لما زميلك ياخد فكرتك وينسبها لنفسه",
+   "category": "يوميات وهوية",
+   "excerpt": "فكرة تُقال في ممر، ثم تعود من اجتماع باسم شخص آخر. الأصعب فيها ليس السرقة نفسها، بل أن أحدًا في الغرفة لم يلاحظ أن الكلمة كانت لك.",
+   "keywords": [
+    "المريخ في العاشر",
+    "الأفكار",
+    "الاعتراف",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يشرح فكرتك في الاجتماع بنفس الكلمات التي قلتها له في الممر، والمدير يومئ بالإعجاب، وأنت تجلس وتسمع اسمك لا يُذكر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/colleague-takes-your-idea-and-claims-it.json"
+  },
+  {
+   "id": "article-the-work-you-love-that-does-not-pay",
+   "slug": "the-work-you-love-that-does-not-pay",
+   "title": "الشغل اللي بتحبه ومش بيدفع",
+   "category": "يوميات وهوية",
+   "excerpt": "عمل نحبه ولا يكفي دخله: حب لا يستطيع أن يدفع الإيجار، ولا أن يعطي شهرًا هادئًا. سؤال صعب يحتاج إلى صدق، لا إلى جواب جاهز.",
+   "keywords": [
+    "نبتون في العاشر",
+    "المهنة",
+    "المال",
+    "الحب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول لأحدهم إنك تحب شغلك، فيسألك: ويدفع كام؟ فتصمت ثانية، لأن الجواب لا يشبه ما في صدرك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-work-you-love-that-does-not-pay.json"
+  },
+  {
+   "id": "article-you-become-the-competent-one-who-carries-more",
+   "slug": "you-become-the-competent-one-who-carries-more",
+   "title": "لما تبقى انت الكفاءة اللي بتحمّل زيادة",
+   "category": "يوميات وهوية",
+   "excerpt": "من يعمل جيدًا يُحمَّل أكثر من غيره، ثم يجد نفسه مسؤولًا عن كل شيء. كيف تصير الجودة عبئًا، ومتى يبدأ الكفء في الاعتذار عن قدرته؟",
+   "keywords": [
+    "البيت السادس",
+    "الجودة",
+    "العبء",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يُسند إليك المشروع الصعب لأنك الوحيد الذي يعرف كيف يُنجز، فتقول: حاضر، وتغلق الباب، وتحس أن جودتك صارت عقوبة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/you-become-the-competent-one-who-carries-more.json"
+  },
+  {
+   "id": "article-the-interview-you-passed-without-knowing-why",
+   "slug": "the-interview-you-passed-without-knowing-why",
+   "title": "المقابلة اللي عديت منها وانت مش عارف ليه",
+   "category": "يوميات وهوية",
+   "excerpt": "قبول في عمل من غير أن تعرف سببه يترك فرحًا ناقصًا. ما الذي نحتاجه من الوضوح، ولماذا يصعب أن نفرح بشيء لا نعرف كيف وصلنا إليه؟",
+   "keywords": [
+    "الشمس في الثاني عشر",
+    "المقابلات",
+    "القبول",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول لك: قبلناك. فتقول: شكرًا، وأنت تنتظر أن تفهم ما الذي حدث بالضبط، ثم تخرج وأنت تحس أن أحدًا قبل شخصًا آخر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-interview-you-passed-without-knowing-why.json"
+  },
+  {
+   "id": "article-you-refused-a-project-and-someone-else-succeeded",
+   "slug": "you-refused-a-project-and-someone-else-succeeded",
+   "title": "لما ترفض مشروعًا وحدًا آخر ينجح فيه",
+   "category": "يوميات وهوية",
+   "excerpt": "رفضت مشروعًا ثم رأيته ينجح في يد غيرك. السؤال هنا ليس هل أخطأت، بل ما الذي كان يخيفك في أن تكون أنت صاحب المشروع من البداية؟",
+   "keywords": [
+    "زحل في الخامس",
+    "الرفض",
+    "الظهور",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت لا للمشروع، لأنك لم تكن متأكدًا، ولأن الوقت لم يكن مناسبًا، ثم نجح فيه غيرك، وصار اسمه يُقال في كل اجتماع.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/you-refused-a-project-and-someone-else-succeeded.json"
+  },
+  {
+   "id": "article-boss-sends-a-message-at-midnight",
+   "slug": "boss-sends-a-message-at-midnight",
+   "title": "المدير اللي بيبعت رسالة في آخر الليل",
+   "category": "يوميات وهوية",
+   "excerpt": "رسالة عمل في آخر الليل تغيّر شكل المساء كله، ولو لم تكن عاجلة. متى دخل العمل إلى البيت، ومن فتح له الباب أول مرة، ولماذا لم يغلقه أحد؟",
+   "keywords": [
+    "البيت السادس والرابع",
+    "الرسائل",
+    "البيت",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "الساعة اثنتا عشرة، والهاتف يضيء على الطاولة، وترى اسم مديرك على الشاشة، فتتنفس بعمق قبل أن تفتح الرسالة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/boss-sends-a-message-at-midnight.json"
+  },
+  {
+   "id": "article-pretending-to-be-busy-so-you-are-not-asked",
+   "slug": "pretending-to-be-busy-so-you-are-not-asked",
+   "title": "لما تتظاهر إنك مشغول عشان متطلبش حاجة",
+   "category": "يوميات وهوية",
+   "excerpt": "الانشغال الذي نُظهره أحيانًا حماية لوقتنا، وأحيانًا هروب من كلمة واضحة. والفرق بينهما يظهر في أول مرة يُطلب منك فيها شيء بسيط، ولا يوجد ما يشغل وقتك حقًا.",
+   "keywords": [
+    "زحل في السادس",
+    "الانشغال",
+    "الحدود",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يفتح أحدهم الباب ويسأل: عندك دقيقة؟ فتقول: مشغول شوية، وأنت في الحقيقة لست مشغولًا، لكنك لا تريد أن يُطلب منك شيء.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/pretending-to-be-busy-so-you-are-not-asked.json"
+  },
+  {
+   "id": "article-your-friend-at-work-becomes-your-manager",
+   "slug": "your-friend-at-work-becomes-your-manager",
+   "title": "الصداقة اللي بينك وبين زميلك لما بقى مديرك",
+   "category": "يوميات وهوية",
+   "excerpt": "صداقة عمل تتحول إلى سلطة تغيّر التوازن بين شخصين. الكلام القديم نفسه يصير ثقيلًا، ولو لم يتغير في الاثنين شيء غير الموقع والصلاحية، ولا شيء في الماضي.",
+   "keywords": [
+    "الحادي عشر والعاشر",
+    "الصداقة",
+    "السلطة",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كان يجلس بجانبك، ويحكي لك عن مديره، والآن يجلس في المكتب المغلق، ويستدعيك لتقييم أدائك، وأنت لا تعرف كيف تناديه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/your-friend-at-work-becomes-your-manager.json"
+  },
+  {
+   "id": "article-the-one-who-works-less-earns-more",
+   "slug": "the-one-who-works-less-earns-more",
+   "title": "لما تعرف إن مرتب اللي يشتغل أقل منك أعلى",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تعرف أن زميلًا يعمل أقل ويأخذ أكثر خبر يغيّر شعورك بعملك. ما الذي نربطه بين الجهد والعدل، ولماذا يؤثر رقم واحد في كل ساعة عمل؟",
+   "keywords": [
+    "البيت الثاني والثامن",
+    "الراتب",
+    "العدل",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك أحدهم رقمًا في الممر، وأنت تحسب في رأسك مرات: هذا الشخص يشتغل نصف ما أشتغل، ويأخذ أكثر مما آخذ.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-one-who-works-less-earns-more.json"
+  },
+  {
+   "id": "article-the-work-you-love-that-drains-you",
+   "slug": "the-work-you-love-that-drains-you",
+   "title": "الشغل اللي بتحبه لكن بيستنزفك",
+   "category": "يوميات وهوية",
+   "excerpt": "عمل نحبه ويستنزفنا في الوقت نفسه: ما نعطيه من أنفسنا من غير أن نحسبه، ومتى يصير الحب سببًا للاستمرار في الإنهاك لا سببًا للراحة، ولا شيئًا يمكن أن يستمر سنوات.",
+   "keywords": [
+    "نبتون في السادس",
+    "الاستنزاف",
+    "الحب",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول: أنا بحب شغلي، وتقوله بصدق، ثم تعود إلى البيت وتنام على الأريكة قبل أن تخلع حذاءك، ولا تعرف من أين جاء هذا التعب.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-work-you-love-that-drains-you.json"
+  },
+  {
+   "id": "article-you-say-your-opinion-in-a-meeting-and-regret-it",
+   "slug": "you-say-your-opinion-in-a-meeting-and-regret-it",
+   "title": "لما تقول رأيك في اجتماع وبعدين تندم",
+   "category": "يوميات وهوية",
+   "excerpt": "رأي يُقال في اجتماع ثم يتحول إلى ندم بعد دقيقة. ما الذي يحدث حين تسبق الكلمة الحساب، ولماذا نصير قساة على أنفسنا بعد الكلام أكثر من أي وقت؟",
+   "keywords": [
+    "المريخ في الثالث",
+    "الكلام",
+    "الاجتماعات",
+    "الندم"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت الجملة، وسمعت نفسك تقولها، ورأيت الوجوه حولك، ثم تمنيت لو أنك سكتت. والاجتماع لم ينتهِ بعد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/you-say-your-opinion-in-a-meeting-and-regret-it.json"
+  },
+  {
+   "id": "article-working-more-to-escape-the-house",
+   "slug": "working-more-to-escape-the-house",
+   "title": "اللي بيشتغل زيادة عشان يتهرب من البيت",
+   "category": "يوميات وهوية",
+   "excerpt": "العمل الذي يصير ملجأ من البيت: ما نحمي أنفسنا منه بالمشاغل، ومتى يصير الانشغال هروبًا لا يحتاج أحد إلى تسميته أو السؤال عنه، ولا يعرف أحد أنه هروب.",
+   "keywords": [
+    "البيت السادس والرابع",
+    "العمل",
+    "البيت",
+    "الهروب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الحاسوب بعد العشاء، وتقول: عندي شغل، وأنت تعرف أن الشغل يمكن أن ينتظر، لكنك تفضّل أن تبقى في هذه الغرفة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/working-more-to-escape-the-house.json"
+  },
+  {
+   "id": "article-when-your-job-becomes-your-identity",
+   "slug": "when-your-job-becomes-your-identity",
+   "title": "لما شغلك يبقى هويتك",
+   "category": "يوميات وهوية",
+   "excerpt": "حين يصير العمل هو الجواب الوحيد عن سؤال من أنت، يتعب الإنسان من غير أن يعرف السبب. نظرة هادئة إلى الشمس في العاشر، وإلى ما يبقى خارج البطاقة.",
+   "keywords": [
+    "الشمس في العاشر",
+    "العمل",
+    "الهوية",
+    "المكانة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتعرف على نفسك في الجملة التي تقولها في المناسبات: أنا أعمل في…، ثم تسكت، لأنك لا تجد شيئًا آخر تقوله.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/when-your-job-becomes-your-identity.json"
+  },
+  {
+   "id": "article-the-first-day-back-after-vacation",
+   "slug": "the-first-day-back-after-vacation",
+   "title": "اليوم الأول بعد الإجازة",
+   "category": "يوميات وهوية",
+   "excerpt": "العودة من الإجازة ليست مجرد فتح حاسوب، بل اختبار لما تغيّر في غيابك. زحل في السادس يسأل: ما الذي يحتاج أن تعود إليه بترتيب جديد؟",
+   "keywords": [
+    "زحل في السادس",
+    "الإجازة",
+    "العودة",
+    "النظام"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح بريدك صباحًا فتجده مئة رسالة، وتقرأ أول سطرين ثم تتوقف، لأن عقلك ما زال في مكان آخر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-first-day-back-after-vacation.json"
+  },
+  {
+   "id": "article-turning-down-a-promotion-that-would-change-your-life",
+   "slug": "turning-down-a-promotion-that-would-change-your-life",
+   "title": "لما ترفض ترقية لأنها هتغيّر حياتك",
+   "category": "يوميات وهوية",
+   "excerpt": "رفض الترقية قرار يُقرأ عادة كخوف، ولو كان في كثير من الأحيان معرفة حقيقية بالثمن. والقمر في العاشر يضيء ما يخسره الإنسان حين يصعد بسرعة أكبر مما يحتمل.",
+   "keywords": [
+    "القمر في العاشر",
+    "الترقية",
+    "الطموح",
+    "الثمن"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول لهم: شكرًا، وأنا مرتاح في مكاني، ثم تخرج من الغرفة وأنت لا تعرف إن كنت حكيمًا أم خائفًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/turning-down-a-promotion-that-would-change-your-life.json"
+  },
+  {
+   "id": "article-the-colleague-who-tells-you-secrets-and-talks-about-you",
+   "slug": "the-colleague-who-tells-you-secrets-and-talks-about-you",
+   "title": "زميلك اللي بيحكي لك أسراره ويحكي عنك",
+   "category": "يوميات وهوية",
+   "excerpt": "الصداقة في العمل تبدأ بكلام قريب، وقد تصير سلاحًا في الوقت نفسه. عطارد في الثامن يضيء ما يُقال في الغرفة الصغيرة، وما يعود منها إليك.",
+   "keywords": [
+    "عطارد في الثامن",
+    "الزمالة",
+    "الكلام",
+    "الثقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يجلس بجانبك في الاستراحة، ويقول: أنا مش بحكي لحد غيرك، وأنت تصدقه، ثم تسمع بعد أسبوع ما قاله عنك في غيابك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-colleague-who-tells-you-secrets-and-talks-about-you.json"
+  },
+  {
+   "id": "article-when-you-feel-you-are-selling-yourself-in-every-word",
+   "slug": "when-you-feel-you-are-selling-yourself-in-every-word",
+   "title": "لما تحس إنك بتبيع نفسك في كل كلمة",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تشرح إنجازك ثم تضيف جملة لا يطلبها أحد عادة تصير أثقل من العمل نفسه. والشمس في السادس تسأل عن قيمة تُقاس بالإنتاج لا بالكلام.",
+   "keywords": [
+    "الشمس في السادس",
+    "العمل",
+    "التسويق الذاتي",
+    "القيمة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تشرح ما فعلته، وتضيف ما لم يحدث، وتلاحظ أنك تدافع عن نفسك قبل أن يتهمك أحد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/when-you-feel-you-are-selling-yourself-in-every-word.json"
+  },
+  {
+   "id": "article-the-project-that-failed-and-you-knew-why",
+   "slug": "the-project-that-failed-and-you-knew-why",
+   "title": "المشروع اللي فشل وانت عارف السبب",
+   "category": "يوميات وهوية",
+   "excerpt": "بعض المشاريع تفشل لأسباب رآها أحدهم مبكرًا ولم يقلها في وقتها. وزحل في العاشر يضيء ثقل المسؤولية، وما كان يمكن أن يُقال قبل أن تصير النهاية خبرًا.",
+   "keywords": [
+    "زحل في العاشر",
+    "الفشل",
+    "المشروع",
+    "المسؤولية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يُعلن إغلاق المشروع في اجتماع قصير، وأنت تجلس وتسمع، وأنت تعرف أن السبب ليس ما يقولونه الآن.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-project-that-failed-and-you-knew-why.json"
+  },
+  {
+   "id": "article-when-training-someone-takes-your-place",
+   "slug": "when-training-someone-takes-your-place",
+   "title": "لما تدرب حدًا يبقى مكانك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تعلّم شخصًا ما تعرفه فضيلة، وقد يصير في الوقت نفسه سؤالًا عن مكانك. والبيت السادس والثاني عشر يضيئان العطاء اليومي الذي يزاحم صاحبه في النهاية.",
+   "keywords": [
+    "البيت السادس",
+    "البيت الثاني عشر",
+    "التدريب",
+    "المكان"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تعطيه كل ما تعرف، وتشرح له ما تعلمته في خمس سنين، ثم تسمع أنهم يبحثون عن شخص لمكانك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/when-training-someone-takes-your-place.json"
+  },
+  {
+   "id": "article-the-manager-who-treats-people-like-his-children",
+   "slug": "the-manager-who-treats-people-like-his-children",
+   "title": "المدير اللي بيعامل الناس زي أولاده",
+   "category": "يوميات وهوية",
+   "excerpt": "المدير الذي يعامل فريقه كأنهم أولاده يعطي حماية حقيقية، ويأخذ في المقابل طاعة لا يسميها أحد. والشمس في الخامس والعاشر تسأل أين تنتهي الأبوة في مكان مدفوع الأجر.",
+   "keywords": [
+    "الشمس في الخامس",
+    "الشمس في العاشر",
+    "الإدارة",
+    "الأبوة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يسأل عن والدتك، ويعرف اسم ابنك، ويوبخك أمام الفريق ثم يقول إنه يفعل ذلك لأنه يحبك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-manager-who-treats-people-like-his-children.json"
+  },
+  {
+   "id": "article-when-you-are-the-last-to-know-in-the-team",
+   "slug": "when-you-are-the-last-to-know-in-the-team",
+   "title": "لما تبقى انت آخر من يعرف في الفريق",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تكون آخر من يعرف في فريقك ليس تفصيلًا صغيرًا، بل موضع داخل المكان. وعطارد في الثاني عشر يضيء المعلومة التي تمر ولا تصل إليك أبدًا.",
+   "keywords": [
+    "عطارد في الثاني عشر",
+    "المعلومة",
+    "الفريق",
+    "الاستبعاد"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تدخل الاجتماع فتجده قد بدأ، وتسمع اسمًا لا تعرفه، وتسأل: مين ده؟ فينظر إليك الجميع.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/when-you-are-the-last-to-know-in-the-team.json"
+  },
+  {
+   "id": "article-the-offer-you-refused-and-watched-succeed",
+   "slug": "the-offer-you-refused-and-watched-succeed",
+   "title": "العرض اللي رفضته وبعدين شفته نجح",
+   "category": "يوميات وهوية",
+   "excerpt": "رفض عرض عمل قرار يُقاس بعد سنتين لا في الأسبوع الأول. وزحل في التاسع يضيء الباب الذي أُغلق بيد صاحبه، وما ظل يعمل في الخفاء بعده.",
+   "keywords": [
+    "زحل في التاسع",
+    "العرض",
+    "الرفض",
+    "الطريق"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الهاتف فتجد صورة من حفل إطلاق المشروع الذي رفضت أن تكون فيه، والناس يصفقون لشخص آخر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-offer-you-refused-and-watched-succeed.json"
+  },
+  {
+   "id": "article-the-second-job-you-do-in-secret",
+   "slug": "the-second-job-you-do-in-secret",
+   "title": "الشغل الثاني اللي بتعمله في السر",
+   "category": "يوميات وهوية",
+   "excerpt": "عمل ثانٍ في الظل يعطي مالًا ومعنى، ويأخذ من صاحبه راحة لم يكن يعرف قيمتها. والبيت الثاني عشر يضيء ما نفعله حين لا ينظر إلينا أحد.",
+   "keywords": [
+    "البيت الثاني عشر",
+    "العمل الإضافي",
+    "السر",
+    "الدخل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تغلق الباب، وتفتح الحاسوب الثاني، وتبدأ العمل الذي لا يعرفه أحد في مكتبك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-second-job-you-do-in-secret.json"
+  },
+  {
+   "id": "article-when-you-feel-you-serve-a-person-not-a-job",
+   "slug": "when-you-feel-you-serve-a-person-not-a-job",
+   "title": "لما تحس إنك بتخدم حدًا مش شغل",
+   "category": "يوميات وهوية",
+   "excerpt": "حين تصير الخدمة في العمل خدمة لشخص واحد، تتغير الحدود بلا إعلان ولا نقاش. والبيت السادس يسأل عن الفرق بين من يخدم عملًا ومن يخدم صاحبه كل يوم.",
+   "keywords": [
+    "البيت السادس",
+    "الخدمة",
+    "الحدود",
+    "التبعية"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنتهي مهامك في الساعة الخامسة، ثم تجد نفسك تنتظر أن يطلب منك المدير شيئًا آخر قبل أن تذهب.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/when-you-feel-you-serve-a-person-not-a-job.json"
+  },
+  {
+   "id": "article-the-job-you-left-and-nobody-asked-about-you",
+   "slug": "the-job-you-left-and-nobody-asked-about-you",
+   "title": "الشغل اللي مشيت منه ومحدش سأل عنك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تمضي من مكان بلا أن يسأل أحد عنك سؤال يوجع أكثر من الخروج نفسه. والبيت العاشر يسأل عما نتركه خلفنا، وعن الأثر الذي لا يُقاس.",
+   "keywords": [
+    "البيت العاشر",
+    "الرحيل",
+    "الأثر",
+    "العمل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تُرسل رسالة الوداع، وتشكر الفريق، وتحصل على ثلاثة ردود قصيرة، ثم تختفي من المجموعة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/the-job-you-left-and-nobody-asked-about-you.json"
+  },
+  {
+   "id": "article-when-you-discover-the-company-will-not-open-a-door-for-you",
+   "slug": "when-you-discover-the-company-will-not-open-a-door-for-you",
+   "title": "لما تكتشف إن الشركة مش هتفتح لك بابًا",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تكتشف أن السقف واضح في شركتك ليس نهاية الطريق، بل بداية معرفة جاءت متأخرة. وزحل في العاشر يضيء الحد الذي تراه أخيرًا بعد سنوات من الاجتهاد الصامت.",
+   "keywords": [
+    "زحل في العاشر",
+    "السقف",
+    "الترقي",
+    "المسار"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تسأل عن الخطة، فيقولون: الوقت مش مناسب الآن، ونعود لهذا لاحقًا، فتعرف أن الجواب لن يتغير.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-work/when-you-discover-the-company-will-not-open-a-door-for-you.json"
   }
  ]
 }
