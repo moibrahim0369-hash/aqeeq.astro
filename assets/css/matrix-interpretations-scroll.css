@@ -1,0 +1,40 @@
+/* Matrix: make interpretation cards stand out and let the document scroll normally. */
+html:has(body section#matrix:target),
+html[data-aq-route]:has(body section#matrix.aq-route-on),
+body:has(section#matrix:target),
+body:has(section#matrix.aq-route-on) {
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+html body section#matrix.sec#matrix:target,
+html[data-aq-route] body section#matrix.sec.aq-route-on {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  overscroll-behavior: auto !important;
+  -webkit-overflow-scrolling: auto !important;
+  touch-action: auto !important;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html body section#matrix.sec.aq-route-on {
+  display: block !important;
+}
+html body section#matrix.sec#matrix:target > .wrap,
+html[data-aq-route] body section#matrix.sec.aq-route-on > .wrap {
+  padding-bottom: 0 !important;
+}
+html body #matrix#matrix#matrix#matrix#matrix#matrix#matrix#matrix #mresult#mresult#mresult#mresult#mresult#mresult#mresult#mresult .aqm-acc-item,
+html body #matrix#matrix#matrix#matrix#matrix#matrix#matrix#matrix #mresult#mresult#mresult#mresult#mresult#mresult#mresult#mresult .aqm-acc-item.open,
+html body #matrix#matrix#matrix#matrix#matrix#matrix#matrix#matrix #mresult#mresult#mresult#mresult#mresult#mresult#mresult#mresult .aqm-acc-item.b3-ai-g,
+html body #matrix#matrix#matrix#matrix#matrix#matrix#matrix#matrix #mresult#mresult#mresult#mresult#mresult#mresult#mresult#mresult .aqm-acc-item.b3-ai-s {
+  border: 1.5px solid #B8862B !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 8px 22px rgba(74, 18, 36, .14), 0 2px 5px rgba(184, 134, 43, .18) !important;
+}
