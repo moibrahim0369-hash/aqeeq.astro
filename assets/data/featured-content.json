@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T00:22:00+02:00",
+ "updatedAt": "2026-12-11T00:13:35+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -22844,9 +22844,10 @@
    "coverImage": "assets/images/articles/2026-12-11/bold-wanting-what-you-should-not.jpg",
    "hook": "تعرف الأسباب كلها: لماذا لا يصلح، ولماذا سينتهي الأمر بك متعبًا. ومع ذلك يضيء هاتفك فتنسى كل ما حفظته.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-wanting-what-you-should-not.json"
+   "bodyUrl": "assets/data/articles-bold/bold-wanting-what-you-should-not.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-desire-as-a-question",
@@ -22863,7 +22864,8 @@
    "publishedAt": "2026-12-05",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-desire-as-a-question.json"
+   "bodyUrl": "assets/data/articles-bold/bold-desire-as-a-question.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-desire-after-years",
@@ -22878,9 +22880,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تعرف كيف يفتح الباب، وكيف يتنفس حين يغضب، وكم ملعقة سكر في قهوته. فلماذا أصبح من الصعب أن تراه؟",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-desire-after-years.json"
+   "bodyUrl": "assets/data/articles-bold/bold-desire-after-years.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-mind-body-heat",
@@ -22895,9 +22898,10 @@
    "coverImage": "assets/images/articles/2026-12-11/bold-mind-body-heat.jpg",
    "hook": "تقول لنفسك إنك لن تفعل، ثم تجد نفسك أمام الباب نفسه. من الذي اتخذ القرار هذه المرة؟",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-mind-body-heat.json"
+   "bodyUrl": "assets/data/articles-bold/bold-mind-body-heat.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-overthinking-kills-desire",
@@ -22946,9 +22950,10 @@
    "coverImage": "assets/images/covers-new/bold-betrayal-without-touch.jpg",
    "hook": "لم يحدث شيء، هكذا يقول. ومع ذلك تعرف أن شيئًا غادر الغرفة قبل أن يغادر هو.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-betrayal-without-touch.json"
+   "bodyUrl": "assets/data/articles-bold/bold-betrayal-without-touch.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-betrayal-of-the-self",
@@ -22980,9 +22985,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وضعت الهاتف على الطاولة بهدوء مخيف. ثم جلست على أرض المطبخ دون أن تعرف كيف وصلت إليها.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-after-discovery-first-hour.json"
+   "bodyUrl": "assets/data/articles-bold/bold-after-discovery-first-hour.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-envy-of-close-circle",
@@ -23150,9 +23156,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كنت متأكدًا مما سمعته قبل خمس دقائق. ثم بدأ الحديث، وبعد عشر دقائق كنت تعتذر.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-gaslight-small.json"
+   "bodyUrl": "assets/data/articles-bold/bold-gaslight-small.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-love-bombing-to-silence",
@@ -23167,9 +23174,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كان يكتب لك كل صباح ومساء، ثم صارت الرسالة تأتي كل ثلاثة أيام، وصرت تنتظرها أكثر مما انتظرت الأولى.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-love-bombing-to-silence.json"
+   "bodyUrl": "assets/data/articles-bold/bold-love-bombing-to-silence.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-guilt-as-leash",
@@ -23184,9 +23192,10 @@
    "coverImage": "assets/images/covers-new/bold-guilt-as-leash.jpg",
    "hook": "قلت إنك لن تحضر، فصمت قليلًا ثم قال: «لا بأس، لا تقلق علي». وقضيت الأسبوع كله في العتاب.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-guilt-as-leash.json"
+   "bodyUrl": "assets/data/articles-bold/bold-guilt-as-leash.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-karmic-same-pattern",
@@ -23203,7 +23212,8 @@
    "publishedAt": "2026-12-05",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-karmic-same-pattern.json"
+   "bodyUrl": "assets/data/articles-bold/bold-karmic-same-pattern.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-karmic-cannot-leave",
@@ -23218,9 +23228,10 @@
    "coverImage": "assets/images/articles/2026-12-11/bold-karmic-cannot-leave.jpg",
    "hook": "حزمت حقيبتك مرتين وأعدت ترتيبها في الخزانة مرتين. فما الذي أعادك؟",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-karmic-cannot-leave.json"
+   "bodyUrl": "assets/data/articles-bold/bold-karmic-cannot-leave.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-karmic-teacher-lover",
@@ -23235,9 +23246,10 @@
    "coverImage": "assets/images/articles/2026-12-11/bold-karmic-teacher-lover.jpg",
    "hook": "لم تدم أكثر من سنة، ومع ذلك غيّرت طريقتك في الجلوس والكلام والطلب. فهل كانت فاشلة حقًا؟",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-karmic-teacher-lover.json"
+   "bodyUrl": "assets/data/articles-bold/bold-karmic-teacher-lover.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-shadow-what-you-judge",
@@ -23303,9 +23315,10 @@
    "coverImage": "assets/images/covers-new/bold-jealousy-old-friend.jpg",
    "hook": "يضحكان على جملة من ثلاث كلمات لا تفهمها، وأنت تبتسم بطريقة تظن أنها طبيعية.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-jealousy-old-friend.json"
+   "bodyUrl": "assets/data/articles-bold/bold-jealousy-old-friend.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-jealousy-scroll",
@@ -23320,9 +23333,10 @@
    "coverImage": "assets/images/covers-new/bold-jealousy-scroll.jpg",
    "hook": "بدأت بنظرة سريعة. وبعد أربعين دقيقة كنت تعرف اسم أخته وتاريخ رحلتها الأخيرة وما ترتديه في كل مناسبة.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-jealousy-scroll.json"
+   "bodyUrl": "assets/data/articles-bold/bold-jealousy-scroll.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-jealousy-mirror",
@@ -23337,9 +23351,10 @@
    "coverImage": "assets/images/articles/2026-12-11/bold-jealousy-mirror.jpg",
    "hook": "لم تغر من أنه تحدث إليها بل من أنه بدا حرًّا وأنت لا تعرف كيف تكون هكذا.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-jealousy-mirror.json"
+   "bodyUrl": "assets/data/articles-bold/bold-jealousy-mirror.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-loss-objects-remain",
@@ -23371,9 +23386,10 @@
    "coverImage": "assets/images/articles/2026-12-11/bold-loss-date-body-remembers.jpg",
    "hook": "استيقظت متضايقًا ولم تعرف لماذا. ثم نظرت إلى التقويم وفهمت.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-loss-date-body-remembers.json"
+   "bodyUrl": "assets/data/articles-bold/bold-loss-date-body-remembers.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-loss-relief-guilt",
@@ -23388,9 +23404,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كان ينام في الغرفة المجاورة، فكان كل صوت يوقظه. في أول ليلة بعد رحيله نام ثماني ساعات متصلة.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-loss-relief-guilt.json"
+   "bodyUrl": "assets/data/articles-bold/bold-loss-relief-guilt.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-control-checking-phone",
@@ -23490,9 +23507,10 @@
    "coverImage": "assets/images/articles/2026-12-11/bold-love-first-without-acting.jpg",
    "hook": "كنت أعرف مواعيده دون أن أسأله، وأعرف صوت سيارته من بين عشر سيارات.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-love-first-without-acting.json"
+   "bodyUrl": "assets/data/articles-bold/bold-love-first-without-acting.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-drain-only-calls-when-sad",
@@ -23990,7 +24008,8 @@
    "publishedAt": "2026-12-05",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-attraction-scent.json"
+   "bodyUrl": "assets/data/articles-bold/bold-attraction-scent.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-attraction-voice",
@@ -24005,9 +24024,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كنت في المطبخ أعد الشاي، فسمعت صوته من الصالة، وتوقفت يدي في الهواء.",
    "publishedAt": "2026-12-05",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-attraction-voice.json"
+   "bodyUrl": "assets/data/articles-bold/bold-attraction-voice.json",
+   "updatedAt": "2026-12-11T00:13:35+02:00"
   },
   {
    "id": "article-bold-attraction-wrong-person-body",
