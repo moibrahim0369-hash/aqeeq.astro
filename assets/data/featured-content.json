@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T22:08:18+02:00",
+ "updatedAt": "2026-12-10T22:31:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -17718,7 +17718,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ستارة صغيرة، ومقعد ضيق، وفلاش يلتقط ما لا تنويان قوله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-photo-booth-strip.json"
   },
@@ -17735,7 +17735,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "صمت المطبخ، وبخار الإبريق، وعينان عليك دون أن يقول أحد شيئًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-leans-doorframe-watching.json"
   },
@@ -17752,7 +17752,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "حركة عادية تغيّر وجهك أمامه، ويصمت كأنه لم يرك قبل الآن.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hair-loosened-first-time-he-sees.json"
   },
@@ -17854,7 +17854,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رائحة القشر تصل قبل الفص الأول، وتفتح في الذاكرة بابًا لا تعرف أنه كان مغلقًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-peels-orange-for-you.json"
   },
@@ -17871,7 +17871,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ضحكة، وماء بارد، وشعر مبلل، ووجهان صارا قريبين بلا مقدمات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-pool-edge-splash.json"
   },
@@ -17888,7 +17888,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "عينان مغمضتان، وصوت منخفض، وأسرار تخرج بلا حذر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sleepover-whispers-dark.json"
   },
@@ -17905,7 +17905,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "قطرة داكنة على إصبعك، ونظرة لا تنتقل إلى مكان آخر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-chocolate-melting-fingers.json"
   },
@@ -17922,7 +17922,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "إصبعه يرفع شعرة صغيرة عن خدك، وأنفاسك تتوقف قبل أن تنفخ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-eyelash-wish.json"
   },
@@ -18024,7 +18024,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "يد تمسح بسرعة، وعينان تتجنبان نظرتك، وفيلم يقترب من نهايته.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-cries-at-film.json"
   },
@@ -18041,7 +18041,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مزحة صغيرة تتحول إلى يد تمد منديلًا وعينين تبتسمان.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sneeze-bless-you-close.json"
   },
@@ -18058,7 +18058,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رائحة خشبية دافئة بلمسة حمضية عند العنق، وسؤال لم تنطق به: لماذا تغيّر؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-new-cologne-you-notice.json"
   },
@@ -18075,7 +18075,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الضوء يدخل عينيك دفعة واحدة، ومعه نظرة لم تكن تستعد لها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sunglasses-on-your-hair.json"
   },
@@ -18092,7 +18092,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وحين انتهى من الحزام لم يتراجع فورًا، وفي هذه الثواني الزائدة كان الكلام كله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-seatbelt-reach-across.json"
   },
@@ -18194,7 +18194,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ساق خضراء قصيرة ولون أحمر خجول يفتح يومًا عاديًا. لا اسم ولا بطاقة، ومع ذلك عرفت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-single-flower-no-reason.json"
   },
@@ -18211,7 +18211,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وضع الطبق أمامك ولم يأكل، كان ينظر إلى وجهك وأنت ترفع الملعقة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-cooks-for-you-first-time.json"
   },
@@ -18228,7 +18228,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أحيانًا تنسى أنك تحب إنسانًا إلى أن تسمعه يدندن وهو يظن أن لا أحد هناك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-hums-while-working.json"
   },
@@ -18245,7 +18245,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تحت الغطاء مباشرة، قبل الأرز، ورقة مطوية بخط يعرفه قلبك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-note-in-lunchbox.json"
   },
@@ -18262,7 +18262,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "غداء عائلي، وعيون تفحص بلطف، ورجل يتظاهر بالهدوء وهو يراقب كل شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-his-sister-approves.json"
   },
@@ -18364,7 +18364,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وفي لحظة تتحدث فيها مع عشرين شخصًا، يرمش واحد منهم رمشة بطيئة، فتسمع في الغرفة صوتين فقط: صوتك وصوت ما لم يُقل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-wink-across-room.json"
   },
@@ -18381,7 +18381,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "النار تحتاج إلى حطب، والليل يحتاج إلى سبب. وأنتما لا تحتاجان إلى شيء إلا أن تبقيا كتفًا إلى كتف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-campfire-side-by-side.json"
   },
