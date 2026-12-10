@@ -27529,6 +27529,614 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-series-family/family-house-is-not-your-home.json"
+  },
+  {
+   "id": "article-seasonal-friend",
+   "slug": "seasonal-friend",
+   "title": "الصاحب اللي بيسأل عنك في المناسبات بس",
+   "category": "يوميات وهوية",
+   "excerpt": "تهنئة قديمة تتكرر كل عام قد تكون ودًا حقيقيًا من بعيد، من دون أن تعني قربًا يوميًا. ما يساعدك هو أن تفرق بين قيمة الذكرى وما تنتظره من الصداقة الآن.",
+   "keywords": [
+    "الصداقة",
+    "الحدود",
+    "الحادي عشر",
+    "القمر",
+    "نبتون"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "رسالة في العيد. ورسالة في عيد الميلاد. ولا شيء بينهما.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/seasonal-friend.json"
+  },
+  {
+   "id": "article-friend-talks-about-you",
+   "slug": "friend-talks-about-you",
+   "title": "لما تكتشف إن صاحبك بيتكلم عنك",
+   "category": "يوميات وهوية",
+   "excerpt": "حين يصلك كلام منسوب إلى صديقك، تتغير نظرتك إلى أحاديث سابقة لم تكن تشك فيها. وما يعيد الوضوح هو أن تفصل بين ما نُقل إليك وما تعرف أنه قيل بالفعل.",
+   "keywords": [
+    "الصداقة",
+    "الكلام",
+    "الثامن",
+    "عطارد"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قالوا لك إنه قال عنك كلامًا. والجملة لم تفارقك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-talks-about-you.json"
+  },
+  {
+   "id": "article-friend-annoyed-by-your-success",
+   "slug": "friend-annoyed-by-your-success",
+   "title": "الصاحب اللي بيزعل لما تنجح",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تربك خطوة جديدة صداقة اعتادت أن تسير في ظروف متشابهة. ما يستحق الانتباه ليس فتور التهنئة وحده، بل ما إذا كان صديقك يترك لك مكانًا تفرح فيه معه.",
+   "keywords": [
+    "الصداقة",
+    "النجاح",
+    "الحادي عشر",
+    "الشمس"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت له خبرًا جيدًا. فسكت. ثم قال: «مبروك».",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-annoyed-by-your-success.json"
+  },
+  {
+   "id": "article-you-always-start",
+   "slug": "you-always-start",
+   "title": "لما تبقى انت اللي بتبدأ دايمًا",
+   "category": "يوميات وهوية",
+   "excerpt": "لا يشترط أن يتبادل الصديقان كل مبادرة بالتساوي. لكن حين تصبح مسؤولًا عن كل لقاء ومكالمة، قد تحتاج أن تقول ما تفتقده بدل أن تظل تحصي الرسائل وحدك.",
+   "keywords": [
+    "الصداقة",
+    "الحدود",
+    "الحادي عشر",
+    "الزهرة",
+    "الجدي"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "«إيه أخبارك؟» منك. والرد بعد ساعات. ثم صمت.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/you-always-start.json"
+  },
+  {
+   "id": "article-first-boundary-in-old-friendship",
+   "slug": "first-boundary-in-old-friendship",
+   "title": "الحد اللي حطيته لأول مرة في صداقة قديمة",
+   "category": "يوميات وهوية",
+   "excerpt": "طول العشرة يجعل الرفض الجديد يبدو لكما تغيرًا أكبر من الطلب نفسه. وقد يكشف الحديث الهادئ أن ما تريد الحفاظ عليه هو الصداقة، لا الموافقة التي تعود عليها أحدكما.",
+   "keywords": [
+    "الصداقة",
+    "الحدود",
+    "الحادي عشر",
+    "زحل"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قال: «إحنا صحاب من اتناشر سنة». وقلت: «لأ».",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/first-boundary-in-old-friendship.json"
+  },
+  {
+   "id": "article-friend-asks-what-you-cant-do",
+   "slug": "friend-asks-what-you-cant-do",
+   "title": "لما صاحبك يطلب منك حاجة مش هتقدر عليها",
+   "category": "يوميات وهوية",
+   "excerpt": "حين لا تستطيع تقديم ما يطلبه صديقك، قد يبدو تأجيل الرد ألطف من الرفض. لكن الجواب الواضح يترك له وقتًا يبحث فيه عن حل بدل أن يبني خطته على احتمال.",
+   "keywords": [
+    "الصداقة",
+    "الحدود",
+    "السادس",
+    "الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قلت: «هشوف». وكنت تعرف من الأول أنك مش هتقدر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-asks-what-you-cant-do.json"
+  },
+  {
+   "id": "article-unsolicited-truth-teller",
+   "slug": "unsolicited-truth-teller",
+   "title": "اللي بيفضل يقولك الحقيقة اللي مش طالبها",
+   "category": "يوميات وهوية",
+   "excerpt": "يمكن أن تثق برأي صديقك في أمور كثيرة وتحتاج منه في يوم صعب إلى الإصغاء فقط. الفرق بين الصراحة والتدخل يبدأ من معرفة نوع الحديث الذي يحتاجه الطرف الآخر.",
+   "keywords": [
+    "الصداقة",
+    "الكلام",
+    "الرأي",
+    "عطارد",
+    "الأسد"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "قال: «أنا هقولك الحقيقة، ولو مش عاجبتك».",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/unsolicited-truth-teller.json"
+  },
+  {
+   "id": "article-friends-only-as-a-group",
+   "slug": "friends-only-as-a-group",
+   "title": "لما تكتشف إن أصحابك شلة مش أصحابك",
+   "category": "يوميات وهوية",
+   "excerpt": "الانتماء إلى مجموعة قد يمنحك أيامًا حلوة من غير أن يمنحك شخصًا تحكي له على انفراد. ويتضح الفرق حين تحتاج إلى شيء لا يمكن أن تطلبه على الطاولة كلها.",
+   "keywords": [
+    "الصداقة",
+    "الانتماء",
+    "القمر",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يعرف الجميع مكان اللقاء، ولا أحد يعرف أنك تحتاج إلى الكلام.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friends-only-as-a-group.json"
+  },
+  {
+   "id": "article-friend-disappears-in-crises",
+   "slug": "friend-disappears-in-crises",
+   "title": "الصاحب اللي بيختفي في الأزمات",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يشاركك صديق أيامك الخفيفة من دون أن يعرف كيف يقترب حين تمر بأزمة. ويبقى لك بعد هدوء الموقف أن تفرق بين غياب له سبب وعلاقة لا تجد فيها ما تحتاج.",
+   "keywords": [
+    "الصداقة",
+    "الأزمات",
+    "نبتون",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "كان من أوائل الحاضرين في أيامك العادية. في اليوم الأصعب لا تعرف هل قرأ رسالتك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-disappears-in-crises.json"
+  },
+  {
+   "id": "article-staying-quiet-about-a-friends-behavior",
+   "slug": "staying-quiet-about-a-friends-behavior",
+   "title": "لما تشوف صاحبك بيعمل حاجة مش عاجبانك ومتقولش",
+   "category": "يوميات وهوية",
+   "excerpt": "أحيانًا ترى في تصرف صديقك ما لا توافق عليه، وتسكت حتى لا تحول اللقاء إلى خلاف. وتبدأ الصعوبة حين تصبح مجاملتك جزءًا من الموقف الذي كنت تفضل ألا تشارك فيه.",
+   "keywords": [
+    "الصداقة",
+    "المجاملة",
+    "الزهرة",
+    "الميزان"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تضحك مع الباقين، ثم لا تجد طريقة لتقول إنك لم تجد الأمر مضحكًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/staying-quiet-about-a-friends-behavior.json"
+  },
+  {
+   "id": "article-when-you-become-the-topic",
+   "slug": "when-you-become-the-topic",
+   "title": "لما تبقى انت الشخص اللي بيتكلم عنه",
+   "category": "يوميات وهوية",
+   "excerpt": "حين تصبح موضوع حديث في غيابك، قد تغريك محاولة تصحيح كل نسخة من القصة. لكن استعادة حقك في الكلام تبدأ أحيانًا بتحديد من يحتاج أن يسمعك، وما الذي لا تدين بشرحه لأحد.",
+   "keywords": [
+    "الصداقة",
+    "الخصوصية",
+    "عطارد",
+    "البيت الثاني عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "أصعب ما في الحكاية أنك تسمعها من شخص لم تختر أن يعرفها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/when-you-become-the-topic.json"
+  },
+  {
+   "id": "article-friend-ten-years-younger",
+   "slug": "friend-ten-years-younger",
+   "title": "لما تصاحب حدًا أصغر منك بعشر سنين",
+   "category": "يوميات وهوية",
+   "excerpt": "فرق العمر قد يجعل أحد الصديقين أسرع إلى النصيحة، والآخر أكثر ميلًا إلى قبولها. وتستعيد الصداقة توازنها حين يستطيعان أن يختلفا ويتعلما ويلعبا من غير أن يبقى أحدهما في دور المعلّم.",
+   "keywords": [
+    "الصداقة",
+    "فرق العمر",
+    "البيت الخامس",
+    "الشمس"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تلتقيان لتجربا شيئًا جديدًا. ثم تجد نفسك تتحدث كما لو كنت تعرف عنه كل شيء.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-ten-years-younger.json"
+  },
+  {
+   "id": "article-friendship-starts-at-work",
+   "slug": "friendship-starts-at-work",
+   "title": "الصداقة اللي بتبدأ في الشغل",
+   "category": "يوميات وهوية",
+   "excerpt": "يمنح العمل شخصين وقتًا مشتركًا قبل أن يختار أحدهما صحبة الآخر. وتبدأ الصداقة في الظهور حين يبقى بينهما حديث خارج المهام، من غير أن يختلط القرب بحقوق بقية الزملاء.",
+   "keywords": [
+    "الصداقة",
+    "العمل",
+    "عطارد",
+    "البيت السادس",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تغادران العمل معًا كل يوم، لكن أول دعوة لا علاقة لها بالدوام تبدو جديدة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friendship-starts-at-work.json"
+  },
+  {
+   "id": "article-loan-to-a-friend",
+   "slug": "loan-to-a-friend",
+   "title": "لما تسلف صاحبك فلوس وتخاف تخسر الاتنين",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يخرج القرض من حسابك في لحظة طيبة، ثم يبقى في الحديث بينكما شهورًا. وضوح المبلغ والموعد من البداية يترك لكما مساحة للتعامل مع التعثر من غير اتهام أو تخمين.",
+   "keywords": [
+    "الصداقة",
+    "القرض",
+    "زحل",
+    "البيت الثاني",
+    "البيت الثامن"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتردد في فتح التطبيق، ثم تتردد أكثر في طلب المبلغ بعدما يأتي موعده.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/loan-to-a-friend.json"
+  },
+  {
+   "id": "article-friend-has-a-life-you-do-not-know",
+   "slug": "friend-has-a-life-you-do-not-know",
+   "title": "لما تكتشف إن صاحبك عنده حياة مش عارفها",
+   "category": "يوميات وهوية",
+   "excerpt": "معرفة صديق منذ سنوات لا تعني أنك عشت كل مراحل حياته معه. ما يغير الصلة ليس دائمًا اكتشاف جانب جديد، بل الطريقة التي يتسع بها كلامكما لما كان خارج تجربتكما المشتركة.",
+   "keywords": [
+    "الصداقة",
+    "الخصوصية",
+    "القمر",
+    "البيت الثاني عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تسمع اسمًا جديدًا لصديق قديم، ولا تعرف أيكما يحتاج إلى التعارف من أول وجديد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-has-a-life-you-do-not-know.json"
+  },
+  {
+   "id": "article-friend-asks-you-to-swear",
+   "slug": "friend-asks-you-to-swear",
+   "title": "اللي بيحكيلك أسراره ويطلب منك تحلف",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يطلب الصديق قسمًا لأنه يخاف أن يخرج سره من بينكما. لكن الثقة تحتاج اتفاقًا تفهمه قبل أن تسمع، وخصوصية تستطيع احترامها من غير أن تعد بما لا تقدر عليه.",
+   "keywords": [
+    "الصداقة",
+    "السر",
+    "الخصوصية",
+    "بلوتو",
+    "البيت الثالث"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لا تزال تسمع أول جملة، لكنه يريد منك وعدًا بخصوص الجملة الأخيرة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-asks-you-to-swear.json"
+  },
+  {
+   "id": "article-friend-changes-after-marriage",
+   "slug": "friend-changes-after-marriage",
+   "title": "لما صاحبك يتغير بعد الجواز",
+   "category": "يوميات وهوية",
+   "excerpt": "بعد الزواج قد يتغير الوقت الذي تستطيعان قضاءه معًا، والطريقة التي ترتبان بها اللقاء. ويمكن أن تفتقد صديقك من غير أن تجعل شريكه سببًا لكل ما تغير بينكما.",
+   "keywords": [
+    "الصداقة",
+    "الزواج",
+    "الزهرة",
+    "البيت السابع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "لم يلغ الموعد هذه المرة. هو فقط يسأل إن كان يمكن أن يأتي معه شخص آخر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-changes-after-marriage.json"
+  },
+  {
+   "id": "article-you-always-apologize",
+   "slug": "you-always-apologize",
+   "title": "لما تبقى انت اللي بيعتذر دايمًا",
+   "category": "يوميات وهوية",
+   "excerpt": "المبادرة بالاعتذار قد تحفظ علاقة، وقد تخفي الجزء الذي لم يسمعه الطرف الآخر. والمهم أن تميز بين تحمل مسؤولية ما فعلت وتحمل مسؤولية إعادة الود كله كلما اختلفتما في أمر.",
+   "keywords": [
+    "الصداقة",
+    "الاعتذار",
+    "الزهرة",
+    "العذراء",
+    "البيت السابع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تعرف كيف تبدأ الاعتذار حتى في اليوم الذي كنت تنتظر أن تسمعه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/you-always-apologize.json"
+  },
+  {
+   "id": "article-you-love-friends-more",
+   "slug": "you-love-friends-more",
+   "title": "لما تحس إنك بتحب أصحابك أكتر مما بيحبوك",
+   "category": "يوميات وهوية",
+   "excerpt": "ليس الاهتمام متساويًا بين الأصدقاء في كل أسبوع، ولا يظهر دائمًا بالطريقة نفسها. لكن شعورك بأنك تعطي أكثر يستحق أن تتحقق منه، وأن تقول ما تحتاج إليه قبل أن يتحول الكرم إلى حساب.",
+   "keywords": [
+    "الصداقة",
+    "الاهتمام",
+    "القمر",
+    "الأسد",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تحفظ أشياء صغيرة عن أصدقائك، ثم تتساءل من منهم يحفظ عنك شيئًا لم تطلبه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/you-love-friends-more.json"
+  },
+  {
+   "id": "article-friend-takes-all-your-time",
+   "slug": "friend-takes-all-your-time",
+   "title": "الصاحب اللي بياخد وقتك كله",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يصير اتصال الصديق جزءًا ثابتًا من مساء لم تتفقا على اقتسامه. ووضع حد للوقت لا يعني خسارة القرب إذا استطعت أن تشرح ما تستطيع تقديمه بدل أن تبقى حاضرًا على مضض.",
+   "keywords": [
+    "الصداقة",
+    "الوقت",
+    "نبتون",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يتصل في وقت لا تخطط فيه لشيء، إلى أن تكتشف أن الراحة كانت خطتك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/friend-takes-all-your-time.json"
+  },
+  {
+   "id": "article-refuse-a-friends-request-for-the-first-time",
+   "slug": "refuse-a-friends-request-for-the-first-time",
+   "title": "لما ترفض طلب صاحبك لأول مرة",
+   "category": "يوميات وهوية",
+   "excerpt": "حين تعتاد تلبية طلبات صديق، قد يبدو أول رفض أصعب بعد أن تقوله. أحيانًا يكون ما تحتاجه هو أن تنتظر رده كما جاء، بدل أن تتراجع عن قرار اتخذته بهدوء.",
+   "keywords": [
+    "الصداقة",
+    "الرفض",
+    "زحل",
+    "البيت الثاني عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنتهي المكالمة من غير خلاف، لكنك تفتحها من جديد في رأسك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/refuse-a-friends-request-for-the-first-time.json"
+  },
+  {
+   "id": "article-your-friend-succeeds-while-you-feel-stuck",
+   "slug": "your-friend-succeeds-while-you-feel-stuck",
+   "title": "لما صاحبك ينجح وانت واقف",
+   "category": "يوميات وهوية",
+   "excerpt": "يمكن أن تفرح لخطوة صديقك وتشعر بثقل ما تأخر عندك في اللحظة نفسها. وعندما تفصل بين إنجازه وبين نظرتك إلى طريقك، يسهل أن ترى ما تريد فعله أنت فعلًا بعد التهنئة.",
+   "keywords": [
+    "الصداقة",
+    "النجاح",
+    "المقارنة",
+    "الشمس",
+    "البيت العاشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكتب له التهنئة بنفسك، ثم تفتح الملف الذي لم تعد إليه منذ شهر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/your-friend-succeeds-while-you-feel-stuck.json"
+  },
+  {
+   "id": "article-stranger-among-friends",
+   "slug": "stranger-among-friends",
+   "title": "لما تحس إنك غريب وسط أصحابك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تعرف عادات أصحابك كلها وتظل تشعر أن حضورك لا يغير شيئًا في حديثهم. وما يساعدك على فهم الغربة هو أن تعرف هل تغيرت اهتماماتك، أم أن مكانك بينهم لا يتسع لما تحب قوله.",
+   "keywords": [
+    "الصداقة",
+    "الغربة",
+    "القمر",
+    "الجوزاء",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تعرف كيف تكمل نكاتهم، لكنك لا تعرف من يكمل معك حديثًا بدأته عن نفسك.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/stranger-among-friends.json"
+  },
+  {
+   "id": "article-old-friend-no-longer-understands-you",
+   "slug": "old-friend-no-longer-understands-you",
+   "title": "الصديق اللي بيعرفك من زمان ومش فاهمك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يحفظ الصديق القديم قصتك جيدًا ويخطئ مع ذلك في فهم ما تريده اليوم. للعشرة قيمة أخرى حين تسمح لكما بأن تعيدا التعارف بدل أن تكررا الأدوار التي كانت تناسبكما قديمًا.",
+   "keywords": [
+    "الصداقة",
+    "عطارد",
+    "البيت الرابع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يعرف كيف كنت تختار قديمًا، فيخبرك بما ستختاره قبل أن تكمل.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/old-friend-no-longer-understands-you.json"
+  },
+  {
+   "id": "article-you-talk-about-your-friends",
+   "slug": "you-talk-about-your-friends",
+   "title": "لما تكتشف إنك انت اللي بيتكلم عن أصحابك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يبدأ الكلام عن صديق غائب بمحاولة فهم ما حصل بينكما، ثم يتحول إلى رواية لا يستطيع الرد عليها. الاعتراف بدورك يوضح ما يمكنك إصلاحه، وما تحتاج أن تتوقف عن نقله.",
+   "keywords": [
+    "الصداقة",
+    "الغيبة",
+    "عطارد",
+    "البيت الثاني عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تطلب أن يبقى الخبر بينكم، بعد أن كنت أول من أخرجه من مكانه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/you-talk-about-your-friends.json"
+  },
+  {
+   "id": "article-the-tired-wise-friend",
+   "slug": "the-tired-wise-friend",
+   "title": "لما تبقى انت «الصاحب الحكيم» ومتعب",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يطلب الأصدقاء رأيك لأنهم يثقون بك، ثم ينسون أنك تحتاج أحيانًا إلى من يسمعك. ولا يكفي أن تكون حاضرًا لهم إذا لم يبق لك في العلاقة مكان للحيرة أو الراحة.",
+   "keywords": [
+    "الصداقة",
+    "زحل",
+    "البيت التاسع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تسمع جملة «أنت دائمًا تعرف ماذا تقول» في اللحظة التي لا تريد فيها أن تقول شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/the-tired-wise-friend.json"
+  },
+  {
+   "id": "article-someone-gets-too-close",
+   "slug": "someone-gets-too-close",
+   "title": "لما حد يقرب منك أكتر من اللازم",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يفرحك اهتمام شخص جديد قبل أن تلاحظ أنه يترك لك وقتًا أقل مما تريد. ويمكن أن تطلب قربًا يسير على مهل من غير أن تنكر ما أحببته في البداية.",
+   "keywords": [
+    "الصداقة",
+    "الخصوصية",
+    "القمر",
+    "البيت الثاني عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقبل دعوته الأولى بسرور. وفي الثالثة لم تعد تعرف هل الدعوة سؤال أم موعد قائم.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/someone-gets-too-close.json"
+  },
+  {
+   "id": "article-silent-about-hurt-to-keep-friendship",
+   "slug": "silent-about-hurt-to-keep-friendship",
+   "title": "لما تسكت عن إساءة عشان الصداقة",
+   "category": "يوميات وهوية",
+   "excerpt": "قد تسكت عن إساءة لأن للصداقة تاريخًا لا تريد أن تخسره. لكن تجاوز الموقف شيء، والتنازل عن حقك في الاعتراض كلما تكرر شيء آخر تستطيع الانتباه إليه قبل اللقاء المقبل.",
+   "keywords": [
+    "الصداقة",
+    "الإساءة",
+    "نبتون",
+    "البيت السابع"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول إنها مزحة، وتعرف أنها ثاني مرة تنهيان فيها الحديث بهذه الطريقة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/silent-about-hurt-to-keep-friendship.json"
+  },
+  {
+   "id": "article-asks-about-your-news-not-how-you-are",
+   "slug": "asks-about-your-news-not-how-you-are",
+   "title": "الصاحب اللي بيسأل عنك ومش بيسأل عليك",
+   "category": "يوميات وهوية",
+   "excerpt": "قد يعرف الصديق أين تعمل وما الذي تغير في حياتك، من دون أن يعرف كيف تمر عليك هذه التغييرات. والفرق يظهر حين تجد وقتًا لتقول ما وراء الخبر، لا حين يكتمل سجل الأخبار.",
+   "keywords": [
+    "الصداقة",
+    "عطارد",
+    "البيت الثالث",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يعرف آخر الأخبار، ثم يرفع الكوب ولا يعرف أن جوابك لم ينته.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/asks-about-your-news-not-how-you-are.json"
+  },
+  {
+   "id": "article-quietly-leaving-a-friendship",
+   "slug": "quietly-leaving-a-friendship",
+   "title": "لما تختار تسيب صاحبك ومتقولش ليه",
+   "category": "يوميات وهوية",
+   "excerpt": "الابتعاد من غير شرح قد يحميك في علاقة لا يأمن فيها الكلام، وقد يترك صديقًا يترقب جوابًا لن يأتي. وليس عليك أن تختار بين مواجهة طويلة وبين صمت لا يحدد شيئًا.",
+   "keywords": [
+    "الصداقة",
+    "الابتعاد",
+    "بلوتو",
+    "البيت الحادي عشر"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تصير إجاباتك أقصر، ثم تتساءل هل يعرف أن آخر لقاء لم يعد موعدًا مؤجلًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-friendship/quietly-leaving-a-friendship.json"
   }
  ]
 }
