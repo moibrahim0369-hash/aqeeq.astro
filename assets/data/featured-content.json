@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T23:32:26+02:00",
+ "updatedAt": "2026-12-10T23:53:17+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -21784,9 +21784,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وسادة، وضوء رمادي، وجملة قصيرة بصوت لا يسمعه أحد غيرك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-sleepy-voice-first-words-morning.json"
+   "bodyUrl": "assets/data/articles-bold/bold-sleepy-voice-first-words-morning.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-hand-slipped-into-his-jacket-pocket",
@@ -21801,9 +21802,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "جيب ضيق، وأصابع متشابكة، ومشي بطيء في هواء الشتاء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hand-slipped-into-his-jacket-pocket.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hand-slipped-into-his-jacket-pocket.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-rare-grandmother-knitting-unfinished-scarf",
@@ -21903,9 +21905,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "قال: قصصت شعرك. ثم بعد لحظة: يليق بك. وجملتان كانتا كافيتين ليذوب تردد أيام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-new-haircut-noticed-by-him.json"
+   "bodyUrl": "assets/data/articles-bold/bold-new-haircut-noticed-by-him.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-spoon-taste-offered-from-pot",
@@ -21920,9 +21923,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بخار يتصاعد، وعينان تنتظران حكمك، وفم يفتح قبل أن تقرر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-spoon-taste-offered-from-pot.json"
+   "bodyUrl": "assets/data/articles-bold/bold-spoon-taste-offered-from-pot.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-his-chair-turns-toward-you-in-the-meeting",
@@ -21937,9 +21941,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "في غرفة مليئة بالناس يستدير كرسي واحد نحوك بزاوية صغيرة. ولا أحد غيرك يلاحظ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-chair-turns-toward-you-in-the-meeting.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-chair-turns-toward-you-in-the-meeting.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-he-blows-on-your-hot-tea-before-you-drink",
@@ -21954,9 +21959,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بخار يلتف حول وجه، ونفَس طويل هادئ، وكوب يُمدّ إليك بكلمة واحدة: الآن.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-he-blows-on-your-hot-tea-before-you-drink.json"
+   "bodyUrl": "assets/data/articles-bold/bold-he-blows-on-your-hot-tea-before-you-drink.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-closes-eyes-when-you-touch-his-face",
@@ -21971,9 +21977,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "خد خشن، ونفس طويل، وإنسان يترك دفاعاته عند راحة يدك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-closes-eyes-when-you-touch-his-face.json"
+   "bodyUrl": "assets/data/articles-bold/bold-closes-eyes-when-you-touch-his-face.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-rare-olive-harvest-family-day-ladders",
@@ -22073,9 +22080,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لم يقل إنه خائف عليك. قال ذلك بكف دافئة تدفعك برفق إلى الرصيف الآخر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hand-on-lower-back-crossing-street.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hand-on-lower-back-crossing-street.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-reads-aloud-to-you-in-bed",
@@ -22090,9 +22098,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الصوت الذي يهدئ لا يحتاج إلى حكاية جيدة، يكفيه أن يكون ثابتًا وقريبًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-reads-aloud-to-you-in-bed.json"
+   "bodyUrl": "assets/data/articles-bold/bold-reads-aloud-to-you-in-bed.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-his-eyes-follow-you-across-the-room",
@@ -22107,9 +22116,10 @@
    "coverImage": "assets/images/covers-new/bold-his-eyes-follow-you-across-the-room.jpg",
    "hook": "أعترف: كنت أعرف أنه ينظر قبل أن أتأكد. شيء في ظهري أخبرني.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-eyes-follow-you-across-the-room.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-eyes-follow-you-across-the-room.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-shared-straw-one-drink",
@@ -22124,9 +22134,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مشروب بارد في ظهيرة حارة، وقشتان تصير قشة واحدة. لم يقل أحد شيئًا، ولم يتغير شيء سوى المسافة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-shared-straw-one-drink.json"
+   "bodyUrl": "assets/data/articles-bold/bold-shared-straw-one-drink.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-his-cap-put-on-your-head",
@@ -22141,9 +22152,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "يحدث أن يعطيك أحدهم شيئًا من نفسه بلا سبب، فتدرك أنك أخذت أكثر من قبعة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-cap-put-on-your-head.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-cap-put-on-your-head.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-rare-tailor-measuring-tape-before-eid",
@@ -22260,9 +22272,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "تتوقف يدك عن التقطيع. لا تلتفت، ولا تريد أن تلتفت. الثانية التالية هي التي تقرر كل شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-breath-on-your-neck-from-behind.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-breath-on-your-neck-from-behind.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-balcony-two-cups-one-blanket",
@@ -22277,9 +22290,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مساحة ضيقة تجعل القرب أمرًا بديهيًا، ولا أحد يفكر في الهرب منها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-balcony-two-cups-one-blanket.json"
+   "bodyUrl": "assets/data/articles-bold/bold-balcony-two-cups-one-blanket.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-peach-slice-fed-by-his-hand",
@@ -22294,9 +22308,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "اترك العصير يسيل على أصابعك. بعض الحدود تذوب في ثانية، ولا تحتاج إلى كلام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-peach-slice-fed-by-his-hand.json"
+   "bodyUrl": "assets/data/articles-bold/bold-peach-slice-fed-by-his-hand.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-his-reading-glasses-on-his-nose",
@@ -22311,9 +22326,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وضع النظارة وعاد إلى الكتاب، وتحول في ثانية إلى شخص جديد يجلس في الغرفة نفسها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-reading-glasses-on-his-nose.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-reading-glasses-on-his-nose.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-hand-held-in-the-dark-cinema",
@@ -22328,9 +22344,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ظلام ناعم، وشاشة كبيرة، ويدان تتعارفان للمرة الأولى.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hand-held-in-the-dark-cinema.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hand-held-in-the-dark-cinema.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-rare-fruit-seller-weighs-extra-for-you",
@@ -22447,9 +22464,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثلاث ثوانٍ من البرد على خدك، ثم دفء لا تريد أن يمضي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cold-nose-against-your-cheek.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cold-nose-against-your-cheek.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-guess-your-perfume-eyes-closed",
@@ -22464,9 +22482,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لعبة بسيطة تجعل الأنف أقرب من أي وقت مضى.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-guess-your-perfume-eyes-closed.json"
+   "bodyUrl": "assets/data/articles-bold/bold-guess-your-perfume-eyes-closed.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-bold-arm-around-shoulder-night-walk",
@@ -22481,9 +22500,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "شارع شبه فارغ، وخطوات متناسقة، وذراع تحيط بما لم يطلب أحد منكما أن يُحاط.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-arm-around-shoulder-night-walk.json"
+   "bodyUrl": "assets/data/articles-bold/bold-arm-around-shoulder-night-walk.json",
+   "updatedAt": "2026-12-10T23:53:17+02:00"
   },
   {
    "id": "article-rare-old-photo-album-turning-pages-with-family",
