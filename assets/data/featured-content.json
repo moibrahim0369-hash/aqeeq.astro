@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-08T01:15:00+02:00",
+ "updatedAt": "2026-12-10T21:10:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -14930,7 +14930,7 @@
    "coverImage": "assets/images/covers-new/bold-sunburn-cream-back.jpg",
    "hook": "على الشاطئ أو على السطح، لحظة عملية تتحول إلى حنان بطيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sunburn-cream-back.json"
   },
@@ -14947,7 +14947,7 @@
    "coverImage": "assets/images/covers-new/bold-airport-reunion-embrace.jpg",
    "hook": "ثوانٍ قليلة عند بوابة الوصول تعادل أسابيع من الانتظار والصور الصغيرة على الشاشة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-airport-reunion-embrace.json"
   },
@@ -15066,7 +15066,7 @@
    "coverImage": "assets/images/covers-new/bold-jacket-on-shoulders.jpg",
    "hook": "تخرجان من المطعم والريح باردة، ويد تعرف ماذا تفعل قبل أن يسأل صاحبها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-jacket-on-shoulders.json"
   },
@@ -15083,7 +15083,7 @@
    "coverImage": "assets/images/covers-new/bold-name-written-on-steamed-mirror.jpg",
    "hook": "حروف تظهر على الزجاج المبخّر ثم تسيل ببطء، وأنت تقف خلفه تقرأ اسمك بخط لم يُكتب ليُقرأ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-name-written-on-steamed-mirror.json"
   },
@@ -15100,7 +15100,7 @@
    "coverImage": "assets/images/covers-new/bold-lipstick-on-glass.jpg",
    "hook": "أثر لون خفيف على حافة كوب يكفي ليقول إن أحدًا كان هنا قبل لحظات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-lipstick-on-glass.json"
   },
@@ -15117,7 +15117,7 @@
    "coverImage": "assets/images/covers-new/bold-head-on-shoulder-tired.jpg",
    "hook": "أصدق أشكال الثقة لا تحتاج إلى جملة. رأس يثقل على كتف، وكتف لا يتحرك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-head-on-shoulder-tired.json"
   },
@@ -15134,7 +15134,7 @@
    "coverImage": "assets/images/covers-new/bold-new-perfume-choice.jpg",
    "hook": "أنت لا تختار عطرًا، أنت تختار ما سيتذكره عنك أحد بعد أن تغادر الغرفة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-new-perfume-choice.json"
   },
@@ -15151,7 +15151,7 @@
    "coverImage": "assets/images/covers-new/bold-late-reply-tension.jpg",
    "hook": "أنت لا تنتظر الرد. تنتظر المعنى الذي سيحمله الرد عن قيمتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-late-reply-tension.json"
   },
@@ -15270,7 +15270,7 @@
    "coverImage": "assets/images/covers-new/bold-he-covers-you-with-a-blanket-after-you-fall-asleep-on-the-sofa.jpg",
    "hook": "خطوات حافية، وقماش دافئ، وأصابع تسوّي طرف الغطاء عند كتفك دون أن توقظك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-covers-you-with-a-blanket-after-you-fall-asleep-on-the-sofa.json"
   },
@@ -15287,7 +15287,7 @@
    "coverImage": "assets/images/covers-new/bold-mirror-eyes-behind.jpg",
    "hook": "تلتقي النظرات في الزجاج قبل أن تلتفت، وهناك تُقال أشياء لا تُقال وجهًا لوجه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-mirror-eyes-behind.json"
   },
@@ -15304,7 +15304,7 @@
    "coverImage": "assets/images/covers-new/bold-sleeve-rolled-up.jpg",
    "hook": "حركة بسيطة قبل أي عمل، لكنها تسرق عينيك دون أن تفهم لماذا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-sleeve-rolled-up.json"
   },
@@ -15321,7 +15321,7 @@
    "coverImage": "assets/images/covers-new/bold-phone-glow-night.jpg",
    "hook": "أطفئ الأنوار وانتبه: ضوء أزرق خافت يجعل الوجه المألوف جديدًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-phone-glow-night.json"
   },
@@ -15338,7 +15338,7 @@
    "coverImage": "assets/images/covers-new/bold-shaving-foam-on-your-nose-from-his-face.jpg",
    "hook": "ثلاث ثوانٍ فقط: رغوة باردة، وضحكة، وإبهام يتأخر عند خدك قليلًا أكثر مما ينبغي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-shaving-foam-on-your-nose-from-his-face.json"
   },
@@ -15457,7 +15457,7 @@
    "coverImage": "assets/images/covers-new/bold-he-calls-your-name-across-the-station-crowd.jpg",
    "hook": "صوت واحد بين مئات الأصوات، وتعرفه كما تعرف نبضك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-calls-your-name-across-the-station-crowd.json"
   },
@@ -15474,7 +15474,7 @@
    "coverImage": "assets/images/covers-new/bold-shoulder-massage-tired.jpg",
    "hook": "كفان تعرفان أين التعب دون سؤال، وصمت يقول كل ما لا يقال في ساعة الحديث.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-shoulder-massage-tired.json"
   },
@@ -15491,7 +15491,7 @@
    "coverImage": "assets/images/covers-new/bold-he-shuts-the-window-because-you-shivered.jpg",
    "hook": "حركة سريعة، وستارة تهتز، وسؤال لم يُطرح.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-he-shuts-the-window-because-you-shivered.json"
   },
@@ -15508,7 +15508,7 @@
    "coverImage": "assets/images/covers-new/bold-collar-straightened.jpg",
    "hook": "لمسة عند الباب لا يسجلها أحد، ويحملها معه إلى يومه كله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-collar-straightened.json"
   },
@@ -15525,7 +15525,7 @@
    "coverImage": "assets/images/covers-new/bold-stargazing-lying-side.jpg",
    "hook": "سماء واسعة، وصمت طويل، وبينكما شبر واحد من الهواء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-stargazing-lying-side.json"
   },
@@ -15542,7 +15542,7 @@
    "coverImage": "assets/images/covers-new/bold-fingers-intertwined-walking.jpg",
    "hook": "لا فرق عند الغرباء بين يد تمسك ويد تتشابك. لكنك تعرف الفرق من أول خطوة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-fingers-intertwined-walking.json"
   },
@@ -15661,7 +15661,7 @@
    "coverImage": "assets/images/covers-new/bold-scarf-wrapped-neck.jpg",
    "hook": "اليد التي تلف الوشاح حول عنقك ببطء من لا يريد أن ينتهي تقول أكثر مما يقوله الوشاح نفسه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-scarf-wrapped-neck.json"
   },
