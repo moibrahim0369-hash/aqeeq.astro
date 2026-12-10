@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-11T00:40:00+02:00",
+  "updatedAt": "2026-12-11T00:45:00+02:00",
   "articles": [
     {
       "id": "article-sun-myth",
@@ -17017,13 +17017,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يدفن قدميك في رمل الشاطئ الدافئ ويضحك على فزعك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "زنابق بيضاء خلف شبكة سلك عند غروب برتقالي.",
+      "coverImage": "assets/images/articles/2026-12-11/lilies-behind-fence.jpg",
       "hook": "رمل ثقيل ودافئ، ويداه تغطيان كاحليك، وعيناه ترفعان إليك سؤالًا لم يُطرح.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-feet-buried-in-warm-sand-beach.json"
+      "bodyUrl": "assets/data/articles-bold/bold-feet-buried-in-warm-sand-beach.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-held-door-brush-past",
@@ -17154,13 +17155,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تمطر فجأة ولا مظلة معكما فتضحكان وتجريان حتى يلتصق القماش بجلدكما",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "ظلّ امرأة ترفع ذراعيها أمام قمر برتقالي كبير.",
+      "coverImage": "assets/images/articles/2026-12-11/silhouette-orange-moon.jpg",
       "hook": "نخطط ليومنا بعناية، وأحيانًا يأتي أجمل ما فيه حين تنهار الخطة كلها تحت سماء مفتوحة.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-rain-without-umbrella-clothes-cling.json"
+      "bodyUrl": "assets/data/articles-bold/bold-rain-without-umbrella-clothes-cling.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-buttons-your-coat",
@@ -17549,13 +17551,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال عيناه في مرآة السيارة الجانبية وأنتِ في المقعد الخلفي",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وجه مقرّب مع خطوط هندسية رقيقة مرسومة فوق العين.",
+      "coverImage": "assets/images/articles/2026-12-11/face-with-graphic-overlay.jpg",
       "hook": "تظن أنه ينظر إلى الطريق، ثم تلتقي بعينيه في الزجاج الصغير فتتوقف الثانية في مكانها.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-side-mirror-glance-car.json"
+      "bodyUrl": "assets/data/articles-bold/bold-side-mirror-glance-car.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-plays-your-song-for-you",
@@ -17584,13 +17587,14 @@
       "keywords": [
         "الشخصية والسمات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يدفع الحساب أثناء ذهابك إلى الحمّام ولا يذكر ذلك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شخص برأس كبش يجلس على عرش بلوري وردي وفي يده صولجان.",
+      "coverImage": "assets/images/articles/2026-12-11/ram-headed-emperor.jpg",
       "hook": "بعض الكرم يمرّ خلف ظهرك، ولا تعرف به إلا حين تعود فتجد الطاولة نظيفة.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-pays-bill-quietly.json"
+      "bodyUrl": "assets/data/articles-bold/bold-pays-bill-quietly.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-rare-barefoot-on-grass",
@@ -18250,13 +18254,14 @@
       "keywords": [
         "الذات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تفتحين علبة الغداء فتجدين ورقة صغيرة بخطه",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "برعم بلوري وردي متوهج على ساق طويلة في ضوء أحمر.",
+      "coverImage": "assets/images/articles/2026-12-11/pink-crystal-bud.jpg",
       "hook": "تحت الغطاء مباشرة، قبل الأرز، ورقة مطوية بخط يعرفه قلبك.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-note-in-lunchbox.json"
+      "bodyUrl": "assets/data/articles-bold/bold-note-in-lunchbox.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-his-sister-approves",
@@ -18267,13 +18272,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال أخته تنظر إليك طويلًا ثم تبتسم ابتسامة الموافقة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وردة وردية ناعمة مفتوحة بأوراق باهتة.",
+      "coverImage": "assets/images/articles/2026-12-11/soft-pink-rose.jpg",
       "hook": "غداء عائلي، وعيون تفحص بلطف، ورجل يتظاهر بالهدوء وهو يراقب كل شيء.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-his-sister-approves.json"
+      "bodyUrl": "assets/data/articles-bold/bold-his-sister-approves.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-rare-stars-over-city-few",
@@ -18420,13 +18426,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يحاول أن يضفر شعرك بيدين غير ماهرتين وأنتما تضحكان",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "زهرة بنفسجية منقّطة على خلفية بيضاء.",
+      "coverImage": "assets/images/articles/2026-12-11/dotted-violet-flower.jpg",
       "hook": "خصلة تسقط، وأخرى تنفلت، والضفيرة الثالثة تنهار على نصفها. ويد كبيرة لا تتعب من المحاولة.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-braids-your-hair.json"
+      "bodyUrl": "assets/data/articles-bold/bold-braids-your-hair.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-zip-back-of-dress",
@@ -18966,13 +18973,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يرسل لك قائمة أغانٍ جمعها لك وحدك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "رسم بقلم أحمر لشخص يعزف على جيتار على ورق أبيض.",
+      "coverImage": "assets/images/articles/2026-12-11/guitar-drawing-red.jpg",
       "hook": "تصلك رسالة بعد منتصف الليل: رابط وجملة واحدة. ثم أربعون دقيقة لا يقول فيها أحد شيئًا بصوته، ويقول كل شيء بالموسيقى.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-playlist-made-for-you.json"
+      "bodyUrl": "assets/data/articles-bold/bold-playlist-made-for-you.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-fries-stolen-from-your-plate",
@@ -19582,13 +19590,14 @@
       "keywords": [
         "الحنين"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يرسل لك أول رسالة يقول فيها إنه اشتاق",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "قلب وردي مرسوم بخط رفيع على خلفية رمادية فاتحة.",
+      "coverImage": "assets/images/articles/2026-12-11/pink-heart-outline.jpg",
       "hook": "اقرأ الرسالة كما هي. ثلاث كلمات، ولا شيء آخر. هذا يكفي ليومك.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-first-miss-you-text.json"
+      "bodyUrl": "assets/data/articles-bold/bold-first-miss-you-text.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-dancing-alone-while-he-watches",
@@ -19616,13 +19625,14 @@
       "keywords": [
         "الشخصية والسمات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تكتشفين أنه يدخر منذ شهور لرحلة تحلمين بها",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "سماء صفراء وعين مفتوحة فوق هرم وشخص مقلوب الظهر.",
+      "coverImage": "assets/images/articles/2026-12-11/pyramid-eye-yellow-sky.jpg",
       "hook": "مظروف في درج، وأرقام صغيرة بخطه، وجملة قالها بخجل: كنت أريد مفاجأتك.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-saved-money-quietly-for-your-trip.json"
+      "bodyUrl": "assets/data/articles-bold/bold-saved-money-quietly-for-your-trip.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-rare-corn-vendor-roasting-smell",
@@ -19718,13 +19728,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يطلب لك قهوتك كما تحبينها دون أن تقولي كلمة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "زهرة لوتس متوهجة تحت سماء ليلية بعين صغيرة.",
+      "coverImage": "assets/images/articles/2026-12-11/lotus-eye-night.jpg",
       "hook": "ملعقة سكر واحدة وقليل من الحليب، وتفصيلة لم تذكرها له أبدًا.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-he-knows-your-coffee-order.json"
+      "bodyUrl": "assets/data/articles-bold/bold-he-knows-your-coffee-order.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-breath-clouds-cold-morning-walk",
@@ -19924,13 +19935,14 @@
       "keywords": [
         "الحنين"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تنامين في السيارة ويبقى جالساً بجانبك دون أن يوقظك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شخص مستلقٍ على سرير في ضوء شموع أحمر دافئ.",
+      "coverImage": "assets/images/articles/2026-12-11/candlelit-bed-red.jpg",
       "hook": "لماذا يبقى أحدهم جالسًا في الظلام نصف ساعة، كي لا يقطع نومك؟",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-asleep-in-car-he-waits.json"
+      "bodyUrl": "assets/data/articles-bold/bold-asleep-in-car-he-waits.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-feet-in-his-lap-on-the-sofa",
@@ -20215,13 +20227,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تظهر غمازته الصغيرة كلما أغاظك بمزحة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شفاه وردية مشوّهة قريبًا جدًا على خلفية بيضاء.",
+      "coverImage": "assets/images/articles/2026-12-11/pink-lips-braces.jpg",
       "hook": "ابتسامة جانبية، وحفرة صغيرة على الخد تنتظرها دون أن تعترف. وجملة تقول لك: أراك قريبًا بما يكفي لأغيظك.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-dimple-shows-when-he-teases.json"
+      "bodyUrl": "assets/data/articles-bold/bold-dimple-shows-when-he-teases.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-secret-sign-between-you-two",
@@ -22099,14 +22112,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يده تستقر على أسفل ظهرك وأنتما تعبران الشارع المزدحم",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "أيدٍ باهتة تتقارب في ضباب وردي.",
+      "coverImage": "assets/images/articles/2026-12-11/faded-pink-hands.jpg",
       "hook": "لم يقل إنه خائف عليك. قال ذلك بكف دافئة تدفعك برفق إلى الرصيف الآخر.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-hand-on-lower-back-crossing-street.json",
-      "updatedAt": "2026-12-10T23:53:17+02:00"
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-reads-aloud-to-you-in-bed",
@@ -22327,14 +22340,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يقطع لك شريحة خوخ ويقربها من فمك دون أن يقول شيئاً",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شكل صدفي أحمر بلون الشفق على خلفية كريمية.",
+      "coverImage": "assets/images/articles/2026-12-11/red-fan-shell.jpg",
       "hook": "اترك العصير يسيل على أصابعك. بعض الحدود تذوب في ثانية، ولا تحتاج إلى كلام.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-peach-slice-fed-by-his-hand.json",
-      "updatedAt": "2026-12-10T23:53:17+02:00"
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-his-reading-glasses-on-his-nose",
@@ -23022,13 +23035,14 @@
       "keywords": [
         "الحسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال الحسد الذي يأتي من أقرب مائدة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "سيوف ذهبية مغروزة في قاعدة وردية وخنفساء زرقاء لامعة.",
+      "coverImage": "assets/images/articles/2026-12-11/swords-and-blue-beetle.jpg",
       "hook": "هنأتك بحرارة ثم سألتك عن المبلغ. ومنذ ذلك اليوم لم يعد أي شيء بينكما كما كان.",
       "publishedAt": "2026-12-05",
       "readingTime": 5,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-envy-of-close-circle.json"
+      "bodyUrl": "assets/data/articles-bold/bold-envy-of-close-circle.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-being-the-envied",
@@ -23056,13 +23070,14 @@
       "keywords": [
         "الحسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال حين تغار من إنجاز صديقك وتخجل من نفسك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وردة وردية خلف شبكة سلك بميل وردي وبنفسجي.",
+      "coverImage": "assets/images/articles/2026-12-11/pink-fence-rose.jpg",
       "hook": "ابتسمت وأنت تقرأ الخبر، ثم أغلقت الهاتف وبقيت دقيقة في الظلام. ماذا كان ذلك الشعور؟",
       "publishedAt": "2026-12-05",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-envying-someone-you-love.json"
+      "bodyUrl": "assets/data/articles-bold/bold-envying-someone-you-love.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-money-and-worth-mirror",
@@ -23176,14 +23191,14 @@
       "keywords": [
         "الاستغلال"
       ],
-      "coverAlt": "صورة تعبيرية لمقال الجملة التي تعيد كتابة ما حدث: «أنت تتخيل»",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "برج حجري يتصدّع ببرق ذهبي في سماء بنفسجية.",
+      "coverImage": "assets/images/articles/2026-12-11/tower-lightning.jpg",
       "hook": "كنت متأكدًا مما سمعته قبل خمس دقائق. ثم بدأ الحديث، وبعد عشر دقائق كنت تعتذر.",
       "publishedAt": "2026-12-05",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-gaslight-small.json",
-      "updatedAt": "2026-12-11T00:13:35+02:00"
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-love-bombing-to-silence",
@@ -24011,13 +24026,14 @@
       "keywords": [
         "الطاقة اللي بتسحب منك"
       ],
-      "coverAlt": "صورة تعبيرية لمقال من يوافق على كل شيء ثم يختفي",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "سيوف معلقة فوق شخص جالس على سرير في سماء نجوم بنفسجية.",
+      "coverImage": "assets/images/articles/2026-12-11/nine-swords-figure.jpg",
       "hook": "وافق على كل شيء، ثم في يوم العشاء لم يرد على أحد، ولم يقل لماذا.",
       "publishedAt": "2026-12-05",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-drain-people-pleaser.json"
+      "bodyUrl": "assets/data/articles-bold/bold-drain-people-pleaser.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-attraction-scent",
@@ -24028,14 +24044,14 @@
       "keywords": [
         "الجذب الجسدي"
       ],
-      "coverAlt": "صورة تعبيرية لمقال الرائحة التي تعرفها قبل أن تراه",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "جسد بشري بدرجات برتقالية حرارية على خلفية زرقاء داكنة.",
+      "coverImage": "assets/images/articles/2026-12-11/thermal-figure-blue.jpg",
       "hook": "كنت أعرف أنه في الشقة قبل أن أسمع صوته، من رائحة خفيفة في المدخل.",
       "publishedAt": "2026-12-05",
       "readingTime": 4,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-attraction-scent.json",
-      "updatedAt": "2026-12-11T00:13:35+02:00"
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-attraction-voice",
@@ -24150,13 +24166,14 @@
       "keywords": [
         "النوم مع حد مش مناسب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال بقيت حتى الصباح لأجل سبب لا يخصه",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شبكة سلك بنفسجية في عتمة ونقطة ضوء صغيرة.",
+      "coverImage": "assets/images/articles/2026-12-11/violet-chainlink-light.jpg",
       "hook": "نظرت إلى الساعة، وكان بإمكاني أن أذهب. ثم قلت لنفسي: «خمس دقائق وأمشي». وبقيت ثلاث ساعات.",
       "publishedAt": "2026-12-05",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-stay-for-morning.json"
+      "bodyUrl": "assets/data/articles-bold/bold-wrong-bed-stay-for-morning.json",
+      "updatedAt": "2026-12-11T00:45:00+02:00"
     },
     {
       "id": "article-bold-wrong-bed-closeness-before-knowing",
