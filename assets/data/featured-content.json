@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T22:50:00+02:00",
+ "updatedAt": "2026-12-10T22:56:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -9487,7 +9487,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال ما يطلبه الجسد ولا يقوله اللسان",
-   "coverImage": "assets/images/daily/pinkangel.jpg",
+   "coverImage": "assets/images/daily/gardendoor-hd.jpg",
    "hook": "في القرب الحميم لغة كاملة من الإشارات، وأصعب ما فيها أن نسمّيها.",
    "publishedAt": "2026-11-30",
    "readingTime": 2,
@@ -9521,7 +9521,7 @@
     "ما لا يُقال"
    ],
    "coverAlt": "صورة تعبيرية لمقال ما لا يقوله أحد عن الاشتياق في الليل",
-   "coverImage": "assets/images/daily/moonswing.jpg",
+   "coverImage": "assets/images/daily/blurpeople-hd.jpg",
    "hook": "الليل لا يخلق الاشتياق. هو فقط يرفع الغطاء عن شيء كان يعمل تحت النهار كله.",
    "publishedAt": "2026-11-30",
    "readingTime": 2,
@@ -9691,7 +9691,7 @@
     "الجذب"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا نتعلق بما نخفيه؟",
-   "coverImage": "assets/images/daily/glowcat.jpg",
+   "coverImage": "assets/images/daily/blurkiss2-hd.jpg",
    "hook": "في الفلك، البيت الثاني عشر هو بيت ما يُخفى، وكل ما يعيش فيه يتعلق بالظل.",
    "publishedAt": "2026-11-30",
    "readingTime": 2,
@@ -9708,7 +9708,7 @@
     "علاقات كرمية"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا نشتهي من لا يختارنا؟",
-   "coverImage": "assets/images/daily/bubblefigures.jpg",
+   "coverImage": "assets/images/daily/dovehands-hd.jpg",
    "hook": "لو كان متاحًا لما أثار فيك كل هذه الحياة. وهنا بالضبط يبدأ السؤال الحقيقي.",
    "publishedAt": "2026-11-30",
    "readingTime": 2,
@@ -9725,7 +9725,7 @@
     "ما لا يُقال"
    ],
    "coverAlt": "صورة تعبيرية لمقال هل تعود الثقة بعد أن تنكسر؟",
-   "coverImage": "assets/images/daily/glow.jpg",
+   "coverImage": "assets/images/daily/lamp-hd.jpg",
    "hook": "تقول إنك سامحت، ثم تلاحظ أن يدك تمتد إلى الهاتف كلما تأخر الرد. السماح قيل بالفم، والثقة لم يصلها الخبر بعد.",
    "publishedAt": "2026-11-30",
    "readingTime": 2,
@@ -9776,7 +9776,7 @@
     "الانجذاب والقرب"
    ],
    "coverAlt": "صورة تعبيرية لمقال النظرة التي تسبق الانصراف",
-   "coverImage": "assets/images/daily/mandalalilac.jpg",
+   "coverImage": "assets/images/daily/bubblefigures-hd.jpg",
    "hook": "لماذا تبدو النظرة الأخيرة عند الباب أطول من كل ما قيل في السهرة؟",
    "publishedAt": "2026-11-30",
    "readingTime": 2,
@@ -9997,7 +9997,7 @@
     "الانجذاب والقرب"
    ],
    "coverAlt": "صورة تعبيرية لمقال الرغبة التي يعرفها اثنان ولا يقولانها",
-   "coverImage": "assets/images/daily/rainbowaura.jpg",
+   "coverImage": "assets/images/daily/door-hd.jpg",
    "hook": "يجلسان قريبين، ويتحدثان عن كل شيء إلا ما يملأ الغرفة.",
    "publishedAt": "2026-11-30",
    "readingTime": 2,
@@ -10252,7 +10252,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال الصباح الذي يلي أول ليلة قرب",
-   "coverImage": "assets/images/daily/prayer.jpg",
+   "coverImage": "assets/images/daily/ref-creamflow-hd.jpg",
    "hook": "الليلة نفسها قد تُنسى، لكن الصباح الذي بعدها يبقى. فيه تظهر العلاقة بلا إضاءة وبلا وعود.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10269,7 +10269,7 @@
     "علاقات سابقة"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا يهزّك صوت شخص قديم بعد سنوات",
-   "coverImage": "assets/images/daily/galaxywalk.jpg",
+   "coverImage": "assets/images/daily/glow-hd.jpg",
    "hook": "مرت سنوات وبنيت حياة أخرى. ثم يمر صوت يشبه صوته في ممر، فتتبدل ملامح يومك في ثانية.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10286,7 +10286,7 @@
     "البيت"
    ],
    "coverAlt": "صورة تعبيرية لمقال الحب الذي يظهر في المطبخ قبل غرفة النوم",
-   "coverImage": "assets/images/articles/release-20261124/synastry-as-lens.jpg",
+   "coverImage": "assets/images/daily/candlepurple-hd.jpg",
    "hook": "أصدق ما قيل لك هذا الأسبوع ربما لم يكن كلامًا. كان كوبًا غُسل دون أن يطلب أحد.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10303,7 +10303,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال الصمت الجميل بين شخصين في سيارة",
-   "coverImage": "assets/images/articles/release-20261124/late-message-reassurance.jpg",
+   "coverImage": "assets/images/daily/bonfire2-hd.jpg",
    "hook": "أصعب ما في بداية أي علاقة أن يمر الصمت وأنت بجوار من يهمك. وأجمل ما فيها بعد زمن أنك لم تعد تحاول.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10337,7 +10337,7 @@
     "أسرار طاقية"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا ينقبض صدرك حين تُذكر الأرقام الكبيرة",
-   "coverImage": "assets/images/content/photo-lead-gold.jpg",
+   "coverImage": "assets/images/daily/emberface-hd.jpg",
    "hook": "علاقتك بالمال تُقرأ في صدرك قبل أن تُقرأ في كشف حسابك. وأول ما يظهر فيها ثانية انقباض سريعة، تسبق أي حساب.",
    "publishedAt": "2026-12-01",
    "readingTime": 3,
@@ -10388,7 +10388,7 @@
     "التأمل"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا يزداد صخب رأسك حين تجلس لتصمت",
-   "coverImage": "assets/images/articles/release-20261124/astrology-wellness-retreats.jpg",
+   "coverImage": "assets/images/daily/meditator-hd.jpg",
    "hook": "أول مرة تجلس فيها لتصمت، قد تقوم بعد ثلاث دقائق وتقول: لا أصلح لهذا. والحقيقة أنك سمعت لأول مرة ما كان يدور في رأسك كل يوم.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -10405,7 +10405,7 @@
     "الدورة والرغبة"
    ],
    "coverAlt": "صورة تعبيرية لمقال كيف تتبدل الرغبة على مدار الشهر",
-   "coverImage": "assets/images/articles/release-20261124/the-one-who-leaves.jpg",
+   "coverImage": "assets/images/daily/cave-hd.jpg",
    "hook": "الرغبة ليست خطًا مستقيمًا يصعد ولا يهبط. هي موجة، ومن يعاملها كخط يقضي أشهرًا في لوم نفسه على أيام عادية تمامًا.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10422,7 +10422,7 @@
     "أسرار طاقية"
    ],
    "coverAlt": "صورة تعبيرية لمقال من يتركك متعبًا دون أن يفعل شيئًا",
-   "coverImage": "assets/images/articles/release-20261124/boundaries-not-walls.jpg",
+   "coverImage": "assets/images/daily/butterfly-hd.jpg",
    "hook": "مهذب، وضحك، وسأل عن أحوالك. ثم احتجت إلى نصف ساعة صمت لتعود إلى نفسك.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -10439,7 +10439,7 @@
     "المال والهوية"
    ],
    "coverAlt": "صورة تعبيرية لمقال ما الذي يقوله أول راتب لك عن علاقتك بالمال",
-   "coverImage": "assets/images/content/photo-gates-descent.jpg",
+   "coverImage": "assets/images/daily/beachlight-hd.jpg",
    "hook": "أول مبلغ كسبته بيدك ما زال يحكي عنك، حتى لو نسيت ما فعلته به.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10524,7 +10524,7 @@
     "الجذب المالي"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا ينجح الهادئ في جذب ما يفشل فيه المتحمس",
-   "coverImage": "assets/images/content/photo-saturn-age.jpg",
+   "coverImage": "assets/images/daily/backcream-hd.jpg",
    "hook": "كلما شددت قبضتك على الرغبة، انفلتت. وفي المقابل ترى من يأخذ قهوته بلا طقوس، وتأتيه الفرص كما يأتي الماء إلى منحدر.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10728,7 +10728,7 @@
     "الرغبة"
    ],
    "coverAlt": "صورة تعبيرية لمقال الاسم الذي تهمس به باسم آخر دون أن تقصد",
-   "coverImage": "assets/images/daily/pinkcloud.jpg",
+   "coverImage": "assets/images/daily/blurredlips-hd.jpg",
    "hook": "تخطئ في اسم، أو تحلم باسم، أو تكتب اسمًا في الهاتف ثم تمحوه. ولا شيء من هذا صدفة محضة.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10796,7 +10796,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال كيف تنام بجانب من تحب: لغة لا يعرفها أحد",
-   "coverImage": "assets/images/articles/release-20261124/fear-of-closeness.jpg",
+   "coverImage": "assets/images/daily/embrace-hd.jpg",
    "hook": "بعد أن ينطفئ الضوء لا يبقى للاثنين دور ولا قناع. وفي الطريقة التي يبحث بها كل منكما عن راحته تظهر لغة لم تتعلماها في أي كتاب.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10813,7 +10813,7 @@
     "أسرار طاقية"
    ],
    "coverAlt": "صورة تعبيرية لمقال العادات الصغيرة التي تُسرّب المال دون أن تلاحظ",
-   "coverImage": "assets/images/content/photo-sun-frame.jpg",
+   "coverImage": "assets/images/daily/candle2-hd.jpg",
    "hook": "افتح كشف الحساب الآن، وانظر إلى الأسطر الصغيرة قبل الكبيرة.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10864,7 +10864,7 @@
     "الدورة والرغبة"
    ],
    "coverAlt": "صورة تعبيرية لمقال كيف يبدو الحب في الأيام الثقيلة من الدورة",
-   "coverImage": "assets/images/daily/pinkcloudfig.jpg",
+   "coverImage": "assets/images/daily/creamsilk-hd.jpg",
    "hook": "لا تُختبر العلاقة في الأيام الخفيفة، تُختبر في اليوم الذي تتمنى فيه أن تختفي.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -10915,7 +10915,7 @@
     "التخاطر"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا نتوقع أن يخمّن من نحب ما نريد",
-   "coverImage": "assets/images/articles/release-20261124/love-languages-mismatch.jpg",
+   "coverImage": "assets/images/daily/blurkiss-hd.jpg",
    "hook": "أنت تجري امتحانًا لا يعرف الآخر أنه فيه. ولا موعد له ولا أسئلة معلنة، ونتيجته تُحسم قبل أن يفتح فمه.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11051,7 +11051,7 @@
     "الدورة والشهوة"
    ],
    "coverAlt": "صورة تعبيرية لمقال الأسابيع التي تختفي فيها الرغبة ولا تعرفين السبب",
-   "coverImage": "assets/images/articles/release-20261124/why-stability-scares-you.jpg",
+   "coverImage": "assets/images/daily/blinds-hd.jpg",
    "hook": "لا شيء تغيّر في البيت ولا في قلبك، لكن الرغبة غابت كأنها سافرت دون أن تخبرك.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11085,7 +11085,7 @@
     "أسرار طاقية"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا تعود من بعض اللقاءات منهكًا كأنك حملت شيئًا",
-   "coverImage": "assets/images/daily/gardendoor.jpg",
+   "coverImage": "assets/images/daily/dovewoman-hd.jpg",
    "hook": "في السيارة وحدك يطبق الصمت أثقل مما كان الضجيج قبل ساعة. العشاء مرّ على ما يرام، وقوتك نفدت.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -11119,7 +11119,7 @@
     "التخاطر"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين تحلم بشخص فيتصل بك في الصباح",
-   "coverImage": "assets/images/articles/release-20261124/astrology-resonance-meaning.jpg",
+   "coverImage": "assets/images/daily/bluebody-hd.jpg",
    "hook": "ثلاث مرات رأيته في الحلم، وفي كل مرة رنّ الهاتف قبل أن تشرب قهوتك.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -11272,7 +11272,7 @@
     "أسرار طاقية"
    ],
    "coverAlt": "صورة تعبيرية لمقال الهدية التي لا تستطيع أن ترميها وأنت تعرف من أعطاك إياها",
-   "coverImage": "assets/images/articles/release-20261124/body-knows-decisions.jpg",
+   "coverImage": "assets/images/daily/mosstexture-hd.jpg",
    "hook": "في الدرج سوار أو كتاب أو وشاح، لا تلبسه ولا تتخلص منه. يدك تمر عليه كل مرة وتتجاوزه.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -11476,7 +11476,7 @@
     "عادات صغيرة"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا تعدّ الدرجات وأنت تصعد دون أن تقرر ذلك",
-   "coverImage": "assets/images/daily/pinkcloudfig.jpg",
+   "coverImage": "assets/images/daily/pearlshell-hd.jpg",
    "hook": "واحد، اثنان، ثلاثة، وفي رأسك صوت هادئ لا يتوقف حتى النهاية.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11493,7 +11493,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين يعرف جسدك أنه لا يريد قبل أن تعرف أنت",
-   "coverImage": "assets/images/articles/release-20261124/healing-not-linear.jpg",
+   "coverImage": "assets/images/daily/ref-motionskin-hd.jpg",
    "hook": "وافقت بالكلام وابتسمت، لكن كتفيك قالا شيئًا آخر. كل شيء كان منطقيًا إلا هذا الارتباك الصغير.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11510,7 +11510,7 @@
     "الدورة والشهوة"
    ],
    "coverAlt": "صورة تعبيرية لمقال الراحة التي تأتي في أول يوم من الدورة ولا يتحدث عنها أحد",
-   "coverImage": "assets/images/articles/release-20261124/conscious-loyalty.jpg",
+   "coverImage": "assets/images/daily/pinkangel-hd.jpg",
    "hook": "قبل ساعات كان كل شيء ثقيلًا، والآن تتنفس كأن غرفة فتحت نوافذها.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11544,7 +11544,7 @@
     "أسرار طاقية"
    ],
    "coverAlt": "صورة تعبيرية لمقال الصمت المريح بين شخصين: ماذا يعني أنكما لا تحتاجان إلى الكلام",
-   "coverImage": "assets/images/articles/release-20261124/meditation-for-restless.jpg",
+   "coverImage": "assets/images/daily/blackholehands-hd.jpg",
    "hook": "نصف ساعة بلا كلمة، ولم يشعر أحدكما أن عليه أن يقول شيئًا. الهواء بينكما صار أوسع.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -11663,7 +11663,7 @@
     "الجذب المالي"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا تجد صعوبة في طلب زيادة تستحقها",
-   "coverImage": "assets/images/content/photo-saturn-myths.jpg",
+   "coverImage": "assets/images/daily/goldrays-hd.jpg",
    "hook": "جهّزت الجمل أمام المرآة وحفظتها. وفي المكتب قلت: «لا شيء، كنت أريد أن أسأل عن الجدول».",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11680,7 +11680,7 @@
     "التخاطر"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين يعرف حيوانك الأليف أنك حزين قبل أن تقول",
-   "coverImage": "assets/images/articles/release-20261124/when-to-check-your-horoscope.jpg",
+   "coverImage": "assets/images/daily/mandalalilac-hd.jpg",
    "hook": "جلست على الأريكة بصمت، فجاء الكلب ووضع رأسه على ركبتك.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -11799,7 +11799,7 @@
     "الجذب المالي"
    ],
    "coverAlt": "صورة تعبيرية لمقال العمل الذي تؤديه كل يوم ولا يُدفع لك عنه",
-   "coverImage": "assets/images/content/photo-chakras.jpg",
+   "coverImage": "assets/images/daily/goldfold-hd.jpg",
    "hook": "...وحين تغيب يومًا واحدًا يختل كل شيء، ثم يسألونك ماذا تفعل طوال النهار.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11816,7 +11816,7 @@
     "أسرار طاقية"
    ],
    "coverAlt": "صورة تعبيرية لمقال الغرفة التي بقيت ثقيلة بعد الشجار",
-   "coverImage": "assets/images/articles/release-20261124/silence-need.jpg",
+   "coverImage": "assets/images/daily/bonfire-hd.jpg",
    "hook": "انتهى الكلام منذ ساعة، لكن الهواء في الغرفة ما زال يحمل شيئًا لا تراه.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -11833,7 +11833,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال الحب بعد أن يهدأ: كيف يبدو القرب حين يسكت الشغف الأول",
-   "coverImage": "assets/images/articles/release-20261124/age-gap-relationships.jpg",
+   "coverImage": "assets/images/daily/mistcouple-hd.jpg",
    "hook": "تمر سنة أو سنتان، وتنتبه أنك لم تعد تنتظر رسالته كما ينتظر المرء مطرًا. فتسأل نفسك بخوف هل انتهى. وقد يكون الجواب أبسط وأرحم مما تخشى.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11867,7 +11867,7 @@
     "الأسرة والمال"
    ],
    "coverAlt": "صورة تعبيرية لمقال الصمت حول المال في البيت: كيف يعيش الأطفال في غرفة لا يُذكر فيها رقم",
-   "coverImage": "assets/images/content/photo-matrix.jpg",
+   "coverImage": "assets/images/daily/snowhouse-hd.jpg",
    "hook": "في بيتك القديم كان الجميع يعرف كم يكلّف كل شيء، ولم يقل أحد الرقم.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11884,7 +11884,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال الرغبة بعد كلمة لا: كيف يعود الجسد إلى الثقة",
-   "coverImage": "assets/images/articles/release-20261124/same-type-attraction.jpg",
+   "coverImage": "assets/images/daily/amberdune-hd.jpg",
    "hook": "مرة واحدة تكفي ليصير كل اقتراب مسبوقًا بسؤال: هل سيردّني الآن؟",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11969,7 +11969,7 @@
     "التخاطر والحدس"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين تكتبان لبعضكما في اللحظة نفسها: تصادف أم شيء أعمق",
-   "coverImage": "assets/images/articles/release-20261124/synastry-karmic-soulmate.jpg",
+   "coverImage": "assets/images/daily/phones-hd.jpg",
    "hook": "تفتح المحادثة لتكتب فتجد رسالته وصلت قبل ثانية، ثم تضحكان وتشعران بشيء يشبه الأمان.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -11986,7 +11986,7 @@
     "علاقتك بالمال"
    ],
    "coverAlt": "صورة تعبيرية لمقال أول مرة قلت فيها لا لمال تحتاجه: ما الذي دفعك",
-   "coverImage": "assets/images/content/photo-clock.jpg",
+   "coverImage": "assets/images/daily/fairylake-hd.jpg",
    "hook": "رفضت عرضًا كان سيحمل عنك شهرًا كاملًا من الحسابات. وما زلت تتساءل: ما الذي دفعني؟",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -12020,7 +12020,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال الرغبة في بيت له روتين: كيف تبقى الشرارة بين الفاتورة والغسيل",
-   "coverImage": "assets/images/articles/release-20261124/love-boundaries-saying-no.jpg",
+   "coverImage": "assets/images/daily/burnrose-hd.jpg",
    "hook": "لم تتغير مشاعرك، لكن الكلام صار كله عن الأطفال والمصاريف، وصار القرب موعدًا آخر في القائمة.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -12105,7 +12105,7 @@
     "القرب الحميم"
    ],
    "coverAlt": "صورة تعبيرية لمقال لماذا تشعر بنفسك أكثر جاذبية حين تسافر وحدك",
-   "coverImage": "assets/images/articles/release-20261124/jealousy-signal.jpg",
+   "coverImage": "assets/images/daily/fullmoon-hd.jpg",
    "hook": "في مدينة لا يعرفك فيها أحد تمشي بشكل مختلف وتنظر بشكل مختلف، وتنتبه أن أحدًا نظر إليك.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -12122,7 +12122,7 @@
     "الأسرة والمال"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين يخفي أحد الزوجين مبلغًا صغيرًا عن الآخر ولا يعرف لماذا",
-   "coverImage": "assets/images/content/photo-mercury.jpg",
+   "coverImage": "assets/images/daily/mirrorfaces-hd.jpg",
    "hook": "ما الذي يُخفى حين لا يكون في الإخفاء ما يستحق الخفاء؟ مبلغ صغير، وجملة «لا شيء مهم» تقال بسرعة أكبر مما ينبغي.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -12156,7 +12156,7 @@
     "التأمل"
    ],
    "coverAlt": "صورة تعبيرية لمقال حين يعيدك نفَس عميق إلى ذكرى لم تتوقعها",
-   "coverImage": "assets/images/content/photo-pluto.jpg",
+   "coverImage": "assets/images/daily/burgundymist-hd.jpg",
    "hook": "أخذت شهيقًا طويلًا في الجلسة، فجاءتك رائحة خبز في بيت قديم وصوت أمك في المطبخ. ولا تعرف لماذا اختارت هذه الذكرى هذا اليوم بالذات.",
    "publishedAt": "2026-12-01",
    "readingTime": 2,
@@ -25424,7 +25424,7 @@
     "الشاكرا السابعة"
    ],
    "coverAlt": "قوس ذهبي يصعد من نقطة مضيئة على اليسار إلى نقطة صغيرة في القمة ثم يهبط إلى نقطة مضيئة على اليمين، فوق خط أفقي مستقيم، على خلفية داكنة.",
-   "coverImage": "assets/images/articles/library-art/rare-always-first-to-apologize.jpg",
+   "coverImage": "assets/images/daily/doorblue-hd.jpg",
    "hook": "سبع نقاط على عمود الجسد، لكل واحدة موضع ولون وصوت في التقليد الهندي. السؤال ليس هل تراها، بل ماذا تفعل بها.",
    "publishedAt": "2026-12-08",
    "readingTime": 5,
@@ -25444,7 +25444,7 @@
     "التأمل"
    ],
    "coverAlt": "إطار ذهبي مستطيل بزوايا مدوّرة وإطار داخلي، وفي وسطه نقطة مضيئة، وعلى يمينه نقطة مضيئة تنبعث منها ثلاثة أقواس متتابعة.",
-   "coverImage": "assets/images/articles/library-art/rare-bathroom-party-escape.jpg",
+   "coverImage": "assets/images/daily/hands-hd.jpg",
    "hook": "في التقليد تقف في أسفل العمود، وتُرتبط بالأرض والأمان والبقاء. وأكثر ما يقال عنها اليوم ليس من التقليد، بل من حاجة الناس إلى الأمان.",
    "publishedAt": "2026-12-08",
    "readingTime": 4,
@@ -25464,7 +25464,7 @@
     "الذنب"
    ],
    "coverAlt": "هلال ذهبي مفتوح إلى اليمين، عند طرفه الأعلى علامة زائد صغيرة، وإلى يمينه مجموعة نقاط ذهبية متفرقة.",
-   "coverImage": "assets/images/articles/library-art/rare-dream-slipping-away.jpg",
+   "coverImage": "assets/images/daily/ref-water-hd.jpg",
    "hook": "في التقليد موضعها أسفل البطن، ولونها البرتقالي، وما تُنسب إليه: الرغبة والمتعة والحدود بيني وبينك. وأكثر ما يعطّلها ليس انسداد، بل ذنب قديم.",
    "publishedAt": "2026-12-08",
    "readingTime": 5,
@@ -25484,7 +25484,7 @@
     "الثقة"
    ],
    "coverAlt": "مستطيل ذهبي يقسمه خط رأسي إلى لوحين، في أسفل كل لوح نقطة مضيئة على ساق قصيرة، وفوق المستطيل شرطة أفقية، وعلى يمينه ثلاثة دوائر صغيرة وسطها ممتلئ.",
-   "coverImage": "assets/images/articles/library-art/rare-elevator-silence.jpg",
+   "coverImage": "assets/images/daily/purplecandle-hd.jpg",
    "hook": "مركز يُوصف بأنه بيت الإرادة والكرامة. وكثير مما نسميه إرادة قوية ليس إلا شدًّا مستمرًا في المعدة، لا يعرف أن يستريح.",
    "publishedAt": "2026-12-08",
    "readingTime": 5,
@@ -25504,7 +25504,7 @@
     "الحدود"
    ],
    "coverAlt": "خط ذهبي منحنٍ يهبط كأنه جانب وجه، وعلى يساره دائرتان مفتوحتان تصل بينهما خطوط متقاطعة، وإلى أسفل اليمين أربع نقاط ذهبية صغيرة.",
-   "coverImage": "assets/images/articles/library-art/rare-hair-cut-breakup.jpg",
+   "coverImage": "assets/images/daily/meditatepastel-hd.jpg",
    "hook": "وسط الخريطة، ولونه الأخضر، وما يُنسب إليه: الحب والرحمة. والسؤال الذي يتكرر: كيف أعطي بلا أن أفقد نفسي؟",
    "publishedAt": "2026-12-08",
    "readingTime": 4,
@@ -25524,7 +25524,7 @@
     "القراءة"
    ],
    "coverAlt": "دائرة ذهبية صغيرة في وسط خلفية داكنة، تنبعث منها ثلاثة أقواس متتابعة إلى اليمين.",
-   "coverImage": "assets/images/articles/library-art/rare-talking-to-yourself.jpg",
+   "coverImage": "assets/images/daily/ref-felt-hd.jpg",
    "hook": "الهالة تُوصف في أكثر من تقليد. لكن ما يُقال لك اليوم عن لونك ليس وصفًا، بل ادعاء عنك.",
    "publishedAt": "2026-12-08",
    "readingTime": 4,
@@ -25544,7 +25544,7 @@
     "الجسد"
    ],
    "coverAlt": "إطار مستطيل ذهبي على خلفية داكنة، بداخله نقطة مضيئة، وإلى يساره خط متعرّج ينتهي بدائرة صغيرة.",
-   "coverImage": "assets/images/articles/library-art/rare-lost-in-own-house.jpg",
+   "coverImage": "assets/images/daily/walk-hd.jpg",
    "hook": "الأرض لا تسحب شيئًا منك. الانتباه إلى قدميك يفعل شيئًا آخر، وهو أقل من الوعد وأكثر منه في الوقت نفسه.",
    "publishedAt": "2026-12-08",
    "readingTime": 4,
@@ -25564,7 +25564,7 @@
     "الجسد"
    ],
    "coverAlt": "دائرتان ذهبيتان متجاورتان على خلفية داكنة، داخل كل واحدة قوس صغير مفتوح إلى أسفل، ويقطع كل دائرة خط مائل.",
-   "coverImage": "assets/images/articles/library-art/rare-yawning-contagion.jpg",
+   "coverImage": "assets/images/daily/lamp2-hd.jpg",
    "hook": "لا تحتاج إلى خريطة ولا إلى معلّم: أن تبطئ زفيرك هو أول ما يستطيع كل إنسان فعله.",
    "publishedAt": "2026-12-08",
    "readingTime": 4,
