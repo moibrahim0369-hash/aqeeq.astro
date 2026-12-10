@@ -1164,4 +1164,12 @@
 <!-- signs:end -->
 <!-- year2027-chinese:start -->
   <!-- year2027-chinese:end -->
+  <!-- all-pages:start -->
+  <url>
+    <loc>https://aqeeqastro.com/all-pages/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- all-pages:end -->
 </urlset>
