@@ -3526,3 +3526,17 @@ html body .aq-dsx select:focus-visible, html body .aq-ds select:focus-visible { 
 html[data-aq-article] #featured-content { display: none !important; }
 html[data-aq-article] body { background: rgb(255, 255, 255) !important; }
 html[data-aq-article] .fc-reader { position: fixed; inset: 0px; z-index: 9999; }
+
+/* ==== aq-rel / fc-next repair: the related + next cards were rendered without their stylesheet on article pages ==== */
+html[data-aq-article] .aq-rel{display:flex;flex-direction:column;gap:10px;margin:26px 20px 8px;width:calc(100% - 40px);box-sizing:border-box;align-items:stretch}
+html[data-aq-article] .aq-rel-h{font:700 1.3rem/1.3 'Amiri',serif!important;color:#4a1521!important;margin:0 0 4px!important;padding:0!important;border:0!important;text-align:start}
+html[data-aq-article] .aq-rel-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:rgba(255,250,236,.92);border:1px solid rgba(200,161,90,.6);box-shadow:0 5px 14px -8px rgba(94,34,52,.25),inset 0 1px 0 #fff;text-decoration:none!important;color:#5e2234;width:100%;box-sizing:border-box;margin:0}
+html[data-aq-article] .aq-rel-img{flex:0 0 74px;width:74px;height:74px;border-radius:14px;overflow:hidden;display:block;background:#f3ead9}
+html[data-aq-article] .aq-rel-img img{width:100%;height:100%;object-fit:cover;display:block}
+html[data-aq-article] .aq-rel-t{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;text-align:start;word-break:normal;overflow-wrap:break-word}
+html[data-aq-article] .aq-rel-t small{color:#9a6f2f;font-size:.72rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-aq-article] .aq-rel-t b{color:#4a1521;font:700 .98rem/1.5 'Amiri',serif;display:block}
+html[data-aq-article] .aq-rel-ic{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid rgba(200,161,90,.5);color:#5e2234}
+html[data-aq-article] .aq-rel-ic svg{width:18px;height:18px;max-width:18px;max-height:18px;flex:none}
+html[data-aq-article] .fc-next .fc-btn svg,html[data-aq-article] .fc-next .fc-ghost svg{width:18px;height:18px;max-width:18px;max-height:18px;flex:none}
+html[data-aq-article] .fc-next-t b{word-break:normal;overflow-wrap:break-word}
