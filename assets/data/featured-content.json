@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T23:15:00+02:00",
+ "updatedAt": "2026-12-10T23:32:26+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -21084,9 +21084,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مقعد يهتز، وحلم قصير، ودفء لا تذكر متى بدأ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-asleep-on-his-shoulder-ride.json"
+   "bodyUrl": "assets/data/articles-bold/bold-asleep-on-his-shoulder-ride.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-shoelace-tied-by-him-kneeling",
@@ -21101,9 +21102,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ركبة على الرصيف، وعقدة سريعة، وإحساس مفاجئ بأن أحدًا يلاحظ تفاصيلك قبل أن تنتبه أنت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-shoelace-tied-by-him-kneeling.json"
+   "bodyUrl": "assets/data/articles-bold/bold-shoelace-tied-by-him-kneeling.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-rare-bookshop-corner-forgotten-hour",
@@ -21203,9 +21205,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "قميص مفتوح عند الياقة، وإيقاع قريب، ودقائق لا ترغب في إنهائها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-ear-on-chest-heartbeat.json"
+   "bodyUrl": "assets/data/articles-bold/bold-ear-on-chest-heartbeat.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-hair-smell-quiet-inhale",
@@ -21220,9 +21223,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "نفس طويل قرب رأسك، وصمت قصير، وسر لم يعد سرًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hair-smell-quiet-inhale.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hair-smell-quiet-inhale.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-lotion-rubbed-on-your-hands",
@@ -21237,9 +21241,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أنبوب صغير على الطاولة، وراحتان مشققتان، وساعة لم يتكلم فيها أحد. وانتهت الليلة وفي صدرك دفء لم يخطر لك أن أنبوبًا يصنعه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-lotion-rubbed-on-your-hands.json"
+   "bodyUrl": "assets/data/articles-bold/bold-lotion-rubbed-on-your-hands.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-glasses-fog-coming-in-cold",
@@ -21254,9 +21259,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "عدستان بيضاوان، وعينان عاريتان، ووجه تعرفه من جديد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-glasses-fog-coming-in-cold.json"
+   "bodyUrl": "assets/data/articles-bold/bold-glasses-fog-coming-in-cold.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-smile-corner-caught-across-room",
@@ -21271,9 +21277,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "حفل مزدحم، ونظرة سرقتها، وابتسامة لم تكن موجهة إلى الشخص الذي يحادثه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-smile-corner-caught-across-room.json"
+   "bodyUrl": "assets/data/articles-bold/bold-smile-corner-caught-across-room.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-rare-eid-fireworks-rooftop-neighbors",
@@ -21373,9 +21380,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أصدق ما قيل على تلك المائدة لم يُقل بصوت. حدث تحت غطاء الطاولة، بين يدين لم تنظرا إلى بعضهما.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-fingers-interlaced-under-table.json"
+   "bodyUrl": "assets/data/articles-bold/bold-fingers-interlaced-under-table.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-back-of-hand-kiss-greeting",
@@ -21390,9 +21398,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بعض الحركات تعيش لأنها قليلة الاستعمال، وهذه واحدة منها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-back-of-hand-kiss-greeting.json"
+   "bodyUrl": "assets/data/articles-bold/bold-back-of-hand-kiss-greeting.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-pillow-fight-turns-quiet",
@@ -21407,9 +21416,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ريش يتطاير وضحك صاخب، ثم لحظة تنقلب فجأة من لعب إلى شيء آخر لا يحتاج إلى كلام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-pillow-fight-turns-quiet.json"
+   "bodyUrl": "assets/data/articles-bold/bold-pillow-fight-turns-quiet.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-shoulder-blade-warm-palm",
@@ -21424,9 +21434,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "الكتف يحفظ ما لا يقوله الفم. وكف واحدة تعرف أين تضغط تكشف ثقل يوم كامل في ثوانٍ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-shoulder-blade-warm-palm.json"
+   "bodyUrl": "assets/data/articles-bold/bold-shoulder-blade-warm-palm.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-blanket-shared-couch-cold-feet",
@@ -21441,9 +21452,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "قدماك باردتان كأنهما خرجتا من ثلاجة، والفيلم لم يبدأ بعد. تدسّهما تحت ساقيه دون استئذان، فينتفض، ثم لا يبعدهما.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-blanket-shared-couch-cold-feet.json"
+   "bodyUrl": "assets/data/articles-bold/bold-blanket-shared-couch-cold-feet.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-rare-henna-night-sister-bride",
@@ -21543,9 +21555,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رصيف مبلل، وإيقاعان يتحدان، وصمت يمشي معكما.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-steps-fall-in-sync-walking.json"
+   "bodyUrl": "assets/data/articles-bold/bold-steps-fall-in-sync-walking.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-thumb-brushes-lower-lip",
@@ -21560,9 +21573,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "مقهى صغير، وفتات سكر، وإصبع يتجاوز حدود النظافة بثانية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-thumb-brushes-lower-lip.json"
+   "bodyUrl": "assets/data/articles-bold/bold-thumb-brushes-lower-lip.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-palm-cradles-your-cheek",
@@ -21577,9 +21591,10 @@
    "coverImage": "assets/images/covers-new/bold-palm-cradles-your-cheek.jpg",
    "hook": "أصعب ما في التعب أن تخفيه جيدًا، حتى تأتي يد تراه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-palm-cradles-your-cheek.json"
+   "bodyUrl": "assets/data/articles-bold/bold-palm-cradles-your-cheek.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-cuff-buttons-fastened-for-him",
@@ -21594,9 +21609,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "معصم بين يديك، وقميص مكوي، ونظرة لم تعد على الزر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cuff-buttons-fastened-for-him.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cuff-buttons-fastened-for-him.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-carries-your-heavy-bag-without-asking",
@@ -21611,9 +21627,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لم تقل شيئًا عن الحقيبة، ولا عن كتفك. لكن أحدًا لاحظ كم مرة عدّلت الحزام في دقيقتين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-carries-your-heavy-bag-without-asking.json"
+   "bodyUrl": "assets/data/articles-bold/bold-carries-your-heavy-bag-without-asking.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-rare-swimming-lesson-fear-of-water-adult",
@@ -21713,9 +21730,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ريح خفيفة، وخصلة متمردة، ولمسة تحمل أكثر مما تبدو.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hair-tucked-behind-your-ear.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hair-tucked-behind-your-ear.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-slow-dance-in-kitchen-no-music",
@@ -21730,9 +21748,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "بلاط بارد، وقدر على النار، وإيقاع مصدره قلبان فقط.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-slow-dance-in-kitchen-no-music.json"
+   "bodyUrl": "assets/data/articles-bold/bold-slow-dance-in-kitchen-no-music.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-breakfast-tray-brought-to-bed",
@@ -21747,9 +21766,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "لا مناسبة اليوم. لا عيد ولا ذكرى ولا اعتذار. فقط صينية، وزهرة في كوب ماء، ووجه ينتظر عند الباب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-breakfast-tray-brought-to-bed.json"
+   "bodyUrl": "assets/data/articles-bold/bold-breakfast-tray-brought-to-bed.json",
+   "updatedAt": "2026-12-10T23:32:26+02:00"
   },
   {
    "id": "article-bold-sleepy-voice-first-words-morning",
