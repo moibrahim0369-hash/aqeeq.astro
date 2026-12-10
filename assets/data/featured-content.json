@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-10T23:12:03+02:00",
+ "updatedAt": "2026-12-10T23:15:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31136,6 +31136,606 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-series-work/when-you-discover-the-company-will-not-open-a-door-for-you.json"
+  },
+  {
+   "id": "article-when-someone-becomes-a-home-not-a-lover",
+   "slug": "when-someone-becomes-a-home-not-a-lover",
+   "title": "لما حد يبقى بيتًا مش حبيبًا",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يرتاح أحدهم لوجود شخص لا لشخصه مسألة تُقال بهدوء. والقمر في الرابع والسابع يسأل عن الفرق بين بيت يسكن فيه القلب وشخص يسكن في البيت.",
+   "keywords": [
+    "القمر في الرابع",
+    "القمر في السابع",
+    "البيت",
+    "القرب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الباب بعد يوم طويل، فترتاح لأن أحدًا في البيت، ولا تسأل نفسك إن كنت مشتاقًا له أم مشتاقًا إلى أن يكون أحد هنا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-someone-becomes-a-home-not-a-lover.json"
+  },
+  {
+   "id": "article-the-relationship-with-no-fights-and-nothing-else",
+   "slug": "the-relationship-with-no-fights-and-nothing-else",
+   "title": "العلاقة اللي مفيش فيها خلاف ومفيش فيها حاجة",
+   "category": "يوميات وهوية",
+   "excerpt": "سلام بلا خلاف قد يكون راحة، وقد يكون غيابًا يبدو مؤدبًا. وحين لا يحدث خلاف لسنوات، يصير السؤال: هل هذا سلام، أم أن أحدًا لم يعد يريد شيئًا؟",
+   "keywords": [
+    "زحل في السابع",
+    "الخلاف",
+    "السلام",
+    "العلاقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك الناس إنكم أهدأ زوجين يعرفونه، وأنت تبتسم، ثم تعود إلى البيت وتجلسان ساعتين بلا كلام وبلا ضيق.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/the-relationship-with-no-fights-and-nothing-else.json"
+  },
+  {
+   "id": "article-when-all-you-talk-about-is-kids-and-bills",
+   "slug": "when-all-you-talk-about-is-kids-and-bills",
+   "title": "لما الكلام يبقى كله عن الأولاد والفواتير",
+   "category": "يوميات وهوية",
+   "excerpt": "حين تصير الشراكة جدول أعمال، يبقى في البيت كل شيء إلا الشخصين. والبيت السادس والسابع يسألان متى صارت الإدارة بديلًا كاملًا عن العلاقة نفسها، ولو كان البيت يعمل بلا مشاكل ظاهرة.",
+   "keywords": [
+    "البيت السادس",
+    "البيت السابع",
+    "الشراكة",
+    "الكلام"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنتهي من مكالمة مع شريكك، وتدرك أنكما لم تقولا شيئًا لا يخص البيت في آخر أسبوعين.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-all-you-talk-about-is-kids-and-bills.json"
+  },
+  {
+   "id": "article-when-you-live-together-and-stay-strangers",
+   "slug": "when-you-live-together-and-stay-strangers",
+   "title": "لما تسكنوا سوا وتبقوا غرباء",
+   "category": "يوميات وهوية",
+   "excerpt": "الغربة لا تحتاج إلى مدينة أخرى، فقد تحدث في غرفة واحدة بين شخصين. والقمر في التاسع يضيء المسافة التي تبقى بينهما وهما يسكنان تحت سقف واحد.",
+   "keywords": [
+    "القمر في التاسع",
+    "الغربة",
+    "السكن",
+    "المسافة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تسكنان في بيت واحد، وتتعرفان على جيرانكما أكثر مما تعرفان عن يوم بعضكما.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-live-together-and-stay-strangers.json"
+  },
+  {
+   "id": "article-when-you-sit-silent-for-two-hours-and-it-is-not-heavy",
+   "slug": "when-you-sit-silent-for-two-hours-and-it-is-not-heavy",
+   "title": "لما تسكتوا في نفس الغرفة ساعتين ومفيش ضيق",
+   "category": "يوميات وهوية",
+   "excerpt": "صمت مريح بين شخصين ليس غيابًا ولا انسحابًا، بل شكل من أشكال الأمان الذي لا يُقال. وزحل في الثالث يسأل عن الكلام الذي لا يحتاج أن يُقال كل يوم.",
+   "keywords": [
+    "زحل في الثالث",
+    "الصمت",
+    "الأمان",
+    "الكلام"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقرأ كتابًا وهو يعمل على حاسوبه، وتمر ساعتان، ولا أحد يتكلم، ولا أحد يشعر أن عليه أن يتكلم.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-sit-silent-for-two-hours-and-it-is-not-heavy.json"
+  },
+  {
+   "id": "article-when-you-love-someone-and-do-not-want-them",
+   "slug": "when-you-love-someone-and-do-not-want-them",
+   "title": "لما تحس إنك بتحب شخصًا بتحبه بس مش عايزه",
+   "category": "يوميات وهوية",
+   "excerpt": "حب موجود ورغبة غائبة قد يجتمعان في شخص واحد، ولو كان ذلك محرجًا أن يُقال. والسؤال الذي يتعب أكثر من الحب نفسه: كيف يكون الاثنان صحيحين في شخص واحد؟",
+   "keywords": [
+    "الزهرة في العذراء",
+    "الحب",
+    "الرغبة",
+    "الاختيار"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول لنفسك إنك تحبه، ثم تلاحظ أنك لا تريد أن تسمع صوته اليوم، ولو كان الصوت نفسه الذي انتظرته سنة.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-love-someone-and-do-not-want-them.json"
+  },
+  {
+   "id": "article-the-first-time-you-think-about-leaving-and-say-nothing",
+   "slug": "the-first-time-you-think-about-leaving-and-say-nothing",
+   "title": "أول مرة تفكر في الانفصال ومتقولش",
+   "category": "يوميات وهوية",
+   "excerpt": "فكرة الانفصال تبدأ غالبًا في مكان عادي، بلا خلاف ولا حدث كبير. تأتي في السيارة، أو في انتظار طويل، ثم تُدفع بعيدًا بلا أن تُنسى.",
+   "keywords": [
+    "بلوتو في السابع",
+    "الانفصال",
+    "القرار",
+    "الخفاء"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكون في السيارة وحدك، وتقول لنفسك: لو مشيت، ماذا سيحدث؟ ثم تصل إلى البيت وتدخل كأن شيئًا لم يحدث.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/the-first-time-you-think-about-leaving-and-say-nothing.json"
+  },
+  {
+   "id": "article-when-your-partner-becomes-a-roommate",
+   "slug": "when-your-partner-becomes-a-roommate",
+   "title": "لما الشريك يبقى صاحب سكن",
+   "category": "يوميات وهوية",
+   "excerpt": "الشراكة في السكن شيء، والشراكة في الحياة شيء آخر، وقد يبدو الاثنان متشابهين لسنوات. بيت يعمل بلا خلاف ليس بالضرورة بيتًا فيه شخصان، ولو كان مرتبًا.",
+   "keywords": [
+    "البيت الرابع",
+    "السكن",
+    "الشراكة",
+    "البيت"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تتقاسمان الإيجار والفواتير والطعام، وتناديه باسمه، ثم تلاحظ أنك لم تلمسه منذ أسبوعين ولم يلاحظ أحد.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-your-partner-becomes-a-roommate.json"
+  },
+  {
+   "id": "article-when-you-feel-you-choose-to-stay-every-day",
+   "slug": "when-you-feel-you-choose-to-stay-every-day",
+   "title": "لما تحس إنك بتختار كل يوم تفضل",
+   "category": "يوميات وهوية",
+   "excerpt": "البقاء في علاقة قد يصير قرارًا يتكرر كل صباح، ولو لم يعرف أحد أنه قرار. وكل صباح يعيد السؤال نفسه: أريد أن أبقى، أم لا أعرف كيف أخرج؟",
+   "keywords": [
+    "زحل في السابع",
+    "البقاء",
+    "الاختيار",
+    "الواجب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تصحى كل صباح، وتنظر إلى السقف، وتقرر مرة أخرى أن تبقى، ثم تنهض وتذهب إلى عملك كأن شيئًا لم يحدث.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-feel-you-choose-to-stay-every-day.json"
+  },
+  {
+   "id": "article-when-love-becomes-a-habit-and-leaving-becomes-fear",
+   "slug": "when-love-becomes-a-habit-and-leaving-becomes-fear",
+   "title": "لما الحب يبقى عادة والفراق يبقى خوف",
+   "category": "يوميات وهوية",
+   "excerpt": "العادة تحمي من الفراغ، والخوف يحمي من الألم، وقد يبقى الاثنان علاقة كاملة لسنوات. مع الوقت تصير الرسائل قصيرة، ويصير الفراق خوفًا أكثر منه قرارًا.",
+   "keywords": [
+    "القمر في الثور",
+    "العادة",
+    "الخوف",
+    "الفراق"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح الهاتف فتجد رسالته، فترد بجملة قصيرة، ثم تضع الهاتف وتدرك أنك لم تفرح ولم تحزن.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-love-becomes-a-habit-and-leaving-becomes-fear.json"
+  },
+  {
+   "id": "article-when-you-sleep-angry-for-a-week",
+   "slug": "when-you-sleep-angry-for-a-week",
+   "title": "لما تناموا وانتوا متخاصمين بقالك أسبوع",
+   "category": "يوميات وهوية",
+   "excerpt": "خصام يمتد أسبوعًا يتحول من خلاف على شيء إلى نظام يسكن البيت. سبعة أيام بلا كلام تجعل الغرفة أثقل من الخلاف الذي بدأها، ولو نُسي سببه.",
+   "keywords": [
+    "المريخ في الرابع",
+    "الخصام",
+    "البيت",
+    "الغضب"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنام على طرف السرير، وتسمع نفسه، وتعرف أنه مستيقظ، ولا أحد يقول شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-sleep-angry-for-a-week.json"
+  },
+  {
+   "id": "article-when-you-live-with-someone-who-loves-an-idea-of-you",
+   "slug": "when-you-live-with-someone-who-loves-an-idea-of-you",
+   "title": "لما تحس إنك عايش مع شخص بيحب فكرة عنك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يحب أحدهم صورة عنك لا شخصك يجعلك تعيش في دور لا تختاره. ونبتون في السابع يسأل عن الحب الذي يرى ما يريد أن يراه، لا ما هو موجود.",
+   "keywords": [
+    "نبتون في السابع",
+    "الصورة",
+    "الحب",
+    "الحقيقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك إنك أقوى شخص يعرفه، وأنت تعرف أنك تنهار كل ليلة في الحمام، ولا تقول شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-live-with-someone-who-loves-an-idea-of-you.json"
+  },
+  {
+   "id": "article-when-they-say-you-changed-and-you-say-nothing",
+   "slug": "when-they-say-you-changed-and-you-say-nothing",
+   "title": "لما حد يقولك «انت اتغيرت» ومتقولش «انت السبب»",
+   "category": "يوميات وهوية",
+   "excerpt": "جملة «أنت تغيرت» تحمل حكمًا في ثوب ملاحظة، وتترك للآخر أن يقرر ما حدث. وهي تخرج هادئة، وتعمل في الغرفة بعد أن ينتهي الحديث، ولو لم يقلها أحد بصوت عالٍ.",
+   "keywords": [
+    "عطارد في السابع",
+    "التغير",
+    "الحوار",
+    "المواجهة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك إنك تغيرت، وأنك لم تعد الشخص الذي عرفه، وتسمع الجملة كأنها اتهام، ثم تسكت.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-they-say-you-changed-and-you-say-nothing.json"
+  },
+  {
+   "id": "article-when-you-judge-yourself-for-your-own-feelings",
+   "slug": "when-you-judge-yourself-for-your-own-feelings",
+   "title": "لما تحس إنك بتحاسب نفسك على مشاعرك",
+   "category": "يوميات وهوية",
+   "excerpt": "محاسبة النفس على المشاعر تجعل الإنسان يشعر بالذنب على شيء لم يختره. وزحل في الخامس يسأل عن الرقابة الداخلية التي تحوّل القلب إلى محكمة صغيرة لا تهدأ، ولا تعطي حكمًا نهائيًا.",
+   "keywords": [
+    "زحل في الخامس",
+    "المشاعر",
+    "الذنب",
+    "الرقابة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تغضب من شريكك، ثم تجلس وحدك تحاسب نفسك على الغضب، وتقول لنفسك: كان يجب أن أكون أفضل من هذا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-judge-yourself-for-your-own-feelings.json"
+  },
+  {
+   "id": "article-the-first-birthday-after-love-faded",
+   "slug": "the-first-birthday-after-love-faded",
+   "title": "أول عيد ميلاد بعد ما الحب خف",
+   "category": "يوميات وهوية",
+   "excerpt": "عيد ميلاد يأتي بعد أن خفّ الحب يضع الشخص أمام سؤال صغير ومحرج. والشمس في الخامس تسأل عن الاحتفال الذي نفعله لأن الوقت جاء، لا لأن القلب يريد.",
+   "keywords": [
+    "الشمس في الخامس",
+    "عيد الميلاد",
+    "الحب",
+    "الاحتفال"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تشتري الهدية في آخر لحظة، وتكتب على الكرت جملة قصيرة، ثم تجلس تفكر إن كانت الجملة كافية.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/the-first-birthday-after-love-faded.json"
+  },
+  {
+   "id": "article-when-you-are-together-and-not-together",
+   "slug": "when-you-are-together-and-not-together",
+   "title": "لما تكونوا مع بعض ومش مع بعض",
+   "category": "يوميات وهوية",
+   "excerpt": "الحضور الجسدي في مكان واحد لا يعني أن الشخصين معًا، ولو كانا على طاولة واحدة. والقمر في الجوزاء يسأل عن الحضور الموزع الذي صار عادة في البيوت.",
+   "keywords": [
+    "القمر في الجوزاء",
+    "الحضور",
+    "الهاتف",
+    "الانتباه"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكونان في مطعم واحد، وكل واحد ينظر إلى هاتفه، ثم ترفعان رأسيكما في الوقت نفسه ولا تجدان شيئًا تقولانه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-are-together-and-not-together.json"
+  },
+  {
+   "id": "article-when-you-know-the-relationship-will-end-and-you-do-not-end-it",
+   "slug": "when-you-know-the-relationship-will-end-and-you-do-not-end-it",
+   "title": "لما تعرف إن العلاقة هتخلص ومتكملش",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تعرف النهاية قبل أن تحدث ولا تفعل شيئًا يترك الشخص في انتظار لا يعرفه أحد. وبلوتو في الثامن يسأل عن النهاية المعروفة مسبقًا التي لا تُقال.",
+   "keywords": [
+    "بلوتو في الثامن",
+    "النهاية",
+    "الانتظار",
+    "المعرفة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكون معه في السيارة، وتنظر إلى الطريق، وتعرف أن هذا لن يستمر، ثم تسأله إن كان يريد أن يأكل شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-know-the-relationship-will-end-and-you-do-not-end-it.json"
+  },
+  {
+   "id": "article-when-you-get-used-to-loneliness-inside-the-relationship",
+   "slug": "when-you-get-used-to-loneliness-inside-the-relationship",
+   "title": "لما تعتاد على الوحدة جوه العلاقة",
+   "category": "يوميات وهوية",
+   "excerpt": "وحدة بين شخصين قد تصير أريح من الوحدة وحدها، لأنها لا تُلاحَظ. والبيت الثاني عشر والسابع يسألان عن الوحدة التي تسكن في وسط العلاقة ولا يراها أحد.",
+   "keywords": [
+    "البيت الثاني عشر",
+    "البيت السابع",
+    "الوحدة",
+    "العلاقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكونان في البيت، وتغلق باب الغرفة، وتجلس وحدك، وتشعر براحة غريبة لأن أحدًا لن يسألك شيئًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-get-used-to-loneliness-inside-the-relationship.json"
+  },
+  {
+   "id": "article-when-you-feel-you-became-a-copy-of-your-partner",
+   "slug": "when-you-feel-you-became-a-copy-of-your-partner",
+   "title": "لما تحس إنك بقيت نسخة من الشريك",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يذوب أحدهم في شريكه يبدو حبًا من الخارج، ويصير فقدًا من الداخل. تسمع نفسك تقول رأيًا ليس رأيك، ثم تبحث عن رأيك فلا تجده.",
+   "keywords": [
+    "الشمس في السابع",
+    "الذات",
+    "التأثر",
+    "الشريك"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تسمع نفسك تقول رأيه في موضوع لم تقرأ عنه، وتتوقف، وتدرك أنك لم تعد تعرف رأيك أنت.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-feel-you-became-a-copy-of-your-partner.json"
+  },
+  {
+   "id": "article-when-you-love-someone-and-fear-saying-they-are-not-enough",
+   "slug": "when-you-love-someone-and-fear-saying-they-are-not-enough",
+   "title": "لما تحب شخصًا وتخاف تقول إنه مش كافي",
+   "category": "يوميات وهوية",
+   "excerpt": "أن تحب شخصًا وتعرف أن ما يعطيه لا يكفي ليس خيانة، بل حقيقة صعبة. والزهرة في الثاني عشر تسأل عن الحب الذي يخفي حقيقته حتى عن صاحبه.",
+   "keywords": [
+    "الزهرة في الثاني عشر",
+    "الحب",
+    "الكفاية",
+    "الصدق"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تجلس معه، وتشعر بالامتنان لأنه موجود، ثم تشعر بشيء آخر لا تريد أن تسميه: أنه ليس كافيًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-love-someone-and-fear-saying-they-are-not-enough.json"
+  },
+  {
+   "id": "article-when-you-are-the-one-who-always-tries",
+   "slug": "when-you-are-the-one-who-always-tries",
+   "title": "لما تكون انت اللي بيحاول دايمًا",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يكون أحد الطرفين هو من يبدأ دائمًا يجعل العلاقة تسير بجهد واحد. أنت من يرسل أولًا، ويقترح، وينتظر، ولو أن أحدًا لا يلاحظ الفرق.",
+   "keywords": [
+    "المريخ في السابع",
+    "المحاولة",
+    "التوازن",
+    "الجهد"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "ترسل الرسالة الأولى، وتقترح المكان، وتصل قبل الوقت، ثم تجلس وحدك عشر دقائق تنتظر.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-are-the-one-who-always-tries.json"
+  },
+  {
+   "id": "article-when-your-love-for-someone-becomes-the-love-of-a-sibling",
+   "slug": "when-your-love-for-someone-becomes-the-love-of-a-sibling",
+   "title": "لما تحس إن حبك لشخص بقى حب أخ",
+   "category": "يوميات وهوية",
+   "excerpt": "حب يتحول إلى شيء قريب من محبة الأخ ليس نهاية ولا خيانة، بل شكل جديد يحتاج إلى اسم. والقمر في الثالث يسأل عن القرب العائلي الذي يحل مكان شيء آخر.",
+   "keywords": [
+    "القمر في الثالث",
+    "الحب",
+    "الأخوة",
+    "التحول"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنظر إليه، وتشعر بمحبة كبيرة، ثم تدرك أنها ليست المحبة التي كانت، ولا تعرف كيف تصفها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-your-love-for-someone-becomes-the-love-of-a-sibling.json"
+  },
+  {
+   "id": "article-when-the-call-ends-and-you-both-go-silent",
+   "slug": "when-the-call-ends-and-you-both-go-silent",
+   "title": "لما الكلام يخلص في التليفون وتبقوا ساكتين",
+   "category": "يوميات وهوية",
+   "excerpt": "نهاية مكالمة تصير اختبارًا صغيرًا لما بقي بين شخصين، ولو لم يقل أحد شيئًا. ثانيتان من الصمت قبل الإغلاق تقولان أكثر من المكالمة كلها، ولو لم يكن فيها شيء.",
+   "keywords": [
+    "عطارد في السابع",
+    "المكالمة",
+    "الصمت",
+    "الكلام"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول له: طيب، أنا هقفل، فيقول: طيب، ثم تمر ثانيتان لا أحد فيهما يغلق، ثم تقفل أنت.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-the-call-ends-and-you-both-go-silent.json"
+  },
+  {
+   "id": "article-when-you-talk-about-the-future-and-there-is-no-excitement",
+   "slug": "when-you-talk-about-the-future-and-there-is-no-excitement",
+   "title": "لما تتكلموا عن المستقبل ومفيش حماس",
+   "category": "يوميات وهوية",
+   "excerpt": "حديث المستقبل يكشف ما لا يقوله الحاضر، ولو كان هادئًا. وجواب «نرى» لا يرفض شيئًا، لكنه لا يفتح بابًا أيضًا، ولو تكرر عشر مرات في سنة.",
+   "keywords": [
+    "زحل في التاسع",
+    "المستقبل",
+    "الحماس",
+    "الصورة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول له: ما رأيك في أن نسكن في مكان آخر بعد سنة؟ فيقول: نرى، ثم يعود إلى هاتفه.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-talk-about-the-future-and-there-is-no-excitement.json"
+  },
+  {
+   "id": "article-when-you-love-someone-and-do-not-want-to-marry",
+   "slug": "when-you-love-someone-and-do-not-want-to-marry",
+   "title": "لما تحس إنك بتحب شخصًا ومش عايز تتجوز",
+   "category": "يوميات وهوية",
+   "excerpt": "حب بلا رغبة في عقد يبدو لناس كثيرين نقصًا في النية، ولو أنه قد يكون صدقًا. والزهرة مع زحل تسأل عن الحب الذي يريد أن يبقى بلا وعد مكتوب.",
+   "keywords": [
+    "الزهرة مع زحل",
+    "الزواج",
+    "الحب",
+    "الوعد"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول لها إنك تحبها، وحين تسألك عن الزواج تقول: مش الآن، ثم تسمع نفسك تقول الجملة للمرة العاشرة في سنتين.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-love-someone-and-do-not-want-to-marry.json"
+  },
+  {
+   "id": "article-when-someone-tells-you-that-you-are-lucky-in-this-relationship",
+   "slug": "when-someone-tells-you-that-you-are-lucky-in-this-relationship",
+   "title": "لما حد يقولك إنك محظوظ بالعلاقة",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يرى الناس في علاقتك ما لا تراه أنت يضعك بين صورتين لا تتفقان. من الخارج يبدو كل شيء في مكانه، ومن الداخل تعرف ما لا يراه أحد.",
+   "keywords": [
+    "الشمس في الحادي عشر",
+    "الصورة",
+    "الناس",
+    "الحقيقة"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "يقول لك صديقك إنك محظوظ، وإن كثيرين يتمنون شريكًا مثله، فتشكره، ثم تعود إلى البيت وأنت لا تعرف ماذا تقول.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-someone-tells-you-that-you-are-lucky-in-this-relationship.json"
+  },
+  {
+   "id": "article-when-you-start-counting-the-days-that-passed",
+   "slug": "when-you-start-counting-the-days-that-passed",
+   "title": "لما تبدأ تحسب الأيام اللي عدت",
+   "category": "يوميات وهوية",
+   "excerpt": "عدّ الأيام في علاقة قد يتحول من قياس للوقت إلى تقييم له، ولو لم يقصد صاحبه. الأرقام لا تقول شيئًا عن القرب، ولو أنها تعطي إحساسًا بأن هناك ما يُقاس.",
+   "keywords": [
+    "القمر في العذراء",
+    "الحساب",
+    "الوقت",
+    "التقييم"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تفتح التقويم وتحسب: أربع سنوات وأربعة أشهر، ثم تضع الهاتف وتسأل نفسك: وماذا بعد؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-start-counting-the-days-that-passed.json"
+  },
+  {
+   "id": "article-when-you-feel-you-are-living-someone-elses-life",
+   "slug": "when-you-feel-you-are-living-someone-elses-life",
+   "title": "لما تحس إنك عايش حياة حد تاني",
+   "category": "يوميات وهوية",
+   "excerpt": "أن يعيش أحدهم حياة لا تشبهه قد يحدث ببطء وبلا قرار واضح. تنظر إلى يومك من بعيد، فتجد خطوات معقولة صنعت حياة ليست لك، ولا أحد فيها اختار.",
+   "keywords": [
+    "الشمس في الثاني عشر",
+    "الذات",
+    "الحياة",
+    "الاختيار"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تنظر إلى يومك من بعيد، فتجد أنه يشبه حياة شخص آخر، وأنت تنفذها بلا أن تتذكر أنك اخترتها.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-feel-you-are-living-someone-elses-life.json"
+  },
+  {
+   "id": "article-when-you-stay-so-your-mother-is-not-upset",
+   "slug": "when-you-stay-so-your-mother-is-not-upset",
+   "title": "لما تفضل عشان متزعلش أمك",
+   "category": "يوميات وهوية",
+   "excerpt": "قرار البقاء في علاقة قد يتخذه شخص آخر بلا أن يعرف، ولو كان الشخص الذي نخاف أن نزعجه. لا أحد يطلب منك أن تبقى، ولو أنك تحس أن الخروج يحتاج إلى إذن.",
+   "keywords": [
+    "القمر في الرابع",
+    "القمر في السابع",
+    "الولاء",
+    "الأم"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تقول لنفسك إنك ستبقى سنة أخرى، ثم تسمع صوت أمك في الهاتف وهي تسأل عن الأحوال، فتعرف أن السنة صارت خمسًا.",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-stay-so-your-mother-is-not-upset.json"
+  },
+  {
+   "id": "article-when-you-fear-losing-someone-more-than-you-love-them",
+   "slug": "when-you-fear-losing-someone-more-than-you-love-them",
+   "title": "لما تحس إنك بتحب شخصًا وأخاف إنك تخسره أكثر من حبك له",
+   "category": "يوميات وهوية",
+   "excerpt": "خوف الفقد قد يصير أقوى من الحب نفسه، ويلبس ثوبه فلا نفرق بينهما. وبلوتو في الرابع يسأل عن التعلق الذي يبني بيتًا على خوف لا على اختيار.",
+   "keywords": [
+    "بلوتو في الرابع",
+    "الفقد",
+    "التعلق",
+    "الخوف"
+   ],
+   "coverAlt": "",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "تكون معه، وتحس أن قلبك في مكانه، ثم تسأل نفسك: هل أحبه، أم أخاف أن يذهب؟",
+   "publishedAt": "2026-12-10",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-series-afterwords/when-you-fear-losing-someone-more-than-you-love-them.json"
   }
  ]
 }
