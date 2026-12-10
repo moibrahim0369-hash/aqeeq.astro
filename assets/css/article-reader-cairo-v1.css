@@ -161,14 +161,14 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):
 
 
 /* ==== 2026-12-10: مكتبة عقيق — كروت الرصيف بستايل كروت «قراءات لا يقولها أحد» + تقليب ناعم ==== */
-/* نفس قيم home-daily-moonly.css: عرض 78% / ارتفاع 440px / زاوية 30px / تاج فوق الصورة / العنوان والوصف تحت */
+/* نفس قيم home-daily-moonly.css: عرض 78% / ارتفاع 390px / زاوية 30px / تاج فوق الصورة / العنوان والوصف تحت */
 html body #aqh-track, html body #aqh-track2{
   display:flex!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;
   padding:6px 16px 24px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;scroll-behavior:smooth!important;
 }
 html body #aqh-track::-webkit-scrollbar, html body #aqh-track2::-webkit-scrollbar{display:none!important}
 html body #home.aqh .aqh-band-arts #aqh-articles .aqh-article:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_x1):not(#_x2){
-  flex:0 0 78%!important;width:auto!important;max-width:340px!important;height:440px!important;min-height:440px!important;
+  flex:0 0 78%!important;width:auto!important;max-width:340px!important;height:390px!important;min-height:390px!important;
   border-radius:30px!important;overflow:hidden!important;position:relative!important;display:flex!important;
   flex-direction:column!important;justify-content:flex-start!important;padding:18px 20px!important;color:#fff!important;
   border:0!important;background:#3b2a30!important;box-shadow:0 22px 36px -18px rgba(60,20,30,.45)!important;
