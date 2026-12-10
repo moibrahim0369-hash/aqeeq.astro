@@ -14,3 +14,4 @@ Disallow: /i18n/
 Disallow: /*.md$
 
 Sitemap: https://aqeeqastro.com/sitemap.xml
+Sitemap: https://aqeeqastro.com/sitemap-articles.xml
