@@ -55,7 +55,7 @@
    "category": "الحظ والتقليد",
    "title": "الحياة السابقة: بين إيمان وتقليد، أين تقف الفكرة؟",
    "hook": "تدخل زقاقًا لأول مرة فتعرف أين ينعطف. أو تخاف من شيء لا تتذكر له قصة. أو يشدك زمن لم تعشه. يجيبك أحدهم: «هذه ذكريات حياة سابقة»، وتبقى الإجابة أثقل من السؤال.",
-   "readingTime": 3,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-20261124/past-life-symbolic.json"
   },
   {
@@ -63,7 +63,7 @@
    "category": "الحظ والتقليد",
    "title": "الخلوات الفلكية: أسبوع بين الجبال لأجل نجومك",
    "hook": "إعلان فندق في الجبل: يوغا عند اكتمال القمر، وجلسة قراءة خريطة، وتدليك على ضوء الشموع. وسعر واحد يضم كل هذا.",
-   "readingTime": 2,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-20261124/astrology-wellness-retreats.json"
   },
   {
@@ -71,7 +71,7 @@
    "category": "الحظ والتقليد",
    "title": "«هذا بالضبط أنا!»: لماذا نشعر أن القراءة كُتبت لنا، وماذا يعني هذا",
    "hook": "تقرأ وصف برجك فتقول «هذا أنا». ثم تقرأ وصف برج غيرك فتجد نفسك فيه أيضًا.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-20261124/astrology-resonance-meaning.json"
   },
   {
@@ -79,7 +79,7 @@
    "category": "الحظ والتقليد",
    "title": "متى ترجع إلى برجك؟ ومتى تتوقف؟ دليل استخدام يحفظ لك عقلك",
    "hook": "بعضهم يفتح البرج كل صباح قبل أن يفتح بريده. وبعضهم يستشير فلكيًا قبل أن يشتري سيارة. ما هي الحدود المعقولة؟",
-   "readingTime": 2,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-20261124/when-to-check-your-horoscope.json"
   },
   {
@@ -87,7 +87,7 @@
    "category": "الحظ والتقليد",
    "title": "كيف تغيّر مجرى حظك؟ عادات صغيرة وحظك الخاص الذي لا تلاحظه",
    "hook": "الحظ في الغالب هو نتيجة أنك تفتح بابًا أكثر من غيرك. وهذا يمكن تدريبه. ولكل إنسان نوع من الحظ يتكرر معه، والمهم أن يلاحظه.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-release-20261124c/luck-flow-and-your-own-kind-of-luck.json"
   },
   {
@@ -95,7 +95,7 @@
    "category": "الحظ والتقليد",
    "title": "النصيحة التي تكررها، ورسالة نفسك المستقبلية، وماذا سيقولون في وداعك؟",
    "hook": "النصيحة التي توزعها على الجميع بسخاء هي غالبًا الجملة التي لم يقلها لك أحد. وثلاث ورقات قصيرة تكفي لتسمعها.",
-   "readingTime": 2,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-release-20261124c/advice-future-self-and-farewell-reflection.json"
   },
   {
@@ -103,7 +103,7 @@
    "category": "الحدس والخيوط",
    "title": "لماذا يتصل بك من كنت تفكر فيه للتو",
    "hook": "هذه المصادفة تتكرر عند بعضنا أكثر من غيره، وفيها ما يستحق أن ننتبه له.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-telepathy-call.json"
   },
   {
@@ -111,7 +111,7 @@
    "category": "الصمت والتأمل",
    "title": "لماذا يزداد صخب رأسك حين تجلس لتصمت",
    "hook": "أول مرة تجلس فيها لتصمت، قد تقوم بعد ثلاث دقائق وتقول: لا أصلح لهذا. والحقيقة أنك سمعت لأول مرة ما كان يدور في رأسك كل يوم.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-meditation-restless.json"
   },
   {
@@ -119,7 +119,7 @@
    "category": "الحدود ومن يستنزفك",
    "title": "من يتركك متعبًا دون أن يفعل شيئًا",
    "hook": "مهذب، وضحك، وسأل عن أحوالك. ثم احتجت إلى نصف ساعة صمت لتعود إلى نفسك.",
-   "readingTime": 2,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-bold/bold-energy-drainers.json"
   },
   {
@@ -127,7 +127,7 @@
    "category": "الحدس والخيوط",
    "title": "الخيوط الخفية التي تبقى بينك وبين من ابتعد",
    "hook": "تقول إنك طويت الصفحة. ومع ذلك تعرف أحيانًا أنه يمر بيوم سيئ، وتغضب من هذه المعرفة لأنك لم تطلبها.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-energy-cords.json"
   },
   {
@@ -135,7 +135,7 @@
    "category": "الحظ والتقليد",
    "title": "الأحلام التي تترك أثرًا فيك حين تستيقظ",
    "hook": "لماذا يبقى الشعور حين يضيع الحلم؟ تقوم وفي صدرك دفء أو ثقل، ولا تتذكر من الليل شيئًا.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-night-dreams-body.json"
   },
   {
@@ -143,7 +143,7 @@
    "category": "الحظ والتقليد",
    "title": "رائحة واحدة تعيدك إلى بيت لم تعد تملكه",
    "hook": "أقوى ما يحفظه الإنسان ليس صورة ولا صوتًا، بل رائحة مرت عليه في لحظة لا يتذكرها.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-new/rare-smell-memory.json"
   },
   {
@@ -151,7 +151,7 @@
    "category": "الحدس والخيوط",
    "title": "حين تعرف ما سيقوله قبل أن يقوله",
    "hook": "تنظر إلى صديقك في المجلس فتعرف أنه يريد أن يغادر، وقبل أن يتكلم تكون قد أجبت. بين اثنين طال بينهما القرب لغة لا تحتاج إلى فم، ولها شروطها وحدودها.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-telepathy-silence.json"
   },
   {
@@ -159,7 +159,7 @@
    "category": "الصمت والتأمل",
    "title": "ما تقوله المعدة والكتفان حين تسكت",
    "hook": "الصمت الحقيقي لا يبدأ في الرأس. يبدأ في أماكن لم تنتبه إليها منذ سنين: كتفان مرفوعان، وفك مشدود، وبطن مقبوض.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-meditation-body.json"
   },
   {
@@ -167,7 +167,7 @@
    "category": "طاقة المكان",
    "title": "لماذا تشعر بأن غرفة ما ثقيلة حين تدخلها",
    "hook": "دقيقة واحدة داخل الشقة كانت كافية لتعرف أنك لن تسكنها، ولم تجد جملة تشرح بها ذلك للوسيط.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-energy-room.json"
   },
   {
@@ -175,7 +175,7 @@
    "category": "الحدس والخيوط",
    "title": "الشعور الذي يسبق الخبر: كيف تعرف قبل أن يُقال",
    "hook": "ثقل غامض يسبق المكالمة بساعات، وخفة بلا سبب تسبق خبرًا حلوًا. لا أحد علّمك كيف تقرأ هذه الأشياء.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-trust-body-signal.json"
   },
   {
@@ -183,7 +183,7 @@
    "category": "الصمت والتأمل",
    "title": "ما يحدث لروحك في العشر دقائق قبل النوم",
    "hook": "ليست الساعات الطويلة هي التي تصنع الهدوء. هي نافذة صغيرة تتركها كل ليلة قبل أن يأخذك النوم، فتقرر كيف ستنام.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-meditation-night.json"
   },
   {
@@ -191,7 +191,7 @@
    "category": "الحظ والتقليد",
    "title": "عيد ميلاد من رحل: اليوم الذي لا يعرف أحد كيف يمرّ فيه",
    "hook": "يمرّ التاريخ كل عام بلا ضجيج، ويعرف قلبك وحده أنه عاد.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-new/rare-grief-birthdays.json"
   },
   {
@@ -199,7 +199,7 @@
    "category": "طاقة المكان",
    "title": "لماذا تعود من بعض اللقاءات منهكًا كأنك حملت شيئًا",
    "hook": "في السيارة وحدك يطبق الصمت أثقل مما كان الضجيج قبل ساعة. العشاء مرّ على ما يرام، وقوتك نفدت.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-energy-after-crowd.json"
   },
   {
@@ -207,7 +207,7 @@
    "category": "الحدس والخيوط",
    "title": "حين تحلم بشخص فيتصل بك في الصباح",
    "hook": "ثلاث مرات رأيته في الحلم، وفي كل مرة رنّ الهاتف قبل أن تشرب قهوتك.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-telepathy-dream-call.json"
   },
   {
@@ -215,7 +215,7 @@
    "category": "الصمت والتأمل",
    "title": "ما يظهر في الدقيقة الخامسة من الصمت",
    "hook": "الدقائق الأولى تمر في قائمة المهام. وفي الخامسة يظهر ما كنت تهرب منه، وتسمع فجأة صوتًا قديمًا يتكلم.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-silence-meditation-fear.json"
   },
   {
@@ -223,7 +223,7 @@
    "category": "طاقة المكان",
    "title": "الهدية التي لا تستطيع أن ترميها وأنت تعرف من أعطاك إياها",
    "hook": "في الدرج سوار أو كتاب أو وشاح، لا تلبسه ولا تتخلص منه. يدك تمر عليه كل مرة وتتجاوزه.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-energy-gifts-given.json"
   },
   {
@@ -231,7 +231,7 @@
    "category": "طاقة المكان",
    "title": "ما تشعر به في الليلة الأولى بعد الانتقال إلى بيت جديد",
    "hook": "الصناديق في كل مكان، والجدران غريبة، وفي الظلام تسمع بيتًا لا يعرفك بعد.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-energy-new-house.json"
   },
   {
@@ -239,7 +239,7 @@
    "category": "الصمت والتأمل",
    "title": "الصمت المريح بين شخصين: ماذا يعني أنكما لا تحتاجان إلى الكلام",
    "hook": "نصف ساعة بلا كلمة، ولم يشعر أحدكما أن عليه أن يقول شيئًا. الهواء بينكما صار أوسع.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-energy-silence-two.json"
   },
   {
@@ -247,7 +247,7 @@
    "category": "الحدس والخيوط",
    "title": "حين يعرف حيوانك الأليف أنك حزين قبل أن تقول",
    "hook": "جلست على الأريكة بصمت، فجاء الكلب ووضع رأسه على ركبتك.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-telepathy-pet-knows.json"
   },
   {
@@ -255,7 +255,7 @@
    "category": "طاقة المكان",
    "title": "الغرفة التي بقيت ثقيلة بعد الشجار",
    "hook": "انتهى الكلام منذ ساعة، لكن الهواء في الغرفة ما زال يحمل شيئًا لا تراه.",
-   "readingTime": 2,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-bold/bold-energy-after-argument-room.json"
   },
   {
@@ -263,7 +263,7 @@
    "category": "الحسد",
    "title": "الحسد الذي يأتي من أقرب مائدة",
    "hook": "هنأتك بحرارة ثم سألتك عن المبلغ. ومنذ ذلك اليوم لم يعد أي شيء بينكما كما كان.",
-   "readingTime": 4,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-bold/bold-envy-of-close-circle.json"
   },
   {
@@ -271,7 +271,7 @@
    "category": "الحسد",
    "title": "أن تكون موضع الحسد وتشعر بالذنب لأنك سعيد",
    "hook": "صرت تخفي جزءًا من يومك الجيد كي لا يتغير صوت من يسمعك. ومنذ متى تدفع ثمن فرحك مقدمًا؟",
-   "readingTime": 4,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-bold/bold-being-the-envied.json"
   },
   {
@@ -383,7 +383,7 @@
    "category": "الشاكرات",
    "title": "الشاكرات السبع: خريطة قديمة للجسد، وكيف تُقرأ اليوم",
    "hook": "سبع نقاط على عمود الجسد، لكل واحدة موضع ولون وصوت في التقليد الهندي. السؤال ليس هل تراها، بل ماذا تفعل بها.",
-   "readingTime": 4,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-energy/chakras-seven-map.json"
   },
   {
@@ -391,7 +391,7 @@
    "category": "الشاكرات",
    "title": "شاكرا الجذر: أول ما يسأل عنه الجسد",
    "hook": "في التقليد تقف في أسفل العمود، وتُرتبط بالأرض والأمان والبقاء. وأكثر ما يقال عنها اليوم ليس من التقليد، بل من حاجة الناس إلى الأمان.",
-   "readingTime": 3,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-energy/root-chakra-first-question.json"
   },
   {
@@ -399,7 +399,7 @@
    "category": "الشاكرات",
    "title": "شاكرا الساكين: الرغبة، والذنب الذي يُلبَس مكانها",
    "hook": "في التقليد موضعها أسفل البطن، ولونها البرتقالي، وما تُنسب إليه: الرغبة والمتعة والحدود بيني وبينك. وأكثر ما يعطّلها ليس انسداد، بل ذنب قديم.",
-   "readingTime": 3,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-energy/sacral-chakra-desire.json"
   },
   {
@@ -407,7 +407,7 @@
    "category": "الشاكرات",
    "title": "الضفيرة الشمسية: الإرادة، والفرق بينها وبين الشدّ",
    "hook": "مركز يُوصف بأنه بيت الإرادة والكرامة. وكثير مما نسميه إرادة قوية ليس إلا شدًّا مستمرًا في المعدة، لا يعرف أن يستريح.",
-   "readingTime": 3,
+   "readingTime": 5,
    "bodyUrl": "assets/data/articles-energy/solar-plexus-will.json"
   },
   {
@@ -415,7 +415,7 @@
    "category": "الشاكرات",
    "title": "شاكرا القلب: العطاء الذي لا يُشترط به مقابل",
    "hook": "وسط الخريطة، ولونه الأخضر، وما يُنسب إليه: الحب والرحمة. والسؤال الذي يتكرر: كيف أعطي بلا أن أفقد نفسي؟",
-   "readingTime": 3,
+   "readingTime": 4,
    "bodyUrl": "assets/data/articles-energy/heart-chakra-giving.json"
   },
   {
