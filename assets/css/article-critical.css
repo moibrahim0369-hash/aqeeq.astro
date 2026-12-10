@@ -3226,7 +3226,7 @@ html body #dfx#dfx#dfx#dfx#dfx#dfx .dfx-sgb :is(h2, b, span, svg) { font-family:
   0% { transform: translateX(-160%) skewX(-18deg); }
   30%, 100% { transform: translateX(300%) skewX(-18deg); }
 }
-@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/CormorantGaramond-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/CormorantGaramond-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @keyframes dfxcnDraw { 
   100% { stroke-dashoffset: 0; }
 }
@@ -3313,7 +3313,7 @@ html body #dfx#dfx#dfx#dfx#dfx#dfx .dfx-sgb :is(h2, b, span, svg) { font-family:
   0% { transform: translateX(-160%) skewX(-18deg); }
   30%, 100% { transform: translateX(300%) skewX(-18deg); }
 }
-@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/CormorantGaramond-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/CormorantGaramond-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @keyframes dfxcnDraw { 
   100% { stroke-dashoffset: 0; }
 }

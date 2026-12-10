@@ -674,7 +674,7 @@ html body #dfx .dfx-sgi::after{content:"";position:absolute;top:-20%;bottom:-20%
 @keyframes dfxsgshine{0%{transform:translateX(-160%) skewX(-18deg)}30%,100%{transform:translateX(300%) skewX(-18deg)}}
 @media (prefers-reduced-motion:reduce){html body #dfx .dfx-sgi::after{animation:none;opacity:0}}
 /* forecast preview: textured soft cards, dark inner screen, no sign-change button inside */
-@font-face{font-family:'Cormorant Garamond';src:url('../fonts/CormorantGaramond-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('../fonts/CormorantGaramond-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
 #dfx-sheet .dfx-chg{display:none!important}
 html body #dfx .dfx-card:nth-child(14n+1):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g)::before{background:url('../images/daily/ref-redsun-card.jpg') center/cover no-repeat #3a2a22!important}
 html body #dfx .dfx-card:nth-child(14n+2):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g)::before{background:url('../images/daily/ref-bluefold-card.jpg') center/cover no-repeat #3a2a22!important}
