@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T00:13:35+02:00",
+ "updatedAt": "2026-12-11T00:22:00+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -20214,7 +20214,7 @@
     "العلاقات"
    ],
    "coverAlt": "صورة تعبيرية لمقال إشارة سرية بينكما لا يفهمها أحد في الغرفة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-secret-sign-between-you-two.jpg",
    "hook": "عشاء عائلي طويل، وحديث يدور للمرة الثالثة. ثم يلمس أحدكما شحمة أذنه فيفهم الآخر كل شيء.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -20553,8 +20553,8 @@
    "keywords": [
     "الجسد"
    ],
-   "coverAlt": "صورة تعبيرية لمقال ترين رموشه الطويلة عن قرب وهو يقرأ لك رسالة",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverAlt": "صورة تعبيرية لمقال رموشه الطويلة عن قرب وهو يقرأ لك رسالة",
+   "coverImage": "assets/images/articles/2026-12-11/bold-lashes-close-in-light.jpg",
    "hook": "ضوء خافت، وهاتف بينكما، ونظرة تتسلل بعيدًا عن الكلمات.",
    "publishedAt": "2026-12-01",
    "readingTime": 5,
@@ -20928,7 +20928,7 @@
     "الطاقة"
    ],
    "coverAlt": "صورة تعبيرية لمقال يقيس إصبعك بأصابعه خلسة ليعرف مقاس الخاتم",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-ring-size-guessed-by-fingers.jpg",
    "hook": "يد تمسك يدًا، وتأمل أطول من اللازم، وسر يُحاك بصمت وأنت تتظاهر بأنك لا تلاحظ.",
    "publishedAt": "2026-12-01",
    "readingTime": 4,
@@ -24056,7 +24056,7 @@
     "الحدس الجسدي"
    ],
    "coverAlt": "صورة تعبيرية لمقال المعدة التي تتكلم قبل أن تفتح فمك",
-   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "coverImage": "assets/images/articles/2026-12-11/bold-gut-stomach-before-meeting.jpg",
    "hook": "وقفت أمام الباب، وشعرت بشيء يسقط في معدتي، ولم يكن هناك سبب واضح.",
    "publishedAt": "2026-12-05",
    "readingTime": 4,
