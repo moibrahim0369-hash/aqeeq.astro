@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-11T00:45:00+02:00",
+  "updatedAt": "2026-12-11T00:50:00+02:00",
   "articles": [
     {
       "id": "article-sun-myth",
@@ -17361,13 +17361,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال ركبته تلمس ركبتك تحت الطاولة ولا يبتعد",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "سمكة قرش صغيرة تسبح وسط إشعاع أزرق.",
+      "coverImage": "assets/images/articles/2026-12-11/shark-radial-blue.jpg",
       "hook": "تماس بسيط تحت سطح الخشب، وحديث عادي يعلو فوقه، وأذنان لا تسمعان إلا ما يجري بالأسفل.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-knee-touches-yours.json"
+      "bodyUrl": "assets/data/articles-bold/bold-knee-touches-yours.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-nickname-he-invents",
@@ -17395,13 +17396,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال ذراعه على مسند مقعدك وهو يرجع السيارة بنظرة إلى الخلف",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "بروفايل وجه بدرجات حمراء وحبيبات خشنة.",
+      "coverImage": "assets/images/articles/2026-12-11/red-profile-grain.jpg",
       "hook": "...وذراعه على مسند مقعدك، وجسمه نصف ملتفت إلى الخلف، والسيارة تتراجع ببطء في ممر ضيق.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-his-arm-on-your-seat-while-reversing-the-car.json"
+      "bodyUrl": "assets/data/articles-bold/bold-his-arm-on-your-seat-while-reversing-the-car.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-unwatched-sleeping-face",
@@ -18048,13 +18050,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تعطسين فيقترب ويقول يرحمك الله بحنان مبالغ",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شكل بشري منحني داخل مربع أزرق على ورق كريمي.",
+      "coverImage": "assets/images/articles/2026-12-11/crouching-figure-square.jpg",
       "hook": "مزحة صغيرة تتحول إلى يد تمد منديلًا وعينين تبتسمان.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-sneeze-bless-you-close.json"
+      "bodyUrl": "assets/data/articles-bold/bold-sneeze-bless-you-close.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-new-cologne-you-notice",
@@ -18082,13 +18085,14 @@
       "keywords": [
         "الشخصية والسمات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يرفع نظارتك الشمسية ويضعها فوق شعرك ليرى عينيك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وجه أزرق ضبابي يعبره خط برتقالي رفيع.",
+      "coverImage": "assets/images/articles/2026-12-11/face-orange-line.jpg",
       "hook": "الضوء يدخل عينيك دفعة واحدة، ومعه نظرة لم تكن تستعد لها.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-sunglasses-on-your-hair.json"
+      "bodyUrl": "assets/data/articles-bold/bold-sunglasses-on-your-hair.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-seatbelt-reach-across",
@@ -18375,13 +18379,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يغمز لك عبر الغرفة المزدحمة ولا يراه أحد غيرك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شخص أزرق يجلس أمام دوائر متحدة المركز.",
+      "coverImage": "assets/images/articles/2026-12-11/concentric-circles-figure.jpg",
       "hook": "وفي لحظة تتحدث فيها مع عشرين شخصًا، يرمش واحد منهم رمشة بطيئة، فتسمع في الغرفة صوتين فقط: صوتك وصوت ما لم يُقل.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-wink-across-room.json"
+      "bodyUrl": "assets/data/articles-bold/bold-wink-across-room.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-campfire-side-by-side",
@@ -18751,13 +18756,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يخفض صوت الموسيقى ليسمعك ثم يقترب أكثر مما يلزم",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "رأس طائر كركي أبيض على خلفية زرقاء داكنة.",
+      "coverImage": "assets/images/articles/2026-12-11/crane-head-white.jpg",
       "hook": "يد على الزر، وأذن تميل إليك، وجملة صغيرة تتكرر مرتين.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-he-lowers-the-music-to-hear-you.json"
+      "bodyUrl": "assets/data/articles-bold/bold-he-lowers-the-music-to-hear-you.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-tight-elevator-shoulders-touching",
@@ -19093,13 +19099,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تشتكين من شخيره ثم لا تنامين من دونه",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وجه يظهر من سطح ماء أزرق بحبيبات كثيفة.",
+      "coverImage": "assets/images/articles/2026-12-11/face-from-water.jpg",
       "hook": "ما كنت تتمنى أن يختفي من الليل هو أول ما تبحث عنه حين يختفي.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-his-snoring-you-miss.json"
+      "bodyUrl": "assets/data/articles-bold/bold-his-snoring-you-miss.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-his-small-birthmark-noticed",
@@ -19128,13 +19135,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال في المقعد الخلفي لسيارة الأجرة تتلامس ركبتاكما",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وجوه وأشكال بأزرق داكن في حشد متداخل.",
+      "coverImage": "assets/images/articles/2026-12-11/blue-crowd-figures.jpg",
       "hook": "مساحة ضيقة، وطريق طويل، وإحساس يزداد عند كل منعطف.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-taxi-knees-touching-back-seat.json"
+      "bodyUrl": "assets/data/articles-bold/bold-taxi-knees-touching-back-seat.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-forehead-kiss-goodnight",
@@ -19264,13 +19272,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال المقهى مزدحم فيقترب منك ليسمع ما تقولين",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "عين مرسومة بنقاط أرجوانية على ورق بني.",
+      "coverImage": "assets/images/articles/2026-12-11/eye-on-tan-paper.jpg",
       "hook": "الضجيج أكرم عذر عرفه المحبون. يتيح لك أن تقترب دون أن تشرح، ولمن بجانبك أن يصغي دون أن يعترف.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-loud-cafe-lean-in-to-hear.json"
+      "bodyUrl": "assets/data/articles-bold/bold-loud-cafe-lean-in-to-hear.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-sitting-on-floor-talking-till-late",
@@ -19299,13 +19308,14 @@
       "keywords": [
         "الحنين"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يكمل جملتك قبل أن تنهيها فتدهشين",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وجه أزرق داخل مربع مطبوع على ورق كريمي.",
+      "coverImage": "assets/images/articles/2026-12-11/blue-face-square.jpg",
       "hook": "بدأت تصف مكانًا بنصف جملة، فأكمل الآخر الوصف كاملًا، بالإضاءة وصوت الجاز.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-finishing-your-sentence.json"
+      "bodyUrl": "assets/data/articles-bold/bold-finishing-your-sentence.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-cooking-elbows-touching-kitchen",
@@ -19435,13 +19445,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تغسلان الصحون جنباً إلى جنب وكل منكما يعرف دوره",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وجه أزرق باهت تسيل منه خطوط ضوء.",
+      "coverImage": "assets/images/articles/2026-12-11/blue-face-drips.jpg",
       "hook": "أكثر لحظات الحب صدقًا تحدث قرب الحوض، حيث لا أحد يتصنع شيئًا.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-washing-dishes-side-by-side.json"
+      "bodyUrl": "assets/data/articles-bold/bold-washing-dishes-side-by-side.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-finger-writing-on-your-palm",
@@ -19953,13 +19964,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تضعين قدميك في حجره على الأريكة ويبدأ بتدليكهما دون طلب",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "قمر صغير وسط تموجات وردية وزرقاء.",
+      "coverImage": "assets/images/articles/2026-12-11/moon-ripples-pink.jpg",
       "hook": "مساء ثقيل، وأصابع تعرف أين يكمن التعب دون أن تسأل.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-feet-in-his-lap-on-the-sofa.json"
+      "bodyUrl": "assets/data/articles-bold/bold-feet-in-his-lap-on-the-sofa.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-bare-shoulder-kiss-window",
@@ -20398,13 +20410,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يعقد لك رباط المئزر من الخلف وتتوقف الأصوات في المطبخ",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شكل عمودي بنفسجي باهت على شاطئ رملي.",
+      "coverImage": "assets/images/articles/2026-12-11/lavender-column-beach.jpg",
       "hook": "ثلاث ثوانٍ تكفي لعقدة، وهو أخذ أكثر منها بكثير.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-apron-strings-tied.json"
+      "bodyUrl": "assets/data/articles-bold/bold-apron-strings-tied.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-barefoot-kitchen-midnight",
@@ -20415,13 +20428,14 @@
       "keywords": [
         "الذات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تنزلين حافية إلى المطبخ في منتصف الليل وتجدينه مستيقظاً",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شخص يجلس بجوار نافذة في مشهد أزرق.",
+      "coverImage": "assets/images/articles/2026-12-11/figure-by-window.jpg",
       "hook": "أنت لا تنزل إلى المطبخ ليلًا من أجل الماء.",
       "publishedAt": "2026-12-01",
       "readingTime": 2,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-barefoot-kitchen-midnight.json"
+      "bodyUrl": "assets/data/articles-bold/bold-barefoot-kitchen-midnight.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-hands-brush-passing-salt",
@@ -20911,13 +20925,14 @@
       "keywords": [
         "الجذب"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يجمع شعرك في ذيل حصان وأصابعه تتأخر عند عنقك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "شخص أزرق بشعر دائري مموّج على خلفية كريمية.",
+      "coverImage": "assets/images/articles/2026-12-11/blue-figure-swirl-hair.jpg",
       "hook": "جمّع شعرك. دقيقة بطيئة عند مؤخرة العنق قد تقول أكثر من حديث كامل.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
-      "bodyUrl": "assets/data/articles-bold/bold-ponytail-tied-for-you.json"
+      "bodyUrl": "assets/data/articles-bold/bold-ponytail-tied-for-you.json",
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-temple-kiss-passing",
@@ -21116,14 +21131,14 @@
       "keywords": [
         "الحنين"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تنامين على كتفه في الطريق وتستيقظين على يده تحمي رأسك",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "مدخل غرفة بدرجات زرقاء ونافذة مضيئة.",
+      "coverImage": "assets/images/articles/2026-12-11/blue-open-doorway.jpg",
       "hook": "مقعد يهتز، وحلم قصير، ودفء لا تذكر متى بدأ.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-asleep-on-his-shoulder-ride.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-shoelace-tied-by-him-kneeling",
@@ -21134,14 +21149,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال ينحني ويعقد رباط حذائك المفكوك في منتصف الشارع",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "أثر قدمين على سطح أبيض محبب.",
+      "coverImage": "assets/images/articles/2026-12-11/two-footprints.jpg",
       "hook": "ركبة على الرصيف، وعقدة سريعة، وإحساس مفاجئ بأن أحدًا يلاحظ تفاصيلك قبل أن تنتبه أنت.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-shoelace-tied-by-him-kneeling.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-rare-bookshop-corner-forgotten-hour",
@@ -21291,14 +21306,14 @@
       "keywords": [
         "الشخصية والسمات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تضحكين وهو يخلع نظارته الضبابية بعد دخوله من البرد",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "مربع صغير فيه سحاب أزرق على ورق كريمي.",
+      "coverImage": "assets/images/articles/2026-12-11/sky-in-square.jpg",
       "hook": "عدستان بيضاوان، وعينان عاريتان، ووجه تعرفه من جديد.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-glasses-fog-coming-in-cold.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-smile-corner-caught-across-room",
@@ -21309,14 +21324,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تلمحين زاوية ابتسامته عبر الغرفة حين يظن أن لا أحد ينظر",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "وجهان متقاربان بأزرق ناعم وانفجار ضوء بينهما.",
+      "coverImage": "assets/images/articles/2026-12-11/two-faces-light-burst.jpg",
       "hook": "حفل مزدحم، ونظرة سرقتها، وابتسامة لم تكن موجهة إلى الشخص الذي يحادثه.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-smile-corner-caught-across-room.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-rare-eid-fireworks-rooftop-neighbors",
@@ -21430,14 +21445,14 @@
       "keywords": [
         "الحنين"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يرفع يدك ويقبّل ظهرها كأنه قادم من زمن آخر",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "كفّ مفتوح مطبوع بالأزرق على ورق كريمي.",
+      "coverImage": "assets/images/articles/2026-12-11/blue-open-hand.jpg",
       "hook": "بعض الحركات تعيش لأنها قليلة الاستعمال، وهذه واحدة منها.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-back-of-hand-kiss-greeting.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-pillow-fight-turns-quiet",
@@ -21466,14 +21481,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يضع كفه الدافئة بين كتفيك وأنتِ تحدّقين في الشاشة المتعبة",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "كثبان رملية بخطوط زرقاء على خلفية كريمية.",
+      "coverImage": "assets/images/articles/2026-12-11/dunes-blue-cream.jpg",
       "hook": "الكتف يحفظ ما لا يقوله الفم. وكف واحدة تعرف أين تضغط تكشف ثقل يوم كامل في ثوانٍ.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-shoulder-blade-warm-palm.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-blanket-shared-couch-cold-feet",
@@ -21484,14 +21499,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال تدسّين قدميك الباردتين تحت ساقيه ويتظاهر بأنه لا يتأثر",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "حية ملتفة على شكل حلقة على خلفية كريمية.",
+      "coverImage": "assets/images/articles/2026-12-11/snake-ring-cream.jpg",
       "hook": "قدماك باردتان كأنهما خرجتا من ثلاجة، والفيلم لم يبدأ بعد. تدسّهما تحت ساقيه دون استئذان، فينتفض، ثم لا يبعدهما.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-blanket-shared-couch-cold-feet.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-rare-henna-night-sister-bride",
@@ -21659,14 +21674,14 @@
       "keywords": [
         "العلاقات"
       ],
-      "coverAlt": "صورة تعبيرية لمقال يأخذ حقيبتك الثقيلة من كتفك دون أن يسأل ولا يعلّق",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "عين تطل من فتحة باب في غرفة كريمية.",
+      "coverImage": "assets/images/articles/2026-12-11/face-in-door-slit.jpg",
       "hook": "لم تقل شيئًا عن الحقيبة، ولا عن كتفك. لكن أحدًا لاحظ كم مرة عدّلت الحزام في دقيقتين.",
       "publishedAt": "2026-12-01",
       "readingTime": 4,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-carries-your-heavy-bag-without-asking.json",
-      "updatedAt": "2026-12-10T23:32:26+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-rare-swimming-lesson-fear-of-water-adult",
@@ -21991,14 +22006,14 @@
       "keywords": [
         "الجسد"
       ],
-      "coverAlt": "صورة تعبيرية لمقال ينفخ على شايك الساخن حتى يبرد قبل أن تشربي",
-      "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+      "coverAlt": "توهج وردي أرجواني يشع من نقطة واحدة.",
+      "coverImage": "assets/images/articles/2026-12-11/magenta-radial-glow.jpg",
       "hook": "بخار يلتف حول وجه، ونفَس طويل هادئ، وكوب يُمدّ إليك بكلمة واحدة: الآن.",
       "publishedAt": "2026-12-01",
       "readingTime": 5,
       "featured": false,
       "bodyUrl": "assets/data/articles-bold/bold-he-blows-on-your-hot-tea-before-you-drink.json",
-      "updatedAt": "2026-12-10T23:53:17+02:00"
+      "updatedAt": "2026-12-11T00:50:00+02:00"
     },
     {
       "id": "article-bold-closes-eyes-when-you-touch-his-face",
