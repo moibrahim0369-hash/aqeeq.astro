@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T10:17:52+02:00",
+ "updatedAt": "2026-12-11T10:34:13+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -16050,9 +16050,10 @@
    "coverImage": "assets/images/covers-new/rare-old-washing-machine-hum.jpg",
    "hook": "صوت رتيب يملأ الشقة ويشبه حديثًا لا ينتهي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-washing-machine-hum.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-washing-machine-hum.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-bold-deep-breath-before-he-says-i-love-you",
@@ -16169,9 +16170,10 @@
    "coverImage": "assets/images/covers-new/rare-ceiling-fan-counting.jpg",
    "hook": "ثلاث شفرات تتعاقب بصوت رتيب، وعقلك يحاول أن يتبعها بدل أن يتبع همومه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-ceiling-fan-counting.json"
+   "bodyUrl": "assets/data/articles-new/rare-ceiling-fan-counting.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-first-suhoor-with-the-whole-house-awake",
@@ -16203,9 +16205,10 @@
    "coverImage": "assets/images/covers-new/rare-lighter-borrowed-stranger.jpg",
    "hook": "سؤال بسيط في الظلام، ومعه ثانية من الحذر وثانية من الإنسانية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-lighter-borrowed-stranger.json"
+   "bodyUrl": "assets/data/articles-new/rare-lighter-borrowed-stranger.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-food-photo-habit",
@@ -16220,9 +16223,10 @@
    "coverImage": "assets/images/covers-new/rare-food-photo-habit.jpg",
    "hook": "ثوانٍ من الانتظار والطعام يبرد، وسؤال صغير عمن تصورينه له.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-food-photo-habit.json"
+   "bodyUrl": "assets/data/articles-new/rare-food-photo-habit.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-bold-forehead-to-forehead",
@@ -16322,9 +16326,10 @@
    "coverImage": "assets/images/covers-new/rare-stray-balloon-sky.jpg",
    "hook": "لحظة صغيرة، وفجأة ينظر الجميع إلى الأعلى معًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-stray-balloon-sky.json"
+   "bodyUrl": "assets/data/articles-new/rare-stray-balloon-sky.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-exam-result-waiting",
@@ -16339,9 +16344,10 @@
    "coverImage": "assets/images/covers-new/rare-exam-result-waiting.jpg",
    "hook": "الشاشة لم تتحدث بعد، وفي صدرك يتسع فراغ كبير.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-exam-result-waiting.json"
+   "bodyUrl": "assets/data/articles-new/rare-exam-result-waiting.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-silent-prayer-stranger",
@@ -16373,9 +16379,10 @@
    "coverImage": "assets/images/covers-new/rare-snail-after-rain.jpg",
    "hook": "يتحرك ببطء مدهش، وأنت التي تسرعين تتوقفين لتنظري.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-snail-after-rain.json"
+   "bodyUrl": "assets/data/articles-new/rare-snail-after-rain.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-taxi-radio-old-song",
@@ -16390,9 +16397,10 @@
    "coverImage": "assets/images/covers-new/rare-taxi-radio-old-song.jpg",
    "hook": "بضع ثوانٍ تكفي ليعود عمر كامل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-taxi-radio-old-song.json"
+   "bodyUrl": "assets/data/articles-new/rare-taxi-radio-old-song.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-handwritten-name-tag",
@@ -16509,9 +16517,10 @@
    "coverImage": "assets/images/covers-new/rare-wrong-coffee-accepted.jpg",
    "hook": "طلبت شيئًا وجاءك آخر، وابتسمت. ثم سألتِ نفسك لماذا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wrong-coffee-accepted.json"
+   "bodyUrl": "assets/data/articles-new/rare-wrong-coffee-accepted.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-shop-closing-last-customer",
@@ -16526,9 +16535,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-shop-closing-last-customer.jpg",
    "hook": "صاحب المحل ينظر إلى الساعة، وأنت لا تزالين تختارين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-shop-closing-last-customer.json"
+   "bodyUrl": "assets/data/articles-new/rare-shop-closing-last-customer.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-grocery-bag-handle-breaks",
@@ -16543,9 +16553,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-grocery-bag-handle-breaks.jpg",
    "hook": "برتقالات تتدحرج على الأرض وأنت تقفين مرتبكة بين الضحك والغضب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-grocery-bag-handle-breaks.json"
+   "bodyUrl": "assets/data/articles-new/rare-grocery-bag-handle-breaks.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-ants-kitchen-line",
@@ -16560,9 +16571,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-ants-kitchen-line.jpg",
    "hook": "خط رفيع منظم، ولا أحد يتزاحم، وأنت التي تقفين مذهولة أمام نظامه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-ants-kitchen-line.json"
+   "bodyUrl": "assets/data/articles-new/rare-ants-kitchen-line.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-first-lunch-new-job",
@@ -16577,9 +16589,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-lunch-new-job.jpg",
    "hook": "صينية في يدك وطاولات ممتلئة، وسؤال صامت: أين أجلس؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-lunch-new-job.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-lunch-new-job.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-old-men-chess-street",
@@ -16681,9 +16694,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-old-school-bag-found-in-the-storage-room.jpg",
    "hook": "سحاب عالق وكراسة بخطك الطفولي وبقايا قلم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-school-bag-found-in-the-storage-room.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-school-bag-found-in-the-storage-room.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-taxi-driver-story",
@@ -16698,9 +16712,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-taxi-driver-story.jpg",
    "hook": "غريب في المقعد الأمامي يفتح لك باب عمره دون أن تسأليه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-taxi-driver-story.json"
+   "bodyUrl": "assets/data/articles-new/rare-taxi-driver-story.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-borrowed-pen-never-returned",
@@ -16715,9 +16730,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-borrowed-pen-never-returned.jpg",
    "hook": "ثلاثة أشهر مرت، وصاحبه لا يعلم أنك تتذكرينه كلما فتحت الحقيبة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-borrowed-pen-never-returned.json"
+   "bodyUrl": "assets/data/articles-new/rare-borrowed-pen-never-returned.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-birthday-forgotten-by-friend",
@@ -16749,9 +16765,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-rooftop-laundry-neighbor.jpg",
    "hook": "قمصان صغيرة وفوطة كبيرة وشرشف أبيض يرفرف في ريح العصر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-rooftop-laundry-neighbor.json"
+   "bodyUrl": "assets/data/articles-new/rare-rooftop-laundry-neighbor.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-reunion-name-forgotten",
@@ -16870,9 +16887,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-book-margin-notes.jpg",
    "hook": "جملة بالقلم الرصاص بجانب فقرة، وكأن أحدهم يحدثك من زمن آخر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-book-margin-notes.json"
+   "bodyUrl": "assets/data/articles-new/rare-book-margin-notes.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-office-tea-corner-two-minute-talks",
@@ -16887,9 +16905,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-office-tea-corner-two-minute-talks.jpg",
    "hook": "غلاية تغلي، وزميل يتكئ على الخزانة، وجملة صادقة تفلت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-office-tea-corner-two-minute-talks.json"
+   "bodyUrl": "assets/data/articles-new/rare-office-tea-corner-two-minute-talks.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-borrowed-charger-cafe",
@@ -16904,9 +16923,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-borrowed-charger-cafe.jpg",
    "hook": "بطارية على ثلاثة بالمئة، وخجل صغير أمام طاولة مجاورة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-borrowed-charger-cafe.json"
+   "bodyUrl": "assets/data/articles-new/rare-borrowed-charger-cafe.json",
+   "updatedAt": "2026-12-11T10:19:32+02:00"
   },
   {
    "id": "article-rare-shop-sign-faded-name",
