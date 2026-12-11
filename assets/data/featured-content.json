@@ -43923,7 +43923,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-aries.json"
   },
   {
    "id": "article-west-sun-in-taurus",
@@ -43944,7 +43944,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-taurus.json"
   },
   {
    "id": "article-west-sun-in-gemini",
@@ -43965,7 +43965,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-gemini.json"
   },
   {
    "id": "article-west-sun-in-cancer",
@@ -43986,7 +43986,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-cancer.json"
   },
   {
    "id": "article-west-sun-in-leo",
@@ -44007,7 +44007,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-leo.json"
   },
   {
    "id": "article-west-sun-in-virgo",
@@ -44028,7 +44028,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-virgo.json"
   },
   {
    "id": "article-west-sun-in-libra",
@@ -44049,7 +44049,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-libra.json"
   },
   {
    "id": "article-west-sun-in-scorpio",
@@ -44070,7 +44070,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-scorpio.json"
   },
   {
    "id": "article-west-sun-in-sagittarius",
@@ -44091,7 +44091,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-sagittarius.json"
   },
   {
    "id": "article-west-sun-in-capricorn",
@@ -44112,7 +44112,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-capricorn.json"
   },
   {
    "id": "article-west-sun-in-aquarius",
@@ -44133,7 +44133,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-aquarius.json"
   },
   {
    "id": "article-west-sun-in-pisces",
@@ -44154,7 +44154,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-pisces.json"
   },
   {
    "id": "article-west-moon-in-aries",
@@ -44175,7 +44175,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-aries.json"
   },
   {
    "id": "article-west-moon-in-taurus",
@@ -44196,7 +44196,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-taurus.json"
   },
   {
    "id": "article-west-moon-in-gemini",
@@ -44217,7 +44217,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-gemini.json"
   },
   {
    "id": "article-west-moon-in-cancer",
@@ -44238,7 +44238,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-cancer.json"
   },
   {
    "id": "article-west-moon-in-leo",
@@ -44259,7 +44259,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-leo.json"
   },
   {
    "id": "article-west-moon-in-virgo",
@@ -44280,7 +44280,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-virgo.json"
   },
   {
    "id": "article-west-moon-in-libra",
@@ -44301,7 +44301,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-libra.json"
   },
   {
    "id": "article-west-moon-in-scorpio",
@@ -44322,7 +44322,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-scorpio.json"
   },
   {
    "id": "article-west-moon-in-sagittarius",
@@ -44343,7 +44343,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-sagittarius.json"
   },
   {
    "id": "article-west-moon-in-capricorn",
@@ -44364,7 +44364,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-capricorn.json"
   },
   {
    "id": "article-west-moon-in-aquarius",
@@ -44385,7 +44385,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-aquarius.json"
   },
   {
    "id": "article-west-moon-in-pisces",
@@ -44406,7 +44406,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-pisces.json"
   },
   {
    "id": "article-west-mercury-in-aries",
@@ -44427,7 +44427,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-aries.json"
   },
   {
    "id": "article-west-mercury-in-taurus",
@@ -44448,7 +44448,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-taurus.json"
   },
   {
    "id": "article-west-mercury-in-gemini",
@@ -44469,7 +44469,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-gemini.json"
   },
   {
    "id": "article-west-mercury-in-cancer",
@@ -44490,7 +44490,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-cancer.json"
   },
   {
    "id": "article-west-mercury-in-leo",
@@ -44511,7 +44511,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-leo.json"
   },
   {
    "id": "article-west-mercury-in-virgo",
@@ -44532,7 +44532,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-virgo.json"
   },
   {
    "id": "article-west-mercury-in-libra",
@@ -44553,7 +44553,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-libra.json"
   },
   {
    "id": "article-west-mercury-in-scorpio",
@@ -44574,7 +44574,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-scorpio.json"
   },
   {
    "id": "article-west-mercury-in-sagittarius",
@@ -44595,7 +44595,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-sagittarius.json"
   },
   {
    "id": "article-west-mercury-in-capricorn",
@@ -44616,7 +44616,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-capricorn.json"
   },
   {
    "id": "article-west-mercury-in-aquarius",
@@ -44637,7 +44637,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-aquarius.json"
   },
   {
    "id": "article-west-mercury-in-pisces",
@@ -44658,7 +44658,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-pisces.json"
   },
   {
    "id": "article-west-venus-in-aries",
@@ -44679,7 +44679,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-aries.json"
   },
   {
    "id": "article-west-venus-in-taurus",
@@ -44700,7 +44700,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-taurus.json"
   },
   {
    "id": "article-west-venus-in-gemini",
@@ -44721,7 +44721,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-gemini.json"
   },
   {
    "id": "article-west-venus-in-cancer",
@@ -44742,7 +44742,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-cancer.json"
   },
   {
    "id": "article-west-venus-in-leo",
@@ -44763,7 +44763,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-leo.json"
   },
   {
    "id": "article-west-venus-in-virgo",
@@ -44784,7 +44784,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-virgo.json"
   },
   {
    "id": "article-west-venus-in-libra",
@@ -44805,7 +44805,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-libra.json"
   },
   {
    "id": "article-west-venus-in-scorpio",
@@ -44826,7 +44826,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-scorpio.json"
   },
   {
    "id": "article-west-venus-in-sagittarius",
@@ -44847,7 +44847,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-sagittarius.json"
   },
   {
    "id": "article-west-venus-in-capricorn",
@@ -44868,7 +44868,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-capricorn.json"
   },
   {
    "id": "article-west-venus-in-aquarius",
@@ -44889,7 +44889,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-aquarius.json"
   },
   {
    "id": "article-west-venus-in-pisces",
@@ -44910,7 +44910,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-pisces.json"
   },
   {
    "id": "article-west-mars-in-aries",
@@ -44931,7 +44931,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-aries.json"
   },
   {
    "id": "article-west-mars-in-taurus",
@@ -44952,7 +44952,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-taurus.json"
   },
   {
    "id": "article-west-mars-in-gemini",
@@ -44973,7 +44973,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-gemini.json"
   },
   {
    "id": "article-west-mars-in-cancer",
@@ -44994,7 +44994,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-cancer.json"
   },
   {
    "id": "article-west-mars-in-leo",
@@ -45015,7 +45015,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-leo.json"
   },
   {
    "id": "article-west-mars-in-virgo",
@@ -45036,7 +45036,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-virgo.json"
   },
   {
    "id": "article-west-mars-in-libra",
@@ -45057,7 +45057,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-libra.json"
   },
   {
    "id": "article-west-mars-in-scorpio",
@@ -45078,7 +45078,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-scorpio.json"
   },
   {
    "id": "article-west-mars-in-sagittarius",
@@ -45099,7 +45099,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-sagittarius.json"
   },
   {
    "id": "article-west-mars-in-capricorn",
@@ -45120,7 +45120,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-capricorn.json"
   },
   {
    "id": "article-west-mars-in-aquarius",
@@ -45141,7 +45141,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-aquarius.json"
   },
   {
    "id": "article-west-mars-in-pisces",
@@ -45162,7 +45162,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-pisces.json"
   },
   {
    "id": "article-west-jupiter-in-aries",
@@ -45183,7 +45183,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-aries.json"
   },
   {
    "id": "article-west-jupiter-in-taurus",
@@ -45204,7 +45204,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-taurus.json"
   },
   {
    "id": "article-west-jupiter-in-gemini",
@@ -45225,7 +45225,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-gemini.json"
   },
   {
    "id": "article-west-jupiter-in-cancer",
@@ -45246,7 +45246,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-cancer.json"
   },
   {
    "id": "article-west-jupiter-in-leo",
@@ -45267,7 +45267,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-leo.json"
   },
   {
    "id": "article-west-jupiter-in-virgo",
@@ -45288,7 +45288,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-virgo.json"
   },
   {
    "id": "article-west-jupiter-in-libra",
@@ -45309,7 +45309,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-libra.json"
   },
   {
    "id": "article-west-jupiter-in-scorpio",
@@ -45330,7 +45330,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-scorpio.json"
   },
   {
    "id": "article-west-jupiter-in-sagittarius",
@@ -45351,7 +45351,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-sagittarius.json"
   },
   {
    "id": "article-west-jupiter-in-capricorn",
@@ -45372,7 +45372,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-capricorn.json"
   },
   {
    "id": "article-west-jupiter-in-aquarius",
@@ -45393,7 +45393,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-aquarius.json"
   },
   {
    "id": "article-west-jupiter-in-pisces",
@@ -45414,7 +45414,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-pisces.json"
   },
   {
    "id": "article-west-saturn-in-aries",
@@ -45435,7 +45435,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-aries.json"
   },
   {
    "id": "article-west-saturn-in-taurus",
@@ -45456,7 +45456,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-taurus.json"
   },
   {
    "id": "article-west-saturn-in-gemini",
@@ -45477,7 +45477,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-gemini.json"
   },
   {
    "id": "article-west-saturn-in-cancer",
@@ -45498,7 +45498,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-cancer.json"
   },
   {
    "id": "article-west-saturn-in-leo",
@@ -45519,7 +45519,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-leo.json"
   },
   {
    "id": "article-west-saturn-in-virgo",
@@ -45540,7 +45540,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-virgo.json"
   },
   {
    "id": "article-west-saturn-in-libra",
@@ -45561,7 +45561,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-libra.json"
   },
   {
    "id": "article-west-saturn-in-scorpio",
@@ -45582,7 +45582,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-scorpio.json"
   },
   {
    "id": "article-west-saturn-in-sagittarius",
@@ -45603,7 +45603,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-sagittarius.json"
   },
   {
    "id": "article-west-saturn-in-capricorn",
@@ -45624,7 +45624,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-capricorn.json"
   },
   {
    "id": "article-west-saturn-in-aquarius",
@@ -45645,7 +45645,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-aquarius.json"
   },
   {
    "id": "article-west-saturn-in-pisces",
@@ -45666,7 +45666,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-pisces.json"
   },
   {
    "id": "article-west-sun-in-house-1",
@@ -45687,7 +45687,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-1.json"
   },
   {
    "id": "article-west-sun-in-house-2",
@@ -45708,7 +45708,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-2.json"
   },
   {
    "id": "article-west-sun-in-house-3",
@@ -45729,7 +45729,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-3.json"
   },
   {
    "id": "article-west-sun-in-house-4",
@@ -45750,7 +45750,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-4.json"
   },
   {
    "id": "article-west-sun-in-house-5",
@@ -45771,7 +45771,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-5.json"
   },
   {
    "id": "article-west-sun-in-house-6",
@@ -45792,7 +45792,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-6.json"
   },
   {
    "id": "article-west-sun-in-house-7",
@@ -45813,7 +45813,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-7.json"
   },
   {
    "id": "article-west-sun-in-house-8",
@@ -45834,7 +45834,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-8.json"
   },
   {
    "id": "article-west-sun-in-house-9",
@@ -45855,7 +45855,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-9.json"
   },
   {
    "id": "article-west-sun-in-house-10",
@@ -45876,7 +45876,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-10.json"
   },
   {
    "id": "article-west-sun-in-house-11",
@@ -45897,7 +45897,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-11.json"
   },
   {
    "id": "article-west-sun-in-house-12",
@@ -45918,7 +45918,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-sun-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-sun-in-house-12.json"
   },
   {
    "id": "article-west-moon-in-house-1",
@@ -45939,7 +45939,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-1.json"
   },
   {
    "id": "article-west-moon-in-house-2",
@@ -45960,7 +45960,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-2.json"
   },
   {
    "id": "article-west-moon-in-house-3",
@@ -45981,7 +45981,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-3.json"
   },
   {
    "id": "article-west-moon-in-house-4",
@@ -46002,7 +46002,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-4.json"
   },
   {
    "id": "article-west-moon-in-house-5",
@@ -46023,7 +46023,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-5.json"
   },
   {
    "id": "article-west-moon-in-house-6",
@@ -46044,7 +46044,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-6.json"
   },
   {
    "id": "article-west-moon-in-house-7",
@@ -46065,7 +46065,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-7.json"
   },
   {
    "id": "article-west-moon-in-house-8",
@@ -46086,7 +46086,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-8.json"
   },
   {
    "id": "article-west-moon-in-house-9",
@@ -46107,7 +46107,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-9.json"
   },
   {
    "id": "article-west-moon-in-house-10",
@@ -46128,7 +46128,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-10.json"
   },
   {
    "id": "article-west-moon-in-house-11",
@@ -46149,7 +46149,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-11.json"
   },
   {
    "id": "article-west-moon-in-house-12",
@@ -46170,7 +46170,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-moon-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-moon-in-house-12.json"
   },
   {
    "id": "article-west-mercury-in-house-1",
@@ -46191,7 +46191,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-1.json"
   },
   {
    "id": "article-west-mercury-in-house-2",
@@ -46212,7 +46212,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-2.json"
   },
   {
    "id": "article-west-mercury-in-house-3",
@@ -46233,7 +46233,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-3.json"
   },
   {
    "id": "article-west-mercury-in-house-4",
@@ -46254,7 +46254,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-4.json"
   },
   {
    "id": "article-west-mercury-in-house-5",
@@ -46275,7 +46275,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-5.json"
   },
   {
    "id": "article-west-mercury-in-house-6",
@@ -46296,7 +46296,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-6.json"
   },
   {
    "id": "article-west-mercury-in-house-7",
@@ -46317,7 +46317,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-7.json"
   },
   {
    "id": "article-west-mercury-in-house-8",
@@ -46338,7 +46338,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-8.json"
   },
   {
    "id": "article-west-mercury-in-house-9",
@@ -46359,7 +46359,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-9.json"
   },
   {
    "id": "article-west-mercury-in-house-10",
@@ -46380,7 +46380,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-10.json"
   },
   {
    "id": "article-west-mercury-in-house-11",
@@ -46401,7 +46401,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-11.json"
   },
   {
    "id": "article-west-mercury-in-house-12",
@@ -46422,7 +46422,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-in-house-12.json"
   },
   {
    "id": "article-west-venus-in-house-1",
@@ -46443,7 +46443,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-1.json"
   },
   {
    "id": "article-west-venus-in-house-2",
@@ -46464,7 +46464,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-2.json"
   },
   {
    "id": "article-west-venus-in-house-3",
@@ -46485,7 +46485,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-3.json"
   },
   {
    "id": "article-west-venus-in-house-4",
@@ -46506,7 +46506,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-4.json"
   },
   {
    "id": "article-west-venus-in-house-5",
@@ -46527,7 +46527,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-5.json"
   },
   {
    "id": "article-west-venus-in-house-6",
@@ -46548,7 +46548,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-6.json"
   },
   {
    "id": "article-west-venus-in-house-7",
@@ -46569,7 +46569,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-7.json"
   },
   {
    "id": "article-west-venus-in-house-8",
@@ -46590,7 +46590,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-8.json"
   },
   {
    "id": "article-west-venus-in-house-9",
@@ -46611,7 +46611,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-9.json"
   },
   {
    "id": "article-west-venus-in-house-10",
@@ -46632,7 +46632,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-10.json"
   },
   {
    "id": "article-west-venus-in-house-11",
@@ -46653,7 +46653,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-11.json"
   },
   {
    "id": "article-west-venus-in-house-12",
@@ -46674,7 +46674,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-venus-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-venus-in-house-12.json"
   },
   {
    "id": "article-west-mars-in-house-1",
@@ -46695,7 +46695,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-1.json"
   },
   {
    "id": "article-west-mars-in-house-2",
@@ -46716,7 +46716,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-2.json"
   },
   {
    "id": "article-west-mars-in-house-3",
@@ -46737,7 +46737,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-3.json"
   },
   {
    "id": "article-west-mars-in-house-4",
@@ -46758,7 +46758,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-4.json"
   },
   {
    "id": "article-west-mars-in-house-5",
@@ -46779,7 +46779,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-5.json"
   },
   {
    "id": "article-west-mars-in-house-6",
@@ -46800,7 +46800,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-6.json"
   },
   {
    "id": "article-west-mars-in-house-7",
@@ -46821,7 +46821,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-7.json"
   },
   {
    "id": "article-west-mars-in-house-8",
@@ -46842,7 +46842,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-8.json"
   },
   {
    "id": "article-west-mars-in-house-9",
@@ -46863,7 +46863,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-9.json"
   },
   {
    "id": "article-west-mars-in-house-10",
@@ -46884,7 +46884,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-10.json"
   },
   {
    "id": "article-west-mars-in-house-11",
@@ -46905,7 +46905,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-11.json"
   },
   {
    "id": "article-west-mars-in-house-12",
@@ -46926,7 +46926,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mars-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-mars-in-house-12.json"
   },
   {
    "id": "article-west-jupiter-in-house-1",
@@ -46947,7 +46947,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-1.json"
   },
   {
    "id": "article-west-jupiter-in-house-2",
@@ -46968,7 +46968,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-2.json"
   },
   {
    "id": "article-west-jupiter-in-house-3",
@@ -46989,7 +46989,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-3.json"
   },
   {
    "id": "article-west-jupiter-in-house-4",
@@ -47010,7 +47010,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-4.json"
   },
   {
    "id": "article-west-jupiter-in-house-5",
@@ -47031,7 +47031,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-5.json"
   },
   {
    "id": "article-west-jupiter-in-house-6",
@@ -47052,7 +47052,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-6.json"
   },
   {
    "id": "article-west-jupiter-in-house-7",
@@ -47073,7 +47073,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-7.json"
   },
   {
    "id": "article-west-jupiter-in-house-8",
@@ -47094,7 +47094,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-8.json"
   },
   {
    "id": "article-west-jupiter-in-house-9",
@@ -47115,7 +47115,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-9.json"
   },
   {
    "id": "article-west-jupiter-in-house-10",
@@ -47136,7 +47136,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-10.json"
   },
   {
    "id": "article-west-jupiter-in-house-11",
@@ -47157,7 +47157,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-11.json"
   },
   {
    "id": "article-west-jupiter-in-house-12",
@@ -47178,7 +47178,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-jupiter-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-jupiter-in-house-12.json"
   },
   {
    "id": "article-west-saturn-in-house-1",
@@ -47199,7 +47199,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-1.json"
   },
   {
    "id": "article-west-saturn-in-house-2",
@@ -47220,7 +47220,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-2.json"
   },
   {
    "id": "article-west-saturn-in-house-3",
@@ -47241,7 +47241,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-3.json"
   },
   {
    "id": "article-west-saturn-in-house-4",
@@ -47262,7 +47262,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-4.json"
   },
   {
    "id": "article-west-saturn-in-house-5",
@@ -47283,7 +47283,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-5.json"
   },
   {
    "id": "article-west-saturn-in-house-6",
@@ -47304,7 +47304,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-6.json"
   },
   {
    "id": "article-west-saturn-in-house-7",
@@ -47325,7 +47325,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-7.json"
   },
   {
    "id": "article-west-saturn-in-house-8",
@@ -47346,7 +47346,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-8.json"
   },
   {
    "id": "article-west-saturn-in-house-9",
@@ -47367,7 +47367,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-9.json"
   },
   {
    "id": "article-west-saturn-in-house-10",
@@ -47388,7 +47388,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-10.json"
   },
   {
    "id": "article-west-saturn-in-house-11",
@@ -47409,7 +47409,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-11.json"
   },
   {
    "id": "article-west-saturn-in-house-12",
@@ -47430,7 +47430,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-in-house-12.json"
   },
   {
    "id": "article-west-ascendant-aries",
@@ -47451,7 +47451,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-aries.json"
   },
   {
    "id": "article-west-ascendant-taurus",
@@ -47472,7 +47472,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-taurus.json"
   },
   {
    "id": "article-west-ascendant-gemini",
@@ -47493,7 +47493,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-gemini.json"
   },
   {
    "id": "article-west-ascendant-cancer",
@@ -47514,7 +47514,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-cancer.json"
   },
   {
    "id": "article-west-ascendant-leo",
@@ -47535,7 +47535,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-leo.json"
   },
   {
    "id": "article-west-ascendant-virgo",
@@ -47556,7 +47556,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-virgo.json"
   },
   {
    "id": "article-west-ascendant-libra",
@@ -47577,7 +47577,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-libra.json"
   },
   {
    "id": "article-west-ascendant-scorpio",
@@ -47598,7 +47598,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-scorpio.json"
   },
   {
    "id": "article-west-ascendant-sagittarius",
@@ -47619,7 +47619,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-sagittarius.json"
   },
   {
    "id": "article-west-ascendant-capricorn",
@@ -47640,7 +47640,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-capricorn.json"
   },
   {
    "id": "article-west-ascendant-aquarius",
@@ -47661,7 +47661,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-aquarius.json"
   },
   {
    "id": "article-west-ascendant-pisces",
@@ -47682,7 +47682,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ascendant-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-ascendant-pisces.json"
   },
   {
    "id": "article-west-uranus-in-aries",
@@ -47703,7 +47703,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-aries.json"
   },
   {
    "id": "article-west-uranus-in-taurus",
@@ -47724,7 +47724,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-taurus.json"
   },
   {
    "id": "article-west-uranus-in-gemini",
@@ -47745,7 +47745,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-gemini.json"
   },
   {
    "id": "article-west-uranus-in-cancer",
@@ -47766,7 +47766,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-cancer.json"
   },
   {
    "id": "article-west-uranus-in-leo",
@@ -47787,7 +47787,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-leo.json"
   },
   {
    "id": "article-west-uranus-in-virgo",
@@ -47808,7 +47808,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-virgo.json"
   },
   {
    "id": "article-west-uranus-in-libra",
@@ -47829,7 +47829,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-libra.json"
   },
   {
    "id": "article-west-uranus-in-scorpio",
@@ -47850,7 +47850,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-scorpio.json"
   },
   {
    "id": "article-west-uranus-in-sagittarius",
@@ -47871,7 +47871,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-sagittarius.json"
   },
   {
    "id": "article-west-uranus-in-capricorn",
@@ -47892,7 +47892,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-capricorn.json"
   },
   {
    "id": "article-west-uranus-in-aquarius",
@@ -47913,7 +47913,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-aquarius.json"
   },
   {
    "id": "article-west-uranus-in-pisces",
@@ -47934,7 +47934,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-pisces.json"
   },
   {
    "id": "article-west-neptune-in-aries",
@@ -47955,7 +47955,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-aries.json"
   },
   {
    "id": "article-west-neptune-in-taurus",
@@ -47976,7 +47976,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-taurus.json"
   },
   {
    "id": "article-west-neptune-in-gemini",
@@ -47997,7 +47997,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-gemini.json"
   },
   {
    "id": "article-west-neptune-in-cancer",
@@ -48018,7 +48018,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-cancer.json"
   },
   {
    "id": "article-west-neptune-in-leo",
@@ -48039,7 +48039,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-leo.json"
   },
   {
    "id": "article-west-neptune-in-virgo",
@@ -48060,7 +48060,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-virgo.json"
   },
   {
    "id": "article-west-neptune-in-libra",
@@ -48081,7 +48081,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-libra.json"
   },
   {
    "id": "article-west-neptune-in-scorpio",
@@ -48102,7 +48102,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-scorpio.json"
   },
   {
    "id": "article-west-neptune-in-sagittarius",
@@ -48123,7 +48123,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-sagittarius.json"
   },
   {
    "id": "article-west-neptune-in-capricorn",
@@ -48144,7 +48144,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-capricorn.json"
   },
   {
    "id": "article-west-neptune-in-aquarius",
@@ -48165,7 +48165,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-aquarius.json"
   },
   {
    "id": "article-west-neptune-in-pisces",
@@ -48186,7 +48186,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-pisces.json"
   },
   {
    "id": "article-west-pluto-in-aries",
@@ -48207,7 +48207,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-aries.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-aries.json"
   },
   {
    "id": "article-west-pluto-in-taurus",
@@ -48228,7 +48228,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-taurus.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-taurus.json"
   },
   {
    "id": "article-west-pluto-in-gemini",
@@ -48249,7 +48249,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-gemini.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-gemini.json"
   },
   {
    "id": "article-west-pluto-in-cancer",
@@ -48270,7 +48270,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-cancer.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-cancer.json"
   },
   {
    "id": "article-west-pluto-in-leo",
@@ -48291,7 +48291,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-leo.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-leo.json"
   },
   {
    "id": "article-west-pluto-in-virgo",
@@ -48312,7 +48312,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-virgo.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-virgo.json"
   },
   {
    "id": "article-west-pluto-in-libra",
@@ -48333,7 +48333,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-libra.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-libra.json"
   },
   {
    "id": "article-west-pluto-in-scorpio",
@@ -48354,7 +48354,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-scorpio.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-scorpio.json"
   },
   {
    "id": "article-west-pluto-in-sagittarius",
@@ -48375,7 +48375,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-sagittarius.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-sagittarius.json"
   },
   {
    "id": "article-west-pluto-in-capricorn",
@@ -48396,7 +48396,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-capricorn.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-capricorn.json"
   },
   {
    "id": "article-west-pluto-in-aquarius",
@@ -48417,7 +48417,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-aquarius.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-aquarius.json"
   },
   {
    "id": "article-west-pluto-in-pisces",
@@ -48438,7 +48438,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-pisces.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-pisces.json"
   },
   {
    "id": "article-west-uranus-in-house-1",
@@ -48459,7 +48459,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-1.json"
   },
   {
    "id": "article-west-uranus-in-house-2",
@@ -48480,7 +48480,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-2.json"
   },
   {
    "id": "article-west-uranus-in-house-3",
@@ -48501,7 +48501,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-3.json"
   },
   {
    "id": "article-west-uranus-in-house-4",
@@ -48522,7 +48522,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-4.json"
   },
   {
    "id": "article-west-uranus-in-house-5",
@@ -48543,7 +48543,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-5.json"
   },
   {
    "id": "article-west-uranus-in-house-6",
@@ -48564,7 +48564,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-6.json"
   },
   {
    "id": "article-west-uranus-in-house-7",
@@ -48585,7 +48585,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-7.json"
   },
   {
    "id": "article-west-uranus-in-house-8",
@@ -48606,7 +48606,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-8.json"
   },
   {
    "id": "article-west-uranus-in-house-9",
@@ -48627,7 +48627,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-9.json"
   },
   {
    "id": "article-west-uranus-in-house-10",
@@ -48648,7 +48648,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-10.json"
   },
   {
    "id": "article-west-uranus-in-house-11",
@@ -48669,7 +48669,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-11.json"
   },
   {
    "id": "article-west-uranus-in-house-12",
@@ -48690,7 +48690,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-uranus-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-uranus-in-house-12.json"
   },
   {
    "id": "article-west-neptune-in-house-1",
@@ -48711,7 +48711,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-1.json"
   },
   {
    "id": "article-west-neptune-in-house-2",
@@ -48732,7 +48732,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-2.json"
   },
   {
    "id": "article-west-neptune-in-house-3",
@@ -48753,7 +48753,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-3.json"
   },
   {
    "id": "article-west-neptune-in-house-4",
@@ -48774,7 +48774,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-4.json"
   },
   {
    "id": "article-west-neptune-in-house-5",
@@ -48795,7 +48795,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-5.json"
   },
   {
    "id": "article-west-neptune-in-house-6",
@@ -48816,7 +48816,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-6.json"
   },
   {
    "id": "article-west-neptune-in-house-7",
@@ -48837,7 +48837,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-7.json"
   },
   {
    "id": "article-west-neptune-in-house-8",
@@ -48858,7 +48858,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-8.json"
   },
   {
    "id": "article-west-neptune-in-house-9",
@@ -48879,7 +48879,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-9.json"
   },
   {
    "id": "article-west-neptune-in-house-10",
@@ -48900,7 +48900,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-10.json"
   },
   {
    "id": "article-west-neptune-in-house-11",
@@ -48921,7 +48921,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-11.json"
   },
   {
    "id": "article-west-neptune-in-house-12",
@@ -48942,7 +48942,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-neptune-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-neptune-in-house-12.json"
   },
   {
    "id": "article-west-pluto-in-house-1",
@@ -48963,7 +48963,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-1.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-1.json"
   },
   {
    "id": "article-west-pluto-in-house-2",
@@ -48984,7 +48984,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-2.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-2.json"
   },
   {
    "id": "article-west-pluto-in-house-3",
@@ -49005,7 +49005,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-3.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-3.json"
   },
   {
    "id": "article-west-pluto-in-house-4",
@@ -49026,7 +49026,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-4.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-4.json"
   },
   {
    "id": "article-west-pluto-in-house-5",
@@ -49047,7 +49047,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-5.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-5.json"
   },
   {
    "id": "article-west-pluto-in-house-6",
@@ -49068,7 +49068,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-6.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-6.json"
   },
   {
    "id": "article-west-pluto-in-house-7",
@@ -49089,7 +49089,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-7.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-7.json"
   },
   {
    "id": "article-west-pluto-in-house-8",
@@ -49110,7 +49110,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-8.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-8.json"
   },
   {
    "id": "article-west-pluto-in-house-9",
@@ -49131,7 +49131,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-9.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-9.json"
   },
   {
    "id": "article-west-pluto-in-house-10",
@@ -49152,7 +49152,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-10.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-10.json"
   },
   {
    "id": "article-west-pluto-in-house-11",
@@ -49173,7 +49173,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-11.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-11.json"
   },
   {
    "id": "article-west-pluto-in-house-12",
@@ -49194,7 +49194,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-pluto-in-house-12.json"
+   "bodyUrl": "assets/data/articles-west/west-pluto-in-house-12.json"
   },
   {
    "id": "article-west-aspect-conjunction-sun-moon",
@@ -49215,7 +49215,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-conjunction-sun-moon.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-conjunction-sun-moon.json"
   },
   {
    "id": "article-west-aspect-conjunction-sun-saturn",
@@ -49236,7 +49236,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-conjunction-sun-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-conjunction-sun-saturn.json"
   },
   {
    "id": "article-west-aspect-conjunction-moon-saturn",
@@ -49257,7 +49257,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-conjunction-moon-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-conjunction-moon-saturn.json"
   },
   {
    "id": "article-west-aspect-conjunction-venus-mars",
@@ -49278,7 +49278,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-conjunction-venus-mars.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-conjunction-venus-mars.json"
   },
   {
    "id": "article-west-aspect-conjunction-mercury-saturn",
@@ -49299,7 +49299,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-conjunction-mercury-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-conjunction-mercury-saturn.json"
   },
   {
    "id": "article-west-aspect-conjunction-jupiter-saturn",
@@ -49320,7 +49320,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-conjunction-jupiter-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-conjunction-jupiter-saturn.json"
   },
   {
    "id": "article-west-aspect-conjunction-moon-pluto",
@@ -49341,7 +49341,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-conjunction-moon-pluto.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-conjunction-moon-pluto.json"
   },
   {
    "id": "article-west-aspect-sextile-sun-moon",
@@ -49362,7 +49362,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-sextile-sun-moon.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-sextile-sun-moon.json"
   },
   {
    "id": "article-west-aspect-sextile-sun-saturn",
@@ -49383,7 +49383,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-sextile-sun-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-sextile-sun-saturn.json"
   },
   {
    "id": "article-west-aspect-sextile-moon-saturn",
@@ -49404,7 +49404,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-sextile-moon-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-sextile-moon-saturn.json"
   },
   {
    "id": "article-west-aspect-sextile-venus-mars",
@@ -49425,7 +49425,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-sextile-venus-mars.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-sextile-venus-mars.json"
   },
   {
    "id": "article-west-aspect-sextile-mercury-saturn",
@@ -49446,7 +49446,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-sextile-mercury-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-sextile-mercury-saturn.json"
   },
   {
    "id": "article-west-aspect-sextile-jupiter-saturn",
@@ -49467,7 +49467,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-sextile-jupiter-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-sextile-jupiter-saturn.json"
   },
   {
    "id": "article-west-aspect-sextile-moon-pluto",
@@ -49488,7 +49488,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-sextile-moon-pluto.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-sextile-moon-pluto.json"
   },
   {
    "id": "article-west-aspect-square-sun-moon",
@@ -49509,7 +49509,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-square-sun-moon.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-square-sun-moon.json"
   },
   {
    "id": "article-west-aspect-square-sun-saturn",
@@ -49530,7 +49530,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-square-sun-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-square-sun-saturn.json"
   },
   {
    "id": "article-west-aspect-square-moon-saturn",
@@ -49551,7 +49551,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-square-moon-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-square-moon-saturn.json"
   },
   {
    "id": "article-west-aspect-square-venus-mars",
@@ -49572,7 +49572,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-square-venus-mars.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-square-venus-mars.json"
   },
   {
    "id": "article-west-aspect-square-mercury-saturn",
@@ -49593,7 +49593,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-square-mercury-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-square-mercury-saturn.json"
   },
   {
    "id": "article-west-aspect-square-jupiter-saturn",
@@ -49614,7 +49614,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-square-jupiter-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-square-jupiter-saturn.json"
   },
   {
    "id": "article-west-aspect-square-moon-pluto",
@@ -49635,7 +49635,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-square-moon-pluto.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-square-moon-pluto.json"
   },
   {
    "id": "article-west-aspect-trine-sun-moon",
@@ -49656,7 +49656,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-trine-sun-moon.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-trine-sun-moon.json"
   },
   {
    "id": "article-west-aspect-trine-sun-saturn",
@@ -49677,7 +49677,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-trine-sun-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-trine-sun-saturn.json"
   },
   {
    "id": "article-west-aspect-trine-moon-saturn",
@@ -49698,7 +49698,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-trine-moon-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-trine-moon-saturn.json"
   },
   {
    "id": "article-west-aspect-trine-venus-mars",
@@ -49719,7 +49719,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-trine-venus-mars.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-trine-venus-mars.json"
   },
   {
    "id": "article-west-aspect-trine-mercury-saturn",
@@ -49740,7 +49740,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-trine-mercury-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-trine-mercury-saturn.json"
   },
   {
    "id": "article-west-aspect-trine-jupiter-saturn",
@@ -49761,7 +49761,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-trine-jupiter-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-trine-jupiter-saturn.json"
   },
   {
    "id": "article-west-aspect-trine-moon-pluto",
@@ -49782,7 +49782,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-trine-moon-pluto.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-trine-moon-pluto.json"
   },
   {
    "id": "article-west-aspect-opposition-sun-moon",
@@ -49803,7 +49803,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-opposition-sun-moon.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-opposition-sun-moon.json"
   },
   {
    "id": "article-west-aspect-opposition-sun-saturn",
@@ -49824,7 +49824,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-opposition-sun-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-opposition-sun-saturn.json"
   },
   {
    "id": "article-west-aspect-opposition-moon-saturn",
@@ -49845,7 +49845,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-opposition-moon-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-opposition-moon-saturn.json"
   },
   {
    "id": "article-west-aspect-opposition-venus-mars",
@@ -49866,7 +49866,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-opposition-venus-mars.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-opposition-venus-mars.json"
   },
   {
    "id": "article-west-aspect-opposition-mercury-saturn",
@@ -49887,7 +49887,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-opposition-mercury-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-opposition-mercury-saturn.json"
   },
   {
    "id": "article-west-aspect-opposition-jupiter-saturn",
@@ -49908,7 +49908,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-opposition-jupiter-saturn.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-opposition-jupiter-saturn.json"
   },
   {
    "id": "article-west-aspect-opposition-moon-pluto",
@@ -49929,7 +49929,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-aspect-opposition-moon-pluto.json"
+   "bodyUrl": "assets/data/articles-west/west-aspect-opposition-moon-pluto.json"
   },
   {
    "id": "article-west-mercury-retrograde",
@@ -49950,7 +49950,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-mercury-retrograde.json"
+   "bodyUrl": "assets/data/articles-west/west-mercury-retrograde.json"
   },
   {
    "id": "article-west-saturn-return",
@@ -49971,7 +49971,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-saturn-return.json"
+   "bodyUrl": "assets/data/articles-west/west-saturn-return.json"
   },
   {
    "id": "article-west-chiron",
@@ -49992,7 +49992,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-chiron.json"
+   "bodyUrl": "assets/data/articles-west/west-chiron.json"
   },
   {
    "id": "article-west-lilith",
@@ -50013,7 +50013,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-lilith.json"
+   "bodyUrl": "assets/data/articles-west/west-lilith.json"
   },
   {
    "id": "article-west-north-node",
@@ -50034,7 +50034,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-north-node.json"
+   "bodyUrl": "assets/data/articles-west/west-north-node.json"
   },
   {
    "id": "article-west-south-node",
@@ -50055,7 +50055,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-south-node.json"
+   "bodyUrl": "assets/data/articles-west/west-south-node.json"
   },
   {
    "id": "article-west-progressed-moon",
@@ -50076,7 +50076,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-progressed-moon.json"
+   "bodyUrl": "assets/data/articles-west/west-progressed-moon.json"
   },
   {
    "id": "article-west-solar-return",
@@ -50097,7 +50097,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-solar-return.json"
+   "bodyUrl": "assets/data/articles-west/west-solar-return.json"
   },
   {
    "id": "article-west-secondary-progressions",
@@ -50118,7 +50118,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-secondary-progressions.json"
+   "bodyUrl": "assets/data/articles-west/west-secondary-progressions.json"
   },
   {
    "id": "article-west-seventh-house",
@@ -50139,7 +50139,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-seventh-house.json"
+   "bodyUrl": "assets/data/articles-west/west-seventh-house.json"
   },
   {
    "id": "article-west-eighth-house",
@@ -50160,7 +50160,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-eighth-house.json"
+   "bodyUrl": "assets/data/articles-west/west-eighth-house.json"
   },
   {
    "id": "article-west-twelfth-house",
@@ -50181,7 +50181,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-twelfth-house.json"
+   "bodyUrl": "assets/data/articles-west/west-twelfth-house.json"
   },
   {
    "id": "article-west-ruler-of-chart",
@@ -50202,7 +50202,7 @@
    "publishedAt": "2026-12-11",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-vedic/west-ruler-of-chart.json"
+   "bodyUrl": "assets/data/articles-west/west-ruler-of-chart.json"
   }
  ]
 }
