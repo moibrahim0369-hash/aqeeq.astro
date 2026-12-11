@@ -1,0 +1,16 @@
+.af-panel{box-sizing:border-box;scroll-margin-block-start:18px;padding:clamp(16px,4vw,36px);margin:1.55rem 0 2.15rem;border:1px solid #e6d6c1;border-radius:20px;background:linear-gradient(145deg,#fffdfa,#f7efe3);color:#32232a}
+.af-panel .af-kicker{font-weight:700;color:#705037;margin:0;font-size:.88rem}
+.af-panel h2{color:#631d32;margin:.12rem 0 .35rem;font-size:clamp(1.95rem,6vw,2.7rem);line-height:1.2}
+.af-panel .af-summary{margin:0 0 1rem;color:#473841}
+.af-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.34rem}
+.af-controls[hidden]{display:none}
+.af-controls button{font-family:inherit;font-weight:700;font-size:.87rem;min-height:44px;border-radius:9px;color:#5a2636;background:#fffefa;border:1px solid #e5d6c2;cursor:pointer}
+.af-controls button[aria-pressed=true]{color:#fff7e8;border-color:#631f35;background:#631f35}
+.af-panel .af-status{margin:.65rem 0;font-size:.88rem;font-weight:700;color:#69452d}
+.af-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;list-style:none;padding:0;margin:0}
+.af-grid a{display:flex;align-items:center;min-height:44px;gap:.45rem;padding:.38rem .55rem;border:1px solid #e9dbca;border-radius:9px;background:#fffefa;color:#542034;text-decoration:none}
+.af-grid a:hover{background:#f4e7d6;border-color:#c69f6e}
+.af-panel :is(a,button):focus-visible{outline:2px solid #a17341;outline-offset:2px}
+.af-sign{color:#966730;font-size:1.08rem;flex:none}
+.af-arrow{margin-inline-start:auto;color:#764c32}
+@media(max-width:570px){.af-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

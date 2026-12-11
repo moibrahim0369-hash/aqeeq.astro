@@ -86,3 +86,8 @@ html[dir=ltr] header.aqh-header .aqh-brand .aqh-brand-wordmark [lang=ar]{display
 html[dir=ltr] header.aqh-header .aqh-brand .aqh-brand-wordmark [lang=en]{display:inline;font-size:.81em;letter-spacing:.055em}
 header.aqh-header .aqh-brand .aqh-emblem{order:-1}
 @media(max-width:370px){header.aqh-header .aqh-brand .aqh-brand-wordmark{font-size:.91rem}}
+
+/* Official entry to the existing free zodiac forecasts. */
+#signs .wrap .aq-free-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .7rem;width:fit-content;max-width:100%;margin:1rem auto;padding:.62rem .95rem;min-height:44px;border:1px solid #d5b684;border-radius:16px;background:#f6ead8;color:#5e2036!important;text-decoration:none!important;font-weight:750}
+#signs .wrap .aq-free-entry small{color:#634a3c;font-size:.78rem}
+.aqh-header .aq-strip .aq-free-header{border-color:#e4d4bc;color:#631f35!important;background:#fffaf0}
