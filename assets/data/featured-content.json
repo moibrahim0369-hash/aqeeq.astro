@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T05:36:56+02:00",
+ "updatedAt": "2026-12-11T06:24:15+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -5522,9 +5522,10 @@
    "coverImage": "assets/images/articles/release-20261124/desire-rhythms-differ.jpg",
    "hook": "«لماذا لا يريدني كما أريده؟» تُقال هذه الجملة في العتمة أكثر مما تُقال في الضوء. وعلى الجهة الأخرى من الغرفة جملة لا تُقال أيضًا: «لماذا يُطلب مني ما لا أحتمل الآن؟» كل واحد يحمل وجعه كاملًا، ويظن أن الآخر هو الغائب عن الحكاية.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/desire-rhythms-differ.json"
+   "bodyUrl": "assets/data/articles-20261124/desire-rhythms-differ.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-saju-day-master",
@@ -5581,7 +5582,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/lonely-inside-relationship.json"
+   "bodyUrl": "assets/data/articles-20261124/lonely-inside-relationship.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-tarot-true-history",
@@ -5643,7 +5645,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/love-languages-mismatch.json"
+   "bodyUrl": "assets/data/articles-20261124/love-languages-mismatch.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-over-giving-in-love",
@@ -5662,9 +5665,10 @@
    "coverImage": "assets/images/articles/release-20261124/over-giving-in-love.jpg",
    "hook": "أنت الشخص الذي يحضر دائمًا: تحل الأزمات، وتتذكر التفاصيل، وتتنازل قبل أن يُطلب منك. وفي لحظة هادئة يسألك أحدهم: وأنت، ماذا تحتاج؟ فتكتشف أن الجواب أصعب مما ظننت.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/over-giving-in-love.json"
+   "bodyUrl": "assets/data/articles-20261124/over-giving-in-love.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-repeating-love-patterns",
@@ -5685,7 +5689,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/repeating-love-patterns.json"
+   "bodyUrl": "assets/data/articles-20261124/repeating-love-patterns.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-ideal-type-image",
@@ -5706,7 +5711,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/ideal-type-image.json"
+   "bodyUrl": "assets/data/articles-20261124/ideal-type-image.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-the-one-who-leaves",
@@ -5726,7 +5732,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/the-one-who-leaves.json"
+   "bodyUrl": "assets/data/articles-20261124/the-one-who-leaves.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-conscious-loyalty",
@@ -5747,7 +5754,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/conscious-loyalty.json"
+   "bodyUrl": "assets/data/articles-20261124/conscious-loyalty.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-repeating-numbers-meaning",
@@ -5792,7 +5800,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/love-bombing-early-excess.json"
+   "bodyUrl": "assets/data/articles-20261124/love-bombing-early-excess.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-when-longing-becomes-preoccupation",
@@ -5814,7 +5823,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/when-longing-becomes-preoccupation.json"
+   "bodyUrl": "assets/data/articles-20261124/when-longing-becomes-preoccupation.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-late-message-reassurance",
@@ -5836,7 +5846,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/late-message-reassurance.json"
+   "bodyUrl": "assets/data/articles-20261124/late-message-reassurance.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-reading-red-flags",
@@ -5858,7 +5869,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/reading-red-flags.json"
+   "bodyUrl": "assets/data/articles-20261124/reading-red-flags.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-how-you-love-identity",
@@ -6613,9 +6625,10 @@
    "coverImage": "assets/images/articles/release-20261124/synastry-long-term.jpg",
    "hook": "في الشهور الأولى يلمع كل شيء. السؤال الحقيقي يأتي في الشهر الثامن عشر، حين يصير الأحد مجرد أحد. وللتقليد الفلكي نقاط يربطها بالبقاء لا بالشرارة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/synastry-long-term.json"
+   "bodyUrl": "assets/data/articles-20261124/synastry-long-term.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-synastry-attraction-chemistry",
@@ -6634,9 +6647,10 @@
    "coverImage": "assets/images/articles/release-20261124/synastry-attraction-chemistry.jpg",
    "hook": "تدخل غرفة فتشعر بشدّ نحو شخص لم تكلمه بعد. التقليد الفلكي لا يسمي هذا قدرًا، لكنه يعرف أين يبحث حين يسألونه: لماذا هو؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/synastry-attraction-chemistry.json"
+   "bodyUrl": "assets/data/articles-20261124/synastry-attraction-chemistry.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-synastry-obsession-intensity",
@@ -6654,9 +6668,10 @@
    "coverImage": "assets/images/articles/release-20261124/synastry-obsession-intensity.jpg",
    "hook": "تعرف أن العلاقة تؤذيك، وتعرف أنك تستطيع المغادرة، ومع ذلك تعود. هذا ليس ضعفًا بالضرورة. هو ما يسميه التقليد الفلكي تلامس بلوتو، ويستحق أن تفهمه قبل أن تحكم على نفسك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/synastry-obsession-intensity.json"
+   "bodyUrl": "assets/data/articles-20261124/synastry-obsession-intensity.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-synastry-karmic-soulmate",
@@ -6675,9 +6690,10 @@
    "coverImage": "assets/images/articles/release-20261124/synastry-karmic-soulmate.jpg",
    "hook": "تقابل شخصًا وتشعر أنك التقيته من قبل. يسمي الفلك هذا الشعور بلغة العقد القمرية وزحل، ويصف علاقات «القدر» التي تأتي لتعلّمك شيئًا لا لتريحك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/synastry-karmic-soulmate.json"
+   "bodyUrl": "assets/data/articles-20261124/synastry-karmic-soulmate.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-emotional-vs-physical-compatibility",
@@ -6696,9 +6712,10 @@
    "coverImage": "assets/images/articles/release-20261124/emotional-vs-physical-compatibility.jpg",
    "hook": "بعض الثنائيات تتحدث ساعات ولا تنجذب، وبعضها ينجذب بقوة ولا يستطيع أن يجلس معًا في صمت. التقليد الفلكي يفسر الفرق بين «من أرتاح إليه» و«من أرغب فيه».",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/emotional-vs-physical-compatibility.json"
+   "bodyUrl": "assets/data/articles-20261124/emotional-vs-physical-compatibility.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-eighth-house-synastry",
@@ -6716,9 +6733,10 @@
    "coverImage": "assets/images/articles/release-20261124/eighth-house-synastry.jpg",
    "hook": "البيت الثامن هو بيت ما لا يُقال على مائدة العشاء: المال المشترك، والخوف، والقرب الذي لا يدخله الجميع، وما يملكه أحدنا من الآخر. وحين يقع فيه كوكب من خريطة شريكك، تتغير العلاقة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/eighth-house-synastry.json"
+   "bodyUrl": "assets/data/articles-20261124/eighth-house-synastry.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-synastry-vs-sun-sign",
@@ -6735,9 +6753,10 @@
    "coverImage": "assets/images/articles/release-20261124/synastry-vs-sun-sign.jpg",
    "hook": "قالوا لك إن الحمل والجدي لا يصلحان، وتعيش مع جدي منذ خمس سنوات. أو قالوا إن الأسد والقوس سيشتعلان، وتفرقتما بعد شهرين. ما الذي يحدث؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/synastry-vs-sun-sign.json"
+   "bodyUrl": "assets/data/articles-20261124/synastry-vs-sun-sign.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-star-crossed-venus-transformation",
@@ -6756,9 +6775,10 @@
    "coverImage": "assets/images/articles/release-20261124/star-crossed-venus-transformation.jpg",
    "hook": "في كل ثقافة قصة عن عاشقين لم يُسمح لهما. والتقليد الفلكي يقرأ الفكرة نفسها في الخريطة: الزهرة حين تلمسها الكواكب الثقيلة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/star-crossed-venus-transformation.json"
+   "bodyUrl": "assets/data/articles-20261124/star-crossed-venus-transformation.json",
+   "updatedAt": "2026-12-11T05:55:08+02:00"
   },
   {
    "id": "article-out-of-bounds-planet-by-planet",
@@ -7044,9 +7064,10 @@
    "coverImage": "assets/images/articles/release-20261124/venus-sign-compatibility.jpg",
    "hook": "ربما كان برجك الشمسي لا يشبهك في الحب. السبب أن الحب تقرأه زهرتك، لا شمسك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/venus-sign-compatibility.json"
+   "bodyUrl": "assets/data/articles-20261124/venus-sign-compatibility.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-zodiac-compatibility-guide",
@@ -7064,9 +7085,10 @@
    "coverImage": "assets/images/articles/release-20261124/zodiac-compatibility-guide.jpg",
    "hook": "كل مجلة لها جدول توافق. لكن الجدول يحمل وراءه قاعدة بسيطة يمكنك أن تفهمها بنفسك وتتجاوز بها كل الجداول.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/zodiac-compatibility-guide.json"
+   "bodyUrl": "assets/data/articles-20261124/zodiac-compatibility-guide.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-sun-in-twelve-signs",
@@ -7165,9 +7187,10 @@
    "coverImage": "assets/images/articles/release-20261124/mars-venus-love-archetype.jpg",
    "hook": "اجمع مريخك وزهرتك في نظرة واحدة، وستفهم لماذا يقول لك من يعرفك جيدًا: لم أتوقع أنك هكذا.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/mars-venus-love-archetype.json"
+   "bodyUrl": "assets/data/articles-20261124/mars-venus-love-archetype.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-when-you-meet-someone-astrology-timing",
@@ -7186,9 +7209,10 @@
    "coverImage": "assets/images/articles/release-20261124/when-you-meet-someone-astrology-timing.jpg",
    "hook": "كل من ينتظر الحب يسأل عن موعده. والتقليد الفلكي لا يعطي موعدًا، يعطي نوافذ يقول إن العلاقات تظهر فيها أكثر.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/when-you-meet-someone-astrology-timing.json"
+   "bodyUrl": "assets/data/articles-20261124/when-you-meet-someone-astrology-timing.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-rising-sign-compatibility",
@@ -7206,9 +7230,10 @@
    "coverImage": "assets/images/articles/release-20261124/rising-sign-compatibility.jpg",
    "hook": "الطالع هو البرج الذي كان يصعد فوق الأفق الشرقي لحظة ولادتك، والهابط هو البرج الذي كان يغيب في الجهة المقابلة. بينهما ستة أبراج بالضبط، وبينهما في الحب حكاية كاملة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/rising-sign-compatibility.json"
+   "bodyUrl": "assets/data/articles-20261124/rising-sign-compatibility.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-year-ahead-how-to-read-2027",
@@ -7701,9 +7726,10 @@
    "coverImage": "assets/images/articles/release-20261124c/what-makes-you-fall-in-love.jpg",
    "hook": "لا تقع في الحب حيث تظن. من تنجذب إليه يتبع حاجة لم تسمّها بعد.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/what-makes-you-fall-in-love.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/what-makes-you-fall-in-love.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-flirt-and-charm-by-element",
@@ -7721,9 +7747,10 @@
    "coverImage": "assets/images/articles/release-20261124c/flirt-and-charm-by-element.jpg",
    "hook": "المغازلة لغة، ولكل واحد لهجته. والجاذبية الحقيقية حضور يعرف نفسه.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/flirt-and-charm-by-element.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/flirt-and-charm-by-element.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-romance-trope-and-partner-type",
@@ -7741,9 +7768,10 @@
    "coverImage": "assets/images/articles/release-20261124c/romance-trope-and-partner-type.jpg",
    "hook": "نتعلم الحب من القصص قبل أن نتعلمه من الحياة. ولهذا نحمل في رؤوسنا حبكات جاهزة نحاول أن نعيشها، وقد تناسبنا وقد لا تناسبنا.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/romance-trope-and-partner-type.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/romance-trope-and-partner-type.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-green-and-red-flags-by-element",
@@ -7761,9 +7789,10 @@
    "coverImage": "assets/images/articles/release-20261124c/green-and-red-flags-by-element.jpg",
    "hook": "تدخل العلاقة وفي حقيبتك أشياء لا تراها: ما يريح من يحبك، وما يوجعه من غير أن تقصد. لكل عنصر منها نصيب من الاثنين.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/green-and-red-flags-by-element.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/green-and-red-flags-by-element.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-signs-of-interest-do-they-like-me",
@@ -7781,9 +7810,10 @@
    "coverImage": "assets/images/articles/release-20261124c/signs-of-interest-do-they-like-me.jpg",
    "hook": "نقرأ رسالة من سطرين خمس مرات، ونفسر كل فاصلة. والجواب أقرب من التخمين غالبًا، لكنه يحتاج إلى سؤال.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/signs-of-interest-do-they-like-me.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/signs-of-interest-do-they-like-me.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-first-move-and-love-confession",
@@ -7801,9 +7831,10 @@
    "coverImage": "assets/images/articles/release-20261124c/first-move-and-love-confession.jpg",
    "hook": "المبادرة ليست تنازلًا. هي معلومة تحصل عليها بثمن صغير، بدل أن تدفع أضعافه في الانتظار.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/first-move-and-love-confession.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/first-move-and-love-confession.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-hook-and-third-person-doubts",
@@ -7821,9 +7852,10 @@
    "coverImage": "assets/images/articles/release-20261124c/hook-and-third-person-doubts.jpg",
    "hook": "ليس كل غموض لعبة. هناك فرق بين من يحتاج وقتًا ومن يطيل انتظارك، وفرق ثالث بين الشك والمعلومة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/hook-and-third-person-doubts.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/hook-and-third-person-doubts.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-cheating-loyalty-and-obsession",
@@ -7841,9 +7873,10 @@
    "coverImage": "assets/images/articles/release-20261124c/cheating-loyalty-and-obsession.jpg",
    "hook": "لا يوجد برج خائن ولا برج وفي. توجد ظروف وقرارات، ونحن نحب أن نحمّل النجوم ما نخاف أن نواجهه.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/cheating-loyalty-and-obsession.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/cheating-loyalty-and-obsession.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-why-relationships-dont-last-and-habits",
@@ -7861,9 +7894,10 @@
    "coverImage": "assets/images/articles/release-20261124c/why-relationships-dont-last-and-habits.jpg",
    "hook": "إن تكررت النهاية فهناك شيء يتكرر في البداية. وغالبًا لا تراه لأنه يشبهك أكثر مما يشبه الطرف الآخر.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/why-relationships-dont-last-and-habits.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/why-relationships-dont-last-and-habits.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-meeting-love-and-readiness",
@@ -7881,9 +7915,10 @@
    "coverImage": "assets/images/articles/release-20261124c/meeting-love-and-readiness.jpg",
    "hook": "لا أحد يعرف المكان الذي يُكتب فيه لقاء الحب. لكن هناك أماكن يزيد فيها الاحتمال، وعلامات داخلية تقول إن الباب مفتوح من جهتك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/meeting-love-and-readiness.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/meeting-love-and-readiness.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-partner-you-need-vs-want",
@@ -7901,9 +7936,10 @@
    "coverImage": "assets/images/articles/release-20261124c/partner-you-need-vs-want.jpg",
    "hook": "ما تريده يثيرك، وما تحتاجه يريحك. وفي البدايات قد لا يكونان شخصًا واحدًا، ومن هنا تبدأ الحيرة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/partner-you-need-vs-want.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/partner-you-need-vs-want.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-marriage-happiness-and-love-forecast",
@@ -7921,9 +7957,10 @@
    "coverImage": "assets/images/articles/release-20261124c/marriage-happiness-and-love-forecast.jpg",
    "hook": "لا يوجد فلك يتنبأ بالسعادة. لكن توجد عادات تصنعها ومواسم تفسرها.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/marriage-happiness-and-love-forecast.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/marriage-happiness-and-love-forecast.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-ghosting-types-and-saying-it-honestly",
@@ -7941,9 +7978,10 @@
    "coverImage": "assets/images/articles/release-20261124c/ghosting-types-and-saying-it-honestly.jpg",
    "hook": "ظهرت علامة القراءة تحت رسالتك، ثم لم يأتِ شيء. الاختفاء له أنواع، وتحت كل نوع منها خوف مختلف عن الآخر.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/ghosting-types-and-saying-it-honestly.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/ghosting-types-and-saying-it-honestly.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-deepest-fear-and-hidden-side-moon",
@@ -8201,9 +8239,10 @@
    "coverImage": "assets/images/articles/release-20261124c/relationship-feelings-check.jpg",
    "hook": "أحيانًا يعرف الحدس قبل المنطق بأيام. خمسة أسئلة صغيرة قد تضع كلمات على ما تشعر به، من غير أن تصدر حكمًا على أحد.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/relationship-feelings-check.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/relationship-feelings-check.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-feng-shui-home-luck",
@@ -8466,9 +8505,10 @@
    "coverImage": "assets/images/articles/release-20261124d/twin-flame-soulmate-karmic.jpg",
    "hook": "بعض العلاقات لا تشبه غيرها. تدخل حياتك فتقلبها، ثم يعطيها الناس اسمًا كبيرًا ليفهموا لماذا هزّتهم هكذا.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/twin-flame-soulmate-karmic.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/twin-flame-soulmate-karmic.json",
+   "updatedAt": "2026-12-11T06:15:57+02:00"
   },
   {
    "id": "article-kpop-idol-match-game",
@@ -8506,9 +8546,10 @@
    "coverImage": "assets/images/articles/release-20261124d/keep-pursuing-this-love.jpg",
    "hook": "حين تسأل «هل أستمر؟» فإن تحت السؤال سؤالًا أصغر: ماذا أحتاج لأعرف؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/keep-pursuing-this-love.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/keep-pursuing-this-love.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-your-useless-talent",
@@ -8586,9 +8627,10 @@
    "coverImage": "assets/images/articles/release-20261124d/over-giver-in-love.jpg",
    "hook": "تعرف كم ملعقة سكر في فنجان كل من تحب، ولا أحد منهم يعرف كيف تحب قهوتك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/over-giver-in-love.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/over-giver-in-love.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-crush-moon-trigger-and-post-fight",
@@ -8606,9 +8648,10 @@
    "coverImage": "assets/images/articles/release-20261124d/crush-moon-trigger-and-post-fight.jpg",
    "hook": "ما الذي تحتاجه أنت حين تغضب أو تحب؟ لعبة القمر تبدأ بسؤال نفسك قبل أن تسأل عن غيرك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/crush-moon-trigger-and-post-fight.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/crush-moon-trigger-and-post-fight.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-dream-date-by-venus-and-heartbreaker",
@@ -8626,9 +8669,10 @@
    "coverImage": "assets/images/articles/release-20261124d/dream-date-by-venus-and-heartbreaker.jpg",
    "hook": "كل إنسان يحمل في رأسه موعدًا مثاليًا. لكن شكله يختلف بحسب ما يعتبره حنانًا.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/dream-date-by-venus-and-heartbreaker.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/dream-date-by-venus-and-heartbreaker.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-shortcut-to-their-heart",
@@ -8646,9 +8690,10 @@
    "coverImage": "assets/images/articles/release-20261124d/shortcut-to-their-heart.jpg",
    "hook": "القلب ليس قفلًا له رقم سري. لكن لكل إنسان لغة يفهمها أسرع من غيرها.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/shortcut-to-their-heart.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/shortcut-to-their-heart.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-marry-you-reflection-questions",
@@ -8666,9 +8711,10 @@
    "coverImage": "assets/images/articles/release-20261124d/marry-you-reflection-questions.jpg",
    "hook": "الحب يعرف كيف يرفع قلبك، ولا يعرف كيف يقرر من يدفع الإيجار ولا أين تقضيان العيد.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/marry-you-reflection-questions.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/marry-you-reflection-questions.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-saju-how-pillars-calculated",
@@ -8847,9 +8893,10 @@
    "coverImage": "assets/images/daily/pinkflame.jpg",
    "hook": "تدخل غرفة مزدحمة فتلتقط عيناك شخصًا واحدًا، ولم يقل شيئًا ولم يفعل شيئًا.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-pull.json"
+   "bodyUrl": "assets/data/articles-bold/bold-pull.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-intim",
@@ -8864,9 +8911,10 @@
    "coverImage": "assets/images/daily/firefaces-hd.jpg",
    "hook": "في القرب الحميم لغة كاملة من الإشارات، وأصعب ما فيها أن نسمّيها.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-intim.json"
+   "bodyUrl": "assets/data/articles-bold/bold-intim.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-fert",
@@ -8881,9 +8929,10 @@
    "coverImage": "assets/images/daily/pinkcrown.jpg",
    "hook": "في الشهر أيام ينفتح فيها الوجه ويكثر الكلام، وأيام يقترب فيها الصمت. كلاهما إيقاع طبيعي.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-fert.json"
+   "bodyUrl": "assets/data/articles-bold/bold-fert.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-unsaid",
@@ -8898,9 +8947,10 @@
    "coverImage": "assets/images/daily/flamehands-hd.jpg",
    "hook": "الليل لا يخلق الاشتياق. هو فقط يرفع الغطاء عن شيء كان يعمل تحت النهار كله.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-unsaid.json"
+   "bodyUrl": "assets/data/articles-bold/bold-unsaid.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-period",
@@ -8915,9 +8965,10 @@
    "coverImage": "assets/images/daily/purplecandle.jpg",
    "hook": "تلاحظ أنك لا تشبه نفسك منذ يومين، وأن الأشياء الصغيرة صارت تجرحك أسرع وتثقل عليك أكثر. قبل أن تحاسب نفسك، انظر إلى التقويم.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-period.json"
+   "bodyUrl": "assets/data/articles-bold/bold-period.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-karma",
@@ -8932,9 +8983,10 @@
    "coverImage": "assets/images/daily/harbordusk.jpg",
    "hook": "علاقة تعلّمك أكثر مما تريحك، وتعيد إليك الدرس نفسه بوجوه مختلفة.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-karma.json"
+   "bodyUrl": "assets/data/articles-bold/bold-karma.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-bodymem",
@@ -8949,9 +9001,10 @@
    "coverImage": "assets/images/daily/pinksmoke.jpg",
    "hook": "يمرّ عطر في مصعد فيتوقف نفَسك قبل أن تعرف السبب. ثم يأتي الوجه، ثم الصوت، ثم ذلك الزمن كله.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-bodymem.json"
+   "bodyUrl": "assets/data/articles-bold/bold-bodymem.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-dream",
@@ -8966,9 +9019,10 @@
    "coverImage": "assets/images/daily/moonwitch.jpg",
    "hook": "تستيقظ وفي صدرك ثقل غريب، لأن شخصًا غاب عن النهار حضر في الليل.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-dream.json"
+   "bodyUrl": "assets/data/articles-bold/bold-dream.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-cantstay",
@@ -8983,9 +9037,10 @@
    "coverImage": "assets/images/daily/bonfire.jpg",
    "hook": "يقترب حتى تظن أنه وصل. ثم يتأخر الرد يومًا، ثم يومين، ويعود بلطف كامل كأن شيئًا لم يحدث.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cantstay.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cantstay.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-pastlover",
@@ -9000,9 +9055,10 @@
    "coverImage": "assets/images/daily/mirrorfaces.jpg",
    "hook": "لا تريد أن تعرف فعلًا، ومع ذلك لا تتوقف عن البحث عن اسم أو صورة.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-pastlover.json"
+   "bodyUrl": "assets/data/articles-bold/bold-pastlover.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-shame",
@@ -9017,9 +9073,10 @@
    "coverImage": "assets/images/daily/candle2.jpg",
    "hook": "نخفي هذه الرغبة خلف الصمت والابتسامة. لا لأنها خطأ، بل لأن أحدًا لم يعلمنا كيف نسميها.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-shame.json"
+   "bodyUrl": "assets/data/articles-bold/bold-shame.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-pushpull",
@@ -9034,9 +9091,10 @@
    "coverImage": "assets/images/daily/heartswords.jpg",
    "hook": "يوم من الحرارة الكاملة، ثم صمت بارد، ثم عودة كأن شيئًا لم يكن.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-pushpull.json"
+   "bodyUrl": "assets/data/articles-bold/bold-pushpull.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-cycleup",
@@ -9051,9 +9109,10 @@
    "coverImage": "assets/images/daily/pinkforest.jpg",
    "hook": "بعد أيام الثقل يأتي أسبوع تتغير فيه المرآة والصوت والرغبة في الناس، فتظن أنها مصادفة حتى تعود كل شهر في موعدها.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cycleup.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cycleup.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-secret",
@@ -9068,9 +9127,10 @@
    "coverImage": "assets/images/daily/ref-darkflw-hd.jpg",
    "hook": "في الفلك، البيت الثاني عشر هو بيت ما يُخفى، وكل ما يعيش فيه يتعلق بالظل.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-secret.json"
+   "bodyUrl": "assets/data/articles-bold/bold-secret.json",
+   "updatedAt": "2026-12-11T06:23:51+02:00"
   },
   {
    "id": "article-bold-unavail",
