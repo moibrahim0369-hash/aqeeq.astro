@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T14:09:30+02:00",
+ "updatedAt": "2026-12-11T14:12:33+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31482,7 +31482,7 @@
    "coverImage": "assets/images/articles/2026-12-11/dark-red-sigil.jpg",
    "hook": "من يمسك الأسد لا يحتاج أن يقتله.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-strength-gentle.json"
   },
@@ -31629,7 +31629,7 @@
    "coverImage": "assets/images/articles/2026-12-11/knight-white-horse.jpg",
    "hook": "لا أحد في هذه الصورة يخفي شيئًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-star-hope.json"
   },
@@ -31839,7 +31839,7 @@
    "coverImage": "assets/images/articles/2026-12-11/rainbow-bridge.jpg",
    "hook": "في كل صورة ستة، هناك شيء يعود من مكان لم تراقبه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-six-return.json"
   },
@@ -31860,7 +31860,7 @@
    "coverImage": "assets/images/articles/2026-12-11/red-blur-field.jpg",
    "hook": "في كل صورة سبعة، شخص يفعل شيئًا وحده لا يراه أحد.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-seven-strategy.json"
   },
@@ -32249,7 +32249,7 @@
    "coverImage": "assets/images/brand/aqeeq-header-emblem.png",
    "hook": "لا شيء في هذه الطاقة يحدث بنصف قلب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-scorpio-death.json"
   },
@@ -32270,7 +32270,7 @@
    "coverImage": "assets/images/brand/logo-mark-160.png",
    "hook": "من يبحث عن الحقيقة الكاملة ينسى أن يمزج كأسه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-sagittarius-temperance.json"
   },
@@ -32459,7 +32459,7 @@
    "coverImage": "assets/images/daily/bluebody-hd.jpg",
    "hook": "زحل لا يعطي شيئًا مجانًا، ولا يأخذ شيئًا بلا سبب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-saturn-planet.json"
   },
@@ -32836,7 +32836,7 @@
    "coverImage": "assets/images/daily/clock-hd.jpg",
    "hook": "أشد ما تكرهه في الناس هو ما لم تسمح به لنفسك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-shadow.json"
   },
@@ -33083,7 +33083,7 @@
    "coverImage": "assets/images/daily/fairylake-hd.jpg",
    "hook": "الحكمة التي لا تجرب تصير جفافًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-senex.json"
   },
@@ -33104,7 +33104,7 @@
    "coverImage": "assets/images/daily/fairywand-hd.jpg",
    "hook": "أنت لا ترى نفسك كاملة، وأنت تعرف ذلك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-self.json"
   },
@@ -33345,7 +33345,7 @@
    "coverImage": "assets/images/daily/hands2-hd.jpg",
    "hook": "التكرار يعطي المعنى وزنًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-ritual.json"
   },
@@ -33766,7 +33766,7 @@
    "coverImage": "assets/images/daily/orangepoppies-hd.jpg",
    "hook": "من يزرع في وقت الحصاد يخسر الاثنين.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-seasons-of-work.json"
   },
@@ -33866,7 +33866,7 @@
    "coverImage": "assets/images/daily/pinkangel-hd.jpg",
    "hook": "من يأتي كل يوم يهزم من يأتي حين يشعر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-showing-up.json"
   },
@@ -34146,7 +34146,7 @@
    "coverImage": "assets/images/daily/rainbowsit-hd.jpg",
    "hook": "السؤال المتكرر ليس سؤالًا، هو خوف يطلب تأكيدًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-same-question.json"
   },
@@ -34286,7 +34286,7 @@
    "coverImage": "assets/images/daily/ref-cloak-hd.jpg",
    "hook": "ما يقوله الصمت لا يقوله الشرح.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-silence-in-reading.json"
   },
@@ -34406,7 +34406,7 @@
    "coverImage": "assets/images/daily/ref-greenwave-hd.jpg",
    "hook": "المشروع لا ينجح في أول شهر، بل يصمد فيه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-starting-business.json"
   },
@@ -34886,7 +34886,7 @@
    "coverImage": "assets/images/daily/spiderweb-hd.jpg",
    "hook": "من لا ينام لا يرى الأمور كما هي.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-sleep.json"
   },
@@ -35086,7 +35086,7 @@
    "coverImage": "assets/images/daily/walker-hd.jpg",
    "hook": "في كل بيت، كل واحد أخذ دورًا ليعيش.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-siblings.json"
   },
@@ -35146,7 +35146,7 @@
    "coverImage": "assets/images/daily/whitedrape-hd.jpg",
    "hook": "من ينظر في صور الآخرين يقارن حياته بحياة لا وجود لها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-social-envy.json"
   },
@@ -35545,7 +35545,7 @@
    "coverImage": "assets/images/home/planets/planet-venus.png",
    "hook": "من لا يحتمل الصمت يقول أشياء لم يرد أن يقولها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-silence.json"
   },
@@ -35705,7 +35705,7 @@
    "coverImage": "assets/images/vedic/11.jpg",
    "hook": "السر لا يثقل لأنه كبير، يثقل لأنه لا يُشارَك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-secrets.json"
   },
@@ -35805,7 +35805,7 @@
    "coverImage": "assets/images/vedic/3.jpg",
    "hook": "أنت لا تعيش في حياتك فقط، تعيش أيضًا في رواية يكتبها غيرك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-story-about-you.json"
   },
@@ -35905,7 +35905,7 @@
    "coverImage": "assets/images/vedic/6.jpg",
    "hook": "من يتكلم لغتين يعيش مرتين، لكنه لا يشبه نفسه في المرتين.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-second-language.json"
   },
@@ -36065,7 +36065,7 @@
    "coverImage": "assets/images/vedic/moon.jpg",
    "hook": "من يبيع بيتًا يبيع ذاكرة، ولا أحد يدفع ثمنها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-selling-home.json"
   },
@@ -36265,7 +36265,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-a-kind-note-under-the-windshield-wiper.jpg",
    "hook": "من يبدأ متأخرًا يبدأ أخف، لأنه يعرف ما لا يريده.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-start-over-40.json"
   },
@@ -36525,7 +36525,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-blood-donation-nurse-chat.jpg",
    "hook": "من لا يعرف لماذا توجد القاعدة لا يستطيع أن يقرر إن كان يحترمها أو يخالفها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-rules.json"
   },
@@ -36645,7 +36645,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-bus-ticket-bookmark.jpg",
    "hook": "من يعرف قيمته لا يحتاج أن يتصاغر ولا أن يتكبر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-room-with-power.json"
   },
@@ -36725,7 +36725,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-cleaner-morning-office.jpg",
    "hook": "من ينتظر ردًا لا يأتي يعرف الجواب، ويكره أن يعرفه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-silence-answer.json"
   },
@@ -36805,7 +36805,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-cousin-wedding-shy-uncle-dances.jpg",
    "hook": "من يبحث عن الأمان فقط يجد مكانًا لا يحدث فيه شيء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-safety.json"
   },
@@ -36865,7 +36865,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-dawn-bus-workers-sleeping.jpg",
    "hook": "من يبقى في مكان انتهى يدفع ثمنًا لا يراه أحد.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-staying-too-long.json"
   },
