@@ -2,14 +2,14 @@
    يقرأ من نموذج التقرير المحسوب فقط، ولا يغيّر أي نص. */
 (function () {
   'use strict';
-  if (window.__y27d) return; window.__y27d = true;
+  if (window.__y27dLabels) return; window.__y27dLabels = true;
   var MN = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var PN = { sun: 'الشمس', moon: 'القمر', mercury: 'عطارد', venus: 'الزهرة', mars: 'المريخ', jupiter: 'المشتري', saturn: 'زحل', rahu: 'راهو', ketu: 'كيتو', node: 'راهو', asc: 'الطالع', mc: 'وسط السماء', dsc: 'الغارب', ic: 'الرابع' };
-  var BENEF = ['jupiter', 'venus', 'mercury', 'moon'];
   var CSS = '.y27d-wrap{margin-top:12px}'
     + '.y27d-wrap .y27d-b{border:1px solid #e2d3b6;border-radius:14px;background:#fff9ef;padding:10px 12px;margin-bottom:8px}'
     + '.y27d-wrap .y27d-b h4{margin:0 0 6px;font-size:12.5px;font-weight:800;color:#6b1a2c;display:flex;align-items:center;gap:6px}'
     + '.y27d-wrap .y27d-b h4 span{font-weight:700;font-size:10.5px;color:#8a6a2f;background:#f3e6cd;border-radius:9px;padding:1px 7px}'
+    + '.y27d-note{margin:0 0 7px;font-size:12px;line-height:1.55;color:#5c473b}'
     + '.y27d-wrap .y27d-ch{display:flex;flex-wrap:wrap;gap:6px}'
     + '.y27d-wrap .y27d-ch b{font-weight:800;font-size:12px;background:#e6ecdf;border:1px solid #cfdcc4;color:#3f5133;border-radius:999px;padding:4px 10px}'
     + '.y27d-wrap .y27d-r{display:flex;flex-direction:column;gap:5px}'
@@ -31,7 +31,7 @@
   function style() { if (document.getElementById('y27d-css')) return; var s = document.createElement('style'); s.id = 'y27d-css'; s.textContent = CSS; document.head.appendChild(s); }
   function fmt(t) { try { return new Date(t).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' }); } catch (e) { return ''; } }
   function monthIdx(t) { var d = new Date(t); return (d.getUTCMonth() + 12) % 12; }
-  function bestMonths() {
+  function quieterCalendarMonths() {
     var M = window.AqYear2027Map, out = [];
     if (!M || !M.monthTone) return out;
     for (var i = 0; i < 12; i++) { try { if (M.monthTone(i) === 'move') out.push(MN[i]); } catch (e) { } }
@@ -42,11 +42,10 @@
     var ps = (model.periods || []).filter(function (p) { return p.e > Date.UTC(2027, 0, 1); }).slice(0, 6);
     return ps.map(function (p) { return { a: fmt(p.s) + ' – ' + fmt(p.e - 864e5), b: L[p.lord] || PN[p.lord] || '' }; });
   }
-  function bestTimes(model) {
-    var ps = (model.periods || []).filter(function (p) { return BENEF.indexOf(p.lord) > -1 && p.e > Date.UTC(2027, 0, 1); });
-    ps = ps.slice().sort(function (a, b) { return (b.e - b.s) - (a.e - a.s); }).slice(0, 3).sort(function (a, b) { return a.s - b.s; });
-    if (!ps.length) ps = (model.periods || []).slice().sort(function (a, b) { return (b.e - b.s) - (a.e - a.s); }).slice(0, 3).sort(function (a, b) { return a.s - b.s; });
-    return ps.map(function (p) { return { a: fmt(p.s) + ' – ' + fmt(p.e - 864e5), b: (window.AqVedic && window.AqVedic.T && window.AqVedic.T.LORDS[p.lord]) || PN[p.lord] || '' }; });
+  function longestPeriods(model) {
+    var ps = (model.periods || []).filter(function(p){return Number.isFinite(p.s) && Number.isFinite(p.e) && p.e > p.s;});
+    ps = ps.sort(function(a,b){return (b.e-b.s)-(a.e-a.s)||a.s-b.s;}).slice(0,3).sort(function(a,b){return a.s-b.s;});
+    return ps.map(function(p){return {a:fmt(p.s)+' – '+fmt(p.e-1),b:(window.AqVedic && window.AqVedic.T && window.AqVedic.T.LORDS[p.lord]) || PN[p.lord] || ''};});
   }
   function box(title, n, inner) { return '<div class="y27d-b"><h4>' + title + ' <span>' + n + '</span></h4>' + inner + '</div>'; }
   function openPage(title) {
@@ -67,10 +66,10 @@
   function mount(model) {
     var host = document.getElementById('y27-map-body'); if (!host || !model || document.getElementById('y27-detail-boxes')) return;
     style();
-    var months = bestMonths(), times = bestTimes(model), pers = periodsBox(model);
+    var months = quieterCalendarMonths(), times = longestPeriods(model), pers = periodsBox(model);
     var h = '';
-    if (months.length) h += box('أفضل الشهور', months.length, '<div class="y27d-ch">' + months.map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</div>');
-    if (times.length) h += box('أفضل الأوقات', times.length, '<div class="y27d-r">' + times.map(function (r) { return '<i><span>' + r.a + '</span><em>' + esc(r.b) + '</em></i>'; }).join('') + '</div>');
+    if (months.length) h += box('شهور أهدأ في التقويم العام', months.length, '<p class="y27d-note">بحسب تراجع عطارد والكسوف والخسوف فقط، لا بحسب خريطة ميلادك.</p><div class="y27d-ch">' + months.map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</div>');
+    if (times.length) h += box('أطول الفترات الصغرى في خريطتك', times.length, '<p class="y27d-note">مرتبة بعد اختيارها بحسب طولها في ٢٠٢٧، لا باعتبارها الأفضل.</p><div class="y27d-r">' + times.map(function (r) { return '<i><span>' + r.a + '</span><em>' + esc(r.b) + '</em></i>'; }).join('') + '</div>');
     if (pers.length) h += box('فترات السنة', pers.length, '<div class="y27d-r">' + pers.map(function (r) { return '<i><span>' + r.a + '</span><em>' + esc(r.b) + '</em></i>'; }).join('') + '</div>');
     if (!h) return;
     h += '<div class="y27d-more"><button type="button" class="y27d-btn" id="y27d-more">تفاصيل أكثر ←</button></div>';

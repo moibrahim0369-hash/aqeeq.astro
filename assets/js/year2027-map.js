@@ -6,7 +6,7 @@
  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
  var D=(m,d)=>Date.UTC(2027,m-1,d);
  var MERC=[[D(2,9),D(3,3)],[D(6,10),D(7,4)],[D(10,7),D(10,28)]],ECL=[D(2,6),D(2,20),D(7,18),D(8,2),D(8,17)];
- var TONE={move:'وقت للتحرك',slow:'وقت للتمهل والحذر',mix:'مختلط: تحرك بحذر',calm:'هادئ'};
+ var TONE={move:'أهدأ في التقويم العام',slow:'تراجع ممتد أو كسوف أو خسوف',mix:'تراجع عطارد خلال جزء من الشهر',calm:'هادئ'};
  function monthTone(i){var a=D(i+1,1),b=i===11?D(12,31)+864e5:D(i+2,1),days=0;MERC.forEach(r=>{var o=Math.min(b,r[1]+864e5)-Math.max(a,r[0]);if(o>0)days+=Math.round(o/864e5);});var ecl=ECL.some(t=>t>=a&&t<b);return ecl||days>=10?'slow':days>0?'mix':'move';}
  var esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  var fmt=t=>new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:'Africa/Cairo'});
