@@ -1,0 +1,59 @@
+/* توافق الفيد (٣٦ غونا) + أنواع كال سارب — أنماط مساندة فقط، لا تغيّر شيئًا قائمًا. */
+.vc-wrap .lpa-body{padding-top:6px}
+.vc-card{display:block}
+.vc-head{background:linear-gradient(180deg,#fffdf8,#faf3e6);border:1px solid rgba(183,138,82,.35);border-radius:18px;padding:16px 18px;box-shadow:0 10px 24px rgba(120,90,40,.10)}
+.vc-kick{display:block;font-size:12px;letter-spacing:.4px;color:#8a6a3c}
+.vc-head h4{margin:6px 0 8px;font-size:19px;color:#2b1f14}
+.vc-score{display:flex!important;flex-direction:row!important;align-items:baseline;justify-content:flex-start;gap:10px;flex-wrap:wrap;width:auto!important}
+.vc-num{display:inline-flex;flex-direction:row!important;align-items:baseline;gap:4px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.vc-score b{font-size:34px;line-height:1;color:#7a2230;white-space:nowrap}
+.vc-num i{font-style:normal;font-size:14px;color:#8a6a3c;white-space:nowrap}
+.vc-score em{font-style:normal;font-size:13px;color:#2b1f14;background:rgba(183,138,82,.16);border-radius:999px;padding:3px 10px;margin-inline-start:6px}
+.vc-band{margin:8px 0 0;font-size:14px;line-height:1.9;color:#3a2c1f}
+.vc-moons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.vc-moons article{background:#fff;border:1px solid rgba(183,138,82,.28);border-radius:14px;padding:10px 12px}
+.vc-moons b{display:block;font-size:13px;color:#7a2230}
+.vc-moons span{font-size:12.5px;color:#4a3a2a}
+.vc-gh{margin:18px 0 8px;font-size:14px;color:#8a6a3c;letter-spacing:.2px}
+.vc-k{background:#fff;border:1px solid rgba(183,138,82,.28);border-radius:14px;margin-bottom:8px;box-shadow:0 4px 12px rgba(120,90,40,.06)}
+.vc-k>summary{display:flex;align-items:center;gap:8px;padding:11px 13px;cursor:pointer;list-style:none}
+.vc-k>summary::-webkit-details-marker{display:none}
+.vc-kn{font-size:14px;color:#2b1f14;font-weight:600}
+.vc-kt{font-size:12px;color:#8a6a3c}
+.vc-kp{margin-left:auto;margin-inline-start:0;font-size:13px;color:#7a2230;font-weight:600;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.vc-kb{padding:0 14px 12px;font-size:13.5px;line-height:1.95;color:#3a2c1f}
+.vc-kb p{margin:0 0 8px}
+.vc-pair{color:#8a6a3c;font-size:12.5px}
+.vc-dash{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vc-d{background:#fff;border:1px solid rgba(183,138,82,.24);border-radius:12px;padding:10px 12px}
+.vc-d b{display:block;font-size:13.5px;color:#2b1f14}
+.vc-d span{font-size:12px;color:#8a6a3c}
+.vc-d p{margin:4px 0 0;font-size:13px;line-height:1.85;color:#3a2c1f}
+.vc-d.vc-no{border-color:rgba(160,98,74,.45);background:#fdf7f4}
+.vc-d.vc-mid{background:#fdfaf1}
+.vc-mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.vc-mg article{background:#fff;border:1px solid rgba(183,138,82,.28);border-radius:14px;padding:10px 12px}
+.vc-mg b{display:block;font-size:13px;color:#7a2230}
+.vc-mg span{font-size:12.5px;color:#3a2c1f}
+.vc-mg em{display:block;font-style:normal;font-size:12px;color:#8a6a3c;margin-top:4px}
+.vc-note{font-size:12.5px;line-height:1.9;color:#6b5946;margin:8px 0 0}
+.ks-types{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.ks-types li{display:flex;gap:8px;font-size:13px;background:#fff;border:1px solid rgba(183,138,82,.22);border-radius:10px;padding:7px 10px;color:#4a3a2a}
+.ks-types li.on{border-color:#7a2230;background:#fdf6f4;color:#2b1f14;font-weight:600}
+.ks-types li small{color:#8a6a3c;margin-inline-start:auto}
+@media(max-width:560px){.vc-moons,.vc-mg{grid-template-columns:1fr}}
+
+.ks-wrap{margin-top:14px}
+.vc-head h4{display:block}
+.vc-score{margin-top:2px}
+.vc-score em{flex:0 0 auto}
+
+.vc-wrap{background:#fff;border:1px solid rgba(183,138,82,.35);border-radius:18px;box-shadow:0 8px 20px rgba(120,90,40,.08);margin-top:12px;overflow:hidden}
+.vc-sum{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;background:linear-gradient(180deg,#fffdf8,#faf3e6)}
+.vc-sum::-webkit-details-marker{display:none}
+.vc-sum-t{font-size:15px;font-weight:700;color:#2b1f14;white-space:nowrap}
+.vc-sum-s{font-size:12px;color:#8a6a3c;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-sum-c{color:#b78a52;font-size:13px;flex:0 0 auto;transition:transform .2s}
+.vc-wrap[open] .vc-sum-c{transform:rotate(180deg)}
+.vc-body{padding:0 16px 16px}
+@media(max-width:420px){.vc-sum{flex-wrap:wrap;gap:4px}.vc-sum-s{flex-basis:100%;white-space:normal}}
