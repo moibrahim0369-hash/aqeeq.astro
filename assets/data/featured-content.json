@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T12:20:44+02:00",
+ "updatedAt": "2026-12-11T12:23:13+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -40454,6 +40454,358 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-11.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-12",
+   "slug": "vedic-mars-in-house-12",
+   "title": "مريخك في البيت الثاني عشر: طاقة في الخفاء",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت الثاني عشر في الفلك الفيدي يضع طاقتك في الخفاء والعزلة والبعد، ويعطي قدرة على العمل دون أن يرى أحد، ويطلب منك أن تعرف أن الغضب الذي لا يجد طريقًا يخرج في الجسد.",
+   "keywords": [
+    "المريخ",
+    "البيت الثاني عشر",
+    "العزلة",
+    "الفلك الفيدي",
+    "الخفاء",
+    "الغضب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت الثاني عشر: طاقة في الخفاء",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل غضبه سنوات يحتاج أن يعرف أين يضعها.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-12.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-1",
+   "slug": "vedic-mercury-in-house-1",
+   "title": "عطاردك في البيت الأول: عقل على اللسان",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت الأول في الفلك الفيدي يضع عقلك في حضورك وكلامك، ويعطي سرعة بديهة وحضورًا، ويطلب منك أن تعرف أن الكلام السريع ليس دليلًا على الفهم.",
+   "keywords": [
+    "عطارد",
+    "البيت الأول",
+    "العقل",
+    "الفلك الفيدي",
+    "الكلام",
+    "الحضور"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت الأول: عقل على اللسان",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يفكر بسرعة يحتاج أن يعرف أن السرعة ليست فهمًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-1.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-2",
+   "slug": "vedic-mercury-in-house-2",
+   "title": "عطاردك في البيت الثاني: كلام يصنع مالًا",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت الثاني في الفلك الفيدي يربط عقلك بالكلام والمال والعائلة، ويعطي قدرة على الإقناع والتجارة، ويطلب منك أن تعرف أن الكلمة التي تُقال بلا حساب تُكلّف.",
+   "keywords": [
+    "عطارد",
+    "البيت الثاني",
+    "الكلام",
+    "الفلك الفيدي",
+    "المال",
+    "التجارة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت الثاني: كلام يصنع مالًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعرف قيمة الكلمة يحتاج أن يعرف متى يحتفظ بها.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-2.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-3",
+   "slug": "vedic-mercury-in-house-3",
+   "title": "عطاردك في البيت الثالث: عقل يكتب نفسه",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت الثالث في الفلك الفيدي في موضع قوته، يربط عقلك بالكتابة والتواصل والإخوة، ويعطي مهارة في الكلام والقلم، ويطلب منك أن تعرف أن ما تكتبه يبقى بعد أن تنساه.",
+   "keywords": [
+    "عطارد",
+    "البيت الثالث",
+    "الكتابة",
+    "الفلك الفيدي",
+    "التواصل",
+    "الإخوة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت الثالث: عقل يكتب نفسه",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يفكر بالكتابة يحتاج أن يعرف أن ما يكتبه يبقى.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-3.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-4",
+   "slug": "vedic-mercury-in-house-4",
+   "title": "عطاردك في البيت الرابع: عقل يسكن",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت الرابع في الفلك الفيدي يربط عقلك بالبيت والأم والجذور، ويعطي ذاكرة قوية وحضورًا في العائلة، ويطلب منك أن تعرف أن ما تعلمته في بيتك الأول يبقى في عقلك سنوات.",
+   "keywords": [
+    "عطارد",
+    "البيت الرابع",
+    "البيت",
+    "الفلك الفيدي",
+    "الأم",
+    "الذاكرة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت الرابع: عقل يسكن",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يفكر في البيت يحتاج أن يعرف أن البيت يفكر فيه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-4.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-5",
+   "slug": "vedic-mercury-in-house-5",
+   "title": "عطاردك في البيت الخامس: عقل يلعب",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت الخامس في الفلك الفيدي يربط عقلك بالإبداع والحب والأطفال، ويعطي خيالًا وحضورًا وذكاءً في اللعب، ويطلب منك أن تعرف أن ما تسميه مضيعة وقت قد يكون أفضل ما تفكر فيه.",
+   "keywords": [
+    "عطارد",
+    "البيت الخامس",
+    "الإبداع",
+    "الفلك الفيدي",
+    "الخيال",
+    "الأطفال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت الخامس: عقل يلعب",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يفكر بذكاء يحتاج أن يعرف أن اللعب ليس مضيعة.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-5.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-6",
+   "slug": "vedic-mercury-in-house-6",
+   "title": "عطاردك في البيت السادس: عقل في العمل",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت السادس في الفلك الفيدي يربط عقلك بالعمل والخدمة والصحة، ويعطي دقة وتحليلًا وقدرة على التنظيم، ويطلب منك أن تعرف أن التحليل الزائد يصير قلقًا.",
+   "keywords": [
+    "عطارد",
+    "البيت السادس",
+    "العمل",
+    "الفلك الفيدي",
+    "التحليل",
+    "الصحة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت السادس: عقل في العمل",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يفكر في كل تفصيل يحتاج أن يعرف أن التفصيل ليس كل شيء.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-6.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-7",
+   "slug": "vedic-mercury-in-house-7",
+   "title": "عطاردك في البيت السابع: كلام في الشراكة",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت السابع في الفلك الفيدي يربط عقلك بالشراكة والزواج، ويعطي قدرة على الحوار والتفاوض، ويطلب منك أن تعرف أن من يفهم الطرف الآخر لا يجب أن يوافقه دائمًا.",
+   "keywords": [
+    "عطارد",
+    "البيت السابع",
+    "الشراكة",
+    "الفلك الفيدي",
+    "الحوار",
+    "التفاوض"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت السابع: كلام في الشراكة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يفهم من أمامه يحتاج أن يعرف أن الفهم ليس موافقة.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-7.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-8",
+   "slug": "vedic-mercury-in-house-8",
+   "title": "عطاردك في البيت الثامن: عقل يحفر",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت الثامن في الفلك الفيدي يربط عقلك بالبحث والتحول والأسرار، ويعطي قدرة على التحليل العميق، ويطلب منك أن تعرف أن البحث الذي لا يتوقف يصير شكًا.",
+   "keywords": [
+    "عطارد",
+    "البيت الثامن",
+    "البحث",
+    "الفلك الفيدي",
+    "الأسرار",
+    "التحليل"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت الثامن: عقل يحفر",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن يعرف كل شيء يحتاج أن يعرف متى يتوقف.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-8.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-9",
+   "slug": "vedic-mercury-in-house-9",
+   "title": "عطاردك في البيت التاسع: عقل يبحث عن معنى",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت التاسع في الفلك الفيدي يربط عقلك بالمعنى والتعليم والسفر، ويعطي حبًا للمعرفة وقدرة على التعليم، ويطلب منك أن تعرف أن الفهم الذي وصلت إليه ليس نهاية الطريق.",
+   "keywords": [
+    "عطارد",
+    "البيت التاسع",
+    "المعنى",
+    "الفلك الفيدي",
+    "التعليم",
+    "السفر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت التاسع: عقل يبحث عن معنى",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن يفهم كل شيء يحتاج أن يعرف أن الفهم يتغير.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-9.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-10",
+   "slug": "vedic-mercury-in-house-10",
+   "title": "عطاردك في البيت العاشر: عقل في المهنة",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت العاشر في الفلك الفيدي يربط عقلك بالمهنة والمكانة، ويعطي حضورًا في العمل وحضورًا في الكلام، ويطلب منك أن تعرف أن ما تقوله في العلن يبقى.",
+   "keywords": [
+    "عطارد",
+    "البيت العاشر",
+    "المهنة",
+    "الفلك الفيدي",
+    "المكانة",
+    "الكلام"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت العاشر: عقل في المهنة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعرف أن كلامه مهنته يحتاج أن يعرف قيمة الصمت.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-10.json"
+  },
+  {
+   "id": "article-vedic-mercury-in-house-11",
+   "slug": "vedic-mercury-in-house-11",
+   "title": "عطاردك في البيت الحادي عشر: عقل في الشبكة",
+   "category": "الفلك الفيدي",
+   "excerpt": "عطارد في البيت الحادي عشر في الفلك الفيدي يربط عقلك بالأصدقاء والشبكات والأهداف، ويعطي قدرة على التواصل والتنسيق، ويطلب منك أن تعرف أن كثرة المعارف ليست صداقة.",
+   "keywords": [
+    "عطارد",
+    "البيت الحادي عشر",
+    "الأصدقاء",
+    "الفلك الفيدي",
+    "الشبكات",
+    "التواصل"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال عطاردك في البيت الحادي عشر: عقل في الشبكة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعرف كثيرًا من الناس يحتاج أن يعرف من يعرفه حقًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mercury-in-house-11.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-1",
+   "slug": "vedic-venus-in-house-1",
+   "title": "زهرتك في البيت الأول: جمال في الحضور",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الأول في الفلك الفيدي تضع ذوقك في حضورك وشكلك، وتعطي جاذبية وحضورًا لطيفًا، وتطلب منك أن تعرف أن ما يجذب الناس إليك ليس كل ما أنت عليه.",
+   "keywords": [
+    "الزهرة",
+    "البيت الأول",
+    "الجمال",
+    "الفلك الفيدي",
+    "الحضور",
+    "الذوق"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الأول: جمال في الحضور",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعرف كيف يُرى يحتاج أن يعرف من يرى.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-1.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-2",
+   "slug": "vedic-venus-in-house-2",
+   "title": "زهرتك في البيت الثاني: صوت حلو ومال بالذوق",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الثاني في الفلك الفيدي تربط ذوقك بالكلام والمال والعائلة، وتعطي صوتًا مقبولًا وحسًّا جماليًا، وتطلب منك أن تعرف أن الكلام اللطيف لا يعفي من الصدق.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثاني",
+    "الكلام",
+    "الفلك الفيدي",
+    "المال",
+    "الذوق"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الثاني: صوت حلو ومال بالذوق",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعرف كيف يقول يحتاج أن يعرف ماذا يقول.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-2.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-3",
+   "slug": "vedic-venus-in-house-3",
+   "title": "زهرتك في البيت الثالث: ذوق في الكلام",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الثالث في الفلك الفيدي تربط ذوقك بالكلام والكتابة والإخوة، وتعطي حسًّا فنيًا في التعبير، وتطلب منك أن تعرف أن الكلام الجميل لا يكفي إن لم يكن صادقًا.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثالث",
+    "الكتابة",
+    "الفلك الفيدي",
+    "الذوق",
+    "الإخوة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الثالث: ذوق في الكلام",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعرف كيف يكتب يحتاج أن يعرف لماذا يكتب.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-3.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-4",
+   "slug": "vedic-venus-in-house-4",
+   "title": "زهرتك في البيت الرابع: بيت جميل وقلب مرتاح",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الرابع في الفلك الفيدي تربط ذوقك بالبيت والأم والراحة، وتعطي حبًا للجمال والاستقرار، وتطلب منك أن تعرف أن البيت الجميل لا يعوّض عن بيت دافئ.",
+   "keywords": [
+    "الزهرة",
+    "البيت الرابع",
+    "البيت",
+    "الفلك الفيدي",
+    "الراحة",
+    "الأم"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الرابع: بيت جميل وقلب مرتاح",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحتاج بيتًا جميلًا يحتاج أن يعرف من يسكن فيه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-4.json"
   }
  ]
 }
