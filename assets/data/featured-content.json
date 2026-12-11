@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T14:17:53+02:00",
+ "updatedAt": "2026-12-11T14:19:03+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31524,7 +31524,7 @@
    "coverImage": "assets/images/articles/2026-12-11/flower-soft-blur.jpg",
    "hook": "من يمسك العجلة بيده يقطعها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-wheel-timing.json"
   },
@@ -31713,7 +31713,7 @@
    "coverImage": "assets/images/articles/2026-12-11/pale-angel-figure.jpg",
    "hook": "الرقص في الصورة لا يشبه الاحتفال، يشبه الوداع.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-world-completion.json"
   },
@@ -33225,7 +33225,7 @@
    "coverImage": "assets/images/daily/glowcat-hd.jpg",
    "hook": "من لم يمر بشيء لا يعرف كيف يقول ما يريح.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-wounded-healer.json"
   },
@@ -33726,7 +33726,7 @@
    "coverImage": "assets/images/daily/olivebranch-hd.jpg",
    "hook": "ما تخفيه هو ما يشبهك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-write-what-you-hide.json"
   },
@@ -33786,7 +33786,7 @@
    "coverImage": "assets/images/daily/orangesatin-hd.jpg",
    "hook": "ما تتجنبه هو ما يحتاجك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-work-you-avoid.json"
   },
@@ -35185,7 +35185,7 @@
    "coverImage": "assets/images/daily/witch-hd.jpg",
    "hook": "السنة التي لم تنتج شيئًا قد تكون السنة التي فهمت فيها أكثر شيء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-year-stopped.json"
   },
@@ -35825,7 +35825,7 @@
    "coverImage": "assets/images/vedic/30.jpg",
    "hook": "من يكره اسمه يكره شيئًا لم يختره.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-your-name.json"
   },
@@ -35945,7 +35945,7 @@
    "coverImage": "assets/images/vedic/7.jpg",
    "hook": "من يعمل بلغة ثانية يُحاسب على الكلمات كما يُحاسب على العمل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-work-other-language.json"
   },
