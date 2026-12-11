@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T12:24:59+02:00",
+ "updatedAt": "2026-12-11T12:26:22+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -41070,6 +41070,182 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-4.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-5",
+   "slug": "vedic-saturn-in-house-5",
+   "title": "زحلك في البيت الخامس: فرح يحتاج إذنًا",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الخامس في الفلك الفيدي يربط الانضباط بالإبداع والحب والأطفال، ويعطي جدية في الفرح وتأخرًا في الإنجاب أو الحب، ويطلب منك أن تعرف أن الفرح لا يحتاج أن يُستحق.",
+   "keywords": [
+    "زحل",
+    "البيت الخامس",
+    "الإبداع",
+    "الفلك الفيدي",
+    "الفرح",
+    "الأبناء"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الخامس: فرح يحتاج إذنًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يؤجل فرحه يحتاج أن يعرف أنه لا يوجد وقت مناسب.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-5.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-6",
+   "slug": "vedic-saturn-in-house-6",
+   "title": "زحلك في البيت السادس: صبر في العمل",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت السادس في الفلك الفيدي في موضع قوته، يربط الانضباط بالعمل والخدمة والصحة، ويعطي قدرة على الصبر الطويل، ويطلب منك أن تعرف أن من يتحمل دائمًا يصير متاحًا.",
+   "keywords": [
+    "زحل",
+    "البيت السادس",
+    "العمل",
+    "الفلك الفيدي",
+    "الصبر",
+    "الخدمة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت السادس: صبر في العمل",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يتحمل كل شيء يحتاج أن يعرف أن التحمل ليس واجبًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-6.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-7",
+   "slug": "vedic-saturn-in-house-7",
+   "title": "زحلك في البيت السابع: شراكة تحتاج صبرًا",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت السابع في الفلك الفيدي يربط الانضباط بالشراكة والزواج، ويعطي جدية في العلاقة وتأخرًا فيها، ويطلب منك أن تعرف أن من ينتظر الشريك الكامل لا يختار أبدًا.",
+   "keywords": [
+    "زحل",
+    "البيت السابع",
+    "الشراكة",
+    "الفلك الفيدي",
+    "الزواج",
+    "الصبر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت السابع: شراكة تحتاج صبرًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يختار ببطء يحتاج أن يعرف أن الانتظار ليس قرارًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-7.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-8",
+   "slug": "vedic-saturn-in-house-8",
+   "title": "زحلك في البيت الثامن: صبر في العمق",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الثامن في الفلك الفيدي يربط الانضباط بالتحول والأسرار، ويعطي قدرة على تحمل الأزمات الطويلة، ويطلب منك أن تعرف أن من يحمل وحده يتعب.",
+   "keywords": [
+    "زحل",
+    "البيت الثامن",
+    "التحول",
+    "الفلك الفيدي",
+    "الأسرار",
+    "الصبر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الثامن: صبر في العمق",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل ثقلًا في الخفاء يحتاج أن يعرف أن الصمت لا يخفف.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-8.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-9",
+   "slug": "vedic-saturn-in-house-9",
+   "title": "زحلك في البيت التاسع: إيمان يُبنى بالوقت",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت التاسع في الفلك الفيدي يربط الانضباط بالإيمان والمعنى، ويعطي جدية في السؤال وتأخرًا في الوصول، ويطلب منك أن تعرف أن من يطلب يقينًا كاملًا لا يعيش.",
+   "keywords": [
+    "زحل",
+    "البيت التاسع",
+    "الإيمان",
+    "الفلك الفيدي",
+    "المعنى",
+    "الصبر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت التاسع: إيمان يُبنى بالوقت",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يبحث عن يقين يحتاج أن يعرف أن الإيمان ينمو لا يُشترى.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-9.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-10",
+   "slug": "vedic-saturn-in-house-10",
+   "title": "زحلك في البيت العاشر: نجاح يأتي متأخرًا",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت العاشر في الفلك الفيدي في موضع قوته، يربط الانضباط بالمهنة والمكانة، ويعطي نجاحًا متأخرًا وثابتًا، ويطلب منك أن تعرف أن من يبني ببطء يصل إلى ما لا يصله من يستعجل.",
+   "keywords": [
+    "زحل",
+    "البيت العاشر",
+    "المهنة",
+    "الفلك الفيدي",
+    "النجاح",
+    "الصبر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت العاشر: نجاح يأتي متأخرًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يبني ببطء يحتاج أن يعرف أن البطء ليس فشلًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-10.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-11",
+   "slug": "vedic-saturn-in-house-11",
+   "title": "زحلك في البيت الحادي عشر: مكسب يأتي ببطء",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الحادي عشر في الفلك الفيدي يربط الانضباط بالأصدقاء والأهداف والمكاسب، ويعطي صداقات طويلة ومكسبًا بطيئًا، ويطلب منك أن تعرف أن من يبني شبكة بالوقت لا يخاف من فقدانها.",
+   "keywords": [
+    "زحل",
+    "البيت الحادي عشر",
+    "الأصدقاء",
+    "الفلك الفيدي",
+    "المكاسب",
+    "الأهداف"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الحادي عشر: مكسب يأتي ببطء",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يبني شبكة يحتاج أن يعرف أن الوقت هو ما يبنيها.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-11.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-12",
+   "slug": "vedic-saturn-in-house-12",
+   "title": "زحلك في البيت الثاني عشر: صبر في العزلة",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الثاني عشر في الفلك الفيدي يربط الانضباط بالعزلة والخفاء والتحرر، ويعطي قدرة على العمل الطويل بلا شكر، ويطلب منك أن تعرف أن من يعمل في الظل سنوات لا يصل إلى من يحتاجه.",
+   "keywords": [
+    "زحل",
+    "البيت الثاني عشر",
+    "العزلة",
+    "الفلك الفيدي",
+    "الخفاء",
+    "الصبر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الثاني عشر: صبر في العزلة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يختفي ليعمل يحتاج أن يعرف أن العمل يحتاج أن يُرى.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-12.json"
   }
  ]
 }
