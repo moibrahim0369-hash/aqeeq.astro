@@ -141,3 +141,10 @@ html.aqt-html,html.aqt-html body{margin:0;background:#FBF8F2;color:#2B1B1F}
 .td-li.on{border-color:#C5A059;background:linear-gradient(180deg,#FFF7E4,#F7E7C4)}
 .td-li:active{transform:translateY(1px)}
 .td-empty{margin:8px 0;font-size:.9rem;color:#8A6B52;text-align:center}
+.td-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-top:.85rem}
+.td-jumps a{padding:.32rem .7rem;border:1px solid #d5b68b;border-radius:999px;color:#681f35;background:#fff8ee;text-decoration:none}
+.td-jumps a:focus-visible{outline:2px solid #681f35;outline-offset:3px}
+.td-now-tip{flex-basis:100%;text-align:center;font-size:.88rem}
+#td-vedic,#td-western,#td-hours{scroll-margin-block-start:5rem}
+.td-reading{margin:.65rem 0 1rem;padding:.7rem .85rem;border-inline-start:3px solid #bf9663;background:#faf0e1;border-radius:8px;color:#4a2630;line-height:1.75}
+.td-reading b{display:block;color:#661e34}

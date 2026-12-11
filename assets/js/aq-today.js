@@ -3213,6 +3213,10 @@
     return names[Math.floor(((e + 22.5) % 360) / 45)];
   }
 
+  function limbsNow(ms) {
+    return { tithi: Math.floor(norm(elongAt(ms)) / 12), nak: Math.floor(moonSidAt(ms) / (360 / 27)), yoga: Math.floor(yogaAt(ms) / (360 / 27)), karana: Math.floor(norm(elongAt(ms)) / 6) };
+  }
+
   function build(city, nowMs) {
     var tz = city.tz, now = partsIn(tz, nowMs);
     var wd = WD[now.wd];
@@ -3221,8 +3225,11 @@
     if (!sunrise) return { error: 'لا شروق في هذا المكان في هذا التاريخ.' };
     var sunset = riseSet(city.lat, city.lon, -1, sunrise + 60e3, 1.2);
     var nextSunrise = riseSet(city.lat, city.lon, 1, sunset + 60e3, 1.2);
-    var prevSunrise = riseSet(city.lat, city.lon, 1, sunrise - 864e5, 1.2);
-    var prevSunset = riseSet(city.lat, city.lon, -1, prevSunrise + 60e3, 1.2);
+    // Anchor the previous sunset to its local calendar day, not 24 hours before
+    // today's sunrise: the previous sunrise may fall before that search point.
+    var prevDay = partsIn(tz, d0 - 60000);
+    var prevStart = dayStart(tz, prevDay.y, prevDay.m, prevDay.d);
+    var prevSunset = riseSet(city.lat, city.lon, -1, prevStart, 1.2);
     if (!sunset || !nextSunrise) return { error: 'تعذّر تحديد الغروب أو شروق الغد لهذا المكان.' };
 
     var L = limbs(sunrise, nextSunrise);
@@ -3253,8 +3260,8 @@
     return {
       city: city, tz: tz, nowMs: nowMs, y: now.y, m: now.m, d: now.d, wd: wd, nowParts: now,
       sunrise: sunrise, sunset: sunset, nextSunrise: nextSunrise, prevSunset: prevSunset,
-      limbs: L, rows: rows, current: current, dayLord: dayLord,
-      nowLimb: { tithi: Math.floor(norm(elongAt(nowMs)) / 12), nak: Math.floor(moonSidAt(nowMs) / (360 / 27)), yoga: Math.floor(yogaAt(nowMs) / (360 / 27)), karana: Math.floor(norm(elongAt(nowMs)) / 6) },
+      limbs: L, rows: rows, prevRows: prevRows, current: current, dayLord: dayLord,
+      nowLimb: limbsNow(nowMs),
       sidMoon: sidMoon, sidSun: sidSun, tropMoon: tropMoon, tropSun: tropSun,
       ayan: ayanamsa(jdeOf(sunrise)), mercury: tropLon('mercury', sunrise), mercRetro: (function () { try { var b = (Astro.chart({ utcMs: sunrise, lat: city.lat, lon: city.lon, known: false }).bodies || []).filter(function (x) { return String(x.key).toLowerCase() === 'mercury'; })[0]; return !!(b && b.retro); } catch (e) { return false; } })(),
       elong: elong, phase: phaseName(elong), illum: Math.round((1 - Math.cos(elong * Math.PI / 180)) / 2 * 100),
@@ -3283,6 +3290,29 @@
       (sub ? '<em>' + sub + '</em>' : '') + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</div>';
   }
 
+  // Editorial prompts are symbolic; astronomical readings above remain unchanged.
+  function westernNote(phase) {
+    var notes = {
+      'محاق': 'إن كانت لديك فكرة مبهمة، خصّص لها ورقة قبل أن تخصص لها وقتًا من أسبوعك. اكتب أول خطوة تستطيع تجربتها.',
+      'هلال متزايد': 'لو بدأت شيئًا ولم تعرف بعد إن كان ينفعك، جرّب منه جزءًا صغيرًا يمكن تعديله بدل الالتزام بالخطة كلها.',
+      'التربيع الأول': 'إذا تعثرت مهمة، حدّد أين وقفت بالضبط. قد يكفي سؤال واضح لمن ينتظر منك الرد بدل إعادة المهمة من أولها.',
+      'أحدب متزايد': 'قبل تسليم شيء أو إرساله، راجع الجزء الذي كنت تؤجّل ضبطه. تعديل واحد واضح أنفع من إعادة فتح كل التفاصيل.',
+      'بدر': 'إن احتدم نقاش، دوّن ما قيل فعلًا وما استنتجته أنت. قد يتضح لك الجزء الذي يحتاج سؤالًا بدل رد سريع.',
+      'أحدب متناقص': 'لو أنهيت خطوة مع فريق أو شخص قريب، قل ما نجح وما يحتاج تعديلًا في الجولة التالية، والموقف ما زال حاضرًا في ذاكرتك.',
+      'التربيع الأخير': 'انظر في مهمة تأخذ وقتًا أكثر مما تستحق. قد يساعدك تقليص نطاقها قبل أن تقرر إلغاءها تمامًا.',
+      'هلال متناقص': 'اترك هامشًا فارغًا بدل ملء اليوم بالتزامات جديدة. ابدأ بإغلاق مهمة صغيرة بقيت معلّقة.'
+    };
+    return notes[phase] || '';
+  }
+  function vedicNote(tithi) {
+    if (tithi <= 5) return 'إذا رغبت في بدء عادة، اجعل بدايتها قابلة للتكرار غدًا: عشر دقائق أو خطوة واحدة بدل قائمة كاملة.';
+    if (tithi <= 10) return 'اجمع ما تحتاجه لإكمال أمر بدأته: اسم الشخص الذي ستسأله، الملف الذي ينقصك، أو الموعد الذي لم تؤكده بعد.';
+    if (tithi <= 15) return 'عندما يقترب عمل من الاكتمال، جرّب عرضه على شخص واحد قبل فتحه للنقاش مع الجميع.';
+    if (tithi <= 20) return 'بعد موقف أخذ مساحة كبيرة من يومك، خصّص دقيقة لاستخلاص ما تريد الاحتفاظ به منه قبل الانتقال إلى الموقف التالي.';
+    if (tithi <= 25) return 'لو تراكمت التزامات قديمة، اختر واحدًا يمكن إنهاؤه اليوم برسالة أو إجراء واضح بدل الاكتفاء بترتيب القائمة.';
+    return 'اختم ما لا يحتاج قرارًا جديدًا: رتّب ما ستعود إليه ودوّن ما يمكن تأجيله بلا تكلفة عليك أو على غيرك.';
+  }
+
   function render(d) {
     var host = document.getElementById('aq-today');
     if (!host) return;
@@ -3296,17 +3326,21 @@
       '<p class="td-date">' + esc(dstr(d.y, d.m, d.d, d.wd)) + '</p>' +
       '<div class="td-city"><label>المدينة</label><button type="button" class="td-pick" id="td-city-btn" aria-haspopup="dialog" aria-expanded="false"><span id="td-city-name">' + esc(d.city.name) + '</span><em>' + esc(d.city.country) + '</em><i class="td-caret" aria-hidden="true"></i></button></div>' +
       '<div class="td-sun"><span>الشروق <b>' + esc(t(d.sunrise, tz)) + '</b></span><span>الغروب <b>' + esc(t(d.sunset, tz)) + '</b></span><span>طول النهار <b>' + dur(d.sunset - d.sunrise) + '</b></span></div>' +
+      '<p class="td-date">الأوقات حسب المدينة المعروضة. يمكنك اختيار مدينتك إذا لم يطابقها الاختيار التلقائي.</p>' +
+      '<nav class="td-jumps" aria-label="أقسام توقعات اليوم"><a href="#td-vedic">الفلك الفيدي</a><a href="#td-western">الفلك الغربي</a><a href="#td-hours">الساعات الفلكية</a></nav>' +
       '</header>';
 
     /* الساعة الجارية */
     if (d.current) {
-      h += '<div class="td-now"><span class="td-now-k">الآن</span><span class="td-now-p">' + P[d.current.planet].g + ' ساعة ' + esc(P[d.current.planet].n) + '</span><span class="td-now-t">من ' + esc(t(d.current.from, tz)) + ' إلى ' + esc(t(d.current.to, tz)) + '</span></div>';
+      var hour = P[d.current.planet];
+      h += '<div class="td-now" aria-label="الساعة الفلكية الحالية"><span class="td-now-k">الآن</span><span class="td-now-p">' + hour.g + ' ساعة ' + esc(hour.n) + '</span><span class="td-now-t">من ' + esc(t(d.current.from, tz)) + ' إلى ' + esc(t(d.current.to, tz)) + '</span>' +
+        '<span class="td-now-tip">يناسبها: ' + esc(hour.use[0]) + (d.current.part === 'prevnight' ? ' · قبل شروق اليوم' : '') + '</span></div>';
     }
 
     /* الفلك الفيدي: أرقام عربية ووصف عربي فقط، بلا أسماء سانسكريتية */
     var L = d.limbs, tithi = L.tithi[0], nak = L.nak[0], yoga = L.yoga[0], kar = L.karana[0];
     var tithiN = tithi.idx + 1, paksha = tithiN <= 15 ? 'النصف المضيء من الشهر' : 'النصف المتناقص من الشهر';
-    h += '<section class="td-card"><h2>الفلك الفيدي اليوم</h2><p class="td-sub">محسوب للحظة الشروق في ' + esc(d.city.name) + '، بمقياس النجوم المعتمد في الموقع.</p><div class="td-grid">' +
+    h += '<section class="td-card" id="td-vedic"><h2>الفلك الفيدي اليوم</h2><p class="td-sub">محسوب للحظة الشروق في ' + esc(d.city.name) + '، بمقياس النجوم المعتمد في الموقع.</p><p class="td-reading"><b>قراءة رمزية من اليوم القمري</b> ' + esc(vedicNote(tithiN)) + '</p><div class="td-grid">' +
       cell('اليوم القمري', nf(tithiN) + ' من ٣٠', paksha, 'مضى ' + nf(Math.round((norm(elongAt(d.sunrise)) % 12) / 12 * 100)) + '٪ من اليوم القمري', 'الشهر القمري ثلاثون يومًا، وهذا رقم اليوم منه') +
       cell('منزل القمر', 'رقم ' + nf(nak.idx + 1) + ' من ٢٧', 'القدم ' + nf(Math.floor((d.sidMoon % (360 / 27)) / (360 / 108)) + 1) + ' · حاكمه ' + P[['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'node'][NAK_LORD[nak.idx]]].n, 'طبع المنزل: ' + NAK_MEAN[nak.idx], 'منازل القمر سبعة وعشرون، يمضي القمر في كل واحد نحو يوم') +
       cell('مزاج اليوم', 'رقم ' + nf(yoga.idx + 1) + ' من ٢٧', 'طبع اليوم: ' + YOGA_GLOSS[yoga.idx], null, 'مزاج عام لليوم، يُحسب من مجموع موضعي الشمس والقمر ويتغيّر كل يوم') +
@@ -3321,7 +3355,7 @@
     h += '<p class="td-ends">الشمس النجمية في ' + esc(SIGNS[Math.floor(d.sidSun / 30)]) + ' · القمر النجمي في ' + esc(SIGNS[Math.floor(d.sidMoon / 30)]) + '</p></section>';
 
     /* الفلك الغربي */
-    h += '<section class="td-card"><h2>السماء الغربية اليوم</h2><div class="td-grid">' +
+    h += '<section class="td-card" id="td-western"><h2>الفلك الغربي اليوم</h2><p class="td-sub">مؤشرات اليوم بحسب الأبراج الموسمية، منفصلة عن الحساب الفيدي.</p><p class="td-reading"><b>قراءة رمزية من طور القمر</b> ' + esc(westernNote(d.phase)) + '</p><div class="td-grid">' +
       cell('برج القمر', SIGNS[Math.floor(d.tropMoon / 30)], 'القمر عند ' + nf(Math.floor(d.tropMoon % 30)) + '° ' + SIGNS[Math.floor(d.tropMoon / 30)] + ' غربيّ', null, 'البرج الذي يمر فيه القمر اليوم') +
       cell('طور القمر', d.phase, 'مضيء ' + nf(d.illum) + '٪', null, 'شكل القمر في السماء الليلة') +
       cell('برج الشمس', SIGNS[Math.floor(d.tropSun / 30)], 'الشمس عند ' + nf(Math.floor(d.tropSun % 30)) + '°', null, 'البرج الذي تمر فيه الشمس اليوم') +
@@ -3343,7 +3377,7 @@
       '<div class="td-works"><span class="td-lb">أفضل الأعمال اليوم</span><ul>' + pl.works.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></section>';
 
     /* الساعات الفلكية */
-    h += '<section class="td-card td-hora"><h2>الساعات الفلكية</h2><p class="td-sub">١٢ ساعة نهارًا بين الشروق والغروب، و١٢ ساعة ليلًا بين الغروب وشروق الغد. أطوالها غير متساوية، وتبدأ بساعة حاكم اليوم.</p><div class="td-hh">' +
+    h += '<section class="td-card td-hora" id="td-hours"><h2>الساعات الفلكية</h2><p class="td-sub">١٢ ساعة بين الشروق والغروب، و١٢ ساعة بين الغروب وشروق اليوم التالي. تحت كل ساعة ما يناسبها في التقليد الفلكي وما يُفضّل تأجيله. الملاءمة حسب نوع العمل، وليست حكمًا بالحظ أو النحس.</p><div class="td-hh">' +
       horaRows(d, 'day', tz) + '<div class="td-hsep">١٢ ساعة الليل · من ' + esc(t(d.sunset, tz)) + ' إلى ' + esc(te(d.nextSunrise, tz, d.y, d.m, d.d)) + '</div>' + horaRows(d, 'night', tz) +
       '</div><p class="td-note-in">الوقت المعروض بتوقيت ' + esc(d.city.name) + ' (' + esc(d.city.tz) + ') مع مراعاة التوقيت الصيفي.</p></section>';
 
@@ -3476,12 +3510,17 @@
   }
   function tick() {
     if (!state || !state.rows) return;
-    var now = Date.now(), cur = null, i;
-    for (i = 0; i < state.rows.length; i++) if (now >= state.rows[i].from && now < state.rows[i].to) { cur = state.rows[i]; break; }
-    if (!cur) return;
-    var same = state.current && state.current.from === cur.from;
-    state.current = cur;
-    if (!same) render(state);
+    var now = Date.now(), local = partsIn(state.tz, now);
+    if (local.y !== state.y || local.m !== state.m || local.d !== state.d) { draw(state.city); return; }
+    var hours = state.rows.concat(state.prevRows), cur = null;
+    for (var i = 0; i < hours.length; i++) {
+      if (now >= hours[i].from && now < hours[i].to) { cur = hours[i]; break; }
+    }
+    var l = limbsNow(now), old = state.nowLimb;
+    var changed = (state.current && state.current.from) !== (cur && cur.from) ||
+      l.tithi !== old.tithi || l.nak !== old.nak || l.yoga !== old.yoga || l.karana !== old.karana;
+    state.nowMs = now; state.nowParts = local; state.nowLimb = l; state.current = cur;
+    if (changed) render(state);
   }
   window.AqToday = { build: build, render: render, CITIES: CITIES, P: P, LP: LP, choose: choose, open: openPicker };
   function boot() {
@@ -3499,6 +3538,7 @@
     draw(CITIES[i] || CITIES[0]);
     maybeGeo();
     setInterval(tick, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
