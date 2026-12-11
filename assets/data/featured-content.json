@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T13:43:17+02:00",
+ "updatedAt": "2026-12-11T13:48:01+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31251,7 +31251,7 @@
    "coverImage": "assets/images/articles/2026-12-11/amber-figure-glow.jpg",
    "hook": "لم يكن الورق هو الجديد. الجديد أن أحدًا جلس ليسمع.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-first-reader.json"
   },
@@ -31377,7 +31377,7 @@
    "coverImage": "assets/images/articles/2026-12-11/blue-soft-silhouette.jpg",
    "hook": "في الخلفية حقل قمح، وهي جالسة، ولا شيء في يدها يشير إلى تعب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-empress-body.json"
   },
@@ -31398,7 +31398,7 @@
    "coverImage": "assets/images/articles/2026-12-11/blurred-green-face.jpg",
    "hook": "يجلس على كرسي حجري، وليس على وسائد.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-emperor-structure.json"
   },
@@ -31566,7 +31566,7 @@
    "coverImage": "assets/images/articles/2026-12-11/golden-swan-temple.jpg",
    "hook": "في الصورة هيكل عظمي، وخلفه شمس تشرق.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-death-ending.json"
   },
@@ -31881,7 +31881,7 @@
    "coverImage": "assets/images/articles/2026-12-11/red-dark-texture-drops.jpg",
    "hook": "في ورقة السيوف، الحبل لا يلمسها، وهي لا تتحرك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-eight-power.json"
   },
@@ -32027,7 +32027,7 @@
    "coverImage": "assets/images/articles/2026-12-11/red-wire-horse.jpg",
    "hook": "النار في كل واحد منهم، لكن أحدهم يحرق نفسه ليضيء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-court-wands.json"
   },
@@ -32067,7 +32067,7 @@
    "coverImage": "assets/images/articles/2026-12-11/sun-two-wolves.jpg",
    "hook": "العقل أداة، لكن بعض الناس يصيرون أدوات في يده.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-court-swords.json"
   },
@@ -32087,7 +32087,7 @@
    "coverImage": "assets/images/articles/2026-12-11/three-around-wheel.jpg",
    "hook": "من يملك الأرض قد تملكه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-court-pentacles.json"
   },
@@ -33125,7 +33125,7 @@
    "coverImage": "assets/images/daily/floraltext-hd.jpg",
    "hook": "من يظن أنه وصل لا يعود يتعلم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-ego-inflation.json"
   },
@@ -33205,7 +33205,7 @@
    "coverImage": "assets/images/daily/glow-hd.jpg",
    "hook": "في الحلم لا تسأل كيف، تسأل ماذا شعرت.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-dream-logic.json"
   },
@@ -33265,7 +33265,7 @@
    "coverImage": "assets/images/daily/goldrays-hd.jpg",
    "hook": "ما تحسده في غيرك هو ما تريده لنفسك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-envy-map.json"
   },
@@ -33305,7 +33305,7 @@
    "coverImage": "assets/images/daily/handmoon-hd.jpg",
    "hook": "الورقة التي تخبرك بما سيحدث تسلبك ما سيحدث.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-fate-choice.json"
   },
@@ -33325,7 +33325,7 @@
    "coverImage": "assets/images/daily/hands-hd.jpg",
    "hook": "ليس كل ألم له سبب يستطيع أحد أن يراه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-dark-night.json"
   },
@@ -33626,7 +33626,7 @@
    "coverImage": "assets/images/daily/mistcouple-hd.jpg",
    "hook": "الانسداد رسالة، لا عطل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-creative-block.json"
   },
@@ -33666,7 +33666,7 @@
    "coverImage": "assets/images/daily/moonswing.jpg",
    "hook": "من لم ينهِ لا يُحكم عليه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-fear-of-finishing.json"
   },
@@ -33826,7 +33826,7 @@
    "coverImage": "assets/images/daily/pearlshell-hd.jpg",
    "hook": "من يحسدك لا يحسد نجاحك، يحسد حريتك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-creative-jealousy.json"
   },
@@ -33886,7 +33886,7 @@
    "coverImage": "assets/images/daily/pinkaura-hd.jpg",
    "hook": "المسودة الأولى لا تكذب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-first-draft-mirror.json"
   },
@@ -34086,7 +34086,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral-hd.jpg",
    "hook": "المجموعة التي تكرهها تعرض عليك ما تتجنبه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-deck-you-dislike.json"
   },
@@ -34106,7 +34106,7 @@
    "coverImage": "assets/images/daily/prayersmoke-hd.jpg",
    "hook": "القراءة التي لا تنتهي بفعل تصير قلقًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-ending-reading.json"
   },
@@ -34166,7 +34166,7 @@
    "coverImage": "assets/images/daily/redbull-hd.jpg",
    "hook": "من يقرر لك يملك حياتك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-decision-reading.json"
   },
@@ -34426,7 +34426,7 @@
    "coverImage": "assets/images/daily/ref-handsun-hd.jpg",
    "hook": "الدين يضغط أكثر في الرأس منه في الجيب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-debt.json"
   },
@@ -34446,7 +34446,7 @@
    "coverImage": "assets/images/daily/ref-harbor-hd.jpg",
    "hook": "ما تعلمته عن المال في الطفولة تحكمك في الأربعين.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-family-money.json"
   },
@@ -34526,7 +34526,7 @@
    "coverImage": "assets/images/daily/ref-orangeblur-hd.jpg",
    "hook": "من يعطيك طاقته دائمًا لا يعطيك وقتًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-draining-friend.json"
   },
@@ -34626,7 +34626,7 @@
    "coverImage": "assets/images/daily/ref-redsun-hd.jpg",
    "hook": "ليس كل انفصال فشلًا، بعضه نهاية صادقة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-divorce.json"
   },
@@ -34646,7 +34646,7 @@
    "coverImage": "assets/images/daily/ref-rock-hd.jpg",
    "hook": "من يعود بعد سنة يعود إلى شخص كان، لا إلى شخص أنت.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-ex-returns.json"
   },
@@ -34726,7 +34726,7 @@
    "coverImage": "assets/images/daily/roseblur-hd.jpg",
    "hook": "من يعمل في الظل لا يبقى فيه بالضرورة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-credit-taken.json"
   },
@@ -34806,7 +34806,7 @@
    "coverImage": "assets/images/daily/sageswirl-hd.jpg",
    "hook": "من يخاف أن يُقاس، لا يستطيع أن يدرس.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-exams.json"
   },
@@ -35006,7 +35006,7 @@
    "coverImage": "assets/images/daily/tealsilk-hd.jpg",
    "hook": "الفقد لا يأتي مرة واحدة، يأتي كل يوم في تفصيل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-death-close.json"
   },
@@ -35066,7 +35066,7 @@
    "coverImage": "assets/images/daily/vaseprism-hd.jpg",
    "hook": "من لم يسمع «أنا فخور بك» يظن أنه لم يستحقها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-father-wound.json"
   },
@@ -35106,7 +35106,7 @@
    "coverImage": "assets/images/daily/warmblur-hd.jpg",
    "hook": "من يحمل البيت لا يسقط، لكنه يتعب بصمت.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-family-role.json"
   },
@@ -36905,7 +36905,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-divorce-papers-coffee-shop.jpg",
    "hook": "من يترك بابًا مفتوحًا لا يستطيع أن يدخل بيتًا آخر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-door-left-open.json"
   },
@@ -37185,7 +37185,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-fisherman-pier-dawn-talk.jpg",
    "hook": "من يخلط بين عمله وشخصه يسمع كل نقد كأنه حكم على قيمته.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-criticism.json"
   },
