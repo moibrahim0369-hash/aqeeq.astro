@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T09:20:33+02:00",
+ "updatedAt": "2026-12-11T09:38:13+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -14198,9 +14198,10 @@
    "coverImage": "assets/images/covers-new/rare-stairs-counting.jpg",
    "hook": "عادة صغيرة جدًا تكشف كيف يحاول عقلك أن يجعل العالم قابلًا للتوقع.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-stairs-counting.json"
+   "bodyUrl": "assets/data/articles-new/rare-stairs-counting.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-pen-that-ran-out",
@@ -14215,9 +14216,10 @@
    "coverImage": "assets/images/covers-new/rare-pen-that-ran-out.jpg",
    "hook": "توقف صغير في الكتابة يترك سؤالًا كبيرًا: ماذا كنت سأقول؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-pen-that-ran-out.json"
+   "bodyUrl": "assets/data/articles-new/rare-pen-that-ran-out.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-bold-heat-wave-sleepless",
@@ -14340,9 +14342,10 @@
    "coverImage": "assets/images/covers-new/rare-dentist-chair-fear.jpg",
    "hook": "خوف قديم من الألم ومن العجز، يظهر حين تستلقي وتفتح فمك لغريب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-dentist-chair-fear.json"
+   "bodyUrl": "assets/data/articles-new/rare-dentist-chair-fear.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-old-bicycle-ride",
@@ -14357,9 +14360,10 @@
    "coverImage": "assets/images/covers-new/rare-old-bicycle-ride.jpg",
    "hook": "الجسد لا ينسى، وحين يتذكر يعيدك إلى عمر لم تعد تظن أنه ممكن.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-bicycle-ride.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-bicycle-ride.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-handshake-grip",
@@ -14374,9 +14378,10 @@
    "coverImage": "assets/images/covers-new/rare-handshake-grip.jpg",
    "hook": "ثانيتان من اللمس تكفيان لتكوين انطباع يبقى أسبوعًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-handshake-grip.json"
+   "bodyUrl": "assets/data/articles-new/rare-handshake-grip.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-the-elevator-with-a-neighbor-you-never-name",
@@ -14391,9 +14396,10 @@
    "coverImage": "assets/images/covers-new/rare-the-elevator-with-a-neighbor-you-never-name.jpg",
    "hook": "ثلاثة طوابق من الصمت المهذب وابتسامة قصيرة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-the-elevator-with-a-neighbor-you-never-name.json"
+   "bodyUrl": "assets/data/articles-new/rare-the-elevator-with-a-neighbor-you-never-name.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-supermarket-aisle-wander",
@@ -14408,9 +14414,10 @@
    "coverImage": "assets/images/covers-new/rare-supermarket-aisle-wander.jpg",
    "hook": "ساعة بين الرفوف تكشف ما تريده حقًا أكثر مما تكشفه قائمة التسوق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-supermarket-aisle-wander.json"
+   "bodyUrl": "assets/data/articles-new/rare-supermarket-aisle-wander.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-sticky-note-reminder",
@@ -14425,9 +14432,10 @@
    "coverImage": "assets/images/covers-new/rare-sticky-note-reminder.jpg",
    "hook": "ملاحظات صغيرة نكتبها لأنفسنا تحمل قلقنا ووعودنا ولطفنا القديم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-sticky-note-reminder.json"
+   "bodyUrl": "assets/data/articles-new/rare-sticky-note-reminder.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-bold-alarm-cuddle-snooze",
@@ -14548,9 +14556,10 @@
    "coverImage": "assets/images/covers-new/rare-wet-socks-day.jpg",
    "hook": "انزعاج صغير جدًا يمكن أن يغيّر مزاج النهار كله إن سمحت له.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wet-socks-day.json"
+   "bodyUrl": "assets/data/articles-new/rare-wet-socks-day.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-handshakes-in-the-street-after-friday-prayer",
@@ -14582,9 +14591,10 @@
    "coverImage": "assets/images/covers-new/rare-a-spoon-in-a-cup-in-a-quiet-room.jpg",
    "hook": "في الليل يصير أصغر الأصوات أعلاها. ملعقة تدور في كوب، فتسمع الغرفة لأول مرة منذ شهور.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-a-spoon-in-a-cup-in-a-quiet-room.json"
+   "bodyUrl": "assets/data/articles-new/rare-a-spoon-in-a-cup-in-a-quiet-room.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-first-tomato-garden",
@@ -14599,9 +14609,10 @@
    "coverImage": "assets/images/covers-new/rare-first-tomato-garden.jpg",
    "hook": "ثمرة صغيرة حمراء تعلّمك شيئًا عن الصبر لا تعلّمه أي موعظة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-tomato-garden.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-tomato-garden.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-hotel-room-first-night",
@@ -14616,9 +14627,10 @@
    "coverImage": "assets/images/covers-new/rare-hotel-room-first-night.jpg",
    "hook": "غرفة محايدة بلا ذكريات تتيح لك أن تسمع نفسك بوضوح غير معتاد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-hotel-room-first-night.json"
+   "bodyUrl": "assets/data/articles-new/rare-hotel-room-first-night.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-someone-elses-handwriting",
@@ -14769,9 +14781,10 @@
    "coverImage": "assets/images/covers-new/rare-sea-wind-face.jpg",
    "hook": "دقيقة واحدة أمام الماء تعيد ترتيب الصدر كأنك تنفست لأول مرة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-sea-wind-face.json"
+   "bodyUrl": "assets/data/articles-new/rare-sea-wind-face.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-bridge-crossing-pause",
@@ -14786,9 +14799,10 @@
    "coverImage": "assets/images/covers-new/rare-bridge-crossing-pause.jpg",
    "hook": "مكان بين ضفتين يعطيك لحظة لا تنتمي إلى أي منهما.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-bridge-crossing-pause.json"
+   "bodyUrl": "assets/data/articles-new/rare-bridge-crossing-pause.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-airplane-window-seat",
@@ -14803,9 +14817,10 @@
    "coverImage": "assets/images/covers-new/rare-airplane-window-seat.jpg",
    "hook": "تسير الطائرات التجارية في معظم رحلاتها فوق الغيوم، وهناك يتغير شيء في نظرتك إلى ما يثقل عليك في الأسفل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-airplane-window-seat.json"
+   "bodyUrl": "assets/data/articles-new/rare-airplane-window-seat.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-moon-follows-car",
@@ -14820,9 +14835,10 @@
    "coverImage": "assets/images/covers-new/rare-moon-follows-car.jpg",
    "hook": "وهم طفولي جميل يعود إليك وأنت تعرف الحقيقة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-moon-follows-car.json"
+   "bodyUrl": "assets/data/articles-new/rare-moon-follows-car.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-clinic-waiting-news",
@@ -14837,9 +14853,10 @@
    "coverImage": "assets/images/covers-new/rare-clinic-waiting-news.jpg",
    "hook": "دقائق قليلة تبدو أطول من أسبوع، وفيها تعرف كم تحب الحياة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-clinic-waiting-news.json"
+   "bodyUrl": "assets/data/articles-new/rare-clinic-waiting-news.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-bold-he-covers-you-with-a-blanket-after-you-fall-asleep-on-the-sofa",
@@ -14939,9 +14956,10 @@
    "coverImage": "assets/images/covers-new/rare-gallery-scroll-old-photos.jpg",
    "hook": "تبدأ بحثًا عن صورة واحدة، وتنتهي بعد نصف ساعة في حياة أخرى.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-gallery-scroll-old-photos.json"
+   "bodyUrl": "assets/data/articles-new/rare-gallery-scroll-old-photos.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-first-thought-morning",
@@ -14956,9 +14974,10 @@
    "coverImage": "assets/images/covers-new/rare-first-thought-morning.jpg",
    "hook": "ثوانٍ قبل أن يبدأ اليوم، وتكشف أحيانًا ما يشغلك فعلًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-thought-morning.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-thought-morning.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-balloon-seller-at-the-traffic-light",
@@ -14973,9 +14992,10 @@
    "coverImage": "assets/images/covers-new/rare-balloon-seller-at-the-traffic-light.jpg",
    "hook": "عشر بالونات تتمايل بين السيارات، ويد تلوّح بلا أمل كبير.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-balloon-seller-at-the-traffic-light.json"
+   "bodyUrl": "assets/data/articles-new/rare-balloon-seller-at-the-traffic-light.json",
+   "updatedAt": "2026-12-11T09:37:56+02:00"
   },
   {
    "id": "article-rare-name-on-paper-cup",
