@@ -147,7 +147,7 @@
      بنجمع اللي بيوصل في نفس الـ60ms في طلب واحد (بحد أقصى 8 مسارات للطلب) — نفس الراوت، نفس الشكل. */
   /* السطحان اللي محمد فتحهم لكل زائر: النص الكامل من السيرفر (open_all مفتوح بقراره) */
   var FREE_FULL = /^(sky-live|sky-readings)\//;
-  var BATCH_MAX = 8, BATCH_WAIT = 60;
+  var BATCH_MAX = 3, BATCH_WAIT = 40;
   var bq = [], bt = null;
   window.__aqLockStats = { paths: 0, reqs: 0 };
 

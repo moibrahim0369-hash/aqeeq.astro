@@ -5302,7 +5302,11 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function mount(host,map,ch,natal) {
     if(!host)return;
     var accepted=false,result=null;
-    host.innerHTML='<p class="vn-loading" role="status">نحضّر القراءة المطابقة لهذه الخريطة…</p>';
+        vnSkelCss();
+    host.innerHTML='<div class="vn-loading vn-loading2" role="status"><p class="vn-loading-lbl">نستدعي النص من الخادم…</p><span class="vn-skel"></span><span class="vn-skel"></span><span class="vn-skel vn-skel-s"></span><button type="button" class="vn-retry vn-retry-early" hidden>النص بيتأخر؟ أعد المحاولة</button></div>';
+    var slowTimer=setTimeout(function(){ if(host.isConnected===false)return; var b=host.querySelector('.vn-retry-early'); if(b){b.hidden=false; var l=host.querySelector('.vn-loading-lbl'); if(l)l.textContent='النص بياخد وقت أطول من المعتاد.'; } },8000);
+    var early=host.querySelector('.vn-retry-early');
+    if(early)early.addEventListener('click',function(){ clearTimeout(slowTimer); mount(host,map,ch,natal); });
     function draw(data){
       host.innerHTML=render(map,data,{precisionAccepted:accepted,precisionResult:result,birthTimeKnown:!!ch.known});
       var accept=host.querySelector('.vn-precision-accept'),select=host.querySelector('.vn-time-margin');
@@ -5315,12 +5319,23 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       }
       if(window.AqeeqGender)window.AqeeqGender.apply(host,natal && natal.gender);
     }
-    load().then(function(data){if(host.isConnected!==false)draw(data);}).catch(function(){
+        load().then(function(data){clearTimeout(slowTimer);if(host.isConnected!==false)draw(data);}).catch(function(){clearTimeout(slowTimer);
+      if(host.isConnected===false)return;
+      host.innerHTML='<p class="vn-load-error">تعذر تحميل القراءة الآن. الحساب والرسم لم يتغيرا.</p><button type="button" class="vn-retry">أعد تحميل النصوص</button>';
       if(host.isConnected===false)return;
       host.innerHTML='<p class="vn-load-error">تعذر تحميل القراءة الآن. الحساب والرسم لم يتغيرا.</p><button type="button" class="vn-retry">أعد تحميل النصوص</button>';
       host.querySelector('.vn-retry').addEventListener('click',function(){mount(host,map,ch,natal);});
     });
   }
+  function vnSkelCss(){
+    if(document.getElementById('vn-skel-css'))return;
+    var st=document.createElement('style');st.id='vn-skel-css';
+    st.textContent='.vn-loading2{display:flex;flex-direction:column;gap:9px;padding:14px 0}.vn-loading2 .vn-loading-lbl{margin:0 0 2px;font-size:.82rem;color:#8B5E2A}.vn-skel{display:block;height:12px;border-radius:8px;background:linear-gradient(90deg,rgba(200,161,90,.13) 25%,rgba(200,161,90,.26) 37%,rgba(200,161,90,.13) 63%);background-size:400% 100%;animation:vnsh 1.4s ease-in-out infinite}.vn-skel-s{width:58%}@keyframes vnsh{0%{background-position:100% 0}100%{background-position:0 0}}@media(prefers-reduced-motion:reduce){.vn-skel{animation:none}}';
+    document.head.appendChild(st);
+  }
+  /* تحميل مسبق: أول ما السكربت يشتغل نبدأ نجيب مكتبة القراءة بدل ما نستنى ضغطة المستخدم */
+  function prefetch(){ try{ load().catch(function(){}); }catch(e){} }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prefetch);else prefetch();
   window.AqVedicNarratives={load:load,validate:validate,facts:facts,render:render,mount:mount,dignity:dignity,combustion:physicalCombustion,separation:separation,stability:stability,chartKeys:KEYS};
 })();
 
