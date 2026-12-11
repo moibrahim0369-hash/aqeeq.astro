@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T06:24:15+02:00",
+ "updatedAt": "2026-12-11T06:42:29+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -9145,9 +9145,10 @@
    "coverImage": "assets/images/daily/pearlsea-hd.jpg",
    "hook": "لو كان متاحًا لما أثار فيك كل هذه الحياة. وهنا بالضبط يبدأ السؤال الحقيقي.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-unavail.json"
+   "bodyUrl": "assets/data/articles-bold/bold-unavail.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-trust",
@@ -9162,9 +9163,10 @@
    "coverImage": "assets/images/daily/glass-hd.jpg",
    "hook": "تقول إنك سامحت، ثم تلاحظ أن يدك تمتد إلى الهاتف كلما تأخر الرد. السماح قيل بالفم، والثقة لم يصلها الخبر بعد.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-trust.json"
+   "bodyUrl": "assets/data/articles-bold/bold-trust.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-wait",
@@ -9179,9 +9181,10 @@
    "coverImage": "assets/images/daily/pinkhand.jpg",
    "hook": "أشهر من الأمل والتعب، وأسئلة لا يعرف أحد كيف يسألها.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-wait.json"
+   "bodyUrl": "assets/data/articles-bold/bold-wait.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-unsent",
@@ -9196,9 +9199,10 @@
    "coverImage": "assets/images/daily/phones.jpg",
    "hook": "في هاتفك غرفة صغيرة لا يدخلها أحد، فيها رسالة طويلة تعيد قراءتها كلما اشتد الليل.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-unsent.json"
+   "bodyUrl": "assets/data/articles-bold/bold-unsent.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-lastlook",
@@ -9213,9 +9217,10 @@
    "coverImage": "assets/images/daily/birdsman-hd.jpg",
    "hook": "لماذا تبدو النظرة الأخيرة عند الباب أطول من كل ما قيل في السهرة؟",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-lastlook.json"
+   "bodyUrl": "assets/data/articles-bold/bold-lastlook.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-safehouse",
@@ -9230,9 +9235,10 @@
    "coverImage": "assets/images/daily/kitchen.jpg",
    "hook": "ليست الجدران ولا الأثاث. هو إحساسك بأنك تستطيع أن تترك حذرك عند الباب.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-safehouse.json"
+   "bodyUrl": "assets/data/articles-bold/bold-safehouse.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-touch",
@@ -9247,9 +9253,10 @@
    "coverImage": "assets/images/daily/hands2.jpg",
    "hook": "تتلامس أصابعكما فجأة، فيغيب الكلام ويحضر شيء آخر.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-touch.json"
+   "bodyUrl": "assets/data/articles-bold/bold-touch.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-jealousy",
@@ -9264,9 +9271,10 @@
    "coverImage": "assets/images/daily/spiderweb.jpg",
    "hook": "تقول إنك لا تهتم، ثم تعيد النظر في صورة ظهرت للحظة على الشاشة.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-jealousy.json"
+   "bodyUrl": "assets/data/articles-bold/bold-jealousy.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-latenight",
@@ -9281,9 +9289,10 @@
    "coverImage": "assets/images/daily/lamp.jpg",
    "hook": "بعد منتصف الليل تسقط الأقنعة وتصبح الحقيقة أخفّ على اللسان، لكنها قد تكون أثقل مما تقصد.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-latenight.json"
+   "bodyUrl": "assets/data/articles-bold/bold-latenight.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-return2",
@@ -9298,9 +9307,10 @@
    "coverImage": "assets/images/daily/doorblue.jpg",
    "hook": "وبعد شهور من الغياب يظهر اسمه على الشاشة ويكتب كأن شيئًا لم يكن.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-return2.json"
+   "bodyUrl": "assets/data/articles-bold/bold-return2.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-friendlove",
@@ -9315,9 +9325,10 @@
    "coverImage": "assets/images/daily/couplepink.jpg",
    "hook": "لا تعرف متى حدث الأمر. فقط صرت تنتظر رسالته أكثر مما تعترف.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-friendlove.json"
+   "bodyUrl": "assets/data/articles-bold/bold-friendlove.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-selfdesire",
@@ -9332,9 +9343,10 @@
    "coverImage": "assets/images/daily/kimono.jpg",
    "hook": "بعد علاقة أنهكتك، يصعب أن تقف أمام المرآة دون أن تسمع تعليقًا قديمًا يتردد في رأسك.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-selfdesire.json"
+   "bodyUrl": "assets/data/articles-bold/bold-selfdesire.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-quietfight",
@@ -9349,9 +9361,10 @@
    "coverImage": "assets/images/daily/mistcouple.jpg",
    "hook": "الشجار الذي لا يُسمع أثقل من الذي يُسمع، لأن كل ما فيه يبقى في الداخل ويكبر.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-quietfight.json"
+   "bodyUrl": "assets/data/articles-bold/bold-quietfight.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-inherited",
@@ -9366,9 +9379,10 @@
    "coverImage": "assets/images/daily/enfance.jpg",
    "hook": "الحب أول لغة نتعلمها، ولا أحد يسألنا إن كنا نريد هذه اللغة.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-inherited.json"
+   "bodyUrl": "assets/data/articles-bold/bold-inherited.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-newmoon",
@@ -9383,9 +9397,10 @@
    "coverImage": "assets/images/daily/fullmoon.jpg",
    "hook": "في الليالي التي يغيب فيها القمر عن السماء كلها، يقترب القلب من ظله.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-newmoon.json"
+   "bodyUrl": "assets/data/articles-bold/bold-newmoon.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-lovebody",
@@ -9400,9 +9415,10 @@
    "coverImage": "assets/images/daily/bluebody.jpg",
    "hook": "قبل أن تعترف لنفسك، يعترف إيقاع يومك: نوم يتقطع عند الفجر، وشهية تتبدل، وقلب يصحو قبل المنبه. وقد يكون وراء ذلك كله اسم واحد.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-lovebody.json"
+   "bodyUrl": "assets/data/articles-bold/bold-lovebody.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-vanish",
@@ -9417,9 +9433,10 @@
    "coverImage": "assets/images/daily/shadowkiss.jpg",
    "hook": "لم يُغلق الباب. فقط توقفت الخطوات، ولم تعرف السبب.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-vanish.json"
+   "bodyUrl": "assets/data/articles-bold/bold-vanish.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-unspoken",
@@ -9434,9 +9451,10 @@
    "coverImage": "assets/images/daily/firehand-hd.jpg",
    "hook": "يجلسان قريبين، ويتحدثان عن كل شيء إلا ما يملأ الغرفة.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-unspoken.json"
+   "bodyUrl": "assets/data/articles-bold/bold-unspoken.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-hidden",
@@ -9451,9 +9469,10 @@
    "coverImage": "assets/images/daily/cave.jpg",
    "hook": "أحببت إنسانًا لا يعرف أحد أنه في حياتك. ولا يزال قلبك يتكلم عنه بصوت يسمعه من يعرفك جيدًا.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hidden.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hidden.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-calm",
@@ -9468,9 +9487,10 @@
    "coverImage": "assets/images/daily/pearlsea.jpg",
    "hook": "يستمع، ويومئ، ويقول: أفهم. ثم ينتهي الحديث وأنت لا تعرف ما الذي وصل منه.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-calm.json"
+   "bodyUrl": "assets/data/articles-bold/bold-calm.json",
+   "updatedAt": "2026-12-11T06:30:49+02:00"
   },
   {
    "id": "article-bold-notideal",
@@ -9485,9 +9505,10 @@
    "coverImage": "assets/images/daily/blurpeople.jpg",
    "hook": "رسمت في خيالك ملامح، ثم جاء الحب بملامح أخرى تمامًا.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-notideal.json"
+   "bodyUrl": "assets/data/articles-bold/bold-notideal.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-midweek",
@@ -9502,9 +9523,10 @@
    "coverImage": "assets/images/daily/lamp2.jpg",
    "hook": "لا مناسبة ولا ذكرى ولا خبر. ومع ذلك يشتد الشوق في عصر يوم عادي كأن أحدًا فتح بابًا داخلك.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-midweek.json"
+   "bodyUrl": "assets/data/articles-bold/bold-midweek.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-fast",
@@ -9519,9 +9541,10 @@
    "coverImage": "assets/images/daily/dovehands.jpg",
    "hook": "يحدثك في أسبوع كما لو أنكما عرفتما بعضكما منذ سنوات، ثم يتراجع بالسرعة نفسها.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-fast.json"
+   "bodyUrl": "assets/data/articles-bold/bold-fast.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-smallbetray",
@@ -9536,9 +9559,10 @@
    "coverImage": "assets/images/daily/blurfigures.jpg",
    "hook": "ليست كذبة كبيرة ولا لقاءً سريًا، بل شيء أصغر يوجع أكثر مما يبدو.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-smallbetray.json"
+   "bodyUrl": "assets/data/articles-bold/bold-smallbetray.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-winterold",
@@ -9553,9 +9577,10 @@
    "coverImage": "assets/images/daily/bonfire2.jpg",
    "hook": "من كان ليكون معك الآن؟ يأتي هذا السؤال في آخر الليل من السنة، حين تتحرك أسماء ظننت أنها استقرت في الأرشيف.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-winterold.json"
+   "bodyUrl": "assets/data/articles-bold/bold-winterold.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-sayno",
@@ -9570,9 +9595,10 @@
    "coverImage": "assets/images/daily/handsblue.jpg",
    "hook": "كل «نعم» لا تريدها حجر تضعه في جيبك، وتمشي به أيامًا وأنت تبتسم.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-sayno.json"
+   "bodyUrl": "assets/data/articles-bold/bold-sayno.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-darkroom",
@@ -9587,9 +9613,10 @@
    "coverImage": "assets/images/daily/candlepurple.jpg",
    "hook": "حين ينطفئ الضوء ينخفض الصوت ويخف الحياء، فتخرج جمل كانت تنتظر خلف الباب. فهل هي أصدق ما عندك، أم هروب من العيون؟",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-darkroom.json"
+   "bodyUrl": "assets/data/articles-bold/bold-darkroom.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-mystery",
@@ -9604,9 +9631,10 @@
    "coverImage": "assets/images/daily/eyescat.jpg",
    "hook": "قليل من الغموض يشعل الفضول، وكثير منه يشبه بابًا لا يُفتح مهما طرقت.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-mystery.json"
+   "bodyUrl": "assets/data/articles-bold/bold-mystery.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-habit",
@@ -9621,9 +9649,10 @@
    "coverImage": "assets/images/daily/doves.jpg",
    "hook": "يغيب أسبوعًا فتشعر بفراغ، فتسأل: هل هو الحب أم المكان الذي اعتاد أن يشغله؟",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-habit.json"
+   "bodyUrl": "assets/data/articles-bold/bold-habit.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-touchnotwords",
@@ -9638,9 +9667,10 @@
    "coverImage": "assets/images/daily/hands.jpg",
    "hook": "لا تريد نصيحة ولا تحليلًا، فقط يدًا تستقر على كتفك.",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-touchnotwords.json"
+   "bodyUrl": "assets/data/articles-bold/bold-touchnotwords.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-firstlaugh",
@@ -9655,9 +9685,10 @@
    "coverImage": "assets/images/daily/beachlight.jpg",
    "hook": "ضحكة تخرج قبل أن تأذن لها، ثم صمت قصير يسأل: هل يحق لي؟",
    "publishedAt": "2026-11-30",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-firstlaugh.json"
+   "bodyUrl": "assets/data/articles-bold/bold-firstlaugh.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-eyes-closed",
@@ -9672,9 +9703,10 @@
    "coverImage": "assets/images/bold/user-5.jpg",
    "hook": "في لحظة اقتراب من تحب تغمض عينيك دون أن تقرر. ولو سألك أحد لماذا لن تجد جوابًا مرتبًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-eyes-closed.json"
+   "bodyUrl": "assets/data/articles-bold/bold-eyes-closed.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-first-night-after",
@@ -9689,9 +9721,10 @@
    "coverImage": "assets/images/daily/mountainangel-hd.jpg",
    "hook": "الليلة نفسها قد تُنسى، لكن الصباح الذي بعدها يبقى. فيه تظهر العلاقة بلا إضاءة وبلا وعود.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-first-night-after.json"
+   "bodyUrl": "assets/data/articles-bold/bold-first-night-after.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-ex-voice",
@@ -9706,9 +9739,10 @@
    "coverImage": "assets/images/daily/ref-bluefold-hd.jpg",
    "hook": "مرت سنوات وبنيت حياة أخرى. ثم يمر صوت يشبه صوته في ممر، فتتبدل ملامح يومك في ثانية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-ex-voice.json"
+   "bodyUrl": "assets/data/articles-bold/bold-ex-voice.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-kitchen-love",
@@ -9723,9 +9757,10 @@
    "coverImage": "assets/images/daily/kitchen-hd.jpg",
    "hook": "أصدق ما قيل لك هذا الأسبوع ربما لم يكن كلامًا. كان كوبًا غُسل دون أن يطلب أحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-kitchen-love.json"
+   "bodyUrl": "assets/data/articles-bold/bold-kitchen-love.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-silent-car",
@@ -9740,9 +9775,10 @@
    "coverImage": "assets/images/daily/harbordusk-hd.jpg",
    "hook": "أصعب ما في بداية أي علاقة أن يمر الصمت وأنت بجوار من يهمك. وأجمل ما فيها بعد زمن أنك لم تعد تحاول.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-silent-car.json"
+   "bodyUrl": "assets/data/articles-bold/bold-silent-car.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-comparing-ex",
@@ -9757,9 +9793,10 @@
    "coverImage": "assets/images/daily/ref-sagesand.jpg",
    "hook": "يقول شريكك جملة عادية، فيبدأ في رأسك ميزان لا يعرف أحد أنه يعمل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-comparing-ex.json"
+   "bodyUrl": "assets/data/articles-bold/bold-comparing-ex.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-money-body",
@@ -9842,9 +9879,10 @@
    "coverImage": "assets/images/daily/moonhands-hd.jpg",
    "hook": "الرغبة ليست خطًا مستقيمًا يصعد ولا يهبط. هي موجة، ومن يعاملها كخط يقضي أشهرًا في لوم نفسه على أيام عادية تمامًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-period-desire.json"
+   "bodyUrl": "assets/data/articles-bold/bold-period-desire.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-energy-drainers",
@@ -9910,9 +9948,10 @@
    "coverImage": "assets/images/bold/user-4.jpg",
    "hook": "أنت لا تنتظر ردًا، أنت تنتظر أن تُطمأن. والفرق بينهما هو ما يجعل الساعتين تبدوان يومًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-obsession-text.json"
+   "bodyUrl": "assets/data/articles-bold/bold-obsession-text.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-money-chest-envy",
@@ -9944,9 +9983,10 @@
    "coverImage": "assets/images/daily/birdsman.jpg",
    "hook": "ارتفع الصوت، وقيلت جملة لن تُنسى بسهولة، ثم صار اللمس بعد ساعة أعمق مما كان في أي مساء هادئ. هل هذا حب، أم هروب من حدّة الخصام؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-heat-after-fight.json"
+   "bodyUrl": "assets/data/articles-bold/bold-heat-after-fight.json",
+   "updatedAt": "2026-12-11T06:37:46+02:00"
   },
   {
    "id": "article-bold-manifest-quiet",
@@ -10029,9 +10069,10 @@
    "coverImage": "assets/images/daily/butterfly.jpg",
    "hook": "حين تعيد سماع رسالة صوتية خمس مرات، فأنت لا تفعل ذلك من أجل الكلام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-voice-notes.json"
+   "bodyUrl": "assets/data/articles-new/rare-voice-notes.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-rare-inherited-fear",
@@ -10165,9 +10206,10 @@
    "coverImage": "assets/images/content/photo-venus.jpg",
    "hook": "تخطئ في اسم، أو تحلم باسم، أو تكتب اسمًا في الهاتف ثم تمحوه. ولا شيء من هذا صدفة محضة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-desire-names.json"
+   "bodyUrl": "assets/data/articles-bold/bold-desire-names.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-abundance-receive",
@@ -10199,9 +10241,10 @@
    "coverImage": "assets/images/daily/dovewoman.jpg",
    "hook": "لمسة غريبة لم تدم ثانية، ومع ذلك حمل جلدك أثرها ساعات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-skin-memory.json"
+   "bodyUrl": "assets/data/articles-bold/bold-skin-memory.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-silent-treatment",
@@ -10216,9 +10259,10 @@
    "coverImage": "assets/images/daily/dryleaf.jpg",
    "hook": "لا أحد صرخ ولا أحد شتم، ومع ذلك يمتلئ الهواء بشيء يشبه العاصفة. وأنت تمشي على أطراف قدميك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-silent-treatment.json"
+   "bodyUrl": "assets/data/articles-bold/bold-silent-treatment.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-love-language-sleep",
@@ -10233,9 +10277,10 @@
    "coverImage": "assets/images/daily/doves-hd.jpg",
    "hook": "بعد أن ينطفئ الضوء لا يبقى للاثنين دور ولا قناع. وفي الطريقة التي يبحث بها كل منكما عن راحته تظهر لغة لم تتعلماها في أي كتاب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-love-language-sleep.json"
+   "bodyUrl": "assets/data/articles-bold/bold-love-language-sleep.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-money-wasting-rituals",
@@ -10285,9 +10330,10 @@
    "coverImage": "assets/images/daily/fairywand.jpg",
    "hook": "بعد أجمل ليلة قد تجد دمعة على وجهك ولا تجد لها سببًا واحدًا تشير إليه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-after-passion-sadness.json"
+   "bodyUrl": "assets/data/articles-bold/bold-after-passion-sadness.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-cycle-friend-moods",
@@ -10302,9 +10348,10 @@
    "coverImage": "assets/images/daily/emberglow-hd.jpg",
    "hook": "لا تُختبر العلاقة في الأيام الخفيفة، تُختبر في اليوم الذي تتمنى فيه أن تختفي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cycle-friend-moods.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cycle-friend-moods.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-trust-body-signal",
@@ -10354,9 +10401,10 @@
    "coverImage": "assets/images/daily/blurfigures-hd.jpg",
    "hook": "أنت تجري امتحانًا لا يعرف الآخر أنه فيه. ولا موعد له ولا أسئلة معلنة، ونتيجته تُحسم قبل أن يفتح فمه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-mind-reading-couples.json"
+   "bodyUrl": "assets/data/articles-bold/bold-mind-reading-couples.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-meditation-night",
@@ -10405,9 +10453,10 @@
    "coverImage": "assets/images/daily/gardendoor.jpg",
    "hook": "ثواني الصمت بجانب من تحب حين تغمض عينيك عن قصد تحكي ما لا يحكيه الكلام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-pretend-asleep.json"
+   "bodyUrl": "assets/data/articles-new/rare-pretend-asleep.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-rare-grief-birthdays",
@@ -10490,9 +10539,10 @@
    "coverImage": "assets/images/daily/meadow-hd.jpg",
    "hook": "لا شيء تغيّر في البيت ولا في قلبك، لكن الرغبة غابت كأنها سافرت دون أن تخبرك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-desire-low-weeks.json"
+   "bodyUrl": "assets/data/articles-bold/bold-desire-low-weeks.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-cycle-before-fight",
@@ -10507,9 +10557,10 @@
    "coverImage": "assets/images/daily/greenstems.jpg",
    "hook": "جملة صغيرة في الأسبوع الأخير من الشهر، فتنقلب الغرفة كلها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cycle-before-fight.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cycle-before-fight.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-energy-after-crowd",
@@ -10661,9 +10712,10 @@
    "coverImage": "assets/images/daily/meditatepastel.jpg",
    "hook": "تتظاهر بالاستقلال، وفي داخلك رغبة قديمة في أن يكون أحدهم مصرًّا عليك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-wanting-to-be-chased.json"
+   "bodyUrl": "assets/data/articles-bold/bold-wanting-to-be-chased.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-abundance-cheap-guilt",
@@ -10798,9 +10850,10 @@
    "coverImage": "assets/images/daily/walker.jpg",
    "hook": "ثقة أسبوع كامل، وفي الدقيقة الأولى لا تعرف أين تضع يديك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hands-trembling-first.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hands-trembling-first.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-desire-after-anger",
@@ -10815,9 +10868,10 @@
    "coverImage": "assets/images/daily/pastelfig.jpg",
    "hook": "قبل ساعة كان صوتاكما مرتفعين، والآن لا تستطيع أن تبعد نظرك عنه. فما الذي حوّل الغضب إلى اشتياق بهذه السرعة؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-desire-after-anger.json"
+   "bodyUrl": "assets/data/articles-bold/bold-desire-after-anger.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-money-lent-friend",
@@ -10935,9 +10989,10 @@
    "coverImage": "assets/images/daily/pinkglow-hd.jpg",
    "hook": "وافقت بالكلام وابتسمت، لكن كتفيك قالا شيئًا آخر. كل شيء كان منطقيًا إلا هذا الارتباك الصغير.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-body-knows-before.json"
+   "bodyUrl": "assets/data/articles-bold/bold-body-knows-before.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-period-first-day-freedom",
@@ -10952,9 +11007,10 @@
    "coverImage": "assets/images/daily/couplepink-hd.jpg",
    "hook": "قبل ساعات كان كل شيء ثقيلًا، والآن تتنفس كأن غرفة فتحت نوافذها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-period-first-day-freedom.json"
+   "bodyUrl": "assets/data/articles-bold/bold-period-first-day-freedom.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-money-first-expensive",
@@ -11072,9 +11128,10 @@
    "coverImage": "assets/images/daily/rainbowsit.jpg",
    "hook": "كان كل شيء سهلًا بالأمس، واليوم لا تعرفان كيف تنظران إلى بعضكما. الليل له لغته والنهار له لغة أخرى.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-desire-morning-after-talk.json"
+   "bodyUrl": "assets/data/articles-bold/bold-desire-morning-after-talk.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-cycle-tears-no-reason",
@@ -11089,9 +11146,10 @@
    "coverImage": "assets/images/daily/fairylake.jpg",
    "hook": "إعلان عادي في التلفاز، وعيناك تمتلئان، ولا تعرف لماذا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cycle-tears-no-reason.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cycle-tears-no-reason.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-abundance-asking-raise",
@@ -11209,9 +11267,10 @@
    "coverImage": "assets/images/bold/user-1.jpg",
    "hook": "تغيّر البيت مرتين ولم تتغير الجهة التي تنام عليها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-bed-two-sides.json"
+   "bodyUrl": "assets/data/articles-bold/bold-bed-two-sides.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-cycle-mood-partner",
@@ -11226,9 +11285,10 @@
    "coverImage": "assets/images/daily/ref-cloak.jpg",
    "hook": "لا يعرف متى يقترب ومتى يبتعد، فيفعل الاثنين في الوقت الخطأ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-cycle-mood-partner.json"
+   "bodyUrl": "assets/data/articles-bold/bold-cycle-mood-partner.json",
+   "updatedAt": "2026-12-11T06:42:14+02:00"
   },
   {
    "id": "article-bold-money-invisible-work",
