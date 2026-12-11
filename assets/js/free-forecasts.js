@@ -1,4 +1,22 @@
 (() => {
+  const params = new URLSearchParams(location.search);
+  const daily = document.getElementById('td-sign-forecasts');
+  if (daily) {
+    const signs = {
+      aries: 'الحمل', taurus: 'الثور', gemini: 'الجوزاء', cancer: 'السرطان',
+      leo: 'الأسد', virgo: 'العذراء', libra: 'الميزان', scorpio: 'العقرب',
+      sagittarius: 'القوس', capricorn: 'الجدي', aquarius: 'الدلو', pisces: 'الحوت'
+    };
+    const sign = params.get('sign');
+    if (Object.prototype.hasOwnProperty.call(signs, sign)) {
+      const periods = new Set(['today', 'week', 'month', 'year']);
+      for (const link of daily.querySelectorAll('[data-af-period-link]')) {
+        const period = link.dataset.afPeriodLink;
+        if (periods.has(period)) link.href = '/signs/' + sign + '/' + period + '/';
+      }
+      daily.querySelector('[data-af-period-context]').textContent = 'اختر فترة قراءة برج ' + signs[sign] + '.';
+    }
+  }
   const panel = document.getElementById('free-forecasts');
   if (!panel) return;
   const controls = panel.querySelector('.af-controls');
@@ -19,5 +37,6 @@
   }
   for (const b of buttons) b.addEventListener('click', () => activate(b.dataset.afPeriod));
   controls.hidden = false;
-  activate('today');
+  const requested = params.get('period');
+  activate(allowed.has(requested) ? requested : 'today');
 })();

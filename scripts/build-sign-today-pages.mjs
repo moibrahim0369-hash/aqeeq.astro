@@ -6,11 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const SIGNS = [
-  ['aries', 'الحمل'], ['taurus', 'الثور'], ['gemini', 'الجوزاء'], ['cancer', 'السرطان'],
-  ['leo', 'الأسد'], ['virgo', 'العذراء'], ['libra', 'الميزان'], ['scorpio', 'العقرب'],
-  ['sagittarius', 'القوس'], ['capricorn', 'الجدي'], ['aquarius', 'الدلو'], ['pisces', 'الحوت']
-];
+import { SIGNS, STYLE_TAG, forecastNav, signCalendarLink } from './lib/forecast-navigation.mjs';
 
 const page = (slug, name, i) => `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نبض اليوم: برج ${name} | عقيق أسترو</title>
@@ -21,6 +17,7 @@ const page = (slug, name, i) => `<!DOCTYPE html><html dir="rtl" lang="ar"><head>
 <link rel="stylesheet" href="../../../assets/css/seo-pages.css">
 <link rel="stylesheet" href="../../../assets/css/now-pulse-v1.css">
 <link rel="stylesheet" href="../../../assets/css/sign-pages-v1.css">
+${STYLE_TAG}
 <style>
 html,body{margin:0;background:#fbf7ef;color:#241d1f}
 .sgt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 6px;max-width:680px;margin:0 auto}
@@ -41,8 +38,9 @@ html,body{margin:0;background:#fbf7ef;color:#241d1f}
 <div class="sgt-bar"><a class="sgt-brand" href="/"><img src="/assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="../">برج ${name}</a></div>
 <main class="sgt-main">
 <h1>نبض اليوم · برج ${name}</h1>
+${forecastNav(slug, 'today')}
 <div class="np-card" id="np-card" data-sign-index="${i}"><h2>نبض اليوم</h2><div id="sgt-body"><p class="np-text">جارٍ تحضير نبض اليوم…</p></div></div>
-<p class="sgt-foot"><a href="../">صفات برج ${name} كاملة</a> · <a href="/signs/">كل الأبراج</a></p>
+<p class="sgt-foot"><a href="../">صفات برج ${name} كاملة</a> · <a href="/signs/?period=today#free-forecasts">كل الأبراج</a> · ${signCalendarLink(slug)}</p>
 </main>
 <script src="../../../astronomy.min.js"></script>
 <script src="../../../assets/js/astro-engine.js"></script>
