@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T11:00:12+02:00",
+ "updatedAt": "2026-12-11T11:30:04+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -19065,9 +19065,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-missed-stop-long-way-home.jpg",
    "hook": "غلطة صغيرة تتحول إلى أجمل ساعة في الأسبوع.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-missed-stop-long-way-home.json"
+   "bodyUrl": "assets/data/articles-new/rare-missed-stop-long-way-home.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-old-woman-crossing-street-slow",
@@ -19203,9 +19204,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-sunbeam-dust-afternoon.jpg",
    "hook": "بعد الظهر هادئ وذرات صغيرة تتحرك ببطء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-sunbeam-dust-afternoon.json"
+   "bodyUrl": "assets/data/articles-new/rare-sunbeam-dust-afternoon.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-neighbor-baby-crying-night",
@@ -19342,9 +19344,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-corn-vendor-roasting-smell.jpg",
    "hook": "دخان خفيف ورائحة دافئة تسحبك من وسط الزحام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-corn-vendor-roasting-smell.json"
+   "bodyUrl": "assets/data/articles-new/rare-corn-vendor-roasting-smell.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-cobbler-shoe-repair-corner",
@@ -19393,9 +19396,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-mosque-courtyard-shade-rest.jpg",
    "hook": "بلاط بارد ونافورة صغيرة وصمت لا يسأل عنك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-mosque-courtyard-shade-rest.json"
+   "bodyUrl": "assets/data/articles-new/rare-mosque-courtyard-shade-rest.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-uncle-video-call-fumbling",
@@ -19549,9 +19553,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-sparrow-crumbs-cafe-table.jpg",
    "hook": "عينان لامعتان وجرأة صغيرة في جسد أصغر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-sparrow-crumbs-cafe-table.json"
+   "bodyUrl": "assets/data/articles-new/rare-sparrow-crumbs-cafe-table.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-dusk-adhan-rooftop-pause",
@@ -19566,9 +19571,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-dusk-adhan-rooftop-pause.jpg",
    "hook": "صوت يأتي من مآذن متعددة بتأخير خفيف يصنع صدى جميلاً.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-dusk-adhan-rooftop-pause.json"
+   "bodyUrl": "assets/data/articles-new/rare-dusk-adhan-rooftop-pause.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-cousins-card-game-holiday-night",
@@ -19687,9 +19693,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-fountain-coin-wish-quiet.jpg",
    "hook": "ماء يدور وعملة تغوص وأمنية لا تعرف أن تقولها بعد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-fountain-coin-wish-quiet.json"
+   "bodyUrl": "assets/data/articles-new/rare-fountain-coin-wish-quiet.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-bus-driver-morning-greeting",
@@ -19738,9 +19745,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-street-dog-follows-you-block.jpg",
    "hook": "خطوات صغيرة خلفك وذيل متردد وصداقة بلا عقد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-street-dog-follows-you-block.json"
+   "bodyUrl": "assets/data/articles-new/rare-street-dog-follows-you-block.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-doorstep-sweeping-evening-ritual",
@@ -19755,9 +19763,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-doorstep-sweeping-evening-ritual.jpg",
    "hook": "مكنسة قصيرة وغبار هادئ وسلام صغير يتكرر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-doorstep-sweeping-evening-ritual.json"
+   "bodyUrl": "assets/data/articles-new/rare-doorstep-sweeping-evening-ritual.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-bold-pet-name-slips-in-public",
@@ -19876,9 +19885,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-sandwich-shop-regular-nod.jpg",
    "hook": "خمس مرات في الأسبوع صنعت لك مكاناً دون أن تدري.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-sandwich-shop-regular-nod.json"
+   "bodyUrl": "assets/data/articles-new/rare-sandwich-shop-regular-nod.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-dawn-bus-workers-sleeping",
@@ -19893,9 +19903,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-dawn-bus-workers-sleeping.jpg",
    "hook": "رؤوس تتمايل مع كل منعطف وأحلام تُحمل معاً.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-dawn-bus-workers-sleeping.json"
+   "bodyUrl": "assets/data/articles-new/rare-dawn-bus-workers-sleeping.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-old-sofa-left-at-curb",
@@ -20013,9 +20024,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-circled-date-on-wall-calendar.jpg",
    "hook": "حبر أحمر وأسبوع قادم وذكرى تنتظر من يتذكرها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-circled-date-on-wall-calendar.json"
+   "bodyUrl": "assets/data/articles-new/rare-circled-date-on-wall-calendar.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-the-old-button-box-in-the-sewing-drawer",
@@ -20047,9 +20059,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-flower-seller-saturday-market.jpg",
    "hook": "صفوف ألوان وسط الزحام، ويد تمتد بلا مقابل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-flower-seller-saturday-market.json"
+   "bodyUrl": "assets/data/articles-new/rare-flower-seller-saturday-market.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-same-book-two-strangers-train",
@@ -20064,9 +20077,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "غلاف مألوف في يد أخرى وابتسامة تلتقي في المنتصف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-same-book-two-strangers-train.json"
+   "bodyUrl": "assets/data/articles-new/rare-same-book-two-strangers-train.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-bold-tattoo-forearm-trace",
@@ -20116,10 +20130,10 @@
    "coverImage": "assets/images/articles/2026-12-11/figure-by-window.jpg",
    "hook": "أنت لا تنزل إلى المطبخ ليلًا من أجل الماء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-bold/bold-barefoot-kitchen-midnight.json",
-   "updatedAt": "2026-12-11T00:50:00+02:00"
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-bold-hands-brush-passing-salt",
@@ -20168,9 +20182,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-passport-photo-booth-wait.jpg",
    "hook": "أربع لقطات في شريط صغير، ووجه جادّ لا يشبه ما في ذهنك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-passport-photo-booth-wait.json"
+   "bodyUrl": "assets/data/articles-new/rare-passport-photo-booth-wait.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-lullaby-sung-badly",
@@ -20219,9 +20234,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-interview-waiting-room-hands.jpg",
    "hook": "ساعة حائط عالية، وكراسي متشابهة، وقلب يسبق اسمك إلى الباب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-interview-waiting-room-hands.json"
+   "bodyUrl": "assets/data/articles-new/rare-interview-waiting-room-hands.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-wedding-hall-back-row",
@@ -20340,9 +20356,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-graduation-cap-toss-empty.jpg",
    "hook": "تصفيق، وصور، وسؤال صغير يتسلل بعد ذلك: وماذا الآن؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-graduation-cap-toss-empty.json"
+   "bodyUrl": "assets/data/articles-new/rare-graduation-cap-toss-empty.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-sister-borrowed-clothes-return",
@@ -20374,9 +20391,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-ocean-first-time-seen.jpg",
    "hook": "أفق بلا نهاية، وهواء مالح، وصمت يخرج من الصدر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-ocean-first-time-seen.json"
+   "bodyUrl": "assets/data/articles-new/rare-ocean-first-time-seen.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-rare-brother-silent-drive-home",
@@ -20408,9 +20426,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-divorce-papers-coffee-shop.jpg",
    "hook": "قلم أخير، وباب يُغلق، وعادة صغيرة تثبت أنك ما زلتِ أنتِ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-divorce-papers-coffee-shop.json"
+   "bodyUrl": "assets/data/articles-new/rare-divorce-papers-coffee-shop.json",
+   "updatedAt": "2026-12-11T11:20:34+02:00"
   },
   {
    "id": "article-bold-hoodie-smell-borrowed",
