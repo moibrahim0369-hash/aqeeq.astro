@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T13:48:01+02:00",
+ "updatedAt": "2026-12-11T13:55:55+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31272,7 +31272,7 @@
    "coverImage": "assets/images/articles/2026-12-11/anatomical-torso-vessels.jpg",
    "hook": "الورقة التي لا رقم لها هي الورقة التي تسبق كل الأرقام.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-fool-start.json"
   },
@@ -31419,7 +31419,7 @@
    "coverImage": "assets/images/articles/2026-12-11/collage-bird-flowers.jpg",
    "hook": "أنت تتبع قوانين كثيرة لا تعرف أين تعلمتها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-hierophant-inherited.json"
   },
@@ -31503,7 +31503,7 @@
    "coverImage": "assets/images/articles/2026-12-11/figure-in-field-sun.jpg",
    "hook": "مصباحه يضيء خطوة واحدة، لا الطريق كله.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-hermit-loneliness.json"
   },
@@ -31545,7 +31545,7 @@
    "coverImage": "assets/images/articles/2026-12-11/glowing-back-jewels.jpg",
    "hook": "من يرى العالم مقلوبًا قد يكون في المكان الصحيح.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-hanged-pause.json"
   },
@@ -31797,7 +31797,7 @@
    "coverImage": "assets/images/articles/2026-12-11/pink-wheel-zodiac.jpg",
    "hook": "كل شيء ثابت في الصورة محمي، وكل شيء محمي فيه باب مغلق.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-four-stability.json"
   },
@@ -31818,7 +31818,7 @@
    "coverImage": "assets/images/articles/2026-12-11/purple-butterfly.jpg",
    "hook": "في كل صورة خمسة، وواحد منهم دائمًا في الخارج.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-five-conflict.json"
   },
@@ -32147,7 +32147,7 @@
    "coverImage": "assets/images/articles/2026-12-11/veiled-figure-leopards.jpg",
    "hook": "من يرى كل الاحتمالات لا يختار شيئًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-gemini-lovers.json"
   },
@@ -32939,7 +32939,7 @@
    "coverImage": "assets/images/daily/dovehands-hd.jpg",
    "hook": "الرحلة كلها لا تخرجك من نفسك، تعيدك إليها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-individuation.json"
   },
@@ -33185,7 +33185,7 @@
    "coverImage": "assets/images/daily/gardendoor-hd.jpg",
    "hook": "الخوف يتكلم بسرعة، والحدس يتكلم بهدوء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-intuition-vs-fear.json"
   },
@@ -33285,7 +33285,7 @@
    "coverImage": "assets/images/daily/greenstems-hd.jpg",
    "hook": "أقسى ما تسمعه في حياتك تقوله لنفسك بصوت منخفض.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-inner-critic.json"
   },
@@ -33386,7 +33386,7 @@
    "coverImage": "assets/images/daily/hughaze-hd.jpg",
    "hook": "من يعرف بطريقة واحدة يفوته ثلاثة أرباع العالم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-four-functions.json"
   },
@@ -33406,7 +33406,7 @@
    "coverImage": "assets/images/daily/kimono-hd.jpg",
    "hook": "الحقيقة لا تأتي مرة واحدة، تعطي فرصة قصيرة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-honest-moment.json"
   },
@@ -33446,7 +33446,7 @@
    "coverImage": "assets/images/daily/lamp2-hd.jpg",
    "hook": "أحدهما يعالج الفعل، والآخر يحكم على الشخص.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-guilt-shame.json"
   },
@@ -33646,7 +33646,7 @@
    "coverImage": "assets/images/daily/moonswing-hd.jpg",
    "hook": "الإلهام يزور، والانتظام يسكن.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-inspiration-discipline.json"
   },
@@ -34506,7 +34506,7 @@
    "coverImage": "assets/images/daily/ref-motionskin-hd.jpg",
    "hook": "من يثق في نفسه لا يحتاج أن يراقب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-jealousy-love.json"
   },
@@ -34686,7 +34686,7 @@
    "coverImage": "assets/images/daily/ref-water-hd.jpg",
    "hook": "الصداقة التي تنتهي لا تجد من يقول لك: أنا آسف.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-friendship-breakup.json"
   },
@@ -34846,7 +34846,7 @@
    "coverImage": "assets/images/daily/smokeember-hd.jpg",
    "hook": "من يخاف على جسده يسمع جسده أكثر مما يجب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-illness-fear.json"
   },
@@ -34906,7 +34906,7 @@
    "coverImage": "assets/images/daily/stainedglass-hd.jpg",
    "hook": "ما تأكله وأنت متعب يقول عنك أكثر من مذكراتك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-food-comfort.json"
   },
@@ -35265,7 +35265,7 @@
    "coverImage": "assets/images/home/hero-frames.jpg",
    "hook": "من يسامح لا يقول إن الجرح لم يحدث، يقول إنه لن يحكم حياته بعد اليوم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-forgiveness.json"
   },
@@ -35305,7 +35305,7 @@
    "coverImage": "assets/images/home/hero-plate.jpg",
    "hook": "من يحمل حقدًا يظن أنه يحمل عدالة، وهو يحمل ثقلًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-grudge.json"
   },
@@ -35465,7 +35465,7 @@
    "coverImage": "assets/images/home/planets/planet-pluto.png",
    "hook": "من يفقد شيئًا من شكله يظن أنه يفقد شيئًا من نفسه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-hair-loss.json"
   },
@@ -35565,7 +35565,7 @@
    "coverImage": "assets/images/hub/gk.jpg",
    "hook": "من يُقاطَع كل مرة يتعلم أن الصمت أسهل من المحاولة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-interrupted.json"
   },
@@ -35745,7 +35745,7 @@
    "coverImage": "assets/images/vedic/16.jpg",
    "hook": "ما بُني على ما لا يُقال يسقط حين يُقال.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-found-out.json"
   },
@@ -35785,7 +35785,7 @@
    "coverImage": "assets/images/vedic/27.jpg",
    "hook": "من يحكي عن الناس يعطي الغرفة دليلًا على ما سيقوله عن أهلها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-gossip.json"
   },
@@ -35865,7 +35865,7 @@
    "coverImage": "assets/images/vedic/45.jpg",
    "hook": "من يهرب من مدينته يجدها في كل مكان يسكنه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-hometown.json"
   },
@@ -36085,7 +36085,7 @@
    "coverImage": "assets/images/vedic/natal.jpg",
    "hook": "من يرث شيئًا يرث معه سؤالًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-inheritance.json"
   },
@@ -36185,7 +36185,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/family-takes-sides.jpg",
    "hook": "من يعيد سرد قصته كثيرًا يبدأ في تصديق نسخته.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-invented-past.json"
   },
@@ -36205,7 +36205,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/father-asks-without-listening.jpg",
    "hook": "من يخاف من المستقبل يعيش في مكان لم يصل إليه بعد.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-future-fear.json"
   },
@@ -37045,7 +37045,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-call-home-abroad-night.jpg",
    "hook": "من يحب شخصًا يحبه كما هو الآن، لا كما كان.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-friend-changed.json"
   },
@@ -37105,7 +37105,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-lunch-new-job.jpg",
    "hook": "من يحسد صديقه يظن أنه أسوأ إنسان، وهو إنسان فقط.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-jealousy-friend.json"
   },
