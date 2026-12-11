@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T14:12:33+02:00",
+ "updatedAt": "2026-12-11T14:17:53+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31587,7 +31587,7 @@
    "coverImage": "assets/images/articles/2026-12-11/hand-on-purple-orb.jpg",
    "hook": "لا شيء في الصورة يُسكب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-temperance-mix.json"
   },
@@ -31608,7 +31608,7 @@
    "coverImage": "assets/images/articles/2026-12-11/hands-and-red-face.jpg",
    "hook": "الصاعقة لا تهدم البيوت، تهدم الأبراج.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-tower-collapse.json"
   },
@@ -31671,7 +31671,7 @@
    "coverImage": "assets/images/articles/2026-12-11/orange-shadow-figure.jpg",
    "hook": "الطفل في الصورة لا يحاول أن يبدو جميلًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-sun-seen.json"
   },
@@ -31755,7 +31755,7 @@
    "coverImage": "assets/images/articles/2026-12-11/pink-glitch-portrait.jpg",
    "hook": "الوقوف بين شيئين ليس مكانًا، هو فترة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-two-choice.json"
   },
@@ -31776,7 +31776,7 @@
    "coverImage": "assets/images/articles/2026-12-11/pink-grain-figure.jpg",
    "hook": "الثلاثة أول رقم يشبه شيئًا مكتملًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-three-growth.json"
   },
@@ -31923,7 +31923,7 @@
    "coverImage": "assets/images/articles/2026-12-11/red-green-abstract-figure.jpg",
    "hook": "كل عشرة في الصورة فيها من حمل أكثر مما يستطيع.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-ten-end.json"
   },
@@ -32127,7 +32127,7 @@
    "coverImage": "assets/images/articles/2026-12-11/two-faces-close.jpg",
    "hook": "كل من يحرس شيئًا يخاف أن يضيع، والخوف يجعل الحراسة سجنًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-taurus-hierophant.json"
   },
@@ -32207,7 +32207,7 @@
    "coverImage": "assets/images/avatars/n.png",
    "hook": "من يعتزل الناس قد يعتزل السؤال، لا الضجيج.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-virgo-hermit.json"
   },
@@ -32354,7 +32354,7 @@
    "coverImage": "assets/images/daily/amberdune-hd.jpg",
    "hook": "الشمس لا تشرح نفسها، ومع ذلك يعرفها الجميع.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-sun-planet.json"
   },
@@ -32396,7 +32396,7 @@
    "coverImage": "assets/images/daily/beachlight-hd.jpg",
    "hook": "من لا يعرف قيمته يقبل أي ثمن.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-venus-planet.json"
   },
@@ -32918,7 +32918,7 @@
    "coverImage": "assets/images/daily/doorblue-hd.jpg",
    "hook": "المعنى ليس في الحدث، بل في توقيته.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-synchronicity.json"
   },
@@ -33002,7 +33002,7 @@
    "coverImage": "assets/images/daily/embrace-hd.jpg",
    "hook": "العلامة تقول، والرمز يسأل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-symbol-sign.json"
   },
@@ -33022,7 +33022,7 @@
    "coverImage": "assets/images/daily/eyescat-hd.jpg",
    "hook": "من يخرّب كل شيء قد يكون يمنعك من شيء واحد.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-trickster.json"
   },
@@ -33165,7 +33165,7 @@
    "coverImage": "assets/images/daily/fullmoon-hd.jpg",
    "hook": "النار التي تحرق البيت يمكن أن تطبخ.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-sublimation.json"
   },
@@ -33486,7 +33486,7 @@
    "coverImage": "assets/images/daily/madonna-hd.jpg",
    "hook": "الانتظار بلا موعد ليس صبرًا، هو اختيار مخفي.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-waiting-decision.json"
   },
@@ -33746,7 +33746,7 @@
    "coverImage": "assets/images/daily/orangeeye-hd.jpg",
    "hook": "النسخة الأولى ليست عملك، هي مادتك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-ugly-first.json"
   },
@@ -34186,7 +34186,7 @@
    "coverImage": "assets/images/daily/redcomet-hd.jpg",
    "hook": "الانتظار ليس فراغًا، هو وقت يتراكم فيه ما لا يُرى.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-wait.json"
   },
@@ -34226,7 +34226,7 @@
    "coverImage": "assets/images/daily/redhorizon-hd.jpg",
    "hook": "من يعرف ما يريد لا يحتاج أن يسأل الورق.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-two-options.json"
   },
@@ -34306,7 +34306,7 @@
    "coverImage": "assets/images/daily/ref-copperblur-hd.jpg",
    "hook": "الورق يرى الحالة، والموعد يحتاج حسابًا آخر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-timing.json"
   },
@@ -34666,7 +34666,7 @@
    "coverImage": "assets/images/daily/ref-sagesand-hd.jpg",
    "hook": "أنت لا تحب شخصًا لا يراك، تحب من أنت معه في خيالك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-unrequited.json"
   },
@@ -34826,7 +34826,7 @@
    "coverImage": "assets/images/daily/shadowkiss-hd.jpg",
    "hook": "من ينتظر قرارًا من غيره لا يعيش في أي مكان.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-visa-wait.json"
   },
@@ -35205,7 +35205,7 @@
    "coverImage": "assets/images/daily/yellowbloom-hd.jpg",
    "hook": "من يبلغ الأربعين لا يخاف من العمر، يخاف من المقارنة بين ما خطط وما حدث.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-turning-40.json"
   },
@@ -35485,7 +35485,7 @@
    "coverImage": "assets/images/home/planets/planet-saturn.png",
    "hook": "من يخجل من جسده يعيش كأنه يعتذر عن مكان يشغله.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-weight-shame.json"
   },
@@ -35525,7 +35525,7 @@
    "coverImage": "assets/images/home/planets/planet-uranus.png",
    "hook": "من يخفض صوته ليُقبل، يعلّم الناس ألا يسمعوه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-voice.json"
   },
@@ -35585,7 +35585,7 @@
    "coverImage": "assets/images/hub/tol.jpg",
    "hook": "من لا يُنتظر منه شيء لا أحد يراقبه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-underestimated.json"
   },
@@ -35925,7 +35925,7 @@
    "coverImage": "assets/images/vedic/60.jpg",
    "hook": "من يشرح نفسه كل يوم يتعب أكثر من أي عامل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-translating-yourself.json"
   },
@@ -36345,7 +36345,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-aunt-pinches-cheek.jpg",
    "hook": "من يبدأ بسهولة يتوقف حين يصير العمل صعبًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-talent.json"
   },
@@ -36425,7 +36425,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-barefoot-on-grass.jpg",
    "hook": "من يعلّم يتعلم مرتين.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-teaching.json"
   },
@@ -36745,7 +36745,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-cobbler-shoe-repair-corner.jpg",
    "hook": "من ينتظر الإذن يعيش حياة من يظن أنه مسؤول عنك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-waiting-permission.json"
   },
@@ -36825,7 +36825,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-cousins-card-game-holiday-night.jpg",
    "hook": "من ينتظر أن يُطرد لا يختار شيئًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-the-exit.json"
   },
@@ -37065,7 +37065,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-day-of-school-small-hand.jpg",
    "hook": "من يترك يعرف أنه كان السبب في حزن لم يُرَ.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-the-one-who-left.json"
   },
@@ -37225,7 +37225,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-flower-seller-saturday-market.jpg",
    "hook": "من يطلب من التاروت أن يقرر عنه، يهرب من قراره.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-what-for.json"
   },
