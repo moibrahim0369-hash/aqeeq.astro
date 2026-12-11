@@ -12,7 +12,7 @@
      true  = كل نصوص المكتبة ترجع كاملة لأي زائر (مسجّل أو لأ)، ومفيش أي جيت ولا شريط.
      false = الوضع العادي: الزائر ياخد الهوك بس.
      القفل وكوده زي ما هما، بيتخطّوا من هنا بس — الرجوع كوميت واحد. */
-  var REVIEW_OPEN = true;
+  var REVIEW_OPEN = false;
   window.AQ_REVIEW_OPEN = REVIEW_OPEN;
 
   var KEY = 'sb_publishable_48pQKHVWg0AXYDRlcNH-HQ_iRyfDMdC';
