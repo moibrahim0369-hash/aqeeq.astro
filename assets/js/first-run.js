@@ -676,6 +676,7 @@
 
   /* ---------------- الإقلاع ---------------- */
   function boot() {
+    if (window.AQ_AUTO_WELCOME === false) return;
     /* لا نعرض التعريف فوق رابط تأكيد/استعادة الدخول */
     if (/[?&]code=/.test(location.search)) return;
     var j = getJourney();
@@ -692,6 +693,7 @@
     var j = getJourney();
     if (!user) { if (dataStepOwner) close(); return; }
     if (dataStepOwner && dataStepOwner !== user.id) close();
+    if (window.AQ_AUTO_WELCOME === false) return;
     if (j === 'await-auth' || j === 'await-profile') {
       setJourney('await-profile');
       /* نترك نموذج الحساب يجهّز نفسه أولًا */

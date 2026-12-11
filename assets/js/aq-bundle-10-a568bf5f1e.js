@@ -692,7 +692,7 @@ if (want()) boot(); else {
    إعادة التور القديم = legacyTour:true فقط. */
 (function () {
   'use strict';
-  var CFG = { on: true, legacyTour: (window.AQ_LEGACY_FIRST_RUN === true), maxWidth: 1100, key: 'aq-firstopen-v1' };
+  var CFG = { on: window.AQ_AUTO_WELCOME !== false, legacyTour: (window.AQ_LEGACY_FIRST_RUN === true), maxWidth: 1100, key: 'aq-firstopen-v1' };
   window.AQ_FIRSTOPEN = CFG;
   if (!CFG.on || window.__aqfoV1) return;
   window.__aqfoV1 = 1;
