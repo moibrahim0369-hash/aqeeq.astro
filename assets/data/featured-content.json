@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T11:48:24+02:00",
+ "updatedAt": "2026-12-11T11:49:43+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -1249,7 +1249,7 @@
    "category": "الرموز",
    "excerpt": "كيف نقرأ الربط بين الشاكرات والكواكب كلغة نفهم بها أنفسنا؟ قراءة واعية بلا مبالغة.",
    "publishedAt": "2026-11-04",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "keywords": [
     "الشاكرات",
@@ -1264,92 +1264,11 @@
     "how-to-read-the-sky"
    ],
    "coverAlt": "جرة فخارية بلون الطين على شرفة مطلة على البحر، بجانب قوس جداري كريمي وغصن زيتون.",
-   "body": [
-    {
-     "t": "p",
-     "x": "في عصر السرعة والمحتوى السريع، يتم التعامل مع التراث الباطني (Esoteric traditions) أحياناً بطريقة كاريكاتورية؛ إما برفضها تماماً كخرافات، أو بتضخيمها لدرجة تحويلها إلى تعاويذ سحرية تمنح حلولاً وهمية."
-    },
-    {
-     "t": "p",
-     "x": "لكن عندما نربط بين مراكز الطاقة السبعة (الشاكرات) وبين دلالات الكواكب السيّارة، فنحن لسنا أمام شعوذة، بل أمام \"لغة عتيقة\" صاغها الأقدمون لفهم الهيكل النفسي والسلوكي للإنسان. السؤال الحقيقي ليس: \"هل الكوكب بيسحر الشاكرات؟\" بل: \"كيف نستخدم هذه الخريطة كأداة تأملية واعية لإعادة ضبط عقولنا وأجسادنا بلا مبالغة؟\""
-    },
-    {
-     "t": "p",
-     "x": "دعنا نفكك هذه التقابلات بعقل نقدي وتحليلي عميق."
-    },
-    {
-     "t": "h2",
-     "x": "1. فخ المبالغة: لماذا يجب أن نفهم الرمز لا الحرف؟"
-    },
-    {
-     "t": "p",
-     "x": "الخطأ الأكبر الذي يقع فيه الكثيرون هو التعامل مع هذه التقابلات كـ \"حقائق مادية فجة\" (كأن يقال إن زحل يسكن في أسفل عمودك الفقري بالمعنى الفيزيائي)."
-    },
-    {
-     "t": "p",
-     "x": "القراءة الواعية: الرموز الكوكبية والشاكرات هي مجرد \"أدوات استعارية (Metaphors)\" لعلاج النفس."
-    },
-    {
-     "t": "p",
-     "x": "عندما نقول إن زحل مرتبط بشاكرا الجذر، فهذا يعني ببساطة أن مفاهيم الأنظمة، الحدود، مواجهة مخاوف البقاء، وتحمل المسؤولية هي المشتركة بين دلالة زحل الفلكية وبين وظيفة شاكرا الجذر النفسية. الرمز هنا يسهل عليك رؤية الخلل الداخلي وتأمله."
-    },
-    {
-     "t": "h2",
-     "x": "2. قراءة المراكز الثلاثة الأولى: المادة، الإرادة، والاستحقاق"
-    },
-    {
-     "t": "p",
-     "x": "حين نتأمل النصف السفلي من الخريطة، نجدها تمثل \"عالم الواقع والتعامل مع المادة\":"
-    },
-    {
-     "t": "ul",
-     "x": [
-      "شاكرا الجذر وزحل (الهيكل والبقاء): التأمل هنا لا يعني انتظار حظ كوكبي، بل مواجهة مخاوفك العميقة من الفقر، غياب الأمان، وعدم القدرة على وضع حدود صحية مع الآخرين.",
-      "شاكرا العجز والمشتري/الزهرة (التدفق والمتعة): هي محطة إدارة الرغبات والسيولة العاطفية؛ كيف تستمتع بحياتك وتتوسع في تجاربك دون أن تقع في فخ الإفراط أو تدمير الذات.",
-      "شاكرا الضفيرة الشمسية والمريخ (القوة الشخصية): مركز غضبك الصحي. التأمل هنا يعلمك كيف تسترد إرادتك وقيادتك لحياتك دون عدوانية عمياء أو استسلام تام."
-     ]
-    },
-    {
-     "t": "h2",
-     "x": "3. قراءة المراكز العليا: الوعي، التعبير، والاتصال"
-    },
-    {
-     "t": "p",
-     "x": "حين نصعد إلى النصف العلوي، نتحول من البقاء الجسدي إلى \"عالم الفكر والوعي الأسمى\":"
-    },
-    {
-     "t": "ul",
-     "x": [
-      "شاكرا القلب والزهرة (الاستحقاق العاطفي): الميزان الذي يقيس مدى حبك وقبولك لنفسك. هي ليست طاقة غامضة، بل قدرتك على تفكيك صدمات الماضي وتطهير علاقاتك من الابتزاز العاطفي.",
-      "شاكرا الحلق وعطارد (التواصل والوعي العقلي): كيف تترجم أفكارك إلى كلمات؟ التأمل هنا يساعدك على مراقبة شوشرة عقلك (Overthinking) والتعبير عن حقيقتك بلا خوف أو قناع.",
-      "الشاكرات العليا (العين الثالثة والتاج): قمة التأمل الواعي؛ مساحة الصمت الداخلي، ومراقبة الأفكار من مسافة آمنة، والتحرر من أسر الأنا والتشبث المادي."
-     ]
-    },
-    {
-     "t": "h2",
-     "x": "الخلاصة: التأمل كأداة تشخيص لا كتعويذة"
-    },
-    {
-     "t": "p",
-     "x": "الربط بين الشاكرات والكواكب ليس دعوة للإيمان المطلق بالغيبيات، بل هو \"خريطة سيكولوجية مرئية\" تساعدك على عمل أشعة مقطعية على نفسك."
-    },
-    {
-     "t": "p",
-     "x": "حين تشعر باختناق في حياتك، بدلاً من إلقاء اللوم على \"نحس الفلك\"، يمكنك استخدام هذا التأمل كمرآة: أي مركز طاقي أو كوكب داخلي لديك يحتاج إلى إعادة ضبط ووعي؟"
-    },
-    {
-     "t": "quote",
-     "x": "الكون ليس خارجك.. الرمز يعكس ما تفترضه في داخلك، وحين تعي الخريطة، تصبح أنت الموجه لا الضحية."
-    },
-    {
-     "t": "cta",
-     "x": "احسب خريطتك الفلكية",
-     "href": "#chart"
-    }
-   ],
    "coverImage": "assets/images/content/photo-chakras.jpg",
    "note": "",
-   "hook": "الجسد يحمل ما لا تقوله الكلمات."
+   "hook": "الجسد يحمل ما لا تقوله الكلمات.",
+   "updatedAt": "2026-12-11T11:49:27+02:00",
+   "bodyUrl": "assets/data/inline/chakras-and-planets.json"
   },
   {
    "id": "article-mercury-in-chart",
@@ -2680,7 +2599,7 @@
    "category": "الرموز",
    "excerpt": "كيف نتحول من التلقي السلبي للتوقعات إلى قراءة الرمز الفلكي كمرآة للفهم والوعي، لا كوصفة جاهزة تملي عليك يومك؟",
    "publishedAt": "2026-10-15",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "keywords": [
     "الرموز",
@@ -2694,111 +2613,11 @@
     "moon-phases"
    ],
    "coverAlt": "مرآة بيضاوية مزخرفة على جدار فاتح تتساقط عليها ظلال أوراق في ضوء الشمس.",
-   "body": [
-    {
-     "t": "p",
-     "x": "حين يرتفع بصرنا نحو السماء، فنحن لا نراقب مجرد كتل صخرية تدور في فضاء أصم، بل نراقب \"لغة كبرى\" صاغها الأقدمون لفك شفرات النفس البشرية. لكن الأزمة الكبرى في عصرنا الحالي هي إساءة استخدام هذه اللغات؛ حيث تحول الفلك في كثير من الأحيان من علم باطني وفلسفي عميق إلى مجرد \"تنجيم استهلاكي رخيص\"؛ إما أبراج عامة سطحية، أو وصفات جاهزة تملي على الإنسان كيف يعيش يومه وكأن إرادته غير موجودة."
-    },
-    {
-     "t": "p",
-     "x": "السؤال الحقيقي ليس: \"ماذا تقول لي النجوم لأفعله؟\" بل: \"كيف نستخدم الرمز الفلكي كمرآة للتأمل الواعي، لنرى من خلاله حقيقة عقولنا لا غيب مستقبلنا؟\""
-    },
-    {
-     "t": "p",
-     "x": "دعنا نفكك كيف نتحول من مرحلة \"التلقي السلبي\" إلى مرحلة \"القراءة الواعية للرمز\"."
-    },
-    {
-     "t": "h2",
-     "x": "1. فخ الوصفة الجاهزة: حين تتنازل عن إرادتك للـ \"حتمية\""
-    },
-    {
-     "t": "p",
-     "x": "أكبر خطأ يقع فيه المتابع هو التعامل مع الخريطة الفلكية أو التوقعات كقرار نهائي لا رجعة فيه."
-    },
-    {
-     "t": "p",
-     "x": "عندما يقرأ شخص جملة مثل: \"أمامك أزمة مالية أو صدمة عاطفية هذا الشهر\"، فالمستهلك السطحي يستسلم للذعر وينتظر المصيبة."
-    },
-    {
-     "t": "p",
-     "x": "أما المتأمل الواعي، فينظر إلى هذه الدلالة باعتبارها \"إنذاراً مبكراً\"؛ كأن الخريطة تقول له: \"انتبه، لديك استعداد نفسي للوقوع في هذا الفخ بسبب مخاوفك القديمة.. تحرك وصلح مسارك قبل أن تقع\"."
-    },
-    {
-     "t": "p",
-     "x": "الفلك لا يصنع قدرك، بل يضيء لك الزوايا المظلمة في غرفتك الداخلية التي تخاف أن تنظر إليها."
-    },
-    {
-     "t": "h2",
-     "x": "2. الرمز الفلكي كـ \"مرآة سيكولوجية\""
-    },
-    {
-     "t": "p",
-     "x": "الكواكب والبيوت والأبراج ليست قوى خارجية تتحكم فينا بالقوة، بل هي نماذج أصلية تسكن أعماقنا:"
-    },
-    {
-     "t": "p",
-     "x": "زحل ليس مجرد كوكب نحس، بل هو مرآة لخوفك الداخلي من الفشل، وقسوتك على نفسك، وحاجتك الملحة للسيطرة."
-    },
-    {
-     "t": "p",
-     "x": "المريخ ليس مجرد شرارة عدوانية، بل هو مرآة لطريقة غضبك، وكيفية دفاعك عن حدودك أو قمعك لإرادتك."
-    },
-    {
-     "t": "p",
-     "x": "القمر ليس قمرًا معلقاً في السماء فحسب، بل هو طفلك الداخلي، مخاوفك الليلية، وطريقة بحثك عن الأمان العاطفي."
-    },
-    {
-     "t": "p",
-     "x": "حين تتأمل هذه الرموز، فأنت لا تقرأ \"حظك\"، أنت تضع دوافعك اللاواعية تحت الضوء."
-    },
-    {
-     "t": "h2",
-     "x": "3. كيف نمارس \"التأمل الفلكي\" عملياً؟"
-    },
-    {
-     "t": "p",
-     "x": "إذا أردت أن تستفيد من الفلك كأداة ارتقاء ووعي، فاتبع هذه الخطوات بدلاً من قراءة التوقعات السطحية:"
-    },
-    {
-     "t": "p",
-     "x": "توقف عن سؤال: \"ماذا سيحدث؟\" واسأل: \"لماذا أشعر بهذا؟\""
-    },
-    {
-     "t": "p",
-     "x": "عندما تمر بفترة ضغط أو تراجع فلكي، لا تبحث عن شماعة تعلق عليها غضبك، بل استغل الطاقة لتسأل نفسك: \"ما هي البرمجة القديمة التي تتفعل داخلي الآن؟\""
-    },
-    {
-     "t": "ul",
-     "x": [
-      "استخدم الرمز لتسمية شعورك: الإنسان يخاف مما لا يملكه اسماً. حين تعلم أن طاقة معينة تمثل (التخريب الذاتي، الخوف من الرفض، أو التعلق المرضي)، فإن تسمية الرمز تمنحك القدرة على مراقبته من مسافة آمنة بدلاً من أن تبتلعك المشاعر.",
-      "التأمل الصامت كأداة تكامل: اجلس في هدوء، واستحضر دلالة الكوكب أو الطاقة التي تعاني من خلل فيها في خارطتك (كالزهرة للجرح العاطفي، أو زحل للثقل المادي)، وتخيل أنك تنظر إلى هذه الطاقة من الخارج، متقبلًا وجودها دون جلد للذات، لتسمح لها بالتحول والتكامل."
-     ]
-    },
-    {
-     "t": "h2",
-     "x": "الخلاصة: الرمز يحررك لا يقيدك"
-    },
-    {
-     "t": "p",
-     "x": "الفلك الحقيقي ليس قفصاً يحدد مصيرك، ولا قراءة فنجان تخيفك من الغد؛ الفلك هو \"خريطة طريق باطنية\" صاغها الأقدمون لتخفيف وطأة التخبط البشري."
-    },
-    {
-     "t": "p",
-     "x": "حين تتوقف عن التعامل مع الرمز كأمر إلهي حتمي، وتبدأ في التعامل معه كـ \"مرآة للتأمل\"، ستدرك أن الكون بكامل نجومه لا يلاحقك ليعاقبك، بل يمد لك يد العون لتعرف من أنت حقاً."
-    },
-    {
-     "t": "quote",
-     "x": "النجوم لا تُسيّر خطواتك.. النجوم فقط تضيء لك الطريق، والقرار لك وحدك في أي اتجاه تمشي."
-    },
-    {
-     "t": "cta",
-     "x": "استكشف الأبراج",
-     "href": "#signs"
-    }
-   ],
    "coverImage": "assets/images/content/photo-mirror-light.jpg",
    "note": "",
-   "hook": "الرمز مرآة للتأمل، لا وصفة جاهزة."
+   "hook": "الرمز مرآة للتأمل، لا وصفة جاهزة.",
+   "updatedAt": "2026-12-11T11:49:27+02:00",
+   "bodyUrl": "assets/data/inline/symbol-and-reading.json"
   },
   {
    "id": "article-mars-in-chart",
@@ -4467,9 +4286,10 @@
    "coverImage": "assets/images/articles/release-20261124/out-of-bounds-planets.jpg",
    "hook": "عبارة «كوكب خارج الحدود» توحي بالثورة والتمرد، لكنها قبل ذلك وصف هندسي له حدّ واضح: سياج رسمته الشمس نفسها.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/out-of-bounds-planets.json"
+   "bodyUrl": "assets/data/articles-20261124/out-of-bounds-planets.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-mercury-voice-style",
@@ -4526,7 +4346,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/venus-love-style.json"
+   "bodyUrl": "assets/data/articles-20261124/venus-love-style.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-mars-drive",
@@ -4583,7 +4404,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/jupiter-growth.json"
+   "bodyUrl": "assets/data/articles-20261124/jupiter-growth.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-anger-triggers",
@@ -4701,7 +4523,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/what-is-saju.json"
+   "bodyUrl": "assets/data/articles-20261124/what-is-saju.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-what-is-tarot",
@@ -4718,9 +4541,10 @@
    "coverImage": "assets/images/articles/release-20261124/what-is-tarot.jpg",
    "hook": "امرأة معصوبة العينين بين سيفين، وبرج يضربه البرق، وطفل على حصان أبيض تحت شمس كبيرة. صور التاروت تشدك قبل أن تعرف أسماءها.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/what-is-tarot.json"
+   "bodyUrl": "assets/data/articles-20261124/what-is-tarot.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-sun-identity",
@@ -4758,7 +4582,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/four-elements.json"
+   "bodyUrl": "assets/data/articles-20261124/four-elements.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-am-i-intimidating",
@@ -5457,7 +5282,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/tarot-arcana-map.json"
+   "bodyUrl": "assets/data/articles-20261124/tarot-arcana-map.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-desire-rhythms-differ",
@@ -5496,7 +5322,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/saju-day-master.json"
+   "bodyUrl": "assets/data/articles-20261124/saju-day-master.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-devil-tarot-attachment",
@@ -5515,7 +5342,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/devil-tarot-attachment.json"
+   "bodyUrl": "assets/data/articles-20261124/devil-tarot-attachment.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-lonely-inside-relationship",
@@ -5552,9 +5380,10 @@
    "coverImage": "assets/images/articles/release-20261124/tarot-true-history.jpg",
    "hook": "حين تسمع أن شيئًا محبوبًا «قديم قدم الحضارات»، فثمة سؤال هادئ يستحق أن يرافق الحماس: ما الدليل الباقي بين أيدينا فعلًا؟ والتاروت مثال ممتاز للتدرب على هذا السؤال.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/tarot-true-history.json"
+   "bodyUrl": "assets/data/articles-20261124/tarot-true-history.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-celtic-cross-positions",
@@ -5576,7 +5405,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/celtic-cross-positions.json"
+   "bodyUrl": "assets/data/articles-20261124/celtic-cross-positions.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-love-languages-mismatch",
@@ -5728,9 +5558,10 @@
    "coverImage": "assets/images/articles/release-20261124/repeating-numbers-meaning.jpg",
    "hook": "تنظر إلى الساعة فتجدها 11:11. تفتح فاتورة فتجد الرقم 222. في المرة الأولى تضحك، وفي الثالثة يبدأ سؤال هادئ: هل هذه رسالة، أم أن دماغي يعمل هكذا؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/repeating-numbers-meaning.json"
+   "bodyUrl": "assets/data/articles-20261124/repeating-numbers-meaning.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-love-bombing-early-excess",
@@ -5891,7 +5722,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/zodiac-nemesis-mirror.json"
+   "bodyUrl": "assets/data/articles-20261124/zodiac-nemesis-mirror.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-hero-villain-era",
@@ -5935,7 +5767,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/runes-alphabet-symbol.json"
+   "bodyUrl": "assets/data/articles-20261124/runes-alphabet-symbol.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-i-ching-changes",
@@ -5957,7 +5790,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/i-ching-changes.json"
+   "bodyUrl": "assets/data/articles-20261124/i-ching-changes.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-juno-partnership-symbol",
@@ -5978,7 +5812,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/juno-partnership-symbol.json"
+   "bodyUrl": "assets/data/articles-20261124/juno-partnership-symbol.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-pallas-pattern-symbol",
@@ -5998,7 +5833,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/pallas-pattern-symbol.json"
+   "bodyUrl": "assets/data/articles-20261124/pallas-pattern-symbol.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-vesta-devotion-symbol",
@@ -6018,7 +5854,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/vesta-devotion-symbol.json"
+   "bodyUrl": "assets/data/articles-20261124/vesta-devotion-symbol.json",
+   "updatedAt": "2026-12-11T11:49:27+02:00"
   },
   {
    "id": "article-lunar-nodes-symbol",
@@ -6039,7 +5876,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/lunar-nodes-symbol.json"
+   "bodyUrl": "assets/data/articles-20261124/lunar-nodes-symbol.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-midheaven-public-symbol",
@@ -6058,9 +5896,10 @@
    "coverAlt": "رسم توضيحي أصلي: قوس فاتح وخط أفقي وخط ذهبي ينتهي بنقطة على جانب القوس، على خلفية داكنة مستوية، ترتيب مجرد وليس مخطط إحداثيات فلكية.",
    "hook": "قد تقرأ أن برج وسط السماء سيدلك على مهنتك المناسبة. لكن الوظيفة فيها تدريب وفرص وأجر وظروف، والنقطة لا تعرف شيئًا عن سوقك. قبل أن نطلب منها اختيار عملنا، لنفهم ما هي أصلًا.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/midheaven-public-symbol.json"
+   "bodyUrl": "assets/data/articles-20261124/midheaven-public-symbol.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-modalities-start-stay-change",
@@ -6088,9 +5927,10 @@
    "coverImage": "assets/images/articles/release-20261124/vertex-meaningful-meetings.jpg",
    "coverAlt": "قوس وخط متقاطعان ونقطة ذهبية، غلاف مجرد وليس إسقاطًا فلكيًا أو تحديدًا لموضع فيرتكس.",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/vertex-meaningful-meetings.json"
+   "bodyUrl": "assets/data/articles-20261124/vertex-meaningful-meetings.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-ic-descendant-private-other",
@@ -6166,9 +6006,10 @@
    "coverImage": "assets/images/articles/release-20261124/reversed-tarot-not-a-threat.jpg",
    "coverAlt": "إطارا ورق متقابلان في الاتجاه يحملان الشكل نفسه، رسم أصلي لا ينسخ مجموعة تاروت",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/reversed-tarot-not-a-threat.json"
+   "bodyUrl": "assets/data/articles-20261124/reversed-tarot-not-a-threat.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-soulmate-choice-not-test",
@@ -6229,9 +6070,10 @@
    "coverImage": "assets/images/articles/release-20261124/birthstones-chosen-meaning.jpg",
    "coverAlt": "شكل حجر أزرق متعدد الأوجه فوق دائرة ذهبية، رسم توضيحي أصلي لا صورة منتج",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/birthstones-chosen-meaning.json"
+   "bodyUrl": "assets/data/articles-20261124/birthstones-chosen-meaning.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-eastern-zodiac-animal-not-whole-chart",
@@ -6244,9 +6086,10 @@
    "coverImage": "assets/images/articles/release-20261124/eastern-zodiac-animal-not-whole-chart.jpg",
    "coverAlt": "اثنتا عشرة علامة هندسية حول دائرة مع أربع خانات منفصلة، رسم تحريري عن الدورة والأعمدة وليس نتيجة شخصية",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/eastern-zodiac-animal-not-whole-chart.json"
+   "bodyUrl": "assets/data/articles-20261124/eastern-zodiac-animal-not-whole-chart.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-numerology-which-number",
@@ -6259,9 +6102,10 @@
    "coverImage": "assets/images/articles/release-20261124/numerology-which-number.jpg",
    "coverAlt": "مربعان يتصل كل منهما بنقطة مختلفة، رسم تحريري عن اختلاف مدخلات الحساب، لا نتيجة شخصية",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/numerology-which-number.json"
+   "bodyUrl": "assets/data/articles-20261124/numerology-which-number.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-tarot-court-not-person-id",
@@ -6274,9 +6118,10 @@
    "coverImage": "assets/images/articles/release-20261124/tarot-court-not-person-id.jpg",
    "coverAlt": "إطارا ورق بتيجان هندسية متشابهة من غير وجوه، رسم تحريري عن الرتبة لا عن هوية شخص",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/tarot-court-not-person-id.json"
+   "bodyUrl": "assets/data/articles-20261124/tarot-court-not-person-id.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-part-fortune-calculated-not-luck",
@@ -6289,9 +6134,10 @@
    "coverImage": "assets/images/articles/release-20261124/part-fortune-calculated-not-luck.jpg",
    "coverAlt": "ثلاث نقاط مضيئة على دائرة وخط يشير إلى نقطة رابعة، رسم تحريري عن الحساب لا خريطة ميلاد",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/part-fortune-calculated-not-luck.json"
+   "bodyUrl": "assets/data/articles-20261124/part-fortune-calculated-not-luck.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-eris-name-not-verdict",
@@ -6306,7 +6152,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/eris-name-not-verdict.json"
+   "bodyUrl": "assets/data/articles-20261124/eris-name-not-verdict.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-eros-psyche-story-not-proof",
@@ -6321,7 +6168,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/eros-psyche-story-not-proof.json"
+   "bodyUrl": "assets/data/articles-20261124/eros-psyche-story-not-proof.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-saju-ten-relationships",
@@ -6334,9 +6182,10 @@
    "coverImage": "assets/images/articles/release-20261124/saju-ten-relationships.jpg",
    "coverAlt": "نقطة مركزية تتصل بخمسة أزواج من العلامات، رسم أصلي للعلاقات العشر لا خريطة شخصية",
    "publishedAt": "2026-11-24",
-   "readingTime": 5,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/saju-ten-relationships.json"
+   "bodyUrl": "assets/data/articles-20261124/saju-ten-relationships.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-justice-judgement-not-verdict",
@@ -6351,7 +6200,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/justice-judgement-not-verdict.json"
+   "bodyUrl": "assets/data/articles-20261124/justice-judgement-not-verdict.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-tarot-decks-different-grammar",
@@ -6364,9 +6214,10 @@
    "coverImage": "assets/images/articles/release-20261124/tarot-decks-different-grammar.jpg",
    "coverAlt": "ثلاث مجموعات بطاقات مجردة تختلف في توزيع العلامات، رسم أصلي لا نسخ لرسوم رزم منشورة",
    "publishedAt": "2026-11-24",
-   "readingTime": 5,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/tarot-decks-different-grammar.json"
+   "bodyUrl": "assets/data/articles-20261124/tarot-decks-different-grammar.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-aspect-figures-check-geometry",
@@ -6429,7 +6280,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/pholus-chain-not-fate.json"
+   "bodyUrl": "assets/data/articles-20261124/pholus-chain-not-fate.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-birth-cards-rule-before-image",
@@ -6444,7 +6296,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/birth-cards-rule-before-image.json"
+   "bodyUrl": "assets/data/articles-20261124/birth-cards-rule-before-image.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-five-colors-not-luck-repair",
@@ -6459,7 +6312,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/five-colors-not-luck-repair.json"
+   "bodyUrl": "assets/data/articles-20261124/five-colors-not-luck-repair.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-saju-symbolic-stars-not-sky",
@@ -6474,7 +6328,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/saju-symbolic-stars-not-sky.json"
+   "bodyUrl": "assets/data/articles-20261124/saju-symbolic-stars-not-sky.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-saju-life-stages-not-age",
@@ -6489,7 +6344,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/saju-life-stages-not-age.json"
+   "bodyUrl": "assets/data/articles-20261124/saju-life-stages-not-age.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-fixed-stars-not-fame-guarantee",
@@ -6504,7 +6360,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/fixed-stars-not-fame-guarantee.json"
+   "bodyUrl": "assets/data/articles-20261124/fixed-stars-not-fame-guarantee.json",
+   "updatedAt": "2026-12-11T11:49:32+02:00"
   },
   {
    "id": "article-saju-climate-not-thermometer",
@@ -10617,9 +10474,10 @@
    "coverImage": "assets/images/daily/lampillus.jpg",
    "hook": "تعرف أنها هناك، ومع ذلك تلمسها مرة أخرى قبل أن تغلق الباب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-keys-habit.json"
+   "bodyUrl": "assets/data/articles-new/rare-keys-habit.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-old-photo-faces",
@@ -10634,9 +10492,10 @@
    "coverImage": "assets/images/daily/madonna.jpg",
    "hook": "لا تنظر إلى المكان ولا إلى الثياب، بل إلى العينين اللتين لم تعودا موجودتين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-photo-faces.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-photo-faces.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-waiting-room-strangers",
@@ -10651,9 +10510,10 @@
    "coverImage": "assets/images/daily/madonnacosmos.jpg",
    "hook": "لا أحد يتكلم، ومع ذلك يعرف كل واحد شيئًا عن الآخر خلال عشر دقائق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-waiting-room-strangers.json"
+   "bodyUrl": "assets/data/articles-new/rare-waiting-room-strangers.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-name-forgotten",
@@ -10668,9 +10528,10 @@
    "coverImage": "assets/images/daily/mandalalilac.jpg",
    "hook": "سمعته جيدًا وابتسمت وقلت تشرفت، ثم غاب الاسم كأنه لم يكن.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-name-forgotten.json"
+   "bodyUrl": "assets/data/articles-new/rare-name-forgotten.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-quiet-friend-leaving",
@@ -10685,9 +10546,10 @@
    "coverImage": "assets/images/daily/meadow.jpg",
    "hook": "لم تتخاصما ولم يحدث شيء، ومع ذلك صارت الرسائل أقل ثم توقفت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-quiet-friend-leaving.json"
+   "bodyUrl": "assets/data/articles-new/rare-quiet-friend-leaving.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-bold-wanting-to-be-chased",
@@ -10772,9 +10634,10 @@
    "coverImage": "assets/images/daily/mountainangel.jpg",
    "hook": "تقول جملة لابنك أو لشريكك، وتتجمد: هذه ليست جملتي، هذه جملتها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-parent-voice-in-you.json"
+   "bodyUrl": "assets/data/articles-new/rare-parent-voice-in-you.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-holding-breath-reading",
@@ -10789,9 +10652,10 @@
    "coverImage": "assets/images/daily/orangeeye.jpg",
    "hook": "تنظر إلى الشاشة ثم تنتبه فجأة أنك لم تتنفس منذ ثوانٍ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-holding-breath-reading.json"
+   "bodyUrl": "assets/data/articles-new/rare-holding-breath-reading.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-wrong-turn-gift",
@@ -10806,9 +10670,10 @@
    "coverImage": "assets/images/daily/orangepoppies.jpg",
    "hook": "ضللت الطريق، وبعد ساعة كنت في مكان لم يخطر لك أنك تحتاجه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wrong-turn-gift.json"
+   "bodyUrl": "assets/data/articles-new/rare-wrong-turn-gift.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-last-seat-habit",
@@ -10823,9 +10688,10 @@
    "coverImage": "assets/images/articles/library-art/rare-last-seat-habit.jpg",
    "hook": "لا أحد كتب اسمك عليه، لكنك تشعر أن شيئًا سُرق منك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-last-seat-habit.json"
+   "bodyUrl": "assets/data/articles-new/rare-last-seat-habit.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-bold-hands-trembling-first",
@@ -10911,9 +10777,10 @@
    "coverImage": "assets/images/daily/pinkangel.jpg",
    "hook": "تفتح الباب، ينير الضوء وجهك، وتقف دقيقة كاملة تنظر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-fridge-light-night.json"
+   "bodyUrl": "assets/data/articles-new/rare-fridge-light-night.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-borrowed-umbrella-return",
@@ -10928,9 +10795,10 @@
    "coverImage": "assets/images/daily/pinkaura.jpg",
    "hook": "كتاب أو سترة أو مظلة، مرت عليها سنوات وما زالت في بيتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-borrowed-umbrella-return.json"
+   "bodyUrl": "assets/data/articles-new/rare-borrowed-umbrella-return.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-wedding-crying-guest",
@@ -10945,9 +10813,10 @@
    "coverImage": "assets/images/daily/pinkcloud.jpg",
    "hook": "لا تعرف العروسين، ومع ذلك تمسح عينيك حين تبدأ الزغاريد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wedding-crying-guest.json"
+   "bodyUrl": "assets/data/articles-new/rare-wedding-crying-guest.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-counting-steps-habit",
@@ -10962,9 +10831,10 @@
    "coverImage": "assets/images/daily/catstairs-hd.jpg",
    "hook": "واحد، اثنان، ثلاثة، وفي رأسك صوت هادئ لا يتوقف حتى النهاية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-counting-steps-habit.json"
+   "bodyUrl": "assets/data/articles-new/rare-counting-steps-habit.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-bold-body-knows-before",
@@ -11050,9 +10920,10 @@
    "coverImage": "assets/images/daily/prayer.jpg",
    "hook": "صاحبه لم يعد يرد أو لم يعد موجودًا، ومع ذلك يبقى بين الأسماء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-contact-number.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-contact-number.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-cold-tea-forgotten",
@@ -11067,9 +10938,10 @@
    "coverImage": "assets/images/daily/prayersmoke.jpg",
    "hook": "صنعته ساخنًا وانشغلت، وحين عدت إليه كان باردًا. شربته على أي حال.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-cold-tea-forgotten.json"
+   "bodyUrl": "assets/data/articles-new/rare-cold-tea-forgotten.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-door-knock-fear",
@@ -11084,9 +10956,10 @@
    "coverImage": "assets/images/daily/radianteye.jpg",
    "hook": "لم تتوقع أحدًا، ولا يوجد سبب للقلق، ومع ذلك تجمد جسدك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-door-knock-fear.json"
+   "bodyUrl": "assets/data/articles-new/rare-door-knock-fear.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-handwriting-change",
@@ -11101,9 +10974,10 @@
    "coverImage": "assets/images/daily/rainbowaura.jpg",
    "hook": "فتحت دفترًا قديمًا فلم تتعرف على الحروف التي كتبتها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-handwriting-change.json"
+   "bodyUrl": "assets/data/articles-new/rare-handwriting-change.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-bold-desire-morning-after-talk",
@@ -11189,9 +11063,10 @@
    "coverImage": "assets/images/articles/library-art/rare-phone-face-down.jpg",
    "hook": "لا تقصد إهانة أحد، لكنك تعرف أن الشاشة المضيئة تقول شيئًا لا تريد أن يُقال.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-phone-face-down.json"
+   "bodyUrl": "assets/data/articles-new/rare-phone-face-down.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-last-slice-sharing",
@@ -11206,9 +11081,10 @@
    "coverImage": "assets/images/articles/library-art/rare-last-slice-sharing.jpg",
    "hook": "يبقى قطعة واحدة، وينظر كل منكم إلى الطبق ثم إلى الآخرين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-last-slice-sharing.json"
+   "bodyUrl": "assets/data/articles-new/rare-last-slice-sharing.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-yawning-contagion",
@@ -11223,9 +11099,10 @@
    "coverImage": "assets/images/articles/library-art/rare-yawning-contagion.jpg",
    "hook": "لم تفكر في النوم، ولكن كلمة واحدة عن التثاؤب تكفي ليفتح فمك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-yawning-contagion.json"
+   "bodyUrl": "assets/data/articles-new/rare-yawning-contagion.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-lost-in-own-house",
@@ -11240,9 +11117,10 @@
    "coverImage": "assets/images/articles/library-art/rare-lost-in-own-house.jpg",
    "hook": "وقفت في منتصف المطبخ وفي رأسك فراغ كامل، وقد كنت متأكدًا أنك تعرف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-lost-in-own-house.json"
+   "bodyUrl": "assets/data/articles-new/rare-lost-in-own-house.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-bold-bed-two-sides",
@@ -11400,9 +11278,10 @@
    "coverImage": "assets/images/articles/library-art/rare-shower-arguments.jpg",
    "hook": "تقف تحت الماء وتقول الجملة المثالية، ثم تخرج وتعرف أنك لن تقولها لأحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-shower-arguments.json"
+   "bodyUrl": "assets/data/articles-new/rare-shower-arguments.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-sleeping-with-tv",
@@ -11417,9 +11296,10 @@
    "coverImage": "assets/images/daily/ref-gerbera.jpg",
    "hook": "ليست العادة عن الاسترخاء كما يقولون، بل عن غرفة لا تحتمل أن تكون هادئة تماماً.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-sleeping-with-tv.json"
+   "bodyUrl": "assets/data/articles-new/rare-sleeping-with-tv.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-saved-voicemail",
@@ -11434,9 +11314,10 @@
    "coverImage": "assets/images/articles/library-art/rare-saved-voicemail.jpg",
    "hook": "ثلاثون ثانية فقط، وتبقى سنوات في الهاتف كأنها غرفة مغلقة في بيتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-saved-voicemail.json"
+   "bodyUrl": "assets/data/articles-new/rare-saved-voicemail.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-always-first-to-apologize",
@@ -11451,9 +11332,10 @@
    "coverImage": "assets/images/articles/library-art/rare-always-first-to-apologize.jpg",
    "hook": "في كل علاقة شخص يمد اليد أولاً، وغالباً لا يسأله أحد: متى سيتعب؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-always-first-to-apologize.json"
+   "bodyUrl": "assets/data/articles-new/rare-always-first-to-apologize.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-bold-telepathy-text-same-time",
@@ -11540,9 +11422,10 @@
    "coverImage": "assets/images/articles/library-art/rare-talking-to-yourself.jpg",
    "hook": "تقول في المطبخ: أين وضعت المفتاح؟ ثم يدخل أحدهم فتسكت كأنك ضُبطت في شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-talking-to-yourself.json"
+   "bodyUrl": "assets/data/articles-new/rare-talking-to-yourself.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-unread-messages",
@@ -11557,9 +11440,10 @@
    "coverImage": "assets/images/articles/library-art/rare-unread-messages.jpg",
    "hook": "الرقم الأحمر يكبر، وأنت تعرف ما فيه تقريبًا، ولا تفتح.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-unread-messages.json"
+   "bodyUrl": "assets/data/articles-new/rare-unread-messages.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-bathroom-party-escape",
@@ -11574,9 +11458,10 @@
    "coverImage": "assets/images/articles/library-art/rare-bathroom-party-escape.jpg",
    "hook": "لا تحتاج إلى حمّام فعلًا. تحتاج إلى باب مغلق ودقيقتين لا يطلب فيهما أحد شيئًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-bathroom-party-escape.json"
+   "bodyUrl": "assets/data/articles-new/rare-bathroom-party-escape.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-rehearsing-phone-call",
@@ -11591,9 +11476,10 @@
    "coverImage": "assets/images/articles/library-art/rare-rehearsing-phone-call.jpg",
    "hook": "تعرف ما ستقوله، ومع ذلك تمسك الهاتف ثم تضعه ثم تعيد ترتيب الجمل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-rehearsing-phone-call.json"
+   "bodyUrl": "assets/data/articles-new/rare-rehearsing-phone-call.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-bold-desire-travel-self",
@@ -11680,9 +11566,10 @@
    "coverImage": "assets/images/articles/library-art/rare-screenshot-hoarding.jpg",
    "hook": "وصفة، وجملة أعجبتك، ورقم، وفكرة لغرفة نوم. تحفظها بسرعة وتنساها بسرعة أكبر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-screenshot-hoarding.json"
+   "bodyUrl": "assets/data/articles-new/rare-screenshot-hoarding.json",
+   "updatedAt": "2026-12-11T11:49:13+02:00"
   },
   {
    "id": "article-rare-nodding-without-understanding",
@@ -11697,9 +11584,10 @@
    "coverImage": "assets/images/articles/library-art/rare-nodding-without-understanding.jpg",
    "hook": "شرح لك أحدهم شيئًا للمرة الثانية فهززت رأسك أيضًا، وأنت تعرف أنك لا تعرف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-nodding-without-understanding.json"
+   "bodyUrl": "assets/data/articles-new/rare-nodding-without-understanding.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-wrapping-gifts-carefully",
@@ -11714,9 +11602,10 @@
    "coverImage": "assets/images/articles/library-art/rare-wrapping-gifts-carefully.jpg",
    "hook": "تقص الورق بدقة وتختار الشريط، ثم تضع هديتك لنفسك في كيس المتجر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wrapping-gifts-carefully.json"
+   "bodyUrl": "assets/data/articles-new/rare-wrapping-gifts-carefully.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-elevator-silence",
@@ -11731,9 +11620,10 @@
    "coverImage": "assets/images/articles/library-art/rare-elevator-silence.jpg",
    "hook": "ثلاثة أشخاص ينظرون إلى الأرقام وكأنها فيلم مشوق، ولا أحد يتنفس بصوت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-elevator-silence.json"
+   "bodyUrl": "assets/data/articles-new/rare-elevator-silence.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-desire-compliment-shy",
@@ -11820,9 +11710,10 @@
    "coverImage": "assets/images/articles/library-art/rare-dream-slipping-away.jpg",
    "hook": "كان واضحًا كأنه حياة كاملة، وبعد دقيقة لا يبقى منه إلا شعور بلا اسم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-dream-slipping-away.json"
+   "bodyUrl": "assets/data/articles-new/rare-dream-slipping-away.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-pocket-note-found",
@@ -11837,9 +11728,10 @@
    "coverImage": "assets/images/daily/swingforest.jpg",
    "hook": "وجدت فيها رقمًا وكلمتين بخطك. لا تتذكر لمن الرقم، ولا ما الكلمتان تعنيان.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-pocket-note-found.json"
+   "bodyUrl": "assets/data/articles-new/rare-pocket-note-found.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-listening-to-neighbors",
@@ -11854,9 +11746,10 @@
    "coverImage": "assets/images/daily/swingmoon.jpg",
    "hook": "تعرف متى يستيقظون، وأي مسلسل يتابعون، ومتى يغضب أحدهم، ولم تتبادل معهم أكثر من تحية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-listening-to-neighbors.json"
+   "bodyUrl": "assets/data/articles-new/rare-listening-to-neighbors.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-last-day-at-job",
@@ -11871,9 +11764,10 @@
    "coverImage": "assets/images/daily/templedolphins.jpg",
    "hook": "وقّعت أوراق الخروج وابتسمت للجميع، وحين وصلت إلى السيارة جلست بلا حركة خمس دقائق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-last-day-at-job.json"
+   "bodyUrl": "assets/data/articles-new/rare-last-day-at-job.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-grocery-alone",
@@ -11888,9 +11782,10 @@
    "coverImage": "assets/images/daily/amberbokeh.jpg",
    "hook": "السلة التي تملؤها لنفسك وحدك تقول عنك ما لا تقوله المرآة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-grocery-alone.json"
+   "bodyUrl": "assets/data/articles-bold/bold-grocery-alone.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-apology-late",
@@ -11923,9 +11818,10 @@
    "coverImage": "assets/images/daily/blinds.jpg",
    "hook": "الصمت في سيارة الأجرة يقيس المسافة بينك وبين نفسك، لا بينك وبين السائق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-taxi-silence.json"
+   "bodyUrl": "assets/data/articles-bold/bold-taxi-silence.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-plans-cancelled",
@@ -11958,9 +11854,10 @@
    "coverImage": "assets/images/daily/blurkiss2.jpg",
    "hook": "ما الذي يخيفك فعلًا حين يظهر الشريط الأحمر ويبقى واحد بالمئة؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-battery-one.json"
+   "bodyUrl": "assets/data/articles-bold/bold-battery-one.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-shoes-off",
@@ -11993,9 +11890,10 @@
    "coverImage": "assets/images/daily/burnrose.jpg",
    "hook": "لا يغضبك الانتظار، يغضبك أن غيرك يتقدم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-queue-that-moves.json"
+   "bodyUrl": "assets/data/articles-new/rare-queue-that-moves.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-train-window",
@@ -12100,9 +11998,10 @@
    "coverImage": "assets/images/daily/firefaces.jpg",
    "hook": "توقف المحرك قبل خمس دقائق. وما زلت في مقعدك، والمفاتيح في يدك، والباب على بعد خطوات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-car-after-arrival.json"
+   "bodyUrl": "assets/data/articles-bold/bold-car-after-arrival.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-blush",
@@ -12117,9 +12016,10 @@
    "coverImage": "assets/images/daily/firehand.jpg",
    "hook": "الاحمرار هو الجملة الوحيدة التي يقولها وجهك دون إذنك، وتصل إلى الجميع قبل أن تصل إليك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-blush.json"
+   "bodyUrl": "assets/data/articles-bold/bold-blush.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-hungry-anger",
@@ -12134,9 +12034,10 @@
    "coverImage": "assets/images/daily/flowerwalk.jpg",
    "hook": "كثير من الخلافات التي تحسبها عميقة سببها ساعة تأخر فيها الطعام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-hungry-anger.json"
+   "bodyUrl": "assets/data/articles-bold/bold-hungry-anger.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-same-outfit",
@@ -12169,9 +12070,10 @@
    "coverImage": "assets/images/daily/handmoon.jpg",
    "hook": "اليد التي تعود لتتأكد ليست ضعيفة. إنها تحرس شيئًا تعرف ثمنه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-double-check-lock.json"
+   "bodyUrl": "assets/data/articles-bold/bold-double-check-lock.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-im-fine",
@@ -12204,9 +12106,10 @@
    "coverImage": "assets/images/daily/moonsun-pin.jpg",
    "hook": "صوت المضغ ليس ضجيجًا، إنه شيء أقدم مما تظن.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-chewing-sound-rage.json"
+   "bodyUrl": "assets/data/articles-new/rare-chewing-sound-rage.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-forgot-why-i-entered",
@@ -12293,9 +12196,10 @@
    "coverImage": "assets/images/daily/redbull.jpg",
    "hook": "ما تفعله حين لا يراقبك أحد هو تعريفك الحقيقي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-returning-cart.json"
+   "bodyUrl": "assets/data/articles-new/rare-returning-cart.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-ex-birthday",
@@ -15105,9 +15009,10 @@
    "coverImage": "assets/images/covers-new/rare-hospital-corridor-night.jpg",
    "hook": "الضوء الأبيض والصمت الطويل، وفيهما تظهر حقائق لا تظهر في النهار.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-hospital-corridor-night.json"
+   "bodyUrl": "assets/data/articles-new/rare-hospital-corridor-night.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-bold-he-calls-your-name-across-the-station-crowd",
@@ -16064,9 +15969,10 @@
    "coverImage": "assets/images/covers-new/rare-pharmacy-night-queue.jpg",
    "hook": "ضوء أخضر على الباب، وصمت غريب، وشعور بأنك تحملين مسؤولية صغيرة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-pharmacy-night-queue.json"
+   "bodyUrl": "assets/data/articles-new/rare-pharmacy-night-queue.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-bicycle-bell-in-the-morning-street",
@@ -16430,9 +16336,10 @@
    "coverImage": "assets/images/covers-new/rare-silent-prayer-stranger.jpg",
    "hook": "ظهر منحنٍ وعينان مغمضتان، وصدق لا يحتاج إلى جمهور.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-silent-prayer-stranger.json"
+   "bodyUrl": "assets/data/articles-new/rare-silent-prayer-stranger.json",
+   "updatedAt": "2026-12-11T11:49:21+02:00"
   },
   {
    "id": "article-rare-snail-after-rain",
@@ -22095,9 +22002,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هدية بلا مناسبة تقول إنك لم تُنسَ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-honey-jar-gift-from-village-uncle.json"
+   "bodyUrl": "assets/data/articles-new/rare-honey-jar-gift-from-village-uncle.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-mother-old-sewing-machine-sound",
@@ -22112,9 +22020,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "طقطقة منتظمة كانت تعني أن البيت بخير.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-mother-old-sewing-machine-sound.json"
+   "bodyUrl": "assets/data/articles-new/rare-mother-old-sewing-machine-sound.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-night-guard-says-good-evening",
@@ -22165,9 +22074,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-village-well-water-first-sip-memory.jpg",
    "hook": "برودة حجرية في كوب معدني ترد لك سنوات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-village-well-water-first-sip-memory.json"
+   "bodyUrl": "assets/data/articles-new/rare-village-well-water-first-sip-memory.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-bold-his-breath-on-your-neck-from-behind",
@@ -22290,9 +22200,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "حبة بعد حبة، وإيقاع يُهدئ حتى من لا يعرف الذكر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-grandmother-prayer-beads-counting.json"
+   "bodyUrl": "assets/data/articles-new/rare-grandmother-prayer-beads-counting.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-neighbor-borrows-sugar-at-dusk",
@@ -22307,9 +22218,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ذريعة صغيرة لدخول حكاية أكبر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-neighbor-borrows-sugar-at-dusk.json"
+   "bodyUrl": "assets/data/articles-new/rare-neighbor-borrows-sugar-at-dusk.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-school-friend-calls-after-twenty-years",
@@ -22324,9 +22236,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-school-friend-calls-after-twenty-years.jpg",
    "hook": "عشرون سنة من الصمت تسقط في ثلاث ثوان.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-school-friend-calls-after-twenty-years.json"
+   "bodyUrl": "assets/data/articles-new/rare-school-friend-calls-after-twenty-years.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-tea-seller-knows-your-order",
@@ -22359,9 +22272,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-salary-gift-to-mother.jpg",
    "hook": "ورقة صغيرة وعلبة بسيطة وسنوات من التعب تعود.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-salary-gift-to-mother.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-salary-gift-to-mother.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-bold-cold-nose-against-your-cheek",
@@ -22430,9 +22344,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "وجوه شابة وملابس مضحكة وقصص لم تُروَ من قبل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-photo-album-turning-pages-with-family.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-photo-album-turning-pages-with-family.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-father-first-driving-lesson-silent-passenger",
@@ -22447,9 +22362,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رجل يحاول أن يبدو هادئاً وكل عضلاته متوترة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-father-first-driving-lesson-silent-passenger.json"
+   "bodyUrl": "assets/data/articles-new/rare-father-first-driving-lesson-silent-passenger.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-rare-rain-puddle-child-jump-stranger-smile",
@@ -22500,9 +22416,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-cousin-wedding-shy-uncle-dances.jpg",
    "hook": "رجل يحمل صمت سنين يتحرر في أغنية واحدة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-cousin-wedding-shy-uncle-dances.json"
+   "bodyUrl": "assets/data/articles-new/rare-cousin-wedding-shy-uncle-dances.json",
+   "updatedAt": "2026-12-11T11:49:07+02:00"
   },
   {
    "id": "article-2027-year-of-the-inner-compass",
