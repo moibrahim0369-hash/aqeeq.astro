@@ -97,7 +97,7 @@ function page(r) {
 <link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=${STAMP}">
 <script type="application/ld+json">${ld}</script>
 </head><body>
-<header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="${base}#sign-traits">افتح التطبيق</a></header>
+<header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="/#signs">توقعات الأبراج</a></header>
 <main class="sg-wrap">
 <nav class="sg-crumbs" aria-label="مسار التنقل"><a href="${base}">الرئيسية</a> › <a href="../">الأبراج</a> › برج ${r.n}</nav>
 <nav class="sg-tabs" aria-label="الأبراج الاثنا عشر">${tabs(r.slug, '../')}</nav>
@@ -111,8 +111,8 @@ function page(r) {
 <div class="np-card" id="np-card" data-sign-index="${r.i}"><h2>نبض اليوم</h2><p class="np-text">…</p></div>
 <div class="sg-index" hidden><h2>محتويات الصفحة</h2><ol id="sg-index-list"></ol></div>
 <div id="sg-body" class="sg-body" data-sign="${r.slug}"></div>
-<div class="sg-cta-box" id="sg-nudge" hidden><p>اللي فوق ملخص الزائر. القراءة الكاملة (١١ قسم) بتفتح بحساب مجاني.</p><a class="cta" href="${base}#sign-traits">اعمل حسابك واقرأ الكامل</a></div>
-<div class="sg-cta-box" id="sg-fallback" hidden><p>القراءة الكاملة بتفتح بالحساب. اعمل حساب مجاني وشوف كل الأقسام.</p><a class="cta" href="${base}#sign-traits">افتح حسابك</a></div>
+<div class="sg-cta-box" id="sg-nudge" hidden><p>اللي فوق ملخص الزائر. القراءة الكاملة (١١ قسم) بتفتح بحساب مجاني.</p><a class="cta" href="/#account">اعمل حسابك واقرأ الكامل</a></div>
+<div class="sg-cta-box" id="sg-fallback" hidden><p>القراءة الكاملة بتفتح بالحساب. اعمل حساب مجاني وشوف كل الأقسام.</p><a class="cta" href="/#account">افتح حسابك</a></div>
 <div class="sg-cta-box"><p>عايز قراءة خريطتك أنت، مش برجك بس؟</p><a class="cta" href="${base}#chart">احسب خريطتك</a></div>
 <section class="sg-related"><h2>العبورات على برج ${r.n}</h2><ul class="sg-links">${transitLinks}</ul></section>
 <section class="sg-related"><h2>الأبراج الأخرى</h2><ul class="sg-links">${otherLinks}</ul></section>
@@ -163,7 +163,7 @@ function hub() {
 <link rel="stylesheet" href="${base}assets/css/now-pulse-v1.css?v=${STAMP}">
 <script type="application/ld+json">${ld}</script>
 </head><body>
-<header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="${base}#sign-traits">افتح التطبيق</a></header>
+<header class="t"><a href="${base}"><img src="${base}assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="/#signs">توقعات الأبراج</a></header>
 <main class="sg-wrap">
 <nav class="sg-crumbs" aria-label="مسار التنقل"><a href="${base}">الرئيسية</a> › الأبراج</nav>
 <h1>الأبراج الاثنا عشر</h1>

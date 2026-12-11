@@ -98,7 +98,7 @@ function page(t, all) {
 <link rel="stylesheet" href="../../assets/css/seo-pages.css?v=${STAMP}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head><body>
-<header class="t"><a href="../../"><img src="../../assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="../../#signs">افتح التطبيق</a></header>
+<header class="t"><a href="../../"><img src="../../assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="/#astro-maps/transit">أداة العبور الفلكي</a></header>
 <main>
 <h1>${esc(title)}</h1>
 <p class="lead">${esc(THEME[t.planet] || '')} في ${esc(sAr)}. التفاصيل أولًا، ثم ما يعنيه هذا العبور لك.</p>
