@@ -248,7 +248,7 @@
       sky: '<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/>',
       fc: '<path d="M12 3l2.1 5.2 5.4.4-4.1 3.5 1.3 5.3L12 14.5 7.3 17.4l1.3-5.3L4.5 8.6l5.4-.4z"/>',
       tr: '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c.6-3.8 3.4-6 7-6s6.4 2.2 7 6"/>' };
-    var L = [['#sky', 'sky', 'تأثير السماء عليك'], ['/signs/#free-forecasts', 'fc', 'توقعات البرج'], ['/signs/', 'tr', 'صفات الأبراج']];
+    var L = [['#sky', 'sky', 'تأثير السماء عليك'], ['/?forecast=today#signs', 'fc', 'توقعات البرج'], ['/signs/', 'tr', 'صفات الأبراج']];
     var d = document.createElement('div'); d.id = 'dfx-chips'; d.className = 'aqhc-categories';
     d.innerHTML = L.map(function (x) { return '<a class="aqhc-category" href="' + x[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[x[1]] + '</svg><span>' + x[2] + '</span></a>'; }).join('');
     ts.parentNode.insertBefore(d, ts);

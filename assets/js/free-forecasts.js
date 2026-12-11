@@ -1,5 +1,15 @@
 (() => {
   const params = new URLSearchParams(location.search);
+  const route = (period, sign) => '/?forecast=' + period + (sign ? '&sign=' + sign : '') + '#signs';
+  const periodKeys = new Set(['today','week','month','year']);
+  const redirect = () => {
+    if (location.pathname === '/signs/' && (location.hash === '#free-forecasts' || periodKeys.has(params.get('period')))) {
+      location.replace(route(periodKeys.has(params.get('period')) ? params.get('period') : 'today',''));
+      return true;
+    }
+  };
+  if (redirect()) return;
+  window.addEventListener('hashchange',redirect);
   const daily = document.getElementById('td-sign-forecasts');
   if (daily) {
     const signs = {
@@ -12,7 +22,7 @@
       const periods = new Set(['today', 'week', 'month', 'year']);
       for (const link of daily.querySelectorAll('[data-af-period-link]')) {
         const period = link.dataset.afPeriodLink;
-        if (periods.has(period)) link.href = '/signs/' + sign + '/' + period + '/';
+        if (periods.has(period)) link.href = route(period, sign);
       }
       daily.querySelector('[data-af-period-context]').textContent = 'اختر فترة قراءة برج ' + signs[sign] + '.';
     }
@@ -32,7 +42,7 @@
       b.setAttribute('aria-pressed', String(match));
       if (match) active = b;
     }
-    for (const link of links) link.href = link.dataset.afSign + '/' + key + '/';
+    for (const link of links) link.href = route(key, link.dataset.afSign);
     status.textContent = key === 'today' ? 'اختر برجك لقراءة نبض اليوم.' : active.dataset.afLabel + ' · اختر برجك.';
   }
   for (const b of buttons) b.addEventListener('click', () => activate(b.dataset.afPeriod));
