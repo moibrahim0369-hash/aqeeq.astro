@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T11:30:04+02:00",
+ "updatedAt": "2026-12-11T11:46:33+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -3059,9 +3059,10 @@
    "coverImage": "assets/images/articles/release-20261124/personality-blind-spot.jpg",
    "hook": "في سيارتك منطقة لا تغطيها المرآة، لذلك تدير رأسك قبل تغيير المسار. في شخصيتك منطقة مثلها، والفرق أن أحدًا لم يعلّمك كيف تدير رأسك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 6,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/personality-blind-spot.json"
+   "bodyUrl": "assets/data/articles-20261124/personality-blind-spot.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-crush-idea",
@@ -3355,9 +3356,10 @@
    "coverImage": "assets/images/articles/release-20261124/procrastination-last-moment.jpg",
    "hook": "ثلاثة أسابيع والمهمة معلقة فوق رأسك ولم تقترب منها، ثم في الليلة الأخيرة أنجزت ما بدا مستحيلًا. أو لم تنجز، وفات الموعد.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/procrastination-last-moment.json"
+   "bodyUrl": "assets/data/articles-20261124/procrastination-last-moment.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-control-not-strength",
@@ -3376,9 +3378,10 @@
    "coverImage": "assets/images/articles/release-20261124/control-not-strength.jpg",
    "hook": "يد مفتوحة فوق كوب ماء: كلما شددت القبضة، تسرّب الماء أكثر. صورة قديمة تعود كلما لاحظت كم مرة شددت قبضتك هذا الأسبوع: على الجدول، على التفاصيل، على ردود الناس، وعلى المستقبل نفسه.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/control-not-strength.json"
+   "bodyUrl": "assets/data/articles-20261124/control-not-strength.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-mind-at-3am",
@@ -3396,9 +3399,10 @@
    "coverImage": "assets/images/articles/release-20261124/mind-at-3am.jpg",
    "hook": "الثالثة وسبع عشرة دقيقة. البيت كله نائم إلا أنت وعقلك، وقد اختار هذا التوقيت بالذات ليعرض أرشيفًا كاملًا: محادثة قديمة، وقرارًا مؤجلًا، وسيناريو مقلقًا لم يقع.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/mind-at-3am.json"
+   "bodyUrl": "assets/data/articles-20261124/mind-at-3am.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-money-dignity-silence",
@@ -3541,9 +3545,10 @@
    "coverImage": "assets/images/articles/release-20261124/success-strangers-family.jpg",
    "hook": "عرض ناجح أمام مجلس إدارة لا يعرفك، وفي الأسبوع نفسه محاولة شرح فكرة لوالدك تنتهي بتلعثم كأنك في الخامسة عشرة. أين ذهبت النسخة الواثقة؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/success-strangers-family.json"
+   "bodyUrl": "assets/data/articles-20261124/success-strangers-family.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-apologizing-too-much",
@@ -3561,9 +3566,10 @@
    "coverImage": "assets/images/articles/release-20261124/apologizing-too-much.jpg",
    "hook": "«آسف على الإزعاج، لو سمحت، لو ممكن فقط...» ثلاث جمل تسبق طلبًا هو حقك أصلًا.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/apologizing-too-much.json"
+   "bodyUrl": "assets/data/articles-20261124/apologizing-too-much.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-career-change-thirties",
@@ -3750,7 +3756,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/perfectionism-hidden-cost.json"
+   "bodyUrl": "assets/data/articles-20261124/perfectionism-hidden-cost.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-many-versions-self",
@@ -3768,9 +3775,10 @@
    "coverImage": "assets/images/articles/release-20261124/many-versions-self.jpg",
    "hook": "نبرة صوتك مع مديرك، وضحكتك مع أصدقاء الطفولة، وصمتك في بيت العائلة. أسبوع واحد يكفي ليكشف لك أنك فريق كامل يعمل بنوبات.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/many-versions-self.json"
+   "bodyUrl": "assets/data/articles-20261124/many-versions-self.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-fear-of-success",
@@ -3788,9 +3796,10 @@
    "coverImage": "assets/images/articles/release-20261124/fear-of-success.jpg",
    "hook": "الفرصة التي طلبتها واقفة أمام الباب، وأنت تجد نفسك تتردد بطريقة تحيرك. قبل أن تسمي ترددك جبنًا أو حكمة، هناك سؤال أسبق: ما الذي سيحدث فعلًا لو قلت نعم؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/fear-of-success.json"
+   "bodyUrl": "assets/data/articles-20261124/fear-of-success.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-ambition-never-enough",
@@ -4586,9 +4595,10 @@
    "coverImage": "assets/images/articles/release-20261124/anger-triggers.jpg",
    "hook": "قبل أن تفهم غضبك، أوقفه. الفهم يأتي بعد أن تهدأ الأيدي والألسنة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/anger-triggers.json"
+   "bodyUrl": "assets/data/articles-20261124/anger-triggers.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-loneliness-in-crowd",
@@ -4644,9 +4654,10 @@
    "coverImage": "assets/images/articles/release-20261124/inner-child.jpg",
    "hook": "تبكي في مشهد لا يبكي فيه أحد غيرك، أو تغضب من تجاهل صغير كأنه إهانة كبيرة، أو تفرح بلعبة قديمة فرحًا أكبر من حجمها. ويقول لك من يسمعك: هذا طفلك الداخلي.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/inner-child.json"
+   "bodyUrl": "assets/data/articles-20261124/inner-child.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-past-life-symbolic",
@@ -4758,9 +4769,10 @@
    "coverImage": "assets/images/articles/release-20261124/am-i-intimidating.jpg",
    "hook": "ما كنت تريد إلا أن تكون واضحًا. ثم وصلك أن فلانًا «يتردد في مناقشتك».",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/am-i-intimidating.json"
+   "bodyUrl": "assets/data/articles-20261124/am-i-intimidating.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-mental-toughness",
@@ -4777,9 +4789,10 @@
    "coverImage": "assets/images/articles/release-20261124/mental-toughness.jpg",
    "hook": "تمر بأسبوع صعب وتتماسك، فيقول لك الناس: يا لصلابتك. ثم يأتي أسبوع آخر تنكسر فيه، فتسأل نفسك: هل كانت تلك الصلابة حقيقية أصلًا؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/mental-toughness.json"
+   "bodyUrl": "assets/data/articles-20261124/mental-toughness.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-labeled-difficult",
@@ -4796,9 +4809,10 @@
    "coverImage": "assets/images/articles/release-20261124/labeled-difficult.jpg",
    "hook": "في آخر خلاف يقولها لك أحدهم بحرارة: أنت إنسان صعب. أو تصلك منقولة عن مجلس لم تحضره. جملة قصيرة وأثرها طويل، وتفرض عليك سؤالًا: أقبلها أم أرفضها؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/labeled-difficult.json"
+   "bodyUrl": "assets/data/articles-20261124/labeled-difficult.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-holding-grudges",
@@ -5820,9 +5834,10 @@
    "coverImage": "assets/images/articles/release-20261124/how-you-love-identity.jpg",
    "hook": "ينتشر سؤال لطيف: هل أنت «جولدن ريتريفر» أم «قط أسود» في الحب؟ لقبان يصلحان للمزاح، لكن حبك لا يتسع في لقب.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/how-you-love-identity.json"
+   "bodyUrl": "assets/data/articles-20261124/how-you-love-identity.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-mbti-zodiac-meta",
@@ -5842,9 +5857,10 @@
    "coverImage": "assets/images/articles/release-20261124/mbti-zodiac-meta.jpg",
    "hook": "حد بعت في جروب الشغل لينك اختبار الشخصية، وفي أول معرفة جديدة بيسألوك برجك إيه. نظامين مختلفين تمامًا في الأصل، لكن بيحققوا نفس المتعة: خانة ليها اسم، بتقول حاجة عنك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/mbti-zodiac-meta.json"
+   "bodyUrl": "assets/data/articles-20261124/mbti-zodiac-meta.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-zodiac-nemesis-mirror",
@@ -20530,9 +20546,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ممر مزدحم، وجملة من خمس كلمات، وأثر يفوق حجمها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-boss-small-praise-remembered.json"
+   "bodyUrl": "assets/data/articles-new/rare-boss-small-praise-remembered.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-bank-queue-elderly-man-forms",
@@ -20564,9 +20581,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "ثلاثون وجهاً صغيراً، وسبورة بيضاء، وصوت لا يشبه صوتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-day-teaching-chalk.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-day-teaching-chalk.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-rent-envelope-first-of-month",
@@ -20581,9 +20599,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-rent-envelope-first-of-month.jpg",
    "hook": "أوراق مطوية، ومبلغ معروف، وسؤال عن الأمان لا يجيب عنه الظرف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-rent-envelope-first-of-month.json"
+   "bodyUrl": "assets/data/articles-new/rare-rent-envelope-first-of-month.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-waiter-tip-coins-counted",
@@ -20598,9 +20617,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "عملات صغيرة، ونادل متعب، وحساب أخلاقي في رأسك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-waiter-tip-coins-counted.json"
+   "bodyUrl": "assets/data/articles-new/rare-waiter-tip-coins-counted.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-bold-foot-massage-after-long-day",
@@ -20701,9 +20721,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-found-wallet-returned-intact.jpg",
    "hook": "جلد قديم، وبطاقة واحدة، وقرار صغير يحدد من أنتِ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-found-wallet-returned-intact.json"
+   "bodyUrl": "assets/data/articles-new/rare-found-wallet-returned-intact.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-blind-neighbor-crossing-street",
@@ -20752,9 +20773,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-seed-in-pot-windowsill-waiting.jpg",
    "hook": "تراب رطب، وانتظار أخضر، وصبر يتعلمه من لا يملك سواه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-seed-in-pot-windowsill-waiting.json"
+   "bodyUrl": "assets/data/articles-new/rare-seed-in-pot-windowsill-waiting.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-letter-found-in-old-book",
@@ -20874,9 +20896,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رفوف مائلة، ورائحة ورق، وزمن يفقد معناه بين الأغلفة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-bookshop-corner-forgotten-hour.json"
+   "bodyUrl": "assets/data/articles-new/rare-bookshop-corner-forgotten-hour.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-locked-out-night-locksmith",
@@ -20891,9 +20914,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-locked-out-night-locksmith.jpg",
    "hook": "باب مغلق، وليل بارد، وحوار غير متوقع مع غريب يحمل حقيبة معدنية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-locked-out-night-locksmith.json"
+   "bodyUrl": "assets/data/articles-new/rare-locked-out-night-locksmith.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-giving-bus-seat-to-elderly",
@@ -21066,9 +21090,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-fisherman-pier-dawn-talk.jpg",
    "hook": "خيط رفيع في الماء، وضوء باهت، وحديث لا يتجاوز جملتين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-fisherman-pier-dawn-talk.json"
+   "bodyUrl": "assets/data/articles-new/rare-fisherman-pier-dawn-talk.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-daughter-recital-stage-fright",
@@ -21117,9 +21142,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-marathon-finish-stranger-applause.jpg",
    "hook": "ساقان ترتجفان، وصدر يعلو ويهبط، وكف غريبة تجاورك في الزحام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-marathon-finish-stranger-applause.json"
+   "bodyUrl": "assets/data/articles-new/rare-marathon-finish-stranger-applause.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-bold-fingers-interlaced-under-table",
@@ -21258,9 +21284,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-volunteer-soup-kitchen-evening.jpg",
    "hook": "مغرفة ثقيلة، وطابور طويل، ووجوه لا تشبه الأرقام.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-volunteer-soup-kitchen-evening.json"
+   "bodyUrl": "assets/data/articles-new/rare-volunteer-soup-kitchen-evening.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-zamzam-gift-neighbor-returns-pilgrim",
@@ -21399,9 +21426,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-swimming-lesson-fear-of-water-adult.jpg",
    "hook": "بلاط بارد، ومدرب صبور، وخوف قديم يلاحقك منذ الطفولة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-swimming-lesson-fear-of-water-adult.json"
+   "bodyUrl": "assets/data/articles-new/rare-swimming-lesson-fear-of-water-adult.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-hairdresser-chair-confession",
@@ -21416,9 +21444,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-hairdresser-chair-confession.jpg",
    "hook": "مرآة كبيرة، وأيدٍ غريبة تعرف كيف تُصغي، وسر يخرج دون تخطيط.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-hairdresser-chair-confession.json"
+   "bodyUrl": "assets/data/articles-new/rare-hairdresser-chair-confession.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-courier-unexpected-package-note",
@@ -21467,9 +21496,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "شعر رمادي، وحقيبة قماشية، وجملة لم تتوقعيها: كنتِ تحبين الرسم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-teacher-meets-you-street.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-teacher-meets-you-street.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-bold-hair-tucked-behind-your-ear",
@@ -21608,9 +21638,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "عدسة طويلة، وفرح لا يخصك، وعين تلتقط من يبكي في الصف الأخير.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wedding-photographer-sees-guests.json"
+   "bodyUrl": "assets/data/articles-new/rare-wedding-photographer-sees-guests.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-lost-phone-returned-by-stranger-note",
@@ -21783,9 +21814,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-desert-night-silence-first-time.jpg",
    "hook": "رمل بارد، وأفق لا يحدّه شيء، وصمت يضغط على الأذنين بلطف غريب.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-desert-night-silence-first-time.json"
+   "bodyUrl": "assets/data/articles-new/rare-desert-night-silence-first-time.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-mountain-top-breath-after-climb",
@@ -21800,9 +21832,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-mountain-top-breath-after-climb.jpg",
    "hook": "صخور رطبة، وأنفاس عالية، وريح تدفعك ثم تحتضنك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-mountain-top-breath-after-climb.json"
+   "bodyUrl": "assets/data/articles-new/rare-mountain-top-breath-after-climb.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-flood-street-neighbors-carry-water",
@@ -21924,9 +21957,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أرقام على شريط أصفر تحكي عن سنة كاملة مضت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-tailor-measuring-tape-before-eid.json"
+   "bodyUrl": "assets/data/articles-new/rare-tailor-measuring-tape-before-eid.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-honey-jar-gift-from-village-uncle",
@@ -21975,9 +22009,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-night-guard-says-good-evening.jpg",
    "hook": "تحية صغيرة تتكرر حتى تصير جزءاً من يومك دون أن تنتبهي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-night-guard-says-good-evening.json"
+   "bodyUrl": "assets/data/articles-new/rare-night-guard-says-good-evening.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-school-bell-memory-as-adult",
@@ -21992,9 +22027,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-school-bell-memory-as-adult.jpg",
    "hook": "صوت معدني واحد يعيدك إلى ممر طويل وحقيبة ثقيلة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-school-bell-memory-as-adult.json"
+   "bodyUrl": "assets/data/articles-new/rare-school-bell-memory-as-adult.json",
+   "updatedAt": "2026-12-11T11:41:06+02:00"
   },
   {
    "id": "article-rare-village-well-water-first-sip-memory",
@@ -22116,9 +22152,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "كرم صغير يتكرر فيصير سبباً لتغيير الطريق كله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-fruit-seller-weighs-extra-for-you.json"
+   "bodyUrl": "assets/data/articles-new/rare-fruit-seller-weighs-extra-for-you.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-rare-grandmother-prayer-beads-counting",
@@ -22184,9 +22221,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أن يعرفك أحد بما تحبين دون أن تقولي كلمة، شعور صغير ودافئ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-tea-seller-knows-your-order.json"
+   "bodyUrl": "assets/data/articles-new/rare-tea-seller-knows-your-order.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-rare-first-salary-gift-to-mother",
@@ -22306,9 +22344,10 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "رذاذ ماء وصرخة فرح ووقوف مفاجئ في الشارع.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-rain-puddle-child-jump-stranger-smile.json"
+   "bodyUrl": "assets/data/articles-new/rare-rain-puddle-child-jump-stranger-smile.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-rare-library-closing-time-last-chapter",
@@ -22323,9 +22362,10 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-library-closing-time-last-chapter.jpg",
    "hook": "دقائق مسروقة قبل الإغلاق تصير أجمل ما في اليوم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-library-closing-time-last-chapter.json"
+   "bodyUrl": "assets/data/articles-new/rare-library-closing-time-last-chapter.json",
+   "updatedAt": "2026-12-11T11:46:16+02:00"
   },
   {
    "id": "article-rare-cousin-wedding-shy-uncle-dances",
