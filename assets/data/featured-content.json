@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T12:23:13+02:00",
+ "updatedAt": "2026-12-11T12:24:59+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -40806,6 +40806,270 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-4.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-5",
+   "slug": "vedic-venus-in-house-5",
+   "title": "زهرتك في البيت الخامس: قلب يحب أن يفرح",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الخامس في الفلك الفيدي تربط ذوقك بالحب والإبداع والأطفال، وتعطي حضورًا جميلًا وقلبًا محبًّا، وتطلب منك أن تعرف أن المتعة ليست بديلًا عن القرب.",
+   "keywords": [
+    "الزهرة",
+    "البيت الخامس",
+    "الحب",
+    "الفلك الفيدي",
+    "الإبداع",
+    "المتعة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الخامس: قلب يحب أن يفرح",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحب المتعة يحتاج أن يعرف ما يبحث عنه فيها.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-5.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-6",
+   "slug": "vedic-venus-in-house-6",
+   "title": "زهرتك في البيت السادس: لطف في العمل",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت السادس في الفلك الفيدي تربط ذوقك بالعمل والخدمة والصحة، وتعطي لطفًا في التعامل وحسًّا جماليًا في الروتين، وتطلب منك أن تعرف أن اللطف الذي لا حدود له يصير استنزافًا.",
+   "keywords": [
+    "الزهرة",
+    "البيت السادس",
+    "العمل",
+    "الفلك الفيدي",
+    "اللطف",
+    "الصحة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت السادس: لطف في العمل",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن يساعد الجميع يحتاج أن يعرف من يساعد نفسه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-6.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-7",
+   "slug": "vedic-venus-in-house-7",
+   "title": "زهرتك في البيت السابع: حب في الشراكة",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت السابع في الفلك الفيدي تربط ذوقك بالشراكة والزواج، وتعطي حضورًا لطيفًا وقدرة على الاتفاق، وتطلب منك أن تعرف أن الحب لا يحتاج أن يرضي كل أحد.",
+   "keywords": [
+    "الزهرة",
+    "البيت السابع",
+    "الشراكة",
+    "الفلك الفيدي",
+    "الزواج",
+    "الحب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت السابع: حب في الشراكة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن يكون محبوبًا يحتاج أن يعرف من يحب.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-7.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-8",
+   "slug": "vedic-venus-in-house-8",
+   "title": "زهرتك في البيت الثامن: رغبة في العمق",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الثامن في الفلك الفيدي تربط ذوقك بالعمق والتحول والأسرار، وتعطي رغبة قوية وحساسية في العلاقة، وتطلب منك أن تعرف أن القرب الذي يخيفك هو ما تحتاجه.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثامن",
+    "الرغبة",
+    "الفلك الفيدي",
+    "العمق",
+    "الأسرار"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الثامن: رغبة في العمق",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحب بعمق يحتاج أن يعرف ما يخافه في القرب.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-8.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-9",
+   "slug": "vedic-venus-in-house-9",
+   "title": "زهرتك في البيت التاسع: جمال في المعنى",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت التاسع في الفلك الفيدي تربط ذوقك بالمعنى والسفر والتعليم، وتعطي حبًّا للفنون العميقة، وتطلب منك أن تعرف أن المعنى الذي يعطيك جمالًا ليس دائمًا معنى يقنع غيرك.",
+   "keywords": [
+    "الزهرة",
+    "البيت التاسع",
+    "المعنى",
+    "الفلك الفيدي",
+    "السفر",
+    "الفن"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت التاسع: جمال في المعنى",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحب الجمال يجد أن بعضه لا يُرى.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-9.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-10",
+   "slug": "vedic-venus-in-house-10",
+   "title": "زهرتك في البيت العاشر: جمال في المهنة",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت العاشر في الفلك الفيدي تربط ذوقك بالمهنة والمكانة، وتعطي حضورًا مقبولًا وسمعة لطيفة، وتطلب منك أن تعرف أن السمعة اللطيفة لا تعوّض عن عمل جيد.",
+   "keywords": [
+    "الزهرة",
+    "البيت العاشر",
+    "المهنة",
+    "الفلك الفيدي",
+    "السمعة",
+    "الذوق"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت العاشر: جمال في المهنة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يُعرف بذوقه يحتاج أن يعرف ما يعرفه الناس عنه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-10.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-11",
+   "slug": "vedic-venus-in-house-11",
+   "title": "زهرتك في البيت الحادي عشر: حب في الجماعة",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الحادي عشر في الفلك الفيدي تربط ذوقك بالأصدقاء والشبكات والمكاسب، وتعطي حضورًا محبوبًا وقدرة على تكوين علاقات، وتطلب منك أن تعرف أن كثرة المحبين ليست قربًا.",
+   "keywords": [
+    "الزهرة",
+    "البيت الحادي عشر",
+    "الأصدقاء",
+    "الفلك الفيدي",
+    "الشبكات",
+    "المكاسب"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الحادي عشر: حب في الجماعة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحب أن يكون بين الناس يحتاج أن يعرف من يحبه وحده.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-11.json"
+  },
+  {
+   "id": "article-vedic-venus-in-house-12",
+   "slug": "vedic-venus-in-house-12",
+   "title": "زهرتك في البيت الثاني عشر: حب في الخفاء",
+   "category": "الفلك الفيدي",
+   "excerpt": "الزهرة في البيت الثاني عشر في الفلك الفيدي تربط ذوقك بالعزلة والخفاء والبعد، وتعطي حساسية فنية عميقة، وتطلب منك أن تعرف أن الحب الذي يُخفى يتحول إلى ألم لا إلى سر.",
+   "keywords": [
+    "الزهرة",
+    "البيت الثاني عشر",
+    "الخفاء",
+    "الفلك الفيدي",
+    "العزلة",
+    "الفن"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زهرتك في البيت الثاني عشر: حب في الخفاء",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحب بهدوء يحتاج أن يعرف أن الحب الذي يُخفى يتعب صاحبه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-venus-in-house-12.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-1",
+   "slug": "vedic-saturn-in-house-1",
+   "title": "زحلك في البيت الأول: ثقل في الحضور",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الأول في الفلك الفيدي يضع الانضباط في جسدك وحضورك، ويعطي جدية وصبرًا، ويطلب منك أن تعرف أن من يحمل نفسه بجدية لا يجب أن ينسى أن يعيش.",
+   "keywords": [
+    "زحل",
+    "البيت الأول",
+    "الجدية",
+    "الفلك الفيدي",
+    "الصبر",
+    "الحضور"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الأول: ثقل في الحضور",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل نفسه بجدية يحتاج أن يعرف أن الجدية ليست عبوسًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-1.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-2",
+   "slug": "vedic-saturn-in-house-2",
+   "title": "زحلك في البيت الثاني: كلام محسوب ومال بالصبر",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الثاني في الفلك الفيدي يربط الانضباط بالكلام والمال والعائلة، ويعطي كلامًا محسوبًا ومالًا يُبنى ببطء، ويطلب منك أن تعرف أن الحرص الزائد يصير خوفًا.",
+   "keywords": [
+    "زحل",
+    "البيت الثاني",
+    "المال",
+    "الفلك الفيدي",
+    "الكلام",
+    "الصبر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الثاني: كلام محسوب ومال بالصبر",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحسب كل كلمة يحتاج أن يعرف أن الصمت ليس دائمًا حكمة.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-2.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-3",
+   "slug": "vedic-saturn-in-house-3",
+   "title": "زحلك في البيت الثالث: جهد طويل وكلام قليل",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الثالث في الفلك الفيدي يربط الانضباط بالكلام والجهد والإخوة، ويعطي مثابرة وقدرة على التعلم البطيء، ويطلب منك أن تعرف أن من يعمل بلا توقف لا يعرف ما يعمل من أجله.",
+   "keywords": [
+    "زحل",
+    "البيت الثالث",
+    "الجهد",
+    "الفلك الفيدي",
+    "المثابرة",
+    "الإخوة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الثالث: جهد طويل وكلام قليل",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعمل بلا توقف يحتاج أن يعرف أن الجهد ليس هوية.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-3.json"
+  },
+  {
+   "id": "article-vedic-saturn-in-house-4",
+   "slug": "vedic-saturn-in-house-4",
+   "title": "زحلك في البيت الرابع: ثقل في البيت",
+   "category": "الفلك الفيدي",
+   "excerpt": "زحل في البيت الرابع في الفلك الفيدي يربط الانضباط بالبيت والأم والأرض، ويعطي مسؤولية عائلية مبكرة، ويطلب منك أن تعرف أن من يحمل بيته لا يجب أن ينسى أن يسكنه.",
+   "keywords": [
+    "زحل",
+    "البيت الرابع",
+    "البيت",
+    "الفلك الفيدي",
+    "الأم",
+    "المسؤولية"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال زحلك في البيت الرابع: ثقل في البيت",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل بيته على ظهره يحتاج أن يعرف أن البيت ليس واجبًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-4.json"
   }
  ]
 }
