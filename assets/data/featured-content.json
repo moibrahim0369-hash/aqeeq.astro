@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T13:27:24+02:00",
+ "updatedAt": "2026-12-11T13:37:03+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31734,7 +31734,7 @@
    "coverImage": "assets/images/articles/2026-12-11/pale-face-close.jpg",
    "hook": "اليد لا تسألك إن كنت جاهزًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-ace-beginning.json"
   },
@@ -32107,7 +32107,7 @@
    "coverImage": "assets/images/articles/2026-12-11/two-cups-toast.jpg",
    "hook": "من يبدأ كل شيء لا يبني شيئًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-aries-emperor.json"
   },
@@ -32167,7 +32167,7 @@
    "coverImage": "assets/images/articles/2026-12-11/wings-over-eyes.jpg",
    "hook": "من لا يترك البيت لا يعرف إن كان يحميه أم يختبئ فيه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-cancer-chariot.json"
   },
@@ -32291,7 +32291,7 @@
    "coverImage": "assets/images/brand/logo-mark-512.png",
    "hook": "السلسلة في الصورة واسعة بما يكفي للخروج.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-capricorn-devil.json"
   },
@@ -32312,7 +32312,7 @@
    "coverImage": "assets/images/content/photo-sade-sati.jpg",
    "hook": "الماء في الصورة يُسكب على الأرض، لا في السماء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-aquarius-star.json"
   },
@@ -32815,7 +32815,7 @@
    "coverImage": "assets/images/daily/cave-hd.jpg",
    "hook": "الورقة التي تشبه شخصًا تعرفه ليست صدفة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-archetypes.json"
   },
@@ -32877,7 +32877,7 @@
    "coverImage": "assets/images/daily/creamsilk-hd.jpg",
    "hook": "أنت لا تحب شخصًا، تحب صورة في داخلك تلبس شخصًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-anima-animus.json"
   },
@@ -32981,7 +32981,7 @@
    "coverImage": "assets/images/daily/emberface-hd.jpg",
    "hook": "الخيال الذي تحاوره يعطيك ما لا يعطيه التفكير.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-active-imagination.json"
   },
@@ -33506,7 +33506,7 @@
    "coverImage": "assets/images/daily/madonnacosmos-hd.jpg",
    "hook": "كل غضب يحمي شيئًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-anger-boundary.json"
   },
@@ -33606,7 +33606,7 @@
    "coverImage": "assets/images/daily/mirrorfaces-hd.jpg",
    "hook": "ما لا تقوله بالكلام يقوله جسدك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-body-speaks.json"
   },
@@ -34006,7 +34006,7 @@
    "coverImage": "assets/images/daily/pinkflame-hd.jpg",
    "hook": "الخوف من الجواب يعني أنك عرفت الجواب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-answer-scares-you.json"
   },
@@ -34026,7 +34026,7 @@
    "coverImage": "assets/images/daily/pinkflower-hd.jpg",
    "hook": "الورقة لا تجرح، الورقة تلمس.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-angry-at-cards.json"
   },
@@ -34266,7 +34266,7 @@
    "coverImage": "assets/images/daily/ref-bokehflw-hd.jpg",
    "hook": "القراءة الصادقة تُشعرك أنك عُرفت، لا أنك عُلمت.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-accurate-reading.json"
   },
@@ -34706,7 +34706,7 @@
    "coverImage": "assets/images/daily/rose-hd.jpg",
    "hook": "من يملك قرارك يملك شيئًا منك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-boss.json"
   },
@@ -34746,7 +34746,7 @@
    "coverImage": "assets/images/daily/roseflame-hd.jpg",
    "hook": "من لا يطلب لا يُرفض، ولا يُعطى.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-asking-raise.json"
   },
@@ -34766,7 +34766,7 @@
    "coverImage": "assets/images/daily/roselight-hd.jpg",
    "hook": "من يعمل أكثر من طاقته لا يتوقف، جسده يتوقف.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-burnout.json"
   },
@@ -34866,7 +34866,7 @@
    "coverImage": "assets/images/daily/snowhouse-hd.jpg",
    "hook": "الجسد لا يخونك، يخبرك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-body-after-30.json"
   },
@@ -35026,7 +35026,7 @@
    "coverImage": "assets/images/daily/templedolphins-hd.jpg",
    "hook": "بعض التواريخ لا تُنسى، لأن الجسد يحفظها بدلًا عنك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-anniversary.json"
   },
@@ -35325,7 +35325,7 @@
    "coverImage": "assets/images/home/hero-rock.png",
    "hook": "من مات لا يسمع غضبك، لكنك تسمعه كل يوم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-anger-dead-parent.json"
   },
@@ -35405,7 +35405,7 @@
    "coverImage": "assets/images/home/planets/planet-mercury.png",
    "hook": "من يكره جسده يعيش في بيت لا يحبه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-body-dislike.json"
   },
@@ -35445,7 +35445,7 @@
    "coverImage": "assets/images/home/planets/planet-neptune.png",
    "hook": "من يخاف من الشيخوخة يخاف من شيء يحدث له بلا أن يشارك فيه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-aging-face.json"
   },
@@ -35845,7 +35845,7 @@
    "coverImage": "assets/images/vedic/4.jpg",
    "hook": "من يخفي لهجته يخفي مكانًا كاملًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-accent.json"
   },
@@ -35965,7 +35965,7 @@
    "coverImage": "assets/images/vedic/8.jpg",
    "hook": "من يبقى غريبًا طويلًا يبدأ في أن يحب ميزة ألا يُحاسَب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-being-foreign.json"
   },
@@ -36305,7 +36305,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-alley-football-broken-window-silence.jpg",
    "hook": "من لا يستطيع أن يكون مبتدئًا لا يستطيع أن يتعلم شيئًا جديدًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-beginner.json"
   },
@@ -36325,7 +36325,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-ants-kitchen-line.jpg",
    "hook": "من يترك شيئًا يحبه يحتاج سببًا، ومن يعود إليه يحتاج شجاعة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-abandoned-skill.json"
   },
@@ -36445,7 +36445,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-bird-trapped-in-room.jpg",
    "hook": "من يعطي حلًا لمن يريد أن يُسمع يخسر الاثنين.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-asked-advice.json"
   },
@@ -36505,7 +36505,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-blind-neighbor-crossing-street.jpg",
    "hook": "من يخاف السلطة يظن أن كل من فوقه أبوه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-authority.json"
   },
@@ -36545,7 +36545,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-book-margin-notes.jpg",
    "hook": "من يخرق قاعدة يحتاج أن يعرف ماذا سيدفع.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-breaking-rules.json"
   },
@@ -36685,7 +36685,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-child-quran-recitation-first-verse.jpg",
    "hook": "من لا يطلب يظن أن الآخرين سيعرفون، ولا أحد يعرف.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-asking.json"
   },
@@ -36985,7 +36985,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-eid-fireworks-rooftop-neighbors.jpg",
    "hook": "من يؤجل مكالمة سنة يجد أن الرقم لم يعد يعمل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-call-not-made.json"
   },
@@ -37085,7 +37085,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-grey-hair.jpg",
    "hook": "من يُترك يظن أن السبب فيه، والسبب غالبًا في مكان آخر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-being-left.json"
   },
@@ -37145,7 +37145,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-sip-of-water-morning.jpg",
    "hook": "من يقلدك يأخذ الشكل، ولا يستطيع أن يأخذ ما وراءه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-being-copied.json"
   },
