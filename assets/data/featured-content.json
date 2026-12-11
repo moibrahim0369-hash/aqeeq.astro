@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T07:15:24+02:00",
+ "updatedAt": "2026-12-11T08:00:54+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -2653,7 +2653,7 @@
    "category": "العلاقات",
    "excerpt": "الزهرة هي مهندس القيمة والاستحقاق في خريطتك. كيف ترى نفسك، ولماذا تنجذب لمن يؤذيك، وما لغة الحب التي تتحدثها؟",
    "publishedAt": "2026-10-19",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
    "keywords": [
     "الزهرة",
@@ -2667,92 +2667,11 @@
     "understanding-transits"
    ],
    "coverAlt": "مرآة عتيقة مزخرفة يتدلى عليها عقد بحجر القمر وبجانبها خاتم ذهبي على قماش كتاني.",
-   "body": [
-    {
-     "t": "p",
-     "x": "حين نتحدث عن العلاقات، يتبادر إلى أذهاننا فوراً مشاعر العاطفة، الكلمات الرومانسية، والصراعات اليومية. لكن هل سألت نفسك يوماً: لماذا نكرر نفس نوعية العلاقات السامة؟ ولماذا ننجذب لشخصيات معينة تفشل دائماً في منحنا الأمان؟ السر لا يكمن في الحظ، بل في كوكب صغير يحمل مفتاح رغباتك العميقة: الزهرة (Venus)."
-    },
-    {
-     "t": "p",
-     "x": "في الفلك النفسي، الزهرة ليست مجرد كوكب للحب المتقابل، بل هي \"مهندس القيمة والاستحقاق\". هي التي ترسم الطريقة التي تمنح بها المودة، والشروط الخفية التي تطلب بناءً عليها أن يُحبك الآخرون."
-    },
-    {
-     "t": "p",
-     "x": "دعنا نفكك شفرة الزهرة، ونعرف ماذا تقول عن أسلوبك الحقيقي في العلاقات."
-    },
-    {
-     "t": "h2",
-     "x": "1. الزهرة كـ \"مقياس استحقاق\": كيف ترى نفسك؟"
-    },
-    {
-     "t": "p",
-     "x": "قبل أن تسأل كيف يحبك الناس، عليك أن تنظر إلى موقع الزهرة في خارطتك لتفهم كيف ترى أنت قيمة نفسك."
-    },
-    {
-     "t": "p",
-     "x": "الزهرة تحدد \"الحد الأدنى\" الذي تقبله في المعاملة؛ فمن تمتلك زهرة في أبراج ترابية (كالزهرة في الثور أو الجدي) ترى الاستحقاق من خلال الأمان المادي، الأفعال الملموسة، والاستقرار الثابت؛ بالنسبة لها، الكلام المعسول بلا سند عملي لا يساوي شيئاً."
-    },
-    {
-     "t": "p",
-     "x": "أما من تمتلك زهرة في أبراج هوائية أو نارية (كالزهرة في الجوزاء أو الحمل)، فالبحث هنا يكون عن الإثارة الفكرية، الحماس، المساحة، والاندفاع العاطفي المباشر؛ وحين يغيب الشغف، تشعر بالاختناق العاطفي فوراً."
-    },
-    {
-     "t": "h2",
-     "x": "2. لغة الجذب والصد: لماذا تنجذب لمن يؤذيك؟"
-    },
-    {
-     "t": "p",
-     "x": "الزهرة هي رادار الجذب الخاص بك، ولكنها أحياناً تكون \"راداراً معطلاً\" إذا كان فيها صدمات أو زوايا ضاغطة:"
-    },
-    {
-     "t": "p",
-     "x": "إذا تعرضت الزهرة لضغط من كواكب ثقيلة (كالبلوتو أو زحل)، فإنها تتحول إلى \"مغناطيس للتعلق المرضي أو الخوف من الرفض\"."
-    },
-    {
-     "t": "p",
-     "x": "تجد الشخص يكرر نفس النمط: ينجذب دائماً للشخص الصعب، البارد عاطفياً، أو الذي يمارس عليه الابتزاز، لأن لاوعيه يربط بين \"الحب\" وبين \"المجهود الشاق والوجع\". الزهرة هنا لا تجذب ما تحتاجه، بل تجذب ما اعتادت عليه في طفولتها."
-    },
-    {
-     "t": "h2",
-     "x": "3. التعبير عن المودة: أين تكمن لغة حبك؟"
-    },
-    {
-     "t": "p",
-     "x": "كل برج من الأبراج تحكمه الزهرة بطريقة مختلفة، مما يفسر سوء التفاهم المستمر بين العشاق:"
-    },
-    {
-     "t": "p",
-     "x": "هناك من يعبر عن حبه بـ الخدمة والتفاصيل اليومية (كأن يطبخ لك أو يرتب أمورك)، معتبراً أن هذا هو أقصى درجات العطاء."
-    },
-    {
-     "t": "p",
-     "x": "وهناك من يعبر عن حبه بـ الكلمة الفلسفية، النقاش، أو الهدايا الكبرى."
-    },
-    {
-     "t": "p",
-     "x": "المشكلة تنشأ حين تعبر عن حبك بلغة برجك، بينما شريكك ينتظر لغة أخرى تماماً! هنا يحدث النزيف العاطفي، ويشعر الطرفان بأنهما \"غير محبوبين\"، رغم أن النوايا صادقة."
-    },
-    {
-     "t": "h2",
-     "x": "الخلاصة: حرر زهرتك من شروط الماضي"
-    },
-    {
-     "t": "p",
-     "x": "علاقاتك الحالية ليست سوى مرآة لمدى تصالحك مع طاقة الزهرة داخلك. حين تفهم شفرة زهرتك، تتوقف عن استجداء الحب بالطرق الخاطئة، وتتوقف عن اختيار أشخاص لا يليقون بقيمة روحك الحقيقية."
-    },
-    {
-     "t": "quote",
-     "x": "الحب ليس صدفة عمياء.. الحب هو انعكاس لمدى تقديرك لقيمتك، وحين ترتفع قيمتك في عين نفسك، تختار الزهرة لك الشريك الذي يليق بعمقك لا بهشاشتك."
-    },
-    {
-     "t": "cta",
-     "x": "قارن بين خريطتين",
-     "href": "#relationships"
-    }
-   ],
    "coverImage": "assets/images/content/photo-venus-mirror.jpg",
    "note": "",
-   "hook": "لأسلوبك في الحب أصل، فهل تعرفه؟"
+   "hook": "لأسلوبك في الحب أصل، فهل تعرفه؟",
+   "updatedAt": "2026-12-11T08:00:21+02:00",
+   "bodyUrl": "assets/data/inline/venus-in-chart.json"
   },
   {
    "id": "article-symbol-and-reading",
@@ -4383,7 +4302,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/energy.json"
+   "bodyUrl": "assets/data/articles-20261124/energy.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-solar-return-birthday-chart",
@@ -13269,9 +13189,10 @@
    "coverImage": "assets/images/covers-new/bold-lip-biting-habit.jpg",
    "hook": "حركة صغيرة لا تنتبه لها، لكنها تقول كل ما تحاول إخفاءه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-lip-biting-habit.json"
+   "bodyUrl": "assets/data/articles-bold/bold-lip-biting-habit.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-warm-hand-on-belly-monthly-cramps",
@@ -13286,9 +13207,10 @@
    "coverImage": "assets/images/covers-new/bold-warm-hand-on-belly-monthly-cramps.jpg",
    "hook": "أيام تعرفها كل شهر، ولمسة تغيّر معناها دون أن تشرحها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-warm-hand-on-belly-monthly-cramps.json"
+   "bodyUrl": "assets/data/articles-bold/bold-warm-hand-on-belly-monthly-cramps.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-neck-kiss-surprise",
@@ -13303,9 +13225,10 @@
    "coverImage": "assets/images/covers-new/bold-neck-kiss-surprise.jpg",
    "hook": "متى كانت آخر مرة فاجأك أحد بلمسة لم تتوقعها، فاستيقظ فيك كل شيء في ثانية؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-neck-kiss-surprise.json"
+   "bodyUrl": "assets/data/articles-bold/bold-neck-kiss-surprise.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-waiting-for-his-call",
@@ -13320,9 +13243,10 @@
    "coverImage": "assets/images/covers-new/bold-waiting-for-his-call.jpg",
    "hook": "الساعة التي تسبق المكالمة أطول من المكالمة نفسها، وأصدق منها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-waiting-for-his-call.json"
+   "bodyUrl": "assets/data/articles-bold/bold-waiting-for-his-call.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-bare-feet-touching",
@@ -13337,9 +13261,10 @@
    "coverImage": "assets/images/covers-new/bold-bare-feet-touching.jpg",
    "hook": "أصغر نقطة تماس بين اثنين قد تحمل أكبر إحساس بالانتماء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-bare-feet-touching.json"
+   "bodyUrl": "assets/data/articles-bold/bold-bare-feet-touching.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-rare-old-voice-message",
@@ -13439,9 +13364,10 @@
    "coverImage": "assets/images/covers-new/bold-he-hands-you-his-unlocked-phone.jpg",
    "hook": "حركة بسيطة تقول إنه لا يخبئ شيئًا، وإنه لا يخشى أن ترى.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-he-hands-you-his-unlocked-phone.json"
+   "bodyUrl": "assets/data/articles-bold/bold-he-hands-you-his-unlocked-phone.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-footsteps-in-hallway-before-he-enters",
@@ -13456,9 +13382,10 @@
    "coverImage": "assets/images/covers-new/bold-footsteps-in-hallway-before-he-enters.jpg",
    "hook": "في البيت أصوات كثيرة، وقلبك يلتقط واحدة منها بين كل هذا الضجيج.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-footsteps-in-hallway-before-he-enters.json"
+   "bodyUrl": "assets/data/articles-bold/bold-footsteps-in-hallway-before-he-enters.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-you-put-on-kohl-while-he-watches-from-the-bed",
@@ -13473,9 +13400,10 @@
    "coverImage": "assets/images/covers-new/bold-you-put-on-kohl-while-he-watches-from-the-bed.jpg",
    "hook": "بعض الحب يُقال بالنظر ولا يُقال بغيره: عينان تتبعان إصبعًا يرسم خطًا رفيعًا، وصمت يعرف أنه لا يحتاج إلى تعليق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-you-put-on-kohl-while-he-watches-from-the-bed.json"
+   "bodyUrl": "assets/data/articles-bold/bold-you-put-on-kohl-while-he-watches-from-the-bed.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-sharing-one-blanket",
@@ -13490,9 +13418,10 @@
    "coverImage": "assets/images/covers-new/bold-sharing-one-blanket.jpg",
    "hook": "الجو بارد والبطانية واحدة. ثم يرفع أحدكما طرفها ويقول كلمة واحدة، فيصير القرب مسألة طقس.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-sharing-one-blanket.json"
+   "bodyUrl": "assets/data/articles-bold/bold-sharing-one-blanket.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-undone-top-button",
@@ -13507,9 +13436,10 @@
    "coverImage": "assets/images/covers-new/bold-undone-top-button.jpg",
    "hook": "تفصيلة صغيرة في الملابس قد تكون رسالة، وقد تكون راحة فقط. والفرق بينهما هو ما يستحق أن تعرفه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-undone-top-button.json"
+   "bodyUrl": "assets/data/articles-bold/bold-undone-top-button.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-shared-umbrella-close",
@@ -13524,9 +13454,10 @@
    "coverImage": "assets/images/covers-new/bold-shared-umbrella-close.jpg",
    "hook": "صُنعت المظلة لتحميك من المطر، فإذا بها تدفعك إلى كتف شخص آخر دون أن يعترض أحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-shared-umbrella-close.json"
+   "bodyUrl": "assets/data/articles-bold/bold-shared-umbrella-close.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-rare-first-snow-memory",
@@ -13626,9 +13557,10 @@
    "coverImage": "assets/images/covers-new/bold-laughing-in-bed-close.jpg",
    "hook": "حين يضحك اثنان متجاوران حتى تدمع العيون، يذوب بينهما شيء ثقيل دون أن ينتبها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-laughing-in-bed-close.json"
+   "bodyUrl": "assets/data/articles-bold/bold-laughing-in-bed-close.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-reading-in-his-lap",
@@ -13643,9 +13575,10 @@
    "coverImage": "assets/images/covers-new/bold-reading-in-his-lap.jpg",
    "hook": "لا شيء يحدث ظاهريًا في هذا المشهد، وهو مع ذلك من أصدق ما تعرفه الحميمية.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-reading-in-his-lap.json"
+   "bodyUrl": "assets/data/articles-bold/bold-reading-in-his-lap.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-morning-stretch-watched",
@@ -13660,9 +13593,10 @@
    "coverImage": "assets/images/covers-new/bold-morning-stretch-watched.jpg",
    "hook": "شعر غير مرتب، ووجه ثقيل، وحركة كسولة. ومع ذلك يراك أجمل ما يكون.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-morning-stretch-watched.json"
+   "bodyUrl": "assets/data/articles-bold/bold-morning-stretch-watched.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-late-night-drive-silence",
@@ -13677,9 +13611,10 @@
    "coverImage": "assets/images/covers-new/bold-late-night-drive-silence.jpg",
    "hook": "طريق خالٍ وشخصان لا يتكلمان، ومع ذلك يُقال كل شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-late-night-drive-silence.json"
+   "bodyUrl": "assets/data/articles-bold/bold-late-night-drive-silence.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-he-teaches-you-to-whistle-fingers-near-your-lips",
@@ -13694,9 +13629,10 @@
    "coverImage": "assets/images/covers-new/bold-he-teaches-you-to-whistle-fingers-near-your-lips.jpg",
    "hook": "ضحك، وهواء بلا نغمة، وعينان تبقيان على فمك أطول مما يحتاجه الدرس.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-he-teaches-you-to-whistle-fingers-near-your-lips.json"
+   "bodyUrl": "assets/data/articles-bold/bold-he-teaches-you-to-whistle-fingers-near-your-lips.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-rare-opening-the-window-of-your-childhood-room",
@@ -13813,9 +13749,10 @@
    "coverImage": "assets/images/covers-new/bold-sunday-late-bed.jpg",
    "hook": "ساعتان إضافيتان في السرير قد تصنعان من القرب ما لا تصنعه عطلة كاملة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-sunday-late-bed.json"
+   "bodyUrl": "assets/data/articles-bold/bold-sunday-late-bed.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-bath-together-talk",
@@ -13830,9 +13767,10 @@
    "coverImage": "assets/images/covers-new/bold-bath-together-talk.jpg",
    "hook": "الماء الدافئ يسهّل الكلام أكثر مما تتوقع، ويخرج منك ما لم تخطط لقوله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-bath-together-talk.json"
+   "bodyUrl": "assets/data/articles-bold/bold-bath-together-talk.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-first-key-to-his-place",
@@ -13847,9 +13785,10 @@
    "coverImage": "assets/images/covers-new/bold-first-key-to-his-place.jpg",
    "hook": "أثقل ما يوضع في الكف أخف ما فيها وزنًا: قطعة معدن صغيرة وجملة قيلت كأنها لا شيء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-first-key-to-his-place.json"
+   "bodyUrl": "assets/data/articles-bold/bold-first-key-to-his-place.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-photo-he-keeps",
@@ -13864,9 +13803,10 @@
    "coverImage": "assets/images/covers-new/bold-photo-he-keeps.jpg",
    "hook": "هل تعرف أي صورة لك يعود إليها شريكك كلما اشتاق، دون أن يقول لك؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-photo-he-keeps.json"
+   "bodyUrl": "assets/data/articles-bold/bold-photo-he-keeps.json",
+   "updatedAt": "2026-12-11T07:35:00+02:00"
   },
   {
    "id": "article-bold-space-left-in-bed-for-you",
@@ -13881,9 +13821,10 @@
    "coverImage": "assets/images/covers-new/bold-space-left-in-bed-for-you.jpg",
    "hook": "مساحة مرتبة بعناية، ونفَس يتباطأ عمدًا، وانتظار لا يعترف بنفسه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-space-left-in-bed-for-you.json"
+   "bodyUrl": "assets/data/articles-bold/bold-space-left-in-bed-for-you.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-his-scent-pillow",
@@ -13898,9 +13839,10 @@
    "coverImage": "assets/images/covers-new/bold-his-scent-pillow.jpg",
    "hook": "رائحة تبقى في القماش وتحكي عن غيابه أكثر مما تحكي عن حضوره.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-scent-pillow.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-scent-pillow.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-rare-bakery-morning-line",
@@ -14000,9 +13942,10 @@
    "coverImage": "assets/images/covers-new/bold-collarbone-glance.jpg",
    "hook": "عينان نزلتا إلى عنقك ثم عادتا، والهواء بينكما صار أثقل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-collarbone-glance.json"
+   "bodyUrl": "assets/data/articles-bold/bold-collarbone-glance.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-he-knows-your-breathing-when-you-sleep",
@@ -14017,9 +13960,10 @@
    "coverImage": "assets/images/covers-new/bold-he-knows-your-breathing-when-you-sleep.jpg",
    "hook": "كل ليلة يتعلم عنك شيئًا لم تخبره به، وبلا أي كلمة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-he-knows-your-breathing-when-you-sleep.json"
+   "bodyUrl": "assets/data/articles-bold/bold-he-knows-your-breathing-when-you-sleep.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-scarf-edge-fixed-at-the-door",
@@ -14034,9 +13978,10 @@
    "coverImage": "assets/images/covers-new/bold-scarf-edge-fixed-at-the-door.jpg",
    "hook": "ثانيتان فقط، وأصابع تلمس طرف الذقن مرة واحدة، ثم خطوة إلى الوراء كأن شيئًا لم يحدث.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-scarf-edge-fixed-at-the-door.json"
+   "bodyUrl": "assets/data/articles-bold/bold-scarf-edge-fixed-at-the-door.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-leaving-kiss-twice",
@@ -14051,9 +13996,10 @@
    "coverImage": "assets/images/covers-new/bold-leaving-kiss-twice.jpg",
    "hook": "الوداع الأول عادة. أما الثانية، فهي من يقول إن شخصًا لم يستطع أن يترك اللحظة تمرّ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-leaving-kiss-twice.json"
+   "bodyUrl": "assets/data/articles-bold/bold-leaving-kiss-twice.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-long-call-words-thin-out-breathing",
@@ -14068,9 +14014,10 @@
    "coverImage": "assets/images/covers-new/bold-long-call-words-thin-out-breathing.jpg",
    "hook": "بعد ساعة من الحديث تخفت الجمل، ويبقى خط مفتوح وأنفاس بعيدة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-long-call-words-thin-out-breathing.json"
+   "bodyUrl": "assets/data/articles-bold/bold-long-call-words-thin-out-breathing.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-night-voice-message",
@@ -14085,9 +14032,10 @@
    "coverImage": "assets/images/covers-new/bold-night-voice-message.jpg",
    "hook": "الهاتف يهتز في الظلام، وبعد دقيقة واحدة يصير الليل أخف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-night-voice-message.json"
+   "bodyUrl": "assets/data/articles-bold/bold-night-voice-message.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-rare-market-bargain-haggle",
@@ -14204,9 +14152,10 @@
    "coverImage": "assets/images/covers-new/bold-heat-wave-sleepless.jpg",
    "hook": "مروحة تدور بلا جدوى، وملاءة تُطوى عن الكتف ثم تعود، وبيت كامل ينتظر نسمة لا تأتي.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-heat-wave-sleepless.json"
+   "bodyUrl": "assets/data/articles-bold/bold-heat-wave-sleepless.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-fruit-fed-by-hand",
@@ -14221,9 +14170,10 @@
    "coverImage": "assets/images/covers-new/bold-fruit-fed-by-hand.jpg",
    "hook": "لفتة صغيرة جدًا، لكنها تقول إن أحدًا يعتني بك بلا مقابل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-fruit-fed-by-hand.json"
+   "bodyUrl": "assets/data/articles-bold/bold-fruit-fed-by-hand.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-back-scratch-request",
@@ -14238,9 +14188,10 @@
    "coverImage": "assets/images/covers-new/bold-back-scratch-request.jpg",
    "hook": "هل تسمح لنفسك أن تحتاج إلى أحد في أبسط الأمور؟ جملة واحدة تكشف ذلك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-back-scratch-request.json"
+   "bodyUrl": "assets/data/articles-bold/bold-back-scratch-request.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-his-open-hand-on-your-pillow-while-he-sleeps",
@@ -14255,9 +14206,10 @@
    "coverImage": "assets/images/covers-new/bold-his-open-hand-on-your-pillow-while-he-sleeps.jpg",
    "hook": "كفّ مفتوحة على وسادتك، لا تقبض على شيء ولا تطلب شيئًا. فقط تنتظر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-open-hand-on-your-pillow-while-he-sleeps.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-open-hand-on-your-pillow-while-he-sleeps.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-his-laugh-lines",
@@ -14272,9 +14224,10 @@
    "coverImage": "assets/images/covers-new/bold-his-laugh-lines.jpg",
    "hook": "ما الذي يجعل خطوطًا على وجه تبدو أجمل من وجه بلا خطوط؟ وهل يمكن أن تقرأ حياة إنسان من الطرف الخارجي لعينيه؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-laugh-lines.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-laugh-lines.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-pinky-holding-walk",
@@ -14289,9 +14242,10 @@
    "coverImage": "assets/images/covers-new/bold-pinky-holding-walk.jpg",
    "hook": "أصغر أشكال الإمساك باليد، وأكثرها خجلًا وأقربها إلى الصدق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-pinky-holding-walk.json"
+   "bodyUrl": "assets/data/articles-bold/bold-pinky-holding-walk.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-rare-dentist-chair-fear",
@@ -14408,9 +14362,10 @@
    "coverImage": "assets/images/covers-new/bold-alarm-cuddle-snooze.jpg",
    "hook": "أطفئ المنبه، وعد إلى الدفء، وسمّها خمس دقائق ما شئت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-alarm-cuddle-snooze.json"
+   "bodyUrl": "assets/data/articles-bold/bold-alarm-cuddle-snooze.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-his-hands-washing-dishes",
@@ -14425,9 +14380,10 @@
    "coverImage": "assets/images/covers-new/bold-his-hands-washing-dishes.jpg",
    "hook": "الحميمية تتخفى أحيانًا في أبسط الأعمال: كفان تغوصان في رغوة، وصحن يلمع تحت الماء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-his-hands-washing-dishes.json"
+   "bodyUrl": "assets/data/articles-bold/bold-his-hands-washing-dishes.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-wet-hair-after-shower",
@@ -14442,9 +14398,10 @@
    "coverImage": "assets/images/covers-new/bold-wet-hair-after-shower.jpg",
    "hook": "أجمل صورة قد يراها فيك من يحبك هي التي لم تُعدّها له. حين تخرج من الحمام بالمنشفة على رأسك، يصل إليه الشخص بلا طبقات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-wet-hair-after-shower.json"
+   "bodyUrl": "assets/data/articles-bold/bold-wet-hair-after-shower.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-makeup-touch-after-fight",
@@ -14459,9 +14416,10 @@
    "coverImage": "assets/images/covers-new/bold-makeup-touch-after-fight.jpg",
    "hook": "الجليد لا يذوب دفعة واحدة. يبدأ من نقطة صغيرة بين جلدين، قبل أن يقول أحد: آسف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-makeup-touch-after-fight.json"
+   "bodyUrl": "assets/data/articles-bold/bold-makeup-touch-after-fight.json",
+   "updatedAt": "2026-12-11T08:00:21+02:00"
   },
   {
    "id": "article-bold-sunburn-cream-back",
