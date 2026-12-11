@@ -30,7 +30,7 @@
 
   /* طابور طلبات: الصفحة بتفتح عشرات الطلبات ورا بعض، والسيرفر بيرد 429.
      بنعدّي اتنين في المرة، ولو جالنا 429 بنستنى شوية ونعيد المحاولة مرة واحدة بس. */
-  var q = [], running = 0, MAXREQ = 2;
+  var q = [], running = 0, MAXREQ = 4;
   function pump() {
     while (running < MAXREQ && q.length) {
       var job = q.shift(); running++;
@@ -41,7 +41,7 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function req(url, opts, tries) {
     return enqueue(function () { return (_fetch || window.fetch)(url, opts); }).then(function (r) {
-      if (r && r.status === 429 && (tries || 0) < 1) return wait(900).then(function () { return req(url, opts, 1); });
+      if (r && r.status === 429 && (tries || 0) < 2) return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1); });
       return r;
     });
   }
