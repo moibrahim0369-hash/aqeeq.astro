@@ -1,0 +1,108 @@
+/* AQEEQ homepage sign picker, scoped to native #dfx-pk. */
+#dfx-pk.aq-home-zodiac {
+  align-items: center;
+  padding: clamp(10px, 3vw, 28px);
+  background: rgba(36, 12, 24, .58) !important;
+  backdrop-filter: blur(5px) !important;
+}
+#dfx-pk.aq-home-zodiac .dfx-pk-in {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  max-width: none;
+  max-height: calc(100dvh - clamp(20px, 6vw, 56px));
+  overflow: auto;
+  inset: auto;
+  transform: none;
+  border-radius: clamp(18px, 4vw, 30px);
+  border: 1px solid #d5b784;
+  background: #fffaf1 !important;
+  box-shadow: 0 24px 80px #280c1b42;
+  padding: clamp(20px, 3vw, 36px) clamp(10px, 3vw, 32px);
+  scrollbar-color: #b69066 transparent;
+}
+#dfx-pk.aq-home-zodiac #aq-home-zodiac-title {
+  color: #571c30;
+  margin: 0 34px 3px;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+#dfx-pk.aq-home-zodiac #aq-home-zodiac-hint {
+  color: #654d45;
+  line-height: 1.65;
+  font-size: clamp(.8rem, 1.8vw, 1rem);
+  margin: 0 22px clamp(14px, 3vw, 24px) !important;
+}
+#dfx-pk.aq-home-zodiac .dfx-pk-g {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(5px, 1.25vw, 12px);
+}
+#dfx-pk.aq-home-zodiac .dfx-pk-g button[data-sg] {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 70px;
+  min-block-size: clamp(70px, 12vw, 110px);
+  border-radius: clamp(9px, 2vw, 16px);
+  padding: 5px 2px;
+  border: 1px solid #ddc9aa;
+  color: #681e36;
+  background: #fffcf6 !important;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#dfx-pk.aq-home-zodiac .dfx-pk-g button[data-sg] small {
+  color: #4a2130;
+  font-size: clamp(.69rem, 1.6vw, .98rem);
+  line-height: 1.35;
+}
+#dfx-pk.aq-home-zodiac .dfx-pk-g button[data-sg].on {
+  background: #651d36 !important;
+  color: #fff4dc;
+  border-color: #a76e48;
+  box-shadow: inset 0 0 0 1px #e6c084;
+}
+#dfx-pk.aq-home-zodiac .dfx-pk-g button[data-sg].on small { color: #fff7e7; }
+#dfx-pk.aq-home-zodiac .aq-home-zodiac-art {
+  display: none;
+  inline-size: clamp(38px, 7vw, 66px);
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+#dfx-pk.aq-home-zodiac .aq-home-zodiac-art.is-ready { display: block; }
+#dfx-pk.aq-home-zodiac .aq-home-zodiac-close {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid #dac5a7;
+  border-radius: 50%;
+  color: #571c30;
+  background: #fffaf1 !important;
+  box-shadow: none;
+  line-height: 1;
+  font: 1.65rem/1 system-ui,sans-serif;
+}
+#dfx-pk.aq-home-zodiac button:focus-visible {
+  outline: 2px solid #6f2440;
+  outline-offset: 2px;
+}
+@media (min-width: 680px) {
+  #dfx-pk.aq-home-zodiac .dfx-pk-g { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (hover: hover) {
+  #dfx-pk.aq-home-zodiac .dfx-pk-g button[data-sg]:not(.on):hover { background: #f9edd8 !important; border-color: #a4734c; }
+}
+
+/* The bundled legacy picker uses !important on translucent surfaces. */
+#dfx-pk.aq-home-zodiac .dfx-pk-in,
+#dfx-pk.aq-home-zodiac button { backdrop-filter: none !important; }
+#dfx-pk.aq-home-zodiac .dfx-pk-in::before { content: none; }
