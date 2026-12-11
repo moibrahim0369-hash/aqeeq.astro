@@ -1,5 +1,4 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import {isReviewAdmin} from '../_shared/review-admin.ts';
 import {previewFor,reportFor,validateInput} from '../_shared/year2027-report.js';
 const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info','Access-Control-Allow-Methods':'POST,OPTIONS','Content-Type':'application/json','Cache-Control':'private, no-store'};
 const response=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
@@ -25,7 +24,7 @@ Deno.serve(async req=>{
    return response({...base,hooks,recap,country:geo});}
   if(input.unknown)return response({error:'birth_time_required'},400);
   const OPEN=(await admin.from('astro_public_flags').select('open').eq('id','open_all').maybeSingle()).data?.open===true;
-  if(body.review===true){if(!await isReviewAdmin(req,admin,url,key))return response({error:'sign_in_required'},401);const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
+  if(body.review===true&&OPEN){const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   if(!token||token.split('.').length!==3)return response({error:'sign_in_required'},401);
   const sb=createClient(url,key,{global:{headers:{Authorization:'Bearer '+token}},auth:{persistSession:false,autoRefreshToken:false}});

@@ -1,5 +1,4 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import {isReviewAdmin} from '../_shared/review-admin.ts';
 import {previewFor,reportFor,validateInput} from '../_shared/year2027-report.js';
 const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info','Access-Control-Allow-Methods':'POST,OPTIONS','Content-Type':'application/json','Cache-Control':'private, no-store'};
 const response=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
@@ -27,7 +26,7 @@ Deno.serve(async req=>{
   if(input.unknown)return response({error:'birth_time_required'},400);
   /* وضع المراجعة: body.review=true يرجّع التقرير الكامل لأي زائر بدون شراء ولا تسجيل دخول.
      القفل الأصلي زي ما هو تحت، بيتخطّى من السطر ده بس. */
-  if(body.review===true){if(!await isReviewAdmin(req,admin,url,anon))return response({error:'sign_in_required'},401);const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
+  if(body.review===true&&OPEN){const lib=await library(admin,true);return response({report:{...reportFor(input,lib.content,lib.ephemeris),ownerPreview:false},reportId:null,review:true});}
   /* Full report: signed-in user with a verified, approved and paid order for this exact birth input (or the owner). */
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   if(!token||token.split('.').length!==3)return response({error:'sign_in_required'},401);

@@ -1,5 +1,4 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import {isReviewAdmin} from '../_shared/review-admin.ts';
 /* Karmic tail report: the full text lives only in the private table karmic_content (service role).
    A client gets it only when it is signed in AND karmic_access(date) says this user has an approved, paid order for that
    birth date (or the account passes is_app_admin). Anything else answers 401 or 403. */
@@ -39,7 +38,7 @@ Deno.serve(async req=>{
   const rate=await admin.rpc('year2027_rate_limit',{p_key:digest,p_limit:60});if(rate.error||rate.data!==true)return response({error:'too_many_requests'},429);
   /* وضع المراجعة: body.review=true يفتح الذيل الكارمي لأي زائر. القفل الأصلي زي ما هو تحته. */
   const OPEN=(await admin.from('astro_public_flags').select('open').eq('id','open_all').maybeSingle()).data?.open===true;
-  const review=body?.review===true&&await isReviewAdmin(req,admin,url,anon);
+  const review=body?.review===true&&OPEN;
   const authz=req.headers.get('Authorization')||'',token=authz.replace(/^Bearer\s+/i,'').trim();
   if(!review&&(!token||token.split('.').length!==3))return response({error:'sign_in_required'},401);
   let ownerPreview=false;

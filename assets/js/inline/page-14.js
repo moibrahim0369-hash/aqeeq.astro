@@ -1,1 +1,1 @@
-window.AQ_REVIEW_OPEN=false;document.documentElement.classList.add("aq-review-open");
+window.AQ_REVIEW_OPEN=true;document.documentElement.classList.add("aq-review-open");
