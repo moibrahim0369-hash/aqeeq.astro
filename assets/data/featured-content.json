@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T13:37:03+02:00",
+ "updatedAt": "2026-12-11T13:43:17+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31461,7 +31461,7 @@
    "coverImage": "assets/images/articles/2026-12-11/dark-red-cave.jpg",
    "hook": "لا شيء في يده يربط ما يقوده.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-chariot-direction.json"
   },
@@ -32047,7 +32047,7 @@
    "coverImage": "assets/images/articles/2026-12-11/sepia-village-light.jpg",
    "hook": "بعض الناس يحبون، وبعضهم يغرق، والفرق ليس في القدر بل في الوعاء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-court-cups.json"
   },
@@ -32501,7 +32501,7 @@
    "coverImage": "assets/images/daily/blurkiss-hd.jpg",
    "hook": "الميزان يجعل الكلمة وزنًا، والقمر يجعلها تبقى.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-moon-libra-three-swords.json"
   },
@@ -32522,7 +32522,7 @@
    "coverImage": "assets/images/daily/blurkiss2-hd.jpg",
    "hook": "الوضوح الكامل قد يكون أكثر وحدة من الغموض.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-sun-hermit.json"
   },
@@ -32543,7 +32543,7 @@
    "coverImage": "assets/images/daily/blurpeople-hd.jpg",
    "hook": "بين النهاية والبداية، لا يوجد وقت للكلام.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-death-star.json"
   },
@@ -32564,7 +32564,7 @@
    "coverImage": "assets/images/daily/blurredlips-hd.jpg",
    "hook": "الاثنان يجلسان على عرشين، والفرق أنهما لا يتنافسان.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-emperor-empress.json"
   },
@@ -32585,7 +32585,7 @@
    "coverImage": "assets/images/daily/bonfire-hd.jpg",
    "hook": "السلسلة في الصورة واسعة، والقرار في الورقة الأخرى.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-devil-lovers.json"
   },
@@ -32606,7 +32606,7 @@
    "coverImage": "assets/images/daily/bonfire2-hd.jpg",
    "hook": "ليس كل انهيار خسارة، بعضه تسليم مفتاح.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-tower-world.json"
   },
@@ -32627,7 +32627,7 @@
    "coverImage": "assets/images/daily/bubblefigures-hd.jpg",
    "hook": "الأول يتكلم، والثانية تصمت، والاثنان يعملان.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-magician-priestess.json"
   },
@@ -32648,7 +32648,7 @@
    "coverImage": "assets/images/daily/burgundymist-hd.jpg",
    "hook": "من يقود بسرعة يحتاج أن يعرف كم يشرب من الماء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-chariot-temperance.json"
   },
@@ -32669,7 +32669,7 @@
    "coverImage": "assets/images/daily/burnrose-hd.jpg",
    "hook": "من يضع يده على فم أسد لا يحتاج أن يرى الأسد.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-strength-moon.json"
   },
@@ -32690,7 +32690,7 @@
    "coverImage": "assets/images/daily/butterfly-hd.jpg",
    "hook": "الانسحاب لا يوقف العالم، يوقفك أنت فقط.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-hermit-wheel.json"
   },
@@ -32711,7 +32711,7 @@
    "coverImage": "assets/images/daily/candle2-hd.jpg",
    "hook": "العين معصوبة، والكؤوس في السحاب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-seven-cups-eight-swords.json"
   },
@@ -32732,7 +32732,7 @@
    "coverImage": "assets/images/daily/candlepurple-hd.jpg",
    "hook": "الحمل الثقيل لا يصير أخف حين تخفيه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-five-pentacles-ten-wands.json"
   },
@@ -32753,7 +32753,7 @@
    "coverImage": "assets/images/daily/candlestar-hd.jpg",
    "hook": "الضوء في الصورة لا يعيد بناء البرج، يعطي طريقًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-star-tower.json"
   },
@@ -32774,7 +32774,7 @@
    "coverImage": "assets/images/daily/catlight-hd.jpg",
    "hook": "القلب يريد، والميزان يزن.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-lovers-justice.json"
   },
@@ -32795,7 +32795,7 @@
    "coverImage": "assets/images/daily/catwin-hd.jpg",
    "hook": "النداء يصل حتى إلى من لا يستطيع الحركة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-combo-judgement-hanged.json"
   },
@@ -32960,7 +32960,7 @@
    "coverImage": "assets/images/daily/dovewoman-hd.jpg",
    "hook": "الانفعال الكبير علامة على مكان قديم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-complex.json"
   },
@@ -33466,7 +33466,7 @@
    "coverImage": "assets/images/daily/lampillus-hd.jpg",
    "hook": "كل شيء تمسكه بقوة يفلت منك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-control-fear.json"
   },
@@ -33846,7 +33846,7 @@
    "coverImage": "assets/images/daily/phones-hd.jpg",
    "hook": "من يعمل معك يعرف عنك ما لا تعرفه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-collaboration.json"
   },
@@ -34786,7 +34786,7 @@
    "coverImage": "assets/images/daily/roselight2-hd.jpg",
    "hook": "من يبدأ متأخرًا يبدأ بخبرة لا يعرفها من بدأ مبكرًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-career-change-35.json"
   },
@@ -35165,7 +35165,7 @@
    "coverImage": "assets/images/daily/windowglow-hd.jpg",
    "hook": "من يقارن نفسه بغيره يقارن شيئًا يعرفه بشيء يراه فقط.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-comparison.json"
   },
@@ -35345,7 +35345,7 @@
    "coverImage": "assets/images/home/hero-statue.jpg",
    "hook": "من يحمل مريضًا يحمل شيئًا آخر معه: شعوره بالذنب لأنه يريد أن يستريح.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-caring-sick.json"
   },
@@ -35385,7 +35385,7 @@
    "coverImage": "assets/images/home/planets/planet-mars.png",
    "hook": "من يعيش في ألم لا يحتاج تعاطفًا، يحتاج أن يُصدَّق.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-chronic-pain.json"
   },
@@ -35505,7 +35505,7 @@
    "coverImage": "assets/images/home/planets/planet-sun.png",
    "hook": "من يغيّر ملابسه يغيّر شيئًا في طريقة جلوسه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-clothes-identity.json"
   },
@@ -35645,7 +35645,7 @@
    "coverImage": "assets/images/transits/sheet-chart.jpg",
    "hook": "من ينتبه إليك فعلًا يصير جذابًا بلا أن يفعل شيئًا آخر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-charisma.json"
   },
@@ -35665,7 +35665,7 @@
    "coverImage": "assets/images/transits/sheet-invest.jpg",
    "hook": "من يجيد الكلام قد لا يجيد البقاء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-charm-sincerity.json"
   },
@@ -35725,7 +35725,7 @@
    "coverImage": "assets/images/vedic/12.jpg",
    "hook": "من يعترف يخسر صورته، ويكسب شيئًا آخر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-confession.json"
   },
@@ -36005,7 +36005,7 @@
    "coverImage": "assets/images/vedic/adv.jpg",
    "hook": "من يعرف مدينته يعرف من أين جاء نصف طباعه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-city-made-you.json"
   },
@@ -36045,7 +36045,7 @@
    "coverImage": "assets/images/vedic/money.jpg",
    "hook": "من يعود إلى بيت طفولته يجد أن الغرفة صغيرة، والذاكرة كبيرة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-childhood-house.json"
   },
@@ -36925,7 +36925,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-doorstep-sweeping-evening-ritual.jpg",
    "hook": "من ينتظر إغلاقًا من غيره يبقى مفتوحًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-closure.json"
   },
@@ -36945,7 +36945,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-dusk-adhan-rooftop-pause.jpg",
    "hook": "من يؤجل حديثًا لسنوات يدفع ثمنه كل يوم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-conversation-never-had.json"
   },
@@ -37125,7 +37125,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-first-salary-gift-to-mother.jpg",
    "hook": "من ينافس نفسه يتقدم، ومن ينافس غيره يتعب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-competition.json"
   },
@@ -37264,7 +37264,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-fountain-coin-wish-quiet.jpg",
    "hook": "من يخاف ورقة يخاف ما تقوله عن شيء في داخله.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-card-you-fear.json"
   },
