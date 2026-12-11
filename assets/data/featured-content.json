@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T12:30:09+02:00",
+ "updatedAt": "2026-12-11T12:31:05+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -41331,7 +41331,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن ينمو يحتاج أن يعرف أن الجذور لا تُرى.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-rohini.json"
   },
@@ -41466,6 +41466,248 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-magha.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-purva-phalguni",
+   "slug": "vedic-nakshatra-purva-phalguni",
+   "title": "نكشاترا بورفا فالغوني: متعة تحتاج معنى",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا بورفا فالغوني في الأسد تحكمها الزهرة وديفاتاها بهاغا، وتعطي حسًّا جماليًا وحبًا للمتعة، وتطلب من صاحبها أن يعرف أن الفرح الذي لا معنى له ينتهي بسرعة.",
+   "keywords": [
+    "بورفا فالغوني",
+    "النكشاترا",
+    "الزهرة",
+    "الفلك الفيدي",
+    "المتعة",
+    "الجمال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا بورفا فالغوني: متعة تحتاج معنى",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يبحث عن الفرح يحتاج أن يعرف ما يفرحه فعلًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-purva-phalguni.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-uttara-phalguni",
+   "slug": "vedic-nakshatra-uttara-phalguni",
+   "title": "نكشاترا أوتارا فالغوني: عهد يحتاج طرفين",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا أوتارا فالغوني بين الأسد والعذراء يحكمها الشمس وديفاتاها أريامان، وتعطي وفاءً وكرمًا وقدرة على الشراكة، وتطلب من صاحبها أن يعرف أن العهد يحتاج من يقابله.",
+   "keywords": [
+    "أوتارا فالغوني",
+    "النكشاترا",
+    "الشمس",
+    "الفلك الفيدي",
+    "الوفاء",
+    "الشراكة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا أوتارا فالغوني: عهد يحتاج طرفين",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يفي بوعده يحتاج أن يعرف أن الوفاء لا يكون وحده.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-uttara-phalguni.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-hasta",
+   "slug": "vedic-nakshatra-hasta",
+   "title": "نكشاترا هاستا: من تصنع بيدها",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا هاستا في العذراء يحكمها القمر وديفاتاها سافيتار، وتعطي مهارة وحذقًا وقدرة على الإنجاز باليد، وتطلب من صاحبها أن يعرف أن المهارة ليست غاية.",
+   "keywords": [
+    "هاستا",
+    "النكشاترا",
+    "القمر",
+    "الفلك الفيدي",
+    "المهارة",
+    "الصنعة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا هاستا: من تصنع بيدها",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعرف كيف يصنع يحتاج أن يعرف ماذا يصنع.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-hasta.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-chitra",
+   "slug": "vedic-nakshatra-chitra",
+   "title": "نكشاترا شيترا: من يصنع ما يُرى",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا شيترا بين العذراء والميزان يحكمها المريخ وديفاتاها تفاشتار، وتعطي حسًّا فنيًا وحضورًا وقدرة على التصميم، وتطلب من صاحبها أن يعرف أن الشكل يحتاج جوهرًا.",
+   "keywords": [
+    "شيترا",
+    "النكشاترا",
+    "المريخ",
+    "الفلك الفيدي",
+    "الفن",
+    "التصميم"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا شيترا: من يصنع ما يُرى",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يصنع الجمال يحتاج أن يعرف لمن يصنعه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-chitra.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-swati",
+   "slug": "vedic-nakshatra-swati",
+   "title": "نكشاترا سواتي: غصن في الريح",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا سواتي في الميزان يحكمها راهو وديفاتاها فايو، وتعطي مرونة واستقلالًا وقدرة على الحركة، وتطلب من صاحبها أن يعرف أن المرونة التي لا موقف لها تصير ذوبانًا.",
+   "keywords": [
+    "سواتي",
+    "النكشاترا",
+    "راهو",
+    "الفلك الفيدي",
+    "المرونة",
+    "الاستقلال"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا سواتي: غصن في الريح",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يلين في العاصفة يحتاج أن يعرف متى يقف.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-swati.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-vishakha",
+   "slug": "vedic-nakshatra-vishakha",
+   "title": "نكشاترا فيشاكا: هدف يحتاج صبرًا",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا فيشاكا بين الميزان والعقرب يحكمها المشتري وديفاتاها إندرا وأغني، وتعطي طموحًا وتصميمًا وقدرة على الوصول، وتطلب من صاحبها أن يعرف أن الهدف الذي يُبنى بالنار يحتاج صبرًا.",
+   "keywords": [
+    "فيشاكا",
+    "النكشاترا",
+    "المشتري",
+    "الفلك الفيدي",
+    "الطموح",
+    "الوصول"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا فيشاكا: هدف يحتاج صبرًا",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن يصل يحتاج أن يعرف أن الطريق أطول من الحماس.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-vishakha.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-anuradha",
+   "slug": "vedic-nakshatra-anuradha",
+   "title": "نكشاترا أنورادها: صداقة تحتاج وفاءً",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا أنورادها في العقرب يحكمها زحل وديفاتاها ميترا، وتعطي وفاءً وقدرة على البقاء مع الناس، وتطلب من صاحبها أن يعرف أن الوفاء لا يكون في جهة واحدة.",
+   "keywords": [
+    "أنورادها",
+    "النكشاترا",
+    "زحل",
+    "الفلك الفيدي",
+    "الصداقة",
+    "الوفاء"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا أنورادها: صداقة تحتاج وفاءً",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحب أن يكون مع الناس يحتاج أن يعرف من يستحق قربه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-anuradha.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-jyeshtha",
+   "slug": "vedic-nakshatra-jyeshtha",
+   "title": "نكشاترا جيشتا: الأكبر يحمل أكثر",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا جيشتا في العقرب يحكمها عطارد وديفاتاها إندرا، وتعطي مكانة ومسؤولية وقدرة على القيادة، وتطلب من صاحبها أن يعرف أن الأكبر يُسأل أكثر مما يُعطى.",
+   "keywords": [
+    "جيشتا",
+    "النكشاترا",
+    "عطارد",
+    "الفلك الفيدي",
+    "المكانة",
+    "المسؤولية"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا جيشتا: الأكبر يحمل أكثر",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يُعطى مكانة يحتاج أن يعرف أن المكانة ثقل.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-jyeshtha.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-mula",
+   "slug": "vedic-nakshatra-mula",
+   "title": "نكشاترا مولا: من يبحث عن الجذر",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا مولا في القوس يحكمها كيتو وديفاتاها نيريتي، وتعطي بحثًا عن الأصل وقدرة على الاقتلاع، وتطلب من صاحبها أن يعرف أن الهدم الذي لا يزرع يترك أرضًا فارغة.",
+   "keywords": [
+    "مولا",
+    "النكشاترا",
+    "كيتو",
+    "الفلك الفيدي",
+    "الجذور",
+    "الاقتلاع"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا مولا: من يبحث عن الجذر",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يقتلع ليعرف يحتاج أن يعرف ماذا يزرع بعده.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-mula.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-purva-ashadha",
+   "slug": "vedic-nakshatra-purva-ashadha",
+   "title": "نكشاترا بورفا أشادها: كلمة لا تُرد",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا بورفا أشادها في القوس تحكمها الزهرة وديفاتاها أباس، وتعطي قدرة على الإقناع وحبًا للانتصار، وتطلب من صاحبها أن يعرف أن الكلمة التي تقنع تُسأل عنها.",
+   "keywords": [
+    "بورفا أشادها",
+    "النكشاترا",
+    "الزهرة",
+    "الفلك الفيدي",
+    "الإقناع",
+    "المياه"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا بورفا أشادها: كلمة لا تُرد",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يقنع الناس يحتاج أن يعرف ماذا يقنعهم به.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-purva-ashadha.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-uttara-ashadha",
+   "slug": "vedic-nakshatra-uttara-ashadha",
+   "title": "نكشاترا أوتارا أشادها: نصر يبقى",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا أوتارا أشادها بين القوس والجدي يحكمها الشمس وديفاتاها الفيديون، وتعطي ثباتًا وقيادة ونصرًا دائمًا، وتطلب من صاحبها أن يعرف أن النصر يحتاج أخلاقًا.",
+   "keywords": [
+    "أوتارا أشادها",
+    "النكشاترا",
+    "الشمس",
+    "الفلك الفيدي",
+    "النصر",
+    "الثبات"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا أوتارا أشادها: نصر يبقى",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من ينتصر يحتاج أن يعرف أن النصر الذي لا يبقى ليس نصرًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-uttara-ashadha.json"
   }
  ]
 }
