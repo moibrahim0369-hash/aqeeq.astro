@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T05:40:00+02:00",
+ "updatedAt": "2026-12-11T05:36:56+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -3160,9 +3160,10 @@
    "coverImage": "assets/images/articles/release-20261124/crush-person-or-idea.jpg",
    "hook": "المقهى نفسه كل ثلاثاء، والطاولة التي ترى منها الباب. وحين يدخل يتحسن اليوم كله، ولا يحتاج هو حتى أن يلاحظك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 5,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/crush-person-or-idea.json"
+   "bodyUrl": "assets/data/articles-20261124/crush-person-or-idea.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-dream-job-hate",
@@ -3203,9 +3204,10 @@
    "coverImage": "assets/images/articles/release-20261124/why-ex-comes-back.jpg",
    "hook": "بدأت تنام جيدًا، وصار اسمه يمر في يومك دون أن يوقف شيئًا، وفي هذه اللحظة بالذات تصل رسالته. الصدفة تبدو مدروسة أكثر من اللازم.",
    "publishedAt": "2026-11-24",
-   "readingTime": 6,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/why-ex-comes-back.json"
+   "bodyUrl": "assets/data/articles-20261124/why-ex-comes-back.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-healing-not-linear",
@@ -3223,9 +3225,10 @@
    "coverImage": "assets/images/articles/release-20261124/healing-not-linear.jpg",
    "hook": "كنت بخير ثلاثة أسابيع كاملة، وأنت تظن أنك تجاوزته، ثم سمعت أغنية واحدة فانهار كل شيء في دقيقة. وجاءك الصوت الداخلي: عدت إلى الصفر.",
    "publishedAt": "2026-11-24",
-   "readingTime": 6,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/healing-not-linear.json"
+   "bodyUrl": "assets/data/articles-20261124/healing-not-linear.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-intuition-vs-fear",
@@ -3306,9 +3309,10 @@
    "coverImage": "assets/images/articles/release-20261124/same-type-attraction.jpg",
    "hook": "قسّمت حياتك إلى مراحل، وفي كل مرحلة شخص مختلف تمامًا في الشكل والاسم والمدينة، ومتطابق تمامًا في النهاية. أهي صدفة؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 6,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/same-type-attraction.json"
+   "bodyUrl": "assets/data/articles-20261124/same-type-attraction.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-single-finding-yourself",
@@ -3326,9 +3330,10 @@
    "coverImage": "assets/images/articles/release-20261124/single-finding-yourself.jpg",
    "hook": "في كل تجمع عائلي يصل السؤال نفسه: لسه؟ كأن العزوبية حالة تنتظر الشفاء. وبين السؤال والسؤال تقف أنت وحياتك الفعلية، التي لا تشبه وصفة أحد.",
    "publishedAt": "2026-11-24",
-   "readingTime": 5,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/single-finding-yourself.json"
+   "bodyUrl": "assets/data/articles-20261124/single-finding-yourself.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-stability-fear",
@@ -3369,7 +3374,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/love-boundaries-saying-no.json"
+   "bodyUrl": "assets/data/articles-20261124/love-boundaries-saying-no.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-jealousy-signal",
@@ -3390,7 +3396,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/jealousy-signal.json"
+   "bodyUrl": "assets/data/articles-20261124/jealousy-signal.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-partner-like-parents",
@@ -3410,7 +3417,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/partner-like-parents.json"
+   "bodyUrl": "assets/data/articles-20261124/partner-like-parents.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-procrastination-last-moment",
@@ -3594,7 +3602,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/marriage-not-ending.json"
+   "bodyUrl": "assets/data/articles-20261124/marriage-not-ending.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-success-strangers-family",
@@ -4436,7 +4445,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/synastry-as-lens.json"
+   "bodyUrl": "assets/data/articles-20261124/synastry-as-lens.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-lunar-return-monthly",
@@ -4688,7 +4698,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/age-gap-relationships.json"
+   "bodyUrl": "assets/data/articles-20261124/age-gap-relationships.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-inner-child",
@@ -5454,7 +5465,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/fear-of-closeness.json"
+   "bodyUrl": "assets/data/articles-20261124/fear-of-closeness.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-ex-on-your-mind",
@@ -5473,7 +5485,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/ex-on-your-mind.json"
+   "bodyUrl": "assets/data/articles-20261124/ex-on-your-mind.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-tarot-arcana-map",
@@ -6138,9 +6151,10 @@
    "coverImage": "assets/images/articles/release-20261124/chart-ruler-not-your-master.jpg",
    "coverAlt": "دائرتان ذهبيتان، إحداهما بعلامة ثابتة والأخرى بترتيب نقاط مختلف، رسم تحريري مجرد",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/chart-ruler-not-your-master.json"
+   "bodyUrl": "assets/data/articles-20261124/chart-ruler-not-your-master.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-polarity-without-gender-box",
@@ -6153,9 +6167,10 @@
    "coverImage": "assets/images/articles/release-20261124/polarity-without-gender-box.jpg",
    "coverAlt": "قوسان ذهبيان مفتوحان يتبادلان موضعي الامتلاء والفراغ، رسم تحريري غير تشخيصي",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/polarity-without-gender-box.json"
+   "bodyUrl": "assets/data/articles-20261124/polarity-without-gender-box.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-stellium-cluster-not-destiny",
@@ -6168,9 +6183,10 @@
    "coverImage": "assets/images/articles/release-20261124/stellium-cluster-not-destiny.jpg",
    "coverAlt": "نقاط مضيئة مجتمعة في جزء من دائرة مع نقاط منفصلة، رسم تحريري وليس خريطة ميلاد",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/stellium-cluster-not-destiny.json"
+   "bodyUrl": "assets/data/articles-20261124/stellium-cluster-not-destiny.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-reversed-tarot-not-a-threat",
@@ -6393,9 +6409,10 @@
    "coverImage": "assets/images/articles/release-20261124/aspect-figures-check-geometry.jpg",
    "coverAlt": "ثلاث دوائر توضح مثلثًا متساوي الأضلاع وتربيعين وشكل يود، رسم تعليمي أصلي لا خريطة شخصية",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/aspect-figures-check-geometry.json"
+   "bodyUrl": "assets/data/articles-20261124/aspect-figures-check-geometry.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-dignities-not-human-worth",
@@ -6408,9 +6425,10 @@
    "coverImage": "assets/images/articles/release-20261124/dignities-not-human-worth.jpg",
    "coverAlt": "دائرة مقسمة تقابلها بطاقة مصطلحات مجردة بلا درجات أو ترتيب للبشر، رسم أصلي",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/dignities-not-human-worth.json"
+   "bodyUrl": "assets/data/articles-20261124/dignities-not-human-worth.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-tropical-sidereal-same-sky",
@@ -6423,9 +6441,10 @@
    "coverImage": "assets/images/articles/release-20261124/tropical-sidereal-same-sky.jpg",
    "coverAlt": "تدريجان دائريان متساويان مع نقطتي بدء مختلفتين، رسم توضيحي أصلي لا خريطة محسوبة",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/tropical-sidereal-same-sky.json"
+   "bodyUrl": "assets/data/articles-20261124/tropical-sidereal-same-sky.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-pholus-chain-not-fate",
@@ -7004,9 +7023,10 @@
    "coverImage": "assets/images/articles/release-20261124/zodiac-dates-and-cusps.jpg",
    "hook": "تقول إنك وُلدت في 21 مارس، فيقولون لك حمل وآخرون حوت. من على حق؟ المشكلة أن الشمس لا تنتبه إلى التقويم.",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/zodiac-dates-and-cusps.json"
+   "bodyUrl": "assets/data/articles-20261124/zodiac-dates-and-cusps.json",
+   "updatedAt": "2026-12-11T05:36:36+02:00"
   },
   {
    "id": "article-venus-sign-compatibility",
