@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T08:47:36+02:00",
+ "updatedAt": "2026-12-11T09:20:33+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -12495,9 +12495,10 @@
    "coverImage": "assets/images/daily/sunhaze.jpg",
    "hook": "تتسلل من تحت الباب وتوقظ ذاكرة لا علاقة لها بالقهوة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-friday-coffee-smell-from-the-neighbors-flat.json"
+   "bodyUrl": "assets/data/articles-new/rare-friday-coffee-smell-from-the-neighbors-flat.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-rain-sound",
@@ -12512,9 +12513,10 @@
    "coverImage": "assets/images/daily/ref-felt.jpg",
    "hook": "المطر لا يمنحك الهدوء، يمنحك إذنًا بأن تتوقف.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-rain-sound.json"
+   "bodyUrl": "assets/data/articles-new/rare-rain-sound.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-counting-change",
@@ -12529,9 +12531,10 @@
    "coverImage": "assets/images/daily/ref-greenwave.jpg",
    "hook": "عدّ الباقي أمام البائع ليس شكًّا فيه، بل طريقة قديمة للشعور بالأمان.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-counting-change.json"
+   "bodyUrl": "assets/data/articles-new/rare-counting-change.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-bold-partner-past-jealousy",
@@ -12618,9 +12621,10 @@
    "coverImage": "assets/images/daily/ref-marble.jpg",
    "hook": "الأوراق الصغيرة التي لا تخرجها هي أرشيفك السري.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wallet-contents.json"
+   "bodyUrl": "assets/data/articles-new/rare-wallet-contents.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-childhood-street",
@@ -12635,9 +12639,10 @@
    "coverImage": "assets/images/daily/walk.jpg",
    "hook": "الشارع الذي كان واسعًا صار ضيقًا، وأنت الذي تغيّرت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-childhood-street.json"
+   "bodyUrl": "assets/data/articles-new/rare-childhood-street.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-spelling-name",
@@ -12652,9 +12657,10 @@
    "coverImage": "assets/images/daily/ref-moss.jpg",
    "hook": "التعب من تصحيح الآخرين يقول شيئًا عن علاقتك باسمك وبمن أنت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-spelling-name.json"
+   "bodyUrl": "assets/data/articles-new/rare-spelling-name.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-people-stop-sunset",
@@ -12669,9 +12675,10 @@
    "coverImage": "assets/images/daily/ref-motionskin.jpg",
    "hook": "دقيقة واحدة في اليوم يتفق فيها الغرباء على أن ينظروا إلى الشيء نفسه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-people-stop-sunset.json"
+   "bodyUrl": "assets/data/articles-new/rare-people-stop-sunset.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-bold-hidden-crush-gaze",
@@ -12758,9 +12765,10 @@
    "coverImage": "assets/images/daily/ref-prayhands.jpg",
    "hook": "بخار ذهب وبقي لون داكن وطبقة رقيقة على الوجه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-tea-forgotten-and-cold-on-the-roof.json"
+   "bodyUrl": "assets/data/articles-new/rare-tea-forgotten-and-cold-on-the-roof.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-new-shoes",
@@ -12775,9 +12783,10 @@
    "coverImage": "assets/images/daily/winglow.jpg",
    "hook": "كل بداية تحتاج جلدًا يلين ولا أحد يحدثك عن هذا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-new-shoes.json"
+   "bodyUrl": "assets/data/articles-new/rare-new-shoes.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-mother-waves-at-the-bus-station-until-you-vanish",
@@ -12809,9 +12818,10 @@
    "coverImage": "assets/images/daily/witch.jpg",
    "hook": "ما لا تنظفه يخبرك بما لا تريد أن تفتحه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-dust-shelf.json"
+   "bodyUrl": "assets/data/articles-new/rare-dust-shelf.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-bold-name-whispered",
@@ -12915,9 +12925,10 @@
    "coverImage": "assets/images/daily/rose.jpg",
    "hook": "مسحة واحدة ترد لك عينًا، ثم جبينًا، ثم وجهًا كاملًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wiping-the-steamed-mirror-with-your-palm.json"
+   "bodyUrl": "assets/data/articles-new/rare-wiping-the-steamed-mirror-with-your-palm.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-highway-rest-stop-at-night",
@@ -12932,9 +12943,10 @@
    "coverImage": "assets/images/daily/roseblur.jpg",
    "hook": "قهوة في كوب ورقي وسيارات تنام تحت الظلام الطويل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-highway-rest-stop-at-night.json"
+   "bodyUrl": "assets/data/articles-new/rare-highway-rest-stop-at-night.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-clock-ahead",
@@ -12949,9 +12961,10 @@
    "coverImage": "assets/images/daily/roseflame.jpg",
    "hook": "خدعة صغيرة تخدع بها نفسك وأنت تعرف أنك تفعل ذلك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-clock-ahead.json"
+   "bodyUrl": "assets/data/articles-new/rare-clock-ahead.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-bold-hand-on-back-walking",
@@ -13092,9 +13105,10 @@
    "coverImage": "assets/images/covers-new/rare-candle-flame.jpg",
    "hook": "النار الصغيرة تعطي العين شيئًا تتبعه، وتعطي الرأس إذنًا بأن يهدأ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-candle-flame.json"
+   "bodyUrl": "assets/data/articles-new/rare-candle-flame.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-coin-in-old-coat",
@@ -13109,9 +13123,10 @@
    "coverImage": "assets/images/covers-new/rare-coin-in-old-coat.jpg",
    "hook": "شيء صغير منسي في قماش يعيدك إلى شتاء مضى.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-coin-in-old-coat.json"
+   "bodyUrl": "assets/data/articles-new/rare-coin-in-old-coat.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-stranger-kindness",
@@ -13143,9 +13158,10 @@
    "coverImage": "assets/images/covers-new/rare-library-silence.jpg",
    "hook": "صمت مشترك بين غرباء يعطي كل واحد مساحة ليكون وحده.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-library-silence.json"
+   "bodyUrl": "assets/data/articles-new/rare-library-silence.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-tea-glass-ring",
@@ -13160,9 +13176,10 @@
    "coverImage": "assets/images/covers-new/rare-tea-glass-ring.jpg",
    "hook": "أثر صغير ينسيك فيه أحد لحظة جلسة طويلة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-tea-glass-ring.json"
+   "bodyUrl": "assets/data/articles-new/rare-tea-glass-ring.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-new-notebook-first-page",
@@ -13177,9 +13194,10 @@
    "coverImage": "assets/images/covers-new/rare-new-notebook-first-page.jpg",
    "hook": "أصعب صفحة في الدفتر هي التي لم تُكتب بعد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-new-notebook-first-page.json"
+   "bodyUrl": "assets/data/articles-new/rare-new-notebook-first-page.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-old-man-with-the-same-newspaper-at-the-same-cafe",
@@ -13194,9 +13212,10 @@
    "coverImage": "assets/images/covers-new/rare-old-man-with-the-same-newspaper-at-the-same-cafe.jpg",
    "hook": "فنجان واحد وكرسي واحد وصفحة لا يتجاوزها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-man-with-the-same-newspaper-at-the-same-cafe.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-man-with-the-same-newspaper-at-the-same-cafe.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-bold-first-text-after-night",
@@ -13319,9 +13338,10 @@
    "coverImage": "assets/images/covers-new/rare-old-voice-message.jpg",
    "hook": "صوت قصير من زمن مضى يحمل أكثر مما يحمله ألبوم كامل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-voice-message.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-voice-message.json",
+   "updatedAt": "2026-12-11T09:06:44+02:00"
   },
   {
    "id": "article-rare-empty-train-seat",
@@ -13336,9 +13356,10 @@
    "coverImage": "assets/images/covers-new/rare-empty-train-seat.jpg",
    "hook": "مقعد صغير فارغ يمكن أن يحكي لك قصة كاملة عن وحدتك أو راحتك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-empty-train-seat.json"
+   "bodyUrl": "assets/data/articles-new/rare-empty-train-seat.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-smell-of-rain",
@@ -13353,9 +13374,10 @@
    "coverImage": "assets/images/covers-new/rare-smell-of-rain.jpg",
    "hook": "لماذا تهدأ فجأة حين يحمل الهواء رائحة الأرض المبتلة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-smell-of-rain.json"
+   "bodyUrl": "assets/data/articles-new/rare-smell-of-rain.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-unfinished-book",
@@ -13370,9 +13392,10 @@
    "coverImage": "assets/images/covers-new/rare-unfinished-book.jpg",
    "hook": "صفحات قليلة تبقى بلا قراءة، وفي بقائها حكاية عنك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-unfinished-book.json"
+   "bodyUrl": "assets/data/articles-new/rare-unfinished-book.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-borrowed-umbrella",
@@ -13512,9 +13535,10 @@
    "coverImage": "assets/images/covers-new/rare-first-snow-memory.jpg",
    "hook": "بعض اللحظات الأولى تبقى في الجسد كأنها حدثت هذا الصباح.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-snow-memory.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-snow-memory.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-bus-window-stranger",
@@ -13529,9 +13553,10 @@
    "coverImage": "assets/images/covers-new/rare-bus-window-stranger.jpg",
    "hook": "ثانية واحدة من التقاء العيون تبقى في الرأس أسبوعًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-bus-window-stranger.json"
+   "bodyUrl": "assets/data/articles-new/rare-bus-window-stranger.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-birthday-alone",
@@ -13546,9 +13571,10 @@
    "coverImage": "assets/images/covers-new/rare-birthday-alone.jpg",
    "hook": "يوم عادي في ظاهره، لكنه يختبر علاقتك بنفسك بصدق نادر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-birthday-alone.json"
+   "bodyUrl": "assets/data/articles-new/rare-birthday-alone.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-pocket-receipts",
@@ -13563,9 +13589,10 @@
    "coverImage": "assets/images/covers-new/rare-pocket-receipts.jpg",
    "hook": "ورقة صغيرة منسية تعيدك فجأة إلى يوم كامل بتفاصيله.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-pocket-receipts.json"
+   "bodyUrl": "assets/data/articles-new/rare-pocket-receipts.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-old-school-corridor",
@@ -13580,9 +13607,10 @@
    "coverImage": "assets/images/covers-new/rare-old-school-corridor.jpg",
    "hook": "أماكن الطفولة تعود في الأحلام بعد عشرين سنة، ولكل عودة رسالة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-school-corridor.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-school-corridor.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-bold-laughing-in-bed-close",
@@ -13704,9 +13732,10 @@
    "coverImage": "assets/images/covers-new/rare-broken-cup-keep.jpg",
    "hook": "أشياء متشققة نحتفظ بها لأنها تعرفنا أكثر من الأشياء السليمة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-broken-cup-keep.json"
+   "bodyUrl": "assets/data/articles-new/rare-broken-cup-keep.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-night-shift-quiet",
@@ -13721,9 +13750,10 @@
    "coverImage": "assets/images/covers-new/rare-night-shift-quiet.jpg",
    "hook": "ساعات لا يعرفها إلا من يسهر، وفيها أفكار لا تأتي في النهار.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-night-shift-quiet.json"
+   "bodyUrl": "assets/data/articles-new/rare-night-shift-quiet.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-photo-nobody-took",
@@ -13755,9 +13785,10 @@
    "coverImage": "assets/images/covers-new/rare-empty-room-echo.jpg",
    "hook": "حين يخرج كل شيء من غرفة، تسمع شيئًا لم تسمعه وهي ممتلئة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-empty-room-echo.json"
+   "bodyUrl": "assets/data/articles-new/rare-empty-room-echo.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-language-first-words",
@@ -13772,9 +13803,10 @@
    "coverImage": "assets/images/covers-new/rare-language-first-words.jpg",
    "hook": "كلمات قليلة بلسان غريب تجعلك طفلًا وبطلًا في ثانية واحدة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-language-first-words.json"
+   "bodyUrl": "assets/data/articles-new/rare-language-first-words.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-bold-sunday-late-bed",
@@ -13897,9 +13929,10 @@
    "coverImage": "assets/images/covers-new/rare-bakery-morning-line.jpg",
    "hook": "عشر دقائق من الانتظار بين غرباء تحمل دفئًا لا يوجد في أي مكان آخر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-bakery-morning-line.json"
+   "bodyUrl": "assets/data/articles-new/rare-bakery-morning-line.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-wrong-number-call",
@@ -13931,9 +13964,10 @@
    "coverImage": "assets/images/covers-new/rare-schoolboy-with-a-bag-bigger-than-him-at-dawn.jpg",
    "hook": "ظهر صغير تحت حمل كبير، وخطوات متثاقلة، وعيون نصف نائمة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-schoolboy-with-a-bag-bigger-than-him-at-dawn.json"
+   "bodyUrl": "assets/data/articles-new/rare-schoolboy-with-a-bag-bigger-than-him-at-dawn.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-clock-stopped",
@@ -13948,9 +13982,10 @@
    "coverImage": "assets/images/covers-new/rare-clock-stopped.jpg",
    "hook": "عقارب واقفة على وقت معين، وأنت تمر بها كل يوم ولا تلمسها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-clock-stopped.json"
+   "bodyUrl": "assets/data/articles-new/rare-clock-stopped.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-first-paycheck-feeling",
@@ -13965,9 +14000,10 @@
    "coverImage": "assets/images/covers-new/rare-first-paycheck-feeling.jpg",
    "hook": "ورقة صغيرة من النقود، لكنها تحمل إحساسًا بالاستقلال لا ينساه أحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-paycheck-feeling.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-paycheck-feeling.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-bold-collarbone-glance",
@@ -14090,9 +14126,10 @@
    "coverImage": "assets/images/covers-new/rare-market-bargain-haggle.jpg",
    "hook": "حوار قصير حول السعر يكشف كيف تتعامل مع الأخذ والعطاء والحدود.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-market-bargain-haggle.json"
+   "bodyUrl": "assets/data/articles-new/rare-market-bargain-haggle.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-rooftop-evening-city",
@@ -14107,9 +14144,10 @@
    "coverImage": "assets/images/covers-new/rare-rooftop-evening-city.jpg",
    "hook": "مكان مرتفع وبسيط يعطيك مسافة عن كل ما يزعجك في الأسفل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-rooftop-evening-city.json"
+   "bodyUrl": "assets/data/articles-new/rare-rooftop-evening-city.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-laundry-folding-calm",
@@ -14124,9 +14162,10 @@
    "coverImage": "assets/images/covers-new/rare-laundry-folding-calm.jpg",
    "hook": "عمل بسيط ومكرر يعطي العقل راحة لا تعطيها أي عطلة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-laundry-folding-calm.json"
+   "bodyUrl": "assets/data/articles-new/rare-laundry-folding-calm.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-old-coat-wearing-again",
@@ -14141,9 +14180,10 @@
    "coverImage": "assets/images/covers-new/rare-old-coat-wearing-again.jpg",
    "hook": "قطعة ملابس أعادت إليك شخصًا نسيته في داخلك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-coat-wearing-again.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-coat-wearing-again.json",
+   "updatedAt": "2026-12-11T09:20:16+02:00"
   },
   {
    "id": "article-rare-stairs-counting",
