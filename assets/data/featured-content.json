@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T12:18:19+02:00",
+ "updatedAt": "2026-12-11T12:20:44+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -37525,7 +37525,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أخطر شهوة ليست شهوة المتعة، بل شهوة أن تشعر أنك تملك ما لا يمكن أن يُسلب منك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-taurus.json"
   },
@@ -37547,7 +37547,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هناك من يمر بالأعماق مرة واحدة في عمره، ثم يقضي بقية حياته يبحث عن طريق للخروج.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-scorpio.json"
   },
@@ -37745,7 +37745,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يكون الأول في كل شيء ينتهي به الأمر أن يبدأ أشياء كثيرة ولا يكمل شيئًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-aries.json"
   },
@@ -37767,7 +37767,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هناك من لا يخاف الفشل، بل يخاف أن يبدأ ثم يكتشف أنه لم يكن يريد ما ظن أنه يريده.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-aries.json"
   },
@@ -38053,7 +38053,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يعرف كل شيء ينتهي به الأمر أن يعرف عن كل شيء شيئًا، وعن نفسه أقل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-gemini.json"
   },
@@ -38075,7 +38075,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هناك من يتقن الحديث ثم يختار الصمت، ليس لأنه لا يجد كلامًا بل لأنه يعرف ثمنه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-gemini.json"
   },
@@ -38207,7 +38207,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "أخطر جوع ليس جوع الطعام، بل جوع أن تكون مهمًا لشخص لا ينتبه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-cancer.json"
   },
@@ -38229,7 +38229,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "هناك من يحمل حنينًا إلى بيت لم يسكنه، ويقضي عمره يبحث عن شيء لا يعرف اسمه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-cancer.json"
   },
@@ -38427,7 +38427,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يكون مهمًا يحتاج أن يعرف الفرق بين أن يكون مهمًا وأن يكون مشهورًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-leo.json"
   },
@@ -39373,7 +39373,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يكون كل شيء صحيحًا يعيش في مراجعة لا تنتهي.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-virgo.json"
   },
@@ -39395,7 +39395,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يكون مقبولًا من الجميع ينتهي به الأمر أن لا يعرف من هو.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-libra.json"
   },
@@ -39417,7 +39417,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يعرف كل شيء قد ينتهي به الأمر أن لا يثق بأحد.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-scorpio.json"
   },
@@ -39439,7 +39439,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يعرف الحقيقة كلها قد يبتلع كل فكرة تعطيه إحساسًا باليقين.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-sagittarius.json"
   },
@@ -39461,7 +39461,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يصل إلى القمة يحتاج أن يعرف لماذا يريدها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-capricorn.json"
   },
@@ -39483,7 +39483,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يكون مختلفًا يحتاج أن يعرف أنه قد يكون مختلفًا دون أن يثبت ذلك كل يوم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-aquarius.json"
   },
@@ -39505,7 +39505,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من يريد أن يهرب من الواقع قد يسمي هروبه بحثًا عن الروح.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-rahu-in-pisces.json"
   },
@@ -39527,7 +39527,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من لا يهتم بالمال قد ينسى أن المال جزء من حرية من يحب.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-taurus.json"
   },
@@ -39549,7 +39549,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من لا يريد أن يُرى قد يكون تواضعًا، وقد يكون خوفًا من أن يُكشف.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-leo.json"
   },
@@ -39571,7 +39571,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من لا يهتم بأن يكون كل شيء صحيحًا قد يترك ما يحتاج رعاية.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-virgo.json"
   },
@@ -39593,7 +39593,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من ينسحب من العلاقة قبل أن تبدأ يحمي نفسه من جرح لم يحدث.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-libra.json"
   },
@@ -39615,7 +39615,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من فقد يقينه مرة يصعب عليه أن يؤمن بلا سؤال.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-sagittarius.json"
   },
@@ -39637,7 +39637,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من لا يهتم بالمنصب قد يترك نفسه بلا مكان في العالم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-capricorn.json"
   },
@@ -39659,7 +39659,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من لا يجد نفسه في أي جماعة قد يظن أن المشكلة فيه، وهي أحيانًا في المكان.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-aquarius.json"
   },
@@ -39681,7 +39681,7 @@
    "coverImage": "assets/images/daily/placeholder-neutral.jpg",
    "hook": "من لا يجد ما يؤمن به قد يظن أنه فقد شيئًا، وقد يكون وجد شيئًا آخر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 5,
+   "readingTime": 6,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-ketu-in-pisces.json"
   },
@@ -40278,6 +40278,182 @@
    "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-3.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-4",
+   "slug": "vedic-mars-in-house-4",
+   "title": "مريخك في البيت الرابع: طاقة في البيت",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت الرابع في الفلك الفيدي يضع طاقتك في البيت والأم والأرض، ويعطي حماية قوية وحدة في الداخل، ويطلب منك أن تعرف أن البيت الذي تحاربه هو البيت الذي يحميك.",
+   "keywords": [
+    "المريخ",
+    "البيت الرابع",
+    "البيت",
+    "الفلك الفيدي",
+    "الأم",
+    "الأرض"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت الرابع: طاقة في البيت",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل بيته في صدره يحتاج أن يعرف أن البيت ليس ساحة.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-4.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-5",
+   "slug": "vedic-mars-in-house-5",
+   "title": "مريخك في البيت الخامس: شغف لا يهدأ",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت الخامس في الفلك الفيدي يضع طاقتك في الإبداع والحب والأبناء، ويعطي شغفًا وحضورًا، ويطلب منك أن تعرف أن ما تحبه لا يحتاج أن تكسبه.",
+   "keywords": [
+    "المريخ",
+    "البيت الخامس",
+    "الشغف",
+    "الفلك الفيدي",
+    "الإبداع",
+    "الأبناء"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت الخامس: شغف لا يهدأ",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحب بقوة يحتاج أن يعرف أن الحب ليس منافسة.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-5.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-6",
+   "slug": "vedic-mars-in-house-6",
+   "title": "مريخك في البيت السادس: محارب في العمل",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت السادس في الفلك الفيدي يضع طاقتك في العمل والخدمة والمواجهة، ويعطي قدرة على الصبر في المعارك الطويلة، ويطلب منك أن تعرف أن من يحارب دائمًا لا يعرف كيف يستريح.",
+   "keywords": [
+    "المريخ",
+    "البيت السادس",
+    "العمل",
+    "الفلك الفيدي",
+    "الخصوم",
+    "الانضباط"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت السادس: محارب في العمل",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من ينتصر في كل معركة يحتاج أن يعرف أيها تستحق.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-6.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-7",
+   "slug": "vedic-mars-in-house-7",
+   "title": "مريخك في البيت السابع: حرارة في الشراكة",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت السابع في الفلك الفيدي يضع طاقتك في الشراكة والزواج، ويعطي حضورًا وحماسًا وحدة في النقاش، ويطلب منك أن تعرف أن العلاقة ليست ساحة معركة.",
+   "keywords": [
+    "المريخ",
+    "البيت السابع",
+    "الشراكة",
+    "الفلك الفيدي",
+    "الزواج",
+    "الخلاف"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت السابع: حرارة في الشراكة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يدافع عن علاقته دائمًا يحتاج أن يسأل ممن يدافع عنها.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-7.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-8",
+   "slug": "vedic-mars-in-house-8",
+   "title": "مريخك في البيت الثامن: طاقة تحت السطح",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت الثامن في الفلك الفيدي يضع طاقتك في البحث والتحول والأسرار، ويعطي قدرة على النهوض من الأزمات، ويطلب منك أن تعرف أن القوة التي لا تظهر لا تُعرف.",
+   "keywords": [
+    "المريخ",
+    "البيت الثامن",
+    "البحث",
+    "الفلك الفيدي",
+    "التحول",
+    "الأسرار"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت الثامن: طاقة تحت السطح",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل قوة في الخفاء يحتاج أن يعرف متى يظهر بها.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-8.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-9",
+   "slug": "vedic-mars-in-house-9",
+   "title": "مريخك في البيت التاسع: حماس لفكرة",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت التاسع في الفلك الفيدي يضع طاقتك في الإيمان والمعنى والسفر، ويعطي حماسًا لقضية، ويطلب منك أن تعرف أن من يحمل فكرة لا يحتاج أن يفرضها.",
+   "keywords": [
+    "المريخ",
+    "البيت التاسع",
+    "المعنى",
+    "الفلك الفيدي",
+    "السفر",
+    "القضية"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت التاسع: حماس لفكرة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل فكرة يحتاج أن يعرف أن الفكرة لا تحتاج معركة.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-9.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-10",
+   "slug": "vedic-mars-in-house-10",
+   "title": "مريخك في البيت العاشر: طاقة في المهنة",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت العاشر في الفلك الفيدي يضع طاقتك في المهنة والمكانة، ويعطي طموحًا وحضورًا وقدرة على القيادة، ويطلب منك أن تعرف أن الصعود السريع يحتاج أساسًا لا سرعة.",
+   "keywords": [
+    "المريخ",
+    "البيت العاشر",
+    "المهنة",
+    "الفلك الفيدي",
+    "الطموح",
+    "القيادة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت العاشر: طاقة في المهنة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن يصل بسرعة يحتاج أن يعرف أن الطريق أطول من طاقته.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-10.json"
+  },
+  {
+   "id": "article-vedic-mars-in-house-11",
+   "slug": "vedic-mars-in-house-11",
+   "title": "مريخك في البيت الحادي عشر: طاقة في الجماعة",
+   "category": "الفلك الفيدي",
+   "excerpt": "المريخ في البيت الحادي عشر في الفلك الفيدي يضع طاقتك في الأصدقاء والشبكات والأهداف، ويعطي قدرة على تحريك مجموعة، ويطلب منك أن تعرف أن الجماعة لا تعرف هدفها إن لم تعرفه أنت.",
+   "keywords": [
+    "المريخ",
+    "البيت الحادي عشر",
+    "الأصدقاء",
+    "الفلك الفيدي",
+    "الأهداف",
+    "الشبكات"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال مريخك في البيت الحادي عشر: طاقة في الجماعة",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن يصل مع الناس يحتاج أن يعرف إلى أين يريد أن يصل.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-mars-in-house-11.json"
   }
  ]
 }
