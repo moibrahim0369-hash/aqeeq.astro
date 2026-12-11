@@ -141,10 +141,10 @@ html body:not(#_t0):not(#_t1):not(#_t2):not(#_t3):not(#_t4):not(#_t5):not(#_t6):
   @media (prefers-reduced-motion:reduce){#aqn-v3 a.on .n3-ico::before,#aqn-v3 a.n3-midbtn.on::before{animation:none}}
 
   /* مسافة كافية أسفل محتوى الصفحة، تتجاوز ارتفاع شريط التنقل 76px حتى لا يُغطّي آخر عنصر */
-  html body::after{content:"";display:block;height:calc(112px + env(safe-area-inset-bottom,0px));width:100%}
-  html body section.sec:target:not(#_a):not(#_b):not(#_c){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+  html[data-aqn-installed] body::after{content:"";display:block;height:calc(112px + env(safe-area-inset-bottom,0px));width:100%}
+  html[data-aqn-installed] body section.sec:target:not(#_a):not(#_b):not(#_c){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
   /* زر رفيق عقيق العائم: فوق الشريط الجديد بدل ما يركبه */
-  html body .cmp-fab:not(#_a):not(#_b):not(#_c):not(#_d){bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
+  html[data-aqn-installed] body .cmp-fab:not(#_a):not(#_b):not(#_c):not(#_d){bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
 
   /* شاشة «يومك» — فاضية كما طُلب */
   #aqn-today{position:fixed;inset:0;z-index:1100;display:none;flex-direction:column;background:radial-gradient(90% 40% at 100% 0,rgba(230,194,122,.45),transparent 60%),radial-gradient(80% 40% at 0 45%,rgba(205,160,200,.22),transparent 60%),linear-gradient(180deg,#fffaf0,#f8efdc);direction:rtl;font-family:AQN3 Cairo,system-ui,sans-serif;padding:0 20px calc(118px + env(safe-area-inset-bottom,0px))}

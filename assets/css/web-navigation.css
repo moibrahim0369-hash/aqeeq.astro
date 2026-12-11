@@ -1,0 +1,17 @@
+/* The PWA keeps its existing app UI. A normal browser uses the top drawer. */
+html:not([data-aqn-installed]) body nav.bnav#aqn-bnav:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g),
+html:not([data-aqn-installed]) body #aqn-v3 {
+  display: none !important;
+}
+html:not([data-aqn-installed]) body .aqh-header #aqh-burger {
+  display: grid !important;
+}
+html body #aqh-menu .aqn-dr-body > [hidden] {
+  display: none !important;
+}
+@media (min-width:1100px) {
+  html:not([data-aqn-installed]) body nav#aqh-menu:not([hidden]),
+  html:not([data-aqn-installed]) body #aqn-drawer-scrim:not([hidden]) {
+    display: flex !important;
+  }
+}

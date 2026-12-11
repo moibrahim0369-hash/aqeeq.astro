@@ -183,7 +183,7 @@
   }
 
   function init() {
-    if (!document.body) return;
+    if (!document.body || !document.documentElement.hasAttribute('data-aqn-installed')) return;
     build();
     pad();
     update();
