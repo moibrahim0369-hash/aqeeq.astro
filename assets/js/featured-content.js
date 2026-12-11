@@ -485,13 +485,25 @@
       '<div class="fc-next-act"><a class="fc-ghost" href="#featured-content"><span>رجوع للمكتبة</span></a>' +
       '<a class="fc-btn" href="#featured-content/' + esc(nx.slug) + '"><span>اقرأ التالي</span>' + ARROW + '</a></div></div>';
   }
+  function showMissing(host) {
+    host.innerHTML = '<div class="fc-art"><div class="fc-msg"><p>هذا المحتوى غير متاح حاليًا.</p><a class="fc-btn" href="#featured-content"><span>رجوع إلى المحتوى المميز</span>' + ARROW + '</a></div></div>';
+    document.title = 'محتوى غير متاح | AQEQ ASTRO';
+  }
   function showReader(slug) {
     var a = bySlug(slug), host = $('#fc-reader-body');
     reader.classList.add('fc-open'); reader.scrollTop = 0;
     if (!a) {
-      host.innerHTML = '<div class="fc-art"><div class="fc-msg"><p>هذا المحتوى غير متاح حاليًا.</p><a class="fc-btn" href="#featured-content"><span>رجوع إلى المحتوى المميز</span>' + ARROW + '</a></div></div>';
-      document.title = 'محتوى غير متاح | AQEQ ASTRO'; return;
+      /* كاش محلي قديم (زيارة سابقة) + فشل تحميل الشبكة = المقال الجديد مش موجود في القائمة.
+         جرّب الشبكة مرة تانية قبل ما نقول «غير متاح». */
+      if (offline && !showReader._netTried) {
+        showReader._netTried = true;
+        host.innerHTML = '<div class="fc-art"><p role="status">جارٍ تحميل المقال...</p></div>';
+        load().then(function () { if (bySlug(slug)) { showReader._netTried = false; showReader(slug); } else { showMissing(host); } });
+        return;
+      }
+      showMissing(host); return;
     }
+    showReader._netTried = false;
     if (a.bodyUrl && !Array.isArray(a.body)) {
       host.innerHTML = '<div class="fc-art"><p role="status">جارٍ تحميل المقال...</p></div>';
       ensureBody(a).then(function () {
