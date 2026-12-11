@@ -1,0 +1,143 @@
+/* «النهاردة» — صفحة اليوم. نفس لغة الموقع: كريمي وذهبي وعنابي، خطوط كبيرة، RTL.
+   لا تعيد تعريف أي صنف موجود في الموقع؛ كل الأصناف هنا تبدأ بـ td- أو h- داخل .aqt. */
+@font-face{font-family:'Cairo';src:url('../fonts/Cairo-600.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Cairo';src:url('../fonts/Cairo-800.woff') format('woff');font-weight:800;font-display:swap}
+@font-face{font-family:'El Messiri';src:url('../fonts/pv-ElMessiri-600.ttf');font-weight:600;font-display:swap}
+
+html.aqt-html,html.aqt-html body{margin:0;background:#FBF8F2;color:#2B1B1F}
+.aqt{--cream:#FBF8F2;--card:#FFFDF8;--gold:#C5A059;--gold-2:#D9BE86;--wine:#6B1F2E;--ink:#2B1B1F;--ink2:#6F5D54;
+  max-width:780px;margin:0 auto;padding:0 16px 64px;font-family:'Cairo',system-ui,sans-serif;direction:rtl;
+  background:radial-gradient(760px 320px at 50% -80px,rgba(197,160,89,.16),transparent 70%)}
+.aqt *{box-sizing:border-box}
+
+/* الشريط العلوي */
+.td-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px 6px;max-width:780px;margin:0 auto}
+.td-bar a{color:var(--wine);text-decoration:none;font-weight:700;font-size:.92rem}
+.td-brand{display:flex;align-items:center;gap:8px;font-weight:800}
+.td-brand img{width:30px;height:30px;border-radius:9px}
+
+/* الترويسة */
+.td-hero{margin:10px 0 16px;padding:20px 18px 18px;border-radius:24px;border:1px solid rgba(197,160,89,.45);
+  background:linear-gradient(180deg,#FFFDF8 0%,#FFF8EA 55%,#F9EED6 100%);
+  box-shadow:0 1px 0 #fff inset,0 10px 26px rgba(106,32,56,.10);text-align:center}
+.td-kicker{font-size:.78rem;letter-spacing:.04em;color:#8A6B52;font-weight:700}
+.td-hero h1{margin:6px 0 2px;font-family:'El Messiri','Cairo',serif;font-weight:600;font-size:clamp(2rem,7vw,2.6rem);color:var(--wine);line-height:1.25}
+.td-date{margin:0 0 12px;font-size:1.02rem;color:#4A1224;font-weight:600}
+.td-city{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.td-city label{font-size:.82rem;color:#8A6B52;font-weight:700}
+.td-city select{appearance:none;border:1px solid rgba(197,160,89,.7);background:#FFFDF8;color:#4A1224;font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:.95rem;padding:8px 14px;border-radius:999px;box-shadow:0 2px 6px rgba(106,32,56,.08)}
+.td-tz{font-size:.72rem;color:#9A8574;direction:ltr}
+.td-sun{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:#5A3A3F}
+.td-sun span{background:rgba(255,255,255,.75);border:1px solid rgba(197,160,89,.35);border-radius:999px;padding:6px 12px}
+.td-sun b{color:var(--wine);font-weight:800}
+
+/* الساعة الجارية */
+.td-now{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:12px 16px;border-radius:18px;
+  background:linear-gradient(180deg,#7A2338,#5A1828);color:#FBF3E4;box-shadow:0 10px 24px rgba(90,24,40,.22);font-size:.95rem}
+.td-now-k{background:rgba(251,243,228,.16);border:1px solid rgba(251,243,228,.35);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.td-now-p{font-weight:800;font-size:1.02rem}
+.td-now-t{font-size:.84rem;opacity:.92}
+
+/* البطاقات */
+.td-card{margin:0 0 16px;padding:18px 16px;border-radius:22px;background:var(--card);border:1px solid rgba(197,160,89,.34);
+  box-shadow:0 1px 0 #fff inset,0 8px 22px rgba(106,32,56,.08)}
+.td-card h2{margin:0 0 4px;font-family:'El Messiri','Cairo',serif;font-weight:600;font-size:1.22rem;color:var(--wine)}
+.td-sub{margin:0 0 14px;font-size:.84rem;color:#8A6B52}
+.td-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.td-grid{grid-template-columns:1fr 1fr}}
+.td-cell{background:linear-gradient(180deg,#FFFDF8,#FBF4E4);border:1px solid rgba(197,160,89,.30);border-radius:16px;padding:10px 13px;display:flex;flex-direction:column;gap:3px}
+.td-lab{font-size:.76rem;color:#8A6B52;font-weight:700}
+.td-cell b{font-size:1.08rem;color:#4A1224;font-weight:800;line-height:1.45}
+.td-cell em{font-style:normal;font-size:.86rem;color:#6B4A4E}
+.td-cell small{font-size:.78rem;color:#9A8574}
+
+.td-changes{list-style:none;margin:14px 0 8px;padding:0;border-top:1px dashed rgba(197,160,89,.5)}
+.td-changes li{padding:8px 0;border-bottom:1px dashed rgba(197,160,89,.35);font-size:.9rem;color:#4A1224}
+.td-changes b{color:var(--wine);font-weight:800;margin-inline-end:6px}
+.td-ends{margin:8px 0 0;font-size:.82rem;color:#7A6A5E;line-height:1.9}
+
+/* رقم اليوم */
+.td-num-row{display:flex;align-items:center;gap:14px;margin:10px 0 12px}
+.td-num-b{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:'El Messiri','Cairo',serif;font-size:2rem;color:var(--wine);
+  background:radial-gradient(circle at 35% 28%,#FFFDF5,#F1DFB8);border:2px solid var(--gold);box-shadow:0 4px 12px rgba(106,32,56,.14),inset 0 1px 0 #fff}
+.td-num-row b{display:block;font-size:1.05rem;color:#4A1224}
+.td-num-row p{margin:2px 0 0;font-size:.9rem;color:#6B4A4E;line-height:1.85}
+.td-num-a{margin:0;font-size:.95rem;line-height:1.95;color:#3E1020;background:rgba(247,241,228,.7);border:1px solid rgba(197,160,89,.3);border-radius:14px;padding:10px 12px}
+.td-num-a span{display:block;font-size:.76rem;color:#8A6B52;font-weight:700;margin-bottom:2px}
+
+/* حاكم اليوم */
+.td-ruler{display:flex;align-items:center;gap:12px;margin:8px 0 10px;flex-wrap:wrap}
+.td-rg{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;color:var(--wine);
+  background:radial-gradient(circle at 35% 28%,#FFFDF5,#F1DFB8);border:1.5px solid var(--gold);box-shadow:inset 0 1px 0 #fff}
+.td-ruler b{display:block;font-size:1.1rem;color:#4A1224}
+.td-ruler small{font-size:.82rem;color:#8A6B52}
+.td-color{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:#5A3A3F;
+  background:rgba(255,255,255,.8);border:1px solid rgba(197,160,89,.4);border-radius:999px;padding:5px 12px}
+.td-color i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.td-energy{margin:0;font-size:.95rem;line-height:1.95;color:#3E1020}
+
+/* الساعات الفلكية */
+.td-hh{display:flex;flex-direction:column;gap:8px}
+.h-row{border:1px solid rgba(197,160,89,.28);border-radius:16px;padding:10px 12px;background:linear-gradient(180deg,#FFFDF8,#FBF6EA)}
+.h-row.cur{border-color:var(--gold);background:linear-gradient(180deg,#FFF7E4,#F7E7C4);box-shadow:0 6px 18px rgba(197,160,89,.28),inset 0 1px 0 #fff}
+.h-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.h-n{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--wine);background:rgba(197,160,89,.18);border:1px solid rgba(197,160,89,.4)}
+.h-p{font-weight:800;color:#4A1224;font-size:.98rem}
+.h-t{margin-inline-start:auto;font-size:.88rem;color:#6B4A4E;font-weight:700;font-variant-numeric:tabular-nums}
+.h-u{margin-top:5px;font-size:.84rem;color:#7A6A5E;line-height:1.85}
+.h-row.cur .h-u{color:#5A3A3F}
+.td-hsep{margin:12px 0 4px;text-align:center;font-size:.8rem;font-weight:700;color:#8A6B52;background:rgba(197,160,89,.12);border-radius:999px;padding:7px 12px}
+.td-note-in{margin:14px 0 0;font-size:.76rem;color:#9A8574;text-align:center}
+.td-note{font-size:.76rem;line-height:1.9;color:#8A7A6E;margin:6px 2px 0}
+.td-err{padding:18px;border-radius:16px;background:#FFF3F0;border:1px solid #E8C4BC;color:#7A2A1E;font-size:.95rem}
+
+/* سطور أطراف اليوم */
+.td-tl{margin:14px 0 6px;border-top:1px dashed rgba(197,160,89,.5)}
+.td-tl-row{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dashed rgba(197,160,89,.32)}
+.td-tl-row .td-lab{flex:none;min-width:74px;color:#8A6B52;font-size:.8rem}
+.td-tl-row p{margin:0;font-size:.92rem;color:#4A1224;line-height:1.85}
+.td-nowl{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:rgba(197,160,89,.12);border:1px solid rgba(197,160,89,.34);font-size:.88rem;color:#4A1224;line-height:1.9}
+.td-nowl span{display:inline-block;background:#6B1F2E;color:#FBF3E4;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700;margin-inline-end:6px}
+.td-desc{font-size:.79rem;color:#8A6B52;line-height:1.7;margin:-1px 0 2px}
+
+/* تفاصيل الساعة */
+.h-now{background:#6B1F2E;color:#FBF3E4;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700}
+.h-t i{display:block;font-style:normal;font-size:.74rem;color:#8A6B52;margin-top:1px;font-weight:600}
+.h-good{margin-top:8px}
+.h-lb{display:block;font-size:.75rem;font-weight:700;color:#8A6B52;margin-bottom:3px}
+.h-good ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.h-good li{position:relative;padding-inline-start:14px;font-size:.87rem;color:#4A1224;line-height:1.75}
+.h-good li::before{content:"·";position:absolute;inset-inline-start:2px;color:#C5A059;font-weight:800;font-size:1.1rem;line-height:1.5}
+.h-avoid{margin-top:8px;background:rgba(107,31,46,.05);border:1px solid rgba(107,31,46,.12);border-radius:12px;padding:8px 10px}
+.h-avoid p{margin:0;font-size:.84rem;color:#6B3A42;line-height:1.8}
+.td-works{margin-top:12px;border-top:1px dashed rgba(197,160,89,.5);padding-top:10px}
+.td-works ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:3px}
+@media(min-width:620px){.td-works ul{grid-template-columns:1fr 1fr}}
+.td-works li{position:relative;padding-inline-start:15px;font-size:.9rem;color:#4A1224;line-height:1.8}
+.td-works li::before{content:"·";position:absolute;inset-inline-start:2px;color:#C5A059;font-weight:800;font-size:1.1rem;line-height:1.5}
+@media(max-width:420px){.h-t{font-size:.82rem}}
+
+/* منتقي المدينة القابل للبحث */
+.td-pick{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(197,160,89,.7);background:#FFFDF8;color:#4A1224;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:.98rem;padding:9px 16px;border-radius:999px;box-shadow:0 2px 6px rgba(106,32,56,.08);cursor:pointer}
+.td-pick em{font-style:normal;font-weight:600;font-size:.76rem;color:#8A6B52}
+.td-caret{width:0;height:0;border-inline:5px solid transparent;border-top:6px solid #8A6B52;display:inline-block}
+.td-panel{position:fixed;inset:0;z-index:9999;background:rgba(40,10,20,.42);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.td-panel{align-items:center}}
+.td-panel[hidden]{display:none}
+.td-panel-in{width:100%;max-width:520px;max-height:82vh;display:flex;flex-direction:column;background:#FFFDF8;border-radius:22px 22px 0 0;padding:14px 14px 18px;box-shadow:0 -12px 40px rgba(40,10,20,.3)}
+@media(min-width:640px){.td-panel-in{border-radius:22px}}
+.td-panel-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-family:'El Messiri','Cairo',serif;font-size:1.1rem;color:#6B1F2E}
+.td-x{border:0;background:#F3E7CF;color:#6B1F2E;border-radius:999px;padding:7px 14px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer}
+#td-city-q{width:100%;border:1px solid rgba(197,160,89,.6);border-radius:14px;padding:11px 14px;font-family:'Cairo',sans-serif;font-size:.95rem;color:#2B1B1F;background:#FBF6EA;margin:0 0 10px}
+#td-city-q:focus{outline:2px solid rgba(197,160,89,.6);outline-offset:1px}
+.td-list{overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr;gap:6px;padding-bottom:4px}
+@media(min-width:520px){.td-list{grid-template-columns:1fr 1fr}}
+.td-li{display:flex;align-items:baseline;gap:8px;justify-content:space-between;border:1px solid rgba(197,160,89,.3);background:#FFFDF8;
+  border-radius:12px;padding:9px 12px;font-family:'Cairo',sans-serif;font-size:.92rem;color:#3E1020;cursor:pointer;text-align:start}
+.td-li b{font-weight:800}
+.td-li span{font-size:.74rem;color:#8A6B52}
+.td-li.on{border-color:#C5A059;background:linear-gradient(180deg,#FFF7E4,#F7E7C4)}
+.td-li:active{transform:translateY(1px)}
+.td-empty{margin:8px 0;font-size:.9rem;color:#8A6B52;text-align:center}
