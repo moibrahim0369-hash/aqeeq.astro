@@ -2578,7 +2578,7 @@ go()})();
       sky: '<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/>',
       fc: '<path d="M12 3l2.1 5.2 5.4.4-4.1 3.5 1.3 5.3L12 14.5 7.3 17.4l1.3-5.3L4.5 8.6l5.4-.4z"/>',
       tr: '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c.6-3.8 3.4-6 7-6s6.4 2.2 7 6"/>' };
-    var L = [['#sky', 'sky', 'تأثير السماء عليك'], ['#signs', 'fc', 'توقعات البرج'], ['#sign-traits', 'tr', 'صفات الأبراج']];
+    var L = [['#sky', 'sky', 'تأثير السماء عليك'], ['/signs/#free-forecasts', 'fc', 'توقعات البرج'], ['/signs/', 'tr', 'صفات الأبراج']];
     var d = document.createElement('div'); d.id = 'dfx-chips'; d.className = 'aqhc-categories';
     d.innerHTML = L.map(function (x) { return '<a class="aqhc-category" href="' + x[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[x[1]] + '</svg><span>' + x[2] + '</span></a>'; }).join('');
     ts.parentNode.insertBefore(d, ts);
@@ -3410,7 +3410,10 @@ go()})();
     var main = build(); cards = main; assign(); mainN = main.length;
     var tr = trCards(); cards = main.concat(tr);
     var sec = document.getElementById('dfx'), ts = document.getElementById('dfx-tr');
-    if (sec) fillTrack(sec); if (ts) { var bl = boldList(), bx = main.length + tr.length; cards = main.concat(tr, bl); var all = bl.map(function (c, i) { return { cover: c.cover, tag: c.tag, title: c.title, lead: c.lead, _ix: bx + i }; }); ts.innerHTML = trSection(all, 0); }
+    if (sec) fillTrack(sec); if (ts) { var bl = boldList(), bx = main.length + tr.length; cards = main.concat(tr, bl); var all = bl.map(function (c, i) { return { cover: c.cover, tag: c.tag, title: c.title, lead: c.lead, _ix: bx + i }; }); var signCard=ts.querySelector('#sg-home-card'),oldTrack=ts.querySelector('.dfx-track'),scroll=oldTrack?oldTrack.scrollLeft:0;
+      ts.innerHTML=trSection(all,0);
+      var nextTrack=ts.querySelector('.dfx-track');
+      if(nextTrack){if(signCard)nextTrack.prepend(signCard);nextTrack.scrollLeft=scroll;} }
   }
   function run() {
     if (done) return; var anchor = document.getElementById('hsx-pair'); if (!anchor || !window.Astro || !window.AqDay) return;
@@ -3425,7 +3428,7 @@ go()})();
         var an = e.target.closest('.dfx-an'); if (an) return open(0, angleCard(an.dataset.asp));
         var pl = e.target.closest('.dfx-pl'); if (pl) return open(0, planetCard(pl.dataset.pl));
         var dd = e.target.closest('.dfx-daily'); if (dd) { dtab = 1; return open(0, dailyCard(dsign)); }
-        var b = e.target.closest('.dfx-card'); if (b) return open(+b.dataset.i);
+        var b = e.target.closest('.dfx-card[data-i]'); if (b) return open(+b.dataset.i);
         var c = e.target.closest('.dfx-chip'); if (c && !c.disabled) return window.AqDay.set(+c.dataset.ms);
         if (e.target.closest('.dfx-calbtn')) openCal();
       }
