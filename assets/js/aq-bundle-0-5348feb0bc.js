@@ -37,10 +37,10 @@
       Promise.resolve().then(job.fn).then(job.resolve, job.reject).then(function () { running--; pump(); });
     }
   }
-  function enqueue(fn) { return new Promise(function (resolve, reject) { q.push({ fn: fn, resolve: resolve, reject: reject }); pump(); }); }
+  function enqueue(fn, prio) { return new Promise(function (resolve, reject) { var job = { fn: fn, resolve: resolve, reject: reject }; if (prio) q.unshift(job); else q.push(job); pump(); }); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function req(url, opts, tries) {
-    return enqueue(function () { return (_fetch || window.fetch)(url, opts); }).then(function (r) {
+  function req(url, opts, tries, prio) {
+    return enqueue(function () { return (_fetch || window.fetch)(url, opts); }, prio).then(function (r) {
       if (r && r.status === 429 && (tries || 0) < 2) return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1); });
       return r;
     });
@@ -183,7 +183,10 @@
     if (REVIEW_OPEN || (window.AqSession && window.AqSession.isAdmin)) body.review = true;
     document.addEventListener('aq:admin', function () { body.review = true; });
     window.__aqLockStats.reqs++;
-    req(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) })
+    /* دفعة فيها ملف القراءة الفيدية اللي الصفحة بتعمله prefetch بتاخد أول الطابور
+       بدل ما تقف ورا عشرات مسارات الصفحة. مفيش تغيير في الشكل ولا في المحتوى. */
+    var prio = g.some(function (x) { return /^vedic\/chart-readings/.test(x.path); });
+    req(FN_ASTRO, { method: 'POST', headers: h, body: JSON.stringify(body) }, 0, prio)
       .then(function (r) {
         if (!r.ok) {
           return r.json().catch(function () { return {}; }).then(function (e) {
