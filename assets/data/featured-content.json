@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T08:00:54+02:00",
+ "updatedAt": "2026-12-11T08:47:36+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -3499,9 +3499,10 @@
    "coverImage": "assets/images/articles/release-20261124/emergency-friend.jpg",
    "hook": "في كل مجموعة أصدقاء شخص يُتصل به عند الكوارث. إن كان اسمك أول ما يخطر لهم في الأزمات، وآخر ما يخطر في الدعوات، فأنت تعرف الدور جيدًا.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/emergency-friend.json"
+   "bodyUrl": "assets/data/articles-20261124/emergency-friend.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-marriage-not-ending",
@@ -3728,7 +3729,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/cafe-sitting-types.json"
+   "bodyUrl": "assets/data/articles-20261124/cafe-sitting-types.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-perfectionism-hidden-cost",
@@ -3954,7 +3956,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/read-message-no-reply.json"
+   "bodyUrl": "assets/data/articles-20261124/read-message-no-reply.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-uncomfortable-home-energy",
@@ -4176,7 +4179,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/zodiac-arriving-late.json"
+   "bodyUrl": "assets/data/articles-20261124/zodiac-arriving-late.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-chair-facing-door",
@@ -4196,7 +4200,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/chair-facing-door.json"
+   "bodyUrl": "assets/data/articles-20261124/chair-facing-door.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-sleep-position-personality",
@@ -4214,9 +4219,10 @@
    "coverImage": "assets/images/articles/release-20261124/sleep-position-personality.jpg",
    "hook": "تنام متكورًا كجنين؟ على بطنك كأنك في مشهد درامي؟ على ظهرك كتمثال فرعوني؟ الإنترنت جاهز بتحليل كامل لشخصيتك. قبل أن تصدقه، اقرأ الإجابة الصادقة أكثر من اللازم.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/sleep-position-personality.json"
+   "bodyUrl": "assets/data/articles-20261124/sleep-position-personality.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-room-personality",
@@ -4236,7 +4242,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/room-personality.json"
+   "bodyUrl": "assets/data/articles-20261124/room-personality.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-small-order-big-chaos",
@@ -4256,7 +4263,8 @@
    "publishedAt": "2026-11-24",
    "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/small-order-big-chaos.json"
+   "bodyUrl": "assets/data/articles-20261124/small-order-big-chaos.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-chain",
@@ -5287,9 +5295,10 @@
    "coverImage": "assets/images/articles/release-20261124/friendship-to-romance.jpg",
    "hook": "الإعجاب بصديق يختلف عن الإعجاب بغريب. أنت هنا لا تفكر في البداية وحدها، بل في شيء قائم بينكما بالفعل. فبين قول قد يغيّر وصمت قد يحفظ، كيف تفكر في السؤال أصلًا؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/friendship-to-romance.json"
+   "bodyUrl": "assets/data/articles-20261124/friendship-to-romance.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-money-avoidance",
@@ -5326,9 +5335,10 @@
    "coverImage": "assets/images/articles/release-20261124/say-vs-mean.jpg",
    "hook": "«الموضوع عادي»، «أنا فاضي دايمًا»، «زي ما تحب». رصيدنا اليومي مليء بجمل تقول شيئًا وتعني شيئًا آخر، ولسنا كاذبين بالضرورة. نحن نحاول شيئًا أعقد من الكذب.",
    "publishedAt": "2026-11-24",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/say-vs-mean.json"
+   "bodyUrl": "assets/data/articles-20261124/say-vs-mean.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-moon-in-signs",
@@ -6146,9 +6156,10 @@
    "coverImage": "assets/images/articles/release-20261124/soulmate-choice-not-test.jpg",
    "coverAlt": "مساران ذهبيان يتقاربان ثم يواصل كل منهما طريقه، رسم تحريري عن الاختيار",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/soulmate-choice-not-test.json"
+   "bodyUrl": "assets/data/articles-20261124/soulmate-choice-not-test.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-undefined-relationship-clear-agreement",
@@ -6161,9 +6172,10 @@
    "coverImage": "assets/images/articles/release-20261124/undefined-relationship-clear-agreement.jpg",
    "coverAlt": "جانبان يصل بينهما جسر قصير واضح فوق فراغ داكن، رسم تحريري عن الاتفاق",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/undefined-relationship-clear-agreement.json"
+   "bodyUrl": "assets/data/articles-20261124/undefined-relationship-clear-agreement.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-after-fight-repair-not-erasure",
@@ -6176,9 +6188,10 @@
    "coverImage": "assets/images/articles/release-20261124/after-fight-repair-not-erasure.jpg",
    "coverAlt": "قطعتان من دائرة يصل بينهما مشبك ذهبي صغير، رسم تحريري عن الإصلاح لا عن عنف",
    "publishedAt": "2026-11-24",
-   "readingTime": 3,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/after-fight-repair-not-erasure.json"
+   "bodyUrl": "assets/data/articles-20261124/after-fight-repair-not-erasure.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-birthstones-chosen-meaning",
@@ -7066,9 +7079,10 @@
    "coverImage": "assets/images/articles/release-20261124/music-and-zodiac-taste.jpg",
    "hook": "كل واحد منا لديه أغنية تتكرر في ليالي الحزن، وأخرى تصاحبه في الطريق. يحب الناس أن يربطوها بالأبراج، وهي لعبة ممتعة ما دمنا نعرف أنها لعبة.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/music-and-zodiac-taste.json"
+   "bodyUrl": "assets/data/articles-20261124/music-and-zodiac-taste.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-fiction-characters-zodiac",
@@ -7086,9 +7100,10 @@
    "coverImage": "assets/images/articles/release-20261124/fiction-characters-zodiac.jpg",
    "hook": "كل موسم جديد من مسلسل مشهور يخرج معه مقال: أي شخصية أنت حسب برجك؟ وفي كل مرة نقول «هذا أنا» أو «لا مستحيل!». ما سر هذه اللعبة؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-20261124/fiction-characters-zodiac.json"
+   "bodyUrl": "assets/data/articles-20261124/fiction-characters-zodiac.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-mars-venus-love-archetype",
@@ -7463,9 +7478,10 @@
    "coverImage": "assets/images/articles/release-20261124c/where-will-i-live-in-three-years.jpg",
    "hook": "السؤال عن المكان هو في الحقيقة سؤال عن الشعور: أين أتنفس بحرية؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/where-will-i-live-in-three-years.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/where-will-i-live-in-three-years.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-hobby-gifts-and-talent",
@@ -7626,9 +7642,10 @@
    "coverImage": "assets/images/articles/release-20261124c/study-and-exam-luck.jpg",
    "hook": "عطارد كوكب التعلم، لكن عطارد وحده لم ينجح أحدًا في امتحان.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/study-and-exam-luck.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/study-and-exam-luck.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-what-makes-you-fall-in-love",
@@ -8099,9 +8116,10 @@
    "coverImage": "assets/images/articles/release-20261124c/zodiac-criminal-records-and-breaking-news.jpg",
    "hook": "لعبة للتسلية. القاعدة الوحيدة: ضحكة ولا إهانة. والضحك على نقاط ضعفك أول طريق تعديلها.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/zodiac-criminal-records-and-breaking-news.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/zodiac-criminal-records-and-breaking-news.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-team-roles-apocalypse-survival-and-characters",
@@ -8119,9 +8137,10 @@
    "coverImage": "assets/images/articles/release-20261124c/team-roles-apocalypse-survival-and-characters.jpg",
    "hook": "في كل فيلم نجاة فريق، وفي كل فريق أدوار. ومعرفة دورك تنفعك في الاجتماعات كما تنفعك في الكوارث.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/team-roles-apocalypse-survival-and-characters.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/team-roles-apocalypse-survival-and-characters.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-daily-picks-drink-date-spot-and-healing-scent",
@@ -8139,9 +8158,10 @@
    "coverImage": "assets/images/articles/release-20261124c/daily-picks-drink-date-spot-and-healing-scent.jpg",
    "hook": "في الصباح لا تحتاج حظًا. تحتاج كوبًا يناسبك، ومكانًا تهدأ فيه، ورائحة تعيدك إلى نفسك.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124c/daily-picks-drink-date-spot-and-healing-scent.json"
+   "bodyUrl": "assets/data/articles-release-20261124c/daily-picks-drink-date-spot-and-healing-scent.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-relationship-feelings-check",
@@ -8180,9 +8200,10 @@
    "coverImage": "assets/images/articles/release-20261124d/feng-shui-home-luck.jpg",
    "hook": "كلمة «فنغ شوي» تعني في الصينية الرياح والماء. وهي تقليد قديم يرى أن ترتيب المكان يؤثر في الإحساس به.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-home-luck.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-home-luck.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-feng-shui-items-to-let-go",
@@ -8200,9 +8221,10 @@
    "coverImage": "assets/images/articles/release-20261124d/feng-shui-items-to-let-go.jpg",
    "hook": "...وليس في بيتك غرض نحس. لكن فيه أغراضًا تذكّرك كل يوم بما لا تريد أن تحمله.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-items-to-let-go.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-items-to-let-go.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-feng-shui-bed-position",
@@ -8220,9 +8242,10 @@
    "coverImage": "assets/images/articles/release-20261124d/feng-shui-bed-position.jpg",
    "hook": "تنقل الوسادة إلى الجهة الأخرى، وتجرب السرير تحت النافذة ثم بعيدًا عنها، وتتساءل: هل المشكلة في الترتيب أم في شيء آخر؟",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-bed-position.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-bed-position.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-feng-shui-study-desk",
@@ -8240,9 +8263,10 @@
    "coverImage": "assets/images/articles/release-20261124d/feng-shui-study-desk.jpg",
    "hook": "قبل الامتحان لا يكفي أن تجد مكانًا للكتب. تحتاج مكانًا يسمح لك أن تبقى.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-study-desk.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-study-desk.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-feng-shui-couples-home",
@@ -8260,9 +8284,10 @@
    "coverImage": "assets/images/articles/release-20261124d/feng-shui-couples-home.jpg",
    "hook": "البيت المشترك يحمل شخصين، لكنه يُرتَّب في كثير من الأحيان لواحد منهما فقط.",
    "publishedAt": "2026-11-24",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-couples-home.json"
+   "bodyUrl": "assets/data/articles-release-20261124d/feng-shui-couples-home.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-palmistry-101-hand-shapes",
@@ -11434,9 +11459,10 @@
    "coverImage": "assets/images/daily/ref-harbor.jpg",
    "hook": "جلست لتهدأ فصعدت الدموع من حيث لا تعرف. لا حزن واضح في رأسك، ولا اسم تبكي عليه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-meditation-first-tears.json"
+   "bodyUrl": "assets/data/articles-bold/bold-meditation-first-tears.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-bold-desire-routine",
@@ -11591,9 +11617,10 @@
    "coverImage": "assets/images/daily/dewdrop-hd.jpg",
    "hook": "أخذت شهيقًا طويلًا في الجلسة، فجاءتك رائحة خبز في بيت قديم وصوت أمك في المطبخ. ولا تعرف لماذا اختارت هذه الذكرى هذا اليوم بالذات.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-meditation-breath-memory.json"
+   "bodyUrl": "assets/data/articles-bold/bold-meditation-breath-memory.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-rare-screenshot-hoarding",
@@ -11712,9 +11739,10 @@
    "coverImage": "assets/images/daily/stretchcat.jpg",
    "hook": "لم يبدأ الأسبوع بعد، لكن صدرك بدأ يضيق منذ العصر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-energy-sunday-dread.json"
+   "bodyUrl": "assets/data/articles-bold/bold-energy-sunday-dread.json",
+   "updatedAt": "2026-12-11T08:24:18+02:00"
   },
   {
    "id": "article-bold-cycle-plan-month",
@@ -11902,9 +11930,10 @@
    "coverImage": "assets/images/daily/burgundymist.jpg",
    "hook": "الباب الذي تخلع عنده حذاءك يقول عن بيتك أكثر مما يقوله الأثاث.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-shoes-off.json"
+   "bodyUrl": "assets/data/articles-bold/bold-shoes-off.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-queue-that-moves",
@@ -11936,9 +11965,10 @@
    "coverImage": "assets/images/daily/colorflames.jpg",
    "hook": "عينك على الزجاج لا ترى المناظر، بل ترى نفسك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-train-window.json"
+   "bodyUrl": "assets/data/articles-new/rare-train-window.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-first-night-new-city",
@@ -11953,9 +11983,10 @@
    "coverImage": "assets/images/daily/dewdrop.jpg",
    "hook": "الغرفة التي لا تعرفك بعد تكون أطول ليلًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-first-night-new-city.json"
+   "bodyUrl": "assets/data/articles-new/rare-first-night-new-city.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-old-book-smell",
@@ -11970,9 +12001,10 @@
    "coverImage": "assets/images/daily/emberglow.jpg",
    "hook": "الورق الأصفر يفتح بابًا لا تفتحه الذاكرة وحدها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-book-smell.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-book-smell.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-pet-at-door",
@@ -12072,9 +12104,10 @@
    "coverImage": "assets/images/daily/goldgrass.jpg",
    "hook": "هل صرت بلا خيال لأنك تأخذ القميص نفسه للمرة الرابعة هذا الأسبوع؟",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-bold/bold-same-outfit.json"
+   "bodyUrl": "assets/data/articles-bold/bold-same-outfit.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-bold-double-check-lock",
@@ -12141,9 +12174,10 @@
    "coverImage": "assets/images/daily/mosstexture.jpg",
    "hook": "الباب الذي يمحو الفكرة يكشف كيف يعمل عقلك أكثر مما تعتقد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-forgot-why-i-entered.json"
+   "bodyUrl": "assets/data/articles-new/rare-forgot-why-i-entered.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-same-page-reread",
@@ -12158,9 +12192,10 @@
    "coverImage": "assets/images/daily/orangesatin.jpg",
    "hook": "عينك تمر على الكلمات، وعقلك في مكان آخر تمامًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-same-page-reread.json"
+   "bodyUrl": "assets/data/articles-new/rare-same-page-reread.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-old-song-era",
@@ -12175,9 +12210,10 @@
    "coverImage": "assets/images/daily/palmfrond.jpg",
    "hook": "بعض الأغاني ليست صوتًا، إنها عنوان مرحلة كاملة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-song-era.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-song-era.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-asking-directions",
@@ -12192,9 +12228,10 @@
    "coverImage": "assets/images/daily/pinkcouple.jpg",
    "hook": "الضياع الذي نخفيه ليس في الشارع، بل في رفضنا أن نبدو تائهين.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-asking-directions.json"
+   "bodyUrl": "assets/data/articles-new/rare-asking-directions.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-returning-cart",
@@ -12298,9 +12335,10 @@
    "coverImage": "assets/images/daily/roselight.jpg",
    "hook": "شيء واحد بلا زوجه يحزنك أكثر مما يستحق.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-lost-glove.json"
+   "bodyUrl": "assets/data/articles-new/rare-lost-glove.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-kettle-waiting",
@@ -12315,9 +12353,10 @@
    "coverImage": "assets/images/daily/ref-blurface.jpg",
    "hook": "دقائق الانتظار الصغيرة هي التي تكشف أنك لا تعرف أن تنتظر.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 5,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-kettle-waiting.json"
+   "bodyUrl": "assets/data/articles-new/rare-kettle-waiting.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-eid-clothes-hanging-on-the-door-the-night-before",
@@ -12438,9 +12477,10 @@
    "coverImage": "assets/images/daily/ref-fan.jpg",
    "hook": "ترتيب قميص الغد طقس صغير تحضّر به نفسك لا ملابسك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-ironing-ritual.json"
+   "bodyUrl": "assets/data/articles-new/rare-ironing-ritual.json",
+   "updatedAt": "2026-12-11T08:47:18+02:00"
   },
   {
    "id": "article-rare-friday-coffee-smell-from-the-neighbors-flat",
