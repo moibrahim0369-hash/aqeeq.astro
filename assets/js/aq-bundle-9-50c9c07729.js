@@ -2956,7 +2956,6 @@ go()})();
   ];
   for (var q2 = 0; q2 < 10; q2++) { PNO2[q2] = PNO2[q2].concat(PNO3[q2]); PSC2[q2] = PSC2[q2].concat(PSC3[q2]); PDO2[q2] = PDO2[q2].concat(PDO3[q2]); }
   var SGFT = ['في برج {s} يأخذ هذا كله لون «{f}».', 'وحين يمرّ في {s} يصبغ المعنى بنبرة «{f}».', 'برج {s} يعطيه صوتًا خاصًا: «{f}».', 'يكتسب في {s} طابع «{f}»، فتظهر آثاره بهذا اللون.', 'نبرة {s} هنا هي «{f}»، وبها تقرأ ما يجري.', 'هو في {s} أقرب إلى «{f}» منه إلى أي شيء آخر.'];
-  var ASPC = ['الزاوية قراءة لمناخ اليوم وليست حكمًا على شيء، وتتبدل حين يتحرك القمر إلى برج جديد.', 'ما سبق مناخ لا قدر، يخف أو يشتد مع حركة القمر، وأنت من يقرر ماذا تفعل به.', 'تذكّر أن الزاوية طقس عابر: تقرأ منه ما يفيدك وتترك الباقي، وغدًا يتبدل.', 'هذه إشارة عن لون اليوم لا وعد ولا تحذير، وما تفعله بها هو ما يحسب.', 'قد يصدق بعض هذا وقد يخطئ بعضه. خذ منه ما يشبهك واترك الباقي بسلام.', 'يتغير شعور الزاوية مع القمر نفسه خلال يومين، فلا تتعلق بها كثيرًا.'];
   /* v65: warm scene-based angle texts (replace the abstract aspect templates in forecasts and angle pages) */
   var ASPW = {
     0: {
@@ -3117,7 +3116,7 @@ go()})();
     var gen = ['# ما هذه الزاوية', vpick(ASPGW[a], sd + a / 30 + dsign), '# طاقتها العامة اليوم', (ASPW[a] && ASPW[a][k] ? vpick(ASPW[a][k], sd + dsign) : vpick(AF[a], sd + 1).replace(/\{p\}/g, P[0]).replace(/\{d\}/g, dm1)), 'القمر اليوم في برج ' + DS[m] + ' فتأخذ الزاوية لونه: ' + vpick([MSX[m][0].replace(/^[^:]*: /, '')].concat(MO2[m]), sd + a / 30 + h)];
     var me = ['# أثرها على طالع ' + rn + ' · ' + HT[h], 'يقع القمر اليوم في بيتك ' + ORD[h] + ' (' + HT[h] + '). ' + vpick([HS[h]].concat(HS2[h]), sd + dsign + h), (ASPW[a] && ASPW[a][k] ? vpick(ASPW[a][k], sd + dsign + 1) : vpick(AF[a], sd * 2 + 2).replace(/\{p\}/g, P[0]).replace(/\{d\}/g, dm2)), '# ماذا تفعل', vpick([ADV[m]].concat(ADV2[m]), sd + dsign * 3 + m)];
     var pool = POOL.k;
-    return { id: 'an-' + key, tag: 'زاوية اليوم · طالع ' + rn, title: AS[a][0] + ' القمر مع ' + P[0], lead: ASPT[k][hard ? 1 : 0], more: gen.concat(me, ['# كلمة أخيرة', vpick(ASPC, vday() + a / 30 + h)]), cover: 'assets/images/daily/' + (PLIMG[k] || pool[(a + k.length * 3) % pool.length]) + '.jpg', pre: '<button type="button" class="dfx-chg">' + glyph(dsign, 20) + '<span>تغيير البرج · ' + rn + '</span></button>' };
+    return { id: 'an-' + key, tag: 'زاوية اليوم · طالع ' + rn, title: AS[a][0] + ' القمر مع ' + P[0], lead: ASPT[k][hard ? 1 : 0], more: gen.concat(me), cover: 'assets/images/daily/' + (PLIMG[k] || pool[(a + k.length * 3) % pool.length]) + '.jpg', pre: '<button type="button" class="dfx-chg">' + glyph(dsign, 20) + '<span>تغيير البرج · ' + rn + '</span></button>' };
   }
   function trCards() { return window.AqTransit ? window.AqTransit.active().slice(0, 8) : []; }
   function trSection(list, base) {

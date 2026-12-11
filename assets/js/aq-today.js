@@ -3319,28 +3319,27 @@
     if (d.error) { host.innerHTML = '<p class="td-err">' + esc(d.error) + '</p>'; return; }
     var tz = d.tz, h = '';
 
-    /* الترويسة */
+    var guide = document.getElementById('td-sign-forecasts');
+    /* عنوان اليوم والساعة الجارية، قبل تفاصيل الشروق والتنقل. */
     h += '<header class="td-hero">' +
-      '<div class="td-kicker">عقيق أسترو · توقعات اليوم</div>' +
+      '<div class="td-kicker">عقيق أسترو · تقويم السماء</div>' +
       '<h1>توقعات اليوم</h1>' +
-      '<p class="td-date">' + esc(dstr(d.y, d.m, d.d, d.wd)) + '</p>' +
-      '<div class="td-city"><label>المدينة</label><button type="button" class="td-pick" id="td-city-btn" aria-haspopup="dialog" aria-expanded="false"><span id="td-city-name">' + esc(d.city.name) + '</span><em>' + esc(d.city.country) + '</em><i class="td-caret" aria-hidden="true"></i></button></div>' +
-      '<div class="td-sun"><span>الشروق <b>' + esc(t(d.sunrise, tz)) + '</b></span><span>الغروب <b>' + esc(t(d.sunset, tz)) + '</b></span><span>طول النهار <b>' + dur(d.sunset - d.sunrise) + '</b></span></div>' +
-      '<p class="td-date">الأوقات حسب المدينة المعروضة. يمكنك اختيار مدينتك إذا لم يطابقها الاختيار التلقائي.</p>' +
-      '<nav class="td-jumps" aria-label="أقسام توقعات اليوم"><a href="#td-vedic">الفلك الفيدي</a><a href="#td-western">الفلك الغربي</a><a href="#td-hours">الساعات الفلكية</a></nav>' +
-      '</header>';
+      '<div class="td-hero-meta"><p class="td-date">' + esc(dstr(d.y, d.m, d.d, d.wd)) + '</p>' +
+      '<div class="td-city"><span>المدينة</span><button type="button" class="td-pick" id="td-city-btn" aria-haspopup="dialog" aria-expanded="false"><span id="td-city-name">' + esc(d.city.name) + '</span><em>' + esc(d.city.country) + '</em><i class="td-caret" aria-hidden="true"></i></button></div></div>';
 
-    /* الساعة الجارية */
     if (d.current) {
       var hour = P[d.current.planet];
-      h += '<div class="td-now" aria-label="الساعة الفلكية الحالية"><span class="td-now-k">الآن</span><span class="td-now-p">' + hour.g + ' ساعة ' + esc(hour.n) + '</span><span class="td-now-t">من ' + esc(t(d.current.from, tz)) + ' إلى ' + esc(t(d.current.to, tz)) + '</span>' +
-        '<span class="td-now-tip">يناسبها: ' + esc(hour.use[0]) + (d.current.part === 'prevnight' ? ' · قبل شروق اليوم' : '') + '</span></div>';
+      h += '<section class="td-now" aria-labelledby="td-now-title"><div class="td-now-info"><div class="td-now-k">الساعة الفلكية الآن</div><h2 class="td-now-p" id="td-now-title"><span aria-hidden="true">' + hour.g + '</span> ساعة ' + esc(hour.n) + '</h2><p class="td-now-t">من ' + esc(t(d.current.from, tz)) + ' إلى ' + esc(t(d.current.to, tz)) + (d.current.part === 'prevnight' ? ' · قبل شروق اليوم' : '') + '</p></div>' +
+        '<p class="td-now-tip"><b>يناسبها</b> ' + esc(hour.use[0]) + '</p><a class="td-now-link" href="#td-hours">عرض جدول الساعات</a></section>';
     }
+
+    h += '<div class="td-sun"><span>الشروق <b>' + esc(t(d.sunrise, tz)) + '</b></span><span>الغروب <b>' + esc(t(d.sunset, tz)) + '</b></span><span>طول النهار <b>' + dur(d.sunset - d.sunrise) + '</b></span></div>' +
+      '<nav class="td-jumps" aria-label="أقسام توقعات اليوم"><a href="#td-vedic">الفلك الفيدي</a><a href="#td-western">الفلك الغربي</a><a href="#td-hours">الساعات الفلكية</a></nav></header>';
 
     /* الفلك الفيدي: أرقام عربية ووصف عربي فقط، بلا أسماء سانسكريتية */
     var L = d.limbs, tithi = L.tithi[0], nak = L.nak[0], yoga = L.yoga[0], kar = L.karana[0];
     var tithiN = tithi.idx + 1, paksha = tithiN <= 15 ? 'النصف المضيء من الشهر' : 'النصف المتناقص من الشهر';
-    h += '<section class="td-card" id="td-vedic"><h2>الفلك الفيدي اليوم</h2><p class="td-sub">محسوب للحظة الشروق في ' + esc(d.city.name) + '، بمقياس النجوم المعتمد في الموقع.</p><p class="td-reading"><b>قراءة رمزية من اليوم القمري</b> ' + esc(vedicNote(tithiN)) + '</p><div class="td-grid">' +
+    h += '<section class="td-card" id="td-vedic"><div class="td-section-label">التقويم القمري النجمي</div><h2>الفلك الفيدي اليوم</h2><p class="td-sub">محسوب للحظة الشروق في ' + esc(d.city.name) + '، بمقياس النجوم المعتمد في الموقع.</p><p class="td-reading"><b>من قراءة اليوم القمري</b> ' + esc(vedicNote(tithiN)) + '</p><div class="td-grid">' +
       cell('اليوم القمري', nf(tithiN) + ' من ٣٠', paksha, 'مضى ' + nf(Math.round((norm(elongAt(d.sunrise)) % 12) / 12 * 100)) + '٪ من اليوم القمري', 'الشهر القمري ثلاثون يومًا، وهذا رقم اليوم منه') +
       cell('منزل القمر', 'رقم ' + nf(nak.idx + 1) + ' من ٢٧', 'القدم ' + nf(Math.floor((d.sidMoon % (360 / 27)) / (360 / 108)) + 1) + ' · حاكمه ' + P[['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'node'][NAK_LORD[nak.idx]]].n, 'طبع المنزل: ' + NAK_MEAN[nak.idx], 'منازل القمر سبعة وعشرون، يمضي القمر في كل واحد نحو يوم') +
       cell('مزاج اليوم', 'رقم ' + nf(yoga.idx + 1) + ' من ٢٧', 'طبع اليوم: ' + YOGA_GLOSS[yoga.idx], null, 'مزاج عام لليوم، يُحسب من مجموع موضعي الشمس والقمر ويتغيّر كل يوم') +
@@ -3355,7 +3354,7 @@
     h += '<p class="td-ends">الشمس النجمية في ' + esc(SIGNS[Math.floor(d.sidSun / 30)]) + ' · القمر النجمي في ' + esc(SIGNS[Math.floor(d.sidMoon / 30)]) + '</p></section>';
 
     /* الفلك الغربي */
-    h += '<section class="td-card" id="td-western"><h2>الفلك الغربي اليوم</h2><p class="td-sub">مؤشرات اليوم بحسب الأبراج الموسمية، منفصلة عن الحساب الفيدي.</p><p class="td-reading"><b>قراءة رمزية من طور القمر</b> ' + esc(westernNote(d.phase)) + '</p><div class="td-grid">' +
+    h += '<section class="td-card" id="td-western"><div class="td-section-label">الأبراج الموسمية</div><h2>الفلك الغربي اليوم</h2><p class="td-sub">مؤشرات اليوم بحسب الأبراج الموسمية، منفصلة عن الحساب الفيدي.</p><p class="td-reading"><b>من قراءة طور القمر</b> ' + esc(westernNote(d.phase)) + '</p><div class="td-grid">' +
       cell('برج القمر', SIGNS[Math.floor(d.tropMoon / 30)], 'القمر عند ' + nf(Math.floor(d.tropMoon % 30)) + '° ' + SIGNS[Math.floor(d.tropMoon / 30)] + ' غربيّ', null, 'البرج الذي يمر فيه القمر اليوم') +
       cell('طور القمر', d.phase, 'مضيء ' + nf(d.illum) + '٪', null, 'شكل القمر في السماء الليلة') +
       cell('برج الشمس', SIGNS[Math.floor(d.tropSun / 30)], 'الشمس عند ' + nf(Math.floor(d.tropSun % 30)) + '°', null, 'البرج الذي تمر فيه الشمس اليوم') +
@@ -3377,13 +3376,18 @@
       '<div class="td-works"><span class="td-lb">أفضل الأعمال اليوم</span><ul>' + pl.works.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></section>';
 
     /* الساعات الفلكية */
-    h += '<section class="td-card td-hora" id="td-hours"><h2>الساعات الفلكية</h2><p class="td-sub">١٢ ساعة بين الشروق والغروب، و١٢ ساعة بين الغروب وشروق اليوم التالي. تحت كل ساعة ما يناسبها في التقليد الفلكي وما يُفضّل تأجيله. الملاءمة حسب نوع العمل، وليست حكمًا بالحظ أو النحس.</p><div class="td-hh">' +
-      horaRows(d, 'day', tz) + '<div class="td-hsep">١٢ ساعة الليل · من ' + esc(t(d.sunset, tz)) + ' إلى ' + esc(te(d.nextSunrise, tz, d.y, d.m, d.d)) + '</div>' + horaRows(d, 'night', tz) +
-      '</div><p class="td-note-in">الوقت المعروض بتوقيت ' + esc(d.city.name) + ' (' + esc(d.city.tz) + ') مع مراعاة التوقيت الصيفي.</p></section>';
+    h += '<section class="td-card td-hora" id="td-hours"><div class="td-section-label">بتوقيت ' + esc(d.city.name) + '</div><h2>جدول الساعات الفلكية</h2><p class="td-sub">تجد تحت كل ساعة ما يناسبها في التقليد الفلكي: ١٢ ساعة للنهار تبدأ من الشروق، و١٢ ساعة للّيل تبدأ من الغروب.</p>' +
+      '<nav class="td-hour-jumps" aria-label="فترات جدول الساعات"><a href="#td-hours-day">ساعات النهار</a><a href="#td-hours-night">ساعات الليل</a></nav>' +
+      '<div class="td-hour-group" id="td-hours-day"><h3 class="td-hsep">ساعات النهار</h3><p class="td-hour-range">من ' + esc(t(d.sunrise, tz)) + ' إلى ' + esc(t(d.sunset, tz)) + '</p><div class="td-hh">' + horaRows(d, 'day', tz) + '</div></div>' +
+      '<div class="td-hour-group td-hour-night" id="td-hours-night"><h3 class="td-hsep">ساعات الليل</h3><p class="td-hour-range">من ' + esc(t(d.sunset, tz)) + ' إلى ' + esc(te(d.nextSunrise, tz, d.y, d.m, d.d)) + '</p><div class="td-hh">' + horaRows(d, 'night', tz) + '</div></div></section>';
 
-    h += '<p class="td-note">الشروق والغروب محسوبان لهذا المكان نفسه (خط العرض والطول) مع انكسار ضوء الشمس، والمواضع من محرك الموقع. اليوم يبدأ بالشروق في التقويم الفيدي، لذلك تُحسب أطرافه عنده. وهذه قراءة تقويمية لا وعد بحدث.</p>';
+    h += '<p class="td-note">تتبع الأوقات المدينة المختارة، بما فيها التوقيت الصيفي. وتبدأ دورة اليوم الفيدي عند الشروق.</p>';
 
     host.innerHTML = h;
+    if (guide) {
+      var firstSection = host.querySelector('#td-vedic');
+      if (firstSection) firstSection.before(guide);
+    }
     var pick = document.getElementById('td-city-btn');
     if (pick) pick.addEventListener('click', function () { openPicker(); });
     var cur = host.querySelector('.h-row.cur');
@@ -3398,8 +3402,8 @@
         '<div class="h-top"><span class="h-n">' + nf(r.i) + '</span><span class="h-p">' + p.g + ' ساعة ' + esc(p.n) + '</span>' +
         (on ? '<span class="h-now">الآن</span>' : '') +
         '<span class="h-t">' + esc(te(r.from, tz, d.y, d.m, d.d)) + ' – ' + esc(te(r.to, tz, d.y, d.m, d.d)) + '<i>' + nf(mins) + ' دقيقة</i></span></div>' +
-        '<div class="h-good"><span class="h-lb">أحسن حاجة تعملها</span><ul>' + p.use.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-        '<div class="h-avoid"><span class="h-lb">الأفضل تتجنبه</span><p>' + esc(p.avoid) + '</p></div>' +
+        '<div class="h-good"><span class="h-lb">يناسبها</span><ul>' + p.use.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="h-avoid"><span class="h-lb">يُفضّل تجنّبه</span><p>' + esc(p.avoid) + '</p></div>' +
         '</div>';
     }).join('');
   }

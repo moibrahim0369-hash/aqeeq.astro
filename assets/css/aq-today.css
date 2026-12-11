@@ -148,3 +148,62 @@ html.aqt-html,html.aqt-html body{margin:0;background:#FBF8F2;color:#2B1B1F}
 #td-vedic,#td-western,#td-hours{scroll-margin-block-start:5rem}
 .td-reading{margin:.65rem 0 1rem;padding:.7rem .85rem;border-inline-start:3px solid #bf9663;background:#faf0e1;border-radius:8px;color:#4a2630;line-height:1.75}
 .td-reading b{display:block;color:#661e34}
+
+/* توقعات اليوم — فصل واضح بين التوقيت الحي والمدرستين وجدول الساعات. */
+html.aqt-html { --td-wine:#5b1d35; --td-burnt:#843b26; --wine:var(--td-wine); }
+.aqt,.td-bar { max-width:1100px; }
+.aqt { padding-inline:clamp(12px,3vw,24px); background:none; }
+.td-bar { box-sizing:border-box; padding:14px clamp(12px,3vw,24px) 5px; font-family:'Cairo',system-ui,sans-serif; }
+.td-hero { padding:clamp(16px,3.8vw,40px); text-align:start; background:#fffaf0; border-color:#ddc8a9; }
+.td-kicker,.td-section-label { font-weight:800; font-size:.83rem; color:#754937; }
+.td-hero h1 { font-size:clamp(2rem,7vw,3.55rem); margin-block:4px 8px; }
+.td-hero-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 16px; }
+.td-hero-meta .td-date,.td-hero-meta .td-city { margin:0; }
+.td-hero-meta .td-city > span { color:#704d41; font-size:.82rem; }
+.td-now { position:relative; display:grid; grid-template-columns:1fr; gap:8px; margin:clamp(14px,3vw,24px) 0; padding:clamp(15px,3.1vw,30px); border:1px solid #9a5c66; background:radial-gradient(ellipse at 10% 110%,#782840,transparent 70%),#491427; color:#fff6e6; border-radius:20px; box-shadow:0 12px 28px #4c182130; }
+.td-now-k { display:inline-block; width:fit-content; color:#ffe4a8; background:#742940; border:1px solid #ae6a78; padding:2px 11px; }
+.td-now-p { color:#fff8e9; margin:6px 0 0; font-family:'El Messiri','Cairo',serif; font-size:clamp(1.7rem,5vw,2.85rem); line-height:1.35; }
+.td-now-p span { color:#f2c583; }
+.td-now-t { margin:0; color:#ffe3b4; font-size:clamp(.85rem,2vw,1.05rem); opacity:1; }
+.td-now-tip { margin:0; padding-block-start:8px; border-block-start:1px solid #955568; font-size:clamp(.87rem,2vw,1rem); line-height:1.7; text-align:start; }
+.td-now-tip b { color:#ffdb9c; margin-inline-end:5px; }
+.td-now-link { width:fit-content; color:#fff0d6; text-underline-offset:.2em; font-size:.88rem; }
+.td-now-link:focus-visible { outline:2px solid #ffdb9c; outline-offset:3px; }
+.td-sun,.td-jumps { justify-content:flex-start; }
+.td-sun { gap:5px; }
+.td-sun span { padding:3px 8px; }
+.td-jumps a,.td-hour-jumps a { display:inline-flex; align-items:center; min-height:42px; }
+.td-card { padding:clamp(14px,3.4vw,32px); }
+.td-card h2 { font-size:clamp(1.45rem,4vw,2.25rem); }
+.td-card .td-sub { color:#61473e; font-size:clamp(.88rem,1.6vw,1rem); line-height:1.7; }
+#td-vedic { background:#fff7eb; border-color:#c58770; border-block-start:5px solid var(--td-burnt); }
+#td-vedic .td-section-label,#td-vedic h2 { color:var(--td-burnt); }
+#td-vedic .td-reading { background:#f7e3d5; border-color:#a7583a; }
+#td-western { background:#fdf7f8; border-color:#c496a3; border-block-start:5px solid var(--td-wine); }
+#td-western .td-section-label,#td-western h2 { color:var(--td-wine); }
+#td-western .td-reading { background:#f3e5e9; border-color:#9c5167; }
+.td-card .td-cell { background:#fffdf9; }
+.td-card .td-lab,.td-card .td-desc,.td-card .td-cell small { color:#684b3e; }
+.td-hora { background:#f8efdf; border-color:#c89a60; border-block-start:5px solid #ae713d; }
+.td-hh { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; }
+.td-hour-jumps { display:flex; flex-wrap:wrap; gap:6px; margin:5px 0 12px; }
+.td-hour-jumps a { background:#fffaf1; color:#671e37; font-weight:800; border:1px solid #cfa984; padding:3px 12px; border-radius:10px; text-decoration:none; }
+.td-hour-group { scroll-margin-block-start:1.25rem; }
+.td-hour-group + .td-hour-group { margin-block-start:20px; }
+.td-hsep { text-align:start; border-radius:11px; padding:7px 12px; font-size:1.04rem; color:#542b1e; background:#efd9be; }
+.td-hour-night .td-hsep { color:#fff5e3; background:#61223a; }
+.td-hour-range { color:#644735; margin:4px 0 10px; font-size:.86rem; }
+.h-row { background:#fffaf0; }
+.h-row.cur { border:2px solid #772641; background:#f9e9ea; }
+.h-good .h-lb { color:#536149; }
+.h-avoid .h-lb { color:#73283c; }
+.h-top .h-t { flex:0 0 100%; margin-inline-start:0; font-size:.85rem; }
+.h-top .h-t i { display:inline; margin-inline-start:7px; color:#63473a; }
+.td-note { color:#644735; }
+@media (min-width:720px) {
+  .td-now { grid-template-columns:1fr 1fr; align-items:center; column-gap:22px; }
+  .td-now-link { grid-column:1; }
+  .td-now-tip { padding-inline-start:16px; border-inline-start:1px solid #955568; padding-block-start:0; border-block-start:0; }
+  .td-hh { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+}
+@media (min-width:990px) { .td-hh { grid-template-columns:repeat(3,minmax(0,1fr)); } }
