@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T13:55:55+02:00",
+ "updatedAt": "2026-12-11T14:01:04+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31335,7 +31335,7 @@
    "coverImage": "assets/images/articles/2026-12-11/black-white-rocks.jpg",
    "hook": "يقف أمام طاولة صغيرة، وكل ما يحتاجه في يده، ولا يزال يشعر أنه ناقص.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-magician-will.json"
   },
@@ -31440,7 +31440,7 @@
    "coverImage": "assets/images/articles/2026-12-11/dark-landscape-figure.jpg",
    "hook": "في الصورة ثلاثة، لا اثنان.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-lovers-choice.json"
   },
@@ -31692,7 +31692,7 @@
    "coverImage": "assets/images/articles/2026-12-11/orange-silhouette-figure.jpg",
    "hook": "الصوت في الصورة ليس عقابًا، بل نداء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-judgement-call.json"
   },
@@ -32187,7 +32187,7 @@
    "coverImage": "assets/images/articles/2026-12-11/yellow-eyes-painting.jpg",
    "hook": "أقوى الناس من يعرف أن قوته ليست في الزئير.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-leo-strength.json"
   },
@@ -32228,7 +32228,7 @@
    "coverImage": "assets/images/bold/user-2.jpg",
    "hook": "الميزان يحتاج أن يقرر، والسيف في الورقة هو ما يقرر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-libra-justice.json"
   },
@@ -32417,7 +32417,7 @@
    "coverImage": "assets/images/daily/blackholehands-hd.jpg",
    "hook": "الغضب الذي لا يخرج يصير وجعًا في الجسد، والذي يخرج بلا اتجاه يصير خرابًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mars-planet.json"
   },
@@ -32438,7 +32438,7 @@
    "coverImage": "assets/images/daily/blinds-hd.jpg",
    "hook": "كل ما يزيد بلا حدود يصير فوضى.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-jupiter-planet.json"
   },
@@ -33245,7 +33245,7 @@
    "coverImage": "assets/images/daily/goldfold-hd.jpg",
    "hook": "أكثر ما يتعبك في العمل قد لا يكون الشغل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mask-at-work.json"
   },
@@ -33365,7 +33365,7 @@
    "coverImage": "assets/images/daily/heartswords-hd.jpg",
    "hook": "الورق لا يعرف ما لا تعرفه أنت.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-limits.json"
   },
@@ -33526,7 +33526,7 @@
    "coverImage": "assets/images/daily/mandalalilac-hd.jpg",
    "hook": "أقرب الناس قد يكون أبعدهم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-lonely-together.json"
   },
@@ -33566,7 +33566,7 @@
    "coverImage": "assets/images/daily/meditator-hd.jpg",
    "hook": "من يغيّر السلوك ولا يغيّر الصورة يعود إلى السلوك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-lasting-change.json"
   },
@@ -33686,7 +33686,7 @@
    "coverImage": "assets/images/daily/moonwitch-hd.jpg",
    "hook": "الناقد الجيد يعمل بعد الصانع، لا معه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-maker-critic.json"
   },
@@ -34066,7 +34066,7 @@
    "coverImage": "assets/images/daily/pinksmoke-hd.jpg",
    "hook": "ما لا تكتبه تنساه، وما تنساه لا يعلمك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-journal.json"
   },
@@ -34346,7 +34346,7 @@
    "coverImage": "assets/images/daily/ref-fan-hd.jpg",
    "hook": "ليس كل تعب دعوة للرحيل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-job-you-hate.json"
   },
@@ -34386,7 +34386,7 @@
    "coverImage": "assets/images/daily/ref-gerbera-hd.jpg",
    "hook": "الراتب رقم، والحياة اليومية شيء آخر.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-job-offer.json"
   },
@@ -34466,7 +34466,7 @@
    "coverImage": "assets/images/daily/ref-leaves-hd.jpg",
    "hook": "أول نظرة ترى ما تحتاجه، لا ما أمامك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-love-first-sight.json"
   },
@@ -34546,7 +34546,7 @@
    "coverImage": "assets/images/daily/ref-orangeflw-hd.jpg",
    "hook": "في الثلاثين لا تفقد أصدقاءك، تفقد الوقت الذي كان يجمعكم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-loneliness-30.json"
   },
@@ -34606,7 +34606,7 @@
    "coverImage": "assets/images/daily/ref-redglow-hd.jpg",
    "hook": "الحرية ليست ألا ترتبط، بل أن تختار ارتباطك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-marriage-freedom.json"
   },
@@ -34966,7 +34966,7 @@
    "coverImage": "assets/images/daily/sunhaze-hd.jpg",
    "hook": "من فقد المعنى لا يحتاج نصيحة، يحتاج وقتًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-losing-faith.json"
   },
@@ -35225,7 +35225,7 @@
    "coverImage": "assets/images/home/hero-bg.jpg",
    "hook": "الحياة التي لم تخترها ليست عقابًا، هي شرط البداية.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-life-not-chosen.json"
   },
@@ -35625,7 +35625,7 @@
    "coverImage": "assets/images/og-preview.png",
    "hook": "من يرفع صوته كثيرًا يخاف أن يُنسى.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-loud-one.json"
   },
@@ -35685,7 +35685,7 @@
    "coverImage": "assets/images/vedic/10.jpg",
    "hook": "الكذب لا يكبر لأنه مهم، يكبر لأنه يحتاج غيره.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-lying.json"
   },
@@ -36025,7 +36025,7 @@
    "coverImage": "assets/images/vedic/door.jpg",
    "hook": "من يرحل عن مكان لا يكرهه، يرحل عن نسخة من نفسه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-leaving-city.json"
   },
@@ -36145,7 +36145,7 @@
    "coverImage": "assets/images/vedic/sun.jpg",
    "hook": "كل مرة تتذكر شيئًا، تغيّره قليلًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-memory-edits.json"
   },
@@ -36285,7 +36285,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-a-sleeping-child-carried-from-the-car-to-the-house.jpg",
    "hook": "من يخاف أن يبدو مبتدئًا يبقى في مكانه سنوات.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-learning-late.json"
   },
@@ -36405,7 +36405,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-bank-queue-elderly-man-forms.jpg",
    "hook": "من يتقن شيئًا لا يبدو عليه أنه يفعل شيئًا استثنائيًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mastery.json"
   },
@@ -36465,7 +36465,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-birthday-forgotten-by-friend.jpg",
    "hook": "من يجد مرشدًا جيدًا يقصر سنوات.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mentoring.json"
   },
@@ -36485,7 +36485,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-blackout-candles-family-circle.jpg",
    "hook": "من أخذ منك ثقتك في المعلمين لا يحتاج معلمًا جديدًا، يحتاج وقتًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mentor-failed.json"
   },
@@ -36885,7 +36885,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-desert-night-silence-first-time.jpg",
    "hook": "من يرحل في اللحظة الصعبة لا يعرف إن كان الشيء فاشلًا أم أنه كان قريبًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-leaving-too-early.json"
   },
@@ -36965,7 +36965,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-earphones-tangled-pocket.jpg",
    "hook": "من يكتب ما لا يستطيع قوله، يجد أن الحمل أخف.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-letter-never-sent.json"
   },
@@ -37005,7 +37005,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-family-lunch-noise.jpg",
    "hook": "من يترك صداقة تموت ببطء لا يعرف متى ماتت.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-lost-touch.json"
   },
@@ -37304,7 +37304,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-graduation-cap-toss-empty.jpg",
    "hook": "من يقرأ كثيرًا لا يصير خبيرًا، يصير أصدق مع نفسه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-last-word.json"
   },
