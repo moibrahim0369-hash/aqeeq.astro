@@ -690,3 +690,48 @@ html body section.sec#astro-maps .vh-hub .vh-tab:nth-child(n+4):not(#_a):not(#_b
 #astro-maps .vh-secs[data-vhtab="life"] .vh-sec:not([data-vhs="life"]),
 #astro-maps .vh-secs[data-vhtab="advanced"] .vh-sec:not([data-vhs="advanced"]){display:none}
 }
+
+/* vedic hub: icon-first cards, no photo caption band */
+#astro-maps .vh-ph{grid-template-columns:1fr!important;justify-items:center!important;text-align:center!important;align-content:start!important;min-height:0!important;padding:18px 14px 16px!important;gap:0!important}
+#astro-maps .vh-ph .vh-ph-img{width:104px!important;height:104px!important;margin:0 auto!important;display:block!important}
+#astro-maps .vh-ph .vh-ph-txt{margin:10px 0 0!important;color:#4A1224!important;font-size:1.02rem!important;font-weight:800!important;line-height:1.5!important;position:static!important;background:none!important}
+#astro-maps .vh-ph .vh-ph-txt .vh-v{display:block;margin-top:2px;font-size:.74rem;font-weight:700;color:#9A6A3A}
+#astro-maps .vh-ph .vh-ph-b{margin:6px 0 0!important;color:#6F5D54!important;font-size:.8rem!important;line-height:1.8!important;position:static!important;background:none!important}
+
+/* vedic hub mobile: two columns, icon above text (overrides the photo-row layout) */
+@media (max-width:760px){
+#astro-maps .vh-cg{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){flex:0 0 calc(50% - 5px)!important;max-width:calc(50% - 5px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:14px 10px 12px!important;border-radius:18px!important;min-height:0!important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)>.vh-ph-img{flex:0 0 auto!important;width:88px!important;height:88px!important;max-width:88px!important;aspect-ratio:auto!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;display:block!important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)>.vh-ph-txt{flex:0 0 auto!important;margin:8px 0 0!important;padding:0!important;color:#4A1224!important;font-size:.95rem!important;font-weight:800!important;line-height:1.45!important;background:none!important;text-align:center!important;position:static!important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)>.vh-ph-txt *{color:#4A1224!important;background:none!important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)>.vh-ph-txt .vh-v{display:block!important;margin-top:2px!important;font-size:.7rem!important;color:#9A6A3A!important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)>.vh-ph-b{flex:1 1 auto!important;padding:6px 0 0!important;margin:0!important;align-items:center!important;text-align:center!important;color:#6F5D54!important;font-size:.75rem!important;line-height:1.7!important;background:none!important;position:static!important}
+}
+
+@media (max-width:760px){
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)>.vh-ph-b{height:auto!important;overflow:visible!important;justify-content:flex-start!important;display:flex!important;flex-direction:column!important}
+#astro-maps .vh-cg>.vh-tile.vh-ph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .vh-ph-cta{position:static!important;inset:auto!important;margin:auto 0 0!important;display:inline-flex!important;align-items:center!important;gap:4px!important;justify-content:center!important;width:100%!important}
+}
+
+/* vedic hub cards: icon above, text under, no photo band */
+#astro-maps .vh-cg .vh-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;flex:0 0 calc((100% - 20px)/3);min-width:0;padding:18px 14px 16px;border:1px solid #E3D2AE;border-radius:20px;background:linear-gradient(180deg,#FFFDF8,#FDF8EF);cursor:pointer;font:inherit}
+#astro-maps .vh-cg .vh-card .vh-card-ico{display:block;width:104px;height:104px;margin:0 auto}
+#astro-maps .vh-cg .vh-card .vh-card-t{margin-top:10px;color:#4A1224;font-size:1.02rem;font-weight:800;line-height:1.5}
+#astro-maps .vh-cg .vh-card .vh-card-v{display:block;margin-top:2px;font-size:.74rem;font-weight:700;color:#9A6A3A}
+#astro-maps .vh-cg .vh-card .vh-card-d{display:flex;flex-direction:column;flex:1 1 auto;margin-top:6px;color:#6F5D54;font-size:.8rem;line-height:1.8}
+#astro-maps .vh-cg .vh-card .vh-card-cta{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:auto;padding-top:8px;color:#8A6A2A;font-size:.76rem;font-weight:700;white-space:nowrap}
+@media (max-width:760px){
+#astro-maps .vh-cg{display:flex;flex-wrap:wrap;gap:10px}
+#astro-maps .vh-cg .vh-card{flex:0 0 calc(50% - 5px);max-width:calc(50% - 5px);padding:14px 10px 12px;border-radius:18px}
+#astro-maps .vh-cg .vh-card .vh-card-ico{width:88px;height:88px}
+#astro-maps .vh-cg .vh-card .vh-card-t{font-size:.95rem;line-height:1.45}
+#astro-maps .vh-cg .vh-card .vh-card-v{font-size:.7rem}
+#astro-maps .vh-cg .vh-card .vh-card-d{font-size:.75rem;line-height:1.7}
+#astro-maps .vh-cg .vh-card .vh-card-cta{font-size:.72rem}
+}
+#astro-maps .vh-cg .vh-card{text-align:center}
+#astro-maps .vh-cg .vh-card .vh-card-t,#astro-maps .vh-cg .vh-card .vh-card-d{text-align:center;align-items:center;width:100%}
+#astro-maps .vh-cg .vh-card .vh-card-tt{display:block;text-align:center}
+#astro-maps .vh-cg .vh-card .vh-card-cta svg{width:11px;height:11px;flex:0 0 auto;margin:0 2px 0 0}
+@media (max-width:760px){#astro-maps .vh-cg .vh-card .vh-card-cta{white-space:normal;line-height:1.45;text-align:center}}
