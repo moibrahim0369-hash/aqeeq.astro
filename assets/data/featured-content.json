@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T12:26:22+02:00",
+ "updatedAt": "2026-12-11T12:30:09+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -41246,6 +41246,226 @@
    "readingTime": 4,
    "featured": false,
    "bodyUrl": "assets/data/articles-vedic/vedic-saturn-in-house-12.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-ashwini",
+   "slug": "vedic-nakshatra-ashwini",
+   "title": "نكشاترا أشويني: أول خطوة في السماء",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا أشويني أول منازل القمر السبع والعشرين، يحكمها كيتو وديفاتاها طبيبا السماء، وتعطي سرعة في البداية وقدرة على العلاج وقلقًا من الثبات.",
+   "keywords": [
+    "أشويني",
+    "النكشاترا",
+    "كيتو",
+    "الفلك الفيدي",
+    "البدايات",
+    "العلاج"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا أشويني: أول خطوة في السماء",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يبدأ كل شيء يحتاج أن يعرف أن البداية ليست إنجازًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 5,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-ashwini.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-bharani",
+   "slug": "vedic-nakshatra-bharani",
+   "title": "نكشاترا بهاراني: من تحمل الثقل يعرف قيمته",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا بهاراني في الحمل يحكمها الزهرة وديفاتاها ياما، وتعطي قدرة على التحمل وشدة في الرغبة، وتطلب من صاحبها أن يعرف حدود ما يحمله.",
+   "keywords": [
+    "بهاراني",
+    "النكشاترا",
+    "الزهرة",
+    "الفلك الفيدي",
+    "التحمل",
+    "الرغبة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا بهاراني: من تحمل الثقل يعرف قيمته",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل كل شيء يحتاج أن يعرف أن الحمل ليس هوية.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-bharani.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-krittika",
+   "slug": "vedic-nakshatra-krittika",
+   "title": "نكشاترا كريتيكا: نار تقطع وتنقي",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا كريتيكا تمتد بين الحمل والثور، يحكمها الشمس وديفاتاها أغني النار، وتعطي حدة في الحكم وقدرة على التنقية، وتطلب من صاحبها أن يعرف أن القطع ليس دائمًا علاجًا.",
+   "keywords": [
+    "كريتيكا",
+    "النكشاترا",
+    "الشمس",
+    "الفلك الفيدي",
+    "النار",
+    "الحدة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا كريتيكا: نار تقطع وتنقي",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يقطع بسرعة يحتاج أن يعرف ما يريد أن ينقيه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-krittika.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-rohini",
+   "slug": "vedic-nakshatra-rohini",
+   "title": "نكشاترا روهيني: جمال ينمو ببطء",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا روهيني في الثور يحكمها القمر وديفاتاها براهما، وتعطي جاذبية وحبًا للجمال وقدرة على النمو، وتطلب من صاحبها أن يعرف أن التملك ليس حبًا.",
+   "keywords": [
+    "روهيني",
+    "النكشاترا",
+    "القمر",
+    "الفلك الفيدي",
+    "الجمال",
+    "النمو"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا روهيني: جمال ينمو ببطء",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يريد أن ينمو يحتاج أن يعرف أن الجذور لا تُرى.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-rohini.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-mrigashira",
+   "slug": "vedic-nakshatra-mrigashira",
+   "title": "نكشاترا مرغاشيرا: بحث لا ينتهي",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا مرغاشيرا بين الثور والجوزاء يحكمها المريخ وديفاتاها سوما، وتعطي فضولًا وحركة وحاجة إلى البحث، وتطلب من صاحبها أن يعرف أن البحث الذي لا هدف له يصير قلقًا.",
+   "keywords": [
+    "مرغاشيرا",
+    "النكشاترا",
+    "المريخ",
+    "الفلك الفيدي",
+    "البحث",
+    "الفضول"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا مرغاشيرا: بحث لا ينتهي",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يبحث عن شيء يحتاج أن يعرف ما يبحث عنه.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-mrigashira.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-ardra",
+   "slug": "vedic-nakshatra-ardra",
+   "title": "نكشاترا أردرا: عاصفة تعيد الترتيب",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا أردرا في الجوزاء يحكمها راهو وديفاتاها رودرا، وتعطي شدة وحساسية وقدرة على البحث في الألم، وتطلب من صاحبها أن يعرف أن العاصفة ليست هوية.",
+   "keywords": [
+    "أردرا",
+    "النكشاترا",
+    "راهو",
+    "الفلك الفيدي",
+    "العاصفة",
+    "التحول"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا أردرا: عاصفة تعيد الترتيب",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من تمر به العواصف يحتاج أن يعرف أنها تنتهي.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-ardra.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-punarvasu",
+   "slug": "vedic-nakshatra-punarvasu",
+   "title": "نكشاترا بونارفاسو: العودة إلى البداية",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا بونارفاسو بين الجوزاء والسرطان يحكمها المشتري وديفاتاها أديتي، وتعطي تفاؤلًا وقدرة على التجدد، وتطلب من صاحبها أن يعرف أن العودة ليست تكرارًا.",
+   "keywords": [
+    "بونارفاسو",
+    "النكشاترا",
+    "المشتري",
+    "الفلك الفيدي",
+    "التجدد",
+    "العودة"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا بونارفاسو: العودة إلى البداية",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعود يحتاج أن يعرف أنه لا يعود إلى ما كان.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-punarvasu.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-pushya",
+   "slug": "vedic-nakshatra-pushya",
+   "title": "نكشاترا بوشيا: من يغذي يحتاج أن يغذي نفسه",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا بوشيا في السرطان يحكمها زحل وديفاتاها بريهاسباتي، وتعطي رعاية وقدرة على التغذية، وتطلب من صاحبها أن يعرف أن من يغذي الجميع ينسى نفسه.",
+   "keywords": [
+    "بوشيا",
+    "النكشاترا",
+    "زحل",
+    "الفلك الفيدي",
+    "الرعاية",
+    "التغذية"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا بوشيا: من يغذي يحتاج أن يغذي نفسه",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يعطي كل شيء يحتاج أن يعرف أن العطاء يحتاج مصدرًا.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-pushya.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-ashlesha",
+   "slug": "vedic-nakshatra-ashlesha",
+   "title": "نكشاترا أشليشا: من يعرف ما تحت السطح",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا أشليشا في السرطان يحكمها عطارد وديفاتاها الناغات، وتعطي حدسًا وحساسية وقدرة على قراءة ما لا يُقال، وتطلب من صاحبها أن يعرف أن المعرفة ليست سلاحًا.",
+   "keywords": [
+    "أشليشا",
+    "النكشاترا",
+    "عطارد",
+    "الفلك الفيدي",
+    "الحدس",
+    "الأسرار"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا أشليشا: من يعرف ما تحت السطح",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يرى كل شيء يحتاج أن يعرف متى يصمت.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-ashlesha.json"
+  },
+  {
+   "id": "article-vedic-nakshatra-magha",
+   "slug": "vedic-nakshatra-magha",
+   "title": "نكشاترا ماغا: من يحمل اسم عائلته",
+   "category": "الفلك الفيدي",
+   "excerpt": "نكشاترا ماغا في الأسد يحكمها كيتو وديفاتاها الأسلاف، وتعطي حضورًا وفخرًا وإحساسًا بالانتماء، وتطلب من صاحبها أن يعرف أن الميراث ليس هوية.",
+   "keywords": [
+    "ماغا",
+    "النكشاترا",
+    "كيتو",
+    "الفلك الفيدي",
+    "الأسلاف",
+    "الفخر"
+   ],
+   "coverAlt": "صورة تعبيرية لمقال نكشاترا ماغا: من يحمل اسم عائلته",
+   "coverImage": "assets/images/daily/placeholder-neutral.jpg",
+   "hook": "من يحمل ماضيًا يحتاج أن يعرف أنه ليس ملزمًا به.",
+   "publishedAt": "2026-12-11",
+   "readingTime": 4,
+   "featured": false,
+   "bodyUrl": "assets/data/articles-vedic/vedic-nakshatra-magha.json"
   }
  ]
 }
