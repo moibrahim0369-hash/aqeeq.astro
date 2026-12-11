@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T09:38:13+02:00",
+ "updatedAt": "2026-12-11T10:17:52+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -15010,9 +15010,10 @@
    "coverImage": "assets/images/covers-new/rare-name-on-paper-cup.jpg",
    "hook": "حرف ناقص أو اسم مختلف، وتشعر لحظة أنك لا أحد.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-name-on-paper-cup.json"
+   "bodyUrl": "assets/data/articles-new/rare-name-on-paper-cup.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-door-held-open-stranger",
@@ -15027,9 +15028,10 @@
    "coverImage": "assets/images/covers-new/rare-door-held-open-stranger.jpg",
    "hook": "تسرعين الخطى دون داعٍ، ويبقى الباب مفتوحًا في انتظارك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-door-held-open-stranger.json"
+   "bodyUrl": "assets/data/articles-new/rare-door-held-open-stranger.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-hospital-corridor-night",
@@ -15163,9 +15165,10 @@
    "coverImage": "assets/images/covers-new/rare-stairwell-phone-call.jpg",
    "hook": "مكان بلا نوافذ ولا جمهور، وفيه تقولين ما لا تقولينه في أي غرفة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-stairwell-phone-call.json"
+   "bodyUrl": "assets/data/articles-new/rare-stairwell-phone-call.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-empty-platform-last-train",
@@ -15180,9 +15183,10 @@
    "coverImage": "assets/images/covers-new/rare-empty-platform-last-train.jpg",
    "hook": "أضواء باردة وهواء ساكن، وإحساس غريب بأن العالم نسيك قليلًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-empty-platform-last-train.json"
+   "bodyUrl": "assets/data/articles-new/rare-empty-platform-last-train.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-cake-for-no-reason",
@@ -15214,9 +15218,10 @@
    "coverImage": "assets/images/covers-new/rare-cracked-phone-screen.jpg",
    "hook": "خط رفيع يعبر الزجاج، ومعه تعلمت شيئًا عن الأشياء التي نؤجل إصلاحها.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-cracked-phone-screen.json"
+   "bodyUrl": "assets/data/articles-new/rare-cracked-phone-screen.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-wrong-floor-elevator",
@@ -15231,9 +15236,10 @@
    "coverImage": "assets/images/covers-new/rare-wrong-floor-elevator.jpg",
    "hook": "ثانية من الارتباك أمام باب غير مألوف، ثم ضحكة وعودة هادئة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-wrong-floor-elevator.json"
+   "bodyUrl": "assets/data/articles-new/rare-wrong-floor-elevator.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-the-minute-between-the-end-of-the-film-and-the-lights",
@@ -15248,9 +15254,10 @@
    "coverImage": "assets/images/covers-new/rare-the-minute-between-the-end-of-the-film-and-the-lights.jpg",
    "hook": "وجوه مبللة وأنفاس بطيئة وصمت لا أحد يريد كسره.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-the-minute-between-the-end-of-the-film-and-the-lights.json"
+   "bodyUrl": "assets/data/articles-new/rare-the-minute-between-the-end-of-the-film-and-the-lights.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-bold-scarf-wrapped-neck",
@@ -15367,9 +15374,10 @@
    "coverImage": "assets/images/covers-new/rare-new-city-wandering-lost.jpg",
    "hook": "خريطة مغلقة وخطوات بلا وجهة، ومتعة غريبة في أن لا تعرفي أين أنتِ.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-new-city-wandering-lost.json"
+   "bodyUrl": "assets/data/articles-new/rare-new-city-wandering-lost.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-stranger-dog-greeting",
@@ -15418,9 +15426,10 @@
    "coverImage": "assets/images/covers-new/rare-night-street-light-flicker.jpg",
    "hook": "ضوء متردد يبدأ وينطفئ، وكأنه يفكر في شيء لا تعرفينه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-night-street-light-flicker.json"
+   "bodyUrl": "assets/data/articles-new/rare-night-street-light-flicker.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-grandmother-tells-the-same-story-and-never-finishes",
@@ -15452,9 +15461,10 @@
    "coverImage": "assets/images/covers-new/rare-old-contacts-numbers.jpg",
    "hook": "أسماء لم تُنادَ منذ سنوات، وكل واحد منها باب مغلق بهدوء.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-old-contacts-numbers.json"
+   "bodyUrl": "assets/data/articles-new/rare-old-contacts-numbers.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-bold-opening-car-door-for-you",
@@ -15588,9 +15598,10 @@
    "coverImage": "assets/images/covers-new/rare-handwritten-list-found.jpg",
    "hook": "ورقة صغيرة مطوية، وفيها بيت كامل كان يعيش.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-handwritten-list-found.json"
+   "bodyUrl": "assets/data/articles-new/rare-handwritten-list-found.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-pouring-tea-for-guests",
@@ -15622,9 +15633,10 @@
    "coverImage": "assets/images/covers-new/rare-street-cat-waiting-door.jpg",
    "hook": "لم تدعها أحد، ولم تتبعك، لكنها تعرف موعدك.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-street-cat-waiting-door.json"
+   "bodyUrl": "assets/data/articles-new/rare-street-cat-waiting-door.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-moving-boxes-last-night",
@@ -15639,9 +15651,10 @@
    "coverImage": "assets/images/covers-new/rare-moving-boxes-last-night.jpg",
    "hook": "غرفة فارغة نصف فارغة، وصدى لم تسمعيه من قبل.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-moving-boxes-last-night.json"
+   "bodyUrl": "assets/data/articles-new/rare-moving-boxes-last-night.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-airport-goodbye-hall",
@@ -15775,9 +15788,10 @@
    "coverImage": "assets/images/covers-new/rare-park-bench-sharing.jpg",
    "hook": "نصف متر من الخشب بينكما، وصمت يعرف كل منكما كيف يحترمه.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-park-bench-sharing.json"
+   "bodyUrl": "assets/data/articles-new/rare-park-bench-sharing.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-friends-waiting-at-the-door-after-the-last-exam",
@@ -15809,9 +15823,10 @@
    "coverImage": "assets/images/covers-new/rare-whistling-stranger-street.jpg",
    "hook": "نغمة بلا اسم، وتلازمك ساعات دون أن تعرفي من أين جاءت.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-whistling-stranger-street.json"
+   "bodyUrl": "assets/data/articles-new/rare-whistling-stranger-street.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-lost-earring-search",
@@ -15826,9 +15841,10 @@
    "coverImage": "assets/images/covers-new/rare-lost-earring-search.jpg",
    "hook": "ركبتاك على البلاط ويدك تحت الأريكة، وفجأة يصير الشيء الصغير مهمًا جدًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-lost-earring-search.json"
+   "bodyUrl": "assets/data/articles-new/rare-lost-earring-search.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-balcony-plants-watering",
@@ -15843,9 +15859,10 @@
    "coverImage": "assets/images/covers-new/rare-balcony-plants-watering.jpg",
    "hook": "ماء قليل وانتباه كامل، وعشر دقائق تغيّر طبيعة اليوم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-balcony-plants-watering.json"
+   "bodyUrl": "assets/data/articles-new/rare-balcony-plants-watering.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-bold-fever-forehead-check",
@@ -15962,9 +15979,10 @@
    "coverImage": "assets/images/covers-new/rare-fog-morning-walk.jpg",
    "hook": "ترين خمسة أمتار فقط، وفجأة تصبح الأفكار أقل ضجيجًا.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-fog-morning-walk.json"
+   "bodyUrl": "assets/data/articles-new/rare-fog-morning-walk.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-pharmacy-night-queue",
@@ -15996,9 +16014,10 @@
    "coverImage": "assets/images/covers-new/rare-bicycle-bell-in-the-morning-street.jpg",
    "hook": "رنة معدنية صغيرة وطفل يمر مسرعًا بين الأرصفة.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-bicycle-bell-in-the-morning-street.json"
+   "bodyUrl": "assets/data/articles-new/rare-bicycle-bell-in-the-morning-street.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-newspaper-wrapped-food",
@@ -16013,9 +16032,10 @@
    "coverImage": "assets/images/covers-new/rare-newspaper-wrapped-food.jpg",
    "hook": "أخبار عمرها سنوات، وتقرئينها وأنت تأكلين وكأنها جاءت اليوم.",
    "publishedAt": "2026-12-01",
-   "readingTime": 2,
+   "readingTime": 4,
    "featured": false,
-   "bodyUrl": "assets/data/articles-new/rare-newspaper-wrapped-food.json"
+   "bodyUrl": "assets/data/articles-new/rare-newspaper-wrapped-food.json",
+   "updatedAt": "2026-12-11T09:58:28+02:00"
   },
   {
    "id": "article-rare-old-washing-machine-hum",
