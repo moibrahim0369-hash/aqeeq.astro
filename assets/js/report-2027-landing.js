@@ -150,3 +150,21 @@ window.addEventListener('hashchange',()=>{if(location.hash!=='#year2027'&&dialog
 })();
 
 })();
+
+/* Reuse the site's existing search dialog, including its article results. */
+(() => {
+  const quick = document.querySelector('.aq-strip-search');
+  const native = document.querySelector('[data-aqh-search]');
+  if (!quick || !native) return;
+  quick.addEventListener('click', () => {
+    if (location.hash === '#year2027') {
+      const field = document.getElementById('r27-tool-search-input');
+      if (field && field.getClientRects().length) {
+        field.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        field.focus({preventScroll:true});
+        return;
+      }
+    }
+    native.click();
+  });
+})();
