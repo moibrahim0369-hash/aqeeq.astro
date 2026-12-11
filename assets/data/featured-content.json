@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T14:01:04+02:00",
+ "updatedAt": "2026-12-11T14:06:10+02:00",
  "articles": [
   {
    "id": "article-sun-myth",
@@ -31314,7 +31314,7 @@
    "coverImage": "assets/images/articles/2026-12-11/bird-in-cloth.jpg",
    "hook": "الورقة لم تُقلب بعد، وجسدك يعرف بالفعل.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-moment-of-draw.json"
   },
@@ -31650,7 +31650,7 @@
    "coverImage": "assets/images/articles/2026-12-11/marble-statue.jpg",
    "hook": "الطريق واضح في الصورة، والخوف هو ما يجعله يبدو ملتوياً.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-moon-fear.json"
   },
@@ -31902,7 +31902,7 @@
    "coverImage": "assets/images/articles/2026-12-11/red-eye-macro.jpg",
    "hook": "التسعة ليست النهاية، هي آخر ما قبلها، وهو أصعب ما فيها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-nine-edge.json"
   },
@@ -32375,7 +32375,7 @@
    "coverImage": "assets/images/daily/backcream-hd.jpg",
    "hook": "من يفهم بسرعة يملّ بسرعة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mercury-planet.json"
   },
@@ -32480,7 +32480,7 @@
    "coverImage": "assets/images/daily/bluebutterfly-hd.jpg",
    "hook": "أحد الكوكبين يذيب الحدود، والآخر يهدمها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-neptune-pluto.json"
   },
@@ -32856,7 +32856,7 @@
    "coverImage": "assets/images/daily/colorflames-hd.jpg",
    "hook": "كل قناع مفيد، وكل قناع دائم يصير سجنًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-persona.json"
   },
@@ -33043,7 +33043,7 @@
    "coverImage": "assets/images/daily/facefire-hd.jpg",
    "hook": "كل حب كبير فيه خطر أن يصير حبسًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mother-archetype.json"
   },
@@ -33426,7 +33426,7 @@
    "coverImage": "assets/images/daily/lamp-hd.jpg",
    "hook": "من يحتاج أن يكون على حق لا يستطيع أن يتعلم.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-need-to-be-right.json"
   },
@@ -33546,7 +33546,7 @@
    "coverImage": "assets/images/daily/meditatepastel-hd.jpg",
    "hook": "من يعيش في عين غيره لا يرى نفسه أبدًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-need-approval.json"
   },
@@ -33586,7 +33586,7 @@
    "coverImage": "assets/images/daily/merkaba-hd.jpg",
    "hook": "العودة إلى النمط ليست بداية من الصفر، هي اختبار لما تعلمته.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-old-patterns.json"
   },
@@ -33806,7 +33806,7 @@
    "coverImage": "assets/images/daily/pastelspirits-hd.jpg",
    "hook": "من ينتظر الكمال لا يُرى أبدًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-perfectionism-hiding.json"
   },
@@ -33906,7 +33906,7 @@
    "coverImage": "assets/images/daily/pinkcloud-hd.jpg",
    "hook": "من يعمل فيما يحب يكتشف أن الحب وحده لا يكفي.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-money-from-love.json"
   },
@@ -33926,7 +33926,7 @@
    "coverImage": "assets/images/daily/pinkcloudfig-hd.jpg",
    "hook": "الورقة الواحدة لا تعطيك جوابًا، تعطيك عدسة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-one-card-day.json"
   },
@@ -34126,7 +34126,7 @@
    "coverImage": "assets/images/daily/purplecandle-hd.jpg",
    "hook": "في الليل تسمع خوفك، وفي الصباح تسمع نفسك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-morning-night.json"
   },
@@ -34206,7 +34206,7 @@
    "coverImage": "assets/images/daily/redcream-hd.jpg",
    "hook": "الرفض الذي يظهر في الورق ليس حكمًا، هو إشارة طريق.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-no.json"
   },
@@ -34326,7 +34326,7 @@
    "coverImage": "assets/images/daily/ref-creamflow-hd.jpg",
    "hook": "من يشعر بأنه لن يكفيه شيء، لا يكفيه شيء.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-money-fear.json"
   },
@@ -34566,7 +34566,7 @@
    "coverImage": "assets/images/daily/ref-pinkhaze-hd.jpg",
    "hook": "من ينتقل يترك شيئًا لا يعرف قيمته إلا بعد شهرين.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-moving-city.json"
   },
@@ -34586,7 +34586,7 @@
    "coverImage": "assets/images/daily/ref-prayhands-hd.jpg",
    "hook": "من يحمل والدًا يكبر يشعر أنه صار والدًا بلا أن يختار.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-parent-ages.json"
   },
@@ -34926,7 +34926,7 @@
    "coverImage": "assets/images/daily/stretchcat-hd.jpg",
    "hook": "من يجلس كثيرًا يفكر كثيرًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-movement-ritual.json"
   },
@@ -35046,7 +35046,7 @@
    "coverImage": "assets/images/daily/triptych-hd.jpg",
    "hook": "أول من علّمك كيف تُحَب لم يكن يعرف أنه يعلّمك.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mother-wound.json"
   },
@@ -35126,7 +35126,7 @@
    "coverImage": "assets/images/daily/waterrings-hd.jpg",
    "hook": "من يعود إلى مجموعته القديمة يشعر أنه يمثل دورًا حفظه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-outgrown-friends.json"
   },
@@ -35245,7 +35245,7 @@
    "coverImage": "assets/images/home/hero-bust.jpg",
    "hook": "من لا يستطيع أن يقول لا لعائلته يقول نعم لشيء يكرهه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-no-to-family.json"
   },
@@ -35285,7 +35285,7 @@
    "coverImage": "assets/images/home/hero-plate-m.jpg",
    "hook": "من ينتظر اعتذارًا يعطي شخصًا آخر مفتاح راحته.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-no-apology.json"
   },
@@ -35425,7 +35425,7 @@
    "coverImage": "assets/images/home/planets/planet-moon.png",
    "hook": "المرآة لا تُظهر الوجه، تُظهر الحكم الذي تحمله عنه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-mirror.json"
   },
@@ -35885,7 +35885,7 @@
    "coverImage": "assets/images/vedic/5.jpg",
    "hook": "من يهاجر يترك أشياء لم يعرف أنها كانت مهمة إلا بعد أن تركها.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-migration.json"
   },
@@ -36105,7 +36105,7 @@
    "coverImage": "assets/images/vedic/sade.jpg",
    "hook": "من يحتفظ بشيء يحتفظ بشخص لا يستطيع أن يتركه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-object-kept.json"
   },
@@ -36125,7 +36125,7 @@
    "coverImage": "assets/images/vedic/spirit.jpg",
    "hook": "من ينظر في صوره القديمة يرى ما اختار أن يتذكره، لا ما حدث.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-photographs.json"
   },
@@ -36165,7 +36165,7 @@
    "coverImage": "assets/images/vedic/year.jpg",
    "hook": "من يحن إلى الماضي يحن إلى نسخة منه لم تكن كاملة.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-nostalgia.json"
   },
@@ -36565,7 +36565,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-borrowed-charger-cafe.jpg",
    "hook": "من تعلّم أن يطيع لا يعرف أحيانًا أن له رأيًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-obedience.json"
   },
@@ -36665,7 +36665,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-child-asks-why-sky-blue.jpg",
    "hook": "من لا يسأل لا يعرف ما يمكن أن يحصل عليه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 3,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-negotiating.json"
   },
@@ -36765,7 +36765,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-coin-rolling-chase.jpg",
    "hook": "من لا يعطي نفسه إذنًا ينتظر عمرًا كاملًا.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-own-permission.json"
   },
@@ -37205,7 +37205,7 @@
    "coverImage": "assets/images/articles/2026-12-11-covers2/rare-flood-street-neighbors-carry-water.jpg",
    "hook": "من يُفهم خطأً كل مرة يبدأ في تقصير كلامه.",
    "publishedAt": "2026-12-11",
-   "readingTime": 4,
+   "readingTime": 5,
    "featured": false,
    "bodyUrl": "assets/data/articles-tarot/tarot-misunderstood.json"
   },
