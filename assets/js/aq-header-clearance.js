@@ -49,3 +49,79 @@
   addEventListener('load', onRoute, {once:true});
   onRoute();
 })();
+
+/* These chart sheets were the remaining ones that placed a finished reading below
+   the original form. Observe only their own completed result, not a submit or
+   change to a field. Other charts retain their existing result screens. */
+(() => {
+  const layouts = [
+    ['kigaku', 'kg-form', 'kg-result'],
+    ['ziwei', 'zw-form', 'zw-result']
+  ];
+  const panels = layouts.map(([sectionId, formId, resultId]) => {
+    const section = document.getElementById(sectionId);
+    const form = section?.querySelector('#' + formId);
+    const result = section?.querySelector('#' + resultId);
+    return form && result && {section, form, result};
+  }).filter(Boolean);
+  if (!panels.length) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    html body :is(#kigaku,#ziwei)[data-aq-reading-view] :is(#kg-form,#zw-form,.mxp-head,.mxp-axes,.aq-native-context){display:none!important}
+    html body :is(#kigaku,#ziwei) .aq-reading-return{width:min(100%,1180px);margin:10px auto 16px;scroll-margin-block-start:12px}
+    html body :is(#kigaku,#ziwei) .aq-reading-return[hidden]{display:none!important}
+    html body :is(#kigaku,#ziwei) .aq-reading-edit{min-height:44px;padding:8px 18px;font:inherit;font-weight:650;color:#692338;background:#fffaf0;border:1px solid #c6a575;border-radius:999px;cursor:pointer}
+    html body :is(#kigaku,#ziwei) .aq-reading-edit:focus-visible{outline:2px solid #692338;outline-offset:3px}
+  `;
+  document.head.append(style);
+  for (const {section, form, result} of panels) {
+    const row = document.createElement('div');
+    row.className = 'aq-reading-return';
+    row.hidden = true;
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'aq-reading-edit';
+    edit.textContent = 'تعديل البيانات';
+    edit.setAttribute('aria-controls', form.id);
+    row.append(edit);
+    result.before(row);
+    let showing = false, previousDisplay;
+    function setFormHidden(hide) {
+      // Existing chart-theme styles set display with !important even after success.
+      if (hide) {
+        previousDisplay = [form.style.getPropertyValue('display'), form.style.getPropertyPriority('display')];
+        form.style.setProperty('display', 'none', 'important');
+      } else if (previousDisplay) {
+        if (previousDisplay[0]) form.style.setProperty('display', previousDisplay[0], previousDisplay[1]);
+        else form.style.removeProperty('display');
+        previousDisplay = null;
+      }
+    }
+    function update() {
+      const ready = !result.hidden && result.childElementCount > 0;
+      if (ready === showing) return;
+      showing = ready;
+      setFormHidden(ready);
+      row.hidden = !ready;
+      section.toggleAttribute('data-aq-reading-view', ready);
+      if (!ready || !section.getClientRects().length) return;
+      // Supersede the old smooth-scroll to the result below the form.
+      try { section.scrollTo({top:0, behavior:'instant'}); } catch { section.scrollTop = 0; }
+      edit.focus({preventScroll:true});
+    }
+    edit.addEventListener('click', () => {
+      result.hidden = true;
+      result.replaceChildren();
+      update();
+      try { section.scrollTo({top:0, behavior:'instant'}); } catch { section.scrollTop = 0; }
+      // Keep every input value so a correction never requires re-entering the form.
+      if (!form.hasAttribute('tabindex')) form.tabIndex = -1;
+      form.focus({preventScroll:true});
+    });
+    new MutationObserver(update).observe(result, {
+      childList:true, attributes:true, attributeFilter:['hidden']
+    });
+    update();
+  }
+})();
