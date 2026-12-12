@@ -1,7 +1,7 @@
 /* عقيق أسترو — Service Worker: إشعارات الويب + تحديث فوري للصفحات.
    سياسة التخزين: شبكة-أولًا للصفحات (HTML). مفيش خدمة نسخة قديمة أبدًا.
    الأصول الثابتة بأسماء فيها بصمة بتتخدم من الشبكة عادي، والكاش بيتشال عند كل تفعيل. */
-var CACHE = 'aq-sw-pages-202612071015';
+
 /* كاش الصور: GitHub Pages بيفرض max-age=600 على كل حاجة، فالصور كانت بتتنزّل كل 10 دقايق.
    الصور هنا بتتخدم من الكاش فورًا وبتتحدّث في الخلفية (stale-while-revalidate) — نفس الصورة لو اتغيّر
    محتواها بنفس الاسم بتوصل في الزيارة اللي بعدها. */
@@ -11,7 +11,7 @@ self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) {
   event.waitUntil(self.clients.claim().then(function () {
     return caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== IMG; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k.indexOf('aq-sw-pages-') === 0; }).map(function (k) { return caches.delete(k); }));
     });
   }));
 });
@@ -38,25 +38,24 @@ function imgServe(req) {
   }).catch(function () { return fetch(req); });
 }
 
-/* شبكة-أولًا للصفحات: أي تحديث في الموقع بيوصل على طول. الكاش للطوارئ بس. */
+/* Never substitute stale HTML (or the homepage) for an unavailable route. */
+function unavailable() {
+  return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تعذّر تحميل الصفحة | عقيق أسترو</title><style>body{background:#fffbf3;color:#541f34;font:1rem/1.7 system-ui,sans-serif;margin:12vh auto;padding:24px;max-width:28rem}button{font:inherit;padding:.45rem 1rem;color:inherit;background:#f2e3ca;border:1px solid #bd9971;border-radius:18px}</style><h1>تعذّر تحميل الصفحة</h1><p>اتأكد من اتصالك بالإنترنت وحاول تاني.</p><button type="button" onclick="location.reload()">حاول مرة تانية</button>', {
+    status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}
+  });
+}
 self.addEventListener('fetch', function (event) {
-  var req = event.request;
-  if (req.method === 'GET') {
-    var u;
-    try { u = new URL(req.url); } catch (e) { u = null; }
-    if (u && u.origin === self.location.origin && /^\/assets\/(images|art)\//.test(u.pathname)) {
-      event.respondWith(imgServe(req));
-      return;
-    }
+  var req=event.request;
+  if(req.method!=='GET')return;
+  var u=new URL(req.url);
+  if(u.origin!==self.location.origin)return;
+  if(req.mode==='navigate'){
+    event.respondWith(fetch(req,{cache:'no-store'}).then(function(response){
+      return response.status>=500?unavailable():response;
+    }).catch(unavailable));
+    return;
   }
-  if (req.method !== 'GET' || req.mode !== 'navigate') return;
-  event.respondWith(
-    fetch(req, { cache: 'no-store' }).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
-      return res;
-    }).catch(function () { return caches.match(req).then(function (r) { return r || caches.match('/'); }); })
-  );
+  if(/^\/assets\/(images|art)\//.test(u.pathname))event.respondWith(imgServe(req));
 });
 
 self.addEventListener('push', function (event) {

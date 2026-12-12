@@ -5,19 +5,7 @@
 
   /* ---------- ١) التسجيل والتحديث ---------- */
   if ('serviceWorker' in navigator) {
-    var reloading = false;
-    var hadController = !!navigator.serviceWorker.controller; /* أول تثبيت: مفيش تحميل سابق يستحق إعادة التحميل */
-    navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!hadController) return;
-      if (reloading) return;
-      reloading = true;
-      try {
-        if (sessionStorage.getItem('aq-sw-reloaded') === '1') return;
-        sessionStorage.setItem('aq-sw-reloaded', '1');
-      } catch (e) {}
-      location.reload();
-    });
-
+    /* Release boot refreshes only when a newer published version is verified. */
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
         function check() { try { reg.update(); } catch (e) {} }

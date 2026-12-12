@@ -553,3 +553,9 @@ html body .swm-day > p:not(.swm-day-lead){
   display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
   overflow:hidden!important;
 }
+
+/* Keep the existing art frame, never stretch desktop artwork into it. */
+@media(max-width:760px){
+html body #home.aqh .aqh-hero .aqh-hero-band.hs-band .hs-plate:not(#_a):not(#_b):not(#_c):not(#_d){display:block!important;aspect-ratio:920/880!important;height:auto!important;object-fit:cover!important;object-position:35% center!important}
+}
+html body #home.aqh .aqh-hero .hs-copy h1.aqh-title::after{content:none!important}

@@ -16,7 +16,7 @@ const rel = process.argv[2] || new Date().toISOString().replace(/\D/g, '').slice
 const SKIP_DIRS = new Set(['node_modules', '.git', '.github']);
 const ROOT_INDEX = new Set(['index.html', 'index.src.html']);
 
-const BOOT = (r) => '<script id="aq-release-boot">(function(){var R="' + r + '";window.AQ_RELEASE=R;function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){if(!j||!j.release||j.release===R)return;var k="aq-rel-try",t=sessionStorage.getItem(k);if(t===j.release)return;sessionStorage.setItem(k,j.release);var u=new URL(location.href);u.searchParams.set("_r",j.release);location.replace(u.href)}).catch(function(){})}catch(e){}}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});chk()})();</script>';
+const BOOT = (r) => fs.readFileSync(path.join(__dirname, 'release-boot.html'), 'utf8').trim().replace('__AQ_RELEASE__', r);
 
 /* src/href pointing at a local .js/.css/.webmanifest, any existing query, optional fragment kept */
 const REF = /((?:src|href)=")((?!https?:|\/\/|#|data:|mailto:|tel:)[^"?#]+\.(?:js|css|webmanifest))(?:\?[^"#]*)?(#[^"]*)?(")/g;
@@ -40,7 +40,7 @@ let touched = 0;
 for (const p of files) {
   let s = fs.readFileSync(p, 'utf8');
   const before = s;
-  if (ROOT_INDEX.has(path.relative(ROOT, p))) s = s.replace(/<script id="aq-release-boot">[\s\S]*?<\/script>/, '');
+  if (ROOT_INDEX.has(path.relative(ROOT, p))) s = s.replace(/<script id="aq-release-boot">[\s\S]*?<\/script>/, '').replace(/<style id="aq-page-progress-style">[\s\S]*?<\/style>/, '');
   s = s.replace(REF, '$1$2?v=' + rel + '$3$4');
   s = s.replace(INLINE, '$1?v=' + rel);
   if (ROOT_INDEX.has(path.relative(ROOT, p))) s = s.replace(/<head>/, '<head>' + BOOT(rel));
