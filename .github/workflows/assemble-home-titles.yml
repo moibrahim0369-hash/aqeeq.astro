@@ -1,0 +1,24 @@
+name: Assemble scoped homepage editorial styling
+on:
+  push:
+    branches: [release/home-titles-20261212]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/release/home-titles-20261212'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 scripts/Apply-Home-Editorial-Labels.py
+          node --check assets/js/aq-bundle-9-50c9c07729.js
+          node --test tests/home-forecast-first-paint.test.mjs
+          git diff --check
+          grep -q 'عرض مكتبة عقيق' index.html
+          grep -q '<footer class="foot"' index.html
+          if git grep -q 'id="aqh-guide-title"' -- 'index.html' 'life-path/index.html'; then exit 1; fi
+          git add -u -- '*.html' 'assets/js/*.js'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Remove the retired guide from home shells and align their section labels'
+          git push origin HEAD:refs/heads/release/home-titles-20261212
