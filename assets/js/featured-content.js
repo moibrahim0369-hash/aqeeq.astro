@@ -489,10 +489,25 @@
     host.innerHTML = '<div class="fc-art"><div class="fc-msg"><p>هذا المحتوى غير متاح حاليًا.</p><a class="fc-btn" href="#featured-content"><span>رجوع إلى المحتوى المميز</span>' + ARROW + '</a></div></div>';
     document.title = 'محتوى غير متاح | AQEQ ASTRO';
   }
+  function matchingPrerender(host, slug) {
+    var art = host && $('[data-fc-prerender]', host);
+    return art && art.getAttribute('data-fc-prerender') === slug && $('#fc-art-title', art) && $('.fc-body', art) ? art : null;
+  }
+  function wirePrerender(art, slug) {
+    if (!art || art._fcWired) return;
+    var act = $('.fc-actions', art), title = $('#fc-art-title', art);
+    if (!act || !title) return;
+    art._fcWired = true;
+    var info = { title: title.textContent, slug: slug };
+    act.insertAdjacentHTML('beforeend', '<div class="fc-end-tools"><span class="fc-share"><button type="button" class="fc-fab" data-fc-share aria-haspopup="menu" aria-expanded="false" aria-label="مشاركة المقال">' + ICO.share + '</button>' + shareMenuFor(info) + '</span></div>');
+    wireShare(art, info);
+  }
   function showReader(slug) {
     var a = bySlug(slug), host = $('#fc-reader-body');
-    reader.classList.add('fc-open'); reader.scrollTop = 0;
+    var prerender = matchingPrerender(host, slug);
+    reader.classList.add('fc-open'); if (!prerender) reader.scrollTop = 0;
     if (!a) {
+      if (prerender) { wirePrerender(prerender, slug); return; }
       /* كاش محلي قديم (زيارة سابقة) + فشل تحميل الشبكة = المقال الجديد مش موجود في القائمة.
          جرّب الشبكة مرة تانية قبل ما نقول «غير متاح». */
       if (offline && !showReader._netTried) {
@@ -505,16 +520,18 @@
     }
     showReader._netTried = false;
     if (a.bodyUrl && !Array.isArray(a.body)) {
-      host.innerHTML = '<div class="fc-art"><p role="status">جارٍ تحميل المقال...</p></div>';
+      if (prerender) wirePrerender(prerender, slug);
+      else host.innerHTML = '<div class="fc-art"><p role="status">جارٍ تحميل المقال...</p></div>';
       ensureBody(a).then(function () {
         if (currentSlug() === slug) showReader(slug);
       }).catch(function () {
-        if (currentSlug() !== slug) return;
+        if (currentSlug() !== slug || matchingPrerender(host, slug)) return;
         host.innerHTML = '<div class="fc-art"><p role="status">تعذّر تحميل المقال. حاول مرة أخرى.</p><button type="button" class="fc-btn" data-body-retry>إعادة المحاولة</button></div>';
         $('[data-body-retry]', host).addEventListener('click', function () { showReader(slug); });
       });
       return;
     }
+    if (prerender && (!Array.isArray(a.body) || !a.body.length)) return;
     document.title = a.title + ' | AQEQ ASTRO';
     try { document.documentElement.setAttribute('data-aq-lib', ''); } catch (e) { }
     var rel = related(a);
@@ -579,7 +596,12 @@
   /* ---------- التوجيه ---------- */
   function route() {
     var art = document.documentElement.getAttribute('data-aq-article');
-    if (art) { list.classList.add('fc-open'); if (loadState === 'ready') showReader(art); else reader.classList.add('fc-open'); return; }
+    if (art) {
+      list.classList.add('fc-open');
+      if (loadState === 'ready') showReader(art);
+      else { reader.classList.add('fc-open'); wirePrerender(matchingPrerender($('#fc-reader-body'), art), art); }
+      return;
+    }
     var h = decodeURIComponent(location.hash || ''), m;
     if ((m = /^#article-([\w-]+)$/.exec(h))) { location.replace('#featured-content/' + m[1]); return; }
     if ((m = /^#featured-content\/([\w-]+)(?:\?from=([\w-]+))?$/.exec(h))) {
