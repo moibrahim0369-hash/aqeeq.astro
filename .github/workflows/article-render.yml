@@ -1,0 +1,22 @@
+name: Build public article pages
+on:
+  push:
+    branches:
+      - seo/article-render-20261212
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/seo/article-render-20261212'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          node scripts/prerender-articles.mjs --all
+          node scripts/prerender-articles.mjs --all --check
+          node --test tests/article-prerender.test.mjs
+          git add -- articles/
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='Aqeeq article builder' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Generate public article pages from the approved catalog'
+          git push origin HEAD:refs/heads/seo/article-render-20261212
