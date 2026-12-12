@@ -19,3 +19,16 @@
 #signs #sg-editorial .sgf-more summary{padding:10px 0}
 #signs #sg-editorial .sgf-more[open] summary{margin-bottom:6px}
 #signs #sg-editorial .sgf-retry{min-height:42px;padding:4px 9px;margin-inline-end:12px;background:#f7ecdb;border:1px solid #e6d6bd;border-radius:8px;font-family:inherit}
+
+/* Predictions are one native tab, never an extra banner above the tab row. */
+#signs #panel.sgf-open > :not(.sgq-sp,.sg-tabs-sub,#sg-editorial,.sgq-foot){display:none!important}
+#signs #panel #sg-editorial{padding:0;margin:0 0 16px;border:0;border-radius:0;background:transparent;box-shadow:none}
+#signs #panel #sg-editorial .sgf-head{display:block;margin:0 0 10px}
+#signs #panel #sg-editorial :is(.sgf-mark,.sgf-kicker){display:none!important}
+#signs #panel #sg-editorial h3{line-height:1.55}
+#signs #panel #sg-editorial .sgf-periods{background:#fffbf3;border-color:#dbc39c;margin-bottom:12px}
+#signs #panel #sg-editorial .sgf-periods button{color:#4b222f;font-weight:800}
+#signs #panel #sg-editorial .sgf-periods button[aria-pressed=true]{color:#fff8eb;background:#6b263a;border-color:#6b263a}
+#signs #panel #sg-editorial .sgf-date{color:#593c27}
+#signs #panel #sg-editorial [data-sgf-copy]{border:1px solid #e5d7c0;border-radius:15px;background:#fffdf9;padding:clamp(12px,3vw,20px)}
+#signs #panel #sg-editorial .sgf-periods button:focus-visible{outline:2px solid #845223!important;outline-offset:2px!important}

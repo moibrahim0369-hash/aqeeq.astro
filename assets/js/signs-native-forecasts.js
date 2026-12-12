@@ -3,7 +3,10 @@
   const base = document.getElementById('sg-editorial');
   const picker = document.getElementById('picker');
   const page = document.getElementById('signs');
-  if (!base || !picker || !page) return;
+  const pane = page?.querySelector('#panel');
+  if (!base || !picker || !page || !pane) return;
+  base.setAttribute('role','tabpanel');
+  base.setAttribute('aria-labelledby','sgf-native-tab');
 
   const periods = { today:'اليوم', week:'الأسبوع', month:'الشهر', year:'السنة' };
   const signs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
@@ -16,6 +19,47 @@
   const cache = new Map();
   let period = Object.hasOwn(periods,args.get('forecast')) ? args.get('forecast') : 'today';
   let request = 0, prior = '', applied = false, retried = 0;
+  let active = args.has('forecast'), nativeSelection = 'pulse';
+
+  // The host re-creates its native tab row on every sign/tab selection. Reattach
+  // our existing panel and tab after each native render; don't replace its engine.
+  function syncTabs() {
+    const row = pane.querySelector('.sg-tabs-sub');
+    const onPage = location.hash === '#signs';
+    if (!row) {
+      pane.classList.remove('sgf-open');
+      base.hidden = true;
+      return null;
+    }
+    const original = Array.from(row.querySelectorAll('button[data-sgsub]'));
+    if (original.length !== 3) return null;
+    const nativeActive = original.find(b => b.getAttribute('aria-selected') === 'true');
+    if (nativeActive) nativeSelection = nativeActive.dataset.sgsub;
+    let tab = row.querySelector('#sgf-native-tab');
+    if (!tab) {
+      tab = make('button');
+      tab.type = 'button';
+      tab.id = 'sgf-native-tab';
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-controls',base.id);
+      tab.innerHTML = '<i class="sg-sti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1 1 0 0 1 1 1v15H4V5a1 1 0 0 1 1-1zM4 9h16M8 3v3m8-3v3m-7 8h6m-3-3v6"/></svg></i><span>التوقعات</span>';
+      row.append(tab);
+      // The original stylesheet fixes the number of columns to three.
+      row.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
+    }
+    if (base.parentElement !== pane) row.after(base);
+    const open = active && onPage;
+    original.forEach(b => {
+      const current = !open && b.dataset.sgsub === nativeSelection;
+      b.setAttribute('aria-selected',String(current));
+      b.tabIndex = current ? 0 : -1;
+    });
+    tab.setAttribute('aria-selected',String(open));
+    tab.tabIndex = open ? 0 : -1;
+    pane.classList.toggle('sgf-open',open);
+    base.hidden = !open;
+    return row;
+  }
 
   const make = (name, value, cls) => {
     const n = document.createElement(name);
@@ -87,6 +131,7 @@
     }
   }
   async function refresh() {
+    let row = syncTabs();
     if (location.hash !== '#signs') return;
     const choices = Array.from(picker.querySelectorAll('.sg-pick'));
     if (choices.length !== 12) return;
@@ -96,16 +141,24 @@
       if (mode?.dataset.sgtab === 'traits') page.querySelector('[data-sgtab="forecast"]')?.click();
       if (choices[requestedSign].getAttribute('aria-pressed') !== 'true') choices[requestedSign].click();
       mode = page.querySelector('[data-sgtab][aria-selected="true"]');
+      row = syncTabs();
     }
     const index = choices.findIndex(el => el.getAttribute('aria-pressed') === 'true');
-    base.hidden = mode?.dataset.sgtab === 'traits' || index < 0;
-    if (base.hidden) return;
+    if (!row || !active || mode?.dataset.sgtab === 'traits' || index < 0) return;
     const key = period;
     const sig = index + ':' + key + (key === 'today' ? ':' + new Date().toDateString() : '');
     if (sig === prior) return;
     prior = sig;
     const mine = ++request;
-    buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.sgfPeriod === key)));
+    buttons.forEach(b => {
+      const current = b.dataset.sgfPeriod === key;
+      b.setAttribute('aria-pressed',String(current));
+      // Host styles use many important selectors targeting all sign controls.
+      // Scope the guaranteed contrast to these four buttons only.
+      b.style.setProperty('background',current ? '#6b263a' : 'transparent','important');
+      b.style.setProperty('color',current ? '#fff8eb' : '#4b222f','important');
+      b.style.setProperty('border-color',current ? '#6b263a' : 'transparent','important');
+    });
     title.textContent = 'توقعات برج ' + names[index];
     content.setAttribute('aria-busy','true');
     content.replaceChildren(make('p','جارٍ تحميل توقعات ' + periods[key] + '…','sgf-date'));
@@ -127,7 +180,38 @@
   }
   for (const b of buttons) b.addEventListener('click',() => { period=b.dataset.sgfPeriod; refresh(); });
   new MutationObserver(refresh).observe(picker,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
-  page.addEventListener('click',e => { if (e.target.closest('[data-sgtab]')) queueMicrotask(refresh); });
+  new MutationObserver(refresh).observe(pane,{childList:true});
+  // Let the host's original button handler run for its three tabs. Restore the
+  // selected state first, including if the host doesn't re-render the same tab.
+  page.addEventListener('click',e => {
+    if (e.target.closest('#sgf-native-tab')) {
+      active = true;
+      refresh();
+    } else if (e.target.closest('.sg-tabs-sub [data-sgsub]')) {
+      if (active) {
+        active = false;
+        syncTabs();
+      }
+      queueMicrotask(refresh);
+    } else if (e.target.closest('[data-sgtab]')) {
+      if (e.target.closest('[data-sgtab]').dataset.sgtab === 'traits') active = false;
+      queueMicrotask(refresh);
+    }
+  },true);
+  page.addEventListener('keydown',e => {
+    const row = e.target.closest('.sg-tabs-sub');
+    if (!row || !['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return;
+    const tabs = Array.from(row.querySelectorAll('button[role="tab"]'));
+    const at = tabs.indexOf(e.target);
+    if (at < 0) return;
+    e.preventDefault();
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const offset = (e.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1);
+    const target = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs.at(-1) : tabs[(at + offset + tabs.length) % tabs.length];
+    const native = target.dataset.sgsub;
+    target.click();
+    queueMicrotask(() => (native ? pane.querySelector('[data-sgsub="' + native + '"]') : pane.querySelector('#sgf-native-tab'))?.focus());
+  });
   window.addEventListener('hashchange',refresh);
   window.addEventListener('focus',refresh);
   refresh();
