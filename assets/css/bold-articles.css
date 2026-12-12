@@ -273,3 +273,42 @@ html body .bg-energy .bg-row .bg-body strong{color:#3a1f2a!important;text-shadow
   background:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 2px,transparent 2px 9px)!important;
   opacity:.5!important;
 }
+
+
+/* Bold listing only: cards own the frame; cover dimensions cannot size the grid. */
+#boldGrid .bg-grid2,
+#boldGrid .bg-card2,
+#boldGrid .bg-card2-b {
+  min-inline-size:0;
+}
+#boldGrid .bg-card2-img {
+  position:relative;
+  flex:0 0 auto;
+  inline-size:100%;
+  block-size:auto;
+  aspect-ratio:1 / 1;
+  box-sizing:border-box;
+}
+#boldGrid .bg-card2-img > img {
+  position:absolute;
+  inset:0;
+  inline-size:100%;
+  block-size:100%;
+  max-inline-size:100%;
+  object-fit:cover;
+  object-position:center;
+}
+#boldGrid .bg-card2-b {
+  overflow-wrap:anywhere;
+}
+@supports not (aspect-ratio: 1 / 1) {
+  #boldGrid .bg-card2-img { block-size:0; padding-block-start:100%; }
+}
+
+/* A clear end to the reading archive, separate from the artwork grid. */
+.bg-end{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;width:min(1080px,100% - 28px);margin:4px auto 30px;padding:clamp(16px,4vw,27px);border:1px solid #795445;border-radius:20px;background:#491c2c;color:#fff4e5}
+.bg-end h2{color:#fff4e5;font-size:clamp(1.1rem,4vw,1.4rem);margin:0 0 5px}
+.bg-end p{color:#edd8c9;line-height:1.55;margin:0;font-size:.95rem}
+.bg-end nav{display:flex;flex-wrap:wrap;gap:8px}
+.bg-end a{display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;border:1px solid #a87e67;border-radius:999px;color:#ffefdb;font-weight:700;text-decoration:none}
+.bg-end a:hover,.bg-end a:focus-visible{color:#381724;background:#f3d9ad;outline:2px solid #f3d9ad;outline-offset:3px}

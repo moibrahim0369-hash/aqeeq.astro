@@ -1,0 +1,25 @@
+/* Native horizontal scroll; the transit cards follow the forecast rail dimensions. */
+html body #home.aqh #nowtr .nt-track{box-sizing:border-box;display:flex;align-items:stretch;gap:12px!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:4px 36px 18px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory!important;scroll-padding-inline:36px!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
+html body #home.aqh #nowtr .nt-track>.nt-card{box-sizing:border-box;flex:0 0 318px!important;width:318px!important;min-width:0!important;max-width:none!important;height:148px!important;min-height:0!important;max-height:none!important;border-radius:24px!important;scroll-snap-align:start!important;-webkit-user-drag:none}
+html body #home.aqh #nowtr .nt-track>.nt-card:focus-visible{outline:2px solid #fff3cd;outline-offset:-4px}
+html body #home.aqh #nowtr .nt-track>.nt-card .nt-tx{box-sizing:border-box;width:59%;min-width:0;padding-inline:14px 5px}
+html body #home.aqh #nowtr .nt-track>.nt-card .nt-tx :is(strong,em,small){overflow-wrap:anywhere}
+html body #home.aqh #nowtr .nt-track>.nt-card .nt-vis{width:39%;max-width:146px;left:4px}
+html body #home.aqh #nowtr .nt-track>.nt-card .nt-cons{min-width:0;max-width:100%}
+html body #home.aqh #nowtr .nt-track>.nt-card .nt-cons .dfx-cn{max-width:100%;min-width:0}
+html body #home.aqh #nowtr .nt-track>.nt-card .nt-cons.nt-two .dfx-cn{max-width:44%}
+@media (max-width:760px){
+  html body #home.aqh #nowtr .nt-track{gap:16px!important;padding:4px 16px 16px!important;scroll-padding-inline:16px!important}
+  html body #home.aqh #nowtr .nt-track>.nt-card{flex:0 0 100%!important;width:100%!important;max-width:100%!important;height:clamp(174px,46vw,208px)!important;scroll-snap-stop:always;transform:none!important;transition:none!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  html body #home.aqh :is(#nowtr .nt-track,#dfx .dfx-track){scroll-behavior:smooth}
+  #home #nowtr .aq-transit-observed .nt-card .nt-vis{scale:.95;opacity:.76;transition:scale .28s cubic-bezier(.22,.7,.25,1),opacity .28s ease-out}
+  #home #nowtr .aq-transit-observed .nt-card.aq-transit-in-view .nt-vis{scale:1;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html body #home.aqh :is(#nowtr .nt-track,#dfx .dfx-track){scroll-behavior:auto!important}
+  html body #home.aqh #nowtr .nt-track .nt-card,html body #home.aqh #nowtr .nt-track .nt-card .nt-vis{transition:none!important;animation:none!important}
+}
+
+@media (min-width:761px){html body #home.aqh #dfx .dfx-track:not(#_gap1):not(#_gap2):not(#_gap3):not(#_gap4){gap:12px!important}}

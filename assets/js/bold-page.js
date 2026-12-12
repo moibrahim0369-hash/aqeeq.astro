@@ -27,11 +27,24 @@
     catch (e) { return String(d || ''); }
   }
 
-  // a url() inside a custom property resolves against the stylesheet that uses
-  // it, not the page, so hand it an absolute url
-  function absImg(p) {
-    try { return new URL(String(p), document.baseURI).href; } catch (e) { return String(p); }
+  // Covers are site assets, not relative to the document or any stylesheet.
+  function coverSrc(raw) {
+    if (typeof raw !== 'string' || !raw.trim()) return '';
+    try {
+      var u = new URL(raw, location.origin + '/');
+      if (u.origin !== location.origin || !/^\/assets\/images\//.test(u.pathname) || /placeholder/i.test(u.pathname)) return '';
+      return u.pathname + u.search;
+    } catch (e) { return ''; }
   }
+
+  // Image error does not bubble. Capture once so it also covers “عرض المزيد”.
+  grid.addEventListener('error', function (e) {
+    var img = e.target, media = img && img.parentNode;
+    if (!media || !media.classList || !media.classList.contains('bg-card2-img') || img.tagName !== 'IMG') return;
+    media.classList.add('bg-card2-ph');
+    // Keep the frame and article link; removing the failed element cannot loop.
+    img.remove();
+  }, true);
 
   /* rhythm per section: wide + square, then three squares; the wide card alternates side each round.
      leftovers: 1 -> one wide, 2 -> two halves, 3 -> three squares, 4 -> four halves */
@@ -42,12 +55,12 @@
     return 'm-s';
   }
   function card(a, cls) {
-    var src = (a.coverImage && !/placeholder/i.test(String(a.coverImage))) ? absImg(a.coverImage) : '';
+    var src = coverSrc(a.coverImage);
     var mins = a.readingTime ? (a.readingTime + ' دقائق قراءة') : '';
     var date = a.publishedAt ? fmtDate(a.publishedAt) : '';
     var meta = [mins, date].filter(Boolean).join(' \u00b7 ');
     return '<a class="bg-card2 ' + (cls || '') + '" href="/articles/' + esc(a.slug) + '">' +
-      (src ? '<span class="bg-card2-img"><img src="' + esc(src) + '" alt="' + esc(a.coverAlt || '') + '" loading="lazy" decoding="async"></span>' : '<span class="bg-card2-img bg-card2-ph"></span>') +
+      (src ? '<span class="bg-card2-img"><img src="' + esc(src) + '" alt="' + esc(a.coverAlt || '') + '" width="320" height="320" loading="lazy" decoding="async"></span>' : '<span class="bg-card2-img bg-card2-ph"></span>') +
       '<span class="bg-card2-b">' + (a.category ? '<span class="bg-cat">' + esc(a.category) + '</span>' : '') +
       '<strong>' + esc(a.title) + '</strong>' +
       (meta ? '<span class="bg-meta">' + esc(meta) + '</span>' : '') +
