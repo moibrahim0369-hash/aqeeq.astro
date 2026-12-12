@@ -1,3 +1,19 @@
+/* Keep the home hero from painting while a tool takes over. Never change layout on Home. */
+(function () {
+  if (!document.getElementById('aq-route-early')) return;
+  var root = document.documentElement;
+  var style = document.createElement('style');
+  style.id = 'aq-tool-first-paint';
+  style.textContent = 'html[data-aqr]:not([data-aqr="home"]) body main > #home.aqh{display:none!important}';
+  document.head.appendChild(style);
+  function sync() {
+    var hash = location.hash || (window.AqNativeRoute && window.AqNativeRoute.hash) || '#home';
+    root.setAttribute('data-aqr', hash.slice(1).split(/[/?]/)[0] || 'home');
+  }
+  sync();
+  addEventListener('hashchange', sync, true);
+  addEventListener('pageshow', sync);
+})();
 /* ==== assets/js/featured-store.js ==== */
 /* تحميل واحد مشترك لملف المحتوى المميز: كل السكربتات تنتظر نفس الجلب
    بدل ما كل واحد يعيد تحميل الملف (852KB) بنفسه. */

@@ -13,7 +13,7 @@
         document.body.appendChild(node);
       }
       if(node){node.textContent=label;node.hidden=false;}
-    },400);
+    },200);
   }
   function clear(){
     clearTimeout(timer);clearTimeout(dismiss);
@@ -52,7 +52,8 @@
     show(root.lang==='en'?'Loading the page…':'جارٍ تحميل الصفحة…');
   }
   document.addEventListener('DOMContentLoaded',clear,{once:true});
-  addEventListener('pageshow',function(event){clear();if(event.persisted){updating=false;check(true);}});
+  addEventListener('pagehide',clear);
+  addEventListener('pageshow',function(event){clear();if(event.persisted){updating=false;started=Date.now();}});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)check(false);});
   addEventListener('online',function(){check(true);});
   addEventListener('hashchange',clear);

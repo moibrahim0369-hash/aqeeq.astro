@@ -7923,10 +7923,36 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function queueUp() { if (upQ) return; upQ = requestAnimationFrame(function () { upQ = 0; upgradeGlyphs(); }); }
   if ('MutationObserver' in window) { var skyEl = document.getElementById('sky'); if (skyEl) new MutationObserver(queueUp).observe(skyEl, { childList: true, subtree: true }); new MutationObserver(queueUp).observe(document.body, { childList: true }); queueUp(); }
 
-  var initTries = 0;  function skyVis() { var s = document.getElementById('sky'); return !!(s && s.offsetParent !== null && s.clientHeight > 0); }  function init() {    /* السبب الحقيقي للشريط الأحمر: أول نداء بيسبق تحميل AqSky/AqReadings أو بيحصل والسكشن مخفي.       بنستنى الـdeps والظهور بدل ما نستسلم، ولو فشل فعلًا بنكتب الخطأ في الكونسول مش على الشاشة. */    if ((!window.AqSky || !window.AqReadings || !skyVis()) && initTries < 60) {      initTries++; setTimeout(init, initTries < 10 ? 150 : 300); return;    }    try {      setInputs(nowLocal(CITIES[0])); render(); toWorld(); upgradeGlyphs();      initTries = 0; if (errEl) { errEl.hidden = true; errEl.textContent = ''; }    } catch (e) {      if (initTries < 30) { initTries++; setTimeout(init, 300); return; }      console.error('[sky-chart] init failed after retries:', e);      if (errEl) errEl.hidden = true;    }  }  window.addEventListener('hashchange', function () { initTries = 0; init(); });
-  window.addEventListener('load', init);
-  if (document.readyState === 'complete') init();
-  setInterval(function () { if (live && !document.hidden) { setInputs(nowLocal(CITIES[+citySel.value])); render(); } }, 60000);
+  var skyTimer = 0, initTries = 0;
+  function skyActive() { return /^#sky(?:$|[/?])/.test(location.hash); }
+  function queueSky(delay) {
+    clearTimeout(skyTimer);
+    skyTimer = 0;
+    if (skyActive() && !document.hidden) skyTimer = setTimeout(initSky, delay);
+  }
+  function initSky() {
+    skyTimer = 0;
+    if (!skyActive() || document.hidden) return;
+    var sec = document.getElementById('sky');
+    if (!window.AqSky || !window.AqReadings || !sec || !sec.clientHeight) {
+      if (++initTries < 60) queueSky(initTries < 10 ? 150 : 300);
+      return;
+    }
+    try {
+      setInputs(nowLocal(CITIES[0])); render(); toWorld(); upgradeGlyphs();
+      initTries = 0;
+      if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    } catch (e) {
+      if (++initTries < 30) queueSky(300);
+      else { console.error('[sky-chart] init failed after retries:', e); if (errEl) errEl.hidden = true; }
+    }
+  }
+  function enterSky() { initTries = 0; queueSky(0); }
+  window.addEventListener('hashchange', enterSky);
+  window.addEventListener('pageshow', function (e) { if (e.persisted && !cur) enterSky(); });
+  document.addEventListener('visibilitychange', function () { if (!cur) enterSky(); });
+  enterSky();
+  setInterval(function () { if (live && skyActive() && !document.hidden && cur) { setInputs(nowLocal(CITIES[+citySel.value])); render(); } }, 60000);
   window.__swcWheel = wheel;
   window.__swc = { render: render, state: function () { return cur; } };
 })();

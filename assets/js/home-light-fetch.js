@@ -11,6 +11,12 @@
     // These shortcuts either leave this document or open search; neither uses natal interpretations.
     if (e && (e.type === 'click' || e.type === 'keydown') && e.target &&
         e.target.closest && e.target.closest('.aq-strip')) return;
+    // A real link leaving this document does not use this page's interpretation files.
+    var link = e && e.target && e.target.closest && e.target.closest('a[href]');
+    if (link) {
+      var to = new URL(link.href, location.href);
+      if (to.origin !== location.origin || to.pathname !== location.pathname || to.search !== location.search) return;
+    }
     go = true;
     triggers.forEach(function (name) { window.removeEventListener(name, release, true); });
     q.splice(0).forEach(function (f) { f(); });
