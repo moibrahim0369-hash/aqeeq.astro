@@ -125,3 +125,28 @@
     update();
   }
 })();
+
+/* Honor the compatibility engines' existing hidden flag even when older
+   route/theme styles force display. Their own Edit actions keep control. */
+(() => {
+  for (const [formId, resultId] of [['cp-form','cp-out'],['vm-form','vm-out']]) {
+    const form = document.getElementById(formId);
+    const result = document.getElementById(resultId);
+    if (!form || !result) continue;
+    let owned = false;
+    function fitResult() {
+      if (form.hidden && !result.hidden && result.childElementCount) {
+        form.style.setProperty('display', 'none', 'important');
+        owned = true;
+      } else if (owned) {
+        if (form.style.getPropertyValue('display') === 'none' &&
+            form.style.getPropertyPriority('display') === 'important') form.style.removeProperty('display');
+        owned = false;
+      }
+    }
+    const observer = new MutationObserver(fitResult);
+    observer.observe(form, {attributes:true, attributeFilter:['hidden']});
+    observer.observe(result, {childList:true, attributes:true, attributeFilter:['hidden']});
+    fitResult();
+  }
+})();
