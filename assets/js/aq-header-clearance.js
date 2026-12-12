@@ -31,8 +31,12 @@
   }
   function onRoute() {
     const current = new URL(location.href);
-    for (const [link, dest] of links) {
-      if (dest.pathname === current.pathname && dest.hash === current.hash) link.setAttribute('aria-current', 'page');
+    const samePath = ([, dest]) => dest.pathname === current.pathname;
+    const active = links.find(item => samePath(item) && item[1].hash && item[1].hash === current.hash)
+      || links.find(item => samePath(item) && !item[1].hash);
+    for (const item of links) {
+      const [link] = item;
+      if (item === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     queue();

@@ -67,18 +67,6 @@ html body main section#year2027#year2027#year2027#year2027#year2027#year2027#yea
 #year2027 .r27-public .r27-shelf-link{display:inline-flex;align-items:center;gap:.25rem;justify-self:start;min-height:44px;font-size:clamp(.8rem,2.1vw,.94rem);font-weight:bold;text-decoration:underline;text-underline-offset:.2em;color:#631d32!important}
 @media(min-width:710px){#year2027 .r27-public .r27-shelf-card{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr)}#year2027 .r27-public .r27-shelf-copy{align-content:center}#year2027 .r27-public .r27-shelf-cover svg{width:clamp(66px,8vw,105px)}}
 @media(max-width:540px){#year2027 .r27-public .r27-shelf-heading{align-items:flex-start;flex-direction:column}}
-/* Keep the existing primary controls and add one horizontally scrolling row. */
-html body header.top.aqh-header:has(>.aq-strip-shell){flex-direction:column!important;height:auto!important}
-header.aqh-header>.aq-strip-shell{width:100%;display:block;border-top:1px solid #d5bc8e70;min-width:0}
-header.aqh-header .aq-strip{width:min(100%,1080px);display:flex;min-width:0;align-items:center;gap:.18rem;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#d0aa72 transparent;padding:3px clamp(8px,2vw,15px);margin-inline:auto;box-sizing:border-box}
-header.aqh-header .aq-strip :is(a,button){flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 .7rem;border:1px solid transparent;border-radius:22px;font:700 .88rem/1.2 var(--sans,system-ui);white-space:nowrap;color:#573340!important;text-decoration:none!important;gap:.38rem}
-header.aqh-header .aq-strip a:hover{background:#f4ebdc;border-color:#f0e1cd}
-header.aqh-header .aq-strip :is(a,button):focus-visible{outline:2px solid #a4774d;outline-offset:-2px}
-header.aqh-header .aq-strip .aq-strip-search{background:linear-gradient(125deg,#fff8eb,#eddbba)!important;border-color:#dabe88;color:#5a2033!important;padding-inline:.3rem .72rem;cursor:pointer}
-header.aqh-header .aq-strip .aq-lens{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff8dc,#d3ae67);color:#582139;box-shadow:inset 0 0 0 1px #b58b47}
-header.aqh-header .aq-strip .aq-lens svg{width:17px;height:17px}
-@media(max-width:650px){header.aqh-header .aq-strip :is(a,button){padding-inline:.54rem}header.aqh-header .aq-strip .aq-strip-search{padding-inline:.3rem .62rem}}
-
 /* Use the full Arabic wordmark in RTL instead of the legacy English-only lockup. */
 header.aqh-header .aqh-brand .aqh-brand-wordmark{display:inline-flex!important;align-items:center;font:700 clamp(.98rem,2.1vw,1.27rem)/1.2 Cairo,Tahoma,system-ui,sans-serif;letter-spacing:normal;color:#671f35!important;white-space:nowrap}
 header.aqh-header .aqh-brand .aqh-brand-wordmark [lang=en]{display:none}
@@ -90,16 +78,25 @@ header.aqh-header .aqh-brand .aqh-emblem{order:-1}
 /* Official entry to the existing free zodiac forecasts. */
 #signs .wrap .aq-free-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .7rem;width:fit-content;max-width:100%;margin:1rem auto;padding:.62rem .95rem;min-height:44px;border:1px solid #d5b684;border-radius:16px;background:#f6ead8;color:#5e2036!important;text-decoration:none!important;font-weight:750}
 #signs .wrap .aq-free-entry small{color:#634a3c;font-size:.78rem}
-.aqh-header .aq-strip .aq-free-header{border-color:#e4d4bc;color:#631f35!important;background:#fffaf0}
-
-/* Slim, flat secondary shortcuts. Keep touch targets without the old glowing chips. */
-header.aqh-header>.aq-strip-shell{border-top:1px solid #e6d9cd}
-header.aqh-header .aq-strip{padding-block:0;gap:0;scrollbar-color:#ad8d70 transparent;scrollbar-width:thin}
-html body header.aqh-header .aq-strip :is(a,button){position:relative;min-height:44px;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;text-shadow:none!important;color:#684630!important;font-weight:650;transition:none!important;filter:none!important}
-html body header.aqh-header .aq-strip :is(a,button):is(:hover,:active,:focus-visible,[aria-current=page]){background:transparent!important;color:#533222!important;box-shadow:none!important;text-decoration:none!important}
-html body header.aqh-header .aq-strip a[aria-current=page]{font-weight:750}
-html body header.aqh-header .aq-strip a[aria-current=page]::after{content:"";position:absolute;inset:auto .55rem 2px;height:2px;border-radius:2px;background:#845a3b;box-shadow:none}
-html body header.aqh-header .aq-strip .aq-strip-search{padding-inline:.65rem .8rem;border-inline-end:1px solid #e6d9cd!important}
-html body header.aqh-header .aq-strip .aq-lens{width:17px;height:17px;background:none;color:#795336;border-radius:0;box-shadow:none;flex:none}
+/* Keep the wordmark row and hero intact; this is just the shortcut rail. */
+html body header.top.aqh-header:has(>.aq-strip-shell){flex-direction:column!important;height:auto!important}
+header.aqh-header>.aq-strip-shell{width:100%;display:block;min-width:0;border-block-start:1px solid #e7d8c8;background:#fcf8f1}
+header.aqh-header .aq-strip{width:min(100%,1080px);min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding:3px clamp(8px,2vw,16px) 4px;margin-inline:auto;box-sizing:border-box}
+header.aqh-header .aq-strip::-webkit-scrollbar{display:none}
+html body header.aqh-header .aq-strip :is(a,button){position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 11px;border:0!important;border-radius:11px;font:700 .84rem/1.2 var(--sans,system-ui);white-space:nowrap;color:#57382d!important;background:transparent!important;text-decoration:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transition:none!important;touch-action:manipulation;-webkit-tap-highlight-color:rgba(100,31,53,.16);cursor:pointer}
+html body header.aqh-header .aq-strip :is(.aq-shortcut-icon,.aq-lens){flex:none;width:16px;height:16px;color:#906446}
+html body header.aqh-header .aq-strip .aq-lens{display:grid;place-items:center}
 html body header.aqh-header .aq-strip .aq-lens svg{width:15px;height:15px}
-html body header.aqh-header .aq-strip :is(a,button):focus-visible{outline:2px solid #997754;outline-offset:-3px}
+html body header.aqh-header .aq-strip .aq-strip-search{padding-inline:8px}
+html body header.aqh-header .aq-strip .aq-shortcut-today{background:#67283d!important;color:#fff8ec!important}
+html body header.aqh-header .aq-strip .aq-shortcut-today .aq-shortcut-icon{color:#efcc93}
+html body header.aqh-header .aq-strip a:not(.aq-shortcut-today)[aria-current=page]{background:#f0e3d3!important;color:#5e2135!important}
+@media(hover:hover){
+  html body header.aqh-header .aq-strip :is(a,button):not(.aq-shortcut-today):hover{background:#f1e5d6!important}
+  html body header.aqh-header .aq-strip .aq-shortcut-today:hover{background:#793249!important}
+}
+html body header.aqh-header .aq-strip :is(a,button):not(.aq-shortcut-today):active{background:#ebd9c4!important}
+html body header.aqh-header .aq-strip .aq-shortcut-today:active{background:#4f1c30!important}
+html body header.aqh-header .aq-strip :is(a,button):focus-visible{outline:2px solid #946840;outline-offset:-3px}
+@media(min-width:1000px){header.aqh-header .aq-strip{justify-content:safe center}}
+@media(max-width:420px){html body header.aqh-header .aq-strip :is(a,button){padding-inline:8px;font-size:.81rem}}
