@@ -63,7 +63,7 @@ html body #dfx .dfx-head{display:flex;align-items:baseline;justify-content:space
 html body #dfx .dfx-head h2{margin:0;font:700 1.55rem "Amiri","Cairo",serif;color:#2c0a16}
 html body #dfx .dfx-date{font:500 .78rem "IBM Plex Sans Arabic",sans-serif;color:#8a6a2f}
 html body #dfx .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-html body #dfx-tr .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body #dfx-tr .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html body #dfx-bold .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html body #dfx .dfx-track::-webkit-scrollbar{display:none}
 html body #dfx-tr .dfx-track::-webkit-scrollbar{display:none}
@@ -939,7 +939,7 @@ html body #dfx .dfx-head{display:flex;align-items:baseline;justify-content:space
 html body #dfx .dfx-head h2{margin:0;font:700 1.55rem "Amiri","Cairo",serif;color:#2c0a16}
 html body #dfx .dfx-date{font:500 .78rem "IBM Plex Sans Arabic",sans-serif;color:#8a6a2f}
 html body #dfx .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-html body #dfx-tr .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body #dfx-tr .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html body #dfx-bold .dfx-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html body #dfx .dfx-track::-webkit-scrollbar{display:none}
 html body #dfx-tr .dfx-track::-webkit-scrollbar{display:none}
