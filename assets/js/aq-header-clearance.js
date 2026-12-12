@@ -162,3 +162,13 @@
   css.href = '/assets/css/aq-calculation-form.css?v=202612121825';
   document.head.append(css);
 })();
+
+/* Only the account shell contains the locally saved reading dashboard. */
+(() => {
+  if (!document.getElementById('account') || document.getElementById('aq-account-layout-style')) return;
+  const css = document.createElement('link');
+  css.id = 'aq-account-layout-style';
+  css.rel = 'stylesheet';
+  css.href = '/assets/css/aq-account-layout.css?v=202612122231';
+  document.head.append(css);
+})();
