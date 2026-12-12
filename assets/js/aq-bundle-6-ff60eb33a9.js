@@ -553,7 +553,7 @@
   let dataPromise;
   function loadData() {
     if (!dataPromise) {
-      dataPromise = fetch(new URL("assets/data/name/name_data.json", window.location.href).href, {
+      dataPromise = fetch(new URL("assets/data/name/name_data.json", document.baseURI).href, {
         cache: "no-cache"
       }).then(function (response) {
         if (!response.ok) throw new Error("تعذر تحميل name_data.json (" + response.status + ")");

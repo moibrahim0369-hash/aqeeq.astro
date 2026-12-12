@@ -11274,4 +11274,22 @@
       <image:loc>https://aqeeqastro.com/assets/images/og-aqeeq-2.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://aqeeqastro.com/natal-chart/</loc>
+    <image:image>
+      <image:loc>https://aqeeqastro.com/assets/images/chart-examples/western-natal-wheel.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/vedic-chart/</loc>
+    <image:image>
+      <image:loc>https://aqeeqastro.com/assets/images/chart-examples/vedic-d1-north-indian.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/destiny-matrix/</loc>
+    <image:image>
+      <image:loc>https://aqeeqastro.com/assets/images/chart-examples/destiny-matrix-diagram.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

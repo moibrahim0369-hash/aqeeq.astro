@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Project native app screens to indexable, directly served paths from the canonical shell.
+
+Use after edits to index.html or the route registry. The original boot, app controller,
+forms and assets remain intact. Fragment initialization is same-document history replace,
+not a new document request. Slash form matches the Pages directory URL.
+"""
+import argparse
+import json
+import re
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://aqeeqastro.com"
+STYLES = """
+<style id="aq-standalone-style">
+.aq-native-context{box-sizing:border-box;width:min(960px,100% - 32px);margin:clamp(36px,7vw,72px) auto;padding:clamp(18px,4vw,36px);color:#4b342e;background:#fffdf9;border:1px solid #e8d7ba;border-radius:20px;line-height:1.9;position:relative}
+.aq-native-context :is(h1,h2){color:#641e37;margin:0 0 8px;font-size:clamp(1.3rem,3vw,1.8rem)}
+.aq-native-context p{margin:0}
+.aq-native-context figure{width:min(100%,560px);margin:22px auto 0}
+.aq-native-context img{width:100%;height:auto;display:block;border-radius:14px}
+.aq-native-context figcaption{color:#6b523d;font-size:.88rem;margin-top:8px}
+@media print{.aq-native-context{display:none!important}}
+</style>
+"""
+
+class Target(HTMLParser):
+    def __init__(self, source, target):
+        super().__init__(convert_charrefs=False)
+        self.offsets = [0]
+        self.offsets.extend(m.end() for m in re.finditer("\n", source))
+        self.target = target
+        self.depth = 0
+        self.start = None
+        self.end = None
+        self.feed(source)
+
+    def position(self):
+        line, offset = self.getpos()
+        return self.offsets[line - 1] + offset
+
+    def handle_starttag(self, name, attrs):
+        if name != "section" or self.end is not None:
+            return
+        if self.depth or dict(attrs).get("id") == self.target:
+            if not self.depth:
+                self.start = self.position() + len(self.get_starttag_text())
+            self.depth += 1
+
+    def handle_endtag(self, name):
+        if name != "section" or not self.depth:
+            return
+        self.depth -= 1
+        if not self.depth:
+            self.end = self.position()
+
+def substitute(pattern, replacement, src):
+    src, matched = re.subn(pattern, lambda _: replacement, src, count=1, flags=re.S)
+    if matched != 1:
+        raise ValueError(f"Shell format changed; cannot find {pattern}")
+    return src
+
+def project(shell, slug, item):
+    route = item["hash"]
+    assert re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)?", route), route
+    target = route.split("/")[0]
+    canonical = f"{ORIGIN}/{slug}/"
+    title = item["title"]
+    desc = item["description"]
+    profile = {"@context":"https://schema.org","@type":"WebPage","@id":canonical,
+               "url":canonical,"name":title,"description":desc,"inLanguage":"ar",
+               "isPartOf":{"@id":ORIGIN+"/#website"}}
+    if item.get("example"):
+        profile["image"] = f'{ORIGIN}/assets/images/chart-examples/{item["example"]["file"]}'
+    blob = json.dumps(profile, ensure_ascii=False, separators=(",",":")).replace("<", "\\u003c")
+
+    marker = Target(shell, target)
+    if marker.end is None:
+        raise ValueError(f"Missing native section #{target} for /{slug}/.")
+    if item.get("heading") and item.get("intro"):
+        contextual = ('<section class="aq-native-context" aria-labelledby="aq-native-context-title">'
+                      f'<h1 id="aq-native-context-title">{escape(item["heading"])}</h1>'
+                      f'<p>{escape(item["intro"])}</p>')
+        if item.get("example"):
+            vis = item["example"]
+            if not re.fullmatch(r"[a-z0-9-]+\.webp",vis["file"]):
+                raise ValueError("Unexpected example image name")
+            contextual += (f'<figure><img src="/assets/images/chart-examples/{vis["file"]}" '
+                           f'width="{int(vis.get("width",720))}" height="{int(vis.get("height",720))}" '
+                           f'loading="lazy" decoding="async" alt="{escape(vis["alt"], quote=True)}">'
+                           '<figcaption>مثال تعليمي حُسب ببيانات افتراضية، وليس خريطة لشخص بعينه.</figcaption></figure>')
+        shell = shell[:marker.end] + contextual + "</section>" + shell[marker.end:]
+    head, body = shell.split("</head>", 1)
+    generic_title = re.search(r"<title>(.*?)</title>", head, flags=re.S).group(1)
+    head = substitute(r"<title>.*?</title>", f"<title>{escape(title)}</title>", head)
+    for name,val in (("description",desc),("og:title",title),("og:description",desc),
+                     ("og:url",canonical),("twitter:title",title),("twitter:description",desc)):
+        pattern = rf'<meta (name|property)="{re.escape(name)}" content="[^"]*">'
+        prop = "property" if name.startswith("og:") else "name"
+        head = substitute(pattern, f'<meta {prop}="{name}" content="{escape(val, quote=True)}">', head)
+    head = substitute(r'<link rel="canonical" href="[^"]*">',f'<link rel="canonical" href="{canonical}">',head)
+    for language in ("ar","x-default"):
+        head = substitute(rf'<link rel="alternate" hreflang="{language}" href="[^"]*"\s*/?>',
+                          f'<link rel="alternate" hreflang="{language}" href="{canonical}">',head)
+    head = substitute(r'<script type="application/ld\+json">.*?</script>',
+                      f'<script type="application/ld+json">{blob}</script>',head)
+
+    # Existing app routes own the fragment; only initialize when the visitor did not supply one.
+    # An absolute path+query+hash is necessary with a root <base>, and never changes the resource.
+    params = item.get("params", {})
+    if any(key not in {"vedic", "report"} or not isinstance(value, str)
+           or not re.fullmatch(r"[a-z0-9:-]+", value) for key,value in params.items()):
+        raise ValueError(f"Unrecognized native route parameter for /{slug}/.")
+    encoded = json.dumps(params, separators=(",",":"))
+    title_js = json.dumps(title, ensure_ascii=False).replace("<", "\\u003c")
+    generic_js = json.dumps(generic_title, ensure_ascii=False).replace("<", "\\u003c")
+    runtime = (
+        '<base href="/">'
+        '<script id="aq-native-route">(function(){'
+        f'var route={json.dumps("#"+route)};'
+        f'window.AqNativeRoute=Object.freeze({{hash:route,params:Object.freeze({encoded})}});'
+        'if(!location.hash) location.replace(location.pathname+location.search+route);'
+        f'var title={title_js}, fallback={generic_js};'
+        'function match(){return location.hash===route;}'
+        'function preserve(){if(match()&&document.title!==title)document.title=title;}'
+        'document.addEventListener("DOMContentLoaded",function(){'
+        'var node=document.querySelector("head title");'
+        'if(node)new MutationObserver(preserve).observe(node,{childList:true,characterData:true,subtree:true});'
+        'preserve();},{once:true});'
+        'addEventListener("hashchange",function(){'
+        'if(match())preserve();else if(document.title===title)document.title=fallback;'
+        '});'
+        '})();</script>'
+    )
+    head = head.replace("<head>","<head>"+runtime,1)
+    # A JS-disabled browser should still render the page-specific material and the real form.
+    # Do not simulate calculations or alter native focus/selection.
+    head += STYLES + (
+        f'<noscript><style>html body section.sec#{target}#{target}'
+        '{display:block!important;position:relative!important;inset:auto!important;'
+        'height:auto!important;min-height:100vh!important;max-height:none!important;'
+        'overflow:visible!important;visibility:visible!important;opacity:1!important;'
+        'background:#fffaf0!important;color:#422b27!important}'
+        f'html body main > section.sec:not(#{target})'
+        '{display:none!important}</style></noscript>'
+    )
+    return "<!-- Generated by scripts/build-native-tool-pages.py from index.html. -->\n"+head+"</head>"+body
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--config", type=Path, default=None)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+    root = args.root
+    choices = json.loads((args.config or root/"scripts/native-tool-pages.json").read_text())
+    shell = (root/"index.html").read_text()
+    for slug in args.slugs or choices:
+        if not re.fullmatch(r"[a-z0-9-]+",slug):
+            raise ValueError(f"Invalid route slug {slug!r}")
+        dest = root/slug/"index.html"
+        content = project(shell, slug, choices[slug])
+        if args.check:
+            if not dest.is_file() or dest.read_text() != content:
+                parser.error(f"{dest} is stale; re-run build-native-tool-pages.py")
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content)
+        print(f"/{slug}/")
+
+if __name__ == "__main__":
+    main()

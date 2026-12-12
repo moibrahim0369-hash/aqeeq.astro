@@ -1,6 +1,6 @@
 (() => {
   const params = new URLSearchParams(location.search);
-  const route = (period, sign) => '/?forecast=' + period + (sign ? '&sign=' + sign : '') + '#signs';
+  const route = (period, sign) => '/daily-horoscope/?forecast=' + period + (sign ? '&sign=' + sign : '');
   const periodKeys = new Set(['today','week','month','year']);
   const redirect = () => {
     if (location.pathname === '/signs/' && (location.hash === '#free-forecasts' || periodKeys.has(params.get('period')))) {

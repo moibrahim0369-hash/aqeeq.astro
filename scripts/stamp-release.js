@@ -46,6 +46,10 @@ for (const p of files) {
   if (ROOT_INDEX.has(path.relative(ROOT, p))) s = s.replace(/<head>/, '<head>' + BOOT(rel));
   if (s !== before) { fs.writeFileSync(p, s); touched++; }
 }
+const nativeToolPages = path.join(__dirname, 'build-native-tool-pages.py');
+if (fs.existsSync(nativeToolPages)) {
+  require('child_process').execFileSync('python3', [nativeToolPages], { cwd: ROOT, stdio: 'inherit' });
+}
 fs.writeFileSync('version.json', JSON.stringify({ release: rel }) + '\n');
 
 /* Drift guard: every local asset URL in every page must now carry exactly this release. */
