@@ -1,0 +1,57 @@
+/* Only the homepage editorial and forecast rails. Keep the existing cards and colors. */
+@layer aqHomeSectionTitles {
+  #home :is(#dfx,#nowtr,#dfx-tr,#aqh-articles) {min-inline-size:0!important;max-inline-size:100%!important}
+  #home #dfx-tr .dfx-head, #home #nowtr .nt-head, #home #aqh-articles .aqh-row-h {
+    box-sizing:border-box!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;
+    inline-size:100%!important;max-inline-size:100%!important;margin-inline:auto!important;padding-inline:12px!important;
+  }
+  #home #aqh-articles .aqh-row-h {margin-block:0 16px!important}
+  #home #dfx-tr .dfx-head {margin-block:0 12px!important}
+  #home #nowtr .nt-head {margin-block:0 10px!important}
+  #home :is(#nowtr .nt-pill,#dfx-tr .dfx-sgb,#aqh-articles .aqh-row-link) {
+    box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;
+    inline-size:fit-content!important;max-inline-size:100%!important;min-inline-size:0!important;margin-inline:auto!important;
+  }
+  #home :is(#nowtr .nt-pt,#dfx-tr .dfx-sgt,#aqh-articles .aqh-row-link>span) {min-inline-size:0!important;text-align:center!important;white-space:normal!important}
+  #home #nowtr .nt-pt {display:flex!important;align-items:center!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 8px!important}
+  #home #nowtr .nt-pt h2 {
+    margin:0!important;line-height:1.35!important;font-size:clamp(.94rem,3.8vw,1.18rem)!important;
+    color:#4b2330!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;
+  }
+  #home #nowtr .aq-nt-accent {color:#963723!important;-webkit-text-fill-color:currentColor!important}
+  #home #nowtr .aq-nt-schools {color:#6a303b!important;background:#f0e2d4;border:1px solid #d5b9a2;border-radius:20px;padding:2px 6px;font-size:.68rem;line-height:1.5;font-weight:750;white-space:nowrap}
+  #home :is(#dfx-tr .dfx-sgt h2,#aqh-articles .aqh-row-link>span) {font-size:clamp(.94rem,4vw,1.18rem)!important;line-height:1.4!important}
+  #home #dfx-tr .dfx-trk {box-sizing:border-box!important;max-inline-size:100%!important;margin-inline:auto!important}
+  @media(max-width:480px) {
+    #home #nowtr .nt-pt {flex-direction:column!important;gap:1px!important}
+    #home #dfx-tr .dfx-head, #home #nowtr .nt-head, #home #aqh-articles .aqh-row-h {padding-inline:10px!important}
+    #home #dfx-tr .dfx-track {box-sizing:border-box!important;max-inline-size:100%!important;padding-inline:12px!important;scroll-padding-inline:12px!important}
+  }
+}
+/* Disable decorative shine on Home only. Keep the artwork, contrast
+   overlays, loading feedback, focus rings and swipe/click behavior. */
+@layer aqHomeNoShine {
+  #home.aqh :is(.aqh-tool-y27,.aqh-gem,.aqh-row-link,.hsb-glass,.hsk-glass,.dfx-sgb,.dfx-sgi,.aqhc-category)::after {
+    content:none!important;
+    display:none!important;
+    animation:none!important;
+  }
+
+  /* These pseudo-elements can also be the static shade behind text. */
+  #home.aqh .aqh-tool-y27::before,
+  #home.aqh .aqh-article::after {
+    animation:none!important;
+  }
+
+  #home.aqh #hsx-pair .hsb-go,
+  #home.aqh :is(#dfx,#dfx-tr,#nowtr) .dfx-cn svg,
+  #home.aqh :is(#dfx,#dfx-tr,#nowtr) .dfx-cn .dfx-st,
+  #home.aqh :is(.aqh-new-badge svg,.aqhc-sparkle),
+  #home.aqh :is(.aqh-system.is-path,.aqh-system:nth-child(3):not(.is-chart)) .aqh-system-ico svg {
+    animation:none!important;
+  }
+}
+@layer aqHomeNoShine {
+  #home.aqh #nowtr .nt-pill::after {content:none!important;display:none!important;animation:none!important}
+  #home.aqh :is(#dfx,#dfx-tr,#nowtr) .dfx-cn .l {animation:none!important;stroke-dashoffset:0!important}
+}
