@@ -46,7 +46,7 @@ function ensureSection() {
   }
   if (!s.dataset.tolMounted) {
     s.dataset.tolMounted = '1';
-    s.innerHTML = AQMX.section('tol', { title: 'شجرة الحياة', sub: 'أين يقف كل كوكب من كواكبك على شجرة الحياة، وأي أعمدتها يثقل؟', btn: 'ارسم شجرتك' });
+    s.insertAdjacentHTML('afterbegin', AQMX.section('tol', { title: 'شجرة الحياة', sub: 'أين يقف كل كوكب من كواكبك على شجرة الحياة، وأي أعمدتها يثقل؟', btn: 'ارسم شجرتك' }));
   }
   return s;
 }

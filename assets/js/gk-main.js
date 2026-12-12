@@ -46,7 +46,7 @@ function ensureSection() {
   }
   if (!s.dataset.gkMounted) {
     s.dataset.gkMounted = '1';
-    s.innerHTML = AQMX.section('gk', { title: 'مفتاح الجينات', sub: 'ما الظل الذي يتكرر في حياتك، وما الهبة النائمة خلفه؟', btn: 'احسب مفتاحك' });
+    s.insertAdjacentHTML('afterbegin', AQMX.section('gk', { title: 'مفتاح الجينات', sub: 'ما الظل الذي يتكرر في حياتك، وما الهبة النائمة خلفه؟', btn: 'احسب مفتاحك' }));
   }
   return s;
 }

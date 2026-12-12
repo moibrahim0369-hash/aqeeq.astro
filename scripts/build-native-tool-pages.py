@@ -62,7 +62,7 @@ def substitute(pattern, replacement, src):
         raise ValueError(f"Shell format changed; cannot find {pattern}")
     return src
 
-def project(shell, slug, item):
+def project(shell, slug, item, guide_html=""):
     route = item["hash"]
     assert re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)?", route), route
     target = route.split("/")[0]
@@ -91,7 +91,7 @@ def project(shell, slug, item):
                            f'width="{int(vis.get("width",720))}" height="{int(vis.get("height",720))}" '
                            f'loading="lazy" decoding="async" alt="{escape(vis["alt"], quote=True)}">'
                            '<figcaption>مثال تعليمي حُسب ببيانات افتراضية، وليس خريطة لشخص بعينه.</figcaption></figure>')
-        shell = shell[:marker.end] + contextual + "</section>" + shell[marker.end:]
+        shell = shell[:marker.end] + contextual + guide_html + "</section>" + shell[marker.end:]
     head, body = shell.split("</head>", 1)
     generic_title = re.search(r"<title>(.*?)</title>", head, flags=re.S).group(1)
     head = substitute(r"<title>.*?</title>", f"<title>{escape(title)}</title>", head)
@@ -162,7 +162,12 @@ def main():
         if not re.fullmatch(r"[a-z0-9-]+",slug):
             raise ValueError(f"Invalid route slug {slug!r}")
         dest = root/slug/"index.html"
-        content = project(shell, slug, choices[slug])
+        item = choices[slug]
+        guide = item.get("guide")
+        if guide and guide != slug:
+            raise ValueError(f"Unexpected guide name for /{slug}/.")
+        guide_html = (root / "scripts" / "native-tool-guides" / (slug + ".html")).read_text() if guide else ""
+        content = project(shell, slug, item, guide_html)
         if args.check:
             if not dest.is_file() or dest.read_text() != content:
                 parser.error(f"{dest} is stale; re-run build-native-tool-pages.py")

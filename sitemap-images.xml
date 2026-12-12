@@ -11292,4 +11292,22 @@
       <image:loc>https://aqeeqastro.com/assets/images/chart-examples/destiny-matrix-diagram.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://aqeeqastro.com/gene-keys/</loc>
+    <image:image>
+      <image:loc>https://aqeeqastro.com/assets/images/chart-examples/gene-keys-sequences.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/life-path/</loc>
+    <image:image>
+      <image:loc>https://aqeeqastro.com/assets/images/chart-examples/life-path-number-example.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/saju/</loc>
+    <image:image>
+      <image:loc>https://aqeeqastro.com/assets/images/chart-examples/saju-wallet-colors.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>
