@@ -1397,4 +1397,42 @@
     <loc>https://aqeeqastro.com/vedic-year-2027/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
+<!-- sign-today:start -->
+  <url>
+    <loc>https://aqeeqastro.com/signs/aries/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/taurus/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/gemini/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/cancer/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/leo/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/virgo/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/libra/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/scorpio/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/sagittarius/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/capricorn/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/aquarius/today/</loc>
+  </url>
+  <url>
+    <loc>https://aqeeqastro.com/signs/pisces/today/</loc>
+  </url>
+<!-- sign-today:end -->
 </urlset>

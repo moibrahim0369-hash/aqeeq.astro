@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SITE = 'https://aqeeqastro.com';
 const INDEX = 'assets/data/featured-content.json';
-const rev = '20261212-prerender1';
+const rev = '202612121958';
 const read = f => fs.readFileSync(path.resolve(ROOT, f), 'utf8');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -69,6 +69,23 @@ function schema(a, url) {
   if (a.excerpt) entry.description = a.excerpt;
   return '<script type="application/ld+json">' + JSON.stringify(entry).replace(/</g, '\\u003c') + '</script>';
 }
+// Source each share field from the same public article record, never another template page.
+function updateShare(html, a, url) {
+  const values = {
+    'og:title': a.title, 'og:description': a.excerpt || a.title,
+    'og:url': url, 'og:image': SITE + asset(a.coverImage), 'og:image:alt': a.coverAlt,
+    'twitter:title': a.title, 'twitter:description': a.excerpt || a.title,
+    'twitter:image': SITE + asset(a.coverImage), 'twitter:image:alt': a.coverAlt
+  };
+  for (const [k,v] of Object.entries(values)) {
+    const attr = k.startsWith('og:') ? 'property' : 'name';
+    const matcher = new RegExp('<meta\\b[^>]*\\b' + attr + '="' + k + '"[^>]*>\\n?', 'gi');
+    const line = '<meta ' + attr + '="' + k + '" content="' + esc(v || '') + '">\n';
+    html = html.replace(matcher, '');
+    html = html.replace('</head>', line + '</head>');
+  }
+  return html;
+}
 export function prerender(a, prev, blocks = resolveBody(a)) {
   const url = SITE + '/articles/' + a.slug + '/';
   if (!prev.includes('rel="canonical" href="' + url + '"') || !prev.includes('data-aq-article="' + a.slug + '"') || /<meta\b[^>]*name="robots"[^>]*noindex/i.test(prev)) {
@@ -83,6 +100,7 @@ export function prerender(a, prev, blocks = resolveBody(a)) {
     if (!html.includes('<div id="fc-reader-body"></div>')) throw Error('Reader host missing: ' + a.slug);
     html = html.replace('<div id="fc-reader-body"></div>', () => '<div id="fc-reader-body">' + stat + '</div>');
   }
+  html = updateShare(html, a, url);
   return html.replace('<h1 id="fc-title">اكتشف</h1>', '<h2 id="fc-title">اكتشف</h2>')
     .replace(/class="fc-page fc-reader( fc-open)?" id="featured-reader"/, 'class="fc-page fc-reader fc-open" id="featured-reader"')
     .replace('</head>', () => schemaHtml + '\n</head>')
@@ -95,13 +113,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const bySlug = new Map(all.map(a => [a.slug, a]));
   const chosen = flags.includes('--all') ? all : flags.filter(s => s !== '--check').map(s => bySlug.get(s) || (() => { throw Error('Unknown slug: ' + s); })());
   if (!chosen.length) throw Error('Select at least one article');
-  const staged = chosen.map(a => {
+  const errors = [];
+  const staged = chosen.flatMap(a => {
+    try {
     if (!slugOk(a.slug)) throw Error('Invalid path: ' + a.slug);
     const relative = 'articles/' + a.slug + '/index.html', prev = read(relative);
-    return { relative, prev, next:prerender(a, prev) };
+    return [{ relative, prev, next:prerender(a, prev) }];
+    } catch (error) { errors.push(a.slug + ': ' + error.message); return []; }
   });
+  if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
   const drift = staged.filter(({prev,next}) => prev !== next);
   if (flags.includes('--check') && drift.length) { console.error('Outdated prerenders:', drift.map(x => x.relative).join(', ')); process.exitCode = 1; }
-  else if (!flags.includes('--check')) for (const {relative,next} of drift) fs.writeFileSync(path.resolve(ROOT, relative), next);
+  else if (!flags.includes('--check')) for (const {relative,next} of drift) { const p = path.resolve(ROOT, relative); const tmp = p + '.prerender-tmp'; fs.writeFileSync(tmp, next); fs.renameSync(tmp, p); }
   console.log('Checked ' + staged.length + ' canonical articles; ' + drift.length + ' changed.');
 }

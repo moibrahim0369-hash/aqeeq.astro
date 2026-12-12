@@ -86,7 +86,7 @@
     return document.documentElement.getAttribute('data-aq-article') || '';
   }
   function isArticlePage(){ return !!document.documentElement.getAttribute('data-aq-article'); }
-  function url(slug) { return location.origin + '/articles/' + slug; }
+  function url(slug) { return location.origin + '/articles/' + slug + '/'; }
 
 
   /* ---------- البيانات: شبكة ← كاش محلي ---------- */
@@ -584,7 +584,7 @@
       var a = e.target.closest('a[href^="#featured-content"]'); if (!a) return;
       var m = /^#featured-content\/([\w-]+)/.exec(a.getAttribute('href') || '');
       e.preventDefault(); e.stopPropagation();
-      location.href = m ? ('/articles/' + m[1]) : '/#featured-content';
+      location.href = m ? ('/articles/' + m[1] + '/') : '/#featured-content';
     }, true);
   }
   reader.addEventListener('click', function (e) {

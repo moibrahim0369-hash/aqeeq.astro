@@ -8,16 +8,31 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 import { SIGNS, STYLE_TAG, forecastNav, signCalendarLink } from './lib/forecast-navigation.mjs';
 
+// Evergreen explanation of the same relative-house calculation used by AqSignDaily.compose.
+function houseGuide(name, signIndex) {
+  const rows = SIGNS.map((_, offset) => {
+    const [, moonName] = SIGNS[(signIndex + offset) % SIGNS.length];
+    const house = new Intl.NumberFormat('ar', { numberingSystem: 'arab' }).format(offset + 1);
+    return `<tr><th scope="row">${moonName}</th><td>${house}</td></tr>`;
+  }).join('');
+  return `<section class="sgt-guide" aria-labelledby="sgt-guide-title">
+<h2 id="sgt-guide-title">كيف تقرأ نبض اليوم لبرج ${name}؟</h2>
+<p>تتغيّر القراءة مع حركة القمر. نبدأ العدّ من برج ${name} باعتباره البيت الأول، ثم نتابع ترتيب الأبراج حتى نصل إلى موقع القمر. الجدول يوضح هذا العدّ من البرج، وليس بيوت خريطة الميلاد الشخصية.</p>
+<details><summary>جدول بيوت القمر بالنسبة إلى برج ${name}</summary>
+<table><thead><tr><th scope="col">البرج الذي فيه القمر</th><th scope="col">البيت في القراءة</th></tr></thead><tbody>${rows}</tbody></table>
+</details></section>`;
+}
 const page = (slug, name, i) => `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نبض اليوم: برج ${name} | عقيق أسترو</title>
-<meta name="description" content="نبض اليوم لبرج ${name}: قراءة اليوم كاملة في صفحتها.">
+<meta name="description" content="نبض اليوم لبرج ${name} بحسب حركة القمر ومنزلته، مع دليل يوضح ترتيب بيوت القمر انطلاقًا من البرج.">
 <link rel="canonical" href="https://aqeeqastro.com/signs/${slug}/today/">
+<link rel="alternate" hreflang="ar" href="https://aqeeqastro.com/signs/${slug}/today/"/>
+<link rel="alternate" hreflang="x-default" href="https://aqeeqastro.com/signs/${slug}/today/"/>
 <meta name="robots" content="index,follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../../../assets/css/seo-pages.css">
-<link rel="stylesheet" href="../../../assets/css/now-pulse-v1.css">
-<link rel="stylesheet" href="../../../assets/css/sign-pages-v1.css">
-${STYLE_TAG}
+<link rel="stylesheet" href="../../../assets/css/seo-pages.css?v=202612091150">
+<link rel="stylesheet" href="../../../assets/css/now-pulse-v1.css?v=202612091150">
+<link rel="stylesheet" href="../../../assets/css/sign-pages-v1.css?v=202612091150">
 <style>
 html,body{margin:0;background:#fbf7ef;color:#241d1f}
 .sgt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 6px;max-width:680px;margin:0 auto}
@@ -33,20 +48,23 @@ html,body{margin:0;background:#fbf7ef;color:#241d1f}
 .np-flow p{font-size:1.02rem;line-height:1.95;margin:0 0 14px}
 .np-flow ul{margin:0 0 14px;padding-inline-start:20px}
 .np-flow li{line-height:1.9;margin:0 0 8px}
+.sgt-guide{margin:24px 0;color:#422c29;line-height:1.9}.sgt-guide h2{color:#6b1e34;font-size:1.15rem}.sgt-guide summary{cursor:pointer;color:#6b1e34;font-weight:700}.sgt-guide table{width:100%;margin-top:8px;border-collapse:collapse}.sgt-guide :is(th,td){text-align:start;padding:5px 8px;border-bottom:1px solid #e8d7ba}
 </style>
+${STYLE_TAG}
 </head><body>
 <div class="sgt-bar"><a class="sgt-brand" href="/"><img src="/assets/images/brand/logo-mark-160.png" alt="">عقيق أسترو</a><a href="../">برج ${name}</a></div>
 <main class="sgt-main">
 <h1>نبض اليوم · برج ${name}</h1>
 ${forecastNav(slug, 'today')}
-<div class="np-card" id="np-card" data-sign-index="${i}"><h2>نبض اليوم</h2><div id="sgt-body"><p class="np-text">جارٍ تحضير نبض اليوم…</p></div></div>
+<div class="np-card" id="np-card" data-sign-index="${i}"><h2>نبض اليوم</h2><div id="sgt-body"><p class="np-text">جارٍ تحضير نبض اليوم…</p></div><noscript><style>#sgt-body{display:none}</style><p class="np-text">تحتاج القراءة المتجددة إلى تشغيل جافاسكربت. دليل القمر أسفلها متاح من دونها.</p></noscript></div>
+${houseGuide(name, i)}
 <p class="sgt-foot"><a href="../">صفات برج ${name} كاملة</a> · <a href="/signs/?period=today#free-forecasts">كل الأبراج</a> · ${signCalendarLink(slug)}</p>
 </main>
-<script src="../../../astronomy.min.js"></script>
-<script src="../../../assets/js/astro-engine.js"></script>
-<script src="../../../assets/js/sign-live-texts.js"></script>
-<script src="../../../assets/js/sign-question.js"></script>
-<script src="../../../assets/js/sign-daily.js"></script>
+<script src="../../../astronomy.min.js?v=202612091150"></script>
+<script src="../../../assets/js/astro-engine.js?v=202612091150"></script>
+<script src="../../../assets/js/sign-live-texts.js?v=202612091150"></script>
+<script src="../../../assets/js/sign-question.js?v=202612091150"></script>
+<script src="../../../assets/js/sign-daily.js?v=202612091150"></script>
 <script>
 (function () {
   var i = ${i}, box = document.getElementById('sgt-body'), tries = 0;
@@ -60,7 +78,7 @@ ${forecastNav(slug, 'today')}
     if (c.lead) h += '<p class="np-text"><b>' + esc(c.lead) + '</b></p>';
     h += c.paras.map(function (t) { return '<p class="np-text">' + esc(t) + '</p>'; }).join('');
     if (c.q) h += '<p class="np-text"><b>سؤال اليوم:</b> ' + esc(c.q) + '</p>';
-    box.innerHTML = h;
+    if (box.innerHTML !== h) box.innerHTML = h;
   }
   var ITEM = ""; try { ITEM = new URLSearchParams(location.search).get("item") || ""; } catch (e) { }
   function item() {
@@ -80,7 +98,13 @@ ${forecastNav(slug, 'today')}
     sc.onload = function () { setTimeout(item, 300); };
     sc.onerror = function () { box.innerHTML = '<p class="np-text">تعذّر تحميل القراءة الآن.</p>'; };
     document.head.appendChild(sc);
-  } else { run(); }
+  } else {
+    run();
+    function refresh() { if (!document.hidden && window.AqSignDaily) run(); }
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
+    setInterval(refresh, 15 * 60 * 1000);
+  }
 })();
 </script>
 </body></html>
@@ -91,4 +115,14 @@ SIGNS.forEach(([slug, name], i) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page(slug, name, i));
 });
+// Only stable, bare canonicals. The HTML has no fixed forecast date or artificial lastmod.
+const smPath = path.join(ROOT, 'sitemap.xml');
+const sm = fs.readFileSync(smPath, 'utf8');
+if (!sm.includes('</urlset>')) throw new Error('Expected sitemap URL set');
+const block = '<!-- sign-today:start -->\n' + SIGNS.map(([slug]) =>
+  '  <url>\n    <loc>https://aqeeqastro.com/signs/' + slug + '/today/</loc>\n  </url>'
+).join('\n') + '\n<!-- sign-today:end -->';
+const dailyBlock = /<!-- sign-today:start -->[\s\S]*?<!-- sign-today:end -->/;
+const next = dailyBlock.test(sm) ? sm.replace(dailyBlock, block) : sm.replace('</urlset>', block + '\n</urlset>');
+if (next !== sm) fs.writeFileSync(smPath, next);
 console.log('built ' + SIGNS.length + ' sign today pages');
