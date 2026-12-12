@@ -1,0 +1,52 @@
+diff --git a/assets/js/aq-bundle-7-7c0095ea3d.js b/assets/js/aq-bundle-7-7c0095ea3d.js
+index 3d5faacbc..9e43b1847 100644
+--- a/assets/js/aq-bundle-7-7c0095ea3d.js
++++ b/assets/js/aq-bundle-7-7c0095ea3d.js
+@@ -10857,10 +10857,10 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
+         '<span class="aqh-go" aria-hidden="true">' + ARROW + '</span></article>';
+     }
+     function load() {
+-      state('loading'); track.innerHTML = '<div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
++      state('loading'); if (!track.querySelector('.aqh-article')) track.innerHTML = '<div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
+       window.AQ_FC().then(function (j) {
+         ARTICLES = ((j && j.articles) || []).map(function (a) { return { id: a.id, slug: a.slug, category: a.category, title: a.title, date: a.publishedAt, readMinutes: a.readingTime, image: a.coverImage, imageAlt: a.coverAlt, intro: a.excerpt, hook: a.hook, featured: a.featured }; });
+-        if (!ARTICLES.length) { track.innerHTML = ''; state('empty', '<p>لا يوجد محتوى حاليًا.</p>'); return; }
++        if (!ARTICLES.length) { if (track.querySelector('.aqh-article')) { state('ready'); return; } track.innerHTML = ''; state('empty', '<p>لا يوجد محتوى حاليًا.</p>'); return; }
+         /* الصف الأول: أحدث المقالات. الصف الثاني: اختيار عشوائي مرتب من بقية المقالات (بدون تكرار الصف الأول) */
+         ARTICLES = ARTICLES.map(function (a, n) { return { a: a, n: n }; }).sort(function (x, y) { return String(y.a.date).localeCompare(String(x.a.date)) || y.n - x.n; }).map(function (x) { return x.a; });
+         var bySlug = function (slug) { return ARTICLES.find(function (a) { return a.slug === slug; }); };
+@@ -10872,7 +10872,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
+         track.innerHTML = TOP.map(card).join(''); state('ready');
+         $$('.aqh-article', track).forEach(function (el, k) { el.classList.add('aqh-reveal'); el.style.setProperty('--aqh-d', (k * 70) + 'ms'); if (window.__aqhObserve) window.__aqhObserve(el); });
+         update(); autoTimer();
+-      }).catch(function () { track.innerHTML = ''; state('error', '<p>تعذر تحميل المحتوى حاليًا. حاول مرة أخرى.</p><button type="button" class="aqh-outline-btn" data-car-retry><span>إعادة المحاولة</span></button>'); var r = $('[data-car-retry]', msg); if (r) r.addEventListener('click', load); });
++      }).catch(function () { if (track.querySelector('.aqh-article')) { state('ready'); update(); return; } track.innerHTML = ''; state('error', '<p>تعذر تحميل المحتوى حاليًا. حاول مرة أخرى.</p><button type="button" class="aqh-outline-btn" data-car-retry><span>إعادة المحاولة</span></button>'); var r = $('[data-car-retry]', msg); if (r) r.addEventListener('click', load); });
+     }
+     /* --- سحب بالماوس + أسهم + تلميح الحافة --- */
+     function update() {
+diff --git a/assets/js/home-v2.js b/assets/js/home-v2.js
+index c1e58d911..eb72fd0af 100644
+--- a/assets/js/home-v2.js
++++ b/assets/js/home-v2.js
+@@ -386,10 +386,10 @@
+         '<span class="aqh-go" aria-hidden="true">' + ARROW + '</span></article>';
+     }
+     function load() {
+-      state('loading'); track.innerHTML = '<div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
++      state('loading'); if (!track.querySelector('.aqh-article')) track.innerHTML = '<div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
+       window.AQ_FC().then(function (j) {
+         ARTICLES = ((j && j.articles) || []).map(function (a) { return { id: a.id, slug: a.slug, category: a.category, title: a.title, date: a.publishedAt, readMinutes: a.readingTime, image: a.coverImage, imageAlt: a.coverAlt, intro: a.excerpt, hook: a.hook, featured: a.featured }; });
+-        if (!ARTICLES.length) { track.innerHTML = ''; state('empty', '<p>لا يوجد محتوى حاليًا.</p>'); return; }
++        if (!ARTICLES.length) { if (track.querySelector('.aqh-article')) { state('ready'); return; } track.innerHTML = ''; state('empty', '<p>لا يوجد محتوى حاليًا.</p>'); return; }
+         /* الصف الأول: أحدث المقالات. الصف الثاني: اختيار عشوائي مرتب من بقية المقالات (بدون تكرار الصف الأول) */
+         ARTICLES = ARTICLES.map(function (a, n) { return { a: a, n: n }; }).sort(function (x, y) { return String(y.a.date).localeCompare(String(x.a.date)) || y.n - x.n; }).map(function (x) { return x.a; });
+         var bySlug = function (slug) { return ARTICLES.find(function (a) { return a.slug === slug; }); };
+@@ -401,7 +401,7 @@
+         track.innerHTML = TOP.map(card).join(''); state('ready');
+         $$('.aqh-article', track).forEach(function (el, k) { el.classList.add('aqh-reveal'); el.style.setProperty('--aqh-d', (k * 70) + 'ms'); if (window.__aqhObserve) window.__aqhObserve(el); });
+         update(); autoTimer();
+-      }).catch(function () { track.innerHTML = ''; state('error', '<p>تعذر تحميل المحتوى حاليًا. حاول مرة أخرى.</p><button type="button" class="aqh-outline-btn" data-car-retry><span>إعادة المحاولة</span></button>'); var r = $('[data-car-retry]', msg); if (r) r.addEventListener('click', load); });
++      }).catch(function () { if (track.querySelector('.aqh-article')) { state('ready'); update(); return; } track.innerHTML = ''; state('error', '<p>تعذر تحميل المحتوى حاليًا. حاول مرة أخرى.</p><button type="button" class="aqh-outline-btn" data-car-retry><span>إعادة المحاولة</span></button>'); var r = $('[data-car-retry]', msg); if (r) r.addEventListener('click', load); });
+     }
+     /* --- سحب بالماوس + أسهم + تلميح الحافة --- */
+     function update() {

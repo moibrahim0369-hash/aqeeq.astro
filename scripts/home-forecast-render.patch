@@ -1,0 +1,180 @@
+diff --git a/assets/js/aq-bundle-9-50c9c07729.js b/assets/js/aq-bundle-9-50c9c07729.js
+index 73156f2e3..6337d7e1b 100644
+--- a/assets/js/aq-bundle-9-50c9c07729.js
++++ b/assets/js/aq-bundle-9-50c9c07729.js
+@@ -3405,34 +3405,49 @@ go()})();
+     var pc = { k: 0, b: 0, l: 0 };
+     cards.forEach(function (c) { var g = (/^a-/.test(c.id) && c.id !== 'a-moon-cycle') ? (c.tag === 'علاقات كرمية' ? 'k' : c.tag === 'الحب والعلاقات' ? 'l' : 'b') : null; if (g) c.cover = 'assets/images/daily/' + POOL[g][pc[g]++ % POOL[g].length] + '.jpg'; });
+   }
+-  function refresh() {
+-    var main = build(); cards = main; assign(); mainN = main.length;
+-    var tr = trCards(); cards = main.concat(tr);
++  function refresh(keepForecast, skipScan) {
++    var main = skipScan ? [] : build(); cards = main; assign(); mainN = main.length;
++    var tr = skipScan ? [] : trCards(); cards = main.concat(tr);
+     var sec = document.getElementById('dfx'), ts = document.getElementById('dfx-tr');
+-    if (sec) fillTrack(sec); if (ts) { var bl = boldList(), bx = main.length + tr.length; cards = main.concat(tr, bl); var all = bl.map(function (c, i) { return { cover: c.cover, tag: c.tag, title: c.title, lead: c.lead, _ix: bx + i }; }); var signCard=ts.querySelector('#sg-home-card'),oldTrack=ts.querySelector('.dfx-track'),scroll=oldTrack?oldTrack.scrollLeft:0;
+-      ts.innerHTML=trSection(all,0);
+-      var nextTrack=ts.querySelector('.dfx-track');
+-      if(nextTrack){if(signCard)nextTrack.prepend(signCard);nextTrack.scrollLeft=scroll;} }
++    if (sec && !keepForecast) fillTrack(sec);
++    if (ts) {
++      var bl = boldList(), bx = main.length + tr.length; cards = main.concat(tr, bl);
++      var all = bl.map(function (c, i) { return { cover: c.cover, tag: c.tag, title: c.title, lead: c.lead, _ix: bx + i }; });
++      var signCard = ts.querySelector('#sg-home-card'), track = ts.querySelector('.dfx-track'), scroll = track ? track.scrollLeft : 0;
++      ts.innerHTML = trSection(all, 0);
++      var nextTrack = ts.querySelector('.dfx-track');
++      if (nextTrack) { if (signCard) nextTrack.prepend(signCard); nextTrack.scrollLeft = scroll; }
++    }
++  }
++  function loadEditorial(retry) {
++    if (typeof window.AQ_FC !== 'function') return;
++    window.AQ_FC().then(function (j) {
++      if (!j || !Array.isArray(j.articles) || !j.articles.length) return;
++      var paint = function () { DATA = j.articles; refresh(true, false); };
++      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(paint, { timeout: 1500 });
++      else setTimeout(paint, 0);
++    }).catch(function () { if (!retry) setTimeout(function () { loadEditorial(true); }, 1500); });
+   }
+   function run() {
+-    if (done) return; var anchor = document.getElementById('hsx-pair'); if (!anchor || !window.Astro || !window.AqDay) return;
++    if (done) return; var anchor = document.getElementById('hsx-pair');
++    if (!anchor || !window.Astro || !window.AqDay || !window.AqTransit || typeof window.AqTransit.bodies !== 'function') return;
++    var s = section(), ts = document.createElement('section');
++    ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'قراءات لا يقولها أحد');
++    anchor.after(s); s.after(ts); chipsRow(ts);
++    refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
+     done = true;
+-    window.AQ_FC().then(function (j) {
+-      DATA = j.articles || []; cards = build(); if (cards.length < 4) return;
+-      var s = section(), ts = document.createElement('section'); ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'قراءات لا يقولها أحد');
+-      anchor.after(s); s.after(ts); chipsRow(ts); var bd0 = ts; refresh();
+-      window.AqDay.on(function () { calMonth = null; refresh(); });
+-      function onClick(e) {
+-        if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
+-        var an = e.target.closest('.dfx-an'); if (an) return open(0, angleCard(an.dataset.asp));
+-        var pl = e.target.closest('.dfx-pl'); if (pl) return open(0, planetCard(pl.dataset.pl));
+-        var dd = e.target.closest('.dfx-daily'); if (dd) { dtab = 1; return open(0, dailyCard(dsign)); }
+-        var b = e.target.closest('.dfx-card[data-i]'); if (b) return open(+b.dataset.i);
+-        var c = e.target.closest('.dfx-chip'); if (c && !c.disabled) return window.AqDay.set(+c.dataset.ms);
+-        if (e.target.closest('.dfx-calbtn')) openCal();
+-      }
+-      s.addEventListener('click', onClick); ts.addEventListener('click', onClick); bd0.addEventListener('click', onClick);
+-    }).catch(function () { done = false; });
++    window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
++    function onClick(e) {
++      if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
++      var an = e.target.closest('.dfx-an'); if (an) return open(0, angleCard(an.dataset.asp));
++      var pl = e.target.closest('.dfx-pl'); if (pl) return open(0, planetCard(pl.dataset.pl));
++      var dd = e.target.closest('.dfx-daily'); if (dd) { dtab = 1; return open(0, dailyCard(dsign)); }
++      var b = e.target.closest('.dfx-card[data-i]'); if (b) return open(+b.dataset.i);
++      var c = e.target.closest('.dfx-chip'); if (c && !c.disabled) return window.AqDay.set(+c.dataset.ms);
++      if (e.target.closest('.dfx-calbtn')) openCal();
++    }
++    s.addEventListener('click', onClick); ts.addEventListener('click', onClick);
++    loadEditorial(false);
+   }
+   /* v53: phone back gesture/button closes the home readers/popups (sheet, sign popup, calendar) */
+   (function () {
+@@ -3451,7 +3466,10 @@ go()})();
+       if (!document.getElementById('dfx-sheet') && !document.getElementById('dfx-calpage')) document.documentElement.classList.remove('dfx-lock');
+     });
+   })();
+-  var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
++  run();
++  if (!done) {
++    var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
++  }
+ })();
+ 
+ /* v63 preview: the top "توقع يومك" banner (#hsb) is removed from the home page; it duplicates توقعات الأبراج. */
+diff --git a/assets/js/home-daily-moonly.js b/assets/js/home-daily-moonly.js
+index 1700a732a..4702cec1e 100644
+--- a/assets/js/home-daily-moonly.js
++++ b/assets/js/home-daily-moonly.js
+@@ -1076,34 +1076,49 @@
+     var pc = { k: 0, b: 0, l: 0 };
+     cards.forEach(function (c) { var g = (/^a-/.test(c.id) && c.id !== 'a-moon-cycle') ? (c.tag === 'علاقات كرمية' ? 'k' : c.tag === 'الحب والعلاقات' ? 'l' : 'b') : null; if (g) c.cover = 'assets/images/daily/' + POOL[g][pc[g]++ % POOL[g].length] + '.jpg'; });
+   }
+-  function refresh() {
+-    var main = build(); cards = main; assign(); mainN = main.length;
+-    var tr = trCards(); cards = main.concat(tr);
++  function refresh(keepForecast, skipScan) {
++    var main = skipScan ? [] : build(); cards = main; assign(); mainN = main.length;
++    var tr = skipScan ? [] : trCards(); cards = main.concat(tr);
+     var sec = document.getElementById('dfx'), ts = document.getElementById('dfx-tr');
+-    if (sec) fillTrack(sec); if (ts) { var bl = boldList(), bx = main.length + tr.length; cards = main.concat(tr, bl); var all = bl.map(function (c, i) { return { cover: c.cover, tag: c.tag, title: c.title, lead: c.lead, _ix: bx + i }; }); var signCard=ts.querySelector('#sg-home-card'),oldTrack=ts.querySelector('.dfx-track'),scroll=oldTrack?oldTrack.scrollLeft:0;
+-      ts.innerHTML=trSection(all,0);
+-      var nextTrack=ts.querySelector('.dfx-track');
+-      if(nextTrack){if(signCard)nextTrack.prepend(signCard);nextTrack.scrollLeft=scroll;} }
++    if (sec && !keepForecast) fillTrack(sec);
++    if (ts) {
++      var bl = boldList(), bx = main.length + tr.length; cards = main.concat(tr, bl);
++      var all = bl.map(function (c, i) { return { cover: c.cover, tag: c.tag, title: c.title, lead: c.lead, _ix: bx + i }; });
++      var signCard = ts.querySelector('#sg-home-card'), track = ts.querySelector('.dfx-track'), scroll = track ? track.scrollLeft : 0;
++      ts.innerHTML = trSection(all, 0);
++      var nextTrack = ts.querySelector('.dfx-track');
++      if (nextTrack) { if (signCard) nextTrack.prepend(signCard); nextTrack.scrollLeft = scroll; }
++    }
++  }
++  function loadEditorial(retry) {
++    if (typeof window.AQ_FC !== 'function') return;
++    window.AQ_FC().then(function (j) {
++      if (!j || !Array.isArray(j.articles) || !j.articles.length) return;
++      var paint = function () { DATA = j.articles; refresh(true, false); };
++      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(paint, { timeout: 1500 });
++      else setTimeout(paint, 0);
++    }).catch(function () { if (!retry) setTimeout(function () { loadEditorial(true); }, 1500); });
+   }
+   function run() {
+-    if (done) return; var anchor = document.getElementById('hsx-pair'); if (!anchor || !window.Astro || !window.AqDay) return;
++    if (done) return; var anchor = document.getElementById('hsx-pair');
++    if (!anchor || !window.Astro || !window.AqDay || !window.AqTransit || typeof window.AqTransit.bodies !== 'function') return;
++    var s = section(), ts = document.createElement('section');
++    ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'قراءات لا يقولها أحد');
++    anchor.after(s); s.after(ts); chipsRow(ts);
++    refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
+     done = true;
+-    window.AQ_FC().then(function (j) {
+-      DATA = j.articles || []; cards = build(); if (cards.length < 4) return;
+-      var s = section(), ts = document.createElement('section'); ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'قراءات لا يقولها أحد');
+-      anchor.after(s); s.after(ts); chipsRow(ts); var bd0 = ts; refresh();
+-      window.AqDay.on(function () { calMonth = null; refresh(); });
+-      function onClick(e) {
+-        if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
+-        var an = e.target.closest('.dfx-an'); if (an) return open(0, angleCard(an.dataset.asp));
+-        var pl = e.target.closest('.dfx-pl'); if (pl) return open(0, planetCard(pl.dataset.pl));
+-        var dd = e.target.closest('.dfx-daily'); if (dd) { dtab = 1; return open(0, dailyCard(dsign)); }
+-        var b = e.target.closest('.dfx-card[data-i]'); if (b) return open(+b.dataset.i);
+-        var c = e.target.closest('.dfx-chip'); if (c && !c.disabled) return window.AqDay.set(+c.dataset.ms);
+-        if (e.target.closest('.dfx-calbtn')) openCal();
+-      }
+-      s.addEventListener('click', onClick); ts.addEventListener('click', onClick); bd0.addEventListener('click', onClick);
+-    }).catch(function () { done = false; });
++    window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
++    function onClick(e) {
++      if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
++      var an = e.target.closest('.dfx-an'); if (an) return open(0, angleCard(an.dataset.asp));
++      var pl = e.target.closest('.dfx-pl'); if (pl) return open(0, planetCard(pl.dataset.pl));
++      var dd = e.target.closest('.dfx-daily'); if (dd) { dtab = 1; return open(0, dailyCard(dsign)); }
++      var b = e.target.closest('.dfx-card[data-i]'); if (b) return open(+b.dataset.i);
++      var c = e.target.closest('.dfx-chip'); if (c && !c.disabled) return window.AqDay.set(+c.dataset.ms);
++      if (e.target.closest('.dfx-calbtn')) openCal();
++    }
++    s.addEventListener('click', onClick); ts.addEventListener('click', onClick);
++    loadEditorial(false);
+   }
+   /* v53: phone back gesture/button closes the home readers/popups (sheet, sign popup, calendar) */
+   (function () {
+@@ -1122,7 +1137,10 @@
+       if (!document.getElementById('dfx-sheet') && !document.getElementById('dfx-calpage')) document.documentElement.classList.remove('dfx-lock');
+     });
+   })();
+-  var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
++  run();
++  if (!done) {
++    var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
++  }
+ })();
+ 
+ /* v63 preview: the top "توقع يومك" banner (#hsb) is removed from the home page; it duplicates توقعات الأبراج. */

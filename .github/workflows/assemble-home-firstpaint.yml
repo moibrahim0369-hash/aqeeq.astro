@@ -1,0 +1,30 @@
+name: Assemble scoped homepage first-paint repair
+on:
+  push:
+    branches: [release/home-first-paint-20261212]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/release/home-first-paint-20261212'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          git apply scripts/home-article-render.patch
+          git apply scripts/home-forecast-render.patch
+          node scripts/seed-home-article-rails.mjs
+          node scripts/seed-home-article-rails.mjs --check
+          sed -i -e 's|aq-bundle-7-7c0095ea3d.js?v=202612121910|aq-bundle-7-7c0095ea3d.js?v=20261212-home-ready1|' -e 's|aq-bundle-9-50c9c07729.js?v=202612120118|aq-bundle-9-50c9c07729.js?v=20261212-home-ready1|' index.html
+          grep -q 'id="aq-home-route-guard"' index.html
+          grep -q 'id="aq-account-layout-style"' index.html
+          grep -q '<footer class="foot"' index.html
+          ! grep -q 'aq-end-footer\|aqHomeFooterGuard\|aq-motion.js' index.html
+          node --check assets/js/aq-bundle-7-7c0095ea3d.js
+          node --check assets/js/aq-bundle-9-50c9c07729.js
+          node --test tests/home-forecast-first-paint.test.mjs
+          git diff --check
+          git add -- index.html assets/js/aq-bundle-7-7c0095ea3d.js assets/js/aq-bundle-9-50c9c07729.js assets/js/home-v2.js assets/js/home-daily-moonly.js
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Render existing homepage content during slow catalog loads'
+          git push origin HEAD:refs/heads/release/home-first-paint-20261212
