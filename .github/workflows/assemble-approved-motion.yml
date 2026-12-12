@@ -1,0 +1,22 @@
+name: Assemble approved motion
+on:
+  push:
+    branches: [release/approved-motion-20261212]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/release/approved-motion-20261212'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          node --check assets/js/aq-motion.js
+          node scripts/install-public-motion.mjs
+          node scripts/install-public-motion.mjs --check
+          node scripts/prerender-articles.mjs --all --check
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Attach approved decorative motion to public pages'
+          git push origin HEAD:refs/heads/release/approved-motion-20261212
