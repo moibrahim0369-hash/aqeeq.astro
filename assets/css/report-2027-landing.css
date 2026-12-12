@@ -78,25 +78,24 @@ header.aqh-header .aqh-brand .aqh-emblem{order:-1}
 /* Official entry to the existing free zodiac forecasts. */
 #signs .wrap .aq-free-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .7rem;width:fit-content;max-width:100%;margin:1rem auto;padding:.62rem .95rem;min-height:44px;border:1px solid #d5b684;border-radius:16px;background:#f6ead8;color:#5e2036!important;text-decoration:none!important;font-weight:750}
 #signs .wrap .aq-free-entry small{color:#634a3c;font-size:.78rem}
-/* Keep the wordmark row and hero intact; this is just the shortcut rail. */
+/* Quick links: one quiet, naturally scrolling editorial row. */
 html body header.top.aqh-header:has(>.aq-strip-shell){flex-direction:column!important;height:auto!important}
-header.aqh-header>.aq-strip-shell{width:100%;display:block;min-width:0;border-block-start:1px solid #e7d8c8;background:#fcf8f1}
-header.aqh-header .aq-strip{width:min(100%,1080px);min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding:3px clamp(8px,2vw,16px) 4px;margin-inline:auto;box-sizing:border-box}
+header.aqh-header>.aq-strip-shell{width:100%;display:block;min-width:0;border-block-start:1px solid #e5d9cb;background:#fbf6ee}
+header.aqh-header .aq-strip{width:min(100%,1120px);min-width:0;display:flex;align-items:center;gap:clamp(9px,2vw,23px);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;scroll-behavior:smooth;padding:3px clamp(12px,2.2vw,24px);margin-inline:auto;box-sizing:border-box}
 header.aqh-header .aq-strip::-webkit-scrollbar{display:none}
-html body header.aqh-header .aq-strip :is(a,button){position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 11px;border:0!important;border-radius:11px;font:700 .84rem/1.2 var(--sans,system-ui);white-space:nowrap;color:#57382d!important;background:transparent!important;text-decoration:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transition:none!important;touch-action:manipulation;-webkit-tap-highlight-color:rgba(100,31,53,.16);cursor:pointer}
-html body header.aqh-header .aq-strip :is(.aq-shortcut-icon,.aq-lens){flex:none;width:16px;height:16px;color:#906446}
-html body header.aqh-header .aq-strip .aq-lens{display:grid;place-items:center}
-html body header.aqh-header .aq-strip .aq-lens svg{width:15px;height:15px}
-html body header.aqh-header .aq-strip .aq-strip-search{padding-inline:8px}
-html body header.aqh-header .aq-strip .aq-shortcut-today{background:#67283d!important;color:#fff8ec!important}
-html body header.aqh-header .aq-strip .aq-shortcut-today .aq-shortcut-icon{color:#efcc93}
-html body header.aqh-header .aq-strip a:not(.aq-shortcut-today)[aria-current=page]{background:#f0e3d3!important;color:#5e2135!important}
+html body header.aqh-header .aq-strip :is(a,button){position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 2px;border:0!important;border-radius:0;font:650 .91rem/1.25 var(--sans,system-ui);white-space:nowrap;color:#553b2d!important;background:transparent!important;text-decoration:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transition:none!important;touch-action:manipulation;-webkit-tap-highlight-color:rgba(91,53,37,.14);cursor:pointer}
+html body header.aqh-header .aq-strip .aq-strip-search{padding-inline:12px;border-radius:999px;background:#efe3d1!important;color:#472f24!important;font-weight:750}
+html body header.aqh-header .aq-strip .aq-lens{display:grid;place-items:center;flex:none;width:16px;height:16px;color:#795137}
+html body header.aqh-header .aq-strip .aq-lens svg{width:16px;height:16px}
+html body header.aqh-header .aq-strip a[aria-current=page]{color:#6a263b!important}
+html body header.aqh-header .aq-strip a[aria-current=page]::after{content:"";position:absolute;inset:auto 2px 3px;height:2px;border-radius:2px;background:#9b6c44;pointer-events:none}
 @media(hover:hover){
-  html body header.aqh-header .aq-strip :is(a,button):not(.aq-shortcut-today):hover{background:#f1e5d6!important}
-  html body header.aqh-header .aq-strip .aq-shortcut-today:hover{background:#793249!important}
+  html body header.aqh-header .aq-strip a:hover{color:#6a263b!important;text-decoration:underline!important;text-underline-offset:4px}
+  html body header.aqh-header .aq-strip .aq-strip-search:hover{background:#e9d8c0!important}
 }
-html body header.aqh-header .aq-strip :is(a,button):not(.aq-shortcut-today):active{background:#ebd9c4!important}
-html body header.aqh-header .aq-strip .aq-shortcut-today:active{background:#4f1c30!important}
-html body header.aqh-header .aq-strip :is(a,button):focus-visible{outline:2px solid #946840;outline-offset:-3px}
+html body header.aqh-header .aq-strip a:active{color:#7a2943!important;text-decoration:underline!important;text-underline-offset:4px}
+html body header.aqh-header .aq-strip .aq-strip-search:active{background:#e5d2b8!important}
+html body header.aqh-header .aq-strip :is(a,button):focus-visible{outline:2px solid #946840;outline-offset:-2px}
 @media(min-width:1000px){header.aqh-header .aq-strip{justify-content:safe center}}
-@media(max-width:420px){html body header.aqh-header .aq-strip :is(a,button){padding-inline:8px;font-size:.81rem}}
+@media(max-width:420px){html body header.aqh-header .aq-strip :is(a,button){font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){header.aqh-header .aq-strip{scroll-behavior:auto}}
