@@ -1,0 +1,20 @@
+/* no animation of text, layout, or full-page screenshots. */
+#aq-motion-trace{position:fixed;inset:0 0 auto;z-index:2147483000;height:3px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 5%,#8c3f49 26%,#edcb84 50%,#8c3f49 74%,transparent 95%);transform-origin:right;filter:none}
+#aq-motion-trace.is-drawing{animation:aq-trace .56s ease-out both}
+@keyframes aq-trace{0%{opacity:0;transform:scaleX(.12)}24%{opacity:1}72%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+.aqm-seal{width:min(148px,36vw);height:22px;display:block;margin:11px auto 5px;color:#a47741;overflow:visible;pointer-events:none}
+.aqm-seal path{stroke:currentColor;fill:none;stroke-width:1;stroke-linecap:round;opacity:.76}
+.aqm-seal .aqm-gem{stroke:#80344b;fill:#d7b174;stroke-width:1.2}
+.aqm-seal.aqm-seen .aqm-engraving{stroke-dasharray:100;animation:aq-engrave .82s cubic-bezier(.22,.72,.3,1) both}
+.aqm-seal.aqm-seen .aqm-gem{transform-box:fill-box;transform-origin:center;animation:aq-gem .64s cubic-bezier(.2,.75,.32,1) both}
+@keyframes aq-engrave{from{stroke-dashoffset:100;opacity:.15}to{stroke-dashoffset:0;opacity:.76}}
+@keyframes aq-gem{from{transform:rotate(-30deg) scale(.66);opacity:.2}to{transform:none;opacity:1}}
+.aqm-art{transform-origin:center;transition:transform 240ms cubic-bezier(.2,.75,.3,1)}
+.aqm-hit .aqm-art,.aqm-art.aqm-hit{animation:aq-art .48s cubic-bezier(.19,.75,.3,1) both}
+@keyframes aq-art{0%{transform:none}40%{transform:translateY(-3px) rotate(4deg) scale(1.075)}100%{transform:none}}
+.aqm-tab-ink{position:fixed;z-index:2147482000;height:2px;border-radius:4px;pointer-events:none;background:linear-gradient(90deg,#8d3f53,#e6bc76,#9c542e);transform-origin:right;animation:aq-ink .38s ease-out both}
+@keyframes aq-ink{0%{transform:scaleX(.08);opacity:.95}65%{transform:scaleX(1);opacity:.95}100%{opacity:0}}
+@media(hover:hover) and (pointer:fine){:is(.aqh-system,.r27-book,.r27-shelf-card,.dfx-pk-g button,.r27-sign-options button,.fc-hero-card):hover .aqm-art{transform:translateY(-3px) rotate(2deg) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){#aq-motion-trace,.aqm-tab-ink{display:none!important}.aqm-seal *,.aqm-art{animation:none!important;transition:none!important}}
+
+@media(hover:hover) and (pointer:fine){.aq-paid-card:hover .aq-book.aqm-art{transform:translateY(-3px) rotate(2deg) scale(1.035)}}
