@@ -150,3 +150,15 @@
     fitResult();
   }
 })();
+
+/* These native route shells share the same chart form theme. Use CSS rules for
+   late-mounting forms as well; don't move fields or intercept their events. */
+(() => {
+  const hasTools = document.querySelector('main :is(#cform,#mform,#lpform,#eam-form,#gk,#tol)');
+  if (!hasTools || document.getElementById('aq-calculation-form-style')) return;
+  const css = document.createElement('link');
+  css.id = 'aq-calculation-form-style';
+  css.rel = 'stylesheet';
+  css.href = '/assets/css/aq-calculation-form.css?v=202612121825';
+  document.head.append(css);
+})();
