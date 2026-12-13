@@ -3,6 +3,158 @@
   'use strict';
   var result = document.getElementById('y27-result');
   if (!result || typeof MutationObserver !== 'function') return;
+  var section = result.closest('#year2027');
+  if (!section) return;
+  var param = 'y27-section';
+  var keys = ['ruling-period','saturn','relationships','cautions','work-and-money','months','year-pledge'];
+  var extraKeys = ['recap-2026','chart','birth-data','detailed-calendar','other-transits'];
+  var homeTitle = '';
+  var active = null, currentHost = null, lastControl = null, bannerSeen = null;
+
+  function requested() {
+    var key = new URL(location.href).searchParams.get(param);
+    return keys.concat(extraKeys).indexOf(key) > -1 ? key : '';
+  }
+  function href(key) {
+    var url = new URL(location.href);
+    if (key) url.searchParams.set(param, key);
+    else url.searchParams.delete(param);
+    return url.pathname + url.search + '#year2027';
+  }
+  function onReport() {
+    return location.hash === '#year2027' ||
+      (/^\/vedic-year-2027\/?$/.test(location.pathname) && !location.hash);
+  }
+  function top() {
+    var body = section.closest('main');
+    var persist = body && body.scrollTop;
+    if (persist) body.scrollTop = 0;
+    section.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+  function openedRows() {
+    var host = result.querySelector('#y27-paid[data-y27-paid-layout="true"]');
+    return host ? Array.from(host.querySelectorAll(':scope > details[data-y27-page]')) : [];
+  }
+  function sectionLink(label, key, extra) {
+    var a = text('a', label, extra || 'y27-paid-jump');
+    a.href = href(key);
+    a.dataset.y27RouteLink = key;
+    return a;
+  }
+  function showRoute(focus) {
+    var key = onReport() ? requested() : '';
+    var available = openedRows();
+    var row = available.find(function (node) { return node.dataset.y27Page === key; });
+    var notice = section.querySelector('.y27-section-reopen');
+    if (notice) notice.hidden = !key || !!row || !result.hidden;
+    var host = row ? row.parentNode : null;
+    if (active && active !== row) { active.open = false; active.classList.remove('y27-section-active'); }
+    if (currentHost && currentHost !== host) {
+      currentHost.removeAttribute('data-y27-section-view');
+      currentHost.querySelectorAll('.y27-page-control').forEach(function (n) { n.remove(); });
+    }
+    section.classList.toggle('y27-section-view', !!row);
+    if (row === active && host === currentHost && !focus) return;
+    var returning = active && !row;
+    active = row || null;
+    currentHost = host;
+    if (row) {
+      host.querySelectorAll('.y27-page-control').forEach(function (n) { n.remove(); });
+      host.dataset.y27SectionView = key;
+      var j = available.indexOf(row);
+      var controls = document.createElement('header');
+      controls.className = 'y27-page-control y27-page-head';
+      var counter = text('p', 'القسم ' + (j + 1).toLocaleString('ar-EG') + ' من ' + available.length.toLocaleString('ar-EG'));
+      var head = text('h2', title(row), 'y27-page-title');
+      head.tabIndex = -1;
+      controls.append(counter, head, sectionLink('كل أقسام التقرير', '', 'y27-page-index-link'));
+      host.insertBefore(controls, row);
+      var nav = document.createElement('nav');
+      nav.className = 'y27-page-control y27-page-nav';
+      nav.setAttribute('aria-label', 'أقسام التقرير');
+      if (j > 0) nav.appendChild(sectionLink('السابق: ' + title(available[j - 1]), available[j - 1].dataset.y27Page));
+      if (j < available.length - 1) nav.appendChild(sectionLink('التالي: ' + title(available[j + 1]), available[j + 1].dataset.y27Page));
+      if (nav.children.length) host.insertBefore(nav, row.nextSibling);
+      row.classList.add('y27-section-active');
+      row.open = true;
+      if (!homeTitle) homeTitle = document.title;
+      document.title = title(row) + ' | تقرير عقيق 2027';
+      if (focus) head.focus({preventScroll:true});
+      top();
+    } else {
+      if (returning && homeTitle) { document.title = homeTitle; homeTitle = ''; }
+      if (focus && returning && lastControl && lastControl.isConnected) lastControl.focus();
+    }
+  }
+
+  function resultFrame() {
+    var banner = result.querySelector('.y27-banner');
+    var display = onReport() && !result.hidden && !!banner;
+    document.documentElement.classList.toggle('y27-reading-mode', display);
+    section.classList.toggle('y27-reading-mode', display);
+    if (banner && banner !== bannerSeen) {
+      bannerSeen = banner;
+      var field = section.querySelector('#y27-name');
+      var caption = banner.querySelector('.y27b-cap > b');
+      var name = field && field.value.trim();
+      if (caption && (name || caption.textContent.trim() === 'صديق عقيق')) {
+        caption.textContent = name || 'قراءتك الشخصية';
+        caption.dir = 'auto';
+      }
+      if (display) requestAnimationFrame(top);
+    }
+  }
+
+  function update() {
+    resultFrame();
+    arrange();
+    var changed = syncRows();
+    showRoute(changed && !!requested());
+  }
+
+  function route(key, control) {
+    if (control && !requested()) lastControl = control;
+    if (key !== requested()) history.pushState(history.state, '', href(key));
+    showRoute(true);
+  }
+  function intercept(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest('[data-y27-route-link]');
+    var summary = event.target.closest('summary');
+    var row = summary && summary.parentElement;
+    var key = link ? link.dataset.y27RouteLink :
+      row && row.matches('details[data-y27-page]') && row.dataset.y27Page;
+    if (key === null || key === undefined || key === false) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    route(key, link || summary);
+  }
+
+  function syncRows() {
+    var host = result.querySelector('#y27-paid[data-y27-paid-layout="true"]');
+    if (!host) return false;
+    var changed = false;
+    Array.from(host.querySelectorAll(':scope > details.y27-acc')).forEach(function(row) {
+      var node = row.querySelector('[data-y27-section]');
+      var key = node ? keys[Number(node.dataset.y27Section)] :
+        row.hasAttribute('data-y27-closing') || row.querySelector('[data-y27-closing]') ? 'recap-2026' :
+        row.classList.contains('y27-mapacc') ? 'chart' :
+        row.id === 'y27-profile' || row.querySelector('#y27-profile') ? 'birth-data' :
+        row.id === 'y27-months-detail' || row.querySelector('#y27-months-detail') ? 'detailed-calendar' :
+        row.id === 'y27-library' ? 'other-transits' : '';
+      if (!key || row.dataset.y27Page === key) return;
+      row.dataset.y27Page = key;
+      changed = true;
+      var summary = row.querySelector('summary');
+      if (summary) {
+        summary.removeAttribute('aria-haspopup');
+        summary.removeAttribute('aria-expanded');
+      }
+    });
+    return changed;
+  }
+
   var core = [
     ['0', 'الفترة الحاكمة', 'الفترة التي تحكم سنتك'],
     ['1', 'عبور زحل', 'ثقل زحل على قمرك'],
@@ -43,7 +195,7 @@
   function insertHeading(host, anchor, label) {
     host.insertBefore(text('h3', label, 'y27-paid-divider'), anchor);
   }
-  function layout() {
+  function arrange() {
     var host = result.querySelector('#y27-paid');
     if (!host) return;
     if (host.dataset.y27PaidLayout === 'true') {
@@ -53,7 +205,7 @@
       var download = host.querySelector('#y27-pdf');
       var footer = download && download.closest('.y27-actions');
       if (reference && footer && reference.parentNode === host && footer.parentNode === host &&
-          reference.nextElementSibling !== footer) host.insertBefore(reference, footer);
+          reference.nextElementSibling !== footer && !host.hasAttribute('data-y27-section-view')) host.insertBefore(reference, footer);
       return;
     }
     var rows = Array.prototype.slice.call(host.children).filter(function (row) {
@@ -102,9 +254,10 @@
     var nav = document.createElement('nav');
     nav.className = 'y27-paid-nav';
     nav.setAttribute('aria-label', 'التنقّل داخل تقرير ٢٠٢٧');
-    entries.forEach(function (entry) { nav.appendChild(button(entry.label, entry.node)); });
-    if (recap) nav.appendChild(button('ملخص ٢٠٢٦', recap));
-    references.forEach(function (item) { nav.appendChild(button(item[0], item[1])); });
+    entries.forEach(function (entry, i) { nav.appendChild(sectionLink(entry.label, keys[i])); });
+    if (recap) nav.appendChild(sectionLink('ملخص ٢٠٢٦', 'recap-2026'));
+    var refKeys = {'تفاصيل الخريطة':'chart','بيانات الميلاد':'birth-data','التقويم المفصّل':'detailed-calendar','بقية العبورات':'other-transits'};
+    references.forEach(function (item) { nav.appendChild(sectionLink(item[0], refKeys[item[0]])); });
     nav.appendChild(button('انتقل إلى تنزيل الملف', pdf, true));
     result.insertBefore(overview, host);
     result.insertBefore(nav, host);
@@ -123,8 +276,22 @@
     }
   }
 
-  new MutationObserver(layout).observe(result, {
-    childList: true, subtree: true, attributes: true, attributeFilter: ['data-lock']
+  var resume = text('p', 'لفتح هذا القسم، افتح تقريرك بالبيانات نفسها أولًا. الرابط وحده لا يعرض القراءة.', 'y27-section-reopen');
+  resume.setAttribute('role', 'status');
+  resume.hidden = true;
+  var form = section.querySelector('#y27-form');
+  if (form) form.before(resume);
+  if (requested()) {
+    var robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, nofollow';
+    document.head.appendChild(robots);
+  }
+  result.addEventListener('click', intercept, true);
+  new MutationObserver(update).observe(result, {
+    childList: true, subtree: true, attributes: true, attributeFilter: ['data-lock', 'hidden']
   });
-  layout();
+  window.addEventListener('hashchange', update);
+  window.addEventListener('popstate', function () { update(); });
+  update();
 })();

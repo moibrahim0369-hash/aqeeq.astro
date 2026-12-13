@@ -43,3 +43,79 @@
 @media print {
   #year2027 .y27-paid-nav, #year2027 .y27-paid-divider { display: none !important; }
 }
+
+/* Result view only: the personalized cover comes before all content. */
+@layer aqYearReader {
+  html.y27-reading-mode body > :is(header.aqh-header, .aq-bottom-nav, .bnav) { display:none!important }
+  #year2027.y27-reading-mode {
+    padding-block-start: max(12px, env(safe-area-inset-top))!important;
+    padding-block-end:max(24px,env(safe-area-inset-bottom))!important;
+    scroll-padding-block-start:12px!important;
+  }
+  #year2027.y27-reading-mode > .wrap {
+    box-sizing:border-box!important;
+    width:min(100%, 920px)!important;
+    max-width:920px!important;
+    padding-inline:clamp(12px, 4vw, 28px)!important;
+    margin-inline:auto!important;
+    padding-block-start:0!important;
+  }
+  #year2027.y27-reading-mode :is(.aq-section-topbar,.sheet-x,.b3-vip-link,.y27-intro,.y27-rintro,.y27-side,.y27-art,.aq-native-context,.r27-opening:not(:has(#y27-result)),.r27-opening > :not(#y27-result)) { display:none!important }
+  #year2027.y27-reading-mode .r27-opening {
+    margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+  }
+  #year2027.y27-reading-mode #y27-result {
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:0!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+  }
+  #year2027.y27-reading-mode #y27-result > .y27-banner {
+    box-sizing:border-box!important;margin-block-start:0!important;
+    min-width:0!important;max-width:100%!important;
+  }
+  #year2027.y27-reading-mode .y27b-cap {min-inline-size:0!important}
+  #year2027.y27-reading-mode .y27b-cap > b {overflow-wrap:anywhere!important;white-space:normal!important}
+  #year2027.y27-reading-mode :is(.y27b-m,.y27b-tools) {flex-wrap:wrap!important;gap:8px!important}
+  #year2027.y27-reading-mode .y27b-tools > button {min-height:42px!important}
+  #year2027 .y27-paid-nav a, #year2027 .y27-page-nav a {text-decoration:none!important}
+  #year2027.y27-section-view #y27-result > :not(#y27-paid) {display:none!important}
+  #year2027.y27-section-view #y27-paid > :not(.y27-page-control):not(details.y27-section-active[open]) {display:none!important}
+  #year2027.y27-section-view #y27-paid > details.y27-section-active[open] {
+    display:block!important;max-width:100%!important;min-width:0!important;
+    color:#412933!important;overflow:visible!important;
+  }
+  #year2027.y27-section-view #y27-paid > details.y27-section-active[open] > summary {display:none!important}
+  #year2027.y27-section-view #y27-paid > details.y27-section-active[open] > .y27-body {
+    display:block!important;
+    box-sizing:border-box!important;
+    padding:clamp(10px,3vw,24px)!important;
+    min-width:0!important;max-width:100%!important;
+    font-size:clamp(.94rem,2.8vw,1.06rem)!important;
+    line-height:1.9!important;
+    overflow-wrap:anywhere;
+  }
+}
+/* Do not suppress the original print header on physical printouts. */
+@media screen {
+  #year2027.y27-reading-mode .y27-printhead {display:none!important}
+}
+#year2027 .y27-section-reopen {padding:10px 14px;border-radius:12px;background:#f8efe2;color:#62374a;line-height:1.7}
+#year2027 .y27-section-reopen[hidden] {display:none!important}
+#year2027 .y27-page-head {
+  margin-block-end:14px;padding:clamp(16px,4vw,30px);
+  border-radius:20px;background:linear-gradient(140deg,#722a46,#361324);
+  border:1px solid #aa8755;color:#fff7ea;
+}
+#year2027 .y27-page-head > p {margin:0 0 4px;color:#e9d2a6;font-size:.8rem}
+#year2027 .y27-page-title {margin:0!important;color:#fff7ea!important;font-size:clamp(1.25rem,4.5vw,2rem)!important;line-height:1.55!important}
+#year2027 .y27-page-title:focus {outline:0}
+#year2027 .y27-page-nav {display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+#year2027 .y27-page-nav a {display:inline-flex;align-items:center;min-height:42px;padding:6px 12px;border:1px solid #dcc296;border-radius:14px;color:#63273e;background:#fff9f0;font-weight:700}
+#year2027 :is(.y27-page-nav,.y27-paid-nav) a:focus-visible {outline:2px solid #76354d;outline-offset:2px}
+
+#year2027 .y27-page-index-link {display:inline-flex;align-items:center;min-height:42px;margin-block-start:3px;color:#fff0cb;text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
+#year2027 .y27-page-index-link:focus-visible {outline:2px solid #f9df9a;outline-offset:3px}
