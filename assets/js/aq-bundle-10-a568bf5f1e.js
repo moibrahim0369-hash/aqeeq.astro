@@ -554,48 +554,16 @@ if (want()) boot(); else {
 })();
 ;
 /* ==== assets/js/gate-v1.js ==== */
-/* بوابة الدخول: «يومك» و«الروابط/التوافق». موبايل فقط. لا تلمس الرئيسية ولا auth ولا النصوص.
-   مفتاح الإيقاف: window.AQ_GATE_V1 = false قبل التحميل. */
+/* أدوات الحساب متاحة للزائر. هذا الملف للتعبئة الاختيارية من الحساب فقط. */
 (function () {
   'use strict';
   if (window.AQ_GATE_V1 === false || window.__aqgV1) return;
-  /* وضع المراجعة: مفيش بوابة دخول على أي صفحة */
+  /* احفظ سلوك التعبئة الحالي في وضع المراجعة. */
   if (window.AQ_REVIEW_OPEN) return;
   window.__aqgV1 = 1;
-  /* البوابة شغالة على كل المقاسات (موبايل وديسكتوب) — استثناء 1100px اتشال 2026-12-05 */
-  var el = null, mq = { matches: true, addEventListener: function () {}, addListener: function () {} };
-  var COPY = {
-    day: { t: 'يومك', i: '☽', h: 'سجّل دخول عشان تشوف يومك', p: 'صفحة تُكتب لك وحدك كل يوم من خريطة ميلادك: رسالة اليوم، وتذكير بطبيعتك، وأهم ما تمر به الآن.' },
-    you: { t: 'أنت', i: '✦', h: 'سجّل دخول عشان تشوف صفحتك', p: 'صفحتك الشخصية تُبنى من بيانات حسابك: خريطتك، وقراءاتك المحفوظة، وكل ما يخصك في مكان واحد.' },
-    cmp: { t: 'التوافق', i: '♡', h: 'سجّل دخول عشان تشوف توافقك', p: 'بياناتك بتتعبّى تلقائيًا من حسابك، وتكتب بس بيانات الطرف التاني.' }
-  };
-  /* اعتراض طلبات نصوص المكتبة كلها (توافق + تفسيرات + أنماط + عبورات ...) بقى في
-     assets/js/astro-lock-v1.js — مش هنا، عشان مفيش تعارض ومفيش أي نسخة عامة للنصوص. */
   function user() { return (window.AqSession && window.AqSession.user) || null; }
-  function isAdmin() { return !!(window.AqSession && window.AqSession.isAdmin); }
-  var RET = 'aq-gate-return';
-  function remember() { try { sessionStorage.setItem(RET, location.hash || ''); } catch (e) {} }
-  function restore() {
-    if (!user()) return;
-    var r = null; try { r = sessionStorage.getItem(RET); } catch (e) {}
-    if (!r) return;
-    try { sessionStorage.removeItem(RET); } catch (e) {}
-    if (location.hash !== r) location.hash = r;
-  }
-  function known() { return !!(window.AqSession && window.AqSession.known); }
-  function kind() {
-    var h = (location.hash || '').toLowerCase();
-    if (h.indexOf('#today') === 0) return 'day';
-    if (/^#for-you(\?|\/|$)/.test(h)) return 'you';
-    if (/^#(compat|synastry|composite|relationships|matrix-compat|lifepath-compat)(\?|\/|$)/.test(h)) return 'cmp';
-    return null;
-  }
-  function build() {
-    if (el || !document.body) return;
-    el = document.createElement('div'); el.id = 'aqg'; el.setAttribute('role', 'dialog');
-    el.innerHTML = '<h2></h2><div class="g-card"><div class="g-in"><div class="g-moon"></div><h3></h3><p></p><a class="g-btn" href="#account">تسجيل الدخول</a></div></div>';
-    var b = el.querySelector('.g-btn'); if (b) b.addEventListener('click', remember);
-    document.body.appendChild(el);
+  function isComparison() {
+    return /^#(compat|synastry|composite|relationships|matrix-compat|lifepath-compat)(\?|\/|$)/i.test(location.hash || '');
   }
   function p2(n) { return ('0' + n).slice(-2); }
   function fire(e) { ['input', 'change'].forEach(function (t) { e.dispatchEvent(new Event(t, { bubbles: true })); }); }
@@ -665,20 +633,14 @@ if (want()) boot(); else {
     document.body.classList.remove('aqg-cmp-in');
   }
   function update() {
-    build(); if (!el) return;
-    var k = kind(), out = k && mq.matches && known() && !user() && !isAdmin();
-    if (out) { var c = COPY[k]; el.querySelector('h2').textContent = c.t; el.querySelector('.g-moon').textContent = c.i; el.querySelector('h3').textContent = c.h; el.querySelector('p').textContent = c.p; }
-    el.classList.toggle('on', !!out);
-    if (user()) restore();
     var uu = user(), uid = uu ? (uu.id || uu.email || 'u') : null;
     if (lastUid && !uid) clearFirst();
     lastUid = uid;
-    cmpIn(k === 'cmp' && mq.matches && !!user());
+    cmpIn(isComparison() && !!uu);
   }
   function later() { update(); [300, 1000, 2500, 5000].forEach(function (ms) { setTimeout(update, ms); }); }
   window.addEventListener('hashchange', later);
   document.addEventListener('aq:session', later);
-  if (mq.addEventListener) mq.addEventListener('change', update);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
 })();
 ;
