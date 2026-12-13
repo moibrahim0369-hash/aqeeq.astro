@@ -55,3 +55,35 @@
   #home.aqh #nowtr .nt-pill::after {content:none!important;display:none!important;animation:none!important}
   #home.aqh :is(#dfx,#dfx-tr,#nowtr) .dfx-cn .l {animation:none!important;stroke-dashoffset:0!important}
 }
+
+/* Mobile: keep both starting cards inside the rail and leave room for their
+   top corners. This row's covers are pseudo-elements, unlike the library. */
+@layer aqHomeSectionTitles {
+  @media(max-width:760px) {
+    #home.aqh #dfx-tr > .dfx-track {
+      box-sizing:border-box!important;inline-size:calc(100% - 32px)!important;max-inline-size:calc(100% - 32px)!important;
+      block-size:auto!important;max-block-size:none!important;min-block-size:0!important;
+      margin:0 auto!important;padding:8px 0 16px!important;gap:12px!important;
+      display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;
+      overflow-x:auto!important;overflow-y:hidden!important;
+      scroll-snap-type:x mandatory!important;scroll-padding-inline:0!important;overflow-anchor:none;
+    }
+    #home.aqh #dfx-tr > .dfx-track > .dfx-card {
+      box-sizing:border-box!important;flex:0 0 calc((100% - 12px) / 2)!important;
+      inline-size:calc((100% - 12px) / 2)!important;max-inline-size:none!important;min-inline-size:0!important;
+      margin:0!important;padding:0!important;align-self:flex-start!important;
+      block-size:auto!important;min-block-size:0!important;max-block-size:none!important;
+      overflow:visible!important;scroll-snap-align:start!important;transform:none!important;
+    }
+    #home.aqh #dfx-tr > .dfx-track > .dfx-card::before {
+      box-sizing:border-box!important;display:block!important;position:relative!important;inset:auto!important;
+      inline-size:100%!important;max-inline-size:100%!important;block-size:auto!important;min-block-size:0!important;
+      flex:none!important;aspect-ratio:1 / 1!important;border-radius:20px!important;
+      background-size:cover!important;background-position:center!important;
+    }
+    #home.aqh #dfx-tr > .dfx-track > .dfx-card::after {
+      inline-size:100%!important;block-size:auto!important;aspect-ratio:1 / 1!important;
+      inset:0 0 auto!important;border-radius:20px!important;
+    }
+  }
+}
