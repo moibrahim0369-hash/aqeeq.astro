@@ -228,11 +228,16 @@
       // Keep the actual opener, but let the native handler open the sole calendar.
       const source = {cfg:transits, button:transitTrigger};
       proxyOpener = source;
-      queueMicrotask(() => { if (proxyOpener === source) proxyOpener = null; });
+      // Trusted browser clicks can flush microtasks before the event bubbles.
+      // The next event task, not the next microtask, bounds this handoff.
+      setTimeout(() => { if (proxyOpener === source) proxyOpener = null; }, 0);
       return;
     }
     const forecastTrigger = e.target.closest?.(where(forecast));
-    if (forecastTrigger) opener = proxyOpener || {cfg:forecast, button:forecastTrigger};
+    if (forecastTrigger) {
+      opener = proxyOpener || {cfg:forecast, button:forecastTrigger};
+      proxyOpener = null;
+    }
   }, true);
   calendar.observe(document.body, { childList: true });
   discovery.observe(document.getElementById('home') || document.body, { childList: true, subtree: true });
