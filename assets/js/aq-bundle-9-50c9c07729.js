@@ -3466,9 +3466,26 @@ go()})();
       if (!document.getElementById('dfx-sheet') && !document.getElementById('dfx-calpage')) document.documentElement.classList.remove('dfx-lock');
     });
   })();
-  run();
-  if (!done) {
-    var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
+  function startForecastMount() {
+    run();
+    if (!done) {
+      var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
+    }
+  }
+  // The shared shell has Home markup even when the native birth chart owns the screen.
+  // Keep the original mount path once this browser actually navigates away from #chart.
+  function nativeChartEntry() {
+    return /^\/natal-chart(?:\/(?:index\.html)?)?$/.test(location.pathname) &&
+      (!location.hash || location.hash === '#chart');
+  }
+  if (nativeChartEntry()) {
+    window.addEventListener('hashchange', function resumeForecastMount() {
+      if (nativeChartEntry()) return;
+      window.removeEventListener('hashchange', resumeForecastMount);
+      startForecastMount();
+    });
+  } else {
+    startForecastMount();
   }
 })();
 
@@ -3999,7 +4016,24 @@ go()})();
   }
 
   window.AqNowTr = { meters: meters, build: build, text: text, ensure: ensure, items: function () { return ITEMS; } };
-  var tries = 0, iv = setInterval(function () { if (standalone() || mount() || ++tries > 80) clearInterval(iv); }, 400);
+  function chartBeforeHome() {
+    return /^\/natal-chart(?:\/(?:index\.html)?)?$/.test(location.pathname) &&
+      (!location.hash || location.hash === '#chart');
+  }
+  function startHomeTransitProbe() {
+    var tries = 0, iv = setInterval(function () {
+      if (standalone() || mount() || ++tries > 80) clearInterval(iv);
+    }, 400);
+  }
+  if (chartBeforeHome()) {
+    window.addEventListener('hashchange', function resumeHomeTransitProbe() {
+      if (chartBeforeHome()) return;
+      window.removeEventListener('hashchange', resumeHomeTransitProbe);
+      startHomeTransitProbe();
+    });
+  } else {
+    startHomeTransitProbe();
+  }
 })();
 ;
 /* ==== assets/js/anchor-retry.js ==== */

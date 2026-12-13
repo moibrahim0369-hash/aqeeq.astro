@@ -513,5 +513,22 @@
   }
 
   window.AqNowTr = { meters: meters, build: build, text: text, ensure: ensure, items: function () { return ITEMS; } };
-  var tries = 0, iv = setInterval(function () { if (standalone() || mount() || ++tries > 80) clearInterval(iv); }, 400);
+  function chartBeforeHome() {
+    return /^\/natal-chart(?:\/(?:index\.html)?)?$/.test(location.pathname) &&
+      (!location.hash || location.hash === '#chart');
+  }
+  function startHomeTransitProbe() {
+    var tries = 0, iv = setInterval(function () {
+      if (standalone() || mount() || ++tries > 80) clearInterval(iv);
+    }, 400);
+  }
+  if (chartBeforeHome()) {
+    window.addEventListener('hashchange', function resumeHomeTransitProbe() {
+      if (chartBeforeHome()) return;
+      window.removeEventListener('hashchange', resumeHomeTransitProbe);
+      startHomeTransitProbe();
+    });
+  } else {
+    startHomeTransitProbe();
+  }
 })();

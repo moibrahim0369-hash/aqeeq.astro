@@ -1137,9 +1137,26 @@
       if (!document.getElementById('dfx-sheet') && !document.getElementById('dfx-calpage')) document.documentElement.classList.remove('dfx-lock');
     });
   })();
-  run();
-  if (!done) {
-    var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
+  function startForecastMount() {
+    run();
+    if (!done) {
+      var n = 0, w = setInterval(function () { run(); if (done || ++n > 240) clearInterval(w); }, 250);
+    }
+  }
+  // The shared shell has Home markup even when the native birth chart owns the screen.
+  // Keep the original mount path once this browser actually navigates away from #chart.
+  function nativeChartEntry() {
+    return /^\/natal-chart(?:\/(?:index\.html)?)?$/.test(location.pathname) &&
+      (!location.hash || location.hash === '#chart');
+  }
+  if (nativeChartEntry()) {
+    window.addEventListener('hashchange', function resumeForecastMount() {
+      if (nativeChartEntry()) return;
+      window.removeEventListener('hashchange', resumeForecastMount);
+      startForecastMount();
+    });
+  } else {
+    startForecastMount();
   }
 })();
 
