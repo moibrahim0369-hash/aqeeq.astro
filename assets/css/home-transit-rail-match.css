@@ -9,8 +9,9 @@ html body #home.aqh #nowtr .nt-track>.nt-card .nt-cons{min-width:0;max-width:100
 html body #home.aqh #nowtr .nt-track>.nt-card .nt-cons .dfx-cn{max-width:100%;min-width:0}
 html body #home.aqh #nowtr .nt-track>.nt-card .nt-cons.nt-two .dfx-cn{max-width:44%}
 @media (max-width:760px){
-  html body #home.aqh #nowtr .nt-track{gap:16px!important;padding:4px 16px 16px!important;scroll-padding-inline:16px!important}
-  html body #home.aqh #nowtr .nt-track>.nt-card{flex:0 0 100%!important;width:100%!important;max-width:100%!important;height:clamp(174px,46vw,208px)!important;scroll-snap-stop:always;transform:none!important;transition:none!important}
+  html body #home.aqh #nowtr .nt-track{gap:14px!important;padding:4px 16px 16px!important;scroll-padding-inline:16px!important}
+  html body #home.aqh #nowtr .nt-track>.nt-card{flex:0 0 calc(100% - 34px)!important;width:calc(100% - 34px)!important;max-width:100%!important;height:clamp(174px,46vw,208px)!important;scroll-snap-stop:always;transform:none!important;transition:none!important}
+  html body #home.aqh #nowtr .nt-track>.nt-card:only-child{flex-basis:100%!important;width:100%!important}
 }
 @media (prefers-reduced-motion:no-preference){
   html body #home.aqh :is(#nowtr .nt-track,#dfx .dfx-track){scroll-behavior:smooth}
