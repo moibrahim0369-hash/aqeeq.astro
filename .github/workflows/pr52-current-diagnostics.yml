@@ -1,0 +1,56 @@
+name: Current Aqeeq load-trace diagnostic
+on:
+  push:
+    branches: ['qa/pr52-current-diagnostics']
+permissions:
+  contents: read
+jobs:
+  trace:
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [home, natal]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record only load diagnostics
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          set -eu
+          here="$RUNNER_TEMP/aqperf"
+          mkdir -p "$here"
+          npm install --prefix "$here" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
+          export CHROME_PATH=$(command -v google-chrome || command -v chromium)
+          "$CHROME_PATH" --version
+          python3 -m http.server 17992 --bind 127.0.0.1 >"$here/local-http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          path=/
+          if [ "$ROUTE" = natal ]; then path=/natal-chart/; fi
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --silent --fail --max-time 2 --output /dev/null "http://127.0.0.1:17992${path}"; then break; fi
+            sleep 1
+          done
+          timeout 100s "$here/node_modules/.bin/lighthouse" \
+             "http://127.0.0.1:17992${path}" --preset=desktop \
+             --only-audits=largest-contentful-paint,largest-contentful-paint-element,lcp-discovery-insight,lcp-breakdown-insight,total-blocking-time,mainthread-work-breakdown,bootup-time,long-tasks,resource-summary \
+             --throttling-method=provided --max-wait-for-load=27000 \
+             --blocked-url-patterns='https:*' \
+             --chrome-flags='--headless --disable-dev-shm-usage --disable-background-networking' \
+             --output=json --output-path="$here/$ROUTE.raw.json"
+          mkdir -p "$here/diagnostics"
+          python3 scripts/pr52-ci-diagnostics.py "$here/$ROUTE.raw.json" > "$here/diagnostics/$ROUTE.json"
+          cat "$here/diagnostics/$ROUTE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: load-diagnostic-${{ matrix.route }}
+          path: ${{ runner.temp }}/aqperf/diagnostics/
+          retention-days: 7
+          if-no-files-found: error
