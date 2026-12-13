@@ -88,3 +88,125 @@
   new MutationObserver(() => { recoverFocus(); decorate(); }).observe(document.body, { childList: true });
   decorate();
 })();
+
+/* Home calendar presentation only. Keep the existing date engine and forecast art. */
+(function () {
+  'use strict';
+  const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const dateText = d => d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
+  const noon = (d, n = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+  let section = null, panel = null, opener = null;
+  const updates = new MutationObserver(sync);
+  const discovery = new MutationObserver(attach);
+  function attach() {
+    const s = document.querySelector('#home #dfx');
+    if (s && s !== section) {
+      section = s;
+      discovery.disconnect();
+      updates.disconnect();
+      updates.observe(s, { childList: true, subtree: true });
+      sync();
+    }
+  }
+  function sync(records) {
+    if (records && !records.some(r => r.target.matches('.dfx-chips, .dfx-trk, .dfx-track, .dfx-days, #dfx'))) return;
+    if (!section?.isConnected || !window.AqDay) return;
+    const selected = noon(new Date(window.AqDay.get())), today = noon(new Date());
+    const dateButton = section.querySelector('.dfx-calbtn');
+    if (dateButton && !dateButton.querySelector('.aq-date-label')) {
+      const label = document.createElement('span');
+      label.className = 'aq-date-label';
+      label.textContent = 'اختر تاريخًا';
+      dateButton.append(label);
+      dateButton.setAttribute('aria-haspopup', 'dialog');
+    }
+    dateButton?.setAttribute('aria-label', 'اختر تاريخًا؛ اليوم المختار ' + dateText(selected));
+    const chips = section.querySelectorAll('.dfx-chips .dfx-chip');
+    const last = selected.getTime() === today.getTime() ? 1 : noon(selected, 1) <= today ? 1 : 0;
+    chips.forEach((chip, i) => {
+      const d = noon(selected, i - chips.length + 1 + last);
+      const active = +d === +selected, locked = d > today, label = chip.querySelector('b');
+      chip.dataset.ms = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9).getTime();
+      chip.classList.toggle('on', active);
+      chip.classList.toggle('lock', locked);
+      chip.disabled = locked;
+      chip.setAttribute('aria-disabled', String(locked));
+      chip.setAttribute('aria-pressed', String(active));
+      chip.setAttribute('aria-label', dateText(d));
+      if (label && label.textContent !== String(d.getDate())) label.textContent = d.getDate();
+    });
+    const badge = section.querySelector('.dfx-daily .dfx-top b');
+    const copy = +selected === +today ? 'برجك اليوم' : dateText(selected);
+    if (badge && badge.textContent !== copy) badge.textContent = copy;
+  }
+  function decoratePanel() {
+    if (!panel?.isConnected) return;
+    const box = panel.querySelector('.dfx-cp-in'), bar = panel.querySelector('.dfx-cp-bar');
+    if (!box || !bar || box.querySelector('.aq-cal-title')) return;
+    const heading = document.createElement('h2');
+    heading.className = 'aq-cal-title';
+    heading.id = 'aq-cal-title';
+    heading.textContent = 'اختر تاريخًا';
+    box.prepend(heading);
+    panel.setAttribute('aria-labelledby', heading.id);
+    const month = bar.querySelector('h3');
+    month?.setAttribute('aria-live', 'polite');
+    const now = new Date();
+    const monthText = month?.textContent?.trim();
+    const next = bar.querySelector('[data-nav="1"]');
+    if (next && monthText === M[now.getMonth()] + ' ' + now.getFullYear()) next.disabled = true;
+    panel.querySelectorAll('.dfx-grid .dfx-day').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.classList.contains('on')));
+      if (b.classList.contains('now')) b.setAttribute('aria-current', 'date');
+      if (b.dataset.ms) b.setAttribute('aria-label', dateText(new Date(+b.dataset.ms)));
+    });
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'aq-cal-today';
+    back.textContent = 'العودة لليوم';
+    box.append(back);
+    back.addEventListener('click', () => {
+      panel?.querySelector('.dfx-cp-x')?.click();
+      window.AqDay.set(Date.now());
+    });
+  }
+  const calendar = new MutationObserver(() => {
+    if (panel && !panel.isConnected) {
+      panel = null;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      opener = null;
+    }
+    if (!opener || panel) return;
+    panel = document.getElementById('dfx-calpage');
+    if (!panel) { opener = null; return; }
+    panel.classList.add('aq-home-calendar');
+    const resize = new MutationObserver(decoratePanel);
+    resize.observe(panel, { childList: true });
+    decoratePanel();
+    (panel.querySelector('.dfx-day.on:not(:disabled)') || panel.querySelector('.dfx-cp-x'))?.focus({ preventScroll: true });
+    panel.addEventListener('click', e => { if (e.target === panel) panel.querySelector('.dfx-cp-x')?.click(); });
+    panel.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        panel.querySelector('.dfx-cp-x')?.click();
+      }
+      if (e.key === 'Tab') {
+        const buttons = [...panel.querySelectorAll('button:not(:disabled)')];
+        const first = buttons[0], last = buttons.at(-1), focus = document.activeElement;
+        if ((e.shiftKey && (focus === first || !panel.contains(focus))) ||
+            (!e.shiftKey && (focus === last || !panel.contains(focus)))) {
+          e.preventDefault();
+          (e.shiftKey ? last : first)?.focus();
+        }
+      }
+    });
+  });
+  document.addEventListener('click', e => {
+    const target = e.target.closest?.('#home #dfx .dfx-calbtn');
+    if (target) opener = target;
+  }, true);
+  calendar.observe(document.body, { childList: true });
+  discovery.observe(document.getElementById('home') || document.body, { childList: true, subtree: true });
+  attach();
+})();

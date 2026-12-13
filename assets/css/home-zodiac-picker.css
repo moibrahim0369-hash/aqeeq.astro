@@ -110,3 +110,86 @@
 #dfx-pk.aq-home-zodiac .dfx-pk-in,
 #dfx-pk.aq-home-zodiac button { backdrop-filter: none !important; }
 #dfx-pk.aq-home-zodiac .dfx-pk-in::before { content: none; }
+
+/* Native homepage date strip. Single-day reading; no new artwork or motion.
+   The scope below outranks the legacy bundles' high-specificity overrides. */
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-days {
+  display:flex!important; align-items:center!important; box-sizing:border-box!important;
+  gap:clamp(4px,1.2vw,8px)!important; padding:6px!important; margin:0 16px 10px!important;
+  border-radius:17px!important; border:1px solid #e3d6bd!important;
+  background:#fffdf8!important; box-shadow:0 5px 16px #5f32240d!important;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chips {
+  display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  flex:1 1 0!important; gap:clamp(3px,1vw,7px)!important; min-width:0!important;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip {
+  display:grid!important; place-items:center!important; box-sizing:border-box!important;
+  width:100%!important; min-width:0!important; max-width:none!important; height:46px!important;
+  min-height:46px!important; aspect-ratio:auto!important; padding:0!important; border-radius:10px!important;
+  border:1px solid #ded2bc!important; background:#fbf8f0!important; color:#442532!important;
+  box-shadow:none!important; transform:none!important; animation:none!important; transition:none!important;
+  font-size:clamp(.9rem,4vw,1.15rem)!important;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip:is(.on,[aria-pressed=true]),
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn {
+  border-color:#b49970!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(237,222,196,.58))!important;
+  color:#5c2637!important; box-shadow:inset 0 1px 0 #fffcf5,inset 0 -1px 1px #926f3b19,0 2px 5px #6c423315!important;
+  animation:none!important; transition:none!important; transform:none!important;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip:is(.on,[aria-pressed=true]) b { color:#5c2637!important; }
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip:disabled { opacity:.53!important; }
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip::before,html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip::after,
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn::before,html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn::after,
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc::before,html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc::after { content:none!important; }
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn {
+  width:auto!important; height:46px!important; min-width:55px!important; min-height:46px!important;
+  flex:0 0 auto!important; display:flex!important; flex-direction:column!important;
+  justify-content:center!important; align-items:center!important; gap:1px!important;
+  border-radius:10px!important; padding:2px 6px!important; backdrop-filter:none!important;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn svg { width:17px!important;height:17px!important;color:#68243b!important; }
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn:has(.aq-date-label) .dfx-mon { display:none!important; }
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .aq-date-label {
+  display:block; font-size:.71rem; line-height:1.2; color:#5b283b; font-weight:700; white-space:nowrap;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  min-height:36px!important; padding:4px clamp(5px,1.7vw,11px)!important; gap:4px!important;
+  white-space:nowrap!important; border-radius:11px!important; border:1px solid #bb9f74!important;
+  background:linear-gradient(155deg,#fffdf8,#eee1c8)!important; color:#641f37!important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 5px #58302114!important;
+  animation:none!important; transition:none!important;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgb { cursor:pointer; }
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-daily .dfx-cc *, html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-daily .dfx-cc {
+  animation-name:none!important; transition:none!important;
+}
+html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-trk { margin-block-start:0!important; }
+html body #dfx-calpage.aq-home-calendar:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) {
+  display:grid!important; align-content:safe center!important; justify-items:center!important;
+  padding:12px!important; background:#28111b88!important; overscroll-behavior:contain;
+}
+html body #dfx-calpage.aq-home-calendar:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-cp-in {
+  width:min(100%,460px)!important; max-width:460px!important; box-sizing:border-box!important;
+  padding:clamp(11px,3.4vw,20px)!important; margin:0!important; border:1px solid #d4be99!important;
+  border-radius:22px!important; background:#fffcf5!important; box-shadow:0 16px 48px #2c101c3d!important;
+}
+html body #dfx-calpage.aq-home-calendar .aq-cal-title { color:#622239; font-size:1.25rem; margin:0 0 7px; }
+html body #dfx-calpage.aq-home-calendar:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-cp-bar { margin-bottom:9px!important; gap:5px!important; }
+html body #dfx-calpage.aq-home-calendar:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-grid { grid-template-columns:repeat(7,minmax(0,1fr))!important; gap:4px!important; }
+html body #dfx-calpage.aq-home-calendar:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-day {
+  border:1px solid #e3d7c0!important; border-radius:8px!important; background:#fbf7ee!important;
+  min-height:36px!important; color:#472532!important; padding:5px 0!important; box-shadow:none!important;
+}
+html body #dfx-calpage.aq-home-calendar:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-day.on {
+  background:linear-gradient(155deg,#fffdf7,#eddfc6)!important; border-color:#ab8d65!important;
+  box-shadow:inset 0 1px 0 #fff!important; color:#5e2839!important;
+}
+html body #dfx-calpage.aq-home-calendar:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-day.on span { color:#5e2839!important; }
+html body #dfx-calpage.aq-home-calendar .dfx-nav:disabled { opacity:.38; cursor:default; }
+html body #dfx-calpage.aq-home-calendar .aq-cal-today {
+  min-height:40px; padding:3px 12px; border:1px solid #bea482; border-radius:10px;
+  background:linear-gradient(145deg,#fffdf7,#f1e3cc); color:#65263c; font:inherit; font-weight:700;
+}

@@ -27,6 +27,6 @@
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm)return;
 function upd(){var r=tk.getBoundingClientRect(),c=r.left+r.width/2;Array.prototype.forEach.call(tk.querySelectorAll(".dfx-card"),function(k){var b=k.getBoundingClientRect(),d=Math.min(1,Math.abs(b.left+b.width/2-c)/(r.width*.7));k.style.transform="translateY("+(d*7).toFixed(1)+"px) scale("+(1-d*.05).toFixed(3)+")";k.style.opacity=(1-d*.18).toFixed(2)})}
 tk.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});window.addEventListener("resize",upd);upd();
-if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target.__in){e.target.__in=1;e.target.animate([{filter:"brightness(1.12)"},{filter:"brightness(1)"}],{duration:700,easing:"ease-out"})}})},{root:tk,threshold:.4});Array.prototype.forEach.call(tk.querySelectorAll(".dfx-card"),function(k){io.observe(k)})}}
+if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target.__in&&!e.target.classList.contains("dfx-daily")){e.target.__in=1;e.target.animate([{filter:"brightness(1.12)"},{filter:"brightness(1)"}],{duration:700,easing:"ease-out"})}})},{root:tk,threshold:.4});Array.prototype.forEach.call(tk.querySelectorAll(".dfx-card"),function(k){io.observe(k)})}}
 go()})();
 
