@@ -1,0 +1,23 @@
+name: Build guest compatibility release
+on:
+  push:
+    branches: [release/guest-compat-20261213]
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/release/guest-compat-20261213' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/Stage-Guest-Compat.py
+          git diff --check
+          git diff --name-only -z -- '*.js' | xargs -0 -n1 node --check
+          node --test tests/compat-engine.test.js
+          test -z "$(git diff --name-only -- 'supabase/**' 'auth.js' 'assets/js/*pay*' 'assets/js/*checkout*')"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u
+          git commit -m 'Allow anonymous visitors to calculate free compatibility'
+          git push origin HEAD:refs/heads/release/guest-compat-20261213
