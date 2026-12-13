@@ -1,4 +1,6 @@
-/* AQEEQ homepage sign picker, scoped to native #dfx-pk. */
+/* AQEEQ homepage sign picker, scoped to native #dfx-pk.
+   Do not paint the native fallback glyph even before enhancement attaches. */
+#dfx-pk .dfx-pk-g > button[data-sg] > svg { display: none !important; }
 #dfx-pk.aq-home-zodiac {
   align-items: center;
   padding: clamp(10px, 3vw, 28px);
@@ -67,13 +69,15 @@
 }
 #dfx-pk.aq-home-zodiac .dfx-pk-g button[data-sg].on small { color: #fff7e7; }
 #dfx-pk.aq-home-zodiac .aq-home-zodiac-art {
-  display: none;
+  display: block;
   inline-size: clamp(38px, 7vw, 66px);
-  block-size: auto;
+  block-size: clamp(38px, 7vw, 66px);
   aspect-ratio: 1;
   object-fit: contain;
+  flex: none;
+  visibility: hidden;
 }
-#dfx-pk.aq-home-zodiac .aq-home-zodiac-art.is-ready { display: block; }
+#dfx-pk.aq-home-zodiac .aq-home-zodiac-art.is-ready { visibility: visible; }
 #dfx-pk.aq-home-zodiac .aq-home-zodiac-close {
   position: absolute;
   inset-block-start: 10px;

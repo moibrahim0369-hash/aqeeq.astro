@@ -1,0 +1,22 @@
+name: Update zodiac picker across entry routes
+on:
+  push:
+    branches: [release/home-zodiac-art-20261213]
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/release/home-zodiac-art-20261213' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/Stage-Zodiac-Picker.py
+          node --check assets/js/home-zodiac-picker.js
+          git diff --check
+          test -z "$(git diff --name-only | grep -vE '(^index[.]src[.]html$|(^|/)index[.]html$)')"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u
+          git commit -m 'Refresh zodiac picker assets across generated shells'
+          git push origin HEAD:refs/heads/release/home-zodiac-art-20261213

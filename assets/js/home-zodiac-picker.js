@@ -45,15 +45,16 @@
     panel.prepend(close);
     choices.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(button.classList.contains('on')));
-      const glyph = button.querySelector('svg');
-      if (!glyph) return;
-      glyph.setAttribute('aria-hidden', 'true');
+      // Drop the legacy glyph before asking the network for the new art.
+      // Keep the fixed image slot and the readable sign name from first paint.
+      button.querySelectorAll(':scope > svg').forEach(glyph => glyph.remove());
       const art = new Image(64, 64);
       art.alt = '';
+      art.setAttribute('aria-hidden', 'true');
       art.decoding = 'async';
       art.className = 'aq-home-zodiac-art';
-      art.addEventListener('load', () => { glyph.style.display = 'none'; art.classList.add('is-ready'); }, { once: true });
-      glyph.before(art);
+      art.addEventListener('load', () => { art.classList.add('is-ready'); }, { once: true });
+      button.prepend(art);
       art.src = new URL((i + 1) + '.svg', assetBase);
     });
     overlay.addEventListener('keydown', event => {
