@@ -95,24 +95,40 @@
   const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const dateText = d => d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
   const noon = (d, n = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
-  let section = null, panel = null, opener = null;
-  const updates = new MutationObserver(sync);
+  const forecast = {scope:'#dfx', button:'.dfx-calbtn', chip:'.dfx-chip'};
+  const transits = {scope:'#nowtr', button:'.nt-calbtn', chip:'.nt-chip'};
+  const configs = [forecast, transits];
+  const where = cfg => '#home ' + cfg.scope + ' ' + cfg.button;
+  const roots = new Map();
+  let panel = null, opener = null, proxyOpener = null;
+  const watched = '#dfx,.dfx-chips,.dfx-trk,.dfx-track,.dfx-days,#nowtr,.nt-chips,.nt-days';
+  const updates = new MutationObserver(records => {
+    const dirty = new Set();
+    records.forEach(r => {
+      if (!r.target.matches(watched)) return;
+      const root = r.target.closest('#dfx,#nowtr');
+      if (root) dirty.add(root);
+    });
+    dirty.forEach(root => {
+      const cfg = roots.get(root);
+      if (cfg) sync(root, cfg);
+    });
+  });
   const discovery = new MutationObserver(attach);
   function attach() {
-    const s = document.querySelector('#home #dfx');
-    if (s && s !== section) {
-      section = s;
-      discovery.disconnect();
-      updates.disconnect();
-      updates.observe(s, { childList: true, subtree: true });
-      sync();
-    }
+    configs.forEach(cfg => {
+      const root = document.querySelector('#home ' + cfg.scope);
+      if (!root || roots.has(root)) return;
+      roots.set(root, cfg);
+      updates.observe(root, { childList: true, subtree: true });
+      sync(root, cfg);
+    });
+    if (roots.size === configs.length) discovery.disconnect();
   }
-  function sync(records) {
-    if (records && !records.some(r => r.target.matches('.dfx-chips, .dfx-trk, .dfx-track, .dfx-days, #dfx'))) return;
-    if (!section?.isConnected || !window.AqDay) return;
+  function sync(root, cfg) {
+    if (!root.isConnected || !window.AqDay) return;
     const selected = noon(new Date(window.AqDay.get())), today = noon(new Date());
-    const dateButton = section.querySelector('.dfx-calbtn');
+    const dateButton = root.querySelector(cfg.button);
     if (dateButton && !dateButton.querySelector('.aq-date-label')) {
       const label = document.createElement('span');
       label.className = 'aq-date-label';
@@ -121,8 +137,8 @@
       dateButton.setAttribute('aria-haspopup', 'dialog');
     }
     dateButton?.setAttribute('aria-label', 'اختر تاريخًا؛ اليوم المختار ' + dateText(selected));
-    const chips = section.querySelectorAll('.dfx-chips .dfx-chip');
-    const last = selected.getTime() === today.getTime() ? 1 : noon(selected, 1) <= today ? 1 : 0;
+    const chips = root.querySelectorAll(cfg.chip);
+    const last = +selected === +today || noon(selected, 1) <= today ? 1 : 0;
     chips.forEach((chip, i) => {
       const d = noon(selected, i - chips.length + 1 + last);
       const active = +d === +selected, locked = d > today, label = chip.querySelector('b');
@@ -135,9 +151,11 @@
       chip.setAttribute('aria-label', dateText(d));
       if (label && label.textContent !== String(d.getDate())) label.textContent = d.getDate();
     });
-    const badge = section.querySelector('.dfx-daily .dfx-top b');
-    const copy = +selected === +today ? 'برجك اليوم' : dateText(selected);
-    if (badge && badge.textContent !== copy) badge.textContent = copy;
+    if (cfg === forecast) {
+      const badge = root.querySelector('.dfx-daily .dfx-top b');
+      const copy = +selected === +today ? 'برجك اليوم' : dateText(selected);
+      if (badge && badge.textContent !== copy) badge.textContent = copy;
+    }
   }
   function decoratePanel() {
     if (!panel?.isConnected) return;
@@ -173,7 +191,8 @@
   const calendar = new MutationObserver(() => {
     if (panel && !panel.isConnected) {
       panel = null;
-      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      const target = opener?.button.isConnected ? opener.button : opener && document.querySelector(where(opener.cfg));
+      target?.focus({ preventScroll: true });
       opener = null;
     }
     if (!opener || panel) return;
@@ -203,8 +222,17 @@
     });
   });
   document.addEventListener('click', e => {
-    const target = e.target.closest?.('#home #dfx .dfx-calbtn');
-    if (target) opener = target;
+    const transitTrigger = e.target.closest?.(where(transits));
+    if (transitTrigger) {
+      // The existing home-transit handler clicks the upper trigger synchronously.
+      // Keep the actual opener, but let the native handler open the sole calendar.
+      const source = {cfg:transits, button:transitTrigger};
+      proxyOpener = source;
+      queueMicrotask(() => { if (proxyOpener === source) proxyOpener = null; });
+      return;
+    }
+    const forecastTrigger = e.target.closest?.(where(forecast));
+    if (forecastTrigger) opener = proxyOpener || {cfg:forecast, button:forecastTrigger};
   }, true);
   calendar.observe(document.body, { childList: true });
   discovery.observe(document.getElementById('home') || document.body, { childList: true, subtree: true });
