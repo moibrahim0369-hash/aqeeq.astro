@@ -23,8 +23,46 @@
   }
   triggers.forEach(function (e) { window.addEventListener(e, release, { passive: true, capture: true }); });
   setTimeout(release, 25000);
+  var natalEntry = /^\/natal-chart(?:\/|\/index\.html)?$/.test(location.pathname);
+  var natalTexts = [], otherTools = [];
+  var natalStarted = false, otherToolsStarted = false;
+  function releaseNatal() {
+    if (natalStarted) return;
+    natalStarted = true;
+    natalTexts.splice(0).forEach(function (run) { run(); });
+  }
+  function releaseOtherTools() {
+    if (otherToolsStarted) return;
+    otherToolsStarted = true;
+    otherTools.splice(0).forEach(function (run) { run(); });
+  }
+  if (natalEntry) {
+    document.addEventListener('submit', function (event) {
+      if (event.target.id === 'cform') releaseNatal();
+    }, true);
+    window.addEventListener('aqeeq:chart-rendered', releaseNatal);
+    window.addEventListener('hashchange', function () {
+      if (location.hash && location.hash !== '#chart') {
+        releaseNatal();
+        releaseOtherTools();
+      }
+    });
+  }
+  function deferFetch(queue, receiver, args) {
+    return new Promise(function (resolve, reject) {
+      queue.push(function () { of.apply(receiver, args).then(resolve, reject); });
+    });
+  }
   window.fetch = function (u, o) {
     var s = typeof u === 'string' ? u : (u && u.url) || '';
+    if (natalEntry && (!location.hash || location.hash === '#chart')) {
+      if (!natalStarted && /(?:^|\/)data\/(?:interpretations|vedic)\//.test(s)) {
+        return deferFetch(natalTexts, this, arguments);
+      }
+      if (!otherToolsStarted && /(?:^|\/)data\/(?:sky-readings|sky-live|sky-layer2|sky-sign-reads|sky-aspects)\//.test(s)) {
+        return deferFetch(otherTools, this, arguments);
+      }
+    }
     if (!go && /(^|\/)data\/interpretations\/[a-z_]+\.json/.test(s) && home()) {
       var a = arguments, self = this;
       return new Promise(function (ok, no) { q.push(function () { of.apply(self, a).then(ok, no); }); });
