@@ -1,0 +1,70 @@
+/* Natal result summary: one quiet editorial block, directly above the existing wheel. */
+#chart .nr-result-card {
+  --nr-surface:#f4efe5; --nr-ink:#222d3c; --nr-muted:#5c5346; --nr-line:#ddd0bb;
+  order:0; width:100%;box-sizing:border-box;min-width:0;margin:6px 0 16px;
+  padding:clamp(16px,2.65vw,32px);border:1px solid var(--nr-line);border-radius:18px;
+  background:var(--nr-surface);color:var(--nr-ink);text-align:start;
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+.nr-card-top {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 32px;align-items:center}
+.nr-heading {min-width:0}
+#chart .nr-result-card .nr-kicker {color:var(--nr-muted);font-size:.86rem;font-weight:550;margin:0 0 2px}
+html body section#chart#chart#chart.ntx .nr-result-card h2 {
+  color:var(--nr-ink)!important;text-shadow:none!important;opacity:1!important;
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important;font-size:clamp(1.58rem,3.35vw,2.6rem)!important;
+  font-weight:700!important;letter-spacing:0!important;line-height:1.24!important;
+  text-align:start!important;margin:0!important;overflow-wrap:anywhere;
+}
+.nr-card-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}
+.nr-card-facts>div {min-width:0;padding-inline:clamp(7px,1.45vw,18px);border-inline-start:1px solid var(--nr-line)}
+.nr-card-facts>div:first-child {padding-inline-start:0;border-inline-start:0}
+.nr-card-facts dt {font-size:.77rem;color:var(--nr-muted);margin:0 0 4px}
+.nr-card-facts dd {font-size:clamp(.835rem,1.5vw,1.025rem);font-weight:650;color:var(--nr-ink);margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.nr-toolbar {display:flex;justify-content:space-between;gap:12px;align-items:center;border-block-start:1px solid var(--nr-line);margin-top:20px;padding-top:14px}
+.nr-actions {display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:7px;min-width:0}
+html body section#chart#chart.ntx .nr-result-card .nr-actions button,.nr-preview-doc button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:44px;min-width:0;
+  border:1px solid #c9bda8!important;border-radius:8px!important;background:#fbf8f1!important;color:var(--nr-ink,#222d3c)!important;
+  font:600 .875rem/1.25 "IBM Plex Sans Arabic",system-ui,sans-serif!important;padding:8px 11px;cursor:pointer;text-align:center;
+  box-shadow:none!important;
+}
+html body section#chart#chart.ntx .nr-result-card .nr-actions button.nr-primary {
+  background:#e8e3d9!important;color:#222d3c!important;border-color:#b5ab9c!important;
+}
+.nr-preview-doc button.nr-primary {background:#263447!important;color:#fffaf0!important;border-color:#263447!important}
+html body section#chart#chart.ntx .nr-result-card .nr-actions button:not(.nr-primary) {
+  background:transparent!important;border-color:transparent!important;color:#384556!important;font-weight:500!important;
+}
+html body section#chart#chart.ntx .nr-result-card .nr-actions button:not(.nr-primary):hover {
+  background:#ebe4d9!important;
+}
+.nr-export-actions button span {text-decoration:underline;text-decoration-color:#968a7b;text-underline-offset:3px}
+html body section#chart.ntx:has(#result:not([hidden])) .nr-guide {display:none!important}
+.nr-actions button svg {width:16px;height:16px;flex:none}
+.nr-actions button:focus-visible,.nr-preview-doc button:focus-visible {outline:2px solid #82653f;outline-offset:3px}
+.nr-card-status {font-size:.8rem;color:var(--nr-muted);margin:7px 0 0}
+.nr-card-status:empty {display:none}
+#chart #result .nr-reworked .nd-extract {display:none!important}
+html body main #chart.ntx #result:has(.nr-result-card) {scroll-margin-top:calc(var(--aqh-h,102px) + 22px)!important}
+@media(max-width:710px){.nr-card-top{grid-template-columns:minmax(0,1fr);gap:14px}.nr-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:15px;padding-top:12px}.nr-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.nr-card-facts dd{font-size:.9rem}}
+@media(max-width:410px){#chart .nr-result-card{padding:14px}.nr-card-facts dd{font-size:.82rem}html body section#chart#chart.ntx .nr-result-card .nr-actions button{gap:4px;padding-inline:5px;font-size:.8rem!important}.nr-actions button svg{width:13px;height:13px}}
+.nr-preview-doc {font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+#chart #result .nd-root.nr-reworked>.nd-title,#chart #result .nd-root.nr-reworked>.nd-chips,#chart #result .nr-reworked .nd-extract {display:none!important}
+.nr-preview-doc {color:#33232b;background:#fffaf0;max-width:min(700px,calc(100vw - 24px));width:100%;max-height:85dvh;border-radius:17px;border:1px solid #cdb187;padding:0;box-sizing:border-box;overflow:auto;z-index:2147483646}
+.nr-preview-doc::backdrop {background:#221822a6}
+.nr-doc-controls {position:sticky;top:0;display:flex;gap:10px;justify-content:space-between;z-index:1;background:#ede4d5;padding:12px 16px}
+.nr-doc-content,.nr-print-doc {padding:clamp(16px,4vw,32px);direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:#33232b}
+.nr-doc-content h2,.nr-print-doc h2 {color:#222d3c;font:700 1.9rem/1.2 Amiri,serif;margin:4px 0 7px;text-align:start}
+.nr-doc-content h3,.nr-print-doc h3 {color:#222d3c;margin:20px 0 5px;font-size:1.06rem;text-align:start}
+.nr-doc-brand {color:#79532f;font-size:.83rem;font-weight:650;margin:0}
+.nr-doc-meta {border-block-end:1px solid #d6c29e;padding-bottom:10px;color:#58453b;font-size:.9rem;margin:0}
+.nr-doc-content table,.nr-print-doc table {border-collapse:collapse;width:100%;font-size:.83rem;margin:0;table-layout:fixed}
+.nr-doc-content :is(td,th),.nr-print-doc :is(td,th) {padding:7px 4px;text-align:start;border-bottom:1px solid #e6d9c4;vertical-align:top;overflow-wrap:anywhere}
+.nr-doc-content th,.nr-print-doc th {background:#f1e5cc;color:#222d3c}
+.nr-doc-content tr,.nr-print-doc tr {break-inside:avoid}
+.nr-doc-content thead,.nr-print-doc thead {display:table-header-group}
+.nr-doc-content .nr-doc-foot,.nr-print-doc .nr-doc-foot {margin-top:22px;font-size:.75rem;color:#79532f}
+.nr-print-doc {display:none}
+@media print{@page{size:A4;margin:14mm}html.nr-printing,html.nr-printing body{height:auto!important;overflow:visible!important;background:#fff!important}html.nr-printing body>*:not(.nr-print-doc),html.nr-printing body::before,html.nr-printing body::after{display:none!important}html.nr-printing .nr-print-doc{display:block!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}html.nr-printing .nr-print-doc h3{break-after:avoid}}
+html body #chart.ntx .nr-result-card {scroll-margin-top:calc(var(--aqh-h,105px) + 15px)}
+html body #chart.ntx:has(.nr-result-card) {overflow-anchor:none}
