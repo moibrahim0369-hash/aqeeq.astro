@@ -1515,7 +1515,12 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     }
     if (!page.hasAttribute('hidden')) buildRest(page, p);
   }
-  function build() { group(); swatches(); harden(); scale3(); caption(); progress(); details(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
+  function build() {
+    var panel = document.getElementById('sky-panel');
+    if (!panel || !panel.childElementCount || !panel.getClientRects().length) return;
+    group(); swatches(); harden(); scale3(); caption(); progress(); details();
+    try { fixContrast(panel); } catch (e) {}
+  }
 
   function boot() {
     inject(); build();
@@ -1523,7 +1528,11 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     document.addEventListener('click', function () { setTimeout(build, 150); setTimeout(build, 600); }, true);
     if (window.MutationObserver) {
       var pend = false;
-      new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; build(); }, 150); })
+      new MutationObserver(function (records) {
+        var panel = document.getElementById('sky-panel');
+        if (pend || !panel || !records.some(function (record) { return panel.contains(record.target); })) return;
+        pend = true; setTimeout(function () { pend = false; build(); }, 150);
+      })
         .observe(document.documentElement, { childList: true, subtree: true });
     }
   }
