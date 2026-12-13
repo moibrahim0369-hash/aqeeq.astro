@@ -111,48 +111,54 @@
 #dfx-pk.aq-home-zodiac button { backdrop-filter: none !important; }
 #dfx-pk.aq-home-zodiac .dfx-pk-in::before { content: none; }
 
-/* Native homepage date strip. Single-day reading; no new artwork or motion.
+/* Shared native homepage date strips. One calendar and no artwork changes.
    The scope below outranks the legacy bundles' high-specificity overrides. */
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-days {
-  display:flex!important; align-items:center!important; box-sizing:border-box!important;
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-days,.nt-days) {
+  display:flex!important; align-items:center!important; box-sizing:border-box!important; direction:rtl!important;
   gap:clamp(4px,1.2vw,8px)!important; padding:6px!important; margin:0 16px 10px!important;
   border-radius:17px!important; border:1px solid #e3d6bd!important;
   background:#fffdf8!important; box-shadow:0 5px 16px #5f32240d!important;
 }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chips {
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chips,.nt-chips) {
   display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
   flex:1 1 0!important; gap:clamp(3px,1vw,7px)!important; min-width:0!important;
 }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip {
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip) {
   display:grid!important; place-items:center!important; box-sizing:border-box!important;
   width:100%!important; min-width:0!important; max-width:none!important; height:46px!important;
-  min-height:46px!important; aspect-ratio:auto!important; padding:0!important; border-radius:10px!important;
+  min-height:46px!important; aspect-ratio:auto!important; margin:0!important; padding:0!important; border-radius:10px!important;
   border:1px solid #ded2bc!important; background:#fbf8f0!important; color:#442532!important;
   box-shadow:none!important; transform:none!important; animation:none!important; transition:none!important;
   font-size:clamp(.9rem,4vw,1.15rem)!important;
 }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip:is(.on,[aria-pressed=true]),
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn {
-  border-color:#b49970!important;
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip):is(.on,[aria-pressed=true]),
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-calbtn,.nt-calbtn) {
+  border:1px solid #b49970!important;
   background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(237,222,196,.58))!important;
   color:#5c2637!important; box-shadow:inset 0 1px 0 #fffcf5,inset 0 -1px 1px #926f3b19,0 2px 5px #6c423315!important;
   animation:none!important; transition:none!important; transform:none!important;
 }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip:is(.on,[aria-pressed=true]) b { color:#5c2637!important; }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip:disabled { opacity:.53!important; }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip::before,html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-chip::after,
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn::before,html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn::after,
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc::before,html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc::after { content:none!important; }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn {
-  width:auto!important; height:46px!important; min-width:55px!important; min-height:46px!important;
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip):disabled { opacity:.53!important; }
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip)::before,html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip)::after,
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-calbtn,.nt-calbtn)::before,html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-calbtn,.nt-calbtn)::after,
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc::before,html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc::after { content:none!important; }
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-calbtn,.nt-calbtn) {
+  box-sizing:border-box!important; width:auto!important; height:46px!important; min-width:55px!important; min-height:46px!important; margin:0!important;
   flex:0 0 auto!important; display:flex!important; flex-direction:column!important;
   justify-content:center!important; align-items:center!important; gap:1px!important;
   border-radius:10px!important; padding:2px 6px!important; backdrop-filter:none!important;
 }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn svg { width:17px!important;height:17px!important;color:#68243b!important; }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-calbtn:has(.aq-date-label) .dfx-mon { display:none!important; }
-html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .aq-date-label {
-  display:block; font-size:.71rem; line-height:1.2; color:#5b283b; font-weight:700; white-space:nowrap;
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-calbtn,.nt-calbtn) svg { width:17px!important;height:17px!important;color:#68243b!important; }
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-calbtn,.nt-calbtn):has(.aq-date-label) :is(.dfx-mon,.nt-mon) { display:none!important; }
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .aq-date-label {
+  display:block; font:700 .71rem/1.2 "IBM Plex Sans Arabic",system-ui,sans-serif; color:#5b283b; white-space:nowrap;
+}
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip) b {
+  font:700 1.05rem/1 "Amiri",serif!important; color:#3b1a24!important; text-shadow:none!important;
+}
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip):is(.on,[aria-pressed=true]) b { color:#5c2637!important; }
+html body #home :is(#dfx,#nowtr):not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) :is(.dfx-chip,.nt-chip,.dfx-calbtn,.nt-calbtn):focus-visible {
+  outline:2px solid #6d3247!important; outline-offset:2px!important;
 }
 html body #home #dfx:not(#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a#_a) .dfx-sgc {
   display:inline-flex!important; align-items:center!important; justify-content:center!important;
@@ -192,4 +198,9 @@ html body #dfx-calpage.aq-home-calendar .dfx-nav:disabled { opacity:.38; cursor:
 html body #dfx-calpage.aq-home-calendar .aq-cal-today {
   min-height:40px; padding:3px 12px; border:1px solid #bea482; border-radius:10px;
   background:linear-gradient(145deg,#fffdf7,#f1e3cc); color:#65263c; font:inherit; font-weight:700;
+}
+
+/* Native transit rail: keep original art still, like the daily forecast rail. */
+html body #home.aqh #nowtr .nt-track .nt-card .nt-vis {
+  scale:1!important; opacity:1!important; transition:none!important; animation:none!important;
 }
