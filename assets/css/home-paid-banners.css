@@ -72,3 +72,57 @@
   #home.aqh #aqh-tools .aq-paid-swipe-mark :is(path,circle)[fill="currentColor"],
   #home.aqh #aqh-tools .aq-paid-swipe-mark g[fill="currentColor"] circle {fill:currentColor!important}
 }
+
+/* Keep buttons in normal layout flow, below the whole report description. */
+@layer aqPaidBanners {
+  #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-gem {
+    display:none!important;visibility:hidden!important;
+  }
+  #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-go {
+    position:static!important;
+    inset:auto!important;
+    opacity:1!important;
+    width:max-content!important;
+    max-width:100%!important;
+    min-height:36px!important;
+    box-sizing:border-box!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-self:start!important;
+    column-gap:7px!important;
+    padding:5px 11px!important;
+    transform:none!important;
+    white-space:normal!important;
+  }
+  #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-go b {
+    font-size:.86rem!important;line-height:1.35!important;
+    margin:0!important;min-height:0!important;
+  }
+  #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-go svg {width:14px!important;height:14px!important;flex:0 0 14px!important}
+  #home.aqh .aqh-fuse #aqh-tools > #aqh-y27 > .aqh-go {background:#f0d5a6!important;border:1px solid #d1a768!important}
+  #home.aqh .aqh-fuse #aqh-tools > #aqh-y27 > .aqh-go :is(b,svg) {color:#591c33!important;stroke:currentColor!important}
+  #home.aqh .aqh-fuse #aqh-tools > #aqh-karmic > .aqh-go {background:#fbf3e3!important;border:1px solid #bd9b6a!important}
+  #home.aqh .aqh-fuse #aqh-tools > #aqh-karmic > .aqh-go :is(b,svg) {color:#65233b!important;stroke:currentColor!important}
+  @media (max-width:760px) {
+    #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) {
+      display:grid!important;
+      grid-template-columns:42px minmax(0,1fr)!important;
+      grid-template-rows:1fr auto!important;
+      align-items:start!important;
+      min-height:150px!important;
+      padding:13px 12px 12px!important;
+      gap:10px 9px!important;
+    }
+    #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-tool-ico {
+      grid-column:1!important;grid-row:1!important;
+      align-self:center!important;
+    }
+    #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-tool-t {
+      grid-column:2!important;grid-row:1!important;
+      align-self:center!important;
+    }
+    #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-go {
+      grid-column:2!important;grid-row:2!important;margin:0!important;
+    }
+  }
+}
