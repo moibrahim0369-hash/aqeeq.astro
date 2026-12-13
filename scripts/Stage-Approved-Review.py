@@ -11,7 +11,7 @@ for sha, paths in assets.items():
 refs = (
  (rb'aq-bundle-9-50c9c07729\.js\?v=20261212-home-editorial',b'aq-bundle-9-50c9c07729.js?v=20261213-release-visual'),
  (rb'aq-bundle-7-7c0095ea3d\.js\?v=20261213-guest-compat',b'aq-bundle-7-7c0095ea3d.js?v=20261213-release-visual'),
- (rb'aq-home-section-titles\.css\?v=20261213-reads-fit',b'aq-home-section-titles.css?v=20261213-release-visual'),
+ (rb'aq-home-section-titles\.css\?v=(20261213-reads-fit|20261212-home-editorial)',b'aq-home-section-titles.css?v=20261213-release-visual'),
  (rb'web-navigation\.css\?v=202612120005',b'web-navigation.css?v=20261213-sticky-review'),
  (rb'aq-header-clearance\.js\?v=(202612121110|202612121722|202612121824)',b'aq-header-clearance.js?v=20261213-life-path-edit-review'),
 )
