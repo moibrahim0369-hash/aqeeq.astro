@@ -52,25 +52,22 @@
       return (_fetch || window.fetch)(url, options).then(function (response) {
         // A fetch resolves at the headers. Keep the queue slot until the body is read.
         return response.text().then(function (body) {
-          return {
+          var result = {
             ok: response.ok,
             status: response.status,
             json: function () { return Promise.resolve(body).then(JSON.parse); }
           };
+          if (url === FN_ASTRO && result.status === 429) {
+            try { result.quotaExhausted = JSON.parse(body).error === 'too_many_requests'; } catch (e) {}
+            // Mark the quota response before the queue starts its next job.
+            if (result.quotaExhausted) astroCooldown.set(key, { until: Date.now() + 60000, response: result });
+          }
+          return result;
         });
       });
     }, prio).then(function (r) {
-      if (!r || r.status !== 429) return r;
-      return r.json().catch(function () { return null; }).then(function (body) {
-        // The astro-content quota is hourly; immediate retries add work without restoring access.
-        if (url === FN_ASTRO && body && body.error === 'too_many_requests') {
-          var blocked = astroCooldown.get(key);
-          if (!blocked || blocked.response !== r) astroCooldown.set(key, { until: Date.now() + 60000, response: r });
-          return r;
-        }
-        if ((tries || 0) >= 2) return r;
-        return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1, prio); });
-      });
+      if (!r || r.status !== 429 || r.quotaExhausted || (tries || 0) >= 2) return r;
+      return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1, prio); });
     });
   }
 
