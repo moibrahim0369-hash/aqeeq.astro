@@ -104,6 +104,47 @@
   }
   const page=root.closest('#chart');
   const anchor=page.querySelector('.ntx-wrap');
+  function organizeTabs(box) {
+    const bar=box.querySelector('.nd-tabs');
+    if(!bar || !bar.querySelector('[data-nd-tab=overview]') || bar.dataset.nrTabOrder) return;
+    bar.dataset.nrTabOrder='1';
+    bar.setAttribute('aria-label','تفاصيل خريطة الميلاد');
+    const order=['overview','planets','houses','aspects','dist'];
+    const tabs=order.map(key=>bar.querySelector('[data-nd-tab="'+key+'"]')).filter(Boolean);
+    const sync=()=>tabs.forEach(t=>{t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1;});
+    for(const tab of tabs){
+      const key=tab.dataset.ndTab, panel=box.querySelector('[data-nd-panel="'+key+'"]');
+      tab.id='nr-tab-'+key;
+      if(panel){
+        panel.id='nr-panel-'+key;
+        panel.setAttribute('role','tabpanel');
+        panel.setAttribute('aria-labelledby',tab.id);
+        tab.setAttribute('aria-controls',panel.id);
+      }
+      bar.append(tab);
+      tab.addEventListener('click',sync);
+    }
+    tabs[0].click();
+    sync();
+    bar.addEventListener('keydown',e=>{
+      const pos=tabs.indexOf(e.target);
+      if(pos<0)return;
+      const rtl=getComputedStyle(bar).direction==='rtl';
+      const shift=e.key==='ArrowLeft'?(rtl?1:-1):e.key==='ArrowRight'?(rtl?-1:1):0;
+      const dest=e.key==='Home'?0:e.key==='End'?tabs.length-1:shift?(pos+shift+tabs.length)%tabs.length:-1;
+      if(dest<0)return;
+      e.preventDefault();
+      tabs[dest].click();
+      tabs[dest].focus();
+    });
+    let picked;
+    box.addEventListener('click',e=>{
+      const row=e.target.closest('.nd-list .nd-row');
+      if(!row)return;
+      picked?.classList.remove('nr-row-picked');
+      row.classList.add('nr-row-picked');picked=row;
+    });
+  }
   let current, activeCard;
   function mount() {
     const box=root.querySelector(':scope > .nd-root');
@@ -114,6 +155,7 @@
     }
     if(!current?.ch || !box || box.classList.contains('nr-reworked') || !box.querySelector('.nd-wheel') || !anchor)return;
     activeCard?.remove();
+    organizeTabs(box);
     const s=current;
     const card=make('header','nr-result-card');
     const cardTop=make('div','nr-card-top'), cardHeading=make('div','nr-heading');
