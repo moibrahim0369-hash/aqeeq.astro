@@ -1,0 +1,54 @@
+name: Chart decorative asset discovery experiment
+on:
+  push:
+    branches: ['qa/pr52-chart-art-preload']
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare cold isolated runs
+        run: |
+          set -euo pipefail
+          here="$RUNNER_TEMP/chartlab"
+          mkdir -p "$here"
+          npm install --prefix "$here" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
+          export CHROME_PATH=$(command -v google-chrome || command -v chromium)
+          "$CHROME_PATH" --version
+          python3 scripts/pr52-chart-preload-lab.py &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --silent --fail --max-time 2 --output /dev/null 'http://127.0.0.1:17993/natal-chart/?lab=hint'; then break; fi
+            sleep 1
+          done
+          for sample in 1 2 3; do
+            if [ "$sample" -eq 2 ]; then variants='hint base'; else variants='base hint'; fi
+            for variant in $variants; do
+              echo "::group::$variant $sample"
+              timeout 75s "$here/node_modules/.bin/lighthouse" \
+                "http://127.0.0.1:17993/natal-chart/?lab=$variant" --preset=desktop \
+                --only-audits=largest-contentful-paint,first-contentful-paint,total-blocking-time,cumulative-layout-shift,lcp-breakdown-insight,network-requests \
+                --throttling-method=provided --max-wait-for-load=25000 --blocked-url-patterns='https:*' \
+                --chrome-flags='--headless --disable-dev-shm-usage --disable-background-networking' \
+                --output=json --output-path="$here/$variant-$sample.json" --quiet || true
+              echo '::endgroup::'
+            done
+          done
+          mkdir -p "$here/reports"
+          python3 scripts/pr52-chart-preload-metrics.py "$here" | tee "$here/reports/results.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sanitized-chart-discovery-lab-results
+          path: ${{ runner.temp }}/chartlab/reports/
+          retention-days: 7
+          if-no-files-found: warn
