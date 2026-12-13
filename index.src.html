@@ -1808,7 +1808,7 @@ sync();document.addEventListener('DOMContentLoaded',sync,{once:true});window.add
 <script src="assets/js/geo-picker.js?v=202612091150" defer></script>
 <script src="assets/js/page-story.js?v=202612091150" defer></script>
 <script src="assets/js/top-gap.js?v=202612091150" defer></script>
-<script src="assets/js/date-selects.js?v=202612091150" defer></script>
+<script src="assets/js/date-selects.js?v=20261213-natal-legibility" defer></script>
 <script src="assets/js/ar-digits-v1.js?v=202612091150"></script>
 <script src="account-profile.js?v=202612091150" type="module"></script>
 <script src="assets/js/aqeeq-platform.js?v=202612091150"></script>
@@ -2058,6 +2058,32 @@ html body section#chart#chart.ntx .ntx-head .intro { max-width:64ch; color:#4a3b
 @media(max-width:440px){#chart.ntx .nr-guide :is(.nr-primer,.nr-aspects) dl>div{grid-template-columns:minmax(0,1fr);gap:2px;}}
 
 html body #chart.ntx .ntx-wrap :is(.ntx-ridge,.ntx-astrolabe,.ntx-moons,.ntx-art){display:none!important;}
+/* Natal input only: distinguish cards without changing field order or behavior. */
+html body #chart.ntx #cform .ntx-pans > .ntx-pan,
+html body main section#chart#chart#chart.ntx.sec:target:not(:has(#result:not([hidden]))) #cform.ntx-card .ntx-pan {
+  background: #fbf7ee !important;
+  border-color: #e4d7bd !important;
+}
+html body #chart.ntx #cform .ntx-pan :is(.field>label, .ntx-chk, .aq-partial-label) {
+  color: #48343c !important;
+}
+html body #chart.ntx #cform :is(input:not([type="checkbox"]):not([type="hidden"]), select) {
+  color: #33212a !important;
+  font-weight: 600 !important;
+}
+html body #chart.ntx #cform :is(input, select)::placeholder {
+  color: #68565d !important;
+  opacity: 1 !important;
+}
+html body #chart.ntx #cform select:has(> option:first-child[value=""]:checked) {
+  color: #68565d !important;
+}
+html body #chart.ntx #cform :is(.aq-ds-d,.aq-ds-y,.aq-dsx-h,.aq-dsx-mi) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html body #chart.ntx #cform :is(.aq-ds,.aq-dsx) select {
+  font-size: clamp(1rem, 2.1vw, 1.125rem) !important;
+}
 </style>
 </body>
 </html>

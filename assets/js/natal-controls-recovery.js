@@ -156,12 +156,13 @@
   }
   function enhance(inp) {
     if (!inp || inp.__aqds) return; inp.__aqds = true;
+    var displayNumber = inp.id === 'f-date' ? String : ARN;
     var wrap = document.createElement('div'); wrap.className = 'aq-ds'; wrap.dir = 'rtl';
     var d = mk('اليوم', 'aq-ds-d', 'اليوم'), m = mk('الشهر', 'aq-ds-m', 'الشهر'), y = mk('السنة', 'aq-ds-y', 'السنة');
-    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), ARN(String(i))));
+    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), displayNumber(String(i))));
     MONTHS.forEach(function (n, i) { m.appendChild(opt(String(i + 1), n)); });
     var now = new Date().getFullYear();
-    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), ARN(String(yy))));
+    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), displayNumber(String(yy))));
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-ds-src');
@@ -219,10 +220,11 @@
   }
   function enhanceTime(inp) {
     if (!inp || inp.__aqds) return; inp.__aqds = true;
+    var displayNumber = inp.id === 'f-time' ? String : ARN;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-time' + (inp.closest && inp.closest('#chart,#matrix,#lifepath,#year2027,#karmic') ? ' aq-ds' : ''); wrap.dir = 'rtl';
     var h = mkx('ساعة', 'aq-dsx-h', 'الساعة', inp.required), mi = mkx('دقيقة', 'aq-dsx-mi', 'الدقيقة', false), ap = mkx('ص / م', 'aq-dsx-ap', 'صباحًا أو مساءً', inp.required);
-    for (var i = 1; i <= 12; i++) h.appendChild(opt(String(i), ARN(String(i))));
-    for (var j = 0; j < 60; j++) mi.appendChild(opt(String(j), ARN(pad2(j))));
+    for (var i = 1; i <= 12; i++) h.appendChild(opt(String(i), displayNumber(String(i))));
+    for (var j = 0; j < 60; j++) mi.appendChild(opt(String(j), displayNumber(pad2(j))));
     ap.appendChild(opt('am', 'صباحًا')); ap.appendChild(opt('pm', 'مساءً'));
     wrap.appendChild(h); wrap.appendChild(mi); wrap.appendChild(ap);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
