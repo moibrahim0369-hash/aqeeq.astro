@@ -149,7 +149,21 @@
   #home.aqh .aqh-fuse .aqh-cue :is(span,svg,path) {
     animation:none!important;transition:none!important;transform:none!important;opacity:1!important;
   }
-  #home.aqh .aqh-fuse .aqh-cue svg path:nth-child(2) {opacity:.5!important}
+  /* No SVG: the legacy JavaScript animator can no longer target the arrow. */
+  #home.aqh .aqh-fuse .aqh-cue-chevron {
+    position:relative!important;display:block!important;
+    box-sizing:border-box!important;width:23px!important;height:21px!important;
+    flex:none!important;margin:0!important;background:none!important;
+  }
+  #home.aqh .aqh-fuse .aqh-cue-chevron::before,
+  #home.aqh .aqh-fuse .aqh-cue-chevron::after {
+    content:''!important;position:absolute!important;inset-inline-start:7px;
+    width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;
+    transform:rotate(45deg)!important;animation:none!important;transition:none!important;
+  }
+  #home.aqh .aqh-fuse .aqh-cue-chevron::before {top:2px}
+  #home.aqh .aqh-fuse .aqh-cue-chevron::after {top:8px;opacity:.55}
+
   @media (max-width:610px) {
     #home.aqh .aqh-fuse #aqh-tools:has(>#aqh-y27):has(>#aqh-karmic) {grid-template-columns:minmax(0,1fr)!important}
     #home.aqh #aqh-tools > :is(#aqh-y27,#aqh-karmic) {min-height:0!important;gap:5px 8px!important}
