@@ -1,0 +1,21 @@
+name: Publish clearer report banner copy
+on:
+  push:
+    branches: [release/home-report-copy-20261213]
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/release/home-report-copy-20261213' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/Stage-Readable-Reports.py
+          git diff --check
+          test -z "$(git diff --name-only | grep -vE '(^index[.]src[.]html$|(^|/)index[.]html$)')"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u
+          git commit -m 'Apply clearer report shelf descriptions'
+          git push origin HEAD:refs/heads/release/home-report-copy-20261213
