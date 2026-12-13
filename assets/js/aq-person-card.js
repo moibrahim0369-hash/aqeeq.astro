@@ -21,6 +21,7 @@
   }
   function natal() {
     var sec = document.getElementById('chart'); if (!sec) return;
+    if (sec.querySelector('.nr-result-card')) return;
     var root = sec.querySelector('.nd-root:not(.pd-root)'), old = sec.querySelector('.aq-pcard');
     if (!root) { if (old) old.remove(); sec.classList.remove('aq-has-pcard'); return; }
     var chips = {}; root.querySelectorAll('.nd-chip').forEach(function (c) { var s = c.querySelector('small'), b = c.querySelector('b'); if (s && b) chips[s.textContent.trim()] = b.textContent.trim(); });

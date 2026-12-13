@@ -92,6 +92,7 @@
 
   /* ---------- العجلة بمعيار Astro.com: درجات ودقائق، تدريج 1°/5°/10°، تباعد ذكي وخطوط توصيل، وتركيز على كوكب ---------- */
   function wheel(st) {
+    GLY = window.AqeeqGL || GLY;
     var ch = st.ch, asc = ch.asc, mc = ch.mc, cx = 270, R1 = 238, R2 = 198, R3 = 88, RP = 156, RL = 116, RN = 94;
     function pt(lon, r) { var a = (180 + (lon - asc)) * Math.PI / 180; return [cx + r * Math.cos(a), cx - r * Math.sin(a)]; }
     function f(n) { return n.toFixed(1); }
