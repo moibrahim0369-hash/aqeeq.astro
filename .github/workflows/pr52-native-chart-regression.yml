@@ -43,7 +43,7 @@ jobs:
             export VARIANT
             timeout 160s node scripts/pr52-native-chart-regression.cjs "$here/node_modules/playwright" "$here/reports/$VARIANT-$WIDTH.json"
           done
-          node -e 'const a=require("node:assert/strict"), p=process.argv[1], w=process.env.WIDTH;const b=require(p+"/base-"+w+".json"),c=require(p+"/gatev2-"+w+".json");a.deepEqual(c.coords,b.coords);a.deepEqual(c.wheelFingerprint,b.wheelFingerprint);console.log("Coordinate and 10-planet geometry equivalence PASS at "+w+": "+c.coords.join(", "));' "$here/reports"
+          node -e 'const a=require("node:assert/strict"), p=process.argv[1], w=process.env.WIDTH;const b=require(p+"/base-"+w+".json"),c=require(p+"/gatev2-"+w+".json");a.deepEqual(c.coords,b.coords);a.deepEqual(c.bodyLongitudes,b.bodyLongitudes);a.deepEqual(c.wheelFingerprint,b.wheelFingerprint);console.log("Coordinate and 10-planet geometry equivalence PASS at "+w+": "+c.coords.join(", "));' "$here/reports"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,6 +1,10 @@
 name: Native chart hidden Home bootstrap benchmark
 on:
   push:
+    paths-ignore:
+      - 'scripts/pr52-native-chart-regression.cjs'
+      - '.github/workflows/pr52-native-chart-regression.yml'
+      - '.github/workflows/pr52-hidden-home-v2.yml'
     branches: ['qa/pr52-native-chart-regression']
 permissions:
   contents: read

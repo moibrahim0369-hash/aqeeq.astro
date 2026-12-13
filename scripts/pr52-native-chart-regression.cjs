@@ -26,8 +26,6 @@ const waitForHashMs=50000;
    await option.click();
    out.city=await c.inputValue();
    assert.equal(out.city,'الإسكندرية');
-   out.coords=await chart.locator('#cform').evaluate(f=>['#f-lat','#f-lon'].map(q=>Number(f.querySelector(q).value)));
-   assert.ok(Math.abs(out.coords[0]-31.2)<0.2&&Math.abs(out.coords[1]-29.9)<0.2,'Alexandria coordinates selected');
    for(const [key,label] of [['اليوم','١٢'],['الشهر','مايو'],['السنة','١٩٩٢']]){
      await chart.locator('#cform select[aria-label="'+key+'"]').first().selectOption({label});
    }
@@ -37,6 +35,13 @@ const waitForHashMs=50000;
    await result.waitFor({state:'visible',timeout:23000});
    const wheel=result.locator('.nd-root:not(.pd-root) svg.nd-wheel');
    await wheel.waitFor({state:'visible',timeout:20000});
+   const draft=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('aq-report-draft')));
+   out.coords=[draft.birthData.lat,draft.birthData.lon];
+   assert.ok(Math.abs(out.coords[0]-31.2)<0.2&&Math.abs(out.coords[1]-29.9)<0.2,'calculated Alexandria coordinates');
+   assert.equal(draft.birthData.known,false);
+   assert.equal(draft.birthData.placeName,'الإسكندرية');
+   out.bodyLongitudes=draft.chartData.bodies.map(x=>[x.key,x.lon]);
+   assert.ok(out.bodyLongitudes.length>=10&&out.bodyLongitudes.every(x=>Number.isFinite(x[1])));
    out.planets=await wheel.locator('.nd-pl').count();
    out.wheelHasSize=await wheel.evaluate(x=>x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0);
    assert.ok(out.planets>=8&&out.wheelHasSize,'active wheel renders computed planets');
