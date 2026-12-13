@@ -126,3 +126,24 @@
     }
   }
 }
+
+/* A small increase, without changing rail width or overlaying the CTA. */
+@layer aqPaidBanners {
+  #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) .aqh-tool-t > small {
+    font-size:clamp(.88rem, 1.5vw, .95rem)!important;
+    line-height:1.58!important;
+    font-weight:500!important;
+    opacity:1!important;
+  }
+  #home.aqh .aqh-fuse #aqh-tools > #aqh-y27 .aqh-tool-t > small {color:#fff1e8!important}
+  #home.aqh .aqh-fuse #aqh-tools > #aqh-karmic .aqh-tool-t > small {color:#504037!important}
+  #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) > .aqh-go b {
+    font-size:.94rem!important;
+    font-weight:800!important;
+  }
+}
+@layer aqPaidBanners {
+  @media (min-width:761px) {
+    #home.aqh .aqh-fuse #aqh-tools > :is(#aqh-y27,#aqh-karmic) {row-gap:8px!important}
+  }
+}
