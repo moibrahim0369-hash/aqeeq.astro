@@ -28,7 +28,7 @@
   var cache = {}, served = {}, signedIn = false, ctaShown = false, hasBirth = null;
 
   /* طابور طلبات: الصفحة بتفتح عشرات الطلبات ورا بعض، والسيرفر بيرد 429.
-     بنعدّي اتنين في المرة، ولو جالنا 429 بنستنى شوية ونعيد المحاولة مرة واحدة بس. */
+     بنعدّي أربع طلبات في المرة، ولو جالنا 429 بنحاول تاني بعد انتظار قصير. */
   var q = [], running = 0, MAXREQ = 4;
   function pump() {
     while (running < MAXREQ && q.length) {
@@ -39,7 +39,13 @@
   function enqueue(fn, prio) { return new Promise(function (resolve, reject) { var job = { fn: fn, resolve: resolve, reject: reject }; if (prio) q.unshift(job); else q.push(job); pump(); }); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function req(url, opts, tries, prio) {
-    return enqueue(function () { return (_fetch || window.fetch)(url, opts); }, prio).then(function (r) {
+    return enqueue(function () {
+      var options = opts;
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        options = Object.assign({}, opts, { signal: AbortSignal.timeout(12000) });
+      }
+      return (_fetch || window.fetch)(url, options);
+    }, prio).then(function (r) {
       if (r && r.status === 429 && (tries || 0) < 2) return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1); });
       return r;
     });
@@ -144,10 +150,10 @@
   }
 
   /* تجميع الطلبات: الصفحة بتطلب عشرات المسارات في نفس اللحظة، فكان كل مسار بيطلع طلب لوحده.
-     بنجمع اللي بيوصل في نفس الـ60ms في طلب واحد (بحد أقصى 8 مسارات للطلب) — نفس الراوت، نفس الشكل. */
+     بنجمع اللي بيوصل في نفس الـ60ms في طلب واحد (بحد أقصى 12 مسارًا للطلب) — نفس الراوت، نفس الشكل. */
   /* السطحان اللي محمد فتحهم لكل زائر: النص الكامل من السيرفر (open_all مفتوح بقراره) */
   var FREE_FULL = /^(sky-live|sky-readings)\//;
-  var BATCH_MAX = 3, BATCH_WAIT = 40;
+  var BATCH_MAX = 12, BATCH_WAIT = 60;
   var bq = [], bt = null;
   window.__aqLockStats = { paths: 0, reqs: 0 };
 
@@ -163,7 +169,7 @@
     bt = null;
     var all = bq.splice(0), groups = {};
     all.forEach(function (it) {
-      var k = (it.auth ? 'u' : 'g') + '|' + (it.birth || '') + '|' + it.rev;
+      var k = JSON.stringify([it.auth, it.birth, it.rev]);
       (groups[k] = groups[k] || []).push(it);
     });
     Object.keys(groups).forEach(function (k) {
@@ -173,7 +179,7 @@
   }
 
   function sendGroup(g) {
-    var first = g[0], paths = g.map(function (x) { return x.path; });
+    var first = g[0], paths = Array.from(new Set(g.map(function (x) { return x.path; })));
     var h = { 'Content-Type': 'application/json', apikey: KEY };
     if (first.auth) h.Authorization = 'Bearer ' + first.auth;
     var body = { paths: paths };
