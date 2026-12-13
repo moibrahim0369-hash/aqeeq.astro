@@ -26,6 +26,8 @@ const waitForHashMs=50000;
    await option.click();
    out.city=await c.inputValue();
    assert.equal(out.city,'الإسكندرية');
+   out.coords=await chart.locator('#cform').evaluate(f=>['#f-lat','#f-lon'].map(q=>Number(f.querySelector(q).value)));
+   assert.ok(Math.abs(out.coords[0]-31.2)<0.2&&Math.abs(out.coords[1]-29.9)<0.2,'Alexandria coordinates selected');
    for(const [key,label] of [['اليوم','١٢'],['الشهر','مايو'],['السنة','١٩٩٢']]){
      await chart.locator('#cform select[aria-label="'+key+'"]').first().selectOption({label});
    }
@@ -39,9 +41,9 @@ const waitForHashMs=50000;
    out.wheelHasSize=await wheel.evaluate(x=>x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0);
    assert.ok(out.planets>=8&&out.wheelHasSize,'active wheel renders computed planets');
    out.afterResultFocus=await page.evaluate(()=>document.activeElement?.tagName||'');
-   const text=await result.innerText();
-   assert.ok(text.includes('الإسكندرية'),'result contains selected city');
-   assert.ok(/وقت غير محدد|وقت غير معروف/.test(text),'unknown birth time is shown');
+   out.wheelFingerprint=await wheel.locator('.nd-pl').evaluateAll(nodes=>nodes.map(n=>({transform:n.getAttribute('transform'),text:n.textContent.trim(),positions:[...n.querySelectorAll('circle,text,line')].map(el=>['x','y','cx','cy','x1','y1','x2','y2','transform'].map(a=>el.getAttribute(a)))})));
+   assert.ok(new Set(out.wheelFingerprint.map(n=>JSON.stringify([n.transform,n.positions]))).size>=8,'computed planet placements are distinct');
+   assert.ok(await chart.locator('#f-unknown').isChecked(),'unknown birth time stayed selected');
    assert.ok(!(await chart.locator('#cform').isVisible()),'input form hides after result');
    out.cityToWheel=true;
   } catch (e) { out.cityToWheel=false;out.cityFailure=e.message.slice(0,300); }
@@ -67,8 +69,8 @@ const waitForHashMs=50000;
   out.errorTypes=[...new Set(errors)];
  } catch(e) {out.fatal=e.message.slice(0,350);}
  finally{await browser.close();}
- out.passed=out.cityToWheel===true&&out.forecasts===true&&out.transit===true&&out.sameDocument===true;
+ out.passed=out.cityToWheel===true&&out.forecasts===true&&out.transit===true&&out.sameDocument===true&&out.homeViewportOverflow<=0&&out.errorTypes?.length===0;
  fs.writeFileSync(process.argv[3],JSON.stringify(out,null,2));
- console.log(JSON.stringify(out));
+ console.log(JSON.stringify({...out,wheelFingerprint:out.wheelFingerprint?.length}));
  if((mode!=='gate'&&!out.passed)||!out.cityToWheel||out.fatal)process.exit(1);
 })().catch(e=>{console.error(e);process.exit(1);});

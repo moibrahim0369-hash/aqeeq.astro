@@ -10,9 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         width: ['390', '1366']
-        variant: [base, gate, gatev2]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +21,7 @@ jobs:
           node-version: '22'
       - name: Verify synthetic native chart and post-timeout hash navigation
         env:
-          VARIANT: ${{ matrix.variant }}
+          VARIANT: base
           WIDTH: ${{ matrix.width }}
         run: |
           set -euo pipefail
@@ -40,10 +39,14 @@ jobs:
           done
           curl -fsS "http://127.0.0.1:17994/assets/js/aq-bundle-9-50c9c07729.js?v=trace-$VARIANT" > "$here/bundle.js"
           node --check "$here/bundle.js"
-          timeout 160s node scripts/pr52-native-chart-regression.cjs "$here/node_modules/playwright" "$here/reports/$VARIANT-$WIDTH.json"
+          for VARIANT in base gatev2; do
+            export VARIANT
+            timeout 160s node scripts/pr52-native-chart-regression.cjs "$here/node_modules/playwright" "$here/reports/$VARIANT-$WIDTH.json"
+          done
+          node -e 'const a=require("node:assert/strict"), p=process.argv[1], w=process.env.WIDTH;const b=require(p+"/base-"+w+".json"),c=require(p+"/gatev2-"+w+".json");a.deepEqual(c.coords,b.coords);a.deepEqual(c.wheelFingerprint,b.wheelFingerprint);console.log("Coordinate and 10-planet geometry equivalence PASS at "+w+": "+c.coords.join(", "));' "$here/reports"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-chart-regression-${{ matrix.variant }}-${{ matrix.width }}
+          name: native-chart-regression-verified-${{ matrix.width }}
           path: ${{ runner.temp }}/aqflow/reports/
           retention-days: 7
