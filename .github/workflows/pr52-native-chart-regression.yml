@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         width: ['390', '1366']
-        variant: [gate, gatev2]
+        variant: [base, gate, gatev2]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
