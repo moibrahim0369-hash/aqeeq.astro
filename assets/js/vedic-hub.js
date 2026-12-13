@@ -484,7 +484,7 @@
     var kids = Array.prototype.slice.call(result.children);
     kids.forEach(function (c) {
       if (c.classList.contains('eam-result-head')) c.dataset.vhG = 'hub c:1';
-      else if (c.classList.contains('vx-top')) c.dataset.vhG = 'none';
+      else if (c.classList.contains('vx-top')) c.dataset.vhG = 'c:1';
       else if (c.matches('details.eam-acc')) { var t = (c.querySelector('.eam-acc-t') || {}).textContent || ''; c.dataset.vhG = groupOf(t) || 'c:1'; }
       else c.dataset.vhG = 'misc';
     });
@@ -562,6 +562,7 @@
       setTimeout(function () { try { result.scrollIntoView({ block: 'start' }); } catch (e) { } }, 380);
     }
     grid.addEventListener('click', function (e) { var b = e.target.closest('.vh-tile'); if (b) show(b.dataset.g); });
+    grid.addEventListener('click', function (e) { var b = e.target.closest('.vh-card'); if (b && b.dataset.g) show(b.dataset.g); });
     advg.addEventListener('click', function (e) { var b = e.target.closest('.vh-tile'); if (b) show(b.dataset.g); });
     bar.querySelector('.vh-back').addEventListener('click', function () { show(result.__fromAdv ? 'adv' : 'hub'); });
     result.__show = show;
