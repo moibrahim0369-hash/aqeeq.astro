@@ -155,7 +155,7 @@ html.aqm-sheet-open body main section#chart.ntx #result .nr-reworked .nd-list .n
     grid-template-columns:34px minmax(0,1fr)!important;
     grid-template-rows:auto auto auto!important;
     gap:2px 8px!important;
-    padding:10px 9px!important;padding-inline-end:100px!important;
+    padding:10px 9px!important;padding-inline-end:112px!important;
   }
   html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row .nd-rg {
     grid-column:1;grid-row:1/4;width:34px;height:34px;
