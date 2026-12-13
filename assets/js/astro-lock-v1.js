@@ -38,8 +38,12 @@
   }
   function enqueue(fn, prio) { return new Promise(function (resolve, reject) { var job = { fn: fn, resolve: resolve, reject: reject }; if (prio) q.unshift(job); else q.push(job); pump(); }); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var astroCooldown = new Map();
   function req(url, opts, tries, prio) {
+    var key = opts.headers.Authorization || '';
     return enqueue(function () {
+      var blocked = url === FN_ASTRO && astroCooldown.get(key);
+      if (blocked && blocked.until > Date.now()) return blocked.response;
       var options = opts;
       if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
         options = Object.assign({}, opts, { signal: AbortSignal.timeout(12000) });
@@ -55,8 +59,17 @@
         });
       });
     }, prio).then(function (r) {
-      if (r && r.status === 429 && (tries || 0) < 2) return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1); });
-      return r;
+      if (!r || r.status !== 429) return r;
+      return r.json().catch(function () { return null; }).then(function (body) {
+        // The astro-content quota is hourly; immediate retries add work without restoring access.
+        if (url === FN_ASTRO && body && body.error === 'too_many_requests') {
+          var blocked = astroCooldown.get(key);
+          if (!blocked || blocked.response !== r) astroCooldown.set(key, { until: Date.now() + 60000, response: r });
+          return r;
+        }
+        if ((tries || 0) >= 2) return r;
+        return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1, prio); });
+      });
     });
   }
 
