@@ -625,3 +625,11 @@
   document.addEventListener('DOMContentLoaded', function () { setTimeout(prefill, 1500); });
   setTimeout(prefill, 2500);
 })();
+
+/* فتح كارت من كروت الهَب: يعرض بلوك الخريطة مع قراءته (بدل ما يفضل مخفي) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.vh-card[data-g]');
+  if (!b) return;
+  var r = document.getElementById('eam-result');
+  if (r && r.__show) r.__show(b.dataset.g);
+}, false);
