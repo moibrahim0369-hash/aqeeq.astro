@@ -1,0 +1,56 @@
+name: PR 52 isolated navigation benchmark
+on:
+  push:
+    branches:
+      - qa/pr52-navigation-benchmark
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up pinned Lighthouse
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/aqperf"
+          npm install --prefix "$RUNNER_TEMP/aqperf" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
+          chrome=$(command -v google-chrome || command -v chromium)
+          "$chrome" --version
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+      - name: Compare interleaved cold runs without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          here="$RUNNER_TEMP/aqperf"
+          python3 scripts/pr52-ci-lab.py &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --silent --fail --max-time 2 --output /dev/null 'http://127.0.0.1:17991/?lab=nav'; then break; fi
+            sleep 1
+          done
+          curl --silent --fail --max-time 2 --output /dev/null 'http://127.0.0.1:17991/natal-chart/?lab=nav'
+          for sample in 1 2 3; do
+            for route in home natal; do
+              path=/
+              if [ "$route" = natal ]; then path=/natal-chart/; fi
+              if [ "$sample" -eq 2 ]; then phases='nav base'; else phases='base nav'; fi
+              for phase in $phases; do
+                echo "::group::$route $phase $sample"
+                timeout 55s "$here/node_modules/.bin/lighthouse" \
+                  "http://127.0.0.1:17991${path}?lab=$phase" --preset=desktop \
+                  --only-categories=performance --throttling-method=simulate \
+                  --chrome-flags='--headless --disable-dev-shm-usage --disable-background-networking' \
+                  --blocked-url-patterns='https:*' --max-wait-for-load=24000 \
+                  --output=json --output-path="$here/$route-$phase-$sample.json" --quiet || true
+                echo '::endgroup::'
+              done
+            done
+          done
+          python3 scripts/pr52-ci-metrics.py "$here" | tee -a "$GITHUB_STEP_SUMMARY"
