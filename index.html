@@ -745,6 +745,21 @@ html body section#individual#individual.sec > .wrap > .aq-section-topbar :is(a[h
 #individual .mg-ed-entry h4 { font-weight:800; }
 </style><script id="maps-editorial-motion">
 (function(){
+  var bar=document.querySelector('#individual .aq-section-topbar');
+  if (bar) {
+    function removeRedundantHome(){
+      var home=bar.querySelector('a[href="#home"]');
+      if (!home) return false;
+      home.remove();
+      return true;
+    }
+    if (!removeRedundantHome() && 'MutationObserver' in window) {
+      var barObserver=new MutationObserver(function(){
+        if (removeRedundantHome()) barObserver.disconnect();
+      });
+      barObserver.observe(bar,{childList:true,subtree:true});
+    }
+  }
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var rows=document.querySelectorAll('#individual .mg-row');
   var observer=new IntersectionObserver(function(entries){
