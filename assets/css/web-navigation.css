@@ -15,3 +15,17 @@ html body #aqh-menu .aqn-dr-body > [hidden] {
     display: flex !important;
   }
 }
+
+/* Keep horizontal clipping without turning body into the sticky header's
+   scroll container. The document scrolls on html, not body. */
+@layer aqHomeSticky {
+@supports (overflow: clip) {
+  html[data-aqr="home"]:not(:is(.aqn-lock,.aqh-lock,.dfx-lock,.nt-lock,.pwm-lock,.yp-ed-lock,.aqm-sheet-open)) body {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  html[data-aqr="home"] {
+    scroll-padding-block-start: 132px !important;
+  }
+}
+}

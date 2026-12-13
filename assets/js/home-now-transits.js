@@ -230,7 +230,7 @@
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
-  var PILL = '<div class="nt-head"><button type="button" class="nt-pill" data-open-page aria-label="العبورات الفلكية الآن، غربي وفيدي، افتح صفحة العبورات"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> الآن</h2><small class="aq-nt-schools">غربي وفيدي</small></span><span class="nt-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></button></div>';
+  var PILL = '<div class="nt-head"><button type="button" class="nt-pill" data-open-page aria-label="العبارات الفلكية الآن، غربي وفيدي، افتح صفحة العبور الفلكي"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبارات <span class="aq-nt-accent">الفلكية</span> الآن</h2><small class="aq-nt-schools">غربي وفيدي</small></span><span class="nt-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></button></div>';
   /* شريط التواريخ: نفس شريط قسم التوقعات بالحرف (نفس الشيبس ونفس زر الشهر)
      الاختيار يمر على window.AqDay، فالعبورات تُحسب من جديد على التاريخ المختار. */
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -445,7 +445,7 @@
   function mount() {
     var ts = document.getElementById('dfx-tr'); if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
     try { ITEMS = build(); } catch (e) { return false; }
-    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبورات الفلكية الآن، غربي وفيدي');
+    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبارات الفلكية الآن، غربي وفيدي');
     ts.parentNode.insertBefore(HOME, ts); renderHome();
     HOME.addEventListener('click', function (e) {
       if (e.target.closest('[data-open-page]')) return openPage();

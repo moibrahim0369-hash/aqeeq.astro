@@ -172,3 +172,41 @@
   css.href = '/assets/css/aq-account-layout.css?v=202612122231';
   document.head.append(css);
 })();
+
+/* The current Life Path reading replaces the legacy action bars. Keep one
+   visible edit control and leave the existing edit handler in charge. */
+(() => {
+  const section = document.getElementById('lifepath');
+  const form = section?.querySelector('#lpform');
+  const result = section?.querySelector('#lpresult');
+  if (!form || !result) return;
+  const style = document.createElement('style');
+  style.textContent = `
+    @layer aqLifePathVisibility {
+      #lifepath #lpform[hidden], #lifepath #lpresult[hidden] {display:none!important}
+      #lifepath #lpresult > .aq-lp-edit {
+        display:inline-flex!important;align-items:center;justify-content:center;
+        width:auto!important;min-height:44px;padding:8px 18px!important;
+        margin:0 0 14px;border:1px solid #c6a575;border-radius:999px;
+        font:inherit!important;font-weight:650!important;
+        background:#fffaf0!important;color:#692338!important;cursor:pointer;
+      }
+      #lifepath #lpresult > .aq-lp-edit:focus-visible {outline:2px solid #692338;outline-offset:3px}
+    }
+  `;
+  document.head.append(style);
+  const edit = document.createElement('button');
+  edit.type = 'button';
+  edit.className = 'btn-edit-lp aq-lp-edit';
+  edit.textContent = 'تعديل البيانات';
+  edit.setAttribute('aria-controls', form.id);
+  function update() {
+    if (form.hidden && !result.hidden && result.childElementCount && edit.parentNode !== result) {
+      result.prepend(edit);
+    }
+  }
+  const observer = new MutationObserver(update);
+  observer.observe(form, {attributes:true, attributeFilter:['hidden']});
+  observer.observe(result, {childList:true, attributes:true, attributeFilter:['hidden']});
+  update();
+})();
