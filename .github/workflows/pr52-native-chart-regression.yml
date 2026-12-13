@@ -1,0 +1,49 @@
+name: Native chart city and delayed Home regression
+on:
+  push:
+    branches: ['qa/pr52-native-chart-regression']
+permissions:
+  contents: read
+jobs:
+  flow:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: ['390', '1366']
+        variant: [gate, gatev2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify synthetic native chart and post-timeout hash navigation
+        env:
+          VARIANT: ${{ matrix.variant }}
+          WIDTH: ${{ matrix.width }}
+        run: |
+          set -euo pipefail
+          here="$RUNNER_TEMP/aqflow"
+          mkdir -p "$here/reports"
+          npm install --prefix "$here" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          export CHROME_PATH=$(command -v google-chrome || command -v chromium)
+          "$CHROME_PATH" --version
+          python3 scripts/pr52-native-chart-regression-lab.py &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --silent --fail --max-time 2 --output /dev/null "http://127.0.0.1:17994/natal-chart/?lab=$VARIANT"; then break; fi
+            sleep 1
+          done
+          curl -fsS "http://127.0.0.1:17994/assets/js/aq-bundle-9-50c9c07729.js?v=trace-$VARIANT" > "$here/bundle.js"
+          node --check "$here/bundle.js"
+          timeout 160s node scripts/pr52-native-chart-regression.cjs "$here/node_modules/playwright" "$here/reports/$VARIANT-$WIDTH.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-chart-regression-${{ matrix.variant }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/aqflow/reports/
+          retention-days: 7
