@@ -44,7 +44,16 @@
       if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
         options = Object.assign({}, opts, { signal: AbortSignal.timeout(12000) });
       }
-      return (_fetch || window.fetch)(url, options);
+      return (_fetch || window.fetch)(url, options).then(function (response) {
+        // A fetch resolves at the headers. Keep the queue slot until the body is read.
+        return response.text().then(function (body) {
+          return {
+            ok: response.ok,
+            status: response.status,
+            json: function () { return Promise.resolve(body).then(JSON.parse); }
+          };
+        });
+      });
     }, prio).then(function (r) {
       if (r && r.status === 429 && (tries || 0) < 2) return wait(700 + 800 * (tries || 0)).then(function () { return req(url, opts, (tries || 0) + 1); });
       return r;
