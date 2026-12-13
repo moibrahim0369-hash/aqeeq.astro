@@ -1,9 +1,22 @@
+/* Aqeeq editorial token aliases: exact values derived from the approved Home
+   styles; deliberately local until each component is parity-tested. */
+@layer aqHomeSectionTitles {
+  #home {
+    --aq-home-heading-ink: #4b2330;
+    --aq-home-editorial-accent: #963723;
+    --aq-home-schools-ink: #6a303b;
+    --aq-home-schools-surface: #f0e2d4;
+    --aq-home-schools-border: #d5b9a2;
+    --aq-home-badge-radius: 20px;
+    --aq-home-title-gap: 12px;
+  }
+}
 /* Only the homepage editorial and forecast rails. Keep the existing cards and colors. */
 @layer aqHomeSectionTitles {
   #home :is(#dfx,#nowtr,#dfx-tr,#aqh-articles) {min-inline-size:0!important;max-inline-size:100%!important}
   #home #dfx-tr .dfx-head, #home #nowtr .nt-head, #home #aqh-articles .aqh-row-h {
     box-sizing:border-box!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;
-    inline-size:100%!important;max-inline-size:100%!important;margin-inline:auto!important;padding-inline:12px!important;
+    inline-size:100%!important;max-inline-size:100%!important;margin-inline:auto!important;padding-inline:var(--aq-home-title-gap)!important;
   }
   #home #aqh-articles .aqh-row-h {margin-block:0 16px!important}
   #home #dfx-tr .dfx-head {margin-block:0 12px!important}
@@ -16,10 +29,10 @@
   #home #nowtr .nt-pt {display:flex!important;align-items:center!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 8px!important}
   #home #nowtr .nt-pt h2 {
     margin:0!important;line-height:1.35!important;font-size:clamp(.94rem,3.8vw,1.18rem)!important;
-    color:#4b2330!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;
+    color:var(--aq-home-heading-ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;
   }
-  #home #nowtr .aq-nt-accent {color:#963723!important;-webkit-text-fill-color:currentColor!important}
-  #home #nowtr .aq-nt-schools {color:#6a303b!important;background:#f0e2d4;border:1px solid #d5b9a2;border-radius:20px;padding:2px 6px;font-size:.68rem;line-height:1.5;font-weight:750;white-space:nowrap}
+  #home #nowtr .aq-nt-accent {color:var(--aq-home-editorial-accent)!important;-webkit-text-fill-color:currentColor!important}
+  #home #nowtr .aq-nt-schools {color:var(--aq-home-schools-ink)!important;background:var(--aq-home-schools-surface);border:1px solid var(--aq-home-schools-border);border-radius:var(--aq-home-badge-radius);padding:2px 6px;font-size:.68rem;line-height:1.5;font-weight:750;white-space:nowrap}
   #home :is(#dfx-tr .dfx-sgt h2,#aqh-articles .aqh-row-link>span) {font-size:clamp(.94rem,4vw,1.18rem)!important;line-height:1.4!important}
   #home #dfx-tr .dfx-trk {box-sizing:border-box!important;max-inline-size:100%!important;margin-inline:auto!important}
   @media(max-width:480px) {
@@ -86,4 +99,10 @@
       inset:0 0 auto!important;border-radius:20px!important;
     }
   }
+}
+/* Sacred Motion pilot: primary CTA feedback only. Text and content never wait on motion. */
+#home .aqh-cta:focus-visible {outline:2px solid #89623a;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  #home .aqh-cta{transition:transform 150ms ease-out}
+  #home .aqh-cta:active{transform:translateY(1px) scale(.985)}
 }
