@@ -81,3 +81,32 @@ html body .aqpg-guide .mx-guide-preview figure {width:auto;max-width:540px;margi
   display:block;width:100%;height:auto;border:1px solid #e6d5bd;background:#fffdf9;border-radius:10px;box-sizing:border-box;
 }
 .aqpg-guide .mx-guide-preview figcaption {margin-block-start:5px;font-size:.84rem;color:#674c3c}
+
+/* Aqeeq house style for calculator inputs only; no layout overrides. */
+html body form:is(#cform,#mform,#lpform,#eam-form,#y27-form,#kt-form,#cp-form,#vm-form,#sj-form,#kg-form,#zw-form,#synastry-form,#mxc-form,#mxk-form,#gk-form,#tol-form,#qform,#swc-form) {
+  accent-color:#a9793e;
+  --aq-field-gold:#c9a35d;
+}
+html body form:is(#cform,#mform,#lpform,#eam-form,#y27-form,#kt-form,#cp-form,#vm-form,#sj-form,#kg-form,#zw-form,#synastry-form,#mxc-form,#mxk-form,#gk-form,#tol-form,#qform,#swc-form) :is(input,select,textarea):not([hidden],[type=hidden],[type=checkbox],[type=radio],[type=button],[type=submit],.aq-ds-src,.aq-dsx-src) {
+  box-sizing:border-box;min-inline-size:0;max-inline-size:100%;min-block-size:44px;
+  border-color:var(--aq-field-gold,#c9a35d)!important;
+  border-radius:13px!important;
+}
+html body form:is(#cform,#mform,#lpform,#eam-form,#y27-form,#kt-form,#cp-form,#vm-form,#sj-form,#kg-form,#zw-form,#synastry-form,#mxc-form,#mxk-form,#gk-form,#tol-form,#qform,#swc-form) :is(.aq-ds,.aq-dsx,.aq-ts) select {
+  font-variant-numeric:lining-nums tabular-nums;
+}
+html body form:is(#cform,#mform,#lpform,#eam-form,#y27-form,#kt-form,#cp-form,#vm-form,#sj-form,#kg-form,#zw-form,#synastry-form,#mxc-form,#mxk-form,#gk-form,#tol-form,#qform,#swc-form) :is(button[type=submit],#eam-calculate):not(:disabled) {
+  color:#342b26!important;-webkit-text-fill-color:#342b26!important;
+  background:linear-gradient(115deg,#ddc993,#f3e7c8 48%,#deca98)!important;
+  border-color:#c9a35d!important;
+}
+html body #matrix .mxp-axes li > i[aria-hidden=true] {display:none!important}
+html body #matrix .mxp-axes li > span {min-width:0}
+.aq-form-gender {min-inline-size:0}
+.aq-form-gender select {inline-size:100%;padding-inline:10px}
+.aq-form-gender label {overflow-wrap:normal;word-break:normal}
+.aqrb-people {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.aqrb-person,.aq-report-gender {border:1px solid #e8dcc5;border-radius:14px;background:#fffdf8;padding:8px 10px;color:#492336}
+.aqrb-person {display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.aqrb-person strong {font-weight:750}
+.aqrb-person-detail,.aq-report-gender {font-size:.875rem}
