@@ -295,3 +295,54 @@
   window.addEventListener('popstate', function () { update(); });
   update();
 })();
+
+
+/* Keep the two premium entry forms visually aligned with the current chart
+   calculators. Native date controls inherit the document locale on Android,
+   so set an explicit Latin-numeral locale only for these date values. */
+(function () {
+  'use strict';
+  function card(title, copy, className) {
+    var section = document.createElement('section');
+    section.className = 'aq-premium-explainer ' + className;
+    section.innerHTML = '<h3>' + title + '</h3><p>' + copy + '</p>';
+    return section;
+  }
+  function prepareDate(id) {
+    var input = document.getElementById(id);
+    if (!input) return;
+    input.lang = 'en-GB';
+    input.dir = 'ltr';
+    input.inputMode = 'numeric';
+    input.classList.add('aq-premium-date');
+  }
+  function mount() {
+    prepareDate('y27-date');
+    prepareDate('kt-date');
+
+    var yearForm = document.getElementById('y27-form');
+    if (yearForm && !document.getElementById('y27-seo-explainer')) {
+      var yearCopy = 'تُبنى القراءة على خريطة الميلاد الفيدية: الطالع والقمر، وفترات الداشا، وعبور الكواكب البطيئة خلال السنة. لذلك لا تكتفي ببرج واحد، بل تربط توقيت السنة بالعمل والعلاقة والبيت بحسب بياناتك أنت.';
+      var yearCard = card('كيف يُقرأ تقرير 2027 الفيدي؟', yearCopy, 'aq-premium-explainer--year');
+      yearCard.id = 'y27-seo-explainer';
+      yearForm.insertAdjacentElement('afterend', yearCard);
+    }
+
+    var karmic = document.getElementById('kt-explain');
+    if (karmic && !document.getElementById('kt-seo-explainer')) {
+      var karmicCopy = 'في منهج مصفوفة القدر، الذيل الكارمي هو ثلاثة أرقام من تاريخ الميلاد تُقرأ كخيط متكرر: الجذر الذي يبدأ منه النمط، وما يتفرع عنه في العلاقات والعمل، ثم الصورة التي تظهر في اختياراتك اليومية. الهدف ليس الحكم عليك، بل تسمية الدرس كي تتعامل معه بوعي.';
+      var karmicCard = card('كيف يظهر الذيل الكارمي في يومك؟', karmicCopy, 'aq-premium-explainer--karmic');
+      karmicCard.id = 'kt-seo-explainer';
+      karmic.appendChild(karmicCard);
+    }
+
+    if (!document.getElementById('aq-premium-entry-style')) {
+      var css = document.createElement('style');
+      css.id = 'aq-premium-entry-style';
+      css.textContent = '.aq-premium-date{font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;direction:ltr!important;text-align:left!important;font-variant-numeric:lining-nums tabular-nums}.aq-premium-explainer{margin:18px auto 0;max-width:680px;padding:17px 18px;border:1px solid rgba(183,138,82,.35);border-radius:18px;background:rgba(255,253,248,.78);box-shadow:0 10px 24px rgba(74,18,36,.07);color:#3a2a2a;text-align:right}.aq-premium-explainer h3{margin:0 0 7px;color:#6b1e34;font-size:1.04rem;line-height:1.55}.aq-premium-explainer p{margin:0;line-height:1.95;font-size:.94rem}.aq-premium-explainer--year{border-inline-start:4px solid #6b1e34}.aq-premium-explainer--karmic{border-inline-start:4px solid #b78a52}@media(max-width:600px){.aq-premium-explainer{margin-top:14px;padding:15px 14px;border-radius:15px}.aq-premium-explainer p{font-size:.9rem;line-height:1.9}}';
+      document.head.appendChild(css);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
+  else mount();
+})();
