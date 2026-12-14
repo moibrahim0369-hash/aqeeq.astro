@@ -177,6 +177,13 @@
   async function exportCard(c,out,model) {
     const chartSelector=model.code==='composite-chart'?'#cp-composite-wheel svg':c.graphic;
     const activeMap=out.dataset.vh==='hub'?'c:1':out.dataset.vh;
+    // Timing tools calculate the selected day on demand. Use the existing
+    // action when opening a card before the user has displayed that day.
+    if((activeMap==='dasha'||activeMap==='year')&&!qs(out,'.vh-tm-dash')){
+      const go=qa(out,'.vh-tm-go').find(n=>!n.disabled);
+      if(go)go.click();
+    }
+
     const groupFor=n=>n.closest('[data-vh-g]:not([data-vh-g=""])');
     const isActiveGraphic=n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')&&
       (!groupFor(n)||!activeMap||groupFor(n).dataset.vhG.split(' ').includes(activeMap));
@@ -187,7 +194,7 @@
       :null;
     const specialized={dasha:'.vh-tm-dash,.eam-table-wrap',year:'.vh-tm-dash',shadbala:'.vad-signs,.vsb-parts',ashtakavarga:'.vad-signs,.vad-scroll',pratyantar:'.vpd-list',sade:'.vh-sade-facts,.vh-steps',lunar:'.eam-table-wrap,.vh-steps',nak:'.eam-table-wrap,.vh-steps'}[activeMap];
     const board=original?null:htmlChart(qa(out,specialized).find(isActiveGraphic)||qa(out,c.board).find(isActiveGraphic)||fallback);
-    const metrics=original||board?[]:qa(out,c.metrics).filter(isActiveGraphic).map(text).filter(Boolean).slice(0,7);
+    const metrics=original||board?[]:qa(out,(c.metrics||'')+(c.out==='eam-result'&&activeMap?', details[data-vh-g] .eam-acc-body p>b,details[data-vh-g] .eam-acc-body p>strong':'')).filter(isActiveGraphic).map(text).filter(Boolean).slice(0,7);
     if(!original&&!board&&!metrics.length)throw Error('لم يظهر رسم أو ملخّص صالح للبطاقة.');
     try{await Promise.race([document.fonts?.ready,new Promise(ok=>setTimeout(ok,600))]);}catch{}
     const cv=document.createElement('canvas'),W=1320,pad=92,avail=W-2*pad;
