@@ -72,3 +72,7 @@ html body nav#aqh-menu.aqh-menu.aq-editorial-drawer .aqn-acc-panel a,html body n
 
 #aqh-menu.aq-editorial-drawer .dr-account>[hidden]{display:none!important}
 #aqh-menu.aq-editorial-drawer .dr-home { color:#4e1930!important; }
+
+/* اختصارات خفيفة للموبايل. */
+header.aqh-header .aq-strip{scroll-behavior:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;contain:layout paint}
+header.aqh-header .aq-strip :is(a,button){touch-action:pan-x manipulation}
