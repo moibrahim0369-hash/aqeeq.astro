@@ -160,3 +160,63 @@ html body section.sec [data-aqhero][data-aqhero] {overflow:clip;min-inline-size:
   #matrix-compat:has(.mx-route-guide) #mxc-explain,
   #matrix-child:has(.mx-route-guide) #mxk-explain {display:none!important}
 }
+
+/* Consistent pre-calculation spacing. The form controls and results keep
+   their existing layout. Scope overrides to a successfully mounted intro. */
+@layer aq-calculator-opening {
+html body section.sec [data-aqhero][data-aqhero][data-aqhero-title] {
+  --aq-intro-gap:clamp(18px,4.6vw,32px);
+  display:block!important;
+  box-sizing:border-box!important;
+  inline-size:100%!important;
+  max-inline-size:min(100%,760px)!important;
+  min-block-size:0!important;
+  margin:0 auto var(--aq-intro-gap)!important;
+  padding:clamp(16px,4vw,25px) 8px 0!important;
+  translate:none!important;
+}
+html body section.sec [data-aqhero][data-aqhero] > .aqhero-copy {
+  display:block!important;
+  box-sizing:border-box;
+  max-inline-size:min(100%,720px);
+  padding:0;
+  margin:0 auto!important;
+}
+html body section.sec [data-aqhero][data-aqhero] .aqhero-kicker {
+  margin:0 auto 9px!important;
+  color:#74603f!important;
+  font:650 clamp(.78rem,2.7vw,.92rem)/1.6 "IBM Plex Sans Arabic",Cairo,sans-serif!important;
+  letter-spacing:normal!important;
+  text-align:center!important;
+  text-wrap:balance;
+}
+html body section.sec [data-aqhero][data-aqhero][data-aqhero-title] .aqhero-title {
+  max-inline-size:100%!important;
+  margin:0 auto 13px!important;
+  text-wrap:balance;
+}
+html body section.sec [data-aqhero][data-aqhero] .aqhero-rule {
+  inline-size:100%;
+  margin:10px auto 12px!important;
+}
+html body section.sec [data-aqhero][data-aqhero] .aqhero-lead {
+  text-wrap:pretty;
+  -webkit-line-clamp:unset!important;
+}
+
+html body section.sec [data-aqhero][data-aqhero-title] + :is(form,.lpx-tabbox,.lpx-compat) {
+  margin-block-start:0!important;
+}
+/* Keep the mode switches visible without inserting them into the
+   space between the introduction and its form. */
+html body #matrix .mxp-wrap:has(.mxp-head[data-aqhero]) > .mxm-modes,
+html body #lifepath .lpx-wrap:has(.lpx-head[data-aqhero]) > .lpm-modes {
+  order:-4!important;
+  margin-block-end:0!important;
+}
+@media (max-width:760px) {
+  html body section#matrix .mxp-hero:has(> [data-aqhero][data-aqhero-title]) {
+    row-gap:0!important;
+  }
+}
+}
