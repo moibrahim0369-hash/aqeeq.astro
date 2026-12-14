@@ -137,7 +137,7 @@ def project(shell, slug, item, guide_html=""):
     head = head.replace("<head>","<head>"+runtime,1)
     head = re.sub(r'<link rel="preload" as="image" media="[^"]+" href="assets/images/home/hero-plate[^"]+" fetchpriority="high"\s*/?>', '', head)
 
-    if slug == "natal-chart":
+    if slug in {"natal-chart", "life-path", "life-path-compatibility"}:
         # The shared shell still contains the home hero, hidden on this route.
         body = re.sub(
             r'(<img\b[^>]*\bclass="hs-plate"[^>]*?) fetchpriority="high"',
