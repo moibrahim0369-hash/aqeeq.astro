@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var kicker = hub.querySelector('.mg-kicker');
     var title = hub.querySelector('#ind-h');
     var lead = hub.querySelector('.mg-lead');
-    if (kicker) kicker.textContent = 'كل المدارس · كل القراءات';
+    if (kicker) kicker.remove();
     if (title) title.textContent = 'خرائط عقيق';
     if (lead) lead.textContent = 'كل الخرائط الفلكية الغربية والفيدية، وقراءات الأرقام والتوافق والمدارس الأخرى، في مكان واحد. اختر ما يناسب سؤالك من غير ما تتنقّل بين مواقع مختلفة.';
 
@@ -173,4 +173,36 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', compactCards, { once: true });
   else compactCards();
+})();
+
+
+/* تسميات خرائط الجيوتيش فوق الرسم، لا داخل نص البطاقة. */
+(function () {
+  'use strict';
+  var vedic = {
+    '/vedic-d1-rashi/': ['راشي', 'D1'], '/vedic-chart/': ['راشي', 'D1'],
+    '/vedic-sun-chart/': ['سوريا لاغنا', 'الشمس'], '/vedic-moon-chart/': ['تشاندرا لاغنا', 'القمر'],
+    '/vedic-d9-navamsa/': ['نافامشا', 'D9'], '/vedic-d10-dashamsha/': ['داشامشا', 'D10'],
+    '/vedic-d2-hora/': ['هورا', 'D2'], '/vedic-d60-shashtiamsha/': ['شاستيامشا', 'D60'],
+    '/vedic-nakshatra/': ['النكشاترا', 'Nakshatra']
+  };
+  function placeVedicStamps() {
+    var hub = document.getElementById('individual'); if (!hub || hub.classList.contains('aq-vedic-stamps')) return;
+    hub.classList.add('aq-vedic-stamps');
+    [].forEach.call(hub.querySelectorAll('.mg-card-meta'), function (item) { item.remove(); });
+    [].forEach.call(hub.querySelectorAll('.mg-cards .mg-row'), function (card) {
+      var info = vedic[card.getAttribute('href') || ''];
+      var art = card.querySelector('.mg-art');
+      if (!info || !art || card.querySelector('.mg-map-stamp')) return;
+      var stamp = document.createElement('div');
+      stamp.className = 'mg-map-stamp';
+      stamp.innerHTML = '<span>' + info[0] + '</span><bdi dir="ltr">' + info[1] + '</bdi>';
+      card.insertBefore(stamp, art);
+    });
+    var style = document.createElement('style'); style.id = 'aq-vedic-stamps-style';
+    style.textContent = '#individual.aq-maps-atelier .mg-intro{padding-top:52px!important}#individual.aq-maps-atelier .mg-kicker{display:none!important}#individual.aq-maps-grid .mg-map-stamp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:23px;color:#7a5735;font-size:.77rem;font-weight:800;line-height:1.25}#individual.aq-maps-grid .mg-map-stamp bdi{padding:3px 8px;border:1px solid rgba(183,138,82,.48);border-radius:999px;background:#fff9ed;color:#6b2239;font-size:.75rem;letter-spacing:.03em}@media(max-width:520px){#individual.aq-maps-atelier .mg-intro{padding-top:45px!important}#individual.aq-maps-grid .mg-map-stamp{font-size:.7rem;min-height:20px}#individual.aq-maps-grid .mg-map-stamp bdi{font-size:.68rem;padding:3px 7px}}';
+    document.head.appendChild(style);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeVedicStamps, { once: true });
+  else placeVedicStamps();
 })();
