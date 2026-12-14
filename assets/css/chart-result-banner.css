@@ -110,3 +110,21 @@ html body #matrix .mxp-axes li > span {min-width:0}
 .aqrb-person {display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.55;overflow-wrap:anywhere}
 .aqrb-person strong {font-weight:750}
 .aqrb-person-detail,.aq-report-gender {font-size:.875rem}
+
+/* Only suppress old controls when the replacement banner is mounted.
+   Keep the real export buttons in the DOM for the shared action to call. */
+@layer aq-result-dedup {
+  #matrix .aq-result-banner[data-aqrb="mresult"] + #mresult .aqm-header:has(#aqm-btn-story),
+  #lifepath .aq-result-banner[data-aqrb="lpresult"] + #lpresult :is(.aq-lp-edit,[data-lpj-edit],.lpt-dl) {
+    display:none!important;
+  }
+  /* The legacy mobile result used a negative margin to pull the *old*
+     result upward. That made the new, separate banner cover the mode tabs. */
+  #lifepath .lpx-after:has(> .aq-result-banner[data-aqrb="lpresult"]) {
+    margin-block-start:clamp(14px,4vw,24px)!important;
+  }
+  #lifepath .lpx-after > .aq-result-banner[data-aqrb="lpresult"] {
+    margin-block-start:0!important;
+    margin-block-end:clamp(16px,4vw,28px)!important;
+  }
+}

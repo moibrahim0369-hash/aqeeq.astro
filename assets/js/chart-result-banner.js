@@ -23,7 +23,7 @@
     matrix:{...label('مصفوفة القدر','destiny-matrix'),form:'mform',out:'mresult',names:['m-name'],dates:['m-date'],legacy:'.aqm-header,.aq-reading-action-bar',intro:'.center,.mxp-hero',nativeExport:'#aqm-btn-story',graphic:'svg.aqm-svg',facts:'.aqm-meta-pill'},
     'matrix-child':{...label('مصفوفة الطفل','destiny-matrix-child'),form:'mxk-form',out:'mxk-result',names:['mxk-n'],dates:['mxk-d'],legacy:'.mxc-head',intro:'#mxk-explain,.lpx-head',graphic:'svg.aqm-svg'},
     'matrix-compat':{...label('مصفوفة الشراكة','destiny-matrix-compatibility'),form:'mxc-form',out:'mxc-result',names:['mxc-n1','mxc-n2'],dates:['mxc-d1','mxc-d2'],legacy:'.mxc-head',intro:'#mxc-explain,.lpx-head',graphic:'svg.aqm-svg'},
-    lifepath:{...label('مسار الحياة','life-path'),form:'lpform',out:'lpresult',names:['lp-name'],dates:['lp-date'],legacy:'.lpr-head,.chart-summary-card,.lpa-navbar,.aq-reading-action-bar',intro:'#lp-start,.center,.lpx-head',metrics:'.lph-n,.chart-summary-badge,.lpd-kpi'},
+    lifepath:{...label('مسار الحياة','life-path'),form:'lpform',out:'lpresult',names:['lp-name'],dates:['lp-date'],legacy:'.lpr-head,.chart-summary-card,.lpa-navbar,.aq-reading-action-bar, .aq-lp-edit, [data-lpj-edit], .lpt-dl',intro:'#lp-start,.center,.lpx-head',nativeExport:'.lpt-dl',graphic:'svg.lpt-svg',metrics:'.lph-n,.chart-summary-badge,.lpd-kpi'},
     synastry:{...label('توافق مسارات الحياة','life-path-compatibility'),form:'synastry-form',out:'syn-result',names:['syn-name-a','syn-name-b'],dates:['syn-date-a','syn-date-b'],legacy:'.cph,.mxc-head,.syn-result-header,.syn-headline',edit:'[data-cph=edit]',fresh:'[data-cph=new]',metrics:'.cph-sc,.cph-p'},
     compat:{...label('التوافق الفلكي الغربي','western-compatibility'),form:'cp-form',out:'cp-out',names:['cp1-name','cp2-name'],dates:['cp1-date','cp2-date'],legacy:'.cp-result-head,.cp-out-head,.cp-result-top,.chart-summary-card,.aq-pcard,.result-top-bar',edit:'.btn-edit-cp',intro:'.center',graphic:'#cp-bi-wheel svg,.aq-wheel-host svg,svg.nd-wheel,svg.cw',metrics:'.cp-indicators article'},
     'vedic-match':{...label('توافق الزواج الفيدي','vedic-marriage-match'),form:'vm-form',out:'vm-out',names:['vm1-name','vm2-name','vm-a-name','vm-b-name'],dates:['vm1-date','vm2-date','vm-a-date','vm-b-date'],legacy:'.aqm-header,.vc-head,.aq-reading-action-bar',edit:'#vm-again',metrics:'.aqm-sum-card .aqm-sum-num,.aqm-sum-name'},
@@ -421,6 +421,23 @@
     if(next.hidden)next.hidden=false;
   }
 
+  // Some older route layers force the original UI visible with !important.
+  // Override only the duplicate nodes, leaving their native export handlers
+  // callable and keeping enough state to restore their original inline style.
+  const legacyDisplay=new WeakMap();
+  function suppressLegacy(n,c){
+    n.setAttribute('data-aqrb-legacy','');
+    if(!((c.out==='mresult'&&n.matches('.aqm-header:has(#aqm-btn-story)'))||
+         (c.out==='lpresult'&&n.matches('.aq-lp-edit,[data-lpj-edit],.lpt-dl'))))return;
+    if(!legacyDisplay.has(n))legacyDisplay.set(n,[n.style.display,n.style.getPropertyPriority('display')]);
+    if(n.style.display!=='none'||n.style.getPropertyPriority('display')!=='important')n.style.setProperty('display','none','important');
+  }
+  function restoreLegacy(n){
+    n.removeAttribute('data-aqrb-legacy');
+    const old=legacyDisplay.get(n);
+    if(!old)return;
+    n.style.setProperty('display',old[0],old[1]);legacyDisplay.delete(n);
+  }
   function sync(){
     syncFormUI();
     const c=lookup();
@@ -441,7 +458,7 @@
     const partialOnly=c.out==='result'&&!!qs(out,'.pd-root')&&!qs(out,c.graphic);
     if(partialOnly||!shown(out)||!qs(out,'h2,h3,svg,.sj-board,.aqm-dash,.nd-root')){
       mount?.card.remove();views.delete(out);
-      for(const n of qa(sec,'[data-aqrb-legacy]'))n.removeAttribute('data-aqrb-legacy');
+      for(const n of qa(sec,'[data-aqrb-legacy]'))restoreLegacy(n);
       return;
     }
     if(c.out==='eam-result'&&sec.dataset.eamPage==='sidereal'){
@@ -462,7 +479,7 @@
     if(!card?.isConnected||mount.key!==key){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
     for(const x of qa(sec,c.legacy)){
       // Existing controls retain their handlers for the legacy form and native image export.
-      if(x!==card&&!x.contains(card))x.setAttribute('data-aqrb-legacy','');
+      if(x!==card&&!x.contains(card))suppressLegacy(x,c);
     }
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;sync()})}}
