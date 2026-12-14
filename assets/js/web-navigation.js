@@ -280,14 +280,14 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   function settleForecastRoutes() {
     [].forEach.call(document.querySelectorAll('a.aq-free-header[href*="daily-horoscope"]'), function (link) {
-      link.href = '/signs/?period=today';
+      link.href = '/signs/';
     });
     var section = document.getElementById('signs');
     var current = section && section.querySelector('.sg-cur');
     if (current && !section.querySelector('.aq-signs-directory-link')) {
       var link = document.createElement('a');
       link.className = 'aq-signs-directory-link';
-      link.href = '/signs/?period=today';
+      link.href = '/signs/';
       link.innerHTML = '<span>شاهد توقعات كل الأبراج</span><b aria-hidden="true">←</b>';
       current.insertAdjacentElement('afterend', link);
     }
