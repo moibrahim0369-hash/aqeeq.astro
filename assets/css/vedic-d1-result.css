@@ -1,0 +1,76 @@
+@layer aq-vedic-d1 {
+  /* Standalone result only: never override other charts or the data-entry form. */
+  #astro-maps #eam-result[data-vh="c:1"]:has(> .vd1-focused) > :not(.vd1-focused,.vh-bar) {display:none!important}
+  #astro-maps #eam-result[data-vh="c:1"]:has(> .vd1-focused) > .vh-bar:has(.vh-back[hidden]) {display:none!important}
+  #astro-maps #eam-result[data-vh="c:1"]:has(> .vd1-focused) > .vh-bar .vh-cur {display:none!important}
+  #astro-maps .vd1-focused {
+    --vd1-text:#382b32;--vd1-accent:#65243a;--vd1-dim:#695950;--vd1-line:#dfcaa7;
+    --vd1-base:#fffdf9;--vd1-wash:#f8f2e7;
+    width:min(100%,900px)!important;margin:0 auto 30px!important;
+  }
+  #astro-maps .vd1-focused .vc-card {
+    box-sizing:border-box;padding:0!important;margin:0!important;
+    color:var(--vd1-text);border:0!important;background:none!important;
+    box-shadow:none!important;min-width:0;
+  }
+  #astro-maps .vd1-focused :is(.vc-d1-head,.vd1-board,.vd1-section) {
+    box-sizing:border-box;border:1px solid var(--vd1-line);border-radius:20px;
+    background:var(--vd1-base);padding:clamp(12px,3vw,24px);margin:0 0 16px;
+  }
+  #astro-maps .vd1-focused .vc-d1-head {
+    max-width:none;text-align:start!important;background:linear-gradient(145deg,#fffdfa,#f7eddb);
+  }
+  #astro-maps .vd1-focused .vc-d1-head h4 {margin:9px 0 4px!important;color:var(--vd1-accent)!important;font-size:clamp(1.45rem,5vw,2.1rem)!important}
+  #astro-maps .vd1-focused .vc-d1-head p {font-size:.96rem;line-height:1.75;color:var(--vd1-dim)}
+  #astro-maps .vd1-focused .vd1-facts {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 0;
+  }
+  #astro-maps .vd1-focused .vd1-facts>div {padding:8px 9px;background:var(--vd1-base);border:1px solid #e8dac2;border-radius:12px;min-width:0}
+  #astro-maps .vd1-focused .vd1-facts dt {color:var(--vd1-dim);font-size:.8rem;line-height:1.6}
+  #astro-maps .vd1-focused .vd1-facts dd {margin:2px 0 0;font-weight:700;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+  #astro-maps .vd1-focused .vc-styles {max-width:380px;margin:0 auto 12px!important;display:grid;grid-template-columns:1fr 1fr}
+  #astro-maps .vd1-focused .vc-st {min-height:44px!important;font-size:.89rem!important;white-space:normal!important;padding-inline:5px!important}
+  #astro-maps .vd1-focused .vc-chartwrap {width:min(100%,580px)!important;max-width:580px!important;margin:0 auto!important;padding:0!important}
+  #astro-maps .vd1-focused .vc-chartwrap>.vc-svg {display:block;width:100%!important;height:auto!important;animation:none!important;aspect-ratio:1}
+  #astro-maps .vd1-focused .vd1-reference {margin:10px 0 0;color:var(--vd1-dim);font-size:.87rem;line-height:1.75}
+  #astro-maps .vd1-focused .vd1-section>h3 {font-size:clamp(1.15rem,4vw,1.42rem);margin:0 0 10px;color:var(--vd1-accent)}
+  #astro-maps .vd1-focused :is(.vc-ext,.vc-guide,.vn-house,.vd1-extra,.vd1-legacy-detail) {
+    margin:9px 0!important;border:1px solid var(--vd1-line)!important;border-radius:13px!important;
+    box-shadow:none!important;background:#fffdf9!important;min-width:0;
+  }
+  #astro-maps .vd1-focused :is(.vc-ext,.vc-guide,.vn-house,.vd1-extra,.vd1-legacy-detail)>summary {
+    min-height:49px;box-sizing:border-box;cursor:pointer;list-style:none;padding:11px 12px!important;
+    background:var(--vd1-wash)!important;color:var(--vd1-text)!important;
+    display:flex!important;align-items:center;justify-content:space-between;gap:12px;
+    font-weight:700;font-size:.95rem;line-height:1.6;text-align:start;
+  }
+  #astro-maps .vd1-focused :is(.vc-ext,.vc-guide,.vn-house,.vd1-extra,.vd1-legacy-detail)>summary::-webkit-details-marker {display:none}
+  #astro-maps .vd1-focused :is(.vc-ext,.vc-guide,.vn-house,.vd1-extra,.vd1-legacy-detail)>summary::after {
+    content:"";display:block;width:8px;height:8px;flex:none;margin-inline-end:4px;
+    border:solid #8b663c;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  #astro-maps .vd1-focused :is(.vc-ext,.vc-guide,.vn-house,.vd1-extra,.vd1-legacy-detail)[open]>summary::after {transform:rotate(225deg)}
+  #astro-maps .vd1-focused :is(.vn-house>summary>i,.vd1-legacy-detail .eam-acc-ch) {display:none!important}
+  #astro-maps .vd1-focused .vc-note {margin:0;padding:12px!important;font-size:.94rem;line-height:1.75}
+  #astro-maps .vd1-focused .vc-positions .vc-rows {
+    display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))!important;
+    padding:10px!important;gap:8px!important;margin:0!important;
+  }
+  #astro-maps .vd1-focused .vc-r {padding:8px!important;border-radius:11px!important}
+  #astro-maps .vd1-focused .vc-r :is(b,.vc-sg) {font-size:.92rem!important;line-height:1.55}
+  #astro-maps .vd1-focused .vc-r .vc-dt i {font-size:.77rem!important}
+  #astro-maps .vd1-focused .vn-reading {margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+  #astro-maps .vd1-focused .vn-head {display:none!important}
+  #astro-maps .vd1-focused :is(.vn-basis,.vn-help) {margin:4px 0 9px!important}
+  #astro-maps .vd1-focused .vn-house-body {padding:12px!important}
+  #astro-maps .vd1-focused :is(.vn-house-body,.vd1-extra-body) p {font-size:1rem!important;line-height:1.85!important;color:var(--vd1-text)}
+  #astro-maps .vd1-focused .vd1-extra-body {padding:8px}
+  #astro-maps .vd1-focused .vd1-links {display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  #astro-maps .vd1-focused .vd1-links a {display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid var(--vd1-line);border-radius:10px;color:var(--vd1-accent);font-weight:700;font-size:.89rem}
+  @media(max-width:390px) {
+    #astro-maps .vd1-focused :is(.vc-d1-head,.vd1-board,.vd1-section) {padding:10px}
+    #astro-maps .vd1-focused .vd1-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #astro-maps .vd1-focused .vd1-facts>div:nth-child(3) {grid-column:1/-1}
+    #astro-maps .vd1-focused .vc-positions .vc-rows {grid-template-columns:1fr!important}
+  }
+}
