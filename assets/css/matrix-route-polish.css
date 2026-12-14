@@ -195,3 +195,16 @@ html body #chart.ntx .nr-guide {
   background:#fffdf9; border-radius:10px; box-sizing:border-box;
 }
 .mx-guide-preview figcaption {margin-block-start:5px; font-size:.84rem; color:#674c3c}
+
+/* The individual Matrix is a document-scroll route. Its first row of
+   controls needs clearance for both fixed header rows, not just the first. */
+@layer matrix-route {
+  @media (max-width:760px) {
+    html body section#matrix[data-matrix-flow]:has(#mform:not([hidden])) {
+      padding-top:calc(116px + env(safe-area-inset-top,0px))!important;
+    }
+  }
+}
+@media (max-width:760px) {
+  section[data-matrix-flow] .mxm-modes { scroll-margin-block-start:118px; }
+}
