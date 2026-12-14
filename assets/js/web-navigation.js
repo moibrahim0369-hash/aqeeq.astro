@@ -272,3 +272,32 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreVerticalCards, { once: true });
   else restoreVerticalCards();
 })();
+
+
+/* مسارات التوقعات: نفصل الأبراج الغربية العامة عن قراءة القمر الفيدية.
+   الهوم يحتفظ ببرج الشخص المختار، والزر العام يفتح دليل الأبراج الاثني عشر. */
+(function () {
+  'use strict';
+  function settleForecastRoutes() {
+    [].forEach.call(document.querySelectorAll('a.aq-free-header[href*="daily-horoscope"]'), function (link) {
+      link.href = '/signs/?period=today';
+    });
+    var section = document.getElementById('signs');
+    var current = section && section.querySelector('.sg-cur');
+    if (current && !section.querySelector('.aq-signs-directory-link')) {
+      var link = document.createElement('a');
+      link.className = 'aq-signs-directory-link';
+      link.href = '/signs/?period=today';
+      link.innerHTML = '<span>شاهد توقعات كل الأبراج</span><b aria-hidden="true">←</b>';
+      current.insertAdjacentElement('afterend', link);
+    }
+    if (!document.getElementById('aq-signs-stability')) {
+      var style = document.createElement('style'); style.id = 'aq-signs-stability';
+      style.textContent = '#signs .arch,#signs .sg-sec,#signs .sg-editorial,#signs .pv-list{animation:none!important;transform:none!important}#signs .pv-card,#signs .sg-tabs button,#signs .sg-pick{will-change:auto!important}#signs .pv-card{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important}.aq-signs-directory-link{display:flex;align-items:center;justify-content:center;gap:.45rem;width:max-content;max-width:100%;margin:12px auto 0;padding:.62rem 1rem;border:1px solid rgba(112,38,61,.28);border-radius:999px;background:#fffaf1;color:#69233a;font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:0 6px 16px rgba(67,28,40,.08)}.aq-signs-directory-link:hover,.aq-signs-directory-link:focus-visible{background:#69233a;border-color:#69233a;color:#fffaf1}@media(prefers-reduced-motion:reduce){#signs *,.aq-signs-directory-link{transition:none!important}}';
+      document.head.appendChild(style);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settleForecastRoutes, { once: true });
+  else settleForecastRoutes();
+  new MutationObserver(settleForecastRoutes).observe(document.documentElement, { childList: true, subtree: true });
+})();
