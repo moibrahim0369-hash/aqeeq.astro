@@ -170,21 +170,23 @@
     const cells=qa(board,'.zw-c,.zw-mid,.kg-cell,.sj-col,.mx-sm,.aqm-sm,.aqm-sum-card,.eam-event,.vx-card,tbody tr,ol>li');
     if(!cells.length){for(const node of [...board.children])if(!node.matches('p,style,script')&&text(node))cells.push(node);}
     if(!cells.length)return null;
-    const list=cells.slice(0,16).filter(n=>text(n)).map(n=>({txt:text(n).slice(0,145),bg:getComputedStyle(n).backgroundColor}));
+    const list=cells.slice(0,16).filter(n=>text(n)).map(n=>({txt:(/^(TR|ARTICLE|LI)$/.test(n.tagName)?[...n.children].map(text).filter(Boolean).join(' · ')||text(n):text(n)).slice(0,145),bg:getComputedStyle(n).backgroundColor}));
     if(!list.length)return null;
     return {list,columns:board.matches('.zw-grid')?4:board.matches('.kg-grid')?3:board.matches('.sj-board')?Math.min(list.length,4):2};
   }
   async function exportCard(c,out,model) {
     const chartSelector=model.code==='composite-chart'?'#cp-composite-wheel svg':c.graphic;
     const activeMap=out.dataset.vh==='hub'?'c:1':out.dataset.vh;
+    const groupFor=n=>n.closest('[data-vh-g]:not([data-vh-g=""])');
     const isActiveGraphic=n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')&&
-      (!n.closest('[data-vh-g]')||!activeMap||n.closest('[data-vh-g]').dataset.vhG.split(' ').includes(activeMap));
+      (!groupFor(n)||!activeMap||groupFor(n).dataset.vhG.split(' ').includes(activeMap));
     const svg=qa(out,chartSelector).filter(n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')).sort((a,b)=>{if(!activeMap?.startsWith('c:'))return 0;return Number(!!b.closest('.vc-card,.vc-chart,.vc-map'))-Number(!!a.closest('.vc-card,.vc-chart,.vc-map'));}).find(n=>n.viewBox?.baseVal?.width&&n.viewBox?.baseVal?.width>50&&n.children.length>8&&isActiveGraphic(n));
     const original=svg?await Promise.race([svgImage(svg),new Promise((_,fail)=>setTimeout(()=>fail(Error('تعذّر تجهيز رسم الخريطة الآن.')),4500))]):null;
     const fallback=c.out==='eam-result'
       ?qa(out,'details.eam-acc[data-vh-g] .eam-acc-body').find(n=>isActiveGraphic(n)&&qs(n,'table,ol,ul'))
       :null;
-    const board=original?null:htmlChart(qa(out,c.board).find(isActiveGraphic)||fallback);
+    const specialized={dasha:'.vh-tm-dash,.eam-table-wrap',year:'.vh-tm-dash',shadbala:'.vad-signs,.vsb-parts',ashtakavarga:'.vad-signs,.vad-scroll',pratyantar:'.vpd-list',sade:'.vh-sade-facts,.vh-steps',lunar:'.eam-table-wrap,.vh-steps',nak:'.eam-table-wrap,.vh-steps'}[activeMap];
+    const board=original?null:htmlChart(qa(out,specialized).find(isActiveGraphic)||qa(out,c.board).find(isActiveGraphic)||fallback);
     const metrics=original||board?[]:qa(out,c.metrics).filter(isActiveGraphic).map(text).filter(Boolean).slice(0,7);
     if(!original&&!board&&!metrics.length)throw Error('لم يظهر رسم أو ملخّص صالح للبطاقة.');
     try{await Promise.race([document.fonts?.ready,new Promise(ok=>setTimeout(ok,600))]);}catch{}
