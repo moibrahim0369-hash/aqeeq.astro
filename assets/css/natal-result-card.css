@@ -69,27 +69,196 @@ html body main #chart.ntx #result:has(.nr-result-card) {scroll-margin-top:calc(v
 html body #chart.ntx .nr-result-card {scroll-margin-top:calc(var(--aqh-h,105px) + 15px)}
 html body #chart.ntx:has(.nr-result-card) {overflow-anchor:none}
 
-/* The original cream cards: replace only the arrow badge with a text cue. */
-html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row {
-  padding-inline-end:86px!important;
+/* Width and palette are local to the Western natal result. */
+html body main section#chart.ntx #result .nr-reworked{
+  --nw-ink:#3a2d24;--nw-muted:#645347;--nw-line:#dac8ae;--nw-cream:#f2e6d2;--nw-edge:#b89a6d;
 }
-html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after {
-  content:"عرض التفاصيل";
-  box-sizing:border-box;
-  display:block;
-  position:absolute;
-  left:auto!important;right:auto!important;
-  inset-inline-end:11px!important;top:50%;
-  width:auto!important;height:auto!important;margin:0!important;padding:0!important;
-  transform:translateY(-50%);
-  white-space:nowrap;
-  font:650 .72rem/1.3 "IBM Plex Sans Arabic",sans-serif;
-  color:#594535!important;
-  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+html body main section#chart.ntx #result .nr-reworked :is(.nd-tabs,.nd-main,.nd-list .nd-rows) {
+  box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important;min-width:0;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order]{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;
+  margin-block:14px 18px!important;padding:5px!important;
+  background:linear-gradient(170deg,#fdfaf4,#f5eee1)!important;
+  border:1px solid #e4d6c1!important;
+  border-radius:16px!important;box-shadow:0 3px 12px #5b39290b!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order]:has(>button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order] button{
+  min-width:0!important;min-height:57px!important;border-radius:11px!important;
+  border:1px solid transparent!important;
+  color:var(--nw-muted)!important;background:transparent!important;box-shadow:none!important;
+  padding-inline:3px!important;white-space:normal!important;text-align:center!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order] button[aria-selected=true]{
+  color:var(--nw-ink)!important;
+  background:linear-gradient(175deg,#fffdf8 0%,#f2e4cc 100%)!important;
+  border-color:#bfa478!important;
+  box-shadow:inset 0 1px 0 #fff,0 3px 8px #64431726!important;
+  font-weight:750!important;
+}
+html body main section#chart.ntx #result .nr-reworked :is(.nd-row,.nd-tabs button):focus-visible{outline:2px solid #805729!important;outline-offset:-2px}
+
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over{
+  color:var(--nw-ink)!important;background:linear-gradient(158deg,#fffcf6 15%,#f3e6cf 100%)!important;
+  border:1px solid var(--nw-line)!important;box-shadow:inset 0 1px 0 #fff,0 7px 20px #54362312!important;
+}
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over :is(h4,h5,b){
+  color:var(--nw-ink)!important;text-shadow:none!important;
+}
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over :is(p,em,small){color:var(--nw-muted)!important}
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over .nd-ti{color:#8a602e!important}
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over :is(.nd-tile,.nd-sum){
+  background:#fffcf4cc!important;border:1px solid #ddcaac!important;box-shadow:inset 0 1px 0 #fff!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-rows{gap:12px!important}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row{
+  box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important;min-width:0;
+  min-height:80px;position:relative;
+  padding-block:13px!important;padding-inline-start:14px!important;padding-inline-end:145px!important;
+  grid-template-columns:44px minmax(0,1fr) minmax(0,30%)!important;gap:3px 12px!important;
+  background:linear-gradient(167deg,#fffefa 16%,#f8f0e2 100%)!important;
+  border:1px solid #e0d1b9!important;border-radius:15px!important;
+  color:var(--nw-ink)!important;box-shadow:inset 0 1px 0 #fff,0 3px 10px #62442110!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row b{
+  color:var(--nw-ink)!important;line-height:1.3!important;font-size:1.12rem!important;
+  overflow-wrap:anywhere;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row>span:nth-child(3){
+  color:var(--nw-muted)!important;font-size:.85rem!important;line-height:1.4!important;font-variant-numeric:tabular-nums;
+  white-space:normal!important;overflow-wrap:anywhere;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row .nd-rh{
+  color:#644627!important;font-size:.81rem!important;font-weight:650!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row .nd-rg{
+  box-sizing:border-box;color:#79532c!important;
+  background:linear-gradient(150deg,#fffefa,#f0dfc4)!important;border:1px solid #dcc8a9!important;box-shadow:none!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after{
+  content:"عرض التفاصيل";position:absolute;left:auto!important;right:auto!important;
+  inset-inline-end:12px!important;top:50%;
+  display:flex;align-items:center;transform:translateY(-50%);
+  box-sizing:border-box;width:auto!important;height:32px!important;margin:0!important;
+  padding-inline-start:9px!important;padding-inline-end:27px!important;white-space:nowrap;
+  border:1px solid #ddc6a1!important;border-radius:9px!important;box-shadow:inset 0 1px 0 #fff!important;
+  color:#613f1f!important;font:650 .76rem/1 "IBM Plex Sans Arabic",sans-serif;
+  background:#f7ead5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23613f1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left 8px center/13px!important;
   pointer-events:none;
 }
-html[dir=ltr] body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after {content:"View details"}
-@media(max-width:410px){
-  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row{padding-inline-end:78px!important}
-  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after{inset-inline-end:8px!important;font-size:.68rem}
+html[dir=ltr] body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after{content:"View details";background-position:right 8px center!important}
+html.aqm-sheet-open body main section#chart.ntx #result .nr-reworked .nd-list .nd-row.nr-row-picked{background:#f7ecda!important;border-color:var(--nw-edge)!important}
+@media(hover:hover){html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row:hover{border-color:#c5ad86!important}}
+@media(max-width:565px){
+  html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order]{gap:3px!important}
+  html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order] button{padding-inline:2px!important;font-size:.76rem!important}
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row{
+    min-height:80px;grid-template-columns:35px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:2px 8px!important;
+    padding-block:10px!important;padding-inline-start:10px!important;padding-inline-end:118px!important;
+  }
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row .nd-rg{width:35px;height:35px;grid-column:1;grid-row:1/4}
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row .nd-rh{grid-column:2!important;grid-row:3!important;text-align:start}
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after{inset-inline-end:8px!important;font-size:.71rem}
+}
+@media(max-width:360px){
+  html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order] button{font-size:.68rem!important}
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row{padding-inline-end:106px!important}
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after{padding-inline-end:22px!important;font-size:.65rem;background-position:left 5px center!important}
+}
+/* Reclaim the extra chart-wrapper padding on small screens, not the outer gutter. */
+@media(max-width:565px){
+  html body main section#chart.ntx #result .nr-reworked>:is(.nd-tabs[data-nr-tab-order],.nd-main){
+    width:calc(100% + 30px)!important;margin-inline:-15px!important;
+  }
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row{padding-inline-end:124px!important}
+}
+@media(max-width:360px){
+  html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row{padding-inline-end:113px!important}
+}
+
+/* Matte gold edges and restrained elevation, without altering row geometry. */
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row {
+  background:linear-gradient(166deg,#fffdf7 17%,#f6e9d5 100%)!important;
+  border-color:#bea476!important;
+  box-shadow:inset 0 1px 0 #fffaf0,0 2px 3px #5b3c2016,0 5px 12px #5b3c2019!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row .nd-rg{
+  color:#6e4723!important;
+  background:linear-gradient(150deg,#fff7e4,#ead5a9)!important;
+  border-color:#bfa374!important;
+  box-shadow:inset 0 1px 0 #fff8e6,0 2px 4px #815b2821!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row::after{
+  border-color:#c5aa7a!important;
+  box-shadow:inset 0 1px 0 #fff7e9,0 2px 3px #815b2814!important;
+}
+html body main section#chart.ntx #result .nr-reworked .nd-tabs[data-nr-tab-order] button[aria-selected=true]{
+  border-color:#b49a6e!important;
+  box-shadow:inset 0 1px 0 #fffdf9,0 3px 9px #64431731!important;
+}
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over{
+  border-color:#c4ab7f!important;
+  box-shadow:inset 0 1px 0 #fffcf4,0 5px 14px #61401d20!important;
+}
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over .nd-tile{
+  border-color:#cbb18a!important;
+  box-shadow:inset 0 1px 0 #fffaf0,0 3px 7px #61401d17!important;
+}
+html body main section#chart.ntx #result .nr-reworked [data-nd-panel=overview] .nd-over .nd-ti{
+  color:#775126!important;
+}
+html.aqm-sheet-open body main section#chart.ntx #result .nr-reworked .nd-list .nd-row.nr-row-picked{
+  background:#f5e7cc!important;border-color:#9f8251!important;
+}
+@media(hover:hover){html body main section#chart.ntx #result .nr-reworked .nd-list .nd-row:hover{border-color:#a78a59!important}}
+
+/* Use the same ivory and matte gold on the birth-data card, without changing its controls. */
+html body main section#chart.ntx .nr-result-card{
+  --nr-ink:#3b2c21;--nr-muted:#66513d;--nr-line:#ddc8a5;
+  background:linear-gradient(155deg,#fffdf8 15%,#f3e5cb 100%)!important;
+  border-color:#bea476!important;
+  box-shadow:inset 0 1px 0 #fffaf1,0 2px 4px #5b3c2010,0 6px 16px #5b3c201b!important;
+}
+html body main section#chart.ntx .nr-result-card .nr-kicker{color:#775126!important}
+html body main section#chart#chart.ntx .nr-result-card .nr-actions button.nr-primary{
+  color:#432e1c!important;border-color:#b99d6d!important;
+  background:linear-gradient(170deg,#fff8ea,#ead6ae)!important;
+  box-shadow:inset 0 1px 0 #fff7e7,0 2px 5px #7b512820!important;
+}
+html body main section#chart#chart.ntx .nr-result-card .nr-actions button:not(.nr-primary){
+  color:#594333!important;
+}
+html body main section#chart#chart.ntx .nr-result-card .nr-export-actions button span{
+  text-decoration-color:#9f8156;
+}
+@media(hover:hover){
+  html body main section#chart#chart.ntx .nr-result-card .nr-actions button.nr-primary:hover{
+    background:linear-gradient(170deg,#fff6e4,#e4cd9f)!important;
+  }
+}
+@media(max-width:565px){
+  html body main section#chart.ntx .nr-result-card{
+    width:calc(100% + 30px)!important;margin-inline:-15px!important;
+  }
+}
+
+/* Action hierarchy: stronger edit, then clear independent export controls. */
+html body main section#chart#chart.ntx .nr-result-card .nr-actions button.nr-primary {
+  background:linear-gradient(170deg,#f6e5c1,#dfc18a)!important;
+  border-color:#a98852!important;
+  color:#3d2817!important;
+  font-weight:750!important;
+}
+html body main section#chart#chart.ntx .nr-result-card .nr-actions button:not(.nr-primary) {
+  background:#fffaf0!important;
+  border-color:#c7af8a!important;
+  color:#493320!important;
+  font-weight:650!important;
+}
+html body main section#chart#chart.ntx .nr-result-card .nr-actions button svg {color:#6e4825!important}
+html body main section#chart#chart.ntx .nr-result-card .nr-export-actions button span {text-decoration:none}
+html body main section#chart#chart.ntx .nr-result-card .nr-actions button:focus-visible{outline:2px solid #80542a!important;outline-offset:2px}
+@media(hover:hover){
+  html body main section#chart#chart.ntx .nr-result-card .nr-actions button:not(.nr-primary):hover{background:#f5e7cf!important;border-color:#ac8d5e!important}
 }

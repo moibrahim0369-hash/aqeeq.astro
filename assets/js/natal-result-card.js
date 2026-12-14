@@ -173,7 +173,7 @@
     const edit=button('تعديل البيانات','edit','btn-edit-chart nr-primary'), fresh=button('حساب خريطة جديدة','add','btn-edit-chart');
     fresh.addEventListener('click',clearPerson);
     actions.append(edit,fresh);
-    const img=button('تنزيل صورة الخريطة','image'), pdf=button('بيانات الخريطة PDF','file');
+    const img=button('تنزيل صورة الخريطة','image'), pdf=button('حفظ البيانات PDF','file');
     img.addEventListener('click',()=>{
       const source=box.querySelector('[data-nd-extract]');
       if(!source || source.disabled)return;
