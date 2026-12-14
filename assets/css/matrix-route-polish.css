@@ -1,4 +1,28 @@
 /* Matrix only. Keep the existing calculator fields, order, and result templates. */
+/* Keep one scroll owner (the document) on the individual Matrix route.
+   The shared sheet rules otherwise leave a non-scrolling body with overscroll:none,
+   which can consume a gesture before it reaches the root viewport. Do not unlock modal backgrounds. */
+html:has(body main > #matrix.sec[data-matrix-flow]:target):not(.aqm-xr-open,.aqm-sheet-open,.aqm-node-open):not(:has(dialog[open],#featured-reader.fc-open,.mn-dragging)),
+html[data-aq-route="matrix"]:has(body main > #matrix.sec[data-matrix-flow].aq-route-on):not(.aqm-xr-open,.aqm-sheet-open,.aqm-node-open):not(:has(dialog[open],#featured-reader.fc-open,.mn-dragging)) {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+  scroll-behavior: auto !important;
+}
+html:has(body main > #matrix.sec[data-matrix-flow]:target):not(.aqm-xr-open,.aqm-sheet-open,.aqm-node-open):not(:has(dialog[open],#featured-reader.fc-open,.mn-dragging)) > body,
+html[data-aq-route="matrix"]:has(body main > #matrix.sec[data-matrix-flow].aq-route-on):not(.aqm-xr-open,.aqm-sheet-open,.aqm-node-open):not(:has(dialog[open],#featured-reader.fc-open,.mn-dragging)) > body {
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+html body main > #matrix.sec[data-matrix-flow] {
+  overscroll-behavior: auto !important;
+}
+@supports (overflow: clip) {
+  /* Preserve rounded clipping without turning these surfaces into scroll containers. */
+  html body #matrix.sec[data-matrix-flow] :is(#mform, #aqm-map.aqm-canvas-wrap) {
+    overflow: clip !important;
+  }
+}
 html body main > section.sec[data-matrix-flow]:target {
   touch-action: pan-y pinch-zoom;
   scroll-behavior: auto !important;
@@ -115,6 +139,11 @@ html body section[data-matrix-flow] .mxm-modes[data-matrix-mode-links] a {
   @media (max-width:620px) {
     section[data-matrix-flow] #mxc-form:not([hidden]) {
       grid-template-columns:minmax(0,1fr)!important;
+    }
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    section#matrix[data-matrix-flow] :is(#mform,#mresult):not([hidden]) {
+      animation:none!important;
     }
   }
   @media (prefers-reduced-motion:reduce) {
