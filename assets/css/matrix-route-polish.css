@@ -156,3 +156,42 @@ html body section[data-matrix-flow] .mxm-modes[data-matrix-mode-links] a {
   from { opacity:.78; transform:translateY(5px); }
   to { opacity:1; transform:none; }
 }
+
+
+/* Educational cards belong only to the input step. Match the result's native
+   hidden state directly, including a chart restored from history. */
+html body #matrix[data-matrix-flow]:has(#mresult:not([hidden])) .mx-route-guide,
+html body #matrix-compat[data-matrix-flow]:has(#mxc-result:not([hidden])) .mx-route-guide,
+html body #matrix-child[data-matrix-flow]:has(#mxk-result:not([hidden])) .mx-route-guide,
+html body #chart:has(#result:not([hidden])) .nr-guide {
+  display:none !important;
+}
+html body #chart.ntx .nr-guide {
+  border:1px solid #e6d5bd; border-radius:20px; background:#fffdf8;
+  width:min(920px, calc(100% - 32px)); padding:clamp(18px,4vw,36px);
+}
+:is(.mx-route-guide,.nr-guide) .mx-guide-preview {
+  box-sizing:border-box; margin-block:18px 0; border:1px solid #ddc6a4;
+  border-radius:12px; background:#faf3e6; color:#522733;
+}
+:is(.mx-route-guide,.nr-guide) .mx-guide-preview summary {
+  margin:0; cursor:pointer; padding:10px 13px; font-weight:700;
+  min-height:44px; box-sizing:border-box; list-style:none; display:flex;
+  align-items:center; justify-content:space-between; gap:12px;
+}
+.mx-guide-preview summary::-webkit-details-marker {display:none}
+.mx-guide-preview summary::after {
+  content:""; width:.55em; height:.55em; flex:none;
+  border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg);
+  margin-inline:4px;
+}
+.mx-guide-preview[open] summary::after {transform:rotate(225deg)}
+.mx-guide-preview summary:focus-visible {outline:2px solid #8a5838;outline-offset:3px;border-radius:10px}
+:is(.mx-route-guide,.nr-guide) .mx-guide-preview figure {
+  margin:0 auto; padding:0 12px 12px; max-width:540px; box-sizing:border-box;
+}
+.mx-guide-preview img {
+  display:block; width:100%; height:auto; border:1px solid #e6d5bd;
+  background:#fffdf9; border-radius:10px; box-sizing:border-box;
+}
+.mx-guide-preview figcaption {margin-block-start:5px; font-size:.84rem; color:#674c3c}
