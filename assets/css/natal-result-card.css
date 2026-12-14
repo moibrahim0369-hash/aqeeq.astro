@@ -262,3 +262,6 @@ html body main section#chart#chart.ntx .nr-result-card .nr-actions button:focus-
 @media(hover:hover){
   html body main section#chart#chart.ntx .nr-result-card .nr-actions button:not(.nr-primary):hover{background:#f5e7cf!important;border-color:#ac8d5e!important}
 }
+html body main section#chart#chart#chart.ntx .nr-result-card .nr-actions button {
+  min-height:44px!important;min-block-size:44px!important;height:auto!important;
+}
