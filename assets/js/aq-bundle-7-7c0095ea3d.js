@@ -5602,11 +5602,13 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
         return '<h5 class="vc-sub">' + g[0] + '</h5><div class="vc-grp' + (g[1].length === 3 ? ' vc-grp3' : '') + '" role="group" aria-label="' + g[0] + '">' + g[1].map(function (k) { var x = VARGAS.filter(function (y) { return String(y[0]) === k; })[0]; return x ? chipOf(x) : ''; }).join('') + '</div>';
       }).join('');
       var note = (cur === 'moon' || cur === 'sun') ? 'البيت الأول هنا هو برج ' + (cur === 'moon' ? 'القمر' : 'الشمس') + ' (' + SG[map.lagna] + ').' : map.basis === 'asc' ? 'الطالع في ' + SG[map.lagna] + '.' : 'وقت الميلاد غير معروف، فالمخطط يبدأ من برج القمر (' + SG[map.lagna] + ') بدل الطالع.';
-      host.innerHTML = (only === undefined ? '<h4>المخططات الفيدية · التقسيمات</h4>' + chipsAll : '') +
-        '<div class="vc-caption"><span>' + esc(cur === 'moon' || cur === 'sun' ? ORIG[cur] : v[1]) + '</span>' + (cur === 'moon' || cur === 'sun' ? '' : '<small>' + esc(ORIG[cur] || '') + '</small>') + '</div><p class="vc-intro">' + esc(v[3]) + '</p>' +
-        '<div class="vc-styles" role="group" aria-label="شكل الرسم"><button type="button" class="vc-st' + (style === 'n' ? ' on' : '') + '" data-s="n">شمالي</button><button type="button" class="vc-st' + (style === 's' ? ' on' : '') + '" data-s="s">جنوبي</button></div>' +
+      var isD1 = only === 1;
+      var d1Head = isD1 ? '<header class="vc-d1-head"><span>D1 · راشي</span><h4>الخريطة الميلادية الفيدية</h4><p>الخريطة الأم في الجيوتيش: منها يبدأ فهم الطالع والكواكب والبيوت. غيّر شكل العرض كما تحب؛ البيانات نفسها لا تتبدّل.</p></header>' : '';
+      host.innerHTML = (only === undefined ? '<h4>المخططات الفيدية · التقسيمات</h4>' + chipsAll : '') + d1Head +
+        (isD1 ? '' : '<div class="vc-caption"><span>' + esc(cur === 'moon' || cur === 'sun' ? ORIG[cur] : v[1]) + '</span>' + (cur === 'moon' || cur === 'sun' ? '' : '<small>' + esc(ORIG[cur] || '') + '</small>') + '</div><p class="vc-intro">' + esc(v[3]) + '</p>') +
+        '<div class="vc-styles" role="group" aria-label="شكل الرسم"><button type="button" class="vc-st' + (style === 'n' ? ' on' : '') + '" data-s="n">شمالي · مُعين</button><button type="button" class="vc-st' + (style === 's' ? ' on' : '') + '" data-s="s">جنوبي · مربّع</button></div>' +
         '<div class="vc-chartwrap">' + (style === 's' ? svgSouth(map, title) : svg(map, title)) + '</div>' +
-        '<p class="vc-key"><i class="vc-t-n">نور</i><i class="vc-t-s">ظل</i><i class="vc-t-g">الشمس</i><i class="vc-t-l">الطالع</i></p>' + '<details class="vc-guide"><summary>دليل قراءة الخريطة</summary>' + '<p class="vc-note">' + esc(note) + (style === 's' ? ' في الرسم الجنوبي كل برج له مكان ثابت (الحمل ثاني خانة في الصف الأعلى) ويمضي الترتيب مع عقارب الساعة، والخط المائل يعلّم خانة الطالع. ℞ يعني راجع.' : ' الأرقام داخل الخانات أرقام البروج (1 الحمل ... 12 الحوت)، والبيت 1 في الأعلى ويمضي الترتيب عكس عقارب الساعة. تدرجات الخانات تميّز عناصر الأبراج وليست حكمًا على قوة الكواكب. ℞ يعني راجع.') + '</p>' + '</details><ul class="vc-rows">' + houseRows(map) + '</ul>' + extras(map) +
+        '<p class="vc-key"><i class="vc-t-n">نور</i><i class="vc-t-s">ظل</i><i class="vc-t-g">الشمس</i><i class="vc-t-l">الطالع</i></p>' + '<details class="vc-guide"><summary>كيف تقرأ هذا الشكل؟</summary>' + '<p class="vc-note">' + esc(note) + (style === 's' ? ' في الرسم الجنوبي كل برج له مكان ثابت (الحمل ثاني خانة في الصف الأعلى) ويمضي الترتيب مع عقارب الساعة، والخط المائل يعلّم خانة الطالع. ℞ يعني راجع.' : ' الأرقام داخل الخانات أرقام البروج (1 الحمل ... 12 الحوت)، والبيت 1 في الأعلى ويمضي الترتيب عكس عقارب الساعة. تدرجات الخانات تميّز عناصر الأبراج وليست حكمًا على قوة الكواكب. ℞ يعني راجع.') + '</p>' + '</details><details class="vc-ext vc-positions"><summary>مواضع الكواكب والبيوت</summary><ul class="vc-rows">' + houseRows(map) + '</ul></details>' + extras(map) +
         (sig ? '<p class="vc-sig">' + esc(sig.name) + ' الدال هنا في ' + SG[sig.sign] + ' (البيت ' + (sig.house + 1) + ').</p>' : '');
       if (window.AqVedicNarratives) { var reading = document.createElement('section'); reading.className = 'vn-reading'; host.appendChild(reading); window.AqVedicNarratives.mount(reading, map, ch, natal); }
       host.querySelectorAll('.vc-st').forEach(function (b) { b.addEventListener('click', function () { style = b.dataset.s; try { localStorage.setItem('aq-vedic-style', style); } catch (e) {} draw(); }); });
@@ -6092,6 +6094,13 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   'use strict';
   var sec = document.getElementById('astro-maps'), content = document.getElementById('eam-content');
   if (!sec || !content) return;
+  /* إبراز الـD1 كمساحة قراءة أولى مستقلة على الشاشات الصغيرة والكبيرة. */
+  (function addD1Style() {
+    if (document.getElementById('aq-vedic-d1-layout')) return;
+    var st = document.createElement('style'); st.id = 'aq-vedic-d1-layout';
+    st.textContent = '.vh-d1-stage{width:min(100%,920px);margin:0 auto 24px}.vh-d1-stage .vc-card{padding:clamp(18px,4vw,36px);border:1px solid rgba(181,146,80,.34);border-radius:26px;background:linear-gradient(145deg,#fffdf8,#f8f2e7);box-shadow:0 18px 42px rgba(62,27,42,.10)}.vc-d1-head{text-align:center;max-width:670px;margin:0 auto 18px}.vc-d1-head span{display:inline-flex;padding:5px 12px;border:1px solid #d5bd85;border-radius:999px;background:#fbf0d2;color:#6b263c;font-weight:800;font-size:.86rem;letter-spacing:.03em}.vc-d1-head h4{margin:10px 0 6px;color:#4f172b;font-size:clamp(1.45rem,4vw,2.1rem)}.vc-d1-head p{margin:0;color:#685d57;line-height:1.9}.vh-d1-stage .vc-styles{max-width:390px;margin:18px auto}.vh-d1-stage .vc-chartwrap{margin:0 auto;max-width:620px}.vh-d1-stage .vc-key{justify-content:center}.vh-d1-stage .vc-guide,.vh-d1-stage .vc-ext{margin-top:12px;border:1px solid rgba(177,145,89,.28);border-radius:16px;background:rgba(255,255,255,.62)}.vh-d1-stage .vc-guide summary,.vh-d1-stage .vc-ext summary{padding:14px 16px;font-weight:800;color:#5a2033;cursor:pointer}.vh-d1-stage .vc-guide .vc-note{padding:0 16px 16px;line-height:1.9}.vh-d1-stage .vc-positions .vc-rows{margin:0;padding:0 12px 14px}.vh-d1-stage .vn-reading{margin-top:20px}@media(max-width:600px){.vh-d1-stage{margin-inline:-2px}.vh-d1-stage .vc-card{padding:16px 12px;border-radius:20px}.vc-d1-head p{font-size:.92rem}.vh-d1-stage .vc-styles{max-width:none}.vh-d1-stage .vc-st{font-size:.82rem;padding-inline:9px}}';
+    document.head.appendChild(st);
+  })();
   var IC = {
     varshaphala: '<circle cx="12" cy="12" r="8"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M9 12l2 2 4-5"/>',
     shadbala: '<path d="M4 20V9M12 20V4M20 20v-7M2 20h20"/>',
@@ -6562,6 +6571,10 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function build() {
     var result = content.querySelector('#eam-result');
     if (!result || result.hidden || !result.querySelector('#vx-vargas') || result.querySelector('.vh-hub')) return;
+    /* الـD1 الأصلي يُعاد تركيبه أسفل كرأس مستقل؛ لا نترك نسخة أولى مخفية/مكررة
+       حتى لا تظهر خريطتان أو تُدفن الخريطة بين أكورديونات النتيجة. */
+    var initialD1 = result.querySelector(':scope > .vx-top');
+    if (initialD1) initialD1.remove();
     /* الأكورديونات داخل .vx-wrap: نرفعها لمستوى النتيجة كي تُصنَّف مع أقسامها */
     Array.prototype.slice.call(result.querySelectorAll(':scope > .vx-wrap:not(.vx-top)')).forEach(function (w) {
       Array.prototype.slice.call(w.children).forEach(function (c) { result.insertBefore(c, w); });
@@ -6609,6 +6622,13 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       var L = window.AqVedic && window.AqVedic.last, VC = window.AqVedicChart; if (!L || !VC) return;
       var key = isNaN(+k) ? k : +k, c = CH[k], g = 'c:' + k;
       if (isAdmin()) window.AqVedicExpert = { on: true };
+      /* D1 هي نقطة الدخول: بطاقة مفتوحة مستقلة، لا أكورديون داخل أكورديون. */
+      if (k === '1') {
+        var stage = document.createElement('section'); stage.className = 'vh-d1-stage'; stage.dataset.vhG = g;
+        var primary = document.createElement('section'); primary.className = 'eam-card vx vc-card'; stage.appendChild(primary);
+        result.insertBefore(stage, null); VC.mount(primary, L.ch, L.natal, key);
+        return;
+      }
       var d = accEl(CH[k][0], 'birth', '', true, g); d.classList.add('vh-inline', 'vc-detail-flat');
       var host = document.createElement('section'); host.className = 'eam-card vx vc-card'; d.querySelector('.eam-acc-body').appendChild(host);
       var fb = k === '1' ? result.querySelector('details.eam-acc[data-vh-g="c:1"]') : null;
