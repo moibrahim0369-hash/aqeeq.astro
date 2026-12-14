@@ -206,3 +206,49 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeVedicStamps, { once: true });
   else placeVedicStamps();
 })();
+
+
+/* دليل موحّد لكل خرائط الـVarga المتاحة فعليًا في الموقع. */
+(function () {
+  'use strict';
+  var maps = {
+    '/vedic-d1-rashi/': ['راشي', 'D1', 'خريطة الميلاد الأساسية', 'الطالع ومواقع الكواكب في البيوت؛ البداية لأي قراءة فيدية.'],
+    '/vedic-chart/': ['راشي', 'D1', 'خريطة الميلاد الأساسية', 'الطالع ومواقع الكواكب في البيوت؛ البداية لأي قراءة فيدية.'],
+    '/vedic-d2-hora/': ['هورا', 'D2', 'المال والموارد', 'أسلوب الكسب والحفظ والدعم المادي؛ لمن يريد فهم علاقته بالموارد.'],
+    '/vedic-d3-drekkana/': ['دريكانا', 'D3', 'الإخوة والشجاعة', 'الإخوة والمبادرة والمهارات العملية وطريقة الحركة في الحياة.'],
+    '/vedic-d4-chaturthamsha/': ['تشاتورثامشا', 'D4', 'البيت والاستقرار', 'السكن والعقار والجذور وكل ما يمنحك إحساسًا بالأمان.'],
+    '/vedic-d5-panchamsha/': ['بانتشامشا', 'D5', 'النفوذ والتأثير', 'المكانة والتأثير بين الناس؛ تقسيم إضافي خارج الخرائط الست عشرة الأساسية.'],
+    '/vedic-d6-shashthamsha/': ['شاشتامشا', 'D6', 'الضغوط وكيف تتعامل معها', 'مصادر الإرهاق والاحتكاك وطريقة التعامل مع التحديات اليومية.'],
+    '/vedic-d7-saptamsha/': ['سابتامشا', 'D7', 'الأبناء والإبداع', 'الأبناء والامتداد وما تخلّفه من أثر، مع جانبك الإبداعي.'],
+    '/vedic-d8-ashtamsha/': ['أشتامشا', 'D8', 'التحولات', 'التحولات العميقة والمفاجآت وما يغيّر مسار الحياة دفعة واحدة.'],
+    '/vedic-d9-navamsa/': ['نافامشا', 'D9', 'الارتباط والنضج', 'الزواج والارتباط وقوة الكواكب مع النضج؛ تُقرأ دائمًا إلى جانب D1.'],
+    '/vedic-d10-dashamsha/': ['داشامشا', 'D10', 'المهنة والسمعة', 'مسارك المهني وما تُعرف به في العالم وطبيعة مسؤولياتك.'],
+    '/vedic-d11-ekadashamsha/': ['إيكاداشامشا', 'D11', 'المكاسب والدوائر', 'المكاسب والشبكات الاجتماعية؛ تقسيم إضافي له قواعد قراءة خاصة.'],
+    '/vedic-d12-dvadashamsha/': ['دواداشامشا', 'D12', 'الوالدان والسلالة', 'ما ورثته من الوالدين وخط العائلة والجذور الشخصية.'],
+    '/vedic-d16-shodashamsha/': ['شوداشامشا', 'D16', 'الراحة والرفاه', 'الرفاهية والمركبات والمتع المادية وما يجعل الحياة أسهل.'],
+    '/vedic-d20-vimshamsha/': ['فيمشامشا', 'D20', 'المسار الروحي', 'الممارسة الروحية والصفاء الداخلي وما يقوّي صلتك بالمعنى.'],
+    '/vedic-d24-siddhamsha/': ['سيدهامشا', 'D24', 'التعليم والمعرفة', 'الدراسة والمعرفة وطريقة تحصيل العلم والنجاح الأكاديمي.'],
+    '/vedic-d27-bhamsha/': ['بهامشا', 'D27', 'القوة والتحمّل', 'مواطن القوة والضعف والتحمل الداخلي؛ يحتاج وقت ميلاد دقيق.'],
+    '/vedic-d30-trimshamsha/': ['تريمشامشا', 'D30', 'الأزمات والأنماط الصعبة', 'الاختبارات الخفية والأنماط التي تستنزفك؛ تُقرأ بحذر مع الخريطة الأصلية.'],
+    '/vedic-d40-khavedamsha/': ['خافيدامشا', 'D40', 'أثر خط الأم', 'أنماط الدعم والتعقيد الموروثة من الخط الأمومي؛ قراءة متقدمة.'],
+    '/vedic-d45-akshavedamsha/': ['أكشافيدامشا', 'D45', 'أثر خط الأب', 'أنماط الدعم والتعقيد الموروثة من الخط الأبوي؛ قراءة متقدمة.'],
+    '/vedic-d60-shashtiamsha/': ['شاستيامشا', 'D60', 'الجذور والكارما', 'الأنماط العميقة والجذور الكارمية في تقاليد الجيوتيش؛ لا تُقرأ من دون وقت ميلاد موثوق.']
+  };
+  function enrichVargas() {
+    var hub = document.getElementById('individual'); if (!hub || hub.classList.contains('aq-varga-complete')) return;
+    hub.classList.add('aq-varga-complete');
+    [].forEach.call(hub.querySelectorAll('.mg-cards .mg-row'), function (card) {
+      var info = maps[card.getAttribute('href') || '']; if (!info) return;
+      var stamp = card.querySelector('.mg-map-stamp');
+      if (!stamp) {
+        stamp = document.createElement('div'); stamp.className = 'mg-map-stamp';
+        var art = card.querySelector('.mg-art'); if (art) card.insertBefore(stamp, art);
+      }
+      stamp.innerHTML = '<span>' + info[0] + '</span><bdi dir="ltr">' + info[1] + '</bdi>';
+      var title = card.querySelector('.mg-copy h3'); if (title) title.textContent = info[2];
+      var description = card.querySelector('.mg-copy p:not(.mg-detail)'); if (description) description.textContent = info[3];
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enrichVargas, { once: true });
+  else enrichVargas();
+})();
