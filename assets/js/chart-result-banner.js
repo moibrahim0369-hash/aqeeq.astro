@@ -263,7 +263,7 @@
     const groupFor=n=>n.closest('[data-vh-g]:not([data-vh-g=""])');
     const isActiveGraphic=n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')&&
       (!groupFor(n)||!activeMap||groupFor(n).dataset.vhG.split(' ').includes(activeMap));
-    const svg=qa(out,chartSelector).filter(n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')).sort((a,b)=>{if(!activeMap?.startsWith('c:'))return 0;return Number(!!b.closest('.vc-card,.vc-chart,.vc-map'))-Number(!!a.closest('.vc-card,.vc-chart,.vc-map'));}).find(n=>n.viewBox?.baseVal?.width&&n.viewBox?.baseVal?.width>50&&n.children.length>8&&isActiveGraphic(n));
+    const svg=qa(out,chartSelector).filter(n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')).sort((a,b)=>{if(!activeMap?.startsWith('c:'))return 0;return Number(!!b.closest('.vc-card,.vc-chart,.vc-map'))-Number(!!a.closest('.vc-card,.vc-chart,.vc-map'));}).find(n=>n.viewBox?.baseVal?.width&&n.viewBox?.baseVal?.width>50&&(n.children.length>8||(n.matches("svg.vc-svg")&&n.querySelectorAll(".vc-house").length===12))&&isActiveGraphic(n));
     const original=svg?await Promise.race([svgImage(svg),new Promise((_,fail)=>setTimeout(()=>fail(Error('تعذّر تجهيز رسم الخريطة الآن.')),4500))]):null;
     const fallback=c.out==='eam-result'
       ?qa(out,'details.eam-acc[data-vh-g] .eam-acc-body').find(n=>isActiveGraphic(n)&&qs(n,'table,ol,ul'))
