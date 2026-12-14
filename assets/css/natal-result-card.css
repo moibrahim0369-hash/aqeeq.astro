@@ -379,3 +379,8 @@ html body section#chart#chart#chart.ntx[data-nr-compact] .nr-result-card h2{
   #chart[data-nr-compact] .nr-heading .nr-kicker{margin:0}
   #chart[data-nr-compact] .nr-heading h2{min-inline-size:0}
 }
+
+/* First-paint axes retain their actual degrees; late reading templates stay off-screen. */
+#chart #result .nr-reworked [data-nd-panel=overview]:has(>[data-nr-axes]) > .il-wrap:has(>.nd-rows>.il-row>.nd-hnum){
+  display:none!important;
+}
