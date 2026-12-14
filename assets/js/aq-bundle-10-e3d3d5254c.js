@@ -153,7 +153,12 @@ function boot() { if (booted) return; booted = 1; init(); }
 function want() { return (location.hash || '').replace('#', '').split(/[/?]/)[0] === ID; }
 if (want()) boot(); else {
   window.addEventListener('hashchange', function () { if (want()) boot(); });
-  window.addEventListener('load', function () { setTimeout(boot, 4000); });
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      // The guide links to the tools; its readers do not need either engine in the background.
+      if (location.hash !== '#individual') boot();
+    }, 4000);
+  });
 }
 })();
 ;
@@ -326,7 +331,12 @@ function boot() { if (booted) return; booted = 1; init(); }
 function want() { return (location.hash || '').replace('#', '').split(/[/?]/)[0] === ID; }
 if (want()) boot(); else {
   window.addEventListener('hashchange', function () { if (want()) boot(); });
-  window.addEventListener('load', function () { setTimeout(boot, 4000); });
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      // The guide links to the tools; its readers do not need either engine in the background.
+      if (location.hash !== '#individual') boot();
+    }, 4000);
+  });
 }
 })();
 ;
