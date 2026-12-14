@@ -57,3 +57,17 @@
   document.addEventListener('click', function () { setTimeout(run, 400); });
   run();
 })();
+/* Shared reference-matrix banner. Loaded once by every calculator shell. */
+(function () {
+  'use strict';
+  function load() {
+    if (document.getElementById('aqrb-css')) return;
+    if (!document.querySelector('#mform,#cform,#eam-form,#lpform,#sj-form')) return;
+    var css = document.createElement('link'), js = document.createElement('script');
+    css.id = 'aqrb-css'; css.rel = 'stylesheet'; css.href = '/assets/css/chart-result-banner.css?v=20261214-card2';
+    js.src = '/assets/js/chart-result-banner.js?v=20261214-card2'; js.defer = true;
+    document.head.append(css, js);
+  }
+  load();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load, {once:true});
+})();

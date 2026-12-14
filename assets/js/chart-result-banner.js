@@ -1,0 +1,301 @@
+/* One result-only banner; route adapters never implement calculator math. */
+(() => {
+  'use strict';
+  const qs=(n,s)=>n&&s?n.querySelector(s):null;
+  const qa=(n,s)=>n&&s?[...n.querySelectorAll(s)]:[];
+  const by=id=>document.getElementById(id);
+  const el=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t)n.textContent=t;return n};
+  const clean=s=>String(s||'').replace(/\s+/gu,' ').trim();
+  const shown=n=>n&&!n.hidden&&n.getClientRects().length;
+  const text=n=>clean(n?.textContent);
+  const event=(n,t)=>n.dispatchEvent(new Event(t,{bubbles:true}));
+  const val=(id,label=false)=>{
+    const n=by(id);if(!n)return '';
+    if(n.matches('select')&&label) return n.value?text(n.selectedOptions[0]):'';
+    return clean(n.value);
+  };
+  const names=(...ids)=>ids.map(id=>val(id)).filter(Boolean);
+  const date=id=>val(id);
+  const label=(title,code)=>({title,code});
+  const specs={
+    chart:{...label('خريطة الميلاد','natal-chart'),form:'cform',out:'result',names:['f-name'],dates:['f-date'],time:'f-time',city:'f-city-search',unknown:'f-unknown',
+      legacy:'.nr-result-card,.aq-pcard,.nd-chips,.nd-title',edit:'.nr-result-card [data-nr-action="edit"]',fresh:'.nr-result-card [data-nr-action="add"]',graphic:'.nd-wslot svg,svg.nd-wheel,svg.cw,.chart-wheel svg',intro:'.ntx-head,.center'},
+    matrix:{...label('مصفوفة القدر','destiny-matrix'),form:'mform',out:'mresult',names:['m-name'],dates:['m-date'],legacy:'.aqm-header,.aq-reading-action-bar',intro:'.center,.mxp-hero',nativeExport:'#aqm-btn-story',graphic:'svg.aqm-svg',facts:'.aqm-meta-pill'},
+    'matrix-child':{...label('مصفوفة الطفل','destiny-matrix-child'),form:'mxk-form',out:'mxk-result',names:['mxk-n'],dates:['mxk-d'],legacy:'.mxc-head',intro:'#mxk-explain,.lpx-head',graphic:'svg.aqm-svg'},
+    'matrix-compat':{...label('مصفوفة الشراكة','destiny-matrix-compatibility'),form:'mxc-form',out:'mxc-result',names:['mxc-n1','mxc-n2'],dates:['mxc-d1','mxc-d2'],legacy:'.mxc-head',intro:'#mxc-explain,.lpx-head',graphic:'svg.aqm-svg'},
+    lifepath:{...label('مسار الحياة','life-path'),form:'lpform',out:'lpresult',names:['lp-name'],dates:['lp-date'],legacy:'.lpr-head,.chart-summary-card,.lpa-navbar,.aq-reading-action-bar',intro:'#lp-start,.center,.lpx-head',metrics:'.lph-n,.chart-summary-badge,.lpd-kpi'},
+    synastry:{...label('توافق مسارات الحياة','life-path-compatibility'),form:'synastry-form',out:'syn-result',names:['syn-name-a','syn-name-b'],dates:['syn-date-a','syn-date-b'],legacy:'.cph,.mxc-head,.syn-result-header,.syn-headline',edit:'[data-cph=edit]',fresh:'[data-cph=new]',metrics:'.cph-sc,.cph-p'},
+    compat:{...label('التوافق الفلكي الغربي','western-compatibility'),form:'cp-form',out:'cp-out',names:['cp1-name','cp2-name'],dates:['cp1-date','cp2-date'],legacy:'.cp-result-head,.cp-out-head,.cp-result-top,.chart-summary-card,.aq-pcard,.result-top-bar',edit:'.btn-edit-cp',intro:'.center',graphic:'#cp-bi-wheel svg,.aq-wheel-host svg,svg.nd-wheel,svg.cw',metrics:'.cp-indicators article'},
+    'vedic-match':{...label('توافق الزواج الفيدي','vedic-marriage-match'),form:'vm-form',out:'vm-out',names:['vm1-name','vm2-name','vm-a-name','vm-b-name'],dates:['vm1-date','vm2-date','vm-a-date','vm-b-date'],legacy:'.aqm-header,.vc-head,.aq-reading-action-bar',edit:'#vm-again',metrics:'.aqm-sum-card .aqm-sum-num,.aqm-sum-name'},
+    'astro-maps':{...label('الخريطة الفلكية','astrology-chart'),form:'eam-form',out:'eam-result',names:['eam-b-name'],dates:['eam-b-date'],time:'eam-b-time',city:'eam-b-city',unknown:'eam-b-unknown',legacy:'.aq-pcard,.eam-backbar',edit:'.eam-back',graphic:'.nd-wslot svg,.eam-wheel svg,.aq-wheel svg,.vh-diag svg,.vc-card svg,.vc-map svg,.eam-varga svg,svg.nd-wheel,svg.cw,svg[viewBox]',board:'.vc-chart,.vh-chart,.eam-event-list,.eam-table-wrap,.eam-aspects,.ashtaka-grid,.shadbala-chart,.ds-results,.vx-cards,.vh-sade-facts,.vh-steps',metrics:'.eam-summary .eam-pill,.eam-result-head .eam-pill,.eam-result-head h3,.vx-top h4,.vh-sade-now'},
+    saju:{...label('خريطة الساجو','saju'),form:'sj-form',out:'sj-result',names:['sj-name'],dates:['sj-date'],time:'sj-time',unknown:'sj-notime',legacy:'.sj-header,.sj-name,.sj-tools',edit:'[data-sj-edit]',board:'.sj-board'},
+    kigaku:{...label('خريطة تسع النجوم','nine-star-ki'),form:'kg-form',out:'kg-result',names:['kg-name'],dates:['kg-date'],time:'kg-time',unknown:'kg-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.kg-grid'},
+    ziwei:{...label('خريطة زي وي دو شو','zi-wei-dou-shu'),form:'zw-form',out:'zw-result',names:['zw-name'],dates:['zw-date'],time:'zw-time',unknown:'zw-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.zw-grid'},
+    'gene-keys':{...label('خريطة مفاتيح الجينات','gene-keys'),form:'gk-form',out:'gk-out',names:['gk-f-name'],dates:['gk-f-date'],time:'gk-f-time',unknown:'gk-f-unknown',city:'gk-f-city-search',legacy:'.aqm-header',edit:'[data-mx-edit]',board:'.aqm-sum-list',metrics:'.aqm-sum-card'},
+    'tree-of-life':{...label('خريطة شجرة الحياة','tree-of-life'),form:'tol-form',out:'tol-out',names:['tol-f-name'],dates:['tol-f-date'],time:'tol-f-time',unknown:'tol-f-unknown',city:'tol-f-city-search',legacy:'.aqm-header',edit:'[data-mx-edit]',graphic:'svg[viewBox="0 0 300 380"]'}
+  };
+  const savedFields=new WeakMap();
+  const views=new WeakMap();
+  const vedicChoice=new WeakMap(), vedicMounted=new WeakSet();
+  const nativeVedic=()=>new URLSearchParams(location.search).get('vedic') || window.AqNativeRoute?.params?.vedic || '';
+  const publicVedic=v=>/^(c:[a-z0-9]+|dasha|sade|yogas|nak|lunar|shadbala|ashtakavarga|pratyantar|varshaphala)$/.test(v||'');
+  const eamNames={sidereal:'vedic-chart',solar:'solar-return',lunar:'lunar-return',returns:'planetary-returns',progressions:'secondary-progressions',solararc:'solar-arc',draconic:'draconic-chart',profections:'annual-profections',nodes:'lunar-nodes',transit:'transit',eclipses:'eclipses',year:'annual-chart'};
+  const vedicNames={'c:1':'vedic-d1-rashi','c:9':'vedic-d9-navamsa','c:moon':'vedic-moon-chart','c:sun':'vedic-sun-chart',sade:'vedic-sade-sati',nak:'vedic-nakshatra'};
+
+  const inputDisplay=new WeakMap();
+  const formToSpec=new Map(Object.values(specs).map(c=>[c.form,c]));
+  let queued=false;
+  function lookup(){
+    const hash=location.hash.slice(1).split(/[/?]/)[0]||'';
+    const active={gk:'gene-keys',tol:'tree-of-life','lifepath-compat':'synastry'}[hash]||hash;
+    if(specs[active])return specs[active];
+    return Object.values(specs).find(c=>{const out=by(c.out);return shown(out)&&out.querySelector('h2,h3,svg,.sj-board')});
+  }
+  function snap(form,spec){
+    const inputs=qa(form,'input:not([type=hidden]):not([type=submit]), select').filter(n=>n.id&&!n.closest('.aqrb'));
+    const maybe=inputs.filter(n=>spec.names.includes(n.id)||spec.dates.includes(n.id)||n.matches('input[type=date],input[type=time],input[type=search]')||/name|city|gender|lat|lon|\boff\b|unknown|notime|\btime\b/i.test(n.id)||!!n.closest('.aq-ds,.aq-dsx,.aq-ts'));
+    return maybe.map(n=>[n.id,n.type==='checkbox'?n.checked:n.value]);
+  }
+  document.addEventListener('submit',e=>{
+    const f=e.target,c=formToSpec.get(f.id);if(!c)return;
+    savedFields.set(f,snap(f,c));
+    if(getComputedStyle(f).display!=='none')inputDisplay.set(f,getComputedStyle(f).display);
+    if(f.hasAttribute('data-aqrb-reopened')){f.style.removeProperty('display');f.removeAttribute('data-aqrb-reopened');}
+  },true);
+  function put(n,v){if(!n)return;if(n.type==='checkbox')n.checked=Boolean(v);else n.value=v;event(n,'input');event(n,'change')}
+  function resetPersonal(f,c) {
+    for(const [id] of snap(f,c)){
+      const n=by(id);
+      if(!n)continue;
+      if(n.type==='checkbox')put(n,false);
+      else if(n.tagName==='SELECT'){
+        const blank=[...n.options].findIndex(x=>!x.value);
+        n.selectedIndex=blank>=0?blank:0;event(n,'input');event(n,'change');
+      }else put(n,'');
+    }
+    for(const id of [...c.names,...c.dates,c.time,c.city]) if(id&&by(id)?.matches('input:not([type=checkbox])'))put(by(id),'');
+    if(c.form==='cform')for(const id of ['f-lat','f-lon','f-off'])put(by(id),'');
+    savedFields.delete(f);
+  }
+  function reveal(c,f,out,sec,fresh) {
+    const native=qs(sec,fresh&&c.fresh?c.fresh:c.edit);
+    if(c.out==='eam-result'){
+      if(publicVedic(out.dataset.vh))vedicChoice.set(f,out.dataset.vh);
+      vedicMounted.delete(out);
+      sec.classList.remove('eam-view-result','eam-keep-ctl','vh-on');
+      qs(sec,'.eam-backbar')?.remove();
+      out.__first=null;out.__seen=0;out.classList.remove('vh-ready');delete out.dataset.vh;
+    }else if(native&&!native.closest('[data-aqrb]')) native.click();
+    out.hidden=true;out.style.removeProperty('display');out.replaceChildren();
+    views.get(out)?.card.remove();
+    f.hidden=false;f.style.removeProperty('display');
+    for(const a of qa(sec,c.intro)){a.hidden=false;a.style.removeProperty('display')}
+    if(getComputedStyle(f).display==='none'){f.setAttribute('data-aqrb-reopened','');f.style.setProperty('display',inputDisplay.get(f)||'block','important')}
+    if(fresh) resetPersonal(f,c);
+    else for(const [id,value] of savedFields.get(f)||[]){const node=by(id);if(node&&(node.type==='checkbox'?node.checked:node.value)!==value)put(node,value);}
+    const status=qs(f,'.ferr,[role="alert"]');
+    if(status)status.hidden=true;
+    const focus=qs(f,'h2,h3,legend')||f;focus.tabIndex=-1;focus.focus({preventScroll:true});
+    f.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function data(c,out,sec,f){
+    const persons=names(...c.names);
+    let list=c.dates.map(date).filter(Boolean);
+    if(!list.length)list=qa(f,'input[type=date]').map(n=>n.value).filter(Boolean).slice(0,2);
+    if(!persons.length){
+      for(const field of qa(f,'input[type=text][id*="name"]')) if(field.value.trim()&&!persons.includes(field.value.trim()))persons.push(field.value.trim());
+    }
+    const items=list.map((d,i)=>[list.length>1?'الميلاد '+(i+1):'الميلاد',d.split('-').reverse().join('-')]);
+    if(c.unknown&&by(c.unknown)?.checked)items.push(['وقت الميلاد','غير محدد']);
+    else if(c.time&&val(c.time))items.push(['وقت الميلاد',val(c.time)]);
+    const city=c.city&&val(c.city,true);if(city)items.push(['مكان الميلاد',city.split('|')[0]]);
+    for(const n of qa(out,c.facts).slice(0,4)){
+      const L=text(n),ix=L.indexOf(':');if(ix>0&&!/ميلاد/.test(L.slice(0,ix)))items.push([L.slice(0,ix),L.slice(ix+1).trim()]);
+    }
+    let type=c.title,code=c.code;
+    if(c.out==='eam-result'){
+      const h=text(qs(out,'.vh-cur'))||text(qs(sec,'.eam-hero h2,.eam-hero h1,.y27-intro h2'));
+      if(h)type=h;
+      const hint=String(sec.dataset.eamPage||'');
+      const path=location.pathname.split('/').filter(Boolean).pop()||'';
+      const chart=out.dataset.vh;
+      const native=nativeVedic();
+      if(hint==='sidereal'&&publicVedic(chart)&&chart!=='c:1') {
+        code=path.startsWith('vedic-')&&native===chart?path:(vedicNames[chart]||'vedic-'+chart.replace('c:','d'));
+      }else if(hint==='sidereal'&&chart==='c:1'&&path==='vedic-d1-rashi')code=path;
+      else code=eamNames[hint]||(/^[a-z0-9-]+$/.test(path)?path:code);
+    }else if(c.out==='lpresult'&&/name-numerology/.test(location.pathname)){type='أرقام الاسم';code='name-numerology'}
+    else if(c.out==='cp-out'&&(/composite/.test(location.pathname)||/(تركيب|مركّبة|مركبة)/.test(text(qs(out,'h2,h3'))))){type='الخريطة المركّبة';code='composite-chart'}
+    return {name:persons.join(' + '),type,code,items:items.slice(0,4)};
+  }
+  const svgProps=['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-dasharray','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','opacity','text-anchor','dominant-baseline','letter-spacing'];
+  function svgImage(svg) {
+    const vb=svg.viewBox?.baseVal;
+    if(!vb?.width||!vb.height)throw Error('تعذّر قراءة مقاس الرسم.');
+    const copy=svg.cloneNode(true);
+    const original=[svg,...qa(svg,'*')], cloned=[copy,...qa(copy,'*')];
+    original.forEach((v,i)=>{
+      const copy=cloned[i];const tag=v.localName;
+      if(/^(script|foreignObject|image|a)$/i.test(tag)){copy.remove();return}
+      for(const attr of [...copy.attributes])if(/^on/i.test(attr.name))copy.removeAttribute(attr.name);
+      const cs=getComputedStyle(v);
+      for(const prop of svgProps){
+        const val=cs.getPropertyValue(prop);
+        // Keep authored local gradient and marker references instead of page URLs.
+        if(val&&!val.includes('url('))copy.style.setProperty(prop,val);
+      }
+    });
+    copy.removeAttribute('xmlns');
+    copy.setAttributeNS('http://www.w3.org/2000/xmlns/','xmlns','http://www.w3.org/2000/svg');
+    copy.setAttribute('width',String(vb.width*2));copy.setAttribute('height',String(vb.height*2));
+    copy.removeAttribute('hidden');
+    const blob=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});
+    return new Promise((ok,fail)=>{
+      const url=URL.createObjectURL(blob),im=new Image();
+      im.onload=()=>{URL.revokeObjectURL(url);ok(im)};
+      im.onerror=()=>{URL.revokeObjectURL(url);fail(Error('تعذّر تجهيز رسم الخريطة.'))};
+      im.src=url;
+    });
+  }
+  function wrap(ctx,str,max){
+    const words=clean(str).split(' '), lines=[];let line='';
+    for(const w of words){const test=line?line+' '+w:w;if(line&&ctx.measureText(test).width>max){lines.push(line);line=w;}else line=test}
+    if(line)lines.push(line);return lines;
+  }
+  function block(ctx,x,y,w,h,fill,stroke){
+    ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(24,h/4));ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()
+  }
+  function htmlChart(board){
+    if(!board)return null;
+    const cells=qa(board,'.zw-c,.zw-mid,.kg-cell,.sj-col,.mx-sm,.aqm-sm,.aqm-sum-card,.eam-event,.vx-card,tbody tr,ol>li');
+    if(!cells.length){for(const node of [...board.children])if(!node.matches('p,style,script')&&text(node))cells.push(node);}
+    if(!cells.length)return null;
+    const list=cells.slice(0,16).filter(n=>text(n)).map(n=>({txt:(/^(TR|ARTICLE|LI)$/.test(n.tagName)?[...n.children].map(text).filter(Boolean).join(' · ')||text(n):text(n)).slice(0,145),bg:getComputedStyle(n).backgroundColor}));
+    if(!list.length)return null;
+    return {list,columns:board.matches('.zw-grid')?4:board.matches('.kg-grid')?3:board.matches('.sj-board')?Math.min(list.length,4):2};
+  }
+  async function exportCard(c,out,model) {
+    const chartSelector=model.code==='composite-chart'?'#cp-composite-wheel svg':c.graphic;
+    const activeMap=out.dataset.vh==='hub'?'c:1':out.dataset.vh;
+    // Timing tools calculate the selected day on demand. Use the existing
+    // action when opening a card before the user has displayed that day.
+    if((activeMap==='dasha'||activeMap==='year')&&!qs(out,'.vh-tm-dash')){
+      const go=qa(out,'.vh-tm-go').find(n=>!n.disabled);
+      if(go)go.click();
+    }
+
+    const groupFor=n=>n.closest('[data-vh-g]:not([data-vh-g=""])');
+    const isActiveGraphic=n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')&&
+      (!groupFor(n)||!activeMap||groupFor(n).dataset.vhG.split(' ').includes(activeMap));
+    const svg=qa(out,chartSelector).filter(n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')).sort((a,b)=>{if(!activeMap?.startsWith('c:'))return 0;return Number(!!b.closest('.vc-card,.vc-chart,.vc-map'))-Number(!!a.closest('.vc-card,.vc-chart,.vc-map'));}).find(n=>n.viewBox?.baseVal?.width&&n.viewBox?.baseVal?.width>50&&n.children.length>8&&isActiveGraphic(n));
+    const original=svg?await Promise.race([svgImage(svg),new Promise((_,fail)=>setTimeout(()=>fail(Error('تعذّر تجهيز رسم الخريطة الآن.')),4500))]):null;
+    const fallback=c.out==='eam-result'
+      ?qa(out,'details.eam-acc[data-vh-g] .eam-acc-body').find(n=>isActiveGraphic(n)&&qs(n,'table,ol,ul'))
+      :null;
+    const specialized={dasha:'.vh-tm-dash,.eam-table-wrap',year:'.vh-tm-dash',shadbala:'.vad-signs,.vsb-parts',ashtakavarga:'.vad-signs,.vad-scroll',pratyantar:'.vpd-list',sade:'.vh-sade-facts,.vh-steps',lunar:'.eam-table-wrap,.vh-steps',nak:'.eam-table-wrap,.vh-steps'}[activeMap];
+    const board=original?null:htmlChart(qa(out,specialized).find(isActiveGraphic)||qa(out,c.board).find(isActiveGraphic)||fallback);
+    const metrics=original||board?[]:qa(out,(c.metrics||'')+(c.out==='eam-result'&&activeMap?', details[data-vh-g] .eam-acc-body p>b,details[data-vh-g] .eam-acc-body p>strong':'')).filter(isActiveGraphic).map(text).filter(Boolean).slice(0,7);
+    if(!original&&!board&&!metrics.length)throw Error('لم يظهر رسم أو ملخّص صالح للبطاقة.');
+    try{await Promise.race([document.fonts?.ready,new Promise(ok=>setTimeout(ok,600))]);}catch{}
+    const cv=document.createElement('canvas'),W=1320,pad=92,avail=W-2*pad;
+    cv.width=W;
+    const bodyH=original?Math.min(1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
+    cv.height=Math.round(390+bodyH+148);
+    const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,W,cv.height);grad.addColorStop(0,'#FFFDF9');grad.addColorStop(1,'#F5E9D1');ctx.fillStyle=grad;ctx.fillRect(0,0,W,cv.height);
+    ctx.strokeStyle='#D3B883';ctx.lineWidth=4;ctx.strokeRect(38,38,W-76,cv.height-76);
+    ctx.direction='rtl'; ctx.textAlign='center';ctx.fillStyle='#6A2038';ctx.font='700 63px Amiri, Arial';
+    wrap(ctx,model.name||model.type,avail-20).slice(0,2).forEach((l,i)=>ctx.fillText(l,W/2,120+i*60,avail));
+    if(model.name){ctx.font='600 35px Cairo, Arial';ctx.fillText(model.type,W/2,251,avail)}
+    ctx.font='600 29px Cairo,Arial';ctx.fillStyle='#50353c';ctx.fillText(model.items.map(([k,v])=>k+': '+v).join('  ·  '),W/2,308,avail);
+    const y=368;
+    if(original){
+      const w=Math.min(avail,bodyH*original.naturalWidth/original.naturalHeight);ctx.drawImage(original,(W-w)/2,y,w,bodyH);
+      ctx.save();ctx.translate(W/2,y+bodyH/2);ctx.rotate(-Math.PI/7);
+      ctx.globalAlpha=.085;ctx.fillStyle='#6A2038';ctx.font='700 136px Amiri,Arial';ctx.fillText('عقيق أسترو',0,0);ctx.restore();
+    }else{
+      const data=board?.list||metrics.map(txt=>({txt})), cols=board?.columns||2, g=12, tile=(avail-(cols-1)*g)/cols, rowH=board?170:148;
+      data.forEach((cell,i)=>{
+        const x=pad+(cols-1-i%cols)*(tile+g),by=y+Math.floor(i/cols)*rowH;
+        const bg=cell.bg&&!/rgba\([^)]*,\s*0\)/.test(cell.bg)?cell.bg:'#FFFDF9';
+        block(ctx,x,by,tile,rowH-g,bg,'#D3B883');
+        ctx.fillStyle='#2e1f26';ctx.font='700 '+(cols>2?25:33)+'px Cairo,Arial';const lines=wrap(ctx,cell.txt,tile-22).slice(0,4);
+        lines.forEach((line,j)=>ctx.fillText(line,x+tile/2,by+(rowH-lines.length*31)/2+23+j*31,tile-18));
+      });
+    }
+    if(!original){ctx.save();ctx.globalAlpha=.08;ctx.translate(W/2,y+bodyH/2);ctx.rotate(-Math.PI/7);ctx.fillStyle='#6A2038';ctx.font='700 115px Amiri,Arial';ctx.fillText('عقيق أسترو',0,0);ctx.restore();}
+    ctx.direction='rtl';ctx.textAlign='center';ctx.fillStyle='#6A2038';ctx.font='700 48px Amiri,Arial';ctx.fillText('عقيق أسترو',W/2,cv.height-84);
+    ctx.font='500 24px Arial';ctx.fillText('aqeeqastro.com',W/2,cv.height-52);
+    const png=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!png)throw Error('تعذّر حفظ الصورة الآن.');
+    const link=el('a'), url=URL.createObjectURL(png);link.href=url;link.download='aqeeq-'+model.code+'.png';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }
+  function build(c,form,out,sec,model){
+    const card=el('header','aq-result-banner');card.dataset.aqrb=c.out;
+    const heading=el('h2','',model.name||model.type);heading.dir='auto';card.append(heading);
+    const facts=el('dl','aqrb-facts');
+    for(const [k,v] of model.items){const pill=el('div'), label=el('dt','',k),vtag=el('dd','',v);vtag.dir='auto';pill.append(label,vtag);facts.append(pill)}
+    const ctrl=el('div','aqrb-actions'),status=el('p','aqrb-status');status.setAttribute('role','status');
+    const action=(id,label,fn)=>{const b=el('button','aqrb-action',label);b.type='button';b.dataset.aqrbAction=id;b.addEventListener('click',fn);ctrl.append(b);return b};
+    action('edit','تعديل البيانات',()=>reveal(c,form,out,sec,false));
+    action('new','خريطة جديدة',()=>reveal(c,form,out,sec,true));
+    const btn=action('download','استخراج بطاقة '+model.type,async()=>{
+      if(btn.disabled)return;
+      const native=qs(out,c.nativeExport);
+      if(native){native.click();return}
+      btn.disabled=true;status.textContent='جارٍ تجهيز البطاقة…';
+      try{await exportCard(c,out,model);status.textContent='تم تنزيل البطاقة.'}catch(e){status.textContent=e.message||'تعذّر تنزيل البطاقة.'}
+      finally{btn.disabled=false}
+    });
+    card.append(facts,ctrl,status);
+    return card;
+  }
+  function sync(){
+    const c=lookup();
+    for(const card of qa(document,'.aq-result-banner[data-aqrb]')){
+      if(card.dataset.aqrb!==c?.out||!shown(by(c.out)))card.remove();
+    }
+    if(!c)return;
+    const out=by(c.out),f=by(c.form),sec=(out||f)?.closest('section.sec, section[data-matrix-flow]')||out?.closest('section');
+    if(!out||!f||!sec)return;
+    if(!out.hasAttribute('data-aqrb-result'))out.setAttribute('data-aqrb-result','');
+    if(c.out==='eam-result'&&!by('eam-b-name')){
+      const date=by('eam-b-date'),label=el('label','field');label.append(el('span','','الاسم (اختياري)'));
+      const input=el('input');input.id='eam-b-name';input.type='text';input.maxLength=60;input.autocomplete='off';label.append(input);
+      const anchor=date?.closest('.field');if(anchor&&f.contains(anchor))anchor.before(label);
+    }
+    const mount=views.get(out);
+    const partialOnly=c.out==='result'&&!!qs(out,'.pd-root')&&!qs(out,c.graphic);
+    if(partialOnly||!shown(out)||!qs(out,'h2,h3,svg,.sj-board,.aqm-dash,.nd-root')){
+      mount?.card.remove();views.delete(out);
+      for(const n of qa(sec,'[data-aqrb-legacy]'))n.removeAttribute('data-aqrb-legacy');
+      return;
+    }
+    if(c.out==='eam-result'&&sec.dataset.eamPage==='sidereal'){
+      const target=vedicChoice.get(f)||nativeVedic();
+      if(publicVedic(target)&&!out.__show) {
+        // The birth engine initially produces its base chart. Wait for the
+        // Vedic route controller to mount the requested division.
+        mount?.card.remove();return;
+      }
+      if(out.__show&&!vedicMounted.has(out)){
+        vedicMounted.add(out);vedicChoice.delete(f);
+        if(publicVedic(target)&&out.dataset.vh!==target)out.__show(target);
+      }
+      if(out.dataset.vh==='expert'){mount?.card.remove();views.delete(out);return;}
+    }
+    const model=data(c,out,sec,f),key=JSON.stringify(model);
+    let card=mount?.card;
+    if(!card?.isConnected||mount.key!==key){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
+    for(const x of qa(sec,c.legacy)){
+      // Existing controls retain their handlers for the legacy form and native image export.
+      if(x!==card&&!x.contains(card))x.setAttribute('data-aqrb-legacy','');
+    }
+  }
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;sync()})}}
+  new MutationObserver(list=>{
+    if(list.some(x=>!x.target.closest?.('[data-aqrb]')))schedule();
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden','data-vh']});
+  window.addEventListener('hashchange',schedule);
+  window.addEventListener('aqeeq:chart-rendered',schedule);
+  schedule();
+})();
