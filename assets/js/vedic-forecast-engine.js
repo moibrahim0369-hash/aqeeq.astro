@@ -115,15 +115,17 @@
     if(span.events)return span.events;
     const keys=span.period==='today'?['moon','sun','mars','mercury','jupiter','venus','saturn','node']:span.period==='year'?['jupiter','saturn','node']:['sun','mars','mercury','jupiter','venus','saturn','node','moon'];
     const events=[];
+    const from=span.period==='today'?span.first.ms:local(new Date(span.start+'T00:00:00Z'),span.city);
+    const until=span.period==='today'?span.last.ms:local(addDays(new Date(span.end+'T00:00:00Z'),1),span.city);
     for(const key of keys){
       const step=span.period==='year'?3*DAY:span.period==='today'?3*3600000:DAY;
-      let a=span.first.ms,prev=Math.floor(transit(key,a)/30);
-      while(a<span.last.ms){
-        const b=Math.min(a+step,span.last.ms), next=Math.floor(transit(key,b)/30);
+      let a=from,prev=Math.floor(transit(key,a)/30);
+      while(a<until){
+        const b=Math.min(a+step,until), next=Math.floor(transit(key,b)/30);
         if(next!==prev) {
           let lo=a,hi=b;
           while(hi-lo>1000){const mid=(lo+hi)/2;if(Math.floor(transit(key,mid)/30)===prev)lo=mid;else hi=mid;}
-          if(hi<span.last.ms-1000)events.push({key,sg:next,at:hi});
+          if(hi<until-1000)events.push({key,sg:next,at:hi});
         }
         prev=next;a=b;
       }

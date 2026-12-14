@@ -24,6 +24,8 @@ for(const [date,period,planets] of fixtures){
       assert.equal(Math.floor(E.transit(x.key,x.at+3000)/30),x.sg);
       assert.notEqual(Math.floor(E.transit(x.key,x.at-3000)/30),x.sg);
       assert.equal(E.house(x.sg,sign),x.house);
+      const local=E.localKey(x.at,r.city);
+      if(period!=='today')assert(local>=r.start&&local<=r.end);
     });
     distinct.add(JSON.stringify([r.overall,...r.areas.map(a=>[a.level,a.reason?.house])]));
   }
