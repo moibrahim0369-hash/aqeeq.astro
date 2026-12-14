@@ -48,3 +48,82 @@ html body section[data-matrix-flow] .mxm-modes[data-matrix-mode-links] a {
 @media (prefers-reduced-motion:reduce) {
  html body section[data-matrix-flow] .mxm-modes[data-matrix-mode-links] a {transition:none!important;transform:none!important}
 }
+
+/* These rules take precedence over the shared two-person calculator skins. */
+@layer matrix-route {
+  section[data-matrix-flow] :is(#mform,#mxc-form,#mxk-form):not([hidden]) {
+    box-sizing:border-box;
+    animation:matrix-form-in 220ms cubic-bezier(.2,.7,.25,1) both!important;
+  }
+  section[data-matrix-flow] nav[data-matrix-mode-links] .mxm-mode {
+    animation:none!important;
+  }
+  section[data-matrix-flow] :is(#mxc-form,#mxk-form):not([hidden]) {
+    display:grid!important;
+    width:min(100%,760px)!important;
+    margin-inline:auto!important;
+    padding:clamp(12px,2.4vw,24px)!important;
+    gap:clamp(10px,2vw,18px)!important;
+    background:#fffdf8!important;
+    border:1px solid #e6d5bd!important;
+    border-radius:20px!important;
+    box-shadow:0 6px 24px #53351c0d!important;
+  }
+  section[data-matrix-flow] #mxc-form:not([hidden]) {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  section[data-matrix-flow] #mxk-form:not([hidden]) {
+    width:min(100%,540px)!important;
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  section[data-matrix-flow] :is(#mxc-form,#mxk-form) .syn-person {
+    display:grid!important;
+    gap:10px!important;
+    margin:0!important;
+    padding:clamp(12px,2vw,18px)!important;
+    width:auto!important;
+    min-width:0!important;
+    background:#faf5eb!important;
+    border:1px solid #e6d5bd!important;
+    border-radius:14px!important;
+    box-shadow:none!important;
+  }
+  section[data-matrix-flow] :is(#mxc-form,#mxk-form) .syn-person > h3 {
+    display:block!important;
+    margin:0!important;
+    padding-block-end:8px;
+    border-block-end:1px solid #dcc6a4;
+    color:#542b39!important;
+    font:700 1rem/1.45 "IBM Plex Sans Arabic",Cairo,sans-serif!important;
+  }
+  section[data-matrix-flow] :is(#mxc-form,#mxk-form) .syn-person > .field {
+    margin:0!important;
+  }
+  section[data-matrix-flow] :is(#mxc-form,#mxk-form) .syn-person :is(input:not(.aq-ds-src):not(.aq-dsx-src),select) {
+    font-size:16px!important;
+  }
+  section[data-matrix-flow] #mxc-form .lps-join {
+    display:none!important;
+  }
+  section[data-matrix-flow] :is(#mxc-form,#mxk-form) > :is(.ferr,button[type=submit]) {
+    grid-column:1 / -1!important;
+  }
+  section[data-matrix-flow] :is(#mxc-form,#mxk-form) > button[type=submit] {
+    min-height:46px!important;
+    margin:0!important;
+  }
+  @media (max-width:620px) {
+    section[data-matrix-flow] #mxc-form:not([hidden]) {
+      grid-template-columns:minmax(0,1fr)!important;
+    }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    section[data-matrix-flow] :is(#mform,#mxc-form,#mxk-form):not([hidden]) {
+      animation:none!important;
+    }
+  }
+}
+@keyframes matrix-form-in {
+  from { opacity:.78; transform:translateY(5px); }
+  to { opacity:1; transform:none; }
+}
