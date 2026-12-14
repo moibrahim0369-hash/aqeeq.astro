@@ -246,6 +246,13 @@
   const ferr=document.getElementById('ferr');
   function stopSubmit(message=''){
     submitBusy=false;clearTimeout(submitTimer);
+    page.removeAttribute('data-nr-preparing');
+    const flowIntro=page.querySelector('.ntx-head');
+    if(message && !root.hidden && !root.querySelector(':scope > :is(.nr-reworked,.pd-root)')){
+      root.hidden=true;root.style.display='none';
+      form.hidden=false;form.style.display='';
+      if(flowIntro){flowIntro.hidden=false;flowIntro.style.display='';}
+    }
     form.querySelector('[data-nr-submit-busy]')?.removeAttribute('aria-disabled');
     form.querySelector('[data-nr-submit-busy]')?.removeAttribute('data-nr-submit-busy');
     if(statusNode){statusNode.textContent=message;statusNode.hidden=!message;}
@@ -258,6 +265,7 @@
       e.preventDefault();e.stopImmediatePropagation();
       if(submitBusy)return;
       submitBusy=true;
+      page.setAttribute('data-nr-preparing','');
       const control=e.submitter||form.querySelector('button[type=submit]');
       if(control){control.dataset.nrSubmitBusy='1';control.setAttribute('aria-disabled','true');}
       if(ferr)ferr.hidden=true;
@@ -581,30 +589,16 @@
     if(submitBusy)stopSubmit();
     removeInternalReferences();
     new MutationObserver(()=>{removeInternalReferences();refreshOpenReading(box);}).observe(box,{childList:true,subtree:true});
-    // Give the mounted summary the first screen, after the base calculator's own scroll.
-    // Cancel the delayed correction as soon as the visitor starts interacting.
-    let interrupted=false;
-    const inputTypes=['pointerdown','touchstart','wheel','keydown'];
-    const cancel=()=>{interrupted=true;};
-    inputTypes.forEach(type=>window.addEventListener(type,cancel,{once:true,passive:true}));
-    const align=()=>{
-      if(!interrupted && card.isConnected && !root.hidden){
-        const header=document.querySelector('.aqh')?.getBoundingClientRect();
-        const top=Math.max(104, header?.bottom || 0)+12;
-        const delta=card.getBoundingClientRect().top-top;
-        const styles=getComputedStyle(page);
-        if (/auto|scroll/.test(styles.overflowY) && page.scrollHeight>page.clientHeight+4) {
-          page.scrollTo({top:Math.max(0,page.scrollTop+delta),behavior:'instant'});
-        } else {
-          window.scrollTo({top:Math.max(0,window.scrollY+delta),behavior:'instant'});
-        }
-      }
-    };
-    requestAnimationFrame(()=>requestAnimationFrame(align));
-    setTimeout(()=>{
-      if(card.getBoundingClientRect().top<88)align();
-      inputTypes.forEach(type=>window.removeEventListener(type,cancel));
-    },650);
+    // The pending result had no layout box, so the legacy smooth scroll did not start.
+    // Anchor the complete summary now, in the same rendering turn as the reveal.
+    const header=document.querySelector('.aqh')?.getBoundingClientRect();
+    const top=Math.max(104, header?.bottom || 0)+12;
+    const delta=card.getBoundingClientRect().top-top;
+    if (/auto|scroll/.test(getComputedStyle(page).overflowY) && page.scrollHeight>page.clientHeight+4) {
+      page.scrollTo({top:Math.max(0,page.scrollTop+delta),behavior:'instant'});
+    } else {
+      window.scrollTo({top:Math.max(0,window.scrollY+delta),behavior:'instant'});
+    }
   }
   window.addEventListener('aqeeq:chart-rendered',e=>{current=e.detail;mount();});
   new MutationObserver(mount).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
