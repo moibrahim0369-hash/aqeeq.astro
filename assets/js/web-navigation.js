@@ -252,3 +252,23 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enrichVargas, { once: true });
   else enrichVargas();
 })();
+
+
+/* كروت الدليل: قائمة عمودية كاملة، لا شبكة مضغوطة. */
+(function () {
+  'use strict';
+  function restoreVerticalCards() {
+    var hub = document.getElementById('individual'); if (!hub || hub.classList.contains('aq-maps-vertical')) return;
+    hub.classList.add('aq-maps-vertical');
+    [].forEach.call(hub.querySelectorAll('.mg-cards .mg-row'), function (card) {
+      var href = card.getAttribute('href') || '';
+      var title = card.querySelector('.mg-copy h3');
+      if (title && (href === '/vedic-d1-rashi/' || href === '/vedic-chart/')) title.textContent = 'الخريطة الميلادية الفيدية';
+    });
+    var style = document.createElement('style'); style.id = 'aq-maps-vertical-style';
+    style.textContent = '#individual.aq-maps-vertical .mg-cards{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}#individual.aq-maps-vertical .mg-cards .mg-row{display:grid!important;grid-template-columns:minmax(118px,24%) minmax(0,1fr);align-items:center;gap:clamp(14px,4vw,32px)!important;width:100%;padding:clamp(15px,3vw,24px)!important;border-radius:22px!important}#individual.aq-maps-vertical .mg-cards .mg-art{grid-column:1;width:100%;height:auto;min-height:112px;aspect-ratio:1.28!important;align-self:center;border-radius:16px!important}#individual.aq-maps-vertical .mg-cards .mg-copy{grid-column:2;display:block!important;min-width:0}#individual.aq-maps-vertical .mg-cards .mg-copy :is(h2,h3){font-size:clamp(1.05rem,3vw,1.35rem)!important;margin:0 0 7px!important}#individual.aq-maps-vertical .mg-cards .mg-copy p{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;margin:0!important;padding-top:0!important;border-top:0!important;font-size:clamp(.84rem,2vw,.98rem)!important;line-height:1.78!important}#individual.aq-maps-vertical .mg-cards .mg-copy .mg-detail{display:block!important;margin-top:6px!important;color:#75635c!important}#individual.aq-maps-vertical .mg-cards .mg-link{display:inline-flex!important;align-items:center;gap:8px;margin-top:12px!important;padding:8px 13px!important;min-height:38px!important;border-radius:10px;background:#6b2239!important;color:#fffaf5!important;font-size:.84rem!important;box-shadow:0 6px 12px rgba(80,24,46,.16)!important}#individual.aq-maps-vertical .mg-cards .mg-row:hover .mg-link{background:#4f1730!important;color:#fff!important}#individual.aq-maps-vertical .mg-map-stamp{grid-column:1;grid-row:1;margin:0 0 -3px!important;align-self:end}#individual.aq-maps-vertical .mg-row:has(.mg-map-stamp) .mg-art{grid-row:2}#individual.aq-maps-vertical .mg-row:has(.mg-map-stamp) .mg-copy{grid-row:1 / span 2}#individual.aq-maps-vertical .mg-row:not(:has(.mg-map-stamp)) .mg-art{grid-row:1}#individual.aq-maps-vertical .mg-row:not(:has(.mg-map-stamp)) .mg-copy{grid-row:1}@media(max-width:520px){#individual.aq-maps-vertical .mg-cards{gap:13px!important}#individual.aq-maps-vertical .mg-cards .mg-row{grid-template-columns:108px minmax(0,1fr);gap:13px!important;padding:14px!important;border-radius:19px!important}#individual.aq-maps-vertical .mg-cards .mg-art{min-height:96px;border-radius:14px!important}#individual.aq-maps-vertical .mg-cards .mg-copy :is(h2,h3){font-size:1rem!important;line-height:1.4!important}#individual.aq-maps-vertical .mg-cards .mg-copy p{font-size:.79rem!important;line-height:1.68!important}#individual.aq-maps-vertical .mg-cards .mg-copy .mg-detail{display:none!important}#individual.aq-maps-vertical .mg-cards .mg-link{margin-top:9px!important;padding:7px 10px!important;min-height:34px!important;font-size:.75rem!important}}';
+    document.head.appendChild(style);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreVerticalCards, { once: true });
+  else restoreVerticalCards();
+})();
