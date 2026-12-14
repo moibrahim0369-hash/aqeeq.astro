@@ -1,0 +1,123 @@
+/* Match the natal field treatment without applying it to the matrix result. */
+@layer matrix-natal-input {
+#matrix[data-matrix-natal]:target {
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;
+  touch-action:pan-y pinch-zoom;scroll-behavior:auto!important;-webkit-overflow-scrolling:touch;
+}
+#matrix[data-matrix-natal]:not(:has(#mresult:not([hidden]))) {
+  --mx-form-ink:#382933;--mx-form-brown:#66513d;--mx-form-gold:#b69864;--mx-field-gold:#c9a35d;
+  background:#faf8f3!important;
+}
+#matrix[data-matrix-natal]:not(:has(#mresult:not([hidden])))::before,
+#matrix[data-matrix-natal]:not(:has(#mresult:not([hidden])))::after,
+#matrix[data-matrix-natal]:not(:has(#mresult:not([hidden]))) :is(.mxp-art,.mxp-heroart,.mxp-axes,.mxp-feats,.mxp-reveal,.mxp-en,.mxp-side,.mxp-emblem,.mxp-moons,.mxp-ctitle,.mxp-legacy-copy,#service-mform),
+#matrix[data-matrix-natal] > .aq-native-context,
+#matrix[data-matrix-natal]:has(#mresult:not([hidden])) > .wrap .mx-natal-guide {display:none!important}
+#matrix[data-matrix-natal]:not(:has(#mresult:not([hidden]))) > .wrap {
+  display:block!important;width:min(760px,calc(100% - 28px))!important;max-width:none!important;margin-inline:auto!important;
+}
+#matrix[data-matrix-natal]:not(:has(#mresult:not([hidden]))) .mxp-hero {
+  display:block!important;grid-template:none!important;min-height:0!important;position:relative;
+  margin:0!important;padding:0!important;background:none!important;
+}
+#matrix[data-matrix-natal] .mxp-hero > :not(.mxp-head):not(#mform) {display:none!important}
+#matrix[data-matrix-natal]:not(:has(#mresult:not([hidden]))) .mxp-head:not([hidden]) {
+  display:block!important;text-align:center!important;max-inline-size:650px!important;
+  min-height:0!important;margin:clamp(16px,4vw,36px) auto 22px!important;padding:0 6px!important;
+  background:none!important;clip-path:none!important;overflow:visible!important;
+}
+#matrix[data-matrix-natal] .mxp-head[hidden],#matrix[data-matrix-natal] #mform[hidden] {display:none!important}
+#matrix[data-matrix-natal] .mxp-head::before,#matrix[data-matrix-natal] .mxp-head::after,
+#matrix[data-matrix-natal] #mform::before,#matrix[data-matrix-natal] #mform::after {display:none!important}
+#matrix[data-matrix-natal] .mxp-head .mxp-tag {
+  display:block!important;direction:rtl!important;margin:0 0 7px!important;text-align:center!important;color:#856b46!important;
+  -webkit-text-fill-color:#856b46!important;font:650 .83rem/1.45 "IBM Plex Sans Arabic",Cairo,sans-serif!important;
+}
+#matrix[data-matrix-natal] .mxp-titlerow {display:block!important;margin:0!important;padding:0!important}
+#matrix[data-matrix-natal] #mx-form-title {
+  color:#261a1f!important;-webkit-text-fill-color:#261a1f!important;background:none!important;text-shadow:none!important;
+  display:block!important;margin:0!important;font:700 clamp(2.05rem,7vw,3.55rem)/1.18 Amiri,serif!important;letter-spacing:normal!important;
+}
+#matrix[data-matrix-natal] .mxp-head .mxp-sub {
+  display:block!important;color:var(--mx-form-ink)!important;-webkit-text-fill-color:var(--mx-form-ink)!important;
+  font:750 clamp(1.02rem,3.9vw,1.42rem)/1.55 "IBM Plex Sans Arabic",Cairo,sans-serif!important;margin:10px auto 0!important;
+}
+#matrix[data-matrix-natal] .mx-natal-divider {
+  display:block;width:min(100%,36rem);height:0;border-top:1px solid var(--mx-form-gold);margin:clamp(7px,2vw,12px) auto;
+}
+#matrix[data-matrix-natal] .mxp-head .intro {
+  display:block!important;max-width:60ch!important;height:auto!important;max-height:none!important;
+  -webkit-line-clamp:none!important;overflow:visible!important;text-overflow:clip!important;margin:0 auto!important;text-align:center!important;
+  font:500 .99rem/1.8 "IBM Plex Sans Arabic",Cairo,sans-serif!important;color:#4a3b36!important;-webkit-text-fill-color:#4a3b36!important;
+}
+#matrix[data-matrix-natal] #mform:not([hidden]) {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+  position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-width:0!important;
+  box-sizing:border-box!important;margin:0 auto!important;padding:clamp(12px,3vw,24px)!important;
+  background:#fffdf9!important;border:1px solid #e6d9c4!important;border-radius:22px!important;
+  box-shadow:0 12px 35px #4930150c!important;animation:none!important;transition:none!important;transform:none!important;
+}
+#matrix[data-matrix-natal] #mform .field {
+  min-width:0!important;display:grid!important;gap:7px!important;align-content:start;margin:0!important;
+  background:linear-gradient(150deg,#fffefa,#f8efdd)!important;border:1px solid #e8dcc5!important;
+  border-radius:15px!important;padding:clamp(9px,2.4vw,16px)!important;box-shadow:none!important;
+}
+#matrix[data-matrix-natal] #mform .field:has(#m-date) {grid-column:1/-1}
+#matrix[data-matrix-natal] #mform .field label {
+  display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;
+  font:700 clamp(.82rem,3.3vw,.98rem)/1.4 "IBM Plex Sans Arabic",Cairo,sans-serif!important;
+  color:#473843!important;-webkit-text-fill-color:#473843!important;text-align:start!important;
+}
+#matrix[data-matrix-natal] #mform .mxp-fi {
+  flex:0 0 27px!important;display:grid!important;place-items:center!important;width:27px!important;height:27px!important;
+  background:#f7ecd5!important;color:#671e39!important;border:1px solid #dac394!important;border-radius:8px!important;box-shadow:none!important;
+}
+#matrix[data-matrix-natal] #mform .mxp-fi svg {width:15px!important;height:15px!important;color:inherit!important}
+#matrix[data-matrix-natal] #mform :is(input:not(.aq-ds-src),select) {
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:46px!important;
+  margin:0!important;padding:0 7px!important;background:#fff!important;border:1.5px solid var(--mx-field-gold)!important;
+  border-radius:11px!important;color:#352530!important;-webkit-text-fill-color:#352530!important;font:650 16px/1.25 Cairo,sans-serif!important;
+  box-shadow:none!important;font-variant-numeric:tabular-nums!important;
+}
+#matrix[data-matrix-natal] #mform :is(input,select,button):focus-visible {
+  outline:2px solid #a87d45!important;outline-offset:2px!important;
+}
+#matrix[data-matrix-natal] #mform .aq-ds {
+  grid-template-columns:1fr 1.3fr 1fr!important;gap:7px!important;
+}
+#matrix[data-matrix-natal] #mform .aq-ds select {text-align:center!important;text-align-last:center!important}
+#matrix[data-matrix-natal] #mform > :is(button[type=submit],.ferr,.mxp-cfoot) {grid-column:1/-1}
+#matrix[data-matrix-natal] #mform .ferr[hidden] {display:none!important}
+#matrix[data-matrix-natal] #mform button[type=submit] {
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  box-sizing:border-box!important;min-height:48px!important;width:100%!important;margin:0!important;padding:10px 12px!important;
+  color:#3e3326!important;-webkit-text-fill-color:#3e3326!important;background:linear-gradient(115deg,#e1d0a6,#f3e7c9 53%,#dac79a)!important;
+  border:1px solid #d5bd85!important;border-radius:12px!important;font:750 1rem/1.35 "IBM Plex Sans Arabic",Cairo,sans-serif!important;
+  animation:none!important;transform:none!important;
+}
+#matrix[data-matrix-natal] #mform button[type=submit]::after {display:none!important}
+#matrix[data-matrix-natal] #mform button[type=submit] svg {width:20px!important;height:20px!important}
+#matrix[data-matrix-natal] .mxp-cfoot {margin:0!important;text-align:center!important;color:#66513d!important;font-size:.81rem!important}
+}
+#matrix[data-matrix-natal] .mx-natal-guide {
+  margin:clamp(30px,7vw,54px) auto 0;color:#43352e;
+  font:500 1rem/1.85 "IBM Plex Sans Arabic",Cairo,sans-serif;
+}
+#matrix[data-matrix-natal] .mx-natal-guide section {margin:0 0 14px;padding:clamp(14px,4vw,24px);background:#fffdf8;border:1px solid #e7d8c0;border-radius:16px}
+#matrix[data-matrix-natal] .mx-natal-guide :is(h2,h3) {color:#452434;margin:0 0 6px;font-weight:750;line-height:1.4}
+#matrix[data-matrix-natal] .mx-natal-guide h2 {font-size:clamp(1.2rem,4vw,1.52rem)}
+#matrix[data-matrix-natal] .mx-natal-guide h3 {font-size:1.04rem}
+#matrix[data-matrix-natal] .mx-natal-guide p {margin:0}
+#matrix[data-matrix-natal] .mx-natal-guide ul {margin:8px 0 0;padding-inline-start:1.2em}
+#matrix[data-matrix-natal] .mx-guide-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#matrix[data-matrix-natal] .mx-guide-links a {
+  display:grid;align-content:start;gap:5px;min-width:0;padding:12px;color:#522733;
+  background:#f8eedb;border:1px solid #e3cda9;border-radius:10px;text-decoration:none;
+}
+#matrix[data-matrix-natal] .mx-guide-links small {font-size:.84rem;line-height:1.6;color:#5f4b39}
+#matrix[data-matrix-natal] .mx-guide-links a:focus-visible {outline:2px solid #a87d45;outline-offset:2px}
+#matrix[data-matrix-natal] .mx-natal-guide details {padding:8px 12px;background:#fffdf8;border:1px solid #e7d8c0;border-radius:12px}
+#matrix[data-matrix-natal] .mx-natal-guide summary {padding-block:7px;cursor:pointer;font-weight:700}
+#matrix[data-matrix-natal] .mx-natal-guide figure {margin:8px auto;max-inline-size:440px}
+#matrix[data-matrix-natal] .mx-natal-guide figure img {display:block;width:100%;height:auto}
+@media(max-width:590px){#matrix[data-matrix-natal] .mx-guide-links {grid-template-columns:1fr}}
