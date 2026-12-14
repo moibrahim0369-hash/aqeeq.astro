@@ -4067,7 +4067,7 @@ go()})();
     if (document.getElementById('aqrb-css')) return;
     if (!document.querySelector('#mform,#cform,#eam-form,#lpform,#sj-form')) return;
     var css = document.createElement('link'), js = document.createElement('script');
-    css.id = 'aqrb-css'; css.rel = 'stylesheet'; css.href = '/assets/css/chart-result-banner.css?v=20261214-chart-guide-details';
+    css.id = 'aqrb-css'; css.rel = 'stylesheet'; css.href = '/assets/css/chart-result-banner.css?v=20261214-layout-lock';
     js.src = '/assets/js/chart-result-banner.js?v=20261214-chart-guide-details'; js.defer = true;
     document.head.append(css, js);
   }

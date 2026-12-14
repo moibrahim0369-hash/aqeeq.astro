@@ -248,3 +248,29 @@ html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details > .aqpg-det
   display:block;
   margin-block-end:2px;
 }
+
+/* Map-page layout pass. Keep the original skins, fields, and results intact. */
+@layer aq-calculator-opening {
+  @media (max-width:760px) {
+    html body section.sec#lifepath:has(#lpform:not([hidden])) {
+      padding-top:calc(116px + env(safe-area-inset-top,0px))!important;
+    }
+    /* The advanced-map section already clears the sticky header. Its wrapper
+       added a second 76px inset before the same calculator introduction. */
+    html body section.sec#astro-maps:has(.eam-hero[data-aqhero-title]) > .wrap {
+      padding-block-start:6px!important;
+    }
+    html body section.sec#vedic-match:has(.cpx-head[data-aqhero-title]) > .wrap {
+      box-sizing:border-box!important;
+      width:min(calc(100% - 14px),calc(100vw - 28px))!important;
+      max-width:760px!important;
+      padding-inline:0!important;
+    }
+    html body section.sec#vedic-match:has(.cpx-head[data-aqhero-title]) #vm-form:not([hidden]) {
+      box-sizing:border-box!important;
+      width:100%!important;
+      max-width:100%!important;
+      margin-inline:auto!important;
+    }
+  }
+}
