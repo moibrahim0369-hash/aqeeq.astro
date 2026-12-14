@@ -13476,7 +13476,25 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     }).join('');
     bar.insertAdjacentElement('afterend', row);
   }
-  function init() { ['matrix', 'matrix-compat', 'matrix-child'].forEach(build); }
+  function polishIndividualEntry() {
+    var sec = document.getElementById('matrix');
+    if (!sec) return;
+    var form = sec.querySelector('#mform');
+    var intro = sec.querySelector('.center > .intro');
+    if (form && intro && !sec.querySelector('#mxm-about')) {
+      intro.id = 'mxm-about';
+      intro.classList.add('mxm-about');
+      intro.textContent = 'من تاريخ ميلادك تتكوّن مصفوفة من أرقام في مواضع مختلفة. ابدأ بالرقم في الوسط، ثم انتقل إلى المواهب والمال والعلاقات لتفهم معنى كل رقم بحسب مكانه.';
+      form.insertAdjacentElement('afterend', intro);
+    }
+    if (!document.getElementById('mxm-entry-polish')) {
+      var style = document.createElement('style');
+      style.id = 'mxm-entry-polish';
+      style.textContent = '#matrix{scroll-margin-top:108px}#matrix .mxm-about{box-sizing:border-box;max-width:680px;margin:16px auto 0;padding:16px 18px;border:1px solid rgba(198,168,124,.3);border-inline-start:4px solid #b78a52;border-radius:18px;background:rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(90,24,42,.06);color:#4d3d3d;text-align:right;font-size:.96rem;line-height:1.9}#matrix .mxp-axes{margin-top:14px}@media(max-width:700px){#matrix{scroll-margin-top:180px}#matrix .mxm-about{margin-top:14px;padding:14px 15px;border-radius:16px;font-size:.91rem;line-height:1.85}}';
+      document.head.appendChild(style);
+    }
+  }
+  function init() { ['matrix', 'matrix-compat', 'matrix-child'].forEach(build); polishIndividualEntry(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   /* matrix-modes.js يضيف صف الروابط القديم متأخرًا: نعيد الفحص مرة بعد التحميل */
   window.addEventListener('load', function () { setTimeout(function () { var o = document.querySelector('#matrix .mxm-links'); if (o) o.remove(); init(); }, 300); });
