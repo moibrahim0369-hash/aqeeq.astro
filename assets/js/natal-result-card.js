@@ -176,7 +176,7 @@
       }
     });
   }
-  function showReading(row, via) {
+  function showReading(row, via, restoreScroll) {
     const sheet=document.querySelector('.ndr-sheet:not([hidden])');
     if(!sheet || !row.isConnected || sheet.classList.contains('is-closing'))return;
     const panel=row.closest('[data-nd-panel]');
@@ -210,6 +210,9 @@
     }else if(key==='aspects'){
       appendFact(facts,'نوع الزاوية',position);
       appendFact(facts,'الفارق عن الزاوية الدقيقة',topic.replace(/^فارق\s*/,''));
+    }else if(row.dataset.nrAxis){
+      appendFact(facts,'البرج',position);
+      appendFact(facts,'الدرجة',topic);
     }else{
       appendFact(facts,'الموضع',position);
       appendFact(facts,'التفصيل',topic);
@@ -263,10 +266,12 @@
     }else if(!primary && !body.querySelector('.nr-reading-note')){
       body.append(make('p','nr-reading-note','لا يوجد تفسير خاص بهذا الموضع ضمن النصوص المنشورة حاليًا.'));
     }
-    body.classList.remove('nr-reading-enter');
-    void body.offsetWidth;
-    body.classList.add('nr-reading-enter');
-    body.scrollTop=0;
+    if(restoreScroll==null){
+      body.classList.remove('nr-reading-enter');
+      void body.offsetWidth;
+      body.classList.add('nr-reading-enter');
+    }
+    body.scrollTop=restoreScroll??0;
     head.classList.remove('nr-reading-scrolled');
     sheet.classList.add('nr-reading-sheet');
     if(via)titleNode.focus({preventScroll:true});
@@ -284,6 +289,59 @@
       document.querySelector('.ndr-sheet:not([hidden]):not(.is-closing)')?.classList.remove('nr-reading-sheet');
       requestAnimationFrame(()=>showReading(row,true));
     },true);
+  }
+
+  const axesNames={ASC:['AC','الطالع'],DSC:['DC','الهابط'],MC:['MC','وسط السماء'],IC:['IC','قاع السماء']};
+  function mountOverviewAxes(box) {
+    const panel=box.querySelector('[data-nd-panel=overview]');
+    const legacy=panel?.querySelector('.nd-axrow')?.closest('.nd-card');
+    if(!legacy)return;
+    const byAxis=new Map();
+    const section=make('section','nd-list');section.dataset.nrAxes='1';
+    section.append(make('h4','il-gt','محاور الخريطة'));
+    const rows=make('div','nd-rows');
+    for(const old of legacy.querySelectorAll('.nd-axrow')){
+      const meta=axesNames[textOf(old.querySelector('.nd-axb'))];
+      if(!meta)continue;
+      const [code,title]=meta;
+      const signText=textOf(old.querySelector('.nd-axt b'));
+      const sign=Object.keys(signKeys).find(s=>signText.includes(s))||signText;
+      const degree=textOf(old.querySelector('.nd-axd'));
+      const row=make('div','nd-row il-row');row.dataset.nrAxis=code;
+      row.setAttribute('role','button');row.tabIndex=0;
+      // The same card stays in place after the interpretation service responds.
+      row.append(make('span','nd-rg nd-hnum',code),make('b','',title),make('span','',sign),make('span','nd-rh',degree));
+      const stub=make('template','il-content');
+      const loading=make('p','nr-reading-note nr-axis-loading','جارٍ تحميل قراءة المحور…');
+      loading.setAttribute('role','status');stub.content.append(loading);row.append(stub);
+      byAxis.set(code,row);
+    }
+    for(const code of ['AC','DC','MC','IC'])if(byAxis.has(code))rows.append(byAxis.get(code));
+    if(!rows.childElementCount)return;
+    section.append(rows);legacy.replaceWith(section);
+    const adopt=()=>{
+      for(const list of panel.querySelectorAll(':scope > .il-wrap')){
+        const sourceRows=[...list.querySelectorAll(':scope > .nd-rows > .il-row')];
+        if(!sourceRows.length || sourceRows.some(r=>!byAxis.has(textOf(r.querySelector(':scope > .nd-hnum')))))continue;
+        let opened, offset;
+        for(const source of sourceRows){
+          const row=byAxis.get(textOf(source.querySelector(':scope > .nd-hnum')));
+          const template=source.querySelector('template.il-content');
+          if(!template)continue;
+          row.querySelector('template.il-content')?.remove();
+          row.append(template);
+          if(row===lastReadingRow){
+            const body=document.querySelector('.ndr-sheet.nr-reading-sheet:not([hidden]):not(.is-closing) .aqm-sheet-body');
+            if(body){offset=body.scrollTop;body.replaceChildren(template.content.cloneNode(true));opened=row;}
+          }
+        }
+        list.remove();
+        if(opened)showReading(opened,false,offset);
+      }
+    };
+    // The legacy library supplies approved text asynchronously, not a second visual layout.
+    new MutationObserver(adopt).observe(panel,{childList:true});
+    adopt();
   }
 
   function organizeTabs(box) {
@@ -337,6 +395,7 @@
     }
     if(!current?.ch || !box || box.classList.contains('nr-reworked') || !box.querySelector('.nd-wheel') || !anchor)return;
     activeCard?.remove();
+    mountOverviewAxes(box);
     organizeTabs(box);
     const s=current;
     const card=make('header','nr-result-card');
