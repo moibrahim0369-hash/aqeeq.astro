@@ -249,13 +249,99 @@
     card.append(facts,ctrl,status);
     return card;
   }
+  // Existing native-page copy is the source of truth. This registry mirrors
+  // the approved public descriptions for in-page routes with no native block.
+  const PRECALC_GUIDES={"natal-chart":["chart","كيف تقرأ خريطة ميلادك؟","تبدأ الخريطة من لحظة ميلادك. يبيّن الطالع بداية البيت الأول، وتوزّع البيوت مجالات الحياة، وتوضح الزوايا العلاقة بين مواضع الكواكب. أدخل وقت الميلاد إن كنت تعرفه، لأن دقة الطالع والبيوت تعتمد عليه.",{"file":"aqeeq-natal-example.svg","alt":"عجلة خريطة ميلاد غربية تُظهر الأبراج والبيوت ومواضع الكواكب والزوايا"},null],"life-path":["lifepath","من تاريخ الميلاد إلى رقم مسار الحياة","يُستخرج رقم المسار من تاريخ الميلاد. ابدأ به لفهم الميل العام، ثم قارن ما تقرؤه باختياراتك الفعلية. أرقام الاسم قراءة منفصلة تظهر عند إدخال الاسم مع بيانات الميلاد.",{"file":"life-path-number-example.webp","alt":"مثال لحساب رقم مسار الحياة: جمع أرقام يوم وشهر وسنة ميلاد افتراضية للوصول إلى الرقم ٣","width":960,"height":640},null],"destiny-matrix":["matrix","ما الذي تعرضه مصفوفة القدر؟","توزّع مصفوفة القدر أرقامًا مشتقة من تاريخ الميلاد على مواضع ثابتة. للرقم المركزي وظيفة تختلف عن الأرقام على خط العمر أو المحاور. اقرأ الرقم مع موضعه، لا وحده.",{"file":"destiny-matrix-diagram.webp","alt":"رسم مصفوفة القدر يبيّن الرقم المركزي والمحاور ونقاط الأعمار"},null],"vedic-chart":["astro-maps","من خريطة الميلاد إلى القراءة الفيدية","تعرض خريطة الميلاد الفيدية الأساسية (D1) الطالع والكواكب في البيوت. يُقرأ معها منزل القمر (النكشاترا) وتسلسل الفترات الكوكبية (الداشا). وقد يتغير الطالع وبعض الخرائط الفرعية عند اختلاف وقت الميلاد.",{"file":"vedic-d1-north-indian.webp","alt":"خريطة فيدية D1 بالنمط الشمالي الهندي تُظهر الطالع والكواكب في البيوت"},null],"saju":["saju","الساجو","الساجو (ويُسمى في الصين «باتسي») نظام قديم لقراءة الشخصية من وقت الميلاد. يأخذ سنتك وشهرك ويومك وساعتك، ويحول كل واحدة إلى عمود من رمزين: جذع سماوي وفرع أرضي. من الأعمدة الأربعة تظهر ثمانية رموز، ويُنظر في ميزان العناصر الخمسة بينها: الخشب والنار والأرض والمعدن والماء.",{"file":"saju-wallet-colors.webp","alt":"جدول ألوان المحفظة في الساجو بحسب عنصر الميلاد: الخشب والنار والأرض والمعدن والماء","width":960,"height":640},null],"nine-star-ki":["kigaku","تسع النجوم (كيغاكو)","كيو سي كيغاكو نظام ياباني أصله صيني. يضع تسع نجوم على لوح من تسع خانات، لكل نجمة عنصر من الخمسة ولون واتجاه. نجمة سنة ميلادك تقول كيف تظهر للناس، ونجمة شهرك تقول كيف تتصرف من الداخل.",null,null],"zi-wei-dou-shu":["ziwei","زي وي دو شو","«علم النجمة البنفسجية» نظام صيني قديم. يحول تاريخ ميلادك بالتقويم القمري وساعتك إلى اثني عشر بيتًا، وفي كل بيت نجوم تشرح مجالًا من حياتك: النفس والمال والعمل والحب والأسرة وغيرها. أهم ما فيها بيت النفس.",null,null],"destiny-matrix-child":["matrix-child","مصفوفة الطفل","هي مصفوفة القدر لطفلك. تُحسب من يوم الميلاد وشهره وسنته، وتتحول إلى طاقات المصفوفة الاثنتين والعشرين، ومنها تُقرأ طباعه الظاهرة وما يختبئ خلفها، وما يتقنه بسهولة، وما يحتاج فيه إلى دعمك.",null,null],"destiny-matrix-compatibility":["matrix-compat","توافق مصفوفة القدر","هو مقارنة بين مصفوفتي شخصين، حبيبين أو زوجين أو أخوين أو شريكين في عمل. تظهر مصفوفة الشراكة: أين تلتقي طاقاتكما بسهولة، وأين تتكرر الخلافات ولماذا.",null,null],"life-path-compatibility":["lifepath-compat","توافق مسار الحياة","لكل شخص رقم مسار حياة. حين تضع رقمين جنب بعض ترى أين يتقاربان وأين يحتاجان صبرًا. المقارنة تصلح للعلاقات العاطفية والعائلية والمهنية.",null,null],"solar-return":["astro-maps","العودة الشمسية","هي خريطة اللحظة الدقيقة التي ترجع فيها الشمس إلى درجتها الأصلية في خريطة ميلادك. قد تكون قبل عيد ميلادك أو بعده بيوم. تُقرأ كخريطة للسنة التي تبدأ من تلك اللحظة حتى عيد ميلادك التالي.",null,null],"lunar-return":["astro-maps","العودة القمرية","هي خريطة اللحظة التي يعود فيها القمر إلى نفس برجه ودرجته في خريطة ميلادك. تتكرر كل شهر تقريبًا. القمر يمثل المشاعر والبيت والحاجات، فخريطة العودة القمرية تشير إلى ما يبرز فيها خلال الشهر.",null,null],"vedic-d1-rashi":["astro-maps","الخريطة الميلادية الفيدية","الخريطة الميلادية الفيدية: الخريطة الأم لجسدك وشخصيتك ومسار حياتك. هي الخريطة الأساسية التي تُبنى عليها كل الخرائط الفرعية. تحوي الطالع والكواكب في أبراجها وبيوتها الاثني عشر بحسب الأبراج النجمية.",{"file":"vedic-d1-north-indian.webp","alt":"خريطة فيدية D1 بالنمط الشمالي الهندي تُظهر الطالع والكواكب في البيوت"},"c:1"],"vedic-d9-navamsa":["astro-maps","خريطة الارتباط والنضج (نافامشا)","خريطة الارتباط والنضج (نافامشا): الارتباط والدارما وحال الكواكب بجانب D1. أشهر الخرائط الفرعية. تقسم كل برج إلى تسعة أقسام وتدل على الزواج والدارما ونضج الكواكب.",null,"c:9"],"vedic-dasha":["astro-maps","الداشا الفيمشوتاري","الفلك الفيدي يرى حياتك فترات متتالية يحكم كل منها كوكب. الداشا تخبرك أي كوكب يقود مرحلتك الآن. داشا فيمشوتاري نظام يقسم العمر (مائة وعشرين سنة نظريًا) إلى فترات كبرى لكل كوكب مدة محددة. نقطة البداية هي المنزل القمري الذي وُلد فيه قمرك. داخل كل فترة كبرى فترات صغرى، ولكل كوكب لون مختلف.",null,"dasha"],"vedic-ashtakavarga":["astro-maps","أشتاكافارغا","نظام نقاط يقيس قوة كل برج في خريطتك الفيدية بالأرقام. هي طريقة فيدية تعطي كل كوكب نقاطًا في كل برج بحسب موضعه من الكواكب الأخرى. تُجمع في جداول سبعة ومجموع عام، وتدل على أي الأبراج في خريطتك مسنودة بالنقاط وأيها أضعف.",null,"ashtakavarga"],"vedic-d10-dashamsha":["astro-maps","خريطة المهنة (داشامشا)","خريطة المهنة (داشامشا): طريقك المهني وما تُعرف به. تقسم كل برج إلى عشرة أقسام وتدل على المهنة والإنجاز والسمعة.",null,"c:10"],"vedic-d11-ekadashamsha":["astro-maps","خريطة المكاسب والدوائر (إيكاداشامشا)","خريطة المكاسب والدوائر (إيكاداشامشا): عدسة إضافية بقاعدة عد عكسي معلنة. تقسم كل برج إلى أحد عشر قسمًا بطريقة رامان ويدل على المكاسب والدوائر الاجتماعية.",null,"c:11"],"vedic-d12-dvadashamsha":["astro-maps","خريطة الوالدين (دوادشامشا)","خريطة الوالدين (دوادشامشا): ما ورثته من والديك وأصلك. تقسم كل برج إلى اثني عشر قسمًا وتدل على الوالدين والأصل.",null,"c:12"],"vedic-d16-shodashamsha":["astro-maps","خريطة الراحة (شوداشامشا)","خريطة الراحة (شوداشامشا): الرفاهية والمركبات والمتع المادية. تقسم كل برج إلى ستة عشر قسمًا وتدل على الرفاهية والمركبات.",null,"c:16"],"vedic-d2-hora":["astro-maps","خريطة المال (هورا)","خريطة المال (هورا): ما تجمعه بجهدك وما يأتيك بالدعم. تقسم كل برج إلى نصفين لتبيّن مصدر المال: ما تكسبه بجهدك وما يأتيك من دعم الآخرين.",null,"c:2"],"vedic-d20-vimshamsha":["astro-maps","خريطة الروح (فيمشامشا)","خريطة الروح (فيمشامشا): نموك الروحي وصفاؤك الداخلي. تقسم كل برج إلى عشرين قسمًا وتدل على النمو الروحي.",null,"c:20"],"vedic-d24-siddhamsha":["astro-maps","خريطة التعليم (سيدهامشا)","خريطة التعليم (سيدهامشا): الدراسة والمعرفة والنجاح فيها. تقسم كل برج إلى أربعة وعشرين قسمًا وتدل على التعليم والمعرفة.",null,"c:24"],"vedic-d27-bhamsha":["astro-maps","خريطة القوة (بهامشا)","خريطة القوة (بهامشا): تأمل في الطاقة والتحمل ضمن حدود الوقت. تقسم كل برج إلى سبعة وعشرين قسمًا وتدل على القوة والتحمل.",null,"c:27"],"vedic-d3-drekkana":["astro-maps","خريطة الإخوة والشجاعة (دريكانا)","خريطة الإخوة والشجاعة (دريكانا): إخوتك ومبادراتك ومهاراتك العملية. تقسم كل برج إلى ثلاثة أقسام وتدل على الإخوة والشجاعة والمبادرة.",null,"c:3"],"vedic-d30-trimshamsha":["astro-maps","خريطة التحديات (تريمشامشا)","خريطة التحديات (تريمشامشا): الاختبارات الخفية وما يتعبك دون أن يظهر. تقسم كل برج إلى ثلاثين قسمًا وتدل على الاختبارات الخفية.",null,"c:30"],"vedic-d4-chaturthamsha":["astro-maps","خريطة البيت والاستقرار (تشاتورثامشا)","خريطة البيت والاستقرار (تشاتورثامشا): السكن والعقار وما يمنحك الأمان. تقسم كل برج إلى أربعة وتدل على السكن والعقار والاستقرار.",null,"c:4"],"vedic-d40-khavedamsha":["astro-maps","خريطة التيسير والتعقيد (خافيدامشا)","خريطة التيسير والتعقيد (خافيدامشا): ما يساند المسار وما يعطله. تقسم كل برج إلى أربعين قسمًا وتدل على ما يساند مسارك وما يعطله.",null,"c:40"],"vedic-d45-akshavedamsha":["astro-maps","خريطة اتساق الاختيارات (أكشافيدامشا)","خريطة اتساق الاختيارات (أكشافيدامشا): عدسة واسعة للاختيارات. تقسم كل برج إلى خمسة وأربعين قسمًا وتدل على اتساق اختياراتك.",null,"c:45"],"vedic-d5-panchamsha":["astro-maps","خريطة النفوذ (بانتشامشا)","خريطة النفوذ (بانتشامشا): مكانتك وتأثيرك بين الناس. تقسم كل برج إلى خمسة أقسام وتدل على المكانة والنفوذ.",null,"c:5"],"vedic-d6-shashthamsha":["astro-maps","خريطة الضغوط (شاشثامشا)","خريطة الضغوط (شاشثامشا): ما يرهقك وكيف تتعامل معه. تقسم كل برج إلى ستة أقسام وتدل على الضغوط والتحديات اليومية.",null,"c:6"],"vedic-d60-shashtiamsha":["astro-maps","خريطة الأنماط العميقة (شاشتيامشا)","خريطة الأنماط العميقة (شاشتيامشا): قراءة تحتاج وقتًا معلومًا وفحص عينات الدقة. أدق الخرائط المقسمة. تقسم كل برج إلى ستين قسمًا وتدل على الأنماط العميقة.",null,"c:60"],"vedic-d7-saptamsha":["astro-maps","خريطة الأبناء (سابتامشا)","خريطة الأبناء (سابتامشا): الأبناء والإبداع وما تتركه بعدك. تقسم كل برج إلى سبعة أقسام وتدل على الأبناء والإبداع وما تتركه.",null,"c:7"],"vedic-d8-ashtamsha":["astro-maps","خريطة التحولات (أشتامشا)","خريطة التحولات (أشتامشا): المفاجآت وما يتغير في حياتك دفعة واحدة. تقسم كل برج إلى ثمانية أقسام وتدل على التحولات المفاجئة.",null,"c:8"],"vedic-moon-chart":["astro-maps","خريطة القمر (تشاندرا لاغنا)","خريطة تعتبر القمر هو الطالع، وتقرأ الحياة من مشاعرك. في الفلك الفيدي نضع القمر في البيت الأول بدل الطالع ونقرأ بقية الكواكب منه. نحصل على صورة لمشاعرك وعقلك وما يشعرك بالأمان.",null,"c:moon"],"vedic-nakshatra":["astro-maps","المنزل القمري (النكشاترا)","ما هو المنزل النجمي الذي كان قمرك فيه لحظة ولادتك؟ الفلك الفيدي يقسم الفلك إلى سبعة وعشرين منزلًا قمريًا تسمى نكشاترا. المنزل الذي كان القمر فيه لحظة ولادتك يحدد طابعك الداخلي ومزاجك، ومنه يبدأ حساب فترات الداشا.",null,"lunar"],"vedic-pratyantar":["astro-maps","براتيانتر داشا","داخل كل فترة صغرى تسع فترات أدق. هذه هي براتيانتر داشا. هي المستوى الثالث من نظام داشا فيمشوتاري بعد الكبرى والصغرى. كل فترة صغرى تتجزأ إلى تسع فترات دقيقة بترتيب الكواكب. تفيد في معرفة التوقيت الدقيق للأسابيع والأشهر.",null,"pratyantar"],"vedic-sade-sati":["astro-maps","ساتي ساتي (اختبار زحل)","فترة طويلة يمر فيها زحل حول قمرك الفيدي ويختبر ثباتك. هي فترة نحو سبع سنين ونصف حين يمر زحل في البرج قبل قمرك ثم عليه ثم بعده. تعتبر في الفلك الفيدي فترة اختبار ومسؤولية.",null,"sade"],"vedic-shadbala":["astro-maps","شادبالا","أي كوكب في خريطتك قوي وأيها يحتاج دعمًا؟ شادبالا تقيس. في الفلك الفيدي «شادبالا» ستة مصادر لقوة الكوكب: قوة الموضع والاتجاه والزمن والحركة والطبيعة والنظرة. تُجمع لتعطي رقمًا لكل كوكب، ثم يقارن بالحد المطلوب.",null,"shadbala"],"vedic-sun-chart":["astro-maps","خريطة الشمس (سوريا لاغنا)","خريطة تقرأ الحياة بالشمس كطالع: جوهرك وإرادتك. نضع الشمس في البيت الأول ونقرأ بقية الكواكب منها. تعبر عن الجوهر والإرادة والحضور وما يمنحك شعورًا بالقيمة.",null,"c:sun"],"vedic-varshaphala":["astro-maps","فارشافالا","الفارشافالا هي خريطة سنتك بحسب الفلك الفيدي. هي العودة الشمسية في الفلك الفيدي. تُحسب لحظة رجوع الشمس إلى موضعها النجمي في ميلادك، ومنها طالع السنة ونقطة مونثا وسيد السنة والقوى الخمسة.",null,"varshaphala"],"synastry":["compat","التوافق الفلكي","هو مقارنة خريطتي ميلاد شخصين. نقيس الزوايا بين كواكب الأول وكواكب الثاني، ونقرأ ما يظهر: انسجام، أو شدّ، أو انجذاب يصعب تفسيره. هو أدق من مقارنة برجين فقط.",null,null],"planetary-returns":["astro-maps","عودات الكواكب","حين يكمل كوكب دورته كاملة ويرجع إلى موضعه في خريطة ميلادك نسميها عودة. زحل يعود بعد نحو تسع وعشرين سنة، والمشتري بعد نحو اثنتي عشرة. هذه نقاط مراجعة في الحياة: ما بنيته وما تغيّر.",null,null],"secondary-progressions":["astro-maps","التقدم الثانوي","هو طريقة: نأخذ كل يوم بعد ميلادك ونعتبره سنة من عمرك. فمواضع الكواكب بعد ثلاثين يومًا من الميلاد تصف سن الثلاثين. القمر المتقدم يغيّر برجه كل سنتين ونصف تقريبًا، ويعكس تحول حاجاتك ومزاجك.",null,null],"solar-arc":["astro-maps","القوس الشمسي","نأخذ المسافة التي قطعتها الشمس المتقدمة منذ ميلادك ونضيفها إلى كل كوكب ونقطة في خريطتك. هكذا تتحرك الخريطة كلها بدرجة واحدة تقريبًا كل سنة، وحين تلمس نقطة قديمة نقطة جديدة يحدث التحول.",null,null],"draconic-chart":["astro-maps","الخريطة الدراكونية","هي خريطة تُبنى بوضع العقدة الشمالية عند أول برج الحمل، ثم تحرك كل الكواكب بنفس المقدار. تُنظر إليها كخريطة للروح: ما تريده في العمق، لا ما تظهره.",null,null],"annual-profections":["astro-maps","التوجيهات السنوية","في الفلك التقليدي، حين تولد تبدأ من البيت الأول. في عيد ميلادك الأول تنتقل إلى الثاني، وهكذا كل سنة إلى بيت جديد حتى الثاني عشر، ثم تعود. البيت الذي أنت فيه هذه السنة يحدد مجال اهتمامك، وحاكمه يسمى سيد السنة.",null,null],"eclipses":["astro-maps","الكسوف والخسوف","يحدثان قرب العقدتين القمريتين. الكسوف الشمسي يرتبط ببدايات جديدة، والخسوف القمري بنهايات ونتائج تظهر. تأثير كل واحد يظهر في البيت والكوكب الذي يلمسه في خريطتك.",null,null],"lunar-nodes":["astro-maps","العقد القمرية","هما نقطتان لا كوكبان: تقاطع مدار القمر مع مدار الشمس. العقدة الشمالية تشير إلى اتجاه النمو، والجنوبية إلى ما تتقنه وتعتاد عليه من الماضي. تسمى في الفلك الفيدي الراهو والكيتو.",null,null],"vedic-marriage-match":["vedic-match","توافق الزواج الفيدي","يقارن نظام الأشتاكوتا موضعي القمر في الخريطتين عبر ثمانية محاور، بإجمالي 36 نقطة. تعرض الأداة النقاط لكل محور على حدة، إلى جانب قراءة التوافق الفيدي.",null,null],"gene-keys":["gk","كيف تقرأ خريطة مفاتيح الجينات؟","تتوزع الخريطة على ١١ موضعًا ضمن ثلاثة مسارات: التفعيل والزهرة واللؤلؤة. الرقم قبل النقطة يحدد المفتاح، والرقم بعدها يحدد الخط الذي تُقرأ من خلاله دلالة المفتاح.",{"file":"gene-keys-sequences.webp","alt":"خريطة مفاتيح الجينات: إحدى عشرة نقطة موزّعة على مسارات التفعيل والزهرة واللؤلؤة في مثال افتراضي","width":960,"height":640},null],"tree-of-life":["tol","كيف تقرأ خريطة شجرة الحياة؟","توزّع الخريطة مواضع الكواكب والطالع على إحدى عشرة دائرة وثلاثة أعمدة. يمكنك بعدها قراءة طريق الشمس وطريق الطالع، والنظر في توزيع المواضع بين العمود الأوسط والعمودين الجانبيين.",null,null],"composite-chart":["compat","كيف تختلف الخريطة المركّبة عن السيناستري؟","السيناستري يقارن مواضع الكواكب بين خريطتين. أما الخريطة المركّبة فتُنشئ خريطة واحدة من نقاط المنتصف بينهما. بعد إدخال بيانات الشخصين تظهر العجلة والاتصالات داخل الخريطة المركّبة.",null,null],"name-numerology":["lifepath","أرقام الاسم: التعبير والرغبة والشخصية","كي تظهر قراءة الاسم، اكتب اسمك في الحقل المخصّص له مع تاريخ ميلادك. هذه القراءة منفصلة عن رقم مسار الحياة، الذي يُستخرج من تاريخ الميلاد وحده.",null,null],"vedic-varga-charts":["astro-maps","الخرائط الفيدية المقسَّمة","ابدأ بخريطة الميلاد D1، ثم افتح الخريطة الفرعية المناسبة لما تريد قراءته، مثل D9 للارتباط أو D10 للمهنة. تعتمد الخرائط المقسّمة على دقة وقت الميلاد.",null,null],"astrological-transit":["astro-maps","كيف تقرأ خريطة العبور؟","تعرض الخريطة مواقع الكواكب في التاريخ الذي تختاره فوق خريطة ميلادك. ابدأ بمقارنة بيوت الميلاد مع مواضع الكواكب العابرة، ثم انتقل إلى الزوايا بينهما.",null,null],"annual-return":["astro-maps","ما خريطة العودة السنوية؟","تعرض خريطة العودة مواقع الكواكب عند عودة الشمس إلى موضعها وقت ميلادك. ابدأ بقراءة طالع السنة وموقع الشمس فيها، ثم قارنها بخريطة الميلاد.",null,null]};
+  const guidePath=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).join('/');
+  const nativeIntro=document.querySelector('section.aq-native-context[aria-labelledby="aq-native-context-title"]');
+  const nativeEntry=PRECALC_GUIDES[guidePath];
+  const manualVedicGuide=new WeakMap();
+  const exampleDone=new WeakSet();
+  let activeGuide, activeKey, generatedGuide;
+  const modeKeys={solar:'solar-return',lunar:'lunar-return',returns:'planetary-returns',progressions:'secondary-progressions',solararc:'solar-arc',draconic:'draconic-chart',profections:'annual-profections',nodes:'lunar-nodes',transit:'astrological-transit',eclipses:'eclipses',year:'annual-return',sidereal:'vedic-chart'};
+  const defaultGuides={result:'natal-chart',mresult:'destiny-matrix','mxk-result':'destiny-matrix-child','mxc-result':'destiny-matrix-compatibility',lpresult:'life-path','syn-result':'life-path-compatibility','cp-out':'synastry','vm-out':'vedic-marriage-match','sj-result':'saju','kg-result':'nine-star-ki','zw-result':'zi-wei-dou-shu','gk-out':'gene-keys','tol-out':'tree-of-life'};
+  const vedicGuides=Object.fromEntries(Object.entries(PRECALC_GUIDES).filter(([,v])=>v[4]).map(([k,v])=>[v[4],k]));
+  document.addEventListener('click',e=>{
+    const button=e.target.closest?.('#astro-maps .vh-pre [data-g]');
+    if(button&&vedicGuides[button.dataset.g]){
+      manualVedicGuide.set(button.closest('#astro-maps'),button.dataset.g);schedule();
+    }
+  },true);
+  function guideKey(c,sec){
+    if(c.out==='eam-result'){
+      const mode=sec.dataset.eamPage||location.hash.split('/')[1]||'';
+      if(mode==='sidereal'){
+        const v=manualVedicGuide.get(sec)||nativeVedic();
+        if(vedicGuides[v])return vedicGuides[v];
+        if(guidePath==='vedic-varga-charts')return guidePath;
+      }
+      return modeKeys[mode]||null;
+    }
+    const def=defaultGuides[c.out];
+    if(def&&nativeEntry&&nativeEntry[0]===PRECALC_GUIDES[def]?.[0])return guidePath;
+    return def||null;
+  }
+  function hideGuide(n){
+    if(n&&!n.hidden)n.hidden=true;
+  }
+  function collapsibleGuideExamples(n) {
+    if(exampleDone.has(n))return;
+    for(const f of qa(n,':scope > figure')){
+      const img=qs(f,'img');
+      if(!img)continue;
+      img.loading='lazy';img.decoding='async';
+      const box=el('details','mx-guide-preview'),toggle=el('summary','','شاهد مثالًا توضيحيًا');
+      f.before(box);box.append(toggle,f);
+    }
+    exampleDone.add(n);
+  }
+  function makeGuide(key,info){
+    const n=el('aside','aqpg-guide'), title=el('h2','',info[1]);
+    title.id='aqpg-active-guide-title';n.setAttribute('aria-labelledby',title.id);
+    n.append(title,el('p','',info[2]));
+    const sample=info[3];
+    if(sample){
+      const f=el('figure'),img=el('img');img.src='/assets/images/chart-examples/'+sample.file;
+      img.alt=sample.alt;img.width=sample.width||720;img.height=sample.height||720;
+      img.loading='lazy';img.decoding='async';
+      f.append(img,el('figcaption','','مثال توضيحي من عقيق أسترو.'));
+      n.append(f);collapsibleGuideExamples(n);
+    }
+    n.dataset.aqpg=key;return n;
+  }
+  function syncPrecalc(c,form,out,sec) {
+    if(!c||!form||!out||!sec){hideGuide(activeGuide);return;}
+    const key=guideKey(c,sec), info=PRECALC_GUIDES[key];
+    // The four already-approved guides are independent of the shared card.
+    // Avoid adding a second block or changing any of their copy or examples.
+    const existing = (Object.hasOwn(defaultGuides,c.out)&&/^(mresult|mxk-result|mxc-result)$/.test(c.out)&&qs(sec,'.mx-route-guide'))
+      || (c.out==='result'&&qs(sec,'.nr-guide'));
+    if(!key||!info||existing){hideGuide(activeGuide);if(nativeIntro&&nativeEntry)hideGuide(nativeIntro);return;}
+    if(nativeIntro&&nativeEntry&&!nativeIntro.hasAttribute('data-aqpg'))nativeIntro.dataset.aqpg=guidePath;
+    const useNative=nativeIntro&&nativeEntry&&key===guidePath;
+    if(!useNative&&nativeIntro&&nativeEntry)hideGuide(nativeIntro);
+    const show=!!shown(form)&&(!shown(out)||out.hidden);
+    if(!show){hideGuide(activeGuide);if(useNative)hideGuide(nativeIntro);return;}
+    if(activeGuide&&activeKey!==key)hideGuide(activeGuide);
+    let next;
+    if(useNative){next=nativeIntro;next.classList.add('aqpg-guide');collapsibleGuideExamples(next);}
+    else if(generatedGuide?.dataset.aqpg===key){next=generatedGuide;}
+    else{
+      generatedGuide?.remove();next=generatedGuide=makeGuide(key,info);
+    }
+    if(next.parentElement!==sec)sec.append(next);
+    activeGuide=next;activeKey=key;
+    if(next.hidden)next.hidden=false;
+  }
+
   function sync(){
     const c=lookup();
     for(const card of qa(document,'.aq-result-banner[data-aqrb]')){
       if(card.dataset.aqrb!==c?.out||!shown(by(c.out)))card.remove();
     }
-    if(!c)return;
+    if(!c){syncPrecalc();return;}
     const out=by(c.out),f=by(c.form),sec=(out||f)?.closest('section.sec, section[data-matrix-flow]')||out?.closest('section');
+    syncPrecalc(c,f,out,sec);
     if(!out||!f||!sec)return;
     if(!out.hasAttribute('data-aqrb-result'))out.setAttribute('data-aqrb-result','');
     if(c.out==='eam-result'&&!by('eam-b-name')){
@@ -294,7 +380,7 @@
   function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;sync()})}}
   new MutationObserver(list=>{
     if(list.some(x=>!x.target.closest?.('[data-aqrb]')))schedule();
-  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden','data-vh']});
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden','data-vh','data-eam-page']});
   window.addEventListener('hashchange',schedule);
   window.addEventListener('aqeeq:chart-rendered',schedule);
   schedule();
