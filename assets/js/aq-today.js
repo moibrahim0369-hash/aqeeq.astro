@@ -3292,7 +3292,7 @@
       (d.upcoming.length ? '<section class="td-card td-changes"><h2>التغيّر التالي في السماء</h2><ul>' + d.upcoming.map(function (event) {
         return '<li><span>' + esc(event.label) + '</span>' + timeText(d,event.at,true) + '</li>';
       }).join('') + '</ul></section>' : '') +
-      '<nav class="td-related" aria-label="قراءات مرتبطة"><a href="/daily-horoscope/">توقعات برجك <span aria-hidden="true">←</span></a><a href="/live-sky/">السماء الآن <span aria-hidden="true">←</span></a></nav>';
+      '<nav class="td-related" aria-label="قراءات مرتبطة"><a href="/daily-horoscope/">توقع برجك القمري <span aria-hidden="true">←</span></a><a href="/live-sky/">السماء الآن <span aria-hidden="true">←</span></a></nav>';
   }
   var PARTS = { day:'نهار اليوم', night:'ليل اليوم', prevnight:'ليل الأمس قبل الشروق' };
   function hashState() {
