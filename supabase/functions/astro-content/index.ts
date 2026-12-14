@@ -3,6 +3,12 @@ const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':
 const response=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
 const PATH=/^[A-Za-z0-9_\-]+(\/[A-Za-z0-9_\-.]+){0,4}\.json$/;
 const DAILY_LIMIT=600,MAX_PATHS=40;
+/* Mapped to the editor-only "general references" shelf; exact natal readings stay available. */
+const internalReferenceId=/^natal\.reference\.(?:asteroids|arrows|asteroid_house|element|modality)\.|^natal\.reference\.house_position\.chiron\.|^natal\.reference\.planet\.chiron$/;
+function visibleFile(path:string, value:any, owner:boolean=false){
+  if(owner||path!=='interpretations/reference.json')return value;
+  return Array.isArray(value)?value.filter((entry:any)=>entry&&typeof entry.id==='string'&&!internalReferenceId.test(entry.id)):null;
+}
 Deno.serve(async req=>{
  if(req.method==='OPTIONS')return new Response('ok',{headers});if(req.method!=='POST')return response({error:'method_not_allowed'},405);
  try{
@@ -24,8 +30,8 @@ Deno.serve(async req=>{
    const {data,error}=await admin.from('astro_private_files').select(cols).in('path',paths);if(error)return response({error:'unavailable'},500);
    const files:any={};
    for(const r of (data||[]) as any[]){
-     if(review){ files[r.path]=r.payload??(r.payload_text?JSON.parse(r.payload_text):null); }
-     else{ files[r.path]={locked:true,hook:r.hook}; }
+     if(review){ files[r.path]=visibleFile(r.path,r.payload??(r.payload_text?JSON.parse(r.payload_text):null)); }
+     else{ files[r.path]={locked:true,hook:visibleFile(r.path,r.hook)}; }
    }
    return response({locked:!review,files});
   }
@@ -36,6 +42,6 @@ Deno.serve(async req=>{
   if(acc.error)return response({error:'unavailable'},500);
   if(acc.data?.ok!==true)return response({error:acc.data?.reason||'denied'},403);
   const {data,error}=await admin.from('astro_private_files').select('path,payload,payload_text').in('path',paths);if(error)return response({error:'unavailable'},500);
-  const files:any={};for(const r of data||[])files[r.path]=r.payload??(r.payload_text?JSON.parse(r.payload_text):null);return response({locked:false,files});
+  const files:any={};for(const r of data||[])files[r.path]=visibleFile(r.path,r.payload??(r.payload_text?JSON.parse(r.payload_text):null),owner);return response({locked:false,files});
  }catch{return response({error:'unavailable'},500);}
 });
