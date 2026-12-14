@@ -140,6 +140,13 @@
     }
     return '';
   }
+  // The shared legacy modal theme uses important selectors with many ID guards.
+  // Limit the inline theme overrides to Western natal reading chrome.
+  const readerStyle=(node,properties)=>{
+    if(!node)return;
+    for(const [name,value] of Object.entries(properties))node.style.setProperty(name,value,'important');
+    if(properties.color)node.style.setProperty('-webkit-text-fill-color','currentColor','important');
+  };
   function appendFact(parent,label,value) {
     if(!value || value==='—')return;
     const ch=make('div','nr-reading-fact'), dd=make('dd');
@@ -148,7 +155,11 @@
       if(i%2){const iso=make('bdi','',p);iso.dir='ltr';dd.append(iso);}
       else dd.append(document.createTextNode(p));
     }
-    ch.append(make('dt','',label),dd); parent.append(ch);
+    const dt=make('dt','',label);
+    readerStyle(dt,{color:'var(--nr-label,#66513d)'});
+    readerStyle(dd,{color:'var(--nr-ink,#382b21)'});
+    for(const iso of dd.querySelectorAll('bdi'))readerStyle(iso,{color:'inherit'});
+    ch.append(dt,dd); parent.append(ch);
   }
   const tidyReadingText=s=>String(s||'').normalize('NFKC').replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[\s\u200b]+/g,' ').trim();
   // Scope to the natal sheet. Keep the source corpus unmodified and ordinary life/routine advice intact.
@@ -268,7 +279,16 @@
     titleNode.tabIndex=-1;
     const h=titleNode.parentElement;
     h.querySelector('.nr-reading-kicker')?.remove();
-    h.prepend(make('p','nr-reading-kicker',isPoint?'النقاط الفلكية':sheetSpec[key].kind));
+    const kicker=make('p','nr-reading-kicker',isPoint?'النقاط الفلكية':sheetSpec[key].kind);
+    h.prepend(kicker);
+    readerStyle(head,{background:'var(--nr-head-surface,#faf0df)','box-shadow':'var(--nr-head-shadow,none)'});
+    readerStyle(kicker,{color:'var(--nr-label,#66513d)'});
+    readerStyle(titleNode,{color:'var(--nr-ink,#382b21)','font-size':'clamp(1.2rem,4.4vw,1.65rem)','text-shadow':'none'});
+    const icon=head.querySelector('.aqm-sheet-ic');
+    readerStyle(icon,{color:'var(--nr-label,#66513d)'});
+    for(const glyph of icon?.querySelectorAll('*')||[])readerStyle(glyph,{color:'inherit'});
+    const close=sheet.querySelector('.aqm-sheet-x');
+    readerStyle(close,{display:'grid','place-items':'center',color:'var(--nr-ink,#382b21)','z-index':'2','inline-size':'44px','block-size':'44px','inset-inline-start':'auto','inset-inline-end':'12px'});
     head.querySelector('.nr-reading-facts')?.remove();
     const facts=make('dl','nr-reading-facts');
     const rawDeg=numeric(position).match(/\d+(?:[.٫]\d+)?\s*°(?:\s*\d+\s*[′’'″])?/u)?.[0]||'';
