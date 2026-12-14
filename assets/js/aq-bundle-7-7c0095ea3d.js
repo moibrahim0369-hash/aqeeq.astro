@@ -4710,7 +4710,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   document.addEventListener('click', function (e) {
     var row = e.target.closest && e.target.closest('#result .nd-list .nd-row'); if (!row) return;
-    if (!row.querySelector('template.il-content') && !window.matchMedia('(max-width:820px)').matches) return;
+    if (!row.closest('.nr-reworked') && !row.querySelector('template.il-content') && !window.matchMedia('(max-width:820px)').matches) return;
     rowClick(row);
   });
 
