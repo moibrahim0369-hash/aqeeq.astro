@@ -220,3 +220,31 @@ html body #lifepath .lpx-wrap:has(.lpx-head[data-aqhero]) > .lpm-modes {
   }
 }
 }
+
+/* Insert the reading notes in the existing under-form guide, not the result. */
+html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details {
+  display:block;
+  margin-block:clamp(16px,4vw,25px);
+  padding-block:4px;
+  padding-inline-start:clamp(12px,3vw,18px);
+  border-inline-start:2px solid #c5a36d;
+  direction:rtl;
+  text-align:start;
+}
+html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details > .aqpg-detail {
+  font:500 clamp(.95rem,3.55vw,1.04rem)/1.9 "IBM Plex Sans Arabic",Cairo,system-ui,sans-serif;
+  color:#47342c;
+  text-align:start;
+  margin:0;
+  max-inline-size:70ch;
+  overflow-wrap:break-word;
+}
+html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details > .aqpg-detail + .aqpg-detail {
+  margin-block-start:12px;
+}
+.aqpg-detail-title {
+  color:#582838;
+  font-weight:750;
+  display:block;
+  margin-block-end:2px;
+}
