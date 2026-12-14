@@ -279,6 +279,10 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   'use strict';
   function settleForecastRoutes() {
+    [].forEach.call(document.querySelectorAll('a[href^="/today/"],a[href*="aqeeqastro.com/today/"]'), function (link) {
+      var item = link.closest('.aq-strip,.aqh-menu,.dr-quick,.aqn-web-route,.aqn-acc-panel,.aq-related,.aq-rel-grid,nav,li');
+      (item || link).style.display = 'none';
+    });
     [].forEach.call(document.querySelectorAll('a.aq-free-header[href*="daily-horoscope"]'), function (link) {
       link.href = '/signs/';
     });
