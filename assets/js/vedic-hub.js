@@ -384,32 +384,29 @@
     }
     draw(); return d;
   }
+  function requestedVedic() {
+    var value = new URLSearchParams(location.search).get('vedic') || window.AqNativeRoute?.params?.vedic || '';
+    if (value === 'lunar') value = 'nak';
+    return /^c:(?:[0-9]+|moon|sun)$/.test(value) && CH[value.slice(2)] ||
+      ['dasha','pratyantar','nak','sade','shadbala','ashtakavarga','varshaphala'].indexOf(value) !== -1 ? value : 'c:1';
+  }
   (function pre() {
     var form = document.getElementById('eam-form'); if (!form) return;
-    var nav = document.createElement('nav'); nav.className = 'vh-hub vh-pre'; nav.setAttribute('aria-label', 'أقسام الفلك الفيدي');
-    nav.innerHTML = tilesHTML(false);
-    var ask = document.createElement('div'); ask.className = 'vh-ask-head'; ask.hidden = true;
-    ask.innerHTML = '<button type="button" class="vh-ask-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>كل الأقسام</span></button><h3></h3><p></p>';
-    form.parentNode.insertBefore(nav, form); form.parentNode.insertBefore(ask, form);
-    function toAsk(g) {
-      TARGET = g;
-      var nm = g.indexOf('c:') === 0 ? chName(g.slice(2)) : ((tileOf(g) || [])[1] || ''), ds = g.indexOf('c:') === 0 ? CH[g.slice(2)][3] : ((tileOf(g) || [])[2] || '');
-      ask.querySelector('h3').textContent = nm; ask.querySelector('p').textContent = ds + '. أدخل بيانات ميلادك ثم اضغط احسب، وسنفتح لك هذه الصفحة مباشرة.';
-      ask.hidden = false; sec.classList.add('vh-ask');
-      try { history.pushState({ vha: 1 }, ''); PUSHED++; } catch (x) { }
-      setTimeout(function () { try { sec.querySelector('.y27-intro').scrollIntoView({ block: 'start' }); } catch (x) { } }, 40);
+    function syncEntry() {
+      var active = location.hash === '#astro-maps/sidereal' &&
+        !sec.classList.contains('eam-view-result');
+      if (active) TARGET = requestedVedic();
+      sec.classList.toggle('vh-ask', active);
     }
-    function toPick() { TARGET = null; ask.hidden = true; sec.classList.remove('vh-ask'); }
-    window.__vhToPick = toPick;
-    nav.addEventListener('click', function (e) { var b = e.target.closest('.vh-tile'); if (b) toAsk(b.dataset.g); });
-    ask.querySelector('.vh-ask-back').addEventListener('click', function () { if (PUSHED > 0) history.back(); else toPick(); });
-    setInterval(function () {
-      if (sec.classList.contains('eam-view-result') && sec.classList.contains('vh-ask')) { ask.hidden = true; sec.classList.remove('vh-ask'); }
-      var vedic = sec.getAttribute('data-eam-page') === 'sidereal';
-      if (!vedic && sec.classList.contains('vh-ask')) { ask.hidden = true; sec.classList.remove('vh-ask'); }
-      var on = vedic && !sec.classList.contains('eam-view-result') && !sec.classList.contains('vh-ask');
-      nav.hidden = !on;
-    }, 400);
+    syncEntry();
+    window.addEventListener('hashchange', syncEntry);
+    new MutationObserver(syncEntry).observe(sec, {
+      attributes: true, attributeFilter: ['class','data-eam-page']
+    });
+    // The form is the entry point; no legacy catalogue or synthetic card click.
+    form.addEventListener('submit', function () {
+      if (sec.getAttribute('data-eam-page') === 'sidereal') TARGET = requestedVedic();
+    }, true);
   })();
 
   function enhance(root) {
@@ -566,9 +563,16 @@
     advg.addEventListener('click', function (e) { var b = e.target.closest('.vh-tile'); if (b) show(b.dataset.g); });
     bar.querySelector('.vh-back').addEventListener('click', function () { show(result.__fromAdv ? 'adv' : 'hub'); });
     result.__show = show;
-    show('hub');
-    try { history.pushState({ vhr: 1 }, ''); PUSHED++; } catch (e) { }
-    if (TARGET && (TARGET !== 'expert' || isAdmin())) { var tg = TARGET; TARGET = null; show(tg); } else TARGET = null;
+    if (location.hash === '#astro-maps/sidereal') {
+      show(requestedVedic());
+      var back = bar.querySelector('.vh-back');
+      if (back) back.hidden = true;
+    } else {
+      show('hub');
+      try { history.pushState({ vhr: 1 }, ''); PUSHED++; } catch (e) { }
+      if (TARGET && (TARGET !== 'expert' || isAdmin())) show(TARGET);
+    }
+    TARGET = null;
     sec.classList.add('vh-on');
     result.classList.add('vh-ready');
   }
