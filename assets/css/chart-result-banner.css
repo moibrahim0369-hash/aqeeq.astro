@@ -128,3 +128,35 @@ html body #matrix .mxp-axes li > span {min-width:0}
     margin-block-end:clamp(16px,4vw,28px)!important;
   }
 }
+
+/* Shared opening rhythm, scoped to mounted calculator introductions. */
+html body section.sec [data-aqhero][data-aqhero] {text-align:center!important}
+html body section.sec [data-aqhero][data-aqhero] :is(.intro,.mxp-sub,.lpx-sub,.lpx-orn,.cpx-orn,.y27-orn):not(.aqhero-copy *) {
+  display:none!important
+}
+html body section.sec [data-aqhero-title][data-aqhero] > :is(h1,h2) {display:none!important}
+html body section.sec [data-aqhero][data-aqhero]:not([data-aqhero-title]) > h2,
+html body section.sec [data-aqhero][data-aqhero] :is(.mxp-titlerow h2,.aqhero-title) {
+  color:#332025!important;-webkit-text-fill-color:#332025!important;
+  font:750 clamp(1.95rem,6.1vw,3.35rem)/1.28 Amiri,Cairo,serif!important;
+  margin:8px 0!important;text-align:center!important;overflow-wrap:normal!important;text-wrap:balance;
+}
+.aqhero-copy {max-inline-size:min(100%,720px);margin:10px auto 0;padding-inline:4px;box-sizing:border-box}
+html body section.sec [data-aqhero][data-aqhero] .aqhero-hook {
+  display:block!important;color:#382933!important;text-align:center!important;
+  font:750 clamp(1.02rem,3.9vw,1.42rem)/1.55 "IBM Plex Sans Arabic",Cairo,sans-serif!important;
+  margin:0 auto 10px!important;max-inline-size:59ch;text-wrap:balance;
+}
+.aqhero-rule {display:block;inline-size:100%;block-size:0;border-block-start:1px solid #b69864;margin:0 auto 11px;}
+html body section.sec [data-aqhero][data-aqhero] .aqhero-lead {
+  display:block!important;max-inline-size:61ch;margin:0 auto!important;
+  color:#4a3b36!important;text-align:center!important;
+  font:500 clamp(.93rem,3.7vw,1.08rem)/1.83 "IBM Plex Sans Arabic",Cairo,sans-serif!important;
+}
+html body section.sec [data-aqhero][data-aqhero] {overflow:clip;min-inline-size:0}
+.aqhero-copy {overflow-wrap:anywhere}
+@layer aq-calculator-guide-dedupe {
+  #lifepath:has(.aqpg-guide[data-aqpg]) .aq-mx-about > .aq-mx-def,
+  #matrix-compat:has(.mx-route-guide) #mxc-explain,
+  #matrix-child:has(.mx-route-guide) #mxk-explain {display:none!important}
+}
