@@ -242,20 +242,37 @@
       (wrapper||list).remove();
     }
   }
-  let submitBusy=false, resumeSubmit=false, submitTimer, statusNode;
+  const flowIntro=page.querySelector('.ntx-head');
+  let submitBusy=false, resumeSubmit=false, waitingForFull=false, submitTimer, statusNode;
+  let submitLabel, originalSubmitText;
+  function showFormLayout(){
+    root.hidden=true;root.style.display='none';
+    form.hidden=false;form.style.display='';
+    if(flowIntro){flowIntro.hidden=false;flowIntro.style.display='';}
+  }
+  function showResultLayout(){
+    form.hidden=true;form.style.display='none';
+    if(flowIntro){flowIntro.hidden=true;flowIntro.style.display='none';}
+    root.hidden=false;root.style.display='block';
+  }
+  function alignNatal(target){
+    const header=document.querySelector('.aqh')?.getBoundingClientRect();
+    const offset=Math.max(104,header?.bottom||0)+12;
+    const top=target.getBoundingClientRect().top-offset;
+    if(/auto|scroll/.test(getComputedStyle(page).overflowY)&&page.scrollHeight>page.clientHeight+4)
+      page.scrollTo({top:Math.max(0,page.scrollTop+top),behavior:'instant'});
+    else window.scrollTo({top:Math.max(0,window.scrollY+top),behavior:'instant'});
+  }
   const ferr=document.getElementById('ferr');
   function stopSubmit(message=''){
-    submitBusy=false;clearTimeout(submitTimer);
+    if(message&&waitingForFull)showFormLayout();
+    waitingForFull=false;submitBusy=false;clearTimeout(submitTimer);
     page.removeAttribute('data-nr-preparing');
-    const flowIntro=page.querySelector('.ntx-head');
-    if(message && !root.hidden && !root.querySelector(':scope > :is(.nr-reworked,.pd-root)')){
-      root.hidden=true;root.style.display='none';
-      form.hidden=false;form.style.display='';
-      if(flowIntro){flowIntro.hidden=false;flowIntro.style.display='';}
-    }
+    if(submitLabel)submitLabel.textContent=originalSubmitText;
+    submitLabel=null;originalSubmitText=null;
     form.querySelector('[data-nr-submit-busy]')?.removeAttribute('aria-disabled');
     form.querySelector('[data-nr-submit-busy]')?.removeAttribute('data-nr-submit-busy');
-    if(statusNode){statusNode.textContent=message;statusNode.hidden=!message;}
+    if(statusNode){statusNode.classList.remove('nr-submit-announcement');statusNode.textContent=message;statusNode.hidden=!message;}
   }
   if(page.hasAttribute('data-nr-compact')){
     statusNode=make('p','nr-submit-status');statusNode.hidden=true;statusNode.setAttribute('role','status');
@@ -269,7 +286,12 @@
       const control=e.submitter||form.querySelector('button[type=submit]');
       if(control){control.dataset.nrSubmitBusy='1';control.setAttribute('aria-disabled','true');}
       if(ferr)ferr.hidden=true;
-      statusNode.textContent='جارٍ تجهيز تفاصيل خريطتك…';statusNode.hidden=false;
+      submitLabel=control?.querySelector('span')||null;
+      originalSubmitText=submitLabel?.textContent;
+      if(submitLabel)submitLabel.textContent='جارٍ تجهيز الخريطة…';
+      statusNode.textContent='جارٍ تجهيز الخريطة…';
+      statusNode.classList.toggle('nr-submit-announcement',!!submitLabel);
+      statusNode.hidden=false;
       submitTimer=setTimeout(()=>stopSubmit('تعذّر تجهيز الخريطة الآن. حاول مرة أخرى.'),20000);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
         if(!submitBusy||!form.isConnected||form.hidden){stopSubmit();return;}
@@ -279,7 +301,7 @@
         }finally{
           resumeSubmit=false;
           if(ferr&&!ferr.hidden)stopSubmit();
-          else if(!form.hidden&&root.hidden&&!['ym','y'].includes(document.getElementById('f-datelevel')?.value))stopSubmit();
+          else if(!waitingForFull&&!form.hidden&&root.hidden&&!['ym','y'].includes(document.getElementById('f-datelevel')?.value))stopSubmit();
         }
       }));
     },true);
@@ -534,7 +556,7 @@
   let current=window.AqeeqChartContext?.getNatal?.(), activeCard;
   function mount() {
     const box=root.querySelector(':scope > .nd-root');
-    if(root.hidden){
+    if(root.hidden&&!waitingForFull){
       if(activeCard){activeCard.remove();activeCard=null;}
       page.classList.remove('aq-has-pcard');
       return;
@@ -559,7 +581,21 @@
     const actions=make('div','nr-actions'), exports=make('div','nr-actions nr-export-actions'), status=make('p','nr-card-status');
     status.setAttribute('role','status');
     const edit=button('تعديل البيانات','edit','btn-edit-chart nr-primary'), fresh=button('حساب خريطة جديدة','add','btn-edit-chart');
-    fresh.addEventListener('click',clearPerson);
+    function openForm(clear){
+      stopSubmit();
+      if(clear)clearPerson();
+      showFormLayout();
+      card.remove();activeCard=null;
+      page.querySelector('.aq-pcard')?.remove();
+      page.classList.remove('aq-has-pcard');
+      const target=flowIntro?.querySelector('.nr-title')||form;
+      target.tabIndex=-1;
+      // Do not focus a text input and trigger the mobile keyboard or browser zoom.
+      target.focus({preventScroll:true});
+      alignNatal(flowIntro||form);
+    }
+    edit.addEventListener('click',e=>{e.stopPropagation();openForm(false);});
+    fresh.addEventListener('click',e=>{e.stopPropagation();openForm(true);});
     actions.append(edit,fresh);
     const img=button('تنزيل صورة الخريطة','image'), pdf=button('حفظ البيانات PDF','file');
     img.addEventListener('click',()=>{
@@ -588,21 +624,25 @@
     box.querySelectorAll(':scope > .nd-chips, :scope > .nd-title').forEach(n=>n.remove());
     box.classList.add('nr-reworked');
     root.classList.remove('nd-busy');
+    if(waitingForFull)showResultLayout();
     if(submitBusy)stopSubmit();
     removeInternalReferences();
     new MutationObserver(()=>{removeInternalReferences();refreshOpenReading(box);}).observe(box,{childList:true,subtree:true});
-    // The pending result had no layout box, so the legacy smooth scroll did not start.
-    // Anchor the complete summary now, in the same rendering turn as the reveal.
-    const header=document.querySelector('.aqh')?.getBoundingClientRect();
-    const top=Math.max(104, header?.bottom || 0)+12;
-    const delta=card.getBoundingClientRect().top-top;
-    if (/auto|scroll/.test(getComputedStyle(page).overflowY) && page.scrollHeight>page.clientHeight+4) {
-      page.scrollTo({top:Math.max(0,page.scrollTop+delta),behavior:'instant'});
-    } else {
-      window.scrollTo({top:Math.max(0,window.scrollY+delta),behavior:'instant'});
-    }
+    alignNatal(card);
   }
-  window.addEventListener('aqeeq:chart-rendered',e=>{current=e.detail;mount();});
+  window.addEventListener('aqeeq:chart-rendered',e=>{
+    current=e.detail;
+    if(submitBusy&&page.hasAttribute('data-nr-compact')){
+      waitingForFull=true;
+      // The base calculator returns after setting result.hidden=false. Reset it
+      // before paint so the approved form selectors stay active until dashboard commit.
+      queueMicrotask(()=>{
+        if(!waitingForFull)return;
+        showFormLayout();
+        mount();
+      });
+    }else mount();
+  });
   new MutationObserver(mount).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   mount();
 })();
