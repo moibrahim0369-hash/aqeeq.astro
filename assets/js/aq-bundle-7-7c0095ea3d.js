@@ -5591,8 +5591,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function mount(host, ch, natal, only) {
     if (!host || !window.AqVedic) return;
-    var cur = only === undefined ? 1 : only, style = 'n';
-    try { style = localStorage.getItem('aq-vedic-style') === 's' ? 's' : 'n'; } catch (e) {}
+    var cur = only === undefined ? 1 : only, style = 's';
+    try { style = localStorage.getItem('aq-vedic-style') === 'n' ? 'n' : 's'; } catch (e) {}
     function draw() {
       var v = VARGAS.filter(function (x) { return x[0] === cur; })[0], map = build(ch, cur), title = 'مخطط ' + v[1] + ' · ' + v[2];
       var sig = v[4] ? map.items.filter(function (x) { return x.key === v[4]; })[0] : null;
