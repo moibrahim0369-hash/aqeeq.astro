@@ -323,7 +323,7 @@
     setupReadingSheet(sheet,body,head);
     const panelBox=sheet.querySelector('.aqm-sheet-panel');
     readerStyle(panelBox,{'max-block-size':'min(90dvh, 830px)','box-sizing':'border-box','display':'flex','flex-direction':'column','overflow':'hidden'});
-    readerStyle(head,{flex:'0 0 auto','max-block-size':'none','min-block-size':'min-content',position:'relative',inset:'auto',transform:'none',overflow:'visible','z-index':'1','padding-block':'12px','margin-block':'0'});
+    readerStyle(head,{flex:'0 0 auto','max-block-size':'none','min-block-size':'min-content',position:'relative',inset:'auto',transform:'none',overflow:'visible','z-index':'1','padding-block':'8px','margin-block':'0'});
     readerStyle(body,{flex:'1 1 auto','min-block-size':'0','max-block-size':'none',position:'relative',inset:'auto',transform:'none','overflow-y':'auto'});
     readerStyle(foot,{flex:'0 0 auto',transform:'none'});
     readerStyle(sheet.querySelector('.aqm-sheet-grip'),{display:'none'});
@@ -341,12 +341,10 @@
     h.prepend(kicker);
     readerStyle(head,{background:'var(--nr-head-surface,#faf0df)','box-shadow':'var(--nr-head-shadow,none)'});
     readerStyle(kicker,{color:'var(--nr-label,#66513d)'});
-    readerStyle(titleNode,{color:'var(--nr-ink,#382b21)','font-size':'clamp(1.2rem,4.4vw,1.65rem)','text-shadow':'none'});
+    readerStyle(titleNode,{color:'var(--nr-ink,#382b21)','font-size':'clamp(1.08rem,4vw,1.45rem)','text-shadow':'none'});
     const icon=head.querySelector('.aqm-sheet-ic');
     readerStyle(icon,{color:'var(--nr-label,#66513d)'});
     for(const glyph of icon?.querySelectorAll('*')||[])readerStyle(glyph,{color:'inherit'});
-    const close=sheet.querySelector('.aqm-sheet-x');
-    readerStyle(close,{display:'grid','place-items':'center',color:'var(--nr-ink,#382b21)','z-index':'2','inline-size':'44px','block-size':'44px','inset-inline-start':'auto','inset-inline-end':'12px'});
     head.querySelector('.nr-reading-facts')?.remove();
     const facts=make('dl','nr-reading-facts');
     const rawDeg=numeric(position).match(/\d+(?:[.٫]\d+)?\s*°(?:\s*\d+\s*[′’'″])?/u)?.[0]||'';
@@ -380,7 +378,11 @@
       const nextLabel=isPoint?'النقطة التالية':sheetSpec[key].next;
       const btn=make('button','nr-reading-next');
       btn.type='button';
-      btn.append(make('span','',nextLabel),make('strong','',nextTitle));
+      const label=make('span','nr-next-copy');
+      label.append(make('span','nr-next-label',nextLabel),make('strong','nr-next-title',nextTitle));
+      const arrow=make('span','nr-next-arrow','←');
+      arrow.setAttribute('aria-hidden','true');
+      btn.append(label,arrow);
       btn.onclick=()=>{if(next.isConnected&&!sheet.classList.contains('is-closing'))next.click();};
       foot.prepend(btn);
     }
