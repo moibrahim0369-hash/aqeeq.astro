@@ -132,3 +132,45 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', polishMapsHub, { once: true });
   else polishMapsHub();
 })();
+
+
+/* دليل الخرائط: بطاقات مضغوطة بدل البانرات الأفقية الطويلة. */
+(function () {
+  'use strict';
+  var labels = {
+    '/vedic-d1-rashi/': 'D1 · راشي',
+    '/vedic-chart/': 'D1 · راشي',
+    '/vedic-sun-chart/': 'Sūrya Lagna · الشمس',
+    '/vedic-moon-chart/': 'Chandra Lagna · القمر',
+    '/vedic-d9-navamsa/': 'D9 · نافامشا',
+    '/vedic-d10-dashamsha/': 'D10 · داشامشا',
+    '/vedic-d2-hora/': 'D2 · هورا',
+    '/vedic-d60-shashtiamsha/': 'D60 · شاستيامشا',
+    '/vedic-nakshatra/': 'Nakshatra · النكشاترا',
+    '/natal-chart/': 'Natal Chart · غربية',
+    '/astrological-transit/': 'Transits · العبور',
+    '/solar-return/': 'Solar Return · عودة',
+    '/synastry/': 'Synastry · توافق'
+  };
+  function compactCards() {
+    var hub = document.getElementById('individual');
+    if (!hub || hub.classList.contains('aq-maps-grid')) return;
+    hub.classList.add('aq-maps-grid');
+    [].forEach.call(hub.querySelectorAll('.mg-cards .mg-row'), function (card) {
+      var href = card.getAttribute('href') || '';
+      var copy = card.querySelector('.mg-copy');
+      if (copy && labels[href] && !copy.querySelector('.mg-card-meta')) {
+        var meta = document.createElement('span');
+        meta.className = 'mg-card-meta';
+        meta.textContent = labels[href];
+        copy.insertBefore(meta, copy.firstChild);
+      }
+    });
+    var style = document.createElement('style');
+    style.id = 'aq-maps-grid-style';
+    style.textContent = '#individual.aq-maps-grid .mg-cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px!important}#individual.aq-maps-grid .mg-cards .mg-row{display:flex!important;flex-direction:column;align-items:stretch;gap:12px!important;min-height:0;padding:13px!important;border-radius:20px!important}#individual.aq-maps-grid .mg-cards .mg-art{width:100%;height:100px;aspect-ratio:auto!important;flex:none;border-radius:14px!important}#individual.aq-maps-grid .mg-cards .mg-art svg{width:82%;max-height:92px}#individual.aq-maps-grid .mg-cards .mg-copy{display:flex;flex:1;flex-direction:column;min-width:0}#individual.aq-maps-grid .mg-card-meta{display:block;min-height:18px;margin:0 0 5px;color:#987544;font-size:.7rem;font-weight:800;letter-spacing:.015em;line-height:1.35}#individual.aq-maps-grid .mg-cards .mg-copy :is(h2,h3){font-size:1.04rem!important;line-height:1.35;margin:0 0 7px!important;color:#5a1931!important}#individual.aq-maps-grid .mg-cards .mg-copy p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;margin:0!important;padding-top:8px;border-top:1px solid rgba(183,138,82,.24);font-size:.82rem!important;line-height:1.65!important}#individual.aq-maps-grid .mg-cards .mg-copy .mg-detail{display:none!important}#individual.aq-maps-grid .mg-cards .mg-link{margin-top:auto!important;min-height:0!important;padding:10px 0 0!important;background:transparent!important;color:#722b45!important;font-size:.8rem!important;font-weight:800!important;box-shadow:none!important}#individual.aq-maps-grid .mg-cards .mg-link span[aria-hidden="true"]{font-size:1.05rem}#individual.aq-maps-grid .mg-cards .mg-row:after{inset-inline:14px!important}#individual.aq-maps-grid .mg-cards .mg-row:hover .mg-link{background:transparent!important;color:#4f1730!important}@media(max-width:820px){#individual.aq-maps-grid .mg-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}#individual.aq-maps-grid .mg-cards .mg-row{padding:12px!important;gap:10px!important}#individual.aq-maps-grid .mg-cards .mg-art{height:88px}#individual.aq-maps-grid .mg-cards .mg-copy :is(h2,h3){font-size:.96rem!important}#individual.aq-maps-grid .mg-cards .mg-copy p{font-size:.76rem!important;line-height:1.58!important;-webkit-line-clamp:3}#individual.aq-maps-grid .mg-card-meta{font-size:.64rem;margin-bottom:4px}#individual.aq-maps-grid .mg-cards .mg-link{font-size:.73rem!important;padding-top:8px!important}}@media(max-width:360px){#individual.aq-maps-grid .mg-cards{grid-template-columns:1fr}#individual.aq-maps-grid .mg-cards .mg-row{display:grid!important;grid-template-columns:92px minmax(0,1fr)}#individual.aq-maps-grid .mg-cards .mg-art{height:92px;grid-row:span 1}}';
+    document.head.appendChild(style);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', compactCards, { once: true });
+  else compactCards();
+})();
