@@ -6,7 +6,7 @@
   function paint() {
     frame = 0;
     for (const link of home.querySelectorAll('#dfx-chips a[href="/?forecast=today#signs"], #dfx-chips a[href="/signs/#free-forecasts"]')) {
-      link.href = '/daily-horoscope/?forecast=today';
+      link.href = '/signs/?period=today';
     }
     const rail = home.querySelector('#nowtr .nt-track');
     if (rail === last) return;
