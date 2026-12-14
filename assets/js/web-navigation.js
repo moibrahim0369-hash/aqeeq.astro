@@ -100,3 +100,35 @@ document.addEventListener('DOMContentLoaded', function () {
     if (href) card.setAttribute('href', href);
   });
 }, {once:true});
+
+
+/* دليل الخرائط: يحوّل رأس الدليل من صفحة تحريرية إلى مدخل واضح للخرائط. */
+(function () {
+  'use strict';
+  function polishMapsHub() {
+    var hub = document.getElementById('individual');
+    if (!hub || hub.classList.contains('aq-maps-atelier')) return;
+    hub.classList.add('aq-maps-atelier');
+
+    var kicker = hub.querySelector('.mg-kicker');
+    var title = hub.querySelector('#ind-h');
+    var lead = hub.querySelector('.mg-lead');
+    if (kicker) kicker.textContent = 'كل المدارس · كل القراءات';
+    if (title) title.textContent = 'خرائط عقيق';
+    if (lead) lead.textContent = 'من خريطة الميلاد والفيدا إلى الأرقام والتوافق: اختر المدرسة، ثم افتح القراءة التي تناسب سؤالك.';
+
+    [].forEach.call(hub.querySelectorAll('.mg-panel-intro'), function (intro) {
+      var head = intro.querySelector('h2');
+      if (head) head.textContent = 'ابدأ بهذه الخرائط';
+      [].forEach.call(intro.querySelectorAll('p,.mg-jump'), function (item) { item.remove(); });
+    });
+    [].forEach.call(hub.querySelectorAll('.mg-chart-label'), function (label) { label.remove(); });
+
+    var style = document.createElement('style');
+    style.id = 'aq-maps-atelier-style';
+    style.textContent = '#individual.aq-maps-atelier .mg-intro{position:relative;margin-bottom:26px;padding:8px 0 3px;text-align:center}#individual.aq-maps-atelier .mg-intro:after{content:"";display:block;width:70px;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#b78a52,transparent)}#individual.aq-maps-atelier .mg-kicker{letter-spacing:.08em;color:#9a7541}#individual.aq-maps-atelier .mg-intro h1{font-family:Amiri,serif!important;font-size:clamp(2.35rem,8vw,4.7rem)!important;color:#5a1931!important}#individual.aq-maps-atelier .mg-lead{max-width:37ch;margin:12px auto 0;color:#685754}#individual.aq-maps-atelier .mg-tablist{margin:0 0 28px;padding:13px;border:1px solid rgba(183,138,82,.34);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(247,237,216,.7));box-shadow:0 14px 32px rgba(80,34,42,.1),inset 0 1px 0 rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#individual.aq-maps-atelier .mg-tab{border-radius:15px!important;border:1px solid rgba(174,142,92,.22)!important;background:rgba(255,255,255,.62)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}#individual.aq-maps-atelier .mg-tab[aria-selected="true"],#individual.aq-maps-atelier .mg-tab.is-active{background:linear-gradient(135deg,#f6e5ad,#e7c982)!important;border-color:#b78a52!important;box-shadow:0 7px 16px rgba(121,79,41,.19),inset 0 1px 0 rgba(255,255,255,.72)!important;color:#5e2a35!important}#individual.aq-maps-atelier .mg-panel-intro{margin:0 0 18px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-align:right}#individual.aq-maps-atelier .mg-panel-intro .mg-group{margin:0!important;padding:0 0 11px!important;border-bottom:1px solid rgba(183,138,82,.45);color:#6b2239!important;font-size:1.28rem!important}#individual.aq-maps-atelier .mg-cards{display:grid;gap:16px}#individual.aq-maps-atelier .mg-cards .mg-row{position:relative;overflow:hidden;border:1px solid rgba(183,138,82,.34)!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(250,241,225,.79))!important;box-shadow:0 14px 28px rgba(70,23,40,.1),inset 0 1px 0 rgba(255,255,255,.92)!important;transform:translateZ(0);transition:transform .2s ease,box-shadow .2s ease}#individual.aq-maps-atelier .mg-cards .mg-row:after{opacity:.22!important}#individual.aq-maps-atelier .mg-cards .mg-row:active{transform:translateY(1px) scale(.99);box-shadow:0 8px 16px rgba(70,23,40,.12)!important}#individual.aq-maps-atelier .mg-cards .mg-art{border-radius:17px!important;background:linear-gradient(145deg,#fffdf8,#f2e4d6)!important;box-shadow:inset 0 1px 0 #fff,0 6px 15px rgba(91,46,28,.08)}@media(min-width:700px){#individual.aq-maps-atelier .mg-cards .mg-row:hover{transform:translateY(-3px);box-shadow:0 20px 34px rgba(70,23,40,.14),inset 0 1px 0 rgba(255,255,255,.95)!important}}@media(max-width:520px){#individual.aq-maps-atelier .mg-tablist{padding:10px;border-radius:20px;margin-bottom:23px}#individual.aq-maps-atelier .mg-cards{gap:13px}#individual.aq-maps-atelier .mg-cards .mg-row{border-radius:19px!important}}';
+    document.head.appendChild(style);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', polishMapsHub, { once: true });
+  else polishMapsHub();
+})();
