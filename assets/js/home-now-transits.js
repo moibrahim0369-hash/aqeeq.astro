@@ -221,10 +221,14 @@
     else h = cons(it.s, it.p === 'eclipse' ? null : it.p);
     return '<span class="nt-cons' + (it.kind === 'aspect' ? ' nt-two' : '') + '">' + h + '</span>';
   }
+  function pageURL(id) {
+    var q=new URLSearchParams({at:String(Math.round(nowMs()))});
+    if(id) q.set('t',id);
+    return '/transits/now/?'+q.toString();
+  }
   function card(it) {
-    var u = trURL(it);
-    var open = u ? '<a class="nt-card" href="' + esc(u) + '" data-id="' + esc(it.id) + '"' : '<button type="button" class="nt-card" data-id="' + esc(it.id) + '"';
-    var shut = u ? '</a>' : '</button>';
+    var open = '<a class="nt-card" href="' + esc(pageURL(it.id)) + '" data-id="' + esc(it.id) + '"';
+    var shut = '</a>';
     return open + ' style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
       '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
@@ -448,12 +452,12 @@
     HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبارات الفلكية الآن، غربي وفيدي');
     ts.parentNode.insertBefore(HOME, ts); renderHome();
     HOME.addEventListener('click', function (e) {
-      if (e.target.closest('[data-open-page]')) return openPage();
+      if (e.target.closest('[data-open-page]')) return location.assign(pageURL());
       /* زر الشهر يفتح نفس تقويم قسم التوقعات، والشيبس تختار اليوم من نفس المفتاح */
       if (e.target.closest('.nt-calbtn')) { var cb = document.querySelector('#dfx .dfx-calbtn'); if (cb) cb.click(); return; }
       var ch = e.target.closest('.nt-chip');
       if (ch) { if (!ch.disabled && window.AqDay) window.AqDay.set(+ch.getAttribute('data-ms')); return; }
-      cardTap(e, e.target.closest('.nt-card'));
+      // Cards are normal links to the selected transit, angle or phase.
     });
     if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
     return true;
@@ -462,11 +466,11 @@
   /* ---- صفحة مستقلة: /transits/now/ (كل العبورات) و ?t=<id> (عبور واحد) ----
      نفس المكوّنات ونفس الأنماط، لكن في تدفّق الصفحة لا في نافذة فوقها. */
   function oneCard(it) {
-    var u = trURL(it), href = u || ('?t=' + encodeURIComponent(it.id));
+    var href = pageURL(it.id);
     return '<a class="nt-card" href="' + esc(href) + '" style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
       '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') +
-      '<span class="nt-more">' + (u ? 'الصفحة' : 'التفاصيل') + '<i>←</i></span></span>' +
+      '<span class="nt-more">' + 'التفاصيل' + '<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span></a>';
   }
   function renderAll(root) {
@@ -481,13 +485,16 @@
     if (window.AqUpGlyphs) window.AqUpGlyphs();
   }
   function renderOne(root, it) {
+    document.title = it.title + ' | عقيق أسترو';
+    var oldHeading=document.querySelector('.nt-h1'); if(oldHeading) oldHeading.hidden=true;
+    var idx=ITEMS.indexOf(it), next=ITEMS.length>1 ? ITEMS[(idx+1)%ITEMS.length] : null;
     root.innerHTML = '<div class="nt-bg" style="--bg:url(' + esc(it.bg) + ')"></div><div class="nt-sin">' +
-      '<div class="nt-backbar"><a class="nt-back" href="/transits/now/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>كل العبورات</span></a></div>' +
+      '<div class="nt-backbar"><a class="nt-back" href="' + esc(pageURL()) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>كل العبورات</span></a></div>' +
       '<article class="nt-one">' +
       '<div class="nt-top"><div class="nt-big">' + visual(it) + '</div><span class="nt-tg">' + it.school + (it.kind === 'aspect' ? ' · زاوية' : it.kind === 'phase' ? ' · طور القمر' : it.kind === 'retro' ? ' · تراجع' : '') + '</span>' +
       '<div class="nt-orn"><i></i><b>✦</b><i></i></div><h1>' + esc(it.title) + '</h1><p class="nt-ss">' + esc(it.sub) + '</p></div>' +
       '<div class="nt-mtr"></div><div class="nt-pan"><div class="nt-txt"><p class="nt-wait">جارٍ تحميل النص…</p></div></div>' +
-      '<div class="nt-foot"><a class="nt-b1" href="/transits/now/">كل العبورات الآن</a></div></article></div>';
+      '<div class="nt-foot"><a class="nt-b1" href="' + esc(pageURL()) + '">كل العبورات الآن</a>' + (next ? '<a class="nt-b2" href="' + esc(pageURL(next.id)) + '">التالي: ' + esc(next.title) + '<i>←</i></a>' : '') + '</div></article></div>';
     if (window.AqUpGlyphs) window.AqUpGlyphs();
     var mb = root.querySelector('.nt-mtr');
     try { var L = meters(it); if (mb) { mb.innerHTML = L.map(meterHTML).join(''); if (!L.length) mb.remove(); } } catch (e) { if (mb) mb.remove(); }
@@ -501,7 +508,11 @@
   function standalone() {
     var root = document.getElementById('nowtr-standalone');
     if (!root || !window.Astro) return false;
-    if (!ITEMS.length) { try { ITEMS = build(); } catch (e) { return false; } }
+    if (!ITEMS.length) {
+      var raw=new URLSearchParams(location.search).get('at')||'', ms=/^\d{13}$/.test(raw)?Number(raw):0;
+      if(window.AqDay && ms>=Date.UTC(2001,8,9) && ms<Date.UTC(2101,0,1)) window.AqDay.set(ms);
+      try { ITEMS = build(); } catch (e) { return false; }
+    }
     var want = root.getAttribute('data-nowtr-item') || null; try { want = (new URLSearchParams(location.search)).get('t') || want; } catch (e) { }
     if (want) {
       var it = ITEMS.filter(function (x) { return x.id === want; })[0];
