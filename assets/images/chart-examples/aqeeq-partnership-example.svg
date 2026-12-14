@@ -70,27 +70,27 @@
         <!-- العُقد التفاعلية (المعرّفات مطابقة لأقسام الأكورديون) -->
         
         <g class="aqm-node aqm-node-corner aqm-node-primary" transform="translate(130, 400)">
-          <circle cx="0" cy="0" r="26" class="aqm-node-bg" style="fill:#8E6E85" />
+          <circle cx="0" cy="0" r="26" class="aqm-node-bg" style="fill:#87677E" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">8</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#FFFFFF">8</text>
         </g>
         
         <g class="aqm-node aqm-node-corner aqm-node-primary" transform="translate(400, 130)">
-          <circle cx="0" cy="0" r="26" class="aqm-node-bg" style="fill:#8E6E85" />
+          <circle cx="0" cy="0" r="26" class="aqm-node-bg" style="fill:#87677E" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">8</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#FFFFFF">8</text>
         </g>
         
         <g class="aqm-node aqm-node-corner aqm-node-primary" transform="translate(670, 400)">
           <circle cx="0" cy="0" r="26" class="aqm-node-bg" style="fill:#8B263E" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">10</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#FFFFFF">10</text>
         </g>
         
         <g class="aqm-node aqm-node-corner aqm-node-primary" transform="translate(400, 670)">
           <circle cx="0" cy="0" r="26" class="aqm-node-bg" style="fill:#8B263E" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">17</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#FFFFFF">17</text>
         </g>
         
         <g class="aqm-node aqm-node-corner" transform="translate(400, 602)">
@@ -102,7 +102,7 @@
         <g class="aqm-node aqm-node-corner" transform="translate(400, 535)">
           <circle cx="0" cy="0" r="19" class="aqm-node-bg" style="fill:#C06C54" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">6</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#191318">6</text>
         </g>
         
         <g class="aqm-node aqm-node-ancestral" transform="translate(210, 210)">
@@ -192,13 +192,13 @@
         <g class="aqm-node aqm-node-chakra" transform="translate(202, 400)">
           <circle cx="0" cy="0" r="17" class="aqm-node-bg" style="fill:#4E7988" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">5</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#FFFFFF">5</text>
         </g>
         
         <g class="aqm-node aqm-node-chakra" transform="translate(265, 400)">
           <circle cx="0" cy="0" r="17" class="aqm-node-bg" style="fill:#7EA0B7" />
           
-          <text x="0" y="0" class="aqm-node-text" font-size="22" font-weight="bold" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central">15</text>
+          <text x="0" y="0" class="aqm-node-text" font-size="22" font-weight="bold" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="fill:#191318">15</text>
         </g>
         
         <g class="aqm-node aqm-node-chakra" transform="translate(328, 400)">
@@ -211,7 +211,7 @@
         <g class="aqm-node aqm-node-money" transform="translate(535, 400)">
           <circle cx="0" cy="0" r="19" class="aqm-node-bg" style="fill:#C06C54" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">17</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#191318">17</text>
         </g>
         
         <g class="aqm-node aqm-node-money" transform="translate(600, 400)">
@@ -236,13 +236,13 @@
         <g class="aqm-node aqm-node-corner" transform="translate(400, 202)">
           <circle cx="0" cy="0" r="17" class="aqm-node-bg" style="fill:#4E7988" />
           
-          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central">5</text>
+          <text x="0" y="0" class="aqm-node-text is-dark" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="central" style="fill:#FFFFFF">5</text>
         </g>
         
         <g class="aqm-node aqm-node-corner" transform="translate(400, 265)">
           <circle cx="0" cy="0" r="17" class="aqm-node-bg" style="fill:#7EA0B7" />
           
-          <text x="0" y="0" class="aqm-node-text" font-size="22" font-weight="bold" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central">15</text>
+          <text x="0" y="0" class="aqm-node-text" font-size="22" font-weight="bold" fill="#1A1A1A" text-anchor="middle" dominant-baseline="central" style="fill:#191318">15</text>
         </g>
         
         <g class="aqm-node aqm-node-corner" transform="translate(400, 328)">
