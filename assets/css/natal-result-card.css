@@ -265,3 +265,96 @@ html body main section#chart#chart.ntx .nr-result-card .nr-actions button:focus-
 html body main section#chart#chart#chart.ntx .nr-result-card .nr-actions button {
   min-height:44px!important;min-block-size:44px!important;height:auto!important;
 }
+
+/* Inside a natal reading only; the wheel, tab strip and list stay untouched. */
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel{
+  direction:rtl;display:flex!important;flex-direction:column!important;
+  background:#fffdf8!important;color:#362c22!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-head{
+  display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;
+  gap:8px 12px!important;align-items:center;
+  margin:0!important;padding:14px clamp(14px,4vw,26px) 12px!important;
+  padding-inline-end:56px!important;
+  border-bottom:1px solid #ddcbb0!important;
+  background:linear-gradient(160deg,#fffdf8,#f5e9d3)!important;text-align:start!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head .aqm-sheet-ic{
+  display:grid;width:42px;height:42px;place-items:center;
+  background:#f0dfbc!important;border:1px solid #c8ad7b!important;border-radius:11px!important;
+  color:#694a28!important;box-shadow:none!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head .nr-reading-kicker{
+  margin:0 0 3px!important;font:650 .8rem/1.3 "IBM Plex Sans Arabic",sans-serif!important;color:#795730!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head #ndr-t{
+  margin:0!important;padding:0!important;outline:none;
+  color:#382b21!important;font:750 clamp(1.35rem,4.4vw,1.85rem)/1.25 "IBM Plex Sans Arabic",sans-serif!important;overflow-wrap:anywhere;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-sub{display:none!important}
+html body .ndr-sheet.nr-reading-sheet .nr-reading-facts{
+  grid-column:1/-1;display:flex;align-items:stretch;flex-wrap:wrap;gap:6px;
+  margin:1px 0 0;padding:0;min-width:0;
+}
+html body .ndr-sheet.nr-reading-sheet .nr-reading-fact{
+  min-width:0;flex:1 1 90px;padding:6px 8px;
+  border:1px solid #e4d3b7;border-radius:8px;background:#fffaf0;text-align:start;
+}
+html body .ndr-sheet.nr-reading-sheet .nr-reading-fact dt{margin:0;color:#6b553f;font-size:.74rem;line-height:1.3}
+html body .ndr-sheet.nr-reading-sheet .nr-reading-fact dd{
+  font:650 .91rem/1.3 "IBM Plex Sans Arabic",sans-serif;color:#3b2d22;margin:3px 0 0;overflow-wrap:anywhere;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-body{
+  padding:15px clamp(15px,4vw,28px) 20px!important;min-height:0!important;
+  flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body :is(p,li):not(#_a):not(#_b):not(#_c){
+  color:#44382d!important;font-size:1.02rem!important;line-height:1.85!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body :is(h3,h4,h5):not(#_a):not(#_b):not(#_c){
+  color:#4b3421!important;font-family:"IBM Plex Sans Arabic",sans-serif!important;
+}
+html body .ndr-sheet.nr-reading-sheet:has(.nr-reading-facts .nr-reading-fact) .aqm-sheet-body>.ndr-facts{display:none!important}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-article-reading{
+  padding:0 0 13px;margin:0 0 12px;border-bottom:1px solid #e9dcc7!important;
+  max-width:65ch;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-article-reading .nr-reading-source:not(#_a):not(#_b):not(#_c){
+  margin:0 0 5px;color:#795730!important;font-size:.8rem!important;font-weight:650!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-article-reading a{color:#714819;text-underline-offset:3px;font-weight:650}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-foot{
+  flex:0 0 auto!important;display:flex!important;align-items:stretch;gap:9px!important;
+  padding:10px clamp(14px,4vw,26px) calc(10px + env(safe-area-inset-bottom))!important;
+  background:#fcf5e7!important;border-top:1px solid #e2d0b2!important;box-shadow:0 -4px 12px #5c3d1f0e!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-foot .nr-reading-next,
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-foot .aqm-foot-close{
+  box-sizing:border-box;
+  min-height:44px!important;height:auto!important;padding:6px 12px!important;
+  border:1px solid #c9ac7f!important;border-radius:8px!important;
+  color:#4b331e!important;font:650 .88rem/1.25 "IBM Plex Sans Arabic",sans-serif!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-foot .nr-reading-next{
+  flex:1 1 0;min-width:0;display:grid;gap:1px;text-align:start;
+  background:#ead6ae!important;cursor:pointer;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-foot .nr-reading-next span{font-size:.72rem;font-weight:550}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-foot .nr-reading-next strong{font-size:.9rem;overflow-wrap:anywhere}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-foot .aqm-foot-close{flex:0 0 auto!important;width:auto!important;background:#fffaf0!important}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-foot button:focus-visible{outline:2px solid #84592d;outline-offset:1px}
+@media(max-width:430px){
+  html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-head{padding-inline-end:16px!important}
+  html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head #ndr-t{padding-inline-end:28px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .nr-reading-sheet .nr-reading-enter>*{animation:nr-reading-appear 160ms ease-out both}
+  @keyframes nr-reading-appear{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-head.nr-reading-scrolled{
+  position:relative;z-index:1;
+  box-shadow:0 5px 11px #583d231b!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head{transition:box-shadow 160ms ease}
+}

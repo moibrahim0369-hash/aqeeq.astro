@@ -104,6 +104,185 @@
   }
   const page=root.closest('#chart');
   const anchor=page.querySelector('.ntx-wrap');
+  // Enrich only the original Western natal reading sheet; no recalculation.
+  const sheetSpec={
+    houses:{kind:'البيوت الفلكية',next:'البيت التالي'},
+    planets:{kind:'مواضع الكواكب',next:'الكوكب التالي'},
+    aspects:{kind:'الجوانب الفلكية',next:'الجانب التالي'},
+    overview:{kind:'نظرة عامة',next:'التفصيل التالي'}
+  };
+  const bodyKeys={'الشمس':'sun','القمر':'moon','عطارد':'mercury','الزهرة':'venus','المريخ':'mars','المشتري':'jupiter','زحل':'saturn','أورانوس':'uranus','نبتون':'neptune','بلوتو':'pluto','كيرون':'chiron'};
+  const signKeys={'الحمل':'aries','الثور':'taurus','الجوزاء':'gemini','السرطان':'cancer','الأسد':'leo','العذراء':'virgo','الميزان':'libra','العقرب':'scorpio','القوس':'sagittarius','الجدي':'capricorn','الدلو':'aquarius','الحوت':'pisces'};
+  const aspectKeys={'اقتران':'conjunction','تسديس':'sextile','سداسي':'sextile','تربيع':'square','تثليث':'trine','مقابلة':'opposition'};
+  const houseNames=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
+  const articleAspects=new Set(["west-aspect-conjunction-jupiter-saturn", "west-aspect-conjunction-mercury-saturn", "west-aspect-conjunction-moon-pluto", "west-aspect-conjunction-moon-saturn", "west-aspect-conjunction-sun-moon", "west-aspect-conjunction-sun-saturn", "west-aspect-conjunction-venus-mars", "west-aspect-opposition-jupiter-saturn", "west-aspect-opposition-mercury-saturn", "west-aspect-opposition-moon-pluto", "west-aspect-opposition-moon-saturn", "west-aspect-opposition-sun-moon", "west-aspect-opposition-sun-saturn", "west-aspect-opposition-venus-mars", "west-aspect-sextile-jupiter-saturn", "west-aspect-sextile-mercury-saturn", "west-aspect-sextile-moon-pluto", "west-aspect-sextile-moon-saturn", "west-aspect-sextile-sun-moon", "west-aspect-sextile-sun-saturn", "west-aspect-sextile-venus-mars", "west-aspect-square-jupiter-saturn", "west-aspect-square-mercury-saturn", "west-aspect-square-moon-pluto", "west-aspect-square-moon-saturn", "west-aspect-square-sun-moon", "west-aspect-square-sun-saturn", "west-aspect-square-venus-mars", "west-aspect-trine-jupiter-saturn", "west-aspect-trine-mercury-saturn", "west-aspect-trine-moon-pluto", "west-aspect-trine-moon-saturn", "west-aspect-trine-sun-moon", "west-aspect-trine-sun-saturn", "west-aspect-trine-venus-mars"]);
+  const textOf=(x)=>x?.textContent.trim() || '';
+  const numeric=(s)=>String(s).replace(/[٠-٩۰-۹]/g,n=>String(Math.max('٠١٢٣٤٥٦٧٨٩'.indexOf(n),'۰۱۲۳۴۵۶۷۸۹'.indexOf(n))));
+  const simpleNumber=(s)=>numeric(s).match(/\d+/)?.[0]||'';
+  const strippedName=(s)=>s.replace(/\s+R$/,'').trim();
+  const articleCache=new Map();
+  function articleFor(key,title,pos,topic,house) {
+    const sign=Object.keys(signKeys).find(s=>pos.includes(s));
+    const name=strippedName(title);
+    if(key==='planets' && bodyKeys[name] && name!=='كيرون'){
+      const b=bodyKeys[name];
+      return house?'west-'+b+'-in-house-'+house:sign?'west-'+b+'-in-'+signKeys[sign]:'';
+    }
+    if(key==='houses'){
+      if(house==='1'&&sign)return 'west-ascendant-'+signKeys[sign];
+      return {'7':'west-seventh-house','8':'west-eighth-house','12':'west-twelfth-house'}[house]||'';
+    }
+    if(key==='aspects'&&aspectKeys[pos]){
+      const pair=title.split('·').map(x=>bodyKeys[x.trim()]);
+      if(pair.length!==2||pair.some(x=>!x))return '';
+      const prefix='west-aspect-'+aspectKeys[pos]+'-';
+      return [prefix+pair.join('-'),prefix+pair.reverse().join('-')].find(x=>articleAspects.has(x))||'';
+    }
+    return '';
+  }
+  function appendFact(parent,label,value) {
+    if(!value || value==='—')return;
+    const ch=make('div','nr-reading-fact'), dd=make('dd');
+    for(const [i,p] of numeric(value).split(/(\d+(?:[.٫]\d+)?\s*°(?:\s*\d+\s*[′’'″])?)/u).entries()){
+      if(!p)continue;
+      if(i%2){const iso=make('bdi','',p);iso.dir='ltr';dd.append(iso);}
+      else dd.append(document.createTextNode(p));
+    }
+    ch.append(make('dt','',label),dd); parent.append(ch);
+  }
+  let sheetEpoch=0, lastReadingRow;
+  const readingSheets=new WeakSet();
+  function setupReadingSheet(sheet,body,head){
+    if(readingSheets.has(sheet))return;
+    readingSheets.add(sheet);
+    body.addEventListener('scroll',()=>head.classList.toggle('nr-reading-scrolled',body.scrollTop>3),{passive:true});
+    new MutationObserver(()=>{
+      if(!sheet.hidden)return;
+      sheetEpoch++;
+      head.classList.remove('nr-reading-scrolled');
+      const r=lastReadingRow;
+      lastReadingRow=null;
+      if(r?.isConnected && r.getClientRects().length)r.focus({preventScroll:true});
+    }).observe(sheet,{attributes:true,attributeFilter:['hidden']});
+    sheet.addEventListener('keydown',e=>{
+      if(e.key!=='Tab'||sheet.hidden)return;
+      const nodes=[...sheet.querySelectorAll('button:not([disabled]),a[href]')].filter(n=>n.getClientRects().length);
+      if(!nodes.length)return;
+      if(e.shiftKey && (document.activeElement===nodes[0]||document.activeElement.id==='ndr-t')){
+        e.preventDefault();nodes[nodes.length-1].focus();
+      }else if(!e.shiftKey&&document.activeElement===nodes[nodes.length-1]){
+        e.preventDefault();nodes[0].focus();
+      }
+    });
+  }
+  function showReading(row, via) {
+    const sheet=document.querySelector('.ndr-sheet:not([hidden])');
+    if(!sheet || !row.isConnected || sheet.classList.contains('is-closing'))return;
+    const panel=row.closest('[data-nd-panel]');
+    const key=panel?.dataset.ndPanel;
+    if(!sheetSpec[key])return;
+    const head=sheet.querySelector('.aqm-sheet-head'), titleNode=head?.querySelector('#ndr-t');
+    const body=sheet.querySelector('.aqm-sheet-body'), foot=sheet.querySelector('.aqm-sheet-foot');
+    if(!head||!titleNode||!body||!foot)return;
+    setupReadingSheet(sheet,body,head);
+    lastReadingRow=row;
+    const epoch=++sheetEpoch, original=textOf(row.children[1]), position=textOf(row.children[2]), topic=textOf(row.children[3]);
+    const houseRaw=key==='houses'?simpleNumber(original):key==='planets'&&/البيت/.test(topic)?simpleNumber(topic):'';
+    const house=Number(houseRaw)>=1&&Number(houseRaw)<=12?houseRaw:'';
+    const isPoint=key==='planets'&&!bodyKeys[strippedName(original)];
+    titleNode.textContent=key==='houses'&&house?'البيت '+houseNames[Number(house)-1]:strippedName(original);
+    titleNode.tabIndex=-1;
+    sheet.classList.add('nr-reading-sheet');
+    const h=titleNode.parentElement;
+    h.querySelector('.nr-reading-kicker')?.remove();
+    h.prepend(make('p','nr-reading-kicker',isPoint?'النقاط الفلكية':sheetSpec[key].kind));
+    head.querySelector('.nr-reading-facts')?.remove();
+    const facts=make('dl','nr-reading-facts');
+    const rawDeg=numeric(position).match(/\d+(?:[.٫]\d+)?\s*°(?:\s*\d+\s*[′’'″])?/u)?.[0]||'';
+    const sign=Object.keys(signKeys).find(s=>position.includes(s));
+    if(key==='houses'||key==='planets'){
+      if(sign)appendFact(facts,key==='houses'?'برج بداية البيت':'البرج',sign);
+      if(rawDeg)appendFact(facts,'الدرجة',rawDeg);
+      if(!sign&&position)appendFact(facts,'الموضع',position);
+      if(key==='houses')appendFact(facts,'المجال',topic);
+      if(key==='planets'&&house)appendFact(facts,'البيت','البيت '+houseNames[Number(house)-1]);
+      if(key==='planets'&&/\sR$/.test(original))appendFact(facts,'الحركة','متراجع');
+    }else if(key==='aspects'){
+      appendFact(facts,'نوع الزاوية',position);
+      appendFact(facts,'الفارق عن الزاوية الدقيقة',topic.replace(/^فارق\s*/,''));
+    }else{
+      appendFact(facts,'الموضع',position);
+      appendFact(facts,'التفصيل',topic);
+    }
+    if(facts.children.length)head.append(facts);
+    foot.querySelector('.nr-reading-next')?.remove();
+    const group=row.closest('.nd-rows')||panel;
+    const groupRows=[...group.querySelectorAll('.nd-row')];
+    const next=groupRows[groupRows.indexOf(row)+1];
+    if(next){
+      const nextOriginal=strippedName(textOf(next.children[1]));
+      const n=Number(simpleNumber(nextOriginal));
+      const nextTitle=key==='houses'&&n>=1&&n<=12?'البيت '+houseNames[n-1]:nextOriginal;
+      const nextLabel=isPoint?'النقطة التالية':sheetSpec[key].next;
+      const btn=make('button','nr-reading-next');
+      btn.type='button';
+      btn.append(make('span','',nextLabel),make('strong','',nextTitle));
+      btn.onclick=()=>{if(next.isConnected&&!sheet.classList.contains('is-closing'))next.click();};
+      foot.prepend(btn);
+    }
+    // A template may carry intentional empty slots. Keep authored content; collapse only those placeholders.
+    const primary=body.querySelector('.il-text:not(:empty),.ce-reading');
+    const placeholders=[...body.querySelectorAll('.il-slot,.ndr-soon')];
+    const sourceSlug=!primary&&articleFor(key,original,position,topic,house);
+    if(primary&&primary.closest('.il')){
+      const il=primary.closest('.il');
+      const direct=[...il.children].find(x=>x===primary || x.contains(primary));
+      if(direct && direct!==il.firstElementChild) il.prepend(direct);
+    }
+    if(placeholders.length){
+      for(const p of placeholders)p.remove();
+      for(const s of [...body.querySelectorAll('.il-sub,.il-blend')])if(!s.querySelector('.il-entry,.ce-reading'))s.remove();
+    }
+    if(sourceSlug){
+      const article=make('section','nr-article-reading');
+      article.setAttribute('aria-busy','true');
+      const pending=make('p','nr-reading-note','جارٍ تحميل القراءة من مكتبة عقيق…');
+      article.append(pending);body.prepend(article);
+      if(!articleCache.has(sourceSlug)){
+        const job=fetch('/assets/data/articles-west/'+sourceSlug+'.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json();}).then(v=>{if(v.slug!==sourceSlug||!Array.isArray(v.body))throw Error('unavailable');return v.body;}).catch(()=>{articleCache.delete(sourceSlug);return null;});
+        articleCache.set(sourceSlug,job);
+      }
+      articleCache.get(sourceSlug).then(parts=>{
+        if(epoch!==sheetEpoch||!article.isConnected)return;
+        article.removeAttribute('aria-busy');
+        const p=parts?.find(z=>z.t==='p'&&typeof z.x==='string'&&z.x.trim().length>30);
+        if(!p){pending.textContent='لم تتوفر القراءة لهذا الموضع الآن.';return;}
+        const link=make('a','','اقرأ المقال الكامل');link.href='/articles/'+sourceSlug+'/';
+        article.replaceChildren(make('p','nr-reading-source','من مكتبة عقيق'),make('p','',p.x),link);
+      });
+    }else if(!primary && !body.querySelector('.nr-reading-note')){
+      body.append(make('p','nr-reading-note','لا يوجد تفسير خاص بهذا الموضع ضمن النصوص المنشورة حاليًا.'));
+    }
+    body.classList.remove('nr-reading-enter');
+    void body.offsetWidth;
+    body.classList.add('nr-reading-enter');
+    body.scrollTop=0;
+    head.classList.remove('nr-reading-scrolled');
+    if(via)titleNode.focus({preventScroll:true});
+  }
+  if(root){
+    root.addEventListener('keydown',e=>{
+      const row=e.target.closest?.('.nr-reworked .nd-list .nd-row');
+      if(row && e.target===row && !row.classList.contains('ce-row') && (e.key==='Enter'||e.key===' ')){
+        e.preventDefault();row.click();
+      }
+    });
+    root.addEventListener('click',event=>{
+      const row=event.target.closest?.('.nr-reworked .nd-list .nd-row');
+      if(row)requestAnimationFrame(()=>showReading(row,true));
+    },true);
+  }
+
   function organizeTabs(box) {
     const bar=box.querySelector('.nd-tabs');
     if(!bar || !bar.querySelector('[data-nd-tab=overview]') || bar.dataset.nrTabOrder) return;
