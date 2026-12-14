@@ -98,6 +98,81 @@
     const focus=qs(f,'h2,h3,legend')||f;focus.tabIndex=-1;focus.focus({preventScroll:true});
     f.scrollIntoView({block:'start',behavior:'instant'});
   }
+  // Input and reading identity are UI metadata only. Never infer one
+  // participant's selection from the other or change the chart engine.
+  const pairFields={
+    'mxc-form':[['mxc-n1','mxc-d1','mxc-gender-1'],['mxc-n2','mxc-d2','mxc-gender-2']],
+    'synastry-form':[['syn-name-a','syn-date-a','syn-gender-a'],['syn-name-b','syn-date-b','syn-gender-b']],
+    'cp-form':[['cp1-name','cp1-date','cp1-gender'],['cp2-name','cp2-date','cp2-gender']],
+    'vm-form':[['vm1-name','vm1-date','vm1-gender'],['vm2-name','vm2-date','vm2-gender']]
+  };
+  const labelsGender={male:'ذكر',female:'أنثى'};
+  const digits=t=>t.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+  const goldForms=[...formToSpec.keys(),'y27-form','kt-form','qform','swc-form'];
+  const goldSelector=goldForms.map(id=>'#'+id).join(',');
+  const dateSelects='.aq-ds select,.aq-dsx select,.aq-ts select,select[id*="-year"],select[id*="-day"],select[id*="-minute"],select[id*="-hour"]';
+  const submittedReports=new WeakMap();
+  const reportFields=[['y27-form','y27-result','y27-gender','y27-name','y27-date'],['kt-form','kt-result','kt-gender','kt-name','kt-date']];
+  function addGender(form,id,anchor,part){
+    if(by(id)||!anchor||!form.contains(anchor))return;
+    const field=el('div','field aq-form-gender'),label=el('label','','الجنس (اختياري)'), select=el('select');
+    select.id=id;label.htmlFor=id;
+    if(part)select.setAttribute('aria-label','الجنس: '+part+' (اختياري)');
+    for(const [v,t] of [['','بدون تحديد'],...Object.entries(labelsGender)]){
+      const o=el('option','',t);o.value=v;select.append(o);
+    }
+    field.append(label,select);anchor.after(field);
+  }
+  function participantRows(form){
+    return (pairFields[form.id]||[]).map(([name,dateId,gender],i)=>{
+      const part=i===0?'الطرف الأول':'الطرف الثاني';
+      return {part,name:val(name,true),date:date(dateId).split('-').reverse().join('-'),gender:labelsGender[val(gender)]||'غير محدد'};
+    });
+  }
+  function syncFormUI(){
+    for(const mark of qa(by('matrix'),'.mxp-axes li > i[aria-hidden=true]')){
+      if(mark.textContent.trim()==='✦')mark.remove();
+    }
+    const pair=by('mxc-form');
+    if(pair)pairFields[pair.id].forEach(([,d,g],i)=>addGender(pair,g,by(d)?.closest('.field'),i===0?'الطرف الأول':'الطرف الثاني'));
+    for(const [formId,outId,gender,name,d] of reportFields){
+      const form=by(formId),out=by(outId);
+      if(!form||!out)continue;
+      addGender(form,gender,by(d)?.closest('.field'));
+      const person=submittedReports.get(form);
+      const label=labelsGender[person?.gender];
+      const badge=qs(out,':scope > .aq-report-gender');
+      if(!label||out.hidden||!out.childElementCount){badge?.remove();continue;}
+      const text='بيانات القراءة: '+(person.name?person.name+' · ':'')+label;
+      if(!badge)out.prepend(el('p','aq-report-gender',text));
+      else if(badge.textContent!==text)badge.textContent=text;
+    }
+  }
+  function normalizeChoices(root){
+    const selects=root.matches?.(dateSelects)?[root]:qa(root,dateSelects);
+    for(const select of selects){
+      if(!select.closest(goldSelector))continue;
+      for(const o of select.options){
+        const plain=digits(o.text);
+        if(plain!==o.text){if(!o.hasAttribute('value'))o.value=o.value;o.text=plain;}
+      }
+    }
+  }
+  normalizeChoices(document);
+  const numberObserver=new MutationObserver(records=>{
+    const dirty=new Set();
+    for(const {target,addedNodes} of records){
+      const select=target.closest?.('select');
+      if(select)dirty.add(select);
+      else for(const n of addedNodes)if(n.nodeType===1)dirty.add(n);
+    }
+    dirty.forEach(normalizeChoices);
+  });
+  numberObserver.observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('submit',e=>{
+    const report=reportFields.find(([id])=>id===e.target.id);
+    if(report)submittedReports.set(e.target,{gender:val(report[2]),name:val(report[3],true)});
+  },true);
   function data(c,out,sec,f){
     const persons=names(...c.names);
     let list=c.dates.map(date).filter(Boolean);
@@ -126,7 +201,8 @@
       else code=eamNames[hint]||(/^[a-z0-9-]+$/.test(path)?path:code);
     }else if(c.out==='lpresult'&&/name-numerology/.test(location.pathname)){type='أرقام الاسم';code='name-numerology'}
     else if(c.out==='cp-out'&&(/composite/.test(location.pathname)||/(تركيب|مركّبة|مركبة)/.test(text(qs(out,'h2,h3'))))){type='الخريطة المركّبة';code='composite-chart'}
-    return {name:persons.join(' + '),type,code,items:items.slice(0,4)};
+    const pair=participantRows(f);
+    return {name:persons.join(' + '),type,code,pair,items:items.slice(0,4)};
   }
   const svgProps=['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-dasharray','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','opacity','text-anchor','dominant-baseline','letter-spacing'];
   function svgImage(svg) {
@@ -246,7 +322,18 @@
       try{await exportCard(c,out,model);status.textContent='تم تنزيل البطاقة.'}catch(e){status.textContent=e.message||'تعذّر تنزيل البطاقة.'}
       finally{btn.disabled=false}
     });
-    card.append(facts,ctrl,status);
+    if(model.pair.length){
+      const pairs=el('div','aqrb-people');
+      for(const person of model.pair){
+        const p=el('div','aqrb-person'), title=el('strong','',person.part);
+        p.append(title);
+        if(person.name){const name=el('span','',person.name);name.dir='auto';p.append(name)}
+        const detail=el('span','aqrb-person-detail'), d=el('bdi','',person.date);
+        d.dir='ltr';if(person.date)detail.append(d,document.createTextNode(' · '));
+        detail.append(document.createTextNode(person.gender));p.append(detail);pairs.append(p);
+      }
+      card.append(pairs,ctrl,status);
+    }else card.append(facts,ctrl,status);
     return card;
   }
   // Existing native-page copy is the source of truth. This registry mirrors
@@ -335,6 +422,7 @@
   }
 
   function sync(){
+    syncFormUI();
     const c=lookup();
     for(const card of qa(document,'.aq-result-banner[data-aqrb]')){
       if(card.dataset.aqrb!==c?.out||!shown(by(c.out)))card.remove();
