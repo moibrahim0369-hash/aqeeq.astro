@@ -358,3 +358,24 @@ html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-head.nr-readin
 @media(prefers-reduced-motion:no-preference){
   html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head{transition:box-shadow 160ms ease}
 }
+
+/* Keep the approved result header horizontal, with less vertical space. */
+html body main section#chart.ntx[data-nr-compact] .nr-result-card{
+  padding:clamp(10px,1.6vw,18px) clamp(12px,2.2vw,24px);
+  margin-block:4px 12px;
+}
+html body section#chart#chart#chart.ntx[data-nr-compact] .nr-result-card h2{
+  font-size:clamp(1.2rem,2.55vw,1.8rem)!important;
+  line-height:1.18!important;
+}
+#chart[data-nr-compact] .nr-result-card .nr-kicker{font-size:.77rem;line-height:1.25}
+#chart[data-nr-compact] .nr-card-top{gap:7px 20px}
+#chart[data-nr-compact] .nr-card-facts dt{line-height:1.25;margin-block-end:2px}
+#chart[data-nr-compact] .nr-card-facts dd{line-height:1.35}
+#chart[data-nr-compact] .nr-toolbar{gap:4px 10px;margin-block-start:8px;padding-block-start:6px}
+#chart[data-nr-compact] .nr-actions{gap:4px}
+@media(max-width:710px){
+  #chart[data-nr-compact] .nr-heading{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+  #chart[data-nr-compact] .nr-heading .nr-kicker{margin:0}
+  #chart[data-nr-compact] .nr-heading h2{min-inline-size:0}
+}

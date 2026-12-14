@@ -159,6 +159,7 @@
     new MutationObserver(()=>{
       if(!sheet.hidden)return;
       sheetEpoch++;
+      sheet.classList.remove('nr-reading-sheet');
       head.classList.remove('nr-reading-scrolled');
       const r=lastReadingRow;
       lastReadingRow=null;
@@ -192,7 +193,6 @@
     const isPoint=key==='planets'&&!bodyKeys[strippedName(original)];
     titleNode.textContent=key==='houses'&&house?'البيت '+houseNames[Number(house)-1]:strippedName(original);
     titleNode.tabIndex=-1;
-    sheet.classList.add('nr-reading-sheet');
     const h=titleNode.parentElement;
     h.querySelector('.nr-reading-kicker')?.remove();
     h.prepend(make('p','nr-reading-kicker',isPoint?'النقاط الفلكية':sheetSpec[key].kind));
@@ -268,6 +268,7 @@
     body.classList.add('nr-reading-enter');
     body.scrollTop=0;
     head.classList.remove('nr-reading-scrolled');
+    sheet.classList.add('nr-reading-sheet');
     if(via)titleNode.focus({preventScroll:true});
   }
   if(root){
@@ -279,7 +280,9 @@
     });
     root.addEventListener('click',event=>{
       const row=event.target.closest?.('.nr-reworked .nd-list .nd-row');
-      if(row)requestAnimationFrame(()=>showReading(row,true));
+      if(!row || !sheetSpec[row.closest('[data-nd-panel]')?.dataset.ndPanel])return;
+      document.querySelector('.ndr-sheet:not([hidden]):not(.is-closing)')?.classList.remove('nr-reading-sheet');
+      requestAnimationFrame(()=>showReading(row,true));
     },true);
   }
 
@@ -324,7 +327,7 @@
       row.classList.add('nr-row-picked');picked=row;
     });
   }
-  let current, activeCard;
+  let current=window.AqeeqChartContext?.getNatal?.(), activeCard;
   function mount() {
     const box=root.querySelector(':scope > .nd-root');
     if(root.hidden){
@@ -371,13 +374,13 @@
     const toolbar=make('div','nr-toolbar');
     toolbar.append(actions,exports);
     card.append(cardTop,toolbar,status);
-    box.classList.add('nr-reworked');
     // Use exactly the legacy personal-card slot, outside and before the wheel/result wrapper.
     page.querySelector('.aq-pcard')?.remove();
     anchor.parentNode.insertBefore(card,anchor);
     activeCard=card;
     page.classList.add('aq-has-pcard');
     box.querySelectorAll(':scope > .nd-chips, :scope > .nd-title').forEach(n=>n.remove());
+    box.classList.add('nr-reworked');
     // Give the mounted summary the first screen, after the base calculator's own scroll.
     // Cancel the delayed correction as soon as the visitor starts interacting.
     let interrupted=false;
@@ -403,6 +406,7 @@
       inputTypes.forEach(type=>window.removeEventListener(type,cancel));
     },650);
   }
-  window.addEventListener('aqeeq:chart-rendered',e=>{current=e.detail;requestAnimationFrame(mount);});
+  window.addEventListener('aqeeq:chart-rendered',e=>{current=e.detail;mount();});
   new MutationObserver(mount).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  mount();
 })();
