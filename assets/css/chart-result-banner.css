@@ -262,7 +262,7 @@ html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details > .aqpg-det
     }
     html body section.sec#vedic-match:has(.cpx-head[data-aqhero-title]) > .wrap {
       box-sizing:border-box!important;
-      width:min(calc(100% - 14px),calc(100vw - 43px))!important;
+      width:min(calc(100% - 14px),calc(100vw - 28px))!important;
       max-width:760px!important;
       padding-inline:0!important;
     }
