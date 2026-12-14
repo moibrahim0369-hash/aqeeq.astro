@@ -1,7 +1,5 @@
-/* «توقعات اليوم» — تقويم اليوم الفلكي (اليوم القمري، منزل القمر، مزاج اليوم، نصف اليوم)، الشروق والغروب،
-   برج القمر الغربي، رقم اليوم، وجدول الساعات الفلكية (هورا) ١٢ نهارًا و١٢ ليلًا.
-   كل الأرقام تُحسب في المتصفح من محرك الموقع نفسه (astro-engine.js + astronomy.min.js)،
-   والأيانامشا لاهيري بنفس صيغة assets/js/extended-astro-charts.js. لا أرقام ثابتة ولا تواريخ محفوظة. */
+/* Aqeeq Daily: Lahiri lunar positions and local planetary hours.
+   Uses the same astronomical engine as the rest of the site. */
 (function () {
   'use strict';
   var norm = function (x) { return ((x % 360) + 360) % 360; };
@@ -79,7 +77,7 @@
     ["حولي","الكويت","Hawalli",29.3328,48.0286,"Asia/Kuwait",5000000,""],
     ["الأحمدي","الكويت","Al Ahmadi",29.0769,48.0839,"Asia/Kuwait",5000000,""],
     ["المنامة","البحرين","Manama",26.2279,50.5857,"Asia/Bahrain",5000000,""],
-    ["المحرق","البحرين","Muharraq",15.0,47.7167,"Asia/Aden",5000000,""],
+    ["المحرق","البحرين","Muharraq",26.25722,50.61194,"Asia/Bahrain",5000000,""],
     ["مدينة حمد","البحرين","Hamad Town",26.1153,50.5069,"Asia/Bahrain",5000000,""],
     ["مسقط","عُمان","Muscat",23.5841,58.4078,"Asia/Muscat",5000000,""],
     ["صلالة","عُمان","Salalah",17.015,54.0924,"Asia/Muscat",5000000,""],
@@ -3073,12 +3071,8 @@
   ].map(function (c) { return { name: c[0], country: c[1], en: c[2], lat: c[3], lon: c[4], tz: c[5], pop: c[6], alias: c[7] }; });
 
   var SIGNS = ['الحمل', 'الثور', 'الجوزاء', 'السرطان', 'الأسد', 'العذراء', 'الميزان', 'العقرب', 'القوس', 'الجدي', 'الدلو', 'الحوت'];
-  var SIGNS_EN = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
 
   /* لا أسماء سانسكريتية في الواجهة: كل شيء بالأرقام ومعانٍ عربية مختصرة. */
-  var NAK_MEAN = ["بداية سريعة وشجاعة", "تحمل الثقل وتعرف الحدود", "نظرتك حادة وكلمتك تقطع", "جاذبية وحس جمالي وحب للأرض والملموس", "تبحث دائمًا عن شيء ما", "عاصفة تنظف", "تعود وتبدأ من جديد في كل مرة", "تغذي من حولك", "تقرأ ما وراء الكلام", "هيبة موروثة وإحساس بالأصل والجذور", "تحب المتعة والدفء والاحتفال", "وفاء وعقد واضح", "مهارة اليد وخفة الظل", "تصنع صورة لافتة وتحب الإتقان", "استقلال ومرونة", "هدف واحد وإصرار", "صداقة ووفاء رغم المسافات", "الأكبر والأقوى بين إخوتك الروحيين", "تذهب للجذر وتقتلع", "مياه لا تُقهر", "نصر متأخر لكنه ثابت", "تسمع وتتعلم", "إيقاع ونجاح مادي", "مئة طبيب", "نار روحية مزدوجة", "عمق هادئ وصبر كبير", "ختام الرحلة والرعاية"];
-  var YOGA_GLOSS = ["تعطّل وتباطؤ", "مودة ولطف", "صحة وطول نفس", "حظ وسعة", "بهجة ولمعان", "عائق كبير", "عمل صالح", "ثبات وتماسك", "حدة وألم", "عائق يعترض", "نمو وزيادة", "رسوخ وثبات", "صدمة مفاجئة", "فرح وسرور", "صلابة وحسم", "إنجاز وتمام", "اضطراب", "راحة وسعة", "سدّ وعائق", "طيب وميمون", "ما يتم على خير", "ما يمكن إنجازه", "خير وبركة", "صفاء ونور", "سكينة وتأمل", "قوة وسلطان", "تعثّر وخسارة"];
-  var NAK_LORD = [0, 5, 1, 2, 3, 5, 4, 6, 7, 0, 5, 1, 2, 3, 5, 4, 6, 7, 0, 5, 1, 2, 3, 5, 4, 6, 7];
 
   /* الكواكب السبعة: الاسم، الرمز، اللون التقليدي ليومه، طاقة اليوم، أفضل استخدام لساعته */
   var P = {
@@ -3168,248 +3162,215 @@
     return t ? t.date.getTime() : null;
   }
 
-  /* لحظة عبور زاوية معيّنة: نبحث عن أول تغيّر إشارة بعد لحظة البداية */
-  function crossAngle(fn, target, fromMs, toMs) {
-    var lo = fromMs, hi = toMs, flo = fn(lo) - target, i, mid, fm;
-    if (Math.abs(flo) < 1e-9) return lo;
-    for (i = 0; i < 48; i++) {
-      mid = (lo + hi) / 2; fm = fn(mid) - target;
-      if ((fm >= 0) === (flo >= 0)) { lo = mid; flo = fm; } else { hi = mid; }
-    }
-    return (lo + hi) / 2;
+  var elongAt = function (ms) { return norm(tropLon('moon',ms) - tropLon('sun',ms)); };
+  var moonSidAt = function (ms) { return sidLon('moon',ms); };
+  function sameDate(a, b) { return a.y === b.y && a.m === b.m && a.d === b.d; }
+  function nextLocalDay(d) {
+    var date = new Date(Date.UTC(d.y, d.m - 1, d.d + 1));
+    return { y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate() };
   }
-  var elongAt = function (ms) { return norm(tropLon('moon', ms) - tropLon('sun', ms)); };
-  var yogaAt = function (ms) { return norm(sidLon('moon', ms) + sidLon('sun', ms)); };
-  var moonSidAt = function (ms) { return sidLon('moon', ms); };
-
-  function crossWrapped(angleFn, target, from, to) {
-    var f = function (ms) { var d = norm(angleFn(ms) - target); return d > 180 ? d - 360 : d; };
-    var lo = from, hi = to, flo = f(lo), i, mid, fm;
-    for (i = 0; i < 46; i++) {
-      mid = (lo + hi) / 2; fm = f(mid);
-      if ((fm >= 0) === (flo >= 0)) { lo = mid; flo = fm; } else { hi = mid; }
-    }
-    return (lo + hi) / 2;
+  function sunOn(city, dir, day) {
+    var tz = city.tz, start = dayStart(tz, day.y, day.m, day.d), following = nextLocalDay(day);
+    var to = dayStart(tz, following.y, following.m, following.d);
+    var at = riseSet(city.lat, city.lon, dir, start - 1000, (to - start + 1000) / 864e5);
+    return at != null && sameDate(partsIn(tz, at), day) ? at : null;
   }
-
-  /* أطراف اليوم: نبدأ عند الشروق (بداية اليوم في التقويم الفيدي) وننتهي عند الشروق التالي */
-  function limbs(sunrise, nextSunrise) {
-    var defs = [['tithi', elongAt, 12], ['nak', moonSidAt, 360 / 27], ['yoga', yogaAt, 360 / 27], ['karana', elongAt, 6]];
-    var out = {}, limit = nextSunrise + 6 * 3600e3;
-    defs.forEach(function (d) {
-      var fn = d[1], unit = d[2], t = sunrise, list = [], guard = 0, idx = Math.floor(fn(t) / unit);
-      while (t < nextSunrise && guard++ < 4) {
-        var end = crossWrapped(fn, (idx + 1) * unit, t, limit);
-        list.push({ idx: idx, from: t, to: end });
-        t = end; idx = (idx + 1) % (Math.round(360 / unit));
-      }
-      out[d[0]] = list;
+  function hourRows(from, to, start, part) {
+    if (from == null || to == null || from >= to) return [];
+    var step = (to - from) / 12;
+    return Array.from({length:12}, function (_, i) {
+      return { part:part, i:i + 1, from:from + i * step, to:i === 11 ? to : from + (i + 1) * step, planet:ORDER[(start + i) % ORDER.length] };
     });
-    return out;
   }
-
-  function phaseName(elong) {
-    var e = norm(elong), names = ['محاق', 'هلال متزايد', 'التربيع الأول', 'أحدب متزايد', 'بدر', 'أحدب متناقص', 'التربيع الأخير', 'هلال متناقص'];
-    return names[Math.floor(((e + 22.5) % 360) / 45)];
+  function activeHour(rows, now) {
+    return rows.find(function (r) { return now >= r.from && now < r.to; }) || null;
   }
-
-  function limbsNow(ms) {
-    return { tithi: Math.floor(norm(elongAt(ms)) / 12), nak: Math.floor(moonSidAt(ms) / (360 / 27)), yoga: Math.floor(yogaAt(ms) / (360 / 27)), karana: Math.floor(norm(elongAt(ms)) / 6) };
+  function skyAt(ms) {
+    var j = jdeOf(ms), a = ayanamsa(j), moon = Astro.lonOf('moon',j), sun = Astro.lonOf('sun',j);
+    var delta = norm(moon-sun), m = norm(moon-a), s = norm(sun-a);
+    return { moon:m, sun:s, sign:Math.floor(m/30), tithi:Math.floor(delta/12), nak:Math.floor(m/(360/27)), pada:Math.floor(m/(360/108))%4+1 };
   }
-
-  function build(city, nowMs) {
-    var tz = city.tz, now = partsIn(tz, nowMs);
-    var wd = WD[now.wd];
-    var d0 = dayStart(tz, now.y, now.m, now.d);
-    var sunrise = riseSet(city.lat, city.lon, 1, d0, 1.6);
-    if (!sunrise) return { error: 'لا شروق في هذا المكان في هذا التاريخ.' };
-    var sunset = riseSet(city.lat, city.lon, -1, sunrise + 60e3, 1.2);
-    var nextSunrise = riseSet(city.lat, city.lon, 1, sunset + 60e3, 1.2);
-    // Anchor the previous sunset to its local calendar day, not 24 hours before
-    // today's sunrise: the previous sunrise may fall before that search point.
-    var prevDay = partsIn(tz, d0 - 60000);
-    var prevStart = dayStart(tz, prevDay.y, prevDay.m, prevDay.d);
-    var prevSunset = riseSet(city.lat, city.lon, -1, prevStart, 1.2);
-    if (!sunset || !nextSunrise) return { error: 'تعذّر تحديد الغروب أو شروق الغد لهذا المكان.' };
-
-    var L = limbs(sunrise, nextSunrise);
-    var sidMoon = sidLon('moon', sunrise), sidSun = sidLon('sun', sunrise);
-    var tropMoon = tropLon('moon', sunrise), tropSun = tropLon('sun', sunrise);
-    var elong = norm(tropMoon - tropSun);
-
-    /* الساعات الفلكية: ١٢ للنهار و١٢ لليل، بأطوال غير متساوية، وتبدأ بساعة حاكم اليوم */
-    var dayLord = WEEK_LORD[wd], start = ORDER.indexOf(dayLord);
-    var rows = [], i, step;
-    step = (sunset - sunrise) / 12;
-    for (i = 0; i < 12; i++) rows.push({ part: 'day', i: i + 1, from: sunrise + i * step, to: sunrise + (i + 1) * step, planet: ORDER[(start + i) % 7] });
-    step = (nextSunrise - sunset) / 12;
-    for (i = 0; i < 12; i++) rows.push({ part: 'night', i: i + 1, from: sunset + i * step, to: sunset + (i + 1) * step, planet: ORDER[(start + 12 + i) % 7] });
-    /* ليل اليوم السابق، لمعرفة الساعة الجارية قبل الشروق */
-    var prevRows = [], prevLord = WEEK_LORD[(wd + 6) % 7], pstart = ORDER.indexOf(prevLord);
-    if (prevSunset && isFinite(prevSunset) && prevSunset < sunrise) {
-      step = (sunrise - prevSunset) / 12;
-      for (i = 0; i < 12; i++) prevRows.push({ part: 'prevnight', i: i + 1, from: prevSunset + i * step, to: prevSunset + (i + 1) * step, planet: ORDER[(pstart + 12 + i) % 7] });
+  // Both lunar longitude and lunar elongation move forward. Bracket the real
+  // boundary before bisecting, including a 360° wrap; never print a guessed end.
+  function findChange(angle, width, from, until) {
+    var initial = angle(from), need = width - initial % width, lo = from, hi;
+    for (hi = Math.min(from + 3600000,until); hi > lo; hi = Math.min(hi + 3600000,until)) {
+      if (norm(angle(hi)-initial) >= need) {
+        while (hi-lo > 1000) {
+          var mid = (lo+hi)/2;
+          if (norm(angle(mid)-initial) < need) lo = mid; else hi = mid;
+        }
+        return hi;
+      }
+      lo = hi;
     }
-
-    var current = null, pool = rows.concat(prevRows);
-    for (i = 0; i < pool.length; i++) if (nowMs >= pool[i].from && nowMs < pool[i].to) { current = pool[i]; break; }
-
-    var core = window.AqeqLifePathCore;
-    var lp = core ? core.lifePath(now.d, now.m, now.y) : null;
-
-    return {
-      city: city, tz: tz, nowMs: nowMs, y: now.y, m: now.m, d: now.d, wd: wd, nowParts: now,
-      sunrise: sunrise, sunset: sunset, nextSunrise: nextSunrise, prevSunset: prevSunset,
-      limbs: L, rows: rows, prevRows: prevRows, current: current, dayLord: dayLord,
-      nowLimb: limbsNow(nowMs),
-      sidMoon: sidMoon, sidSun: sidSun, tropMoon: tropMoon, tropSun: tropSun,
-      ayan: ayanamsa(jdeOf(sunrise)), mercury: tropLon('mercury', sunrise), mercRetro: (function () { try { var b = (Astro.chart({ utcMs: sunrise, lat: city.lat, lon: city.lon, known: false }).bodies || []).filter(function (x) { return String(x.key).toLowerCase() === 'mercury'; })[0]; return !!(b && b.retro); } catch (e) { return false; } })(),
-      elong: elong, phase: phaseName(elong), illum: Math.round((1 - Math.cos(elong * Math.PI / 180)) / 2 * 100),
-      lp: lp
-    };
+    return null;
+  }
+  function upcoming(ms) {
+    var until = ms + 30 * 3600000;
+    return [
+      { kind:'sign', at:findChange(moonSidAt,30,ms,until) },
+      { kind:'nak', at:findChange(moonSidAt,360/27,ms,until) },
+      { kind:'tithi', at:findChange(elongAt,12,ms,until) }
+    ].filter(function (event) { return event.at !== null; }).sort(function (a,b) { return a.at-b.at; }).slice(0,2).map(function (event) {
+      var at = skyAt(event.at+3000);
+      event.label = event.kind === 'sign' ? 'القمر يدخل ' + SIGNS[at.sign] : event.kind === 'nak' ? 'القمر ينتقل إلى ' + NAK_NAMES[at.nak] : 'يبدأ اليوم القمري ' + tithiText(at.tithi);
+      return event;
+    });
+  }
+  function build(city, nowMs) {
+    var tz = city.tz, now = partsIn(tz,nowMs), wd = WD[now.wd], d0 = dayStart(tz,now.y,now.m,now.d);
+    var tomorrow = nextLocalDay(now), prevDay = partsIn(tz,d0-60000);
+    var sunrise = sunOn(city,1,now), sunset = sunOn(city,-1,now), nextSunrise = sunOn(city,1,tomorrow), prevSunset = sunOn(city,-1,prevDay);
+    var dayLord = WEEK_LORD[wd], start = ORDER.indexOf(dayLord), prevLord = WEEK_LORD[WD[prevDay.wd]];
+    var rows = hourRows(sunrise,sunset,start,'day').concat(hourRows(sunset,nextSunrise,start+12,'night'));
+    var prevRows = hourRows(prevSunset,sunrise,ORDER.indexOf(prevLord)+12,'prevnight');
+    return { city:city, tz:tz, nowMs:nowMs, y:now.y, m:now.m, d:now.d, wd:wd, nowParts:now,
+      sunrise:sunrise, sunset:sunset, nextSunrise:nextSunrise, prevSunset:prevSunset,
+      rows:rows, prevRows:prevRows, current:activeHour(prevRows.concat(rows),nowMs), dayLord:dayLord,
+      sky:skyAt(nowMs), upcoming:upcoming(nowMs) };
   }
 
   /* ---------- العرض ---------- */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var nf = function (n) { return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n); };
-  function t(ms, tz) {
-    return new Intl.DateTimeFormat('ar-EG', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(ms));
+  var number = new Intl.NumberFormat('ar-EG-u-nu-latn', { useGrouping:false });
+  function nf(n) { return number.format(n); }
+  var clocks = {};
+  function t(ms,tz) {
+    if (ms == null) return 'غير متاح';
+    if (!clocks[tz]) clocks[tz] = new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:true});
+    return clocks[tz].format(new Date(ms));
   }
-  function te(ms, tz, y, m, d) {
-    var p = partsIn(tz, ms), same = (p.y === y && p.m === m && p.d === d);
-    return t(ms, tz) + (same ? '' : ' غدًا');
+  function dateTag(d,at) {
+    var loc = partsIn(d.tz,at);
+    return sameDate(d.nowParts,loc) ? '' : ' · ' + WEEK_AR[WD[loc.wd]] + ' ' + nf(loc.d) + ' ' + MONTH_AR[loc.m-1];
   }
-  function dstr(y, m, d, wd) { return WEEK_AR[wd] + '، ' + nf(d) + ' ' + MONTH_AR[m - 1] + ' ' + nf(y); }
-  function dur(ms) { var min = Math.round(ms / 60000); return nf(Math.floor(min / 60)) + ' س ' + nf(min % 60) + ' د'; }
-  function pct(from, to, at) { return Math.max(0, Math.min(100, Math.round((at - from) / (to - from) * 100))); }
-
-  function cell(label, main, sub, meta, desc) {
-    return '<div class="td-cell"><span class="td-lab">' + esc(label) + '</span>' +
-      (desc ? '<span class="td-desc">' + esc(desc) + '</span>' : '') +
-      '<b>' + esc(main) + '</b>' +
-      (sub ? '<em>' + sub + '</em>' : '') + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</div>';
+  function timeText(d,at,tag) {
+    return '<time datetime="' + new Date(at).toISOString() + '"><span class="td-clock">' + esc(t(at,d.tz)) + '</span>' +
+      (tag && dateTag(d,at) ? '<small>' + esc(dateTag(d,at).slice(3)) + '</small>' : '') + '</time>';
   }
-
-  // Editorial prompts are symbolic; astronomical readings above remain unchanged.
-  function westernNote(phase) {
-    var notes = {
-      'محاق': 'إن كانت لديك فكرة مبهمة، خصّص لها ورقة قبل أن تخصص لها وقتًا من أسبوعك. اكتب أول خطوة تستطيع تجربتها.',
-      'هلال متزايد': 'لو بدأت شيئًا ولم تعرف بعد إن كان ينفعك، جرّب منه جزءًا صغيرًا يمكن تعديله بدل الالتزام بالخطة كلها.',
-      'التربيع الأول': 'إذا تعثرت مهمة، حدّد أين وقفت بالضبط. قد يكفي سؤال واضح لمن ينتظر منك الرد بدل إعادة المهمة من أولها.',
-      'أحدب متزايد': 'قبل تسليم شيء أو إرساله، راجع الجزء الذي كنت تؤجّل ضبطه. تعديل واحد واضح أنفع من إعادة فتح كل التفاصيل.',
-      'بدر': 'إن احتدم نقاش، دوّن ما قيل فعلًا وما استنتجته أنت. قد يتضح لك الجزء الذي يحتاج سؤالًا بدل رد سريع.',
-      'أحدب متناقص': 'لو أنهيت خطوة مع فريق أو شخص قريب، قل ما نجح وما يحتاج تعديلًا في الجولة التالية، والموقف ما زال حاضرًا في ذاكرتك.',
-      'التربيع الأخير': 'انظر في مهمة تأخذ وقتًا أكثر مما تستحق. قد يساعدك تقليص نطاقها قبل أن تقرر إلغاءها تمامًا.',
-      'هلال متناقص': 'اترك هامشًا فارغًا بدل ملء اليوم بالتزامات جديدة. ابدأ بإغلاق مهمة صغيرة بقيت معلّقة.'
-    };
-    return notes[phase] || '';
+  function tithiText(idx) {
+    if (idx === 14) return 'بورنيما · البدر';
+    if (idx === 29) return 'أمافاسيا · المحاق';
+    var labels = ['براتيبادا','دفيتيا','تريتيا','تشاتورثي','بانتشامي','شاشتي','سابتامي','أشتامي','نافامي','داشامي','إيكاداشي','دفاداشي','ترايوداشي','تشاتورداشي'];
+    return labels[idx%15] + ' · ' + nf(idx%15+1) + (idx < 15 ? ' من النصف المتزايد' : ' من النصف المتناقص');
   }
+  var NAK_NAMES = ['أشويني','بهراني','كريتيكا','روهيني','ميريغاشيرا','أردرا','بونارفاسو','بوشيا','أشليشا','مَغا','بورفا فالغوني','أوتارا فالغوني','هاستا','تشيترا','سواتي','فيشاكا','أنورادا','جيشتا','مولا','بورفا أشاضا','أوتارا أشاضا','شرافانا','دهانيشتا','شاتابيشا','بورفا بهادرابادا','أوتارا بهادرابادا','ريفاتي'];
+  var NAK_RULERS = ['كيتو','الزهرة','الشمس','القمر','المريخ','راهو','المشتري','زحل','عطارد'];
+  var MOON_TAKE = [
+    ['ابدأ بخطوة يمكن إكمالها','قد تميل إلى الرد أو البدء قبل أن تتضح التفاصيل. اختر مهمة قصيرة تتحرك فيها الآن، واترك لنفسك فرصة للرجوع قبل أي التزام كبير.'],
+    ['ابنِ على ما جرّبته ونجح','قد ترتاح أكثر إلى إيقاع معروف بدل تغيير الخطة من أولها. حسّن شيئًا تستخدمه كل يوم، أو أكمل عملًا تظهر نتيجته بوضوح.'],
+    ['اسأل قبل أن تستنتج','قد تفتح رسالة واحدة أكثر من احتمال. لو التبس عليك المقصود، أرسل سؤالًا محددًا بدل أن تبني ردّك على التخمين.'],
+    ['ابدأ بما يعيد إليك هدوءك','لو زادت مطالب الناس، فرّق بين ما يحتاج ردًا الآن وما يمكن أن ينتظر. حديث قصير مع شخص تألفه قد يسهّل العودة لبقية يومك.'],
+    ['أظهر عملك بدل أن تشرح نواياك','لو تحتاج إلى لفت الانتباه لفكرة، اعرض مثالًا واضحًا عليها. دع النتيجة تتكلم أولًا بدل أن تطيل في تبرير اختياراتك.'],
+    ['أصلح التفصيل الذي يوقف العمل','لو بدا أن كل شيء يحتاج مراجعة، ابدأ بالنقطة التي تمنع الخطوة التالية. عمل صغير مكتمل أوضح من قائمة طويلة من التصحيحات.'],
+    ['اتفق على شيء واضح','قد يظهر فرق بين ما ظننت أنك وافقت عليه وما فهمه الطرف الآخر. سمِّ المطلوب بهدوء، واطلب منه أن يقول كيف فهمه.'],
+    ['اترك مساحة قبل الرد','لو أعادت كلمة قديمة فتح موضوع حساس، افصل بين ما حدث فعلًا وما تظن أنه خلفه. سؤال دقيق أنفع من مواجهة تبدأ بتخمين.'],
+    ['حوّل فكرة واسعة إلى تجربة صغيرة','قد تأتيك رغبة في تغيير أكثر من شيء دفعة واحدة. اختبر فكرة واحدة بقراءة أو حديث أو خطوة قصيرة تعرف بعدها إن كانت تستحق وقتك.'],
+    ['حدّد مسؤوليتك قبل أن تحمل الباقي','قد تتجمّع حولك مهام لا تخصّك كلها. اتفق على الأولوية وعلى موعد واقعي بدل الموافقة على كل شيء ثم العمل تحت ضغط.'],
+    ['جرّب حلًا مختلفًا مع شخص آخر','لو تعطلت طريقة معتادة، اطلب من شخص خارج التفاصيل أن يصف المشكلة كما يراها. قد تكتشف أن خطوة قديمة لم تعد لازمة.'],
+    ['خفّف الضجيج لتسمع الفكرة','لو تشابكت عليك الأفكار، جرّب عشر دقائق بلا إشعارات. اكتب ما يستحق الرجوع إليه، واترك القرار لما تكون الصورة أوضح.']
+  ];
   function vedicNote(tithi) {
-    if (tithi <= 5) return 'إذا رغبت في بدء عادة، اجعل بدايتها قابلة للتكرار غدًا: عشر دقائق أو خطوة واحدة بدل قائمة كاملة.';
-    if (tithi <= 10) return 'اجمع ما تحتاجه لإكمال أمر بدأته: اسم الشخص الذي ستسأله، الملف الذي ينقصك، أو الموعد الذي لم تؤكده بعد.';
-    if (tithi <= 15) return 'عندما يقترب عمل من الاكتمال، جرّب عرضه على شخص واحد قبل فتحه للنقاش مع الجميع.';
-    if (tithi <= 20) return 'بعد موقف أخذ مساحة كبيرة من يومك، خصّص دقيقة لاستخلاص ما تريد الاحتفاظ به منه قبل الانتقال إلى الموقف التالي.';
-    if (tithi <= 25) return 'لو تراكمت التزامات قديمة، اختر واحدًا يمكن إنهاؤه اليوم برسالة أو إجراء واضح بدل الاكتفاء بترتيب القائمة.';
-    return 'اختم ما لا يحتاج قرارًا جديدًا: رتّب ما ستعود إليه ودوّن ما يمكن تأجيله بلا تكلفة عليك أو على غيرك.';
+    if (tithi < 5) return 'ابدأ بما يمكنك تكراره غدًا، لا بأكبر نسخة من الخطة.';
+    if (tithi < 10) return 'اجمع ما ينقص عملًا بدأته: سؤالًا واضحًا أو موعدًا لم تؤكده بعد.';
+    if (tithi < 15) return 'اعرض ما اقترب من الاكتمال على شخص واحد قبل فتحه للنقاش مع الجميع.';
+    if (tithi < 20) return 'استخلص من آخر تجربة شيئًا واحدًا ستأخذه معك قبل الانتقال إلى التالية.';
+    if (tithi < 25) return 'اختر التزامًا مؤجلًا يمكن إغلاقه برسالة أو خطوة واحدة.';
+    return 'أغلق ما اكتمل، واترك لما بقي موعدًا محددًا بدل أن تحمله معك طوال اليوم.';
   }
-
+  function skyFact(name, value, note) {
+    return '<div><dt>' + esc(name) + '</dt><dd>' + esc(value) + '</dd><small>' + esc(note) + '</small></div>';
+  }
+  function readingHTML(d) {
+    var s = d.sky, take = MOON_TAKE[s.sign];
+    return '<article class="td-card td-reading-card"><span class="td-kicker">قراءة عامة · الفلك الفيدي</span><h2>القمر في ' + esc(SIGNS[s.sign]) + '</h2>' +
+      '<p class="td-lead-title">' + esc(take[0]) + '</p><p class="td-body-copy">' + esc(take[1]) + '</p>' +
+      '<dl class="td-facts">' + skyFact('منزل القمر · نكشاترا',NAK_NAMES[s.nak], 'البادا ' + nf(s.pada) + ' · الحاكم ' + NAK_RULERS[s.nak%9]) +
+      skyFact('اليوم القمري · تيثي',tithiText(s.tithi),s.tithi < 15 ? 'القمر في النصف المتزايد من دورته' : 'القمر في النصف المتناقص من دورته') + '</dl>' +
+      '<p class="td-action"><b>خطوة عملية</b> ' + esc(vedicNote(s.tithi)) + '</p></article>' +
+      (d.upcoming.length ? '<section class="td-card td-changes"><h2>التغيّر التالي في السماء</h2><ul>' + d.upcoming.map(function (event) {
+        return '<li><span>' + esc(event.label) + '</span>' + timeText(d,event.at,true) + '</li>';
+      }).join('') + '</ul></section>' : '') +
+      '<nav class="td-related" aria-label="قراءات مرتبطة"><a href="/daily-horoscope/">توقعات برجك <span aria-hidden="true">←</span></a><a href="/live-sky/">السماء الآن <span aria-hidden="true">←</span></a></nav>';
+  }
+  var PARTS = { day:'نهار اليوم', night:'ليل اليوم', prevnight:'ليل الأمس قبل الشروق' };
+  function hashState() {
+    var h = location.hash;
+    return {tab:/^#(?:td-hours(?:-(?:day|night|prevnight))?|hours)$/.test(h) ? 'hours' : 'reading',
+      part: h === '#td-hours-day' ? 'day' : h === '#td-hours-night' ? 'night' : h === '#td-hours-prevnight' ? 'prevnight' : '' };
+  }
+  var ui = hashState();
+  function periods(d) {
+    var group = [];
+    if (d.current?.part === 'prevnight') group.push('prevnight');
+    if (d.rows.some(function (r) { return r.part === 'day'; })) group.push('day');
+    if (d.rows.some(function (r) { return r.part === 'night'; })) group.push('night');
+    return group;
+  }
+  function hoursHTML(d) {
+    var cur = d.current, group = periods(d), selected = group.includes(ui.part) ? ui.part : (cur?.part || group[0]), p = cur && P[cur.planet];
+    return '<article class="td-card td-hour-now" aria-labelledby="td-hour-title">' +
+      '<span class="td-kicker">الساعة الفلكية الآن · بتوقيت ' + esc(d.city.name) + '</span>' +
+      (cur ? '<h2 id="td-hour-title"><span aria-hidden="true">' + esc(p.g) + '</span> ساعة ' + esc(p.n) + '</h2>' +
+        '<p class="td-now-time">من ' + timeText(d,cur.from,true) + ' إلى ' + timeText(d,cur.to,true) + '</p>' +
+        '<p class="td-now-tip"><b>يناسبها في التقليد الفلكي:</b> ' + esc(p.use[0]) + '</p>'
+        : '<h2 id="td-hour-title">الساعة الجارية غير متاحة</h2><p>لم تكتمل بيانات الشروق والغروب اللازمة لحساب هذه الفترة في المدينة المختارة.</p>') + '</article>' +
+      (group.length ? '<section class="td-card td-hours-card" aria-labelledby="td-table-title"><h2 id="td-table-title">جدول الساعات الفلكية</h2><p class="td-sun-line">شروق ' + esc(t(d.sunrise,d.tz)) + ' · غروب ' + esc(t(d.sunset,d.tz)) + '</p>' +
+        '<div class="td-segment" role="group" aria-label="فترة جدول الساعات"><button type="button" class="td-segment-btn" id="td-part-auto" data-td-part="" aria-pressed="' + String(!ui.part || !group.includes(ui.part)) + '">الفترة الجارية</button>' +
+          group.map(function (part) { return '<button type="button" id="td-part-' + part + '" class="td-segment-btn" data-td-part="' + part + '" aria-pressed="' + String(ui.part === part) + '">' + PARTS[part] + '</button>'; }).join('') + '</div>' +
+        '<table class="td-table"><caption>' + esc(PARTS[selected]) + ' · ' + esc(d.city.name) + '</caption><thead><tr><th scope="col">الساعة</th><th scope="col">من</th><th scope="col">إلى</th></tr></thead><tbody>' +
+        (selected === 'prevnight' ? d.prevRows : d.rows.filter(function (r) { return r.part === selected; })).map(function (row) {
+          var now = !!cur && row.from === cur.from, pl = P[row.planet];
+          return '<tr class="' + (now ? 'td-row-now' : '') + '"' + (now ? ' aria-current="time"' : '') + '><th scope="row"><span aria-hidden="true" class="td-planet-g">' + esc(pl.g) + '</span> ' + esc(pl.n) + (now ? '<b class="td-now-marker">الآن</b>' : '') + '</th><td>' + timeText(d,row.from,true) + '</td><td>' + timeText(d,row.to,true) + '</td></tr>';
+        }).join('') + '</tbody></table><p class="td-table-note">12 ساعة بين الشروق والغروب، و12 ساعة بين الغروب والشروق التالي. الجدول بتوقيت المدينة المختارة.</p></section>' : '');
+  }
   function render(d) {
     var host = document.getElementById('aq-today');
     if (!host) return;
-    if (d.error) { host.innerHTML = '<p class="td-err">' + esc(d.error) + '</p>'; return; }
-    var tz = d.tz, h = '';
-
-    var guide = document.getElementById('td-sign-forecasts');
-    /* عنوان اليوم والساعة الجارية، قبل تفاصيل الشروق والتنقل. */
-    h += '<header class="td-hero">' +
-      '<div class="td-kicker">عقيق أسترو · تقويم السماء</div>' +
-      '<h1>توقعات اليوم</h1>' +
-      '<div class="td-hero-meta"><p class="td-date">' + esc(dstr(d.y, d.m, d.d, d.wd)) + '</p>' +
-      '<div class="td-city"><span>المدينة</span><button type="button" class="td-pick" id="td-city-btn" aria-haspopup="dialog" aria-expanded="false"><span id="td-city-name">' + esc(d.city.name) + '</span><em>' + esc(d.city.country) + '</em><i class="td-caret" aria-hidden="true"></i></button></div></div>';
-
-    if (d.current) {
-      var hour = P[d.current.planet];
-      h += '<section class="td-now" aria-labelledby="td-now-title"><div class="td-now-info"><div class="td-now-k">الساعة الفلكية الآن</div><h2 class="td-now-p" id="td-now-title"><span aria-hidden="true">' + hour.g + '</span> ساعة ' + esc(hour.n) + '</h2><p class="td-now-t">من ' + esc(t(d.current.from, tz)) + ' إلى ' + esc(t(d.current.to, tz)) + (d.current.part === 'prevnight' ? ' · قبل شروق اليوم' : '') + '</p></div>' +
-        '<p class="td-now-tip"><b>يناسبها</b> ' + esc(hour.use[0]) + '</p><a class="td-now-link" href="#td-hours">عرض جدول الساعات</a></section>';
-    }
-
-    h += '<div class="td-sun"><span>الشروق <b>' + esc(t(d.sunrise, tz)) + '</b></span><span>الغروب <b>' + esc(t(d.sunset, tz)) + '</b></span><span>طول النهار <b>' + dur(d.sunset - d.sunrise) + '</b></span></div>' +
-      '<nav class="td-jumps" aria-label="أقسام توقعات اليوم"><a href="#td-vedic">الفلك الفيدي</a><a href="#td-western">الفلك الغربي</a><a href="#td-hours">الساعات الفلكية</a></nav></header>';
-
-    /* الفلك الفيدي: أرقام عربية ووصف عربي فقط، بلا أسماء سانسكريتية */
-    var L = d.limbs, tithi = L.tithi[0], nak = L.nak[0], yoga = L.yoga[0], kar = L.karana[0];
-    var tithiN = tithi.idx + 1, paksha = tithiN <= 15 ? 'النصف المضيء من الشهر' : 'النصف المتناقص من الشهر';
-    h += '<section class="td-card" id="td-vedic"><div class="td-section-label">التقويم القمري النجمي</div><h2>الفلك الفيدي اليوم</h2><p class="td-sub">محسوب للحظة الشروق في ' + esc(d.city.name) + '، بمقياس النجوم المعتمد في الموقع.</p><p class="td-reading"><b>من قراءة اليوم القمري</b> ' + esc(vedicNote(tithiN)) + '</p><div class="td-grid">' +
-      cell('اليوم القمري', nf(tithiN) + ' من ٣٠', paksha, 'مضى ' + nf(Math.round((norm(elongAt(d.sunrise)) % 12) / 12 * 100)) + '٪ من اليوم القمري', 'الشهر القمري ثلاثون يومًا، وهذا رقم اليوم منه') +
-      cell('منزل القمر', 'رقم ' + nf(nak.idx + 1) + ' من ٢٧', 'القدم ' + nf(Math.floor((d.sidMoon % (360 / 27)) / (360 / 108)) + 1) + ' · حاكمه ' + P[['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'node'][NAK_LORD[nak.idx]]].n, 'طبع المنزل: ' + NAK_MEAN[nak.idx], 'منازل القمر سبعة وعشرون، يمضي القمر في كل واحد نحو يوم') +
-      cell('مزاج اليوم', 'رقم ' + nf(yoga.idx + 1) + ' من ٢٧', 'طبع اليوم: ' + YOGA_GLOSS[yoga.idx], null, 'مزاج عام لليوم، يُحسب من مجموع موضعي الشمس والقمر ويتغيّر كل يوم') +
-      cell('نصف اليوم القمري', 'رقم ' + nf(kar.idx + 1) + ' من ٦٠', null, null, 'اليوم القمري مقسوم نصفين، فيكون في الشهر ستون نصفًا') +
-      '</div>';
-    var TL = [['اليوم القمري', L.tithi, function (i) { return 'رقم ' + nf(i + 1); }], ['منزل القمر', L.nak, function (i) { return 'رقم ' + nf(i + 1); }], ['مزاج اليوم', L.yoga, function (i) { return 'رقم ' + nf(i + 1); }], ['نصف اليوم القمري', L.karana, function (i) { return 'رقم ' + nf(i + 1); }]];
-    h += '<div class="td-nowl"><span>الآن</span> اليوم القمري ' + nf(d.nowLimb.tithi + 1) + ' · منزل القمر ' + nf(d.nowLimb.nak + 1) + ' · مزاج اليوم ' + nf(d.nowLimb.yoga + 1) + ' · نصف اليوم القمري ' + nf(d.nowLimb.karana + 1) + '</div>';
-    h += '<div class="td-tl">' + TL.map(function (x) {
-      var segs = x[1].map(function (sg, i) { return (i ? 'ثم ' : '') + x[2](sg.idx) + ' حتى ' + esc(te(sg.to, tz, d.y, d.m, d.d)); });
-      return '<div class="td-tl-row"><span class="td-lab">' + esc(x[0]) + '</span><p>' + segs.join('، ') + '</p></div>';
-    }).join('') + '</div>';
-    h += '<p class="td-ends">الشمس النجمية في ' + esc(SIGNS[Math.floor(d.sidSun / 30)]) + ' · القمر النجمي في ' + esc(SIGNS[Math.floor(d.sidMoon / 30)]) + '</p></section>';
-
-    /* الفلك الغربي */
-    h += '<section class="td-card" id="td-western"><div class="td-section-label">الأبراج الموسمية</div><h2>الفلك الغربي اليوم</h2><p class="td-sub">مؤشرات اليوم بحسب الأبراج الموسمية، منفصلة عن الحساب الفيدي.</p><p class="td-reading"><b>من قراءة طور القمر</b> ' + esc(westernNote(d.phase)) + '</p><div class="td-grid">' +
-      cell('برج القمر', SIGNS[Math.floor(d.tropMoon / 30)], 'القمر عند ' + nf(Math.floor(d.tropMoon % 30)) + '° ' + SIGNS[Math.floor(d.tropMoon / 30)] + ' غربيّ', null, 'البرج الذي يمر فيه القمر اليوم') +
-      cell('طور القمر', d.phase, 'مضيء ' + nf(d.illum) + '٪', null, 'شكل القمر في السماء الليلة') +
-      cell('برج الشمس', SIGNS[Math.floor(d.tropSun / 30)], 'الشمس عند ' + nf(Math.floor(d.tropSun % 30)) + '°', null, 'البرج الذي تمر فيه الشمس اليوم') +
-      cell('عطارد', SIGNS[Math.floor(d.mercury / 30)], (d.mercRetro ? 'راجع ℞' : 'مباشر') + ' · عند ' + nf(Math.floor(d.mercury % 30)) + '°', null, 'كوكب الكلام والورق والتجارة') +
-      '</div></section>';
-
-    /* رقم اليوم */
-    if (d.lp && LP[d.lp]) {
-      h += '<section class="td-card td-num"><h2>رقم اليوم</h2><div class="td-num-row"><span class="td-num-b">' + nf(d.lp) + '</span><div><b>' + esc(LP[d.lp].t) + '</b><p>' + esc(LP[d.lp].m) + '</p></div></div>' +
-        '<p class="td-num-a"><span>ما يفعله في يومك</span>' + esc(LP[d.lp].a) + '</p></section>';
-    }
-
-    /* حاكم اليوم */
-    var pl = P[d.dayLord];
-    h += '<section class="td-card"><h2>حاكم اليوم</h2><p class="td-sub">كوكب اليوم في التقويم الفلكي، وله الساعة الأولى بعد الشروق.</p>' +
-      '<div class="td-ruler"><span class="td-rg">' + pl.g + '</span><div><b>' + esc(pl.n) + '</b><small>' + esc(WEEK_AR[d.wd]) + ' يوم ' + esc(pl.n) + '</small></div>' +
-      '<span class="td-color"><i style="background:' + pl.hex + '"></i>' + esc(pl.color) + '</span></div>' +
-      '<p class="td-energy">' + esc(pl.energy) + '</p>' +
-      '<div class="td-works"><span class="td-lb">أفضل الأعمال اليوم</span><ul>' + pl.works.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></section>';
-
-    /* الساعات الفلكية */
-    h += '<section class="td-card td-hora" id="td-hours"><div class="td-section-label">بتوقيت ' + esc(d.city.name) + '</div><h2>جدول الساعات الفلكية</h2><p class="td-sub">تجد تحت كل ساعة ما يناسبها في التقليد الفلكي: ١٢ ساعة للنهار تبدأ من الشروق، و١٢ ساعة للّيل تبدأ من الغروب.</p>' +
-      '<nav class="td-hour-jumps" aria-label="فترات جدول الساعات"><a href="#td-hours-day">ساعات النهار</a><a href="#td-hours-night">ساعات الليل</a></nav>' +
-      '<div class="td-hour-group" id="td-hours-day"><h3 class="td-hsep">ساعات النهار</h3><p class="td-hour-range">من ' + esc(t(d.sunrise, tz)) + ' إلى ' + esc(t(d.sunset, tz)) + '</p><div class="td-hh">' + horaRows(d, 'day', tz) + '</div></div>' +
-      '<div class="td-hour-group td-hour-night" id="td-hours-night"><h3 class="td-hsep">ساعات الليل</h3><p class="td-hour-range">من ' + esc(t(d.sunset, tz)) + ' إلى ' + esc(te(d.nextSunrise, tz, d.y, d.m, d.d)) + '</p><div class="td-hh">' + horaRows(d, 'night', tz) + '</div></div></section>';
-
-    h += '<p class="td-note">تتبع الأوقات المدينة المختارة، بما فيها التوقيت الصيفي. وتبدأ دورة اليوم الفيدي عند الشروق.</p>';
-
-    host.innerHTML = h;
-    if (guide) {
-      var firstSection = host.querySelector('#td-vedic');
-      if (firstSection) firstSection.before(guide);
-    }
-    var pick = document.getElementById('td-city-btn');
-    if (pick) pick.addEventListener('click', function () { openPicker(); });
-    var cur = host.querySelector('.h-row.cur');
-    if (cur && cur.scrollIntoView) { /* لا تمرير تلقائي: الصفحة تُقرأ من أعلاها */ }
+    var active = document.activeElement;
+    var focusId = active && host.contains(active) && active.id;
+    host.innerHTML = '<header class="td-hero"><span class="td-kicker">عقيق أسترو · تقويم السماء</span><h1>توقعات اليوم</h1>' +
+      '<div class="td-hero-meta"><p class="td-date">' + esc(WEEK_AR[d.wd] + '، ' + nf(d.d) + ' ' + MONTH_AR[d.m-1] + ' ' + nf(d.y)) + '</p>' +
+      '<button type="button" class="td-pick" id="td-city-btn" aria-haspopup="dialog" aria-expanded="' + String(!document.getElementById('td-city-panel')?.hidden) + '"><span class="td-city-label">المدينة</span><b id="td-city-name">' + esc(d.city.name) + '</b><span aria-hidden="true">⌄</span></button></div></header>' +
+      '<div class="td-tabs" role="tablist" aria-label="أقسام توقعات اليوم"><button type="button" id="td-tab-reading" role="tab" data-td-tab="reading" aria-controls="td-vedic">التوقع اليومي</button><button type="button" id="td-tab-hours" role="tab" data-td-tab="hours" aria-controls="td-hours">الساعات الفلكية</button></div>' +
+      '<section id="td-vedic" role="tabpanel" aria-labelledby="td-tab-reading" tabindex="0">' + readingHTML(d) + '</section>' +
+      '<section id="td-hours" role="tabpanel" aria-labelledby="td-tab-hours" tabindex="0">' + hoursHTML(d) + '</section>';
+    showTab();
+    if (focusId) document.getElementById(focusId)?.focus({preventScroll:true});
+  }
+  function showTab() {
+    var hours = ui.tab === 'hours';
+    ['reading','hours'].forEach(function (name) {
+      var tab = document.getElementById('td-tab-' + name);
+      if (tab) { tab.setAttribute('aria-selected',String(name === ui.tab)); tab.tabIndex = name === ui.tab ? 0 : -1; }
+    });
+    var a = document.getElementById('td-vedic'), b = document.getElementById('td-hours');
+    if (a && b) { a.hidden = hours; b.hidden = !hours; }
+  }
+  function changeTab(tab, focus) {
+    ui.tab = tab;
+    history.replaceState(history.state,'',location.pathname + location.search + (tab === 'hours' ? '#td-hours' : '#td-vedic'));
+    showTab();
+    if (focus) document.getElementById('td-tab-' + tab)?.focus();
+  }
+  function bindToday() {
+    var host = document.getElementById('aq-today');
+    if (!host) return;
+    host.addEventListener('click',function (e) {
+      var tab = e.target.closest('[data-td-tab]'), part = e.target.closest('[data-td-part]');
+      if (tab) return changeTab(tab.dataset.tdTab,false);
+      if (part && state) { ui.part = part.dataset.tdPart; render(state); return; }
+      if (e.target.closest('#td-city-btn')) openPicker();
+    });
+    host.addEventListener('keydown',function (e) {
+      if (!e.target.closest('[role=tab]') || !['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      changeTab(e.key === 'Home' ? 'reading' : e.key === 'End' ? 'hours' : ui.tab === 'hours' ? 'reading' : 'hours',true);
+    });
+    window.addEventListener('hashchange',function () { ui = hashState(); if (state) render(state); });
   }
 
-  function horaRows(d, part, tz) {
-    return d.rows.filter(function (r) { return r.part === part; }).map(function (r) {
-      var p = P[r.planet], on = d.current && d.current.from === r.from && d.current.part === r.part;
-      var mins = Math.round((r.to - r.from) / 60000);
-      return '<div class="h-row' + (on ? ' cur' : '') + '">' +
-        '<div class="h-top"><span class="h-n">' + nf(r.i) + '</span><span class="h-p">' + p.g + ' ساعة ' + esc(p.n) + '</span>' +
-        (on ? '<span class="h-now">الآن</span>' : '') +
-        '<span class="h-t">' + esc(te(r.from, tz, d.y, d.m, d.d)) + ' – ' + esc(te(r.to, tz, d.y, d.m, d.d)) + '<i>' + nf(mins) + ' دقيقة</i></span></div>' +
-        '<div class="h-good"><span class="h-lb">يناسبها</span><ul>' + p.use.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-        '<div class="h-avoid"><span class="h-lb">يُفضّل تجنّبه</span><p>' + esc(p.avoid) + '</p></div>' +
-        '</div>';
-    }).join('');
-  }
-
-  /* ---------- التشغيل ---------- */
-  var state = null;
   function normAr(t) {
     return String(t == null ? '' : t)
       .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
@@ -3470,8 +3431,9 @@
   }
   function closePicker() {
     var panel = document.getElementById('td-city-panel'), btn = document.getElementById('td-city-btn');
-    if (panel) panel.hidden = true;
-    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (!panel || panel.hidden) return;
+    panel.hidden = true;
+    if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.focus({preventScroll:true}); }
   }
   function fillList(query) {
     var list = document.getElementById('td-city-list');
@@ -3511,22 +3473,32 @@
     }
     state = build(c, Date.now());
     render(state);
+    scheduleTick();
   }
+  var state = null, timer = null;
   function tick() {
-    if (!state || !state.rows) return;
-    var now = Date.now(), local = partsIn(state.tz, now);
-    if (local.y !== state.y || local.m !== state.m || local.d !== state.d) { draw(state.city); return; }
-    var hours = state.rows.concat(state.prevRows), cur = null;
-    for (var i = 0; i < hours.length; i++) {
-      if (now >= hours[i].from && now < hours[i].to) { cur = hours[i]; break; }
+    clearTimeout(timer);
+    if (!state) return;
+    var now = Date.now(), local = partsIn(state.tz,now);
+    if (!sameDate(local,state.nowParts)) { draw(state.city); return; }
+    var cur = activeHour(state.rows.concat(state.prevRows),now), sky = skyAt(now), old = state.sky;
+    var skyChanged = sky.sign !== old.sign || sky.tithi !== old.tithi || sky.nak !== old.nak || sky.pada !== old.pada;
+    var changed = cur?.from !== state.current?.from || skyChanged;
+    if (skyChanged || state.upcoming.some(function (event) { return event.at <= now; })) {
+      state.upcoming = upcoming(now);
+      changed = true;
     }
-    var l = limbsNow(now), old = state.nowLimb;
-    var changed = (state.current && state.current.from) !== (cur && cur.from) ||
-      l.tithi !== old.tithi || l.nak !== old.nak || l.yoga !== old.yoga || l.karana !== old.karana;
-    state.nowMs = now; state.nowParts = local; state.nowLimb = l; state.current = cur;
+    state.nowMs = now; state.nowParts = local; state.sky = sky; state.current = cur;
     if (changed) render(state);
+    scheduleTick();
   }
-  window.AqToday = { build: build, render: render, CITIES: CITIES, P: P, LP: LP, choose: choose, open: openPicker };
+  function scheduleTick() {
+    clearTimeout(timer);
+    if (!state) return;
+    var now = Date.now(), ends = Math.min(state.current?.to ?? Infinity, state.upcoming[0]?.at ?? Infinity);
+    timer = setTimeout(tick, Math.min(15000,Math.max(150,ends-now+40)));
+  }
+  window.AqToday = { build:build, render:render, CITIES:CITIES, P:P, LP:LP, choose:choose, open:openPicker, activeHour:activeHour, skyAt:skyAt };
   function boot() {
     var i = -1;
     try {
@@ -3539,9 +3511,9 @@
     } catch (e) {}
     if (i < 0) i = tzCity();
     bindPicker();
+    bindToday();
     draw(CITIES[i] || CITIES[0]);
     maybeGeo();
-    setInterval(tick, 30000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
