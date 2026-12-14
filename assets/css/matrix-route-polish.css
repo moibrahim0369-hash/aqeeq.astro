@@ -1,0 +1,50 @@
+/* Matrix only. Keep the existing calculator fields, order, and result templates. */
+html body main > section.sec[data-matrix-flow]:target {
+  touch-action: pan-y pinch-zoom;
+  scroll-behavior: auto !important;
+  overflow-y: auto !important;
+}
+html body section[data-matrix-flow] .mx-route-guide {
+  display:block !important; box-sizing:border-box; position:relative; z-index:1;
+  width:min(920px, calc(100% - 32px)); max-width:100%;
+  margin:clamp(32px,7vw,72px) auto max(32px,env(safe-area-inset-bottom));
+  padding:clamp(18px,4vw,36px); border:1px solid #e6d5bd; border-radius:20px;
+  background:#fffdf8; color:#47342c; font:500 1rem/1.85 "IBM Plex Sans Arabic",Cairo,sans-serif;
+}
+html body section[data-matrix-flow] .mx-route-guide h2 {
+  margin:0 0 12px; padding-block-end:10px; border-block-end:1px solid #c1a06e;
+  color:#482332; font:700 clamp(1.35rem,5vw,1.9rem)/1.45 "IBM Plex Sans Arabic",Cairo,sans-serif;
+}
+.mx-route-guide p {margin:0 0 .75em;max-width:70ch}
+.mx-route-guide ul {margin:0;padding-inline-start:1.2em}
+.mx-route-guide li + li {margin-block-start:5px}
+.mx-route-guide .mx-guide-links {display:flex;flex-wrap:wrap;gap:8px;margin-block-start:16px}
+.mx-route-guide .mx-guide-links a {
+ display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid #dbc299;
+ border-radius:10px;background:#f8eedb;color:#522733;font-weight:700;text-decoration:none;
+}
+.mx-route-guide summary {color:#522733;font-weight:700;cursor:pointer;margin-block-start:12px}
+.mx-route-guide figure {margin:10px 0 0;max-width:360px}
+.mx-route-guide figure img {display:block;width:100%;height:auto}
+html body section[data-matrix-flow] .mxm-modes[data-matrix-mode-links] {
+ grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,2vw,10px);
+}
+html body section[data-matrix-flow] .mxm-modes[data-matrix-mode-links] a {
+ min-width:0;min-height:44px;touch-action:manipulation;
+ transition:background-color .14s ease,border-color .14s ease, box-shadow .14s ease, transform .14s ease;
+}
+.mxm-modes[data-matrix-mode-links] a:focus-visible,.mx-route-guide a:focus-visible {
+ outline:2px solid #8a5838;outline-offset:3px;
+}
+:is(#mxc-form,#mxk-form) .syn-person,
+:is(#mxc-form,#mxk-form) .syn-person > .field {min-width:0}
+:is(#mxc-form,#mxk-form) .syn-person label {
+ color:#422e2d!important;white-space:normal!important;word-break:normal!important;
+}
+:is(#mxc-form,#mxk-form) .syn-person :is(input, select) {box-sizing:border-box;min-width:0;max-width:100%;min-height:44px}
+@media (max-width:520px) {
+  #matrix-compat #mxc-form:not([hidden]) {grid-template-columns:minmax(0,1fr)!important}
+}
+@media (prefers-reduced-motion:reduce) {
+ html body section[data-matrix-flow] .mxm-modes[data-matrix-mode-links] a {transition:none!important;transform:none!important}
+}
