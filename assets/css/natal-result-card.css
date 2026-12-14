@@ -384,3 +384,49 @@ html body section#chart#chart#chart.ntx[data-nr-compact] .nr-result-card h2{
 #chart #result .nr-reworked [data-nd-panel=overview]:has(>[data-nr-axes]) > .il-wrap:has(>.nd-rows>.il-row>.nd-hnum){
   display:none!important;
 }
+
+/* A quiet, readable interior. The surrounding chart keeps its approved design. */
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-body{
+  background:#fffdf8!important;
+  padding:clamp(16px,4vw,26px) clamp(16px,5vw,34px) 24px!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body > :is(.il,.nr-article-reading,.nr-reading-note){
+  max-inline-size:65ch;
+  margin-inline:auto;
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-main{
+  border:0!important;box-shadow:none!important;background:none!important;
+  margin:0 0 16px!important;padding:0!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-main .il-sum{
+  background:#f8eedc;border-inline-start:2px solid #b39463;
+  padding:11px 14px;margin:0 0 16px;border-radius:7px;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-main .il-text p{
+  margin:0 0 .85em!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body :is(.il-h,.il-entry-title){
+  margin:1.15em 0 .45em!important;
+  font-size:1.06rem!important;line-height:1.45!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-main > .il-entry-title{
+  margin-block-start:0!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-supplements{
+  border:1px solid #e3d3b8;border-radius:10px;padding:0 12px;margin-block:15px 6px;
+  background:#fffaf1;color:#4b3421;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-supplements summary {
+  min-block-size:44px;padding-block:10px;box-sizing:border-box;cursor:pointer;font-weight:650;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-supplements summary:focus-visible{
+  outline:2px solid #84592d;outline-offset:2px;
+}
+/* Theme values for the reading header, including on old shared modal shells. */
+.ndr-sheet.nr-reading-sheet{
+  --nr-head-surface:linear-gradient(160deg,#fffdf8,#f5e9d3);
+  --nr-ink:#382b21;--nr-label:#66513d;
+}
+.ndr-sheet.nr-reading-sheet .nr-reading-scrolled{--nr-head-shadow:0 5px 11px #583d231b}

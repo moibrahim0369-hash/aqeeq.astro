@@ -140,6 +140,13 @@
     }
     return '';
   }
+  // The shared legacy modal theme uses important selectors with many ID guards.
+  // Limit the inline theme overrides to Western natal reading chrome.
+  const readerStyle=(node,properties)=>{
+    if(!node)return;
+    for(const [name,value] of Object.entries(properties))node.style.setProperty(name,value,'important');
+    if(properties.color)node.style.setProperty('-webkit-text-fill-color','currentColor','important');
+  };
   function appendFact(parent,label,value) {
     if(!value || value==='—')return;
     const ch=make('div','nr-reading-fact'), dd=make('dd');
@@ -148,7 +155,83 @@
       if(i%2){const iso=make('bdi','',p);iso.dir='ltr';dd.append(iso);}
       else dd.append(document.createTextNode(p));
     }
-    ch.append(make('dt','',label),dd); parent.append(ch);
+    const dt=make('dt','',label);
+    readerStyle(dt,{color:'var(--nr-label,#66513d)'});
+    readerStyle(dd,{color:'var(--nr-ink,#382b21)'});
+    for(const iso of dd.querySelectorAll('bdi'))readerStyle(iso,{color:'inherit'});
+    ch.append(dt,dd); parent.append(ch);
+  }
+  const tidyReadingText=s=>String(s||'').normalize('NFKC').replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[إأآ]/g,'ا').replace(/[\s\u200b]+/g,' ').trim();
+  // Scope to the natal sheet. Keep the source corpus unmodified and ordinary life/routine advice intact.
+  const medicalHeading=/(?:الاعراض (?:الجسدي|المرضي|الصحي|السيكو|النفس.?جسدي)|الفيزيولوجيا|السيكوسومات|التشريح (?:الجسدي|العضوي|المرضي)|المسار البيولوجي|الامراض|تشخيص طبي|المؤشرات الصحية)/;
+  const medicalClaim=/(?:الصداع(?: النصفي)?|ضغط الدم|الغدة الدرقية|القولون العصبي|خفقان القلب|اضطراب(?:ات)? (?:النوم|الاكل|الهضم|القلق|هرموني|مناعي|عصبي|الامعاء)|امراض|(?:^|[\s،])(?:ال)?مرض(?:ا|ى|ي|ية|ه|ها)?(?=$|[\s،.])|السكري|الصرع|الربو|اكتئاب|اكزيما|البواسير|عرق النسا|عصب النسا|تقرحات|قرح(?:ة|ا)? (?:عصبي|المعدة)|التهاب|حصوات|هشاشة العظام|جلطات|سرطان (?:الثدي|الجلد|الرئة|الدم|القولون|البروستاتا|الكبد)|فرط (?:نشاط|خمول) الغدة|تساقط الشعر|تشنجات|(?:اعراض|اعراضك) (?:نفس.?جسدي|جسدي|نفسي|مرضي|صحي)|تشخيص|العلاج الطبي|تسكين (?:الام|الالتهاب)|متلازمة النفق الرسغي|ارتجاع (?:المعدة|المريء|في المعدة)|تمزق الاربطة|حساسية (?:موسمي|مناعي)|امراض القلب)/;
+  function pruneMedicalBlocks(scope){
+    const header=/^H[2-6]$/;
+    for(const h of [...scope.querySelectorAll('h2,h3,h4,h5,h6,summary')]){
+      if(!scope.contains(h)||!medicalHeading.test(tidyReadingText(h.textContent)))continue;
+      if(h.tagName==='SUMMARY'){h.closest('details')?.remove();continue;}
+      if(h.parentElement?.classList.contains('il-sub')){h.parentElement.remove();continue;}
+      let n=h.nextElementSibling;
+      while(n&&!header.test(n.tagName)){const next=n.nextElementSibling;n.remove();n=next;}
+      h.remove();
+    }
+    for(const node of [...scope.querySelectorAll('p,li,.il-entry-title')]){
+      const text=tidyReadingText(node.textContent);
+      if(medicalHeading.test(text)||medicalClaim.test(text))node.remove();
+    }
+    for(const node of [...scope.querySelectorAll('ul,ol,.il-sum,.il-text')])if(!textOf(node))node.remove();
+    for(const node of [...scope.querySelectorAll('.il-entry')])if(!node.querySelector('.il-text,.il-sum'))node.remove();
+    for(const node of [...scope.querySelectorAll('.il-sub,.il-blend')].reverse())if(!node.querySelector('.il-entry,.ce-reading'))node.remove();
+  }
+  function readingIdentity(row,panel){
+    const title=strippedName(textOf(row.children[1]));
+    if(panel==='aspects'){
+      const pair=title.split('·').map(x=>x.trim()).sort().join('·');
+      const type=textOf(row.children[2]);
+      return pair+'|'+(aspectKeys[type]||(type==='اتصال'?'conjunction':type));
+    }
+    return panel+'|'+(row.dataset.nrAxis||title);
+  }
+  let currentReading;
+  function refreshOpenReading(box){
+    const state=currentReading;
+    if(!state||state.box!==box||!box.isConnected)return;
+    const sheet=document.querySelector('.ndr-sheet.nr-reading-sheet:not([hidden]):not(.is-closing)');
+    if(!sheet)return;
+    const panel=box.querySelector('[data-nd-panel="'+state.panel+'"]');
+    const row=state.row.isConnected?state.row:[...panel?.querySelectorAll('.nd-row')||[]]
+      .find(candidate=>readingIdentity(candidate,state.panel)===state.id);
+    const template=row?.querySelector('template.il-content');
+    if(!template||template===state.template)return;
+    const body=sheet.querySelector('.aqm-sheet-body');
+    if(!body)return;
+    const offset=body.scrollTop;
+    const nextFocused=document.activeElement?.classList.contains('nr-reading-next');
+    body.replaceChildren(template.content.cloneNode(true));
+    showReading(row,false,offset);
+    if(nextFocused)sheet.querySelector('.nr-reading-next')?.focus({preventScroll:true});
+  }
+  function arrangeReading(body,key,topic){
+    const il=body.querySelector('.il');
+    if(!il)return false;
+    const entries=[...il.querySelectorAll('.il-entry:has(.il-text)')];
+    const isExact=e=>/^natal\.(core|sign_only|angle|aspect|house_cusp|stellium)\./.test(e.dataset.ilId||'');
+    const primary=entries.find(isExact)||entries.find(e=>!e.dataset.ilId?.startsWith('natal.reference.'));
+    if(!primary)return false;
+    primary.classList.add('nr-reading-main');
+    const supplements=make('details','nr-reading-supplements');
+    const hasSupplement=[...il.children].some(n=>n!==primary&&!n.contains(primary)&&n.querySelector('.il-entry,.ce-reading'));
+    if(hasSupplement){
+      supplements.append(make('summary','','تفاصيل ومراجع القراءة'));
+      for(const node of [...il.children])if(node!==primary&&!node.contains(primary)&&node.querySelector('.il-entry,.ce-reading'))supplements.append(node);
+    }
+    const direct=[...il.children].find(n=>n===primary||n.contains(primary));
+    if(direct&&direct!==il.firstElementChild)il.prepend(direct);
+    if(supplements.childElementCount>1)il.append(supplements);
+    const sum=primary.querySelector('.il-sum'), first=primary.querySelector('.il-text p');
+    if(sum&&first&&tidyReadingText(first.textContent).startsWith(tidyReadingText(sum.textContent)))sum.remove();
+    if(key==='houses'&&topic)primary.dataset.nrHouseTopic=topic;
+    return true;
   }
   let sheetEpoch=0, lastReadingRow;
   const readingSheets=new WeakSet();
@@ -162,12 +245,12 @@
       sheet.classList.remove('nr-reading-sheet');
       head.classList.remove('nr-reading-scrolled');
       const r=lastReadingRow;
-      lastReadingRow=null;
+      lastReadingRow=null;currentReading=null;
       if(r?.isConnected && r.getClientRects().length)r.focus({preventScroll:true});
     }).observe(sheet,{attributes:true,attributeFilter:['hidden']});
     sheet.addEventListener('keydown',e=>{
       if(e.key!=='Tab'||sheet.hidden)return;
-      const nodes=[...sheet.querySelectorAll('button:not([disabled]),a[href]')].filter(n=>n.getClientRects().length);
+      const nodes=[...sheet.querySelectorAll('button:not([disabled]),a[href],summary')].filter(n=>n.getClientRects().length);
       if(!nodes.length)return;
       if(e.shiftKey && (document.activeElement===nodes[0]||document.activeElement.id==='ndr-t')){
         e.preventDefault();nodes[nodes.length-1].focus();
@@ -187,6 +270,7 @@
     if(!head||!titleNode||!body||!foot)return;
     setupReadingSheet(sheet,body,head);
     lastReadingRow=row;
+    currentReading={row,panel:key,box:row.closest('.nr-reworked'),id:readingIdentity(row,key),template:row.querySelector('template.il-content')};
     const epoch=++sheetEpoch, original=textOf(row.children[1]), position=textOf(row.children[2]), topic=textOf(row.children[3]);
     const houseRaw=key==='houses'?simpleNumber(original):key==='planets'&&/البيت/.test(topic)?simpleNumber(topic):'';
     const house=Number(houseRaw)>=1&&Number(houseRaw)<=12?houseRaw:'';
@@ -195,7 +279,16 @@
     titleNode.tabIndex=-1;
     const h=titleNode.parentElement;
     h.querySelector('.nr-reading-kicker')?.remove();
-    h.prepend(make('p','nr-reading-kicker',isPoint?'النقاط الفلكية':sheetSpec[key].kind));
+    const kicker=make('p','nr-reading-kicker',isPoint?'النقاط الفلكية':sheetSpec[key].kind);
+    h.prepend(kicker);
+    readerStyle(head,{background:'var(--nr-head-surface,#faf0df)','box-shadow':'var(--nr-head-shadow,none)'});
+    readerStyle(kicker,{color:'var(--nr-label,#66513d)'});
+    readerStyle(titleNode,{color:'var(--nr-ink,#382b21)','font-size':'clamp(1.2rem,4.4vw,1.65rem)','text-shadow':'none'});
+    const icon=head.querySelector('.aqm-sheet-ic');
+    readerStyle(icon,{color:'var(--nr-label,#66513d)'});
+    for(const glyph of icon?.querySelectorAll('*')||[])readerStyle(glyph,{color:'inherit'});
+    const close=sheet.querySelector('.aqm-sheet-x');
+    readerStyle(close,{display:'grid','place-items':'center',color:'var(--nr-ink,#382b21)','z-index':'2','inline-size':'44px','block-size':'44px','inset-inline-start':'auto','inset-inline-end':'12px'});
     head.querySelector('.nr-reading-facts')?.remove();
     const facts=make('dl','nr-reading-facts');
     const rawDeg=numeric(position).match(/\d+(?:[.٫]\d+)?\s*°(?:\s*\d+\s*[′’'″])?/u)?.[0]||'';
@@ -233,19 +326,13 @@
       btn.onclick=()=>{if(next.isConnected&&!sheet.classList.contains('is-closing'))next.click();};
       foot.prepend(btn);
     }
-    // A template may carry intentional empty slots. Keep authored content; collapse only those placeholders.
-    const primary=body.querySelector('.il-text:not(:empty),.ce-reading');
-    const placeholders=[...body.querySelectorAll('.il-slot,.ndr-soon')];
+    // Don't announce a missing text while the matching interpretation is still on its way.
+    body.querySelectorAll('.il-slot,.ndr-soon').forEach(n=>n.remove());
+    pruneMedicalBlocks(body);
+    const exact=arrangeReading(body,key,topic);
+    const primary=exact||!!body.querySelector('.ce-reading,.il-text:not(:empty)');
+    const awaiting=!currentReading.template && ['houses','planets','aspects'].includes(key);
     const sourceSlug=!primary&&articleFor(key,original,position,topic,house);
-    if(primary&&primary.closest('.il')){
-      const il=primary.closest('.il');
-      const direct=[...il.children].find(x=>x===primary || x.contains(primary));
-      if(direct && direct!==il.firstElementChild) il.prepend(direct);
-    }
-    if(placeholders.length){
-      for(const p of placeholders)p.remove();
-      for(const s of [...body.querySelectorAll('.il-sub,.il-blend')])if(!s.querySelector('.il-entry,.ce-reading'))s.remove();
-    }
     if(sourceSlug){
       const article=make('section','nr-article-reading');
       article.setAttribute('aria-busy','true');
@@ -258,13 +345,18 @@
       articleCache.get(sourceSlug).then(parts=>{
         if(epoch!==sheetEpoch||!article.isConnected)return;
         article.removeAttribute('aria-busy');
-        const p=parts?.find(z=>z.t==='p'&&typeof z.x==='string'&&z.x.trim().length>30);
+        const p=parts?.find(z=>z.t==='p'&&typeof z.x==='string'&&z.x.trim().length>30&&!medicalHeading.test(tidyReadingText(z.x))&&!medicalClaim.test(tidyReadingText(z.x)));
         if(!p){pending.textContent='لم تتوفر القراءة لهذا الموضع الآن.';return;}
         const link=make('a','','اقرأ المقال الكامل');link.href='/articles/'+sourceSlug+'/';
         article.replaceChildren(make('p','nr-reading-source','من مكتبة عقيق'),make('p','',p.x),link);
       });
     }else if(!primary && !body.querySelector('.nr-reading-note')){
-      body.append(make('p','nr-reading-note','لا يوجد تفسير خاص بهذا الموضع ضمن النصوص المنشورة حاليًا.'));
+      const n=make('p','nr-reading-note',awaiting?'جارٍ تجهيز القراءة…':'لا يوجد تفسير خاص بهذا الموضع ضمن النصوص المنشورة حاليًا.');
+      if(awaiting){
+        n.setAttribute('role','status');
+        setTimeout(()=>{if(epoch===sheetEpoch&&n.isConnected)n.textContent='لم تكتمل قراءة هذا الموضع الآن.';},12000);
+      }
+      body.append(n);
     }
     if(restoreScroll==null){
       body.classList.remove('nr-reading-enter');
@@ -323,20 +415,14 @@
       for(const list of panel.querySelectorAll(':scope > .il-wrap')){
         const sourceRows=[...list.querySelectorAll(':scope > .nd-rows > .il-row')];
         if(!sourceRows.length || sourceRows.some(r=>!byAxis.has(textOf(r.querySelector(':scope > .nd-hnum')))))continue;
-        let opened, offset;
         for(const source of sourceRows){
           const row=byAxis.get(textOf(source.querySelector(':scope > .nd-hnum')));
           const template=source.querySelector('template.il-content');
           if(!template)continue;
           row.querySelector('template.il-content')?.remove();
           row.append(template);
-          if(row===lastReadingRow){
-            const body=document.querySelector('.ndr-sheet.nr-reading-sheet:not([hidden]):not(.is-closing) .aqm-sheet-body');
-            if(body){offset=body.scrollTop;body.replaceChildren(template.content.cloneNode(true));opened=row;}
-          }
         }
         list.remove();
-        if(opened)showReading(opened,false,offset);
       }
     };
     // The legacy library supplies approved text asynchronously, not a second visual layout.
@@ -440,6 +526,7 @@
     page.classList.add('aq-has-pcard');
     box.querySelectorAll(':scope > .nd-chips, :scope > .nd-title').forEach(n=>n.remove());
     box.classList.add('nr-reworked');
+    new MutationObserver(()=>refreshOpenReading(box)).observe(box,{childList:true,subtree:true});
     // Give the mounted summary the first screen, after the base calculator's own scroll.
     // Cancel the delayed correction as soon as the visitor starts interacting.
     let interrupted=false;
