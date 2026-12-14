@@ -1,0 +1,49 @@
+/* The existing reading artwork and typography in a normal document flow. */
+@layer aq-reading-page {
+  html.aq-reading-page, html.aq-reading-page body {
+    min-height:100%; margin:0; background:#fbf7ef!important;
+    color:#302329;
+  }
+  html.aq-reading-page:not(.pwm-lock), html.aq-reading-page:not(.pwm-lock) body {
+    height:auto!important; overflow:visible!important;
+    touch-action:pan-y pinch-zoom!important; overscroll-behavior-y:auto!important;
+  }
+  .aq-reading-page #dfx-sheet {
+    position:relative!important; inset:auto!important; isolation:isolate;
+    z-index:auto!important; display:block!important; min-height:100svh;
+    width:auto!important; height:auto!important; overflow:visible!important;
+    background:transparent!important; animation:none!important;
+    -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  }
+  .aq-reading-page #dfx-sheet .dfx-s-in {
+    position:relative!important; inset:auto!important; width:min(100%,760px)!important;
+    max-width:760px!important; height:auto!important; min-height:100svh;
+    margin:0 auto!important; overflow:visible!important; animation:none!important;
+    -webkit-mask-image:none!important; mask-image:none!important;
+  }
+  .aq-reading-page #dfx-sheet .dfx-bg { pointer-events:none; animation:none!important; }
+  .aq-reading-page #dfx-sheet .dfx-bg .dfx-gloss { display:none!important; }
+  .aq-reading-page #dfx-sheet .dfx-s-top {
+    position:absolute!important; inset:0 0 auto!important;
+    padding-top:calc(22px + env(safe-area-inset-top,0px))!important;
+  }
+  .aq-reading-page #dfx-sheet .dfx-x {
+    position:absolute!important; inset:calc(12px + env(safe-area-inset-top,0px)) auto auto 12px!important;
+    display:inline-flex!important; align-items:center; justify-content:center;
+    color:#fff!important; font-size:.86rem!important; min-width:48px; min-height:44px;
+    text-decoration:none; border-radius:999px;
+  }
+  .aq-reading-page #dfx-sheet .dfx-foot {
+    position:relative!important; inset:auto!important; transform:none!important;
+    width:100%!important; margin:0 auto!important;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .aq-reading-page #dfx-sheet .dfx-foot a {
+    text-decoration:none; min-height:44px; justify-content:center;
+  }
+  .aq-reading-page #dfx-sheet .dfx-blk { opacity:1!important; }
+  .aq-reading-page #dfx-sheet .dfx-unlock { position:relative!important; inset:auto!important; transform:none!important; }
+  .aq-reading-page #dfx-standalone {
+    width:min(90%,560px); margin:28px auto; font-family:Cairo,system-ui,sans-serif;
+  }
+}
