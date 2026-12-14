@@ -264,7 +264,8 @@
       const anchor=date?.closest('.field');if(anchor&&f.contains(anchor))anchor.before(label);
     }
     const mount=views.get(out);
-    if(!shown(out)||!qs(out,'h2,h3,svg,.sj-board,.aqm-dash,.nd-root')){
+    const partialOnly=c.out==='result'&&!!qs(out,'.pd-root')&&!qs(out,c.graphic);
+    if(partialOnly||!shown(out)||!qs(out,'h2,h3,svg,.sj-board,.aqm-dash,.nd-root')){
       mount?.card.remove();views.delete(out);
       for(const n of qa(sec,'[data-aqrb-legacy]'))n.removeAttribute('data-aqrb-legacy');
       return;
