@@ -207,6 +207,13 @@ html body section.sec [data-aqhero][data-aqhero] .aqhero-lead {
 html body section.sec [data-aqhero][data-aqhero-title] + :is(form,.lpx-tabbox,.lpx-compat) {
   margin-block-start:0!important;
 }
+/* Keep the mode switches visible without inserting them into the
+   space between the introduction and its form. */
+html body #matrix .mxp-wrap:has(.mxp-head[data-aqhero]) > .mxm-modes,
+html body #lifepath .lpx-wrap:has(.lpx-head[data-aqhero]) > .lpm-modes {
+  order:-4!important;
+  margin-block-end:0!important;
+}
 @media (max-width:760px) {
   html body section#matrix .mxp-hero:has(> [data-aqhero][data-aqhero-title]) {
     row-gap:0!important;
