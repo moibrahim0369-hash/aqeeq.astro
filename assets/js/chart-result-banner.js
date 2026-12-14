@@ -437,7 +437,7 @@
     n.dataset.aqpg=key;return n;
   }
   function syncPrecalc(c,form,out,sec) {
-    if(!c||!form||!out||!sec){hideGuide(activeGuide);return;}
+    if(!c||!form||!sec){hideGuide(activeGuide);return;}
     const key=guideKey(c,sec), info=PRECALC_GUIDES[key];
     // The four already-approved guides are independent of the shared card.
     // Avoid adding a second block or changing any of their copy or examples.
