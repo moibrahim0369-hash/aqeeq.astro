@@ -430,3 +430,15 @@ html body .ndr-sheet.nr-reading-sheet .aqm-sheet-body .nr-reading-supplements su
   --nr-ink:#382b21;--nr-label:#66513d;
 }
 .ndr-sheet.nr-reading-sheet .nr-reading-scrolled{--nr-head-shadow:0 5px 11px #583d231b}
+
+#chart[data-nr-compact] .nr-submit-status[hidden]{display:none!important}
+#chart[data-nr-compact] .nr-submit-status{
+  min-block-size:24px;
+  margin:8px 0 0;text-align:center;color:#66513d;font-weight:650;
+}
+#chart[data-nr-compact] #result{animation:none!important;transition:none!important;transform:none!important}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head{
+  border-radius:12px!important;
+  flex-shrink:0!important;
+}
+html body .ndr-sheet.nr-reading-sheet .aqm-sheet-x{top:12px!important}

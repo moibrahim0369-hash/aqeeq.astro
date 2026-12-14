@@ -216,22 +216,66 @@
     if(!il)return false;
     const entries=[...il.querySelectorAll('.il-entry:has(.il-text)')];
     const isExact=e=>/^natal\.(core|sign_only|angle|aspect|house_cusp|stellium)\./.test(e.dataset.ilId||'');
-    const primary=entries.find(isExact)||entries.find(e=>!e.dataset.ilId?.startsWith('natal.reference.'));
-    if(!primary)return false;
-    primary.classList.add('nr-reading-main');
-    const supplements=make('details','nr-reading-supplements');
-    const hasSupplement=[...il.children].some(n=>n!==primary&&!n.contains(primary)&&n.querySelector('.il-entry,.ce-reading'));
-    if(hasSupplement){
-      supplements.append(make('summary','','تفاصيل ومراجع القراءة'));
-      for(const node of [...il.children])if(node!==primary&&!node.contains(primary)&&node.querySelector('.il-entry,.ce-reading'))supplements.append(node);
+    const primary=entries.find(isExact)||entries.find(e=>e.dataset.ilId&&!e.dataset.ilId.startsWith('natal.reference.'));
+    if(!primary){
+      il.remove();
+      return false;
     }
-    const direct=[...il.children].find(n=>n===primary||n.contains(primary));
-    if(direct&&direct!==il.firstElementChild)il.prepend(direct);
-    if(supplements.childElementCount>1)il.append(supplements);
+    primary.classList.add('nr-reading-main');
+    // Keep source/reference records out of the public interface; don't modify their storage.
+    il.replaceChildren(primary);
+    primary.querySelector(':scope > .il-entry-title')?.remove();
     const sum=primary.querySelector('.il-sum'), first=primary.querySelector('.il-text p');
     if(sum&&first&&tidyReadingText(first.textContent).startsWith(tidyReadingText(sum.textContent)))sum.remove();
+    const seen=new Set();
+    for(const n of primary.querySelectorAll('.il-text p,.il-text h5')){
+      const normalized=tidyReadingText(n.textContent);
+      if(!normalized||/^(?:\[|\()?\s*(?:النص السردي التأسيسي|النبرة المعتمدة|النسخة البديلة|قراءة ثانية|قراءة اخرى|مراجعة داخلية|ملاحظات تحريرية)/.test(normalized)||(normalized.length>75&&seen.has(normalized)))n.remove();
+      else seen.add(normalized);
+    }
     if(key==='houses'&&topic)primary.dataset.nrHouseTopic=topic;
-    return true;
+    return !!primary.querySelector('.il-text:not(:empty),.il-sum:not(:empty)');
+  }
+  function removeInternalReferences(){
+    for(const list of root.querySelectorAll('.il-reference-list')){
+      const wrapper=list.closest('.il-wrap');
+      (wrapper||list).remove();
+    }
+  }
+  let submitBusy=false, resumeSubmit=false, submitTimer, statusNode;
+  const ferr=document.getElementById('ferr');
+  function stopSubmit(message=''){
+    submitBusy=false;clearTimeout(submitTimer);
+    form.querySelector('[data-nr-submit-busy]')?.removeAttribute('aria-disabled');
+    form.querySelector('[data-nr-submit-busy]')?.removeAttribute('data-nr-submit-busy');
+    if(statusNode){statusNode.textContent=message;statusNode.hidden=!message;}
+  }
+  if(page.hasAttribute('data-nr-compact')){
+    statusNode=make('p','nr-submit-status');statusNode.hidden=true;statusNode.setAttribute('role','status');
+    form.append(statusNode);
+    document.addEventListener('submit',e=>{
+      if(e.target!==form||resumeSubmit)return;
+      e.preventDefault();e.stopImmediatePropagation();
+      if(submitBusy)return;
+      submitBusy=true;
+      const control=e.submitter||form.querySelector('button[type=submit]');
+      if(control){control.dataset.nrSubmitBusy='1';control.setAttribute('aria-disabled','true');}
+      if(ferr)ferr.hidden=true;
+      statusNode.textContent='جارٍ تجهيز تفاصيل خريطتك…';statusNode.hidden=false;
+      submitTimer=setTimeout(()=>stopSubmit('تعذّر تجهيز الخريطة الآن. حاول مرة أخرى.'),20000);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(!submitBusy||!form.isConnected||form.hidden){stopSubmit();return;}
+        resumeSubmit=true;
+        try{
+          form.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:control||null}));
+        }finally{
+          resumeSubmit=false;
+          if(ferr&&!ferr.hidden)stopSubmit();
+          else if(!form.hidden&&root.hidden&&!['ym','y'].includes(document.getElementById('f-datelevel')?.value))stopSubmit();
+        }
+      }));
+    },true);
+    if(ferr)new MutationObserver(()=>{if(!ferr.hidden&&submitBusy)stopSubmit();}).observe(ferr,{attributes:true,attributeFilter:['hidden']});
   }
   let sheetEpoch=0, lastReadingRow;
   const readingSheets=new WeakSet();
@@ -269,6 +313,12 @@
     const body=sheet.querySelector('.aqm-sheet-body'), foot=sheet.querySelector('.aqm-sheet-foot');
     if(!head||!titleNode||!body||!foot)return;
     setupReadingSheet(sheet,body,head);
+    const panelBox=sheet.querySelector('.aqm-sheet-panel');
+    readerStyle(panelBox,{'max-block-size':'min(90dvh, 830px)','box-sizing':'border-box','display':'flex','flex-direction':'column','overflow':'hidden'});
+    readerStyle(head,{flex:'0 0 auto','max-block-size':'none','min-block-size':'min-content',position:'relative',inset:'auto',transform:'none',overflow:'visible','z-index':'1','padding-block':'12px','margin-block':'0'});
+    readerStyle(body,{flex:'1 1 auto','min-block-size':'0','max-block-size':'none',position:'relative',inset:'auto',transform:'none','overflow-y':'auto'});
+    readerStyle(foot,{flex:'0 0 auto',transform:'none'});
+    readerStyle(sheet.querySelector('.aqm-sheet-grip'),{display:'none'});
     lastReadingRow=row;
     currentReading={row,panel:key,box:row.closest('.nr-reworked'),id:readingIdentity(row,key),template:row.querySelector('template.il-content')};
     const epoch=++sheetEpoch, original=textOf(row.children[1]), position=textOf(row.children[2]), topic=textOf(row.children[3]);
@@ -370,14 +420,14 @@
   }
   if(root){
     root.addEventListener('keydown',e=>{
-      const row=e.target.closest?.('.nr-reworked .nd-list .nd-row');
+      const row=e.target.closest?.(':is(.nr-reworked,.pd-root) .nd-list .nd-row');
       if(row && e.target===row && !row.classList.contains('ce-row') && (e.key==='Enter'||e.key===' ')){
         e.preventDefault();row.click();
       }
     });
     root.addEventListener('click',event=>{
-      const row=event.target.closest?.('.nr-reworked .nd-list .nd-row');
-      if(!row || !sheetSpec[row.closest('[data-nd-panel]')?.dataset.ndPanel])return;
+      const row=event.target.closest?.(':is(.nr-reworked,.pd-root) .nd-list .nd-row');
+      if(!row || row.closest('.il-reference-list')||!sheetSpec[row.closest('[data-nd-panel]')?.dataset.ndPanel])return;
       document.querySelector('.ndr-sheet:not([hidden]):not(.is-closing)')?.classList.remove('nr-reading-sheet');
       requestAnimationFrame(()=>showReading(row,true));
     },true);
@@ -479,6 +529,7 @@
       page.classList.remove('aq-has-pcard');
       return;
     }
+    if(box?.classList.contains('pd-root')){if(submitBusy)stopSubmit();return;}
     if(!current?.ch || !box || box.classList.contains('nr-reworked') || !box.querySelector('.nd-wheel') || !anchor)return;
     activeCard?.remove();
     mountOverviewAxes(box);
@@ -526,7 +577,10 @@
     page.classList.add('aq-has-pcard');
     box.querySelectorAll(':scope > .nd-chips, :scope > .nd-title').forEach(n=>n.remove());
     box.classList.add('nr-reworked');
-    new MutationObserver(()=>refreshOpenReading(box)).observe(box,{childList:true,subtree:true});
+    root.classList.remove('nd-busy');
+    if(submitBusy)stopSubmit();
+    removeInternalReferences();
+    new MutationObserver(()=>{removeInternalReferences();refreshOpenReading(box);}).observe(box,{childList:true,subtree:true});
     // Give the mounted summary the first screen, after the base calculator's own scroll.
     // Cancel the delayed correction as soon as the visitor starts interacting.
     let interrupted=false;
