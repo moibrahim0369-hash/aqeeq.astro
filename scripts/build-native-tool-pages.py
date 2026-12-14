@@ -137,6 +137,14 @@ def project(shell, slug, item, guide_html=""):
     head = head.replace("<head>","<head>"+runtime,1)
     head = re.sub(r'<link rel="preload" as="image" media="[^"]+" href="assets/images/home/hero-plate[^"]+" fetchpriority="high"\s*/?>', '', head)
 
+    if slug == "natal-chart":
+        # The shared shell still contains the home hero, hidden on this route.
+        body = re.sub(
+            r'(<img\b[^>]*\bclass="hs-plate"[^>]*?) fetchpriority="high"',
+            r'\1 loading="lazy"',
+            body,
+        )
+
     # A JS-disabled browser should still render the page-specific material and the real form.
     # Do not simulate calculations or alter native focus/selection.
     head += STYLES + (

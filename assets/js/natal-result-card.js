@@ -567,6 +567,10 @@
     mountOverviewAxes(box);
     organizeTabs(box);
     const s=current;
+    const houseLabel=box.querySelector('.nd-wcard header small');
+    if(houseLabel && (!s.ch.known || s.ch.cusps?.length!==12)){
+      houseLabel.textContent='الطالع والبيوت غير محسوبين لعدم توفر وقت الميلاد.';
+    }
     const card=make('header','nr-result-card');
     const cardTop=make('div','nr-card-top'), cardHeading=make('div','nr-heading');
     const heading=make('h2','',s.name?'خريطة '+s.name:'خريطة الميلاد');

@@ -270,6 +270,11 @@ html body main section#chart#chart#chart.ntx .nr-result-card .nr-actions button 
 html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel{
   direction:rtl;display:flex!important;flex-direction:column!important;
   background:#fffdf8!important;color:#362c22!important;
+  /* Keep the actions in frame from the first paint, including on short screens. */
+  box-sizing:border-box;
+  max-height:calc(100dvh - 20px)!important;
+  animation:none!important;
+  transition:none!important;
 }
 html body .ndr-sheet.nr-reading-sheet .aqm-sheet-panel .aqm-sheet-head{
   display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;
