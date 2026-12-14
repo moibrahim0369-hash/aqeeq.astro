@@ -91,3 +91,12 @@
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount);
   else mount();
 })();
+
+/* Keep the embedded directory in older standalone tool pages in sync. */
+document.addEventListener('DOMContentLoaded', function () {
+  var destinations = {"#chart":"/natal-chart/","#matrix":"/destiny-matrix/","#lifepath":"/life-path/","#astro-maps/transit":"/astrological-transit/","#astro-maps/year":"/annual-return/","#saju":"/saju/","#kigaku":"/nine-star-ki/","#ziwei":"/zi-wei-dou-shu/"};
+  document.querySelectorAll('#individual a.mg-row[href^="#"]').forEach(function (card) {
+    var href = destinations[card.getAttribute('href')];
+    if (href) card.setAttribute('href', href);
+  });
+}, {once:true});
