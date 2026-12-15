@@ -248,3 +248,35 @@
   core.__aqPitruQualified = true;
   if (window.AqDoshaTexts?.doshas?.pitru) window.AqDoshaTexts.doshas.pitru.name = 'مؤشر بيتري محتمل';
 })();
+
+/* جدول الحقائق الفيدي: يشرح الحالة الحسابية بدل أيقونات مبهمة. */
+(() => {
+  const VC = window.AqVedicChart;
+  if (!VC?.mount || VC.__aqFactsTable) return;
+  const mount = VC.mount;
+  const signs = ['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
+  const nk = ['أشويني','بهراني','كريتيكا','روهيني','مريغاشيرا','أردرا','بونارفاسو','بوشيا','أشليشا','ماغا','بورفا فالغوني','أوتارا فالغوني','هاستا','تشيترا','سواتي','فيشاكا','أنورادا','جيشتا','مولا','بورفا أشادا','أوتارا أشادا','شرافانا','دهانيشتا','شاتابيشا','بورفا بهادرابادا','أوتارا بهادرابادا','ريفاتي'];
+  const ex = {sun:0,moon:1,mars:9,mercury:5,jupiter:3,venus:11,saturn:6};
+  const own = {sun:[4],moon:[3],mars:[0,7],mercury:[2,5],jupiter:[8,11],venus:[1,6],saturn:[9,10]};
+  const rel = {sun:{moon:'صديق',mars:'صديق',jupiter:'صديق',venus:'عدو',saturn:'عدو',mercury:'محايد'},moon:{sun:'صديق',mercury:'صديق'},mars:{sun:'صديق',moon:'صديق',jupiter:'صديق',mercury:'عدو',venus:'محايد',saturn:'محايد'},mercury:{sun:'صديق',venus:'صديق',mars:'محايد',jupiter:'محايد',saturn:'محايد',moon:'عدو'},jupiter:{sun:'صديق',moon:'صديق',mars:'صديق',mercury:'عدو',venus:'عدو',saturn:'محايد'},venus:{mercury:'صديق',saturn:'صديق',mars:'محايد',jupiter:'محايد',sun:'عدو',moon:'عدو'},saturn:{mercury:'صديق',venus:'صديق',jupiter:'محايد',mars:'محايد',sun:'عدو',moon:'عدو'}};
+  const lord = ['mars','venus','mercury','moon','sun','mercury','venus','mars','jupiter','saturn','saturn','jupiter'];
+  const names = {sun:'الشمس',moon:'القمر',mars:'المريخ',mercury:'عطارد',jupiter:'المشتري',venus:'الزهرة',saturn:'زحل',node:'راهو',ketu:'كيتو'};
+  const esc = x => String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const degree = lon => { const d=((lon%30)+30)%30, g=Math.floor(d), m=Math.floor((d-g)*60); return g+'°'+String(m).padStart(2,'0')+'′'; };
+  function state(x,items){
+    const p=((x.lon%30)+30)%30, out=[];
+    if(x.key in ex){ if(ex[x.key]===x.sign)out.push('مرتفع'); else if((ex[x.key]+6)%12===x.sign)out.push('هابط'); else if(own[x.key]?.includes(x.sign))out.push('في بيته'); else { const r=rel[x.key]?.[lord[x.sign]]; if(r)out.push(r); } }
+    if(x.retro)out.push('متراجع');
+    const sun=items.find(y=>y.key==='sun'); if(sun&&['moon','mars','mercury','jupiter','venus','saturn'].includes(x.key)){const a=Math.abs(((x.lon-sun.lon+540)%360)-180), lim={moon:12,mars:17,mercury:14,jupiter:11,venus:10,saturn:15}[x.key]-(x.retro&&['mercury','venus'].includes(x.key)?2:0);if(a<=lim)out.push('محترق');}
+    const water=[3,7,11].includes(x.sign)&&p>=29.2, fire=[0,4,8].includes(x.sign)&&p<0.8; if(water||fire)out.push('غاندانتا');
+    return out.length?out.join(' · '):'طبيعي';
+  }
+  VC.mount=function(host,ch,natal,only){
+    mount.apply(this,arguments);
+    if(!host || only===undefined || String(only)!=='1' || host.querySelector('.aq-vedic-facts'))return;
+    const map=VC.build(ch,1), rows=map.items.map(x=>{const n=Math.floor(x.lon/(360/27))%27,p=Math.floor((x.lon%(360/27))/(360/108))+1;return '<tr><th>'+esc(names[x.key]||x.name)+'</th><td>'+signs[x.sign]+'</td><td dir="ltr">'+degree(x.lon)+'</td><td>'+ (x.house+1)+'</td><td>'+nk[n]+' '+p+'</td><td>'+esc(state(x,map.items))+'</td></tr>';}).join('');
+    const box=document.createElement('section'); box.className='aq-vedic-facts'; box.innerHTML='<h5>جدول الكواكب والحالات</h5><p>الكرامة والحالة موضحتان بسببها: البرج، الرجوع، القرب من الشمس، أو حدّ غاندانتا.</p><div class="eam-table-wrap"><table class="eam-table"><thead><tr><th>الكوكب</th><th>البرج</th><th>الدرجة</th><th>البيت</th><th>المنزلة / القدم</th><th>الحالة</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    host.appendChild(box);
+  };
+  VC.__aqFactsTable=true;
+})();
