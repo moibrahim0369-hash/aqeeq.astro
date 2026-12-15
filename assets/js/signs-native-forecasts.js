@@ -366,6 +366,8 @@
   const esc = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const context = () => {
     const p = location.pathname;
+    if (/shadbala/.test(p)) return 'shadbala';
+    if (/ashtakavarga/.test(p)) return 'ashtakavarga';
     if (/d9|navamsa/.test(p)) return 'relationship';
     if (/d10|dashamsha/.test(p)) return 'career';
     if (/d12|dvadashamsha/.test(p)) return 'family';
@@ -421,6 +423,19 @@
       (res.yogas || []).filter(y => /raja|dhana|viparita|gajakesari|budhaaditya|saraswati|ruchaka|bhadra|hamsa|malavya|shasha/.test(y.id)).forEach(y => cards.push(card('green','نقطة قوة',y.line,'تشكيل داعم في D1؛ يستحق أن يُقرأ مع D10 ولا يضمن منصبًا أو مكسبًا.','')));
     }
     else (res.yogas || []).slice(0,4).forEach(y => cards.push(card('green','نقطة قوة',y.line,'تشكيل داعم في الخريطة؛ يصف قابلية يمكن استثمارها، لا نتيجة مضمونة.','')));
+    if (ctx === 'shadbala') {
+      try {
+        const rows = window.AqShadbala?.calculate?.(window.AqVedic?.last?.ch, window.AqVedic?.last?.natal)?.rows || [];
+        rows.filter(x => Number.isFinite(x.ratio) && x.ratio >= 1.15).sort((a,b) => b.ratio-a.ratio).slice(0,2).forEach(x => cards.push(card('green','نقطة قوة محسوبة','قوة '+x.name+' '+x.rupas.toFixed(2)+' روبا؛ النسبة '+x.ratio.toFixed(2)+' من الحد التقليدي.','قوة شادبالا تصف موردًا داخل الحساب، ولا تعد بنتيجة أو حدث.','')));
+      } catch (_) {}
+    }
+    if (ctx === 'ashtakavarga') {
+      try {
+        const r = window.AqAshtakavarga?.calculate?.(window.AqVedic?.last?.ch), names = window.AqVedic?.T?.SG || [];
+        const top = r?.sav?.map((points, sign) => ({points,sign})).filter(x => x.points >= 30).sort((a,b) => b.points-a.points).slice(0,2) || [];
+        top.forEach(x => cards.push(card('green','تركيز نقاط داعم','برج '+names[x.sign]+' لديه '+x.points+' نقطة في سارفا أشتاكافارغا.','كثافة نقاط ملائمة لقراءة هذا البرج؛ لا تعِد بحدث أو مكسب محدد.','')));
+      } catch (_) {}
+    }
     return cards;
   }
   function dashaCard() {
