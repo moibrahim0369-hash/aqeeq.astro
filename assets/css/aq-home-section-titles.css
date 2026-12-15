@@ -106,3 +106,35 @@
   #home .aqh-cta{transition:transform 150ms ease-out}
   #home .aqh-cta:active{transform:translateY(1px) scale(.985)}
 }
+
+/* Match the home banner's gold accents without changing the banner or link. */
+@layer aqHomeSectionTitles {
+  #home #nowtr .nt-pill .nt-pc {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    height: 34px !important;
+    padding-inline: clamp(6px, 1.75vw, 10px) !important;
+    border: 1px solid #cdb486 !important;
+    border-radius: 12px !important;
+    background: linear-gradient(155deg, #fffdf8, #f1e6ce) !important;
+    color: #632539 !important;
+    white-space: nowrap !important;
+  }
+  #home #nowtr .nt-pill .nt-pc > span {
+    display: inline !important;
+    font-family: inherit !important;
+    font-size: clamp(.73rem, 3.25vw, .83rem) !important;
+    font-weight: 750 !important;
+    line-height: 1.45 !important;
+  }
+  #home #nowtr .nt-pill .nt-pc svg {
+    flex: none !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
