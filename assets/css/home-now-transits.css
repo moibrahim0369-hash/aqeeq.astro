@@ -140,3 +140,9 @@ html body .nt-pt h2{background:linear-gradient(100deg,#111 0,#111 38%,#9a8f93 50
 html body .nt-tags i.nt-w,html body .nt-more{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.75);color:#111;box-shadow:0 2px 8px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.6)}
 html body .nt-more{font-weight:800;padding:3px 10px}
 html body .nt-more i{color:#111}
+
+html body a.nt-pill{text-decoration:none!important;min-width:min(100%,252px)}
+html body .nt-pc>span{display:none;font-size:.76rem;font-weight:800;white-space:nowrap}
+#nowtr-page .nt-chips a,#nowtr-standalone .nt-chips a{font-family:"Cairo",sans-serif;font-weight:700;font-size:.8rem;padding:6px 16px;border-radius:999px;border:1px solid rgba(200,150,58,.55);background:#fffdf8;color:#5a1c2c;cursor:pointer;text-decoration:none}
+#nowtr-page .nt-chips a.on,#nowtr-standalone .nt-chips a.on{background:#6b1e34;color:#fff3d4;border-color:#6b1e34}
+@media (min-width:420px){html body .nt-pill{gap:10px;padding-inline:8px}html body .nt-pc{width:auto;padding:0 9px;gap:4px;border-radius:999px}html body .nt-pc>span{display:inline}html body .nt-pc svg{width:15px;height:15px}}
