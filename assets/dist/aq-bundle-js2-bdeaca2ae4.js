@@ -3144,7 +3144,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   }
 
   /* ---- الورقة السفلية الموحدة ---- */
-  let sgSheet = null, sgBody = null, sgList = [], sgIdx = 0;
+  let sgSheet = null, sgBody = null, sgList = [], sgIdx = 0, sgReturnFocus = null;
   const sgMark = document.createComment("sg-panel");
   function sgRewind() {
     if (!sgSheet) return;
@@ -3155,7 +3155,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     if (!sgSheet || sgSheet.hidden) return;
     sgRewind();
     const sh = sgSheet; sh.classList.add("is-closing");
-    setTimeout(() => { sh.hidden = true; sh.classList.remove("is-closing"); document.documentElement.classList.remove("aqm-sheet-open"); }, 230);
+    setTimeout(() => { sh.hidden = true; sh.classList.remove("is-closing"); document.documentElement.classList.remove("aqm-sheet-open"); const origin = sgReturnFocus; sgReturnFocus = null; if (origin?.isConnected && location.hash === "#signs") origin.focus({preventScroll:true}); }, 230);
   }
   function sgScopeCss() {
     const st = document.createElement("style"); document.head.appendChild(st); const out = st.sheet, VARS = [];
@@ -3209,7 +3209,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   });
   function sgHero() {
     const it = sgList[sgIdx];
-    return `<header class="swp-hero sgs-hero"><div class="swp-ht"><h3>${it.t}</h3>${it.sub ? `<small>${it.sub}</small>` : ""}</div>${(it.span || it.nxt) ? `<div class="sgs-time">${it.span ? `<span>${it.span}</span>` : ""}${it.nxt ? `<span>${it.nxt}</span>` : ""}</div>` : ""}</header>`;
+    return `<header class="swp-hero sgs-hero"><div class="swp-ht"><h3>${it.title || it.t}</h3>${it.sub ? `<small>${it.sub}</small>` : ""}</div>${(it.span || it.nxt) ? `<div class="sgs-time">${it.span ? `<span>${it.span}</span>` : ""}${it.nxt ? `<span>${it.nxt}</span>` : ""}</div>` : ""}</header>`;
   }
   function sgFill() {
     const it = sgList[sgIdx];
@@ -3243,6 +3243,21 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     sgSheet.hidden = false; document.documentElement.classList.add("aqm-sheet-open"); sgRewind();
   }
   window.addEventListener("hashchange", () => { if (location.hash !== "#signs") sgClose(); });
+  // Glass cards on the horoscope page use the same native slide-up sheet.
+  const sgDailyRoute = /^\/daily-horoscope(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  let sgDailyLive = null;
+  if (sgDailyRoute) window.AqSignDetails = {
+    show(list, index, origin) {
+      if (location.hash !== "#signs" || !Array.isArray(list) || !list[index] || sgSheet?.classList.contains("is-closing")) return;
+      sgReturnFocus = origin;
+      sgShow(list, index);
+      sgSheet.querySelector("[data-sgc].aqm-foot-close")?.focus({preventScroll:true});
+    },
+    planet(key, index) {
+      if (!sgDailyLive || sgDailyLive.index !== index) return null;
+      return sgDailyLive.items.find(x => x.k === key) || null;
+    }
+  };
   const sgFab = () => { document.body.classList.toggle("aq-signs-open", location.hash === "#signs"); try { document.querySelectorAll("section.sec").forEach(x => { x.scrollTop = 0; }); window.scrollTo(0, 0); } catch (e) {} };
   window.addEventListener("hashchange", sgFab); sgFab();
 
@@ -3357,6 +3372,7 @@ const pvLead = x => {
     if (main === "traits") body = traitsTab(i);
     else {
       const L = signLive(i);
+      if (sgDailyRoute) sgDailyLive = {index:i, items:[...L.near, ...L.mid, ...L.far]};
       foot = '<nav class="sgq-row sgq-foot" aria-label="اختصارات"><a class="sgq-chip" href="#sign-traits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l2.1 5.2 5.4.4-4.1 3.5 1.3 5.3L12 14.5 7.3 17.4l1.3-5.3L4.5 8.6l5.4-.4z"/></svg><span>صفات الأبراج</span></a><a class="sgq-chip" href="#sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="3.6"></circle><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"></path></svg><span>السماء الآن</span></a><a class="sgq-chip" href="#chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>الخريطة الفلكية</span></a></nav>'; sub = '<div class="sgq-sp" style="background:transparent!important" aria-hidden="true"></div>' + `<div class="sg-tabs sg-tabs-sub" role="tablist" aria-label="أقسام التوقعات">${subTabs.map(t => `<button type="button" role="tab" data-sgsub="${t[0]}" aria-selected="${signsSub === t[0]}"><i class="sg-sti" aria-hidden="true">${{ pulse: ZI.sparkorb, transits: ZI.orbit, periods: ZI.crescent }[t[0]]}</i><span>${t[1]}</span></button>`).join("")}</div>`;
       body = signsSub === "transits" ? transitsTab(i, L) : signsSub === "periods" ? periodsTab(i, L) : pulseTab(i, L);
     }

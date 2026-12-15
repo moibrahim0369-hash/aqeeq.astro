@@ -167,6 +167,52 @@
     }
   }
   const zodiacGlyphs = Array.from('♈♉♊♋♌♍♎♏♐♑♒♓');
+  // Adapt the existing text structure to the native details sheet without
+  // copying its animation, controls, or scroll/close behavior.
+  function nativeDayHtml(data) {
+    const body = make('div','','swp-fold');
+    body.setAttribute('data-aqrich','');
+    const reading = make('template');
+    reading.innerHTML = data.html;
+    for (const node of reading.content.children) {
+      if (node.tagName === 'H4') body.append(make('h4',node.textContent,'sgday-section'));
+      else { if (!node.classList.contains('trm-lead')) node.className='swp-read'; body.append(node.cloneNode(true)); }
+    }
+    if (data.facts) {
+      reading.innerHTML = data.facts;
+      const facts = reading.content.querySelector('.dfx-facts');
+      if (facts) {
+        const line = Array.from(facts.children).map(x => x.querySelector('small').textContent + ': ' + x.querySelector('b').textContent);
+        body.insertBefore(make('p',line.join(' · '),'sgday-facts'),body.firstChild.nextSibling);
+      }
+    }
+    if (data.extra) {
+      reading.innerHTML = data.extra;
+      for (const node of reading.content.children) {
+        if (node.tagName === 'H4') body.append(make('h4',node.textContent,'sgday-section'));
+        else if (node.matches('.dfx-acc')) {
+          for (const item of node.querySelectorAll('.dfx-ac')) {
+            const toggle = make('details','','sgday-extra');
+            const name = item.querySelector('.dfx-ac-t');
+            const score = item.querySelector('.dfx-ac-p,.dfx-rgc b')?.textContent.trim();
+            toggle.append(make('summary',name.querySelector('b').textContent + (score ? ' · ' + score : '')));
+            const preview = name.querySelector('i')?.textContent;
+            if (preview) toggle.append(make('p',preview,'swp-read'));
+            for (const part of item.querySelectorAll('.dfx-ac-b p')) {
+              part.className='swp-read'; toggle.append(part.cloneNode(true));
+            }
+            body.append(toggle);
+          }
+        } else if (node.matches('.dfx-adv')) {
+          body.append(make('h4',node.querySelector('b').textContent,'sgday-section'));
+          body.append(make('p',node.querySelector('p').textContent,'swp-read'));
+        } else if (node.matches('ul')) {
+          node.className='sgday-bullets'; body.append(node.cloneNode(true));
+        }
+      }
+    }
+    return body.outerHTML;
+  }
   function paintDay(index) {
     const slot = Math.floor((window.AqDay?.get() ?? Date.now()) / 300000);
     const current = index + ':' + slot;
@@ -188,13 +234,15 @@
         const template = make('template');
         template.innerHTML = shared.markup;
         const list = make('div','','sgday-stack');
+        const readings = [];
         for (const card of template.content.querySelectorAll('.dfx-card')) {
           const kind = card.hasAttribute('data-daily') ? 'daily' : card.dataset.asp ? 'angle' : 'planet';
           const event = card.dataset.asp || card.dataset.pl;
           const heading = card.querySelector('.dfx-mid strong')?.textContent.trim();
           if (!heading) continue;
-          const a = make('a','','sgday-card');
-          a.href = shared.url(kind,event);
+          const a = make('button','','sgday-card');
+          a.type = 'button';
+          a.setAttribute('aria-haspopup','dialog');
           a.dataset.kind = kind;
           if (event) a.dataset.event = event;
           const symbol = make('span',zodiacGlyphs[index] + '\uFE0E','sgday-symbol');
@@ -211,6 +259,20 @@
           copy.append(make('strong',heading,'sgday-title'));
           if (preview) copy.append(make('span',preview,'sgday-preview'));
           a.append(symbol,copy,arrow);
+          const pos = readings.length;
+          let reading, rendered;
+          const read = () => reading ??= shared.read(kind,event);
+          const planet = () => kind === 'planet' ? window.AqSignDetails?.planet(event,index) : null;
+          reading = null;
+          readings.push({
+            t: heading,
+            get title() { return planet()?.t || read()?.title || heading; },
+            get sub() { return planet()?.sub || read()?.subtitle || subtitle || ''; },
+            get span() { return planet()?.span || read()?.time || ''; },
+            get nxt() { return planet()?.nxt || (kind === 'angle' ? badge : '') || ''; },
+            get html() { return rendered ??= read() ? nativeDayHtml(read()) : '<div data-aqrich><p>تعذّر تحميل القراءة الآن.</p></div>'; }
+          });
+          a.addEventListener('click',() => window.AqSignDetails?.show(readings,pos,a));
           list.append(a);
         }
         if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');

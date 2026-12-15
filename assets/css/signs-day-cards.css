@@ -64,3 +64,20 @@
   #signs #sg-day-cards .sgday-card .sgday-arrow {width:clamp(23px,6.5vw,33px)!important;font-size:.95rem!important}
   #sg-day-cards :is(.sgday-status,.sgday-retry) {color:#623049;font-weight:700}
 }
+
+/* Add only the rich horoscope body; the native sheet still owns its shell. */
+#sgs-sheet [data-aqrich] .sgday-section {
+  font:800 1.02rem/1.6 Cairo,Tajawal,sans-serif;color:#65273b;margin:1.2em 0 .32em;
+}
+#sgs-sheet [data-aqrich] .sgday-facts {
+  font:650 .84rem/1.8 Cairo,Tajawal,sans-serif;color:#6b4830;
+  border:1px solid #ded0ae;border-radius:12px;background:#fbf3e0;padding:7px 11px;margin:0 0 1em;
+}
+#sgs-sheet [data-aqrich] .sgday-extra {
+  color:#4c302b;background:#fffaf0;border:1px solid #ddcaa4;border-radius:12px;
+  margin:6px 0;padding:8px 11px;
+}
+#sgs-sheet [data-aqrich] .sgday-extra summary {
+  font:800 .94rem/1.65 Cairo,Tajawal,sans-serif;color:#65273b;cursor:pointer;padding:3px 0;
+}
+#sgs-sheet [data-aqrich] .sgday-bullets {padding-inline-start:1.4em}
