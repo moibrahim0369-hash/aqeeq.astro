@@ -8,7 +8,7 @@
   }
   .mn-sheet .aqm-sheet-panel {
     --moon-sheet-gutter:18px;
-    inset:21dvh 12px max(12px,env(safe-area-inset-bottom))!important;
+    inset:max(6dvh,calc(env(safe-area-inset-top) + 16px)) 12px max(12px,env(safe-area-inset-bottom))!important;
     width:auto!important;
     height:auto!important;
     max-height:none!important;
@@ -92,7 +92,6 @@
   .mn-sheet .mn-moon svg {max-width:100%;max-height:100%;pointer-events:none}
   @media(min-width:821px) {
     .mn-sheet .aqm-sheet-panel {
-      top:22dvh!important;
       left:0!important;
       right:0!important;
       bottom:4vh!important;
