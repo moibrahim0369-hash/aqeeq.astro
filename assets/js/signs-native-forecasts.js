@@ -232,3 +232,17 @@
   }, 60 * 1000);
   refresh();
 })();
+
+/* تنقّل الخرائط الفيدية: احتفظ ببيانات النموذج المحسوبة حين يفتح D9 في صفحة
+   مستقلة. لا نعيد الحساب ولا نرسل البيانات خارج الجهاز. */
+(() => {
+  const saveNatalDraft = () => {
+    try {
+      const ctx = window.AqeeqChartContext, n = ctx?.getNatal?.();
+      if (!n || !n.y || !n.m || !n.d || !n.placeName || !ctx?.cityIndexByName || ctx.cityIndexByName(n.placeName) < 0) return;
+      const pad = value => String(value).padStart(2,'0');
+      localStorage.setItem('aq-last-birth-v1',JSON.stringify({date:n.y+'-'+pad(n.m)+'-'+pad(n.d),time:n.known?pad(n.hh)+':'+pad(n.mm):'',noTime:!n.known,city:n.placeName,name:n.name||'',gender:n.gender||''}));
+    } catch (_) {}
+  };
+  document.addEventListener('aqeeq:natal-ready',saveNatalDraft);
+})();
