@@ -114,14 +114,6 @@
     const heading = new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
     return {heading,parts};
   }
-  function dailyKey() {
-    try {
-      if (window.AqSignDaily?.dayKey) return window.AqSignDaily.dayKey();
-      const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-      const v = Object.fromEntries(p.filter(x => x.type !== 'literal').map(x => [x.type,x.value]));
-      return v.year + '-' + v.month + '-' + v.day;
-    } catch (_) { return new Date().toISOString().slice(0,10); }
-  }
   function showReading(data, key) {
     content.replaceChildren(make('p',data.heading,'sgf-date'));
     const first = key === 'today' ? 2 : 1;
@@ -154,9 +146,7 @@
     const index = choices.findIndex(el => el.getAttribute('aria-pressed') === 'true');
     if (!row || !active || mode?.dataset.sgtab === 'traits' || index < 0) return;
     const key = period;
-    // لا نسمح لذاكرة الواجهة أن تُبقي قراءة أمس بعد منتصف الليل في القاهرة.
-    // مفتاح القراءة اليومية متّحد مع مولّد AqSignDaily نفسه.
-    const sig = index + ':' + key + (key === 'today' ? ':' + dailyKey() : '');
+    const sig = index + ':' + key + (key === 'today' ? ':' + new Date().toDateString() : '');
     if (sig === prior) return;
     prior = sig;
     const mine = ++request;
@@ -224,17 +214,25 @@
   });
   window.addEventListener('hashchange',refresh);
   window.addEventListener('focus',refresh);
-  window.addEventListener('pageshow',() => { prior=''; refresh(); });
-  let lastDailyKey = dailyKey();
-  setInterval(() => {
-    const next = dailyKey();
-    if (next !== lastDailyKey) { lastDailyKey = next; prior=''; cache.clear(); refresh(); }
-  }, 60 * 1000);
   refresh();
 })();
 
-/* قراءة بيتري في D1 وحدها مؤشر مدرسة، لا حكم نهائي. نُبقي قاعدة الحساب كما
-   هي، لكن نمنع الواجهة من تقديم العلامة المنفردة كدوشا مؤكدة. */
+/* سياق واحد للتنقل بين D1 وD9 وبقية الخرائط الفيدية. */
+(() => {
+  const saveNatalDraft = () => {
+    try {
+      const ctx = window.AqeeqChartContext, n = ctx?.getNatal?.();
+      if (!n || !n.y || !n.m || !n.d || !n.placeName || !ctx?.cityIndexByName || ctx.cityIndexByName(n.placeName) < 0) return;
+      const pad = value => String(value).padStart(2,'0');
+      const payload = JSON.stringify({date:n.y+'-'+pad(n.m)+'-'+pad(n.d),time:n.known?pad(n.hh)+':'+pad(n.mm):'',noTime:!n.known,city:n.placeName,name:n.name||'',gender:n.gender||''});
+      sessionStorage.setItem('aq-vedic-birth-v1',payload);
+      localStorage.setItem('aq-last-birth-v1',payload);
+    } catch (_) {}
+  };
+  document.addEventListener('aqeeq:natal-ready',saveNatalDraft);
+})();
+
+/* لا يُعرض شرط D1 منفردًا كحكم بيتري نهائي. */
 (() => {
   const core = window.AqDoshaCore;
   if (!core?.compute || core.__aqPitruQualified) return;
@@ -249,18 +247,4 @@
   };
   core.__aqPitruQualified = true;
   if (window.AqDoshaTexts?.doshas?.pitru) window.AqDoshaTexts.doshas.pitru.name = 'مؤشر بيتري محتمل';
-})();
-
-/* تنقّل الخرائط الفيدية: احتفظ ببيانات النموذج المحسوبة حين يفتح D9 في صفحة
-   مستقلة. لا نعيد الحساب ولا نرسل البيانات خارج الجهاز. */
-(() => {
-  const saveNatalDraft = () => {
-    try {
-      const ctx = window.AqeeqChartContext, n = ctx?.getNatal?.();
-      if (!n || !n.y || !n.m || !n.d || !n.placeName || !ctx?.cityIndexByName || ctx.cityIndexByName(n.placeName) < 0) return;
-      const pad = value => String(value).padStart(2,'0');
-      localStorage.setItem('aq-last-birth-v1',JSON.stringify({date:n.y+'-'+pad(n.m)+'-'+pad(n.d),time:n.known?pad(n.hh)+':'+pad(n.mm):'',noTime:!n.known,city:n.placeName,name:n.name||'',gender:n.gender||''}));
-    } catch (_) {}
-  };
-  document.addEventListener('aqeeq:natal-ready',saveNatalDraft);
 })();
