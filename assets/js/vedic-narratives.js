@@ -164,6 +164,8 @@
   }
   /* تحميل مسبق: أول ما السكربت يشتغل نبدأ نجيب مكتبة القراءة بدل ما نستنى ضغطة المستخدم */
   function prefetch(){ try{ load().catch(function(){}); }catch(e){} }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prefetch);else prefetch();
+  if(typeof document!=='undefined'){
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prefetch);else prefetch();
+  }
   window.AqVedicNarratives={load:load,validate:validate,facts:facts,render:render,mount:mount,dignity:dignity,combustion:physicalCombustion,separation:separation,stability:stability,chartKeys:KEYS};
 })();
