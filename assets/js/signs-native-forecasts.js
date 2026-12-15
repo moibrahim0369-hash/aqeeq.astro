@@ -463,10 +463,10 @@
     const ctx = context(), cards = build(core.compute(last.ch) || {}, ctx);
     const sade = ctx === 'sade' ? sadeCard(root) : null; if (sade) cards.unshift(sade);
     const dasha = ctx === 'timing' ? dashaCard() : null; if (dasha) cards.unshift(dasha);
-    if (!cards.length) return false;
     /* الواجهة القديمة كانت تعرض كل الفحوصات حتى غير المتحققة؛ يبقى دليل الخرائط
        متاحًا، لكن يستبدل قسم الدوشات بالمؤشرات الانتقائية الجديدة. */
     root.querySelectorAll('.dq-wrap > .dq').forEach(section => { section.hidden = true; });
+    if (!cards.length) cards.push(card('neutral','فحوصات سليمة','لم يتحقق في الحساب الحالي شرط نشط من الفحوصات المرتبطة بهذه الصفحة.','لا يعني ذلك وعدًا بنتيجة؛ فقط لا توجد بطاقة ضغط أو تحذير تستحق أن تشغل الواجهة الآن.',''));
     css();
     const visible = cards.slice(0,3), rest = cards.slice(3);
     const view = x => '<details class="aq-indicator '+x.level+'" open><summary><i class="aqi-icon" aria-hidden="true">'+icon[x.level]+'</i><span><b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small></span></summary><div class="aqi-body">'+esc(x.brief)+(x.relief?'<div class="aqi-help"><b>عامل تخفيف</b><br>'+esc(x.relief)+'</div>':'')+'</div></details>';
