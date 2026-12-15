@@ -114,6 +114,14 @@
     const heading = new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
     return {heading,parts};
   }
+  function dailyKey() {
+    try {
+      if (window.AqSignDaily?.dayKey) return window.AqSignDaily.dayKey();
+      const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      const v = Object.fromEntries(p.filter(x => x.type !== 'literal').map(x => [x.type,x.value]));
+      return v.year + '-' + v.month + '-' + v.day;
+    } catch (_) { return new Date().toISOString().slice(0,10); }
+  }
   function showReading(data, key) {
     content.replaceChildren(make('p',data.heading,'sgf-date'));
     const first = key === 'today' ? 2 : 1;
@@ -146,7 +154,9 @@
     const index = choices.findIndex(el => el.getAttribute('aria-pressed') === 'true');
     if (!row || !active || mode?.dataset.sgtab === 'traits' || index < 0) return;
     const key = period;
-    const sig = index + ':' + key + (key === 'today' ? ':' + new Date().toDateString() : '');
+    // لا نسمح لذاكرة الواجهة أن تُبقي قراءة أمس بعد منتصف الليل في القاهرة.
+    // مفتاح القراءة اليومية متّحد مع مولّد AqSignDaily نفسه.
+    const sig = index + ':' + key + (key === 'today' ? ':' + dailyKey() : '');
     if (sig === prior) return;
     prior = sig;
     const mine = ++request;
@@ -214,5 +224,11 @@
   });
   window.addEventListener('hashchange',refresh);
   window.addEventListener('focus',refresh);
+  window.addEventListener('pageshow',() => { prior=''; refresh(); });
+  let lastDailyKey = dailyKey();
+  setInterval(() => {
+    const next = dailyKey();
+    if (next !== lastDailyKey) { lastDailyKey = next; prior=''; cache.clear(); refresh(); }
+  }, 60 * 1000);
   refresh();
 })();
