@@ -8,7 +8,7 @@
   function recoverFocus() {
     if (active && !active.isConnected) {
       active = null;
-      const back = isLive(opener) ? opener : document.querySelector('#dfx-sheet .dfx-chg, #dfx .dfx-sgb[data-pick]');
+      const back = isLive(opener) ? opener : document.querySelector('#dfx-sheet .dfx-chg, #dfx [data-pick]');
       if (isLive(back)) back.focus({ preventScroll: true });
       opener = null;
     }
@@ -152,6 +152,42 @@
       if (label && label.textContent !== String(d.getDate())) label.textContent = d.getDate();
     });
     if (cfg === forecast) {
+      const header = root.querySelector('.dfx-sgb');
+      const title = header?.querySelector('.dfx-sgt');
+      const heading = title?.querySelector('h2');
+      let period = heading?.querySelector('.aq-home-forecast-period');
+      if (heading && !period) {
+        const sign = title.querySelector('b');
+        const label = header.querySelector('.dfx-sgc');
+        if (sign && label) {
+          heading.append(' ', sign, ' ');
+          period = document.createElement('time');
+          period.className = 'aq-home-forecast-period';
+          heading.append(period);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = label.className;
+          button.setAttribute('data-pick', '1');
+          button.setAttribute('aria-haspopup', 'dialog');
+          button.append(...label.childNodes);
+          button.querySelector('svg')?.setAttribute('aria-hidden', 'true');
+          label.replaceWith(button);
+          header.removeAttribute('data-pick');
+          header.removeAttribute('role');
+          header.removeAttribute('tabindex');
+          header.removeAttribute('aria-label');
+          header.classList.add('aq-home-forecast-heading');
+        }
+      }
+      if (period) {
+        const yyyy = selected.getFullYear();
+        const mm = String(selected.getMonth() + 1).padStart(2, '0');
+        const dd = String(selected.getDate()).padStart(2, '0');
+        const caption = +selected === +today ? 'اليوم' :
+          selected.getDate() + ' ' + M[selected.getMonth()] + (yyyy !== today.getFullYear() ? ' ' + yyyy : '');
+        period.dateTime = yyyy + '-' + mm + '-' + dd;
+        if (period.textContent !== caption) period.textContent = caption;
+      }
       const badge = root.querySelector('.dfx-daily .dfx-top b');
       const copy = +selected === +today ? 'برجك اليوم' : dateText(selected);
       if (badge && badge.textContent !== copy) badge.textContent = copy;

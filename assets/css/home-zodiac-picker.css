@@ -204,3 +204,81 @@ html body #dfx-calpage.aq-home-calendar .aq-cal-today {
 html body #home.aqh #nowtr .nt-track .nt-card .nt-vis {
   scale:1!important; opacity:1!important; transition:none!important; animation:none!important;
 }
+
+/* Home only: day beside the forecast title; sign chooser on its own line. */
+html body #home #dfx .dfx-sgb.aq-home-forecast-heading {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center !important;
+  column-gap: 9px !important;
+  row-gap: 0 !important;
+  max-inline-size: calc(100% - 12px);
+  min-inline-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  cursor: default !important;
+}
+html body #home #dfx .aq-home-forecast-heading .dfx-sgi {
+  grid-column: 1;
+  grid-row: 1;
+  inline-size: 32px !important;
+  block-size: 32px !important;
+}
+html body #home #dfx .aq-home-forecast-heading .dfx-sgt {
+  display: block !important;
+  grid-column: 2;
+  grid-row: 1;
+  min-inline-size: 0 !important;
+  white-space: normal !important;
+  text-align: start !important;
+}
+html body #home #dfx .aq-home-forecast-heading .dfx-sgt h2 {
+  display: block !important;
+  margin: 0 !important;
+  font-size: clamp(1rem, 4.55vw, 1.42rem) !important;
+  line-height: 1.5 !important;
+  white-space: normal !important;
+}
+html body #home #dfx .aq-home-forecast-heading .dfx-sgt b {
+  font-size: inherit !important;
+}
+html body #home #dfx .aq-home-forecast-period {
+  display: inline-block;
+  white-space: nowrap;
+  margin-inline-start: .28em;
+  padding: .1em .55em;
+  border-radius: 999px;
+  background: #f3e7ca;
+  color: #624915;
+  font-size: .73em;
+  font-weight: 750;
+  line-height: 1.55;
+  vertical-align: .12em;
+}
+html body #home #dfx .aq-home-forecast-heading button.dfx-sgc {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  display: inline-flex !important;
+  gap: .35rem !important;
+  align-items: center !important;
+  width: auto !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: #68243b !important;
+  font-size: .8rem !important;
+  cursor: pointer;
+}
+#home #dfx .aq-home-forecast-heading button.dfx-sgc:focus-visible {
+  outline: 2px solid #875923;
+  outline-offset: 3px;
+}
