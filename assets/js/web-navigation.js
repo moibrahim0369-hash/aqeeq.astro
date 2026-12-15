@@ -284,14 +284,14 @@ document.addEventListener('DOMContentLoaded', function () {
       (item || link).style.display = 'none';
     });
     [].forEach.call(document.querySelectorAll('a.aq-free-header[href*="daily-horoscope"]'), function (link) {
-      link.href = '/#signs';
+      link.href = '/daily-horoscope/';
     });
     var section = document.getElementById('signs');
     var current = section && section.querySelector('.sg-cur');
     if (current && !section.querySelector('.aq-signs-directory-link')) {
       var link = document.createElement('a');
       link.className = 'aq-signs-directory-link';
-      link.href = '/#signs';
+      link.href = '/daily-horoscope/';
       link.innerHTML = '<span>افتح توقعات الأبراج</span><b aria-hidden="true">←</b>';
       current.insertAdjacentElement('afterend', link);
     }
