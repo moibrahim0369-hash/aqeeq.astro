@@ -1,0 +1,76 @@
+/* Same shell, spacing and finish as the planet reading sheet. This early layer
+   replaces the retired full-screen Moon overrides on the Live Sky route. */
+@layer aqMoonSheet {
+  .mn-sheet .aqm-sheet-panel {
+    inset:auto 12px max(12px,env(safe-area-inset-bottom))!important;
+    width:auto!important;
+    height:auto!important;
+    max-height:calc(100dvh - 96px)!important;
+    margin:0!important;
+    padding:8px 18px 0!important;
+    background:#fffdf9!important;
+    border:0!important;
+    border-top:3px solid #b8913f!important;
+    border-radius:24px!important;
+    box-shadow:0 18px 50px rgba(44,18,28,.30)!important;
+    overflow:hidden!important;
+  }
+  .mn-sheet .aqm-sheet-scrim {
+    background:rgba(44,18,28,.42)!important;
+  }
+  .mn-sheet .aqm-sheet-grip {
+    display:block!important;
+    flex:none!important;
+  }
+  .mn-sheet .aqm-sheet-head {
+    flex:none!important;
+    display:flex!important;
+    align-items:center!important;
+    min-height:0!important;
+    height:auto!important;
+    gap:12px!important;
+    margin:0 0 8px!important;
+    padding:10px 12px!important;
+    background:#FCF7EE!important;
+  }
+  .mn-sheet .aqm-sheet-head > div {min-width:0}
+  .mn-sheet .aqm-sheet-head :is(h3,.aqm-sheet-sub) {
+    position:static!important;
+    margin:0!important;
+    color:#4A1224!important;
+    -webkit-text-fill-color:currentColor!important;
+    white-space:normal!important;
+  }
+  .mn-sheet .aqm-sheet-head .aqm-sheet-sub {
+    font:700 .86rem/1.5 Cairo,sans-serif!important;
+  }
+  .mn-sheet .aqm-sheet-body {
+    flex:0 1 auto!important;
+    min-height:0!important;
+    background:transparent!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain!important;
+  }
+  .mn-sheet .aqm-sheet-foot {flex:none!important}
+  .mn-sheet .mn-stage {
+    height:clamp(164px,60vw,260px)!important;
+    overflow:hidden;
+  }
+  .mn-sheet .mn-moon {
+    width:min(232px,54vw)!important;
+    height:min(232px,54vw)!important;
+  }
+  .mn-sheet .mn-moon svg {max-width:100%;max-height:100%}
+  @media(min-width:821px) {
+    .mn-sheet .aqm-sheet-panel {
+      left:0!important;
+      right:0!important;
+      bottom:4vh!important;
+      width:min(720px,calc(100% - 32px))!important;
+      max-height:88vh!important;
+      margin-inline:auto!important;
+      border-bottom:1.3px solid rgba(210,174,108,.9)!important;
+    }
+  }
+}
