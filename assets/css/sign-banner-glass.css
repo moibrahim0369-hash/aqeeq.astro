@@ -81,9 +81,10 @@
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l2 {background:none!important;box-shadow:none!important}
 }
 
-/* Horoscope route heading: a small glass pill, not a second full banner. */
+/* Shared horoscope / live sky glass heading. */
 @layer aqSignGlass {
-  #signs .center > .aq-sky-pulse-title {
+  #signs .center > .aq-sky-pulse-title,
+  #sky .aq-live-sky-header > .aq-sky-pulse-title {
     box-sizing:border-box!important;
     display:inline-flex!important;
     align-items:center!important;
@@ -105,7 +106,30 @@
     flex:none!important;
     margin-inline-end:10px!important;
   }
+  #sky .aq-live-sky-header {
+    margin:0 auto 18px!important;
+    text-align:center!important;
+  }
+  #sky .aq-live-sky-header > .aq-horoscope-kicker {
+    margin:0 auto 7px!important;
+    padding:0!important;
+    color:#785e37!important;
+    font:700 .82rem/1.5 Cairo,Tajawal,sans-serif!important;
+    text-align:center!important;
+  }
+  #sky .aq-live-sky-header > .aq-sky-pulse-title::before {
+    content:"";
+    display:inline-block;
+    flex:none;
+    width:10px;
+    height:10px;
+    margin-inline-end:10px;
+    border-radius:50%;
+    background:#D93A3A;
+    animation:sgLive 1.6s ease-out infinite;
+  }
   @media(prefers-reduced-motion:reduce) {
-    #signs .center > .aq-sky-pulse-title::before {animation:none!important}
+    #signs .center > .aq-sky-pulse-title::before,
+    #sky .aq-live-sky-header > .aq-sky-pulse-title::before {animation:none!important}
   }
 }
