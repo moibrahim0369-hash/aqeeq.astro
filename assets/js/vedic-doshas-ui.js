@@ -9,6 +9,7 @@
   function row(t, r, kind) {
     var key = String(r.present), st = ST[key];
     var label = kind === 'yoga' ? 'موجودة' : st[0], cls = kind === 'yoga' ? 'off' : st[1];
+    if (kind === 'dosha' && t && t.sk === 'بيتري · أسلاف' && key === 'partial') label = 'مؤشر بيتري محتمل';
     var h = '<details class="dq-it dq-' + cls + '"><summary><span class="dq-n">' + esc(t.name) + '</span><span class="dq-t">' + esc(t.tag) + '</span><span class="dq-s">' + label + '</span></summary><div class="dq-b">';
     if (r.lines && r.lines.length) h += '<div class="dq-y"><b>في خريطتك</b>' + r.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
     if (r.cancel && r.cancel.length) h += '<div class="dq-c"><b>ما يخفف أثرها عندك</b>' + r.cancel.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
