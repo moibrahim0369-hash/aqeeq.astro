@@ -183,7 +183,8 @@
   /* Keep each top row together while the action remains centered below it. */
   #home #nowtr .nt-pill,
   #home #dfx .dfx-head > .dfx-sgb {
-    grid-template-columns: max-content minmax(0,max-content);
+    --aq-title-icon: clamp(32px, 8.2vw, 40px);
+    grid-template-columns: var(--aq-title-icon) minmax(0,max-content);
     column-gap: 6px !important;
     row-gap: 6px !important;
     padding-inline: 12px !important;
@@ -195,6 +196,9 @@
   }
   #home #dfx .dfx-head > .dfx-sgb .dfx-sgi,
   #home #nowtr .nt-pill .nt-pi {
+    inline-size: var(--aq-title-icon) !important;
+    block-size: var(--aq-title-icon) !important;
+    justify-self: end !important;
     margin: 0 !important;
   }
   #home #dfx .aq-dfx-title-day {
