@@ -2423,11 +2423,11 @@ go()})();
     POOL.l = mix(POOL.l, ['motionskin', 'gerbera', 'orangeflw', 'leaves', 'creamflow', 'shadowhand', 'cloak', 'sagesand']); })();
   var LOCK = [['الحب والعلاقات', 'M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z'], ['العمل والإنجاز', 'M4 8h16v11H4zM9 8V5h6v3'], ['المال', 'M12 3v18M16 7.5c0-1.4-1.8-2.5-4-2.5s-4 1.1-4 2.5S10 10 12 10.5s4 1.3 4 2.7-1.8 2.5-4 2.5-4-1.1-4-2.5'], ['القرارات الكبيرة', 'M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5'], ['العناية بالنفس', 'M12 4c3 3 5 5.5 5 8.5a5 5 0 0 1-10 0C7 9.500 9 7 12 4z'], ['الروحانية', 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z'], ['السفر والتغيير', 'M3 12l18-8-7 17-3-7-8-2z'], ['الناس والصداقات', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.7-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M17 15c2.5.3 4 2 4 4.5']];
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function seed() { var d = new Date(window.AqDay ? window.AqDay.get() : Date.now()); return Math.floor(d.getTime() / 864e5 - d.getTimezoneOffset() / 1440); }
+  function seed() { var d = new Date(window.AqDay ? forecastClock() : Date.now()); return Math.floor(d.getTime() / 864e5 - d.getTimezoneOffset() / 1440); }
   function pick(arr, n, s) { var a = arr.slice(), out = [], x = s * 2654435761 % 4294967296; while (out.length < n && a.length) { x = (x * 1103515245 + 12345) % 2147483648; out.push(a.splice(x % a.length, 1)[0]); } return out; }
   function fmt(d) { return d.toLocaleDateString(D, { day: 'numeric', month: 'long' }); }
   function skyEvents() {
-    var A = window.Astro, out = [], last = null, now = (window.AqDay ? window.AqDay.get() : Date.now()), keys = {};
+    var A = window.Astro, out = [], last = null, now = (window.AqDay ? forecastClock() : Date.now()), keys = {};
     PL.forEach(function (p) { keys[p[0]] = p; });
     if (!A || typeof A.chart !== 'function') return out;
     for (var h = 0; h <= 24 * 170; h += 12) {
@@ -2467,7 +2467,7 @@ go()})();
   function endToday() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1).getTime(); }
   var MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   function chips() {
-    var sel = new Date(window.AqDay.get()), today = new Date(), out = '';
+    var sel = new Date(forecastClock()), today = new Date(), out = '';
     for (var k = -3; k < 2; k++) {
       var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + k), lock = d.getTime() >= endToday(), on = d.getFullYear() === sel.getFullYear() && d.getMonth() === sel.getMonth() && d.getDate() === sel.getDate();
       out += '<button type="button" class="dfx-chip' + (on ? ' on' : '') + (lock ? ' lock' : '') + '" data-ms="' + (d.getTime() + 9 * 36e5) + '"' + (lock ? ' disabled aria-disabled="true"' : '') + '><b>' + d.getDate() + '</b></button>';
@@ -2553,7 +2553,7 @@ go()})();
     ['هواء', 'رغبة تبدأ من الكلام: رسالة ذكية أو سؤال غير متوقع يحرّكها أكثر من أي لمسة. استمتع بالحوار، ولا تجعل العقل يحلّل ما يريد القلب أن يعيشه.'],
     ['ماء', 'رغبة تتغذى من الأمان والحنين: القرب هذا اليوم عاطفي قبل أي شيء. اختر من يحتويك، وتجنب من يتركك معلقًا بين ردّ وردّ.']];
   function boldMoon() {
-    var ms = window.AqDay.get(), m = window.AqTransit.bodies(ms).moon, sg = Math.floor(m.lon / 30), v = MOODV[ELM[sg]], pk = POOL.l;
+    var ms = forecastClock(), m = window.AqTransit.bodies(ms).moon, sg = Math.floor(m.lon / 30), v = MOODV[ELM[sg]], pk = POOL.l;
     var sx = DS[sg];
     return { id: 'b-moon', tag: 'القمر في ' + sx + ' · اليوم', title: 'رغبة اليوم: القمر في ' + sx, lead: 'القمر يلوّن ما تشتهيه اليوم وما تحتاجه من القرب.', cover: 'assets/images/daily/' + pk[(sg * 3 + 1) % pk.length] + '.jpg', more: longer('b-moon', [
       'يمرّ القمر اليوم في برج ' + sx + '، وهو من أبراج ال' + v[0] + '. وهذا يضبط إيقاع الشعور والجذب خلال هذه الساعات.', '# ما يتحرك فيك', v[1], '# ما لا يقال', 'القمر لا يقرر عنك. هو يُظهر مزاجًا عامًا، وتبقى أنت صاحب الاختيار: ماذا تفعل بهذه الرغبة، ومع من، وبأي مقدار من الوضوح.', '# ماذا تفعل', 'اسأل نفسك هذا المساء: ماذا أحتاج الآن، لا ماذا أريد أن أُثبت؟ ثم قل الجواب لمن يستحق سماعه.']) };
@@ -3102,18 +3102,18 @@ go()})();
     return t.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, function (m, a, b) { return fem ? b : a; }).replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; });
   }
   function moonAngles() {
-    var ms = window.AqDay.get(), B = window.AqTransit.bodies(ms), ml = B.moon.lon, out = [];
+    var ms = forecastClock(), B = window.AqTransit.bodies(ms), ml = B.moon.lon, out = [];
     Object.keys(PN).forEach(function (k) { if (!B[k]) return; var d = Math.abs(ml - B[k].lon) % 360; if (d > 180) d = 360 - d; [0, 60, 90, 120, 180].forEach(function (a) { var o = Math.abs(d - a); if (o <= 5) out.push({ k: k, a: a, o: o }); }); });
     return out.sort(function (x, y) { return x.o - y.o; });
   }
   function angleBtn(x, i) {
-    var sd = vday(), P = PN[x.k], pool = POOL.k, cv = 'assets/images/daily/' + (x.k === 'sun' && x.a === 90 ? 'moonsun-pin' : pool[(i * 7 + 11) % pool.length]) + '.jpg', ms = window.AqDay.get(), m = Math.floor(window.AqTransit.bodies(ms).moon.lon / 30), h = (m - dsign + 12) % 12;
+    var sd = vday(), P = PN[x.k], pool = POOL.k, cv = 'assets/images/daily/' + (x.k === 'sun' && x.a === 90 ? 'moonsun-pin' : pool[(i * 7 + 11) % pool.length]) + '.jpg', ms = forecastClock(), m = Math.floor(window.AqTransit.bodies(ms).moon.lon / 30), h = (m - dsign + 12) % 12;
     var o = x.o.toFixed(1).replace('.', '٫').replace(/\d/g, function (n) { return '٠١٢٣٤٥٦٧٨٩'[n]; });
     var dm = vpick(PDM[x.k], sd + dsign + i), hook = hookTx(ASPW[x.a] && ASPW[x.a][x.k] ? vpick(ASPW[x.a][x.k], sd * 2 + dsign) : vpick(AF[x.a], sd * 2 + dsign).replace(/\{p\}/g, P[0]).replace(/\{d\}/g, dm));
     return '<button type="button" class="dfx-card dfx-pl dfx-an" data-asp="' + x.k + ':' + x.a + '" style="--img:url(\'../../' + esc(cv) + '\')"><span class="dfx-top"><b>' + esc('اليوم · ' + o + '° عن الدقة') + '</b></span><span class="dfx-mid dfx-gp"><small>' + AS[x.a][0] + ' القمر</small><strong>القمر و' + P[0] + '</strong><em class="dfx-tz dfx-sl">' + esc(slLine(SLA, sd * 7 + dsign * 5 + i * 3, { s: DS[dsign], p: P[0], A: AS[x.a][0], t: HT[h], tn: SLN[x.a] })) + '</em></span><span class="dfx-more">عرض المزيد</span></button>';
   }
   function angleCard(key) {
-    var pr = key.split(':'), k = pr[0], a = +pr[1], sd = vday(), P = PN[k], ms = window.AqDay.get(), B = window.AqTransit.bodies(ms), m = Math.floor(B.moon.lon / 30), h = (m - dsign + 12) % 12, hard = a === 90 || a === 180 || (a === 0 && (k === 'mars' || k === 'saturn')), rn = DS[dsign];
+    var pr = key.split(':'), k = pr[0], a = +pr[1], sd = vday(), P = PN[k], ms = forecastClock(), B = window.AqTransit.bodies(ms), m = Math.floor(B.moon.lon / 30), h = (m - dsign + 12) % 12, hard = a === 90 || a === 180 || (a === 0 && (k === 'mars' || k === 'saturn')), rn = DS[dsign];
     var dm1 = vpick(PDM[k], sd + dsign), dm2 = vpick(PDM[k], sd + dsign + 1);
     var gen = ['# ما هذه الزاوية', vpick(ASPGW[a], sd + a / 30 + dsign), '# طاقتها العامة اليوم', (ASPW[a] && ASPW[a][k] ? vpick(ASPW[a][k], sd + dsign) : vpick(AF[a], sd + 1).replace(/\{p\}/g, P[0]).replace(/\{d\}/g, dm1)), 'القمر اليوم في برج ' + DS[m] + ' فتأخذ الزاوية لونه: ' + vpick([MSX[m][0].replace(/^[^:]*: /, '')].concat(MO2[m]), sd + a / 30 + h)];
     var me = ['# أثرها على طالع ' + rn + ' · ' + HT[h], 'يقع القمر اليوم في بيتك ' + ORD[h] + ' (' + HT[h] + '). ' + vpick([HS[h]].concat(HS2[h]), sd + dsign + h), (ASPW[a] && ASPW[a][k] ? vpick(ASPW[a][k], sd + dsign + 1) : vpick(AF[a], sd * 2 + 2).replace(/\{p\}/g, P[0]).replace(/\{d\}/g, dm2)), '# ماذا تفعل', vpick([ADV[m]].concat(ADV2[m]), sd + dsign * 3 + m)];
@@ -3156,10 +3156,41 @@ go()})();
     sec.innerHTML = '<div class="dfx-head"><div class="dfx-sgb" data-pick="1" role="button" tabindex="0" aria-label="توقعات الأبراج، اضغط لتغيير البرج"><span class="dfx-sgi"></span><span class="dfx-sgt"><h2>توقعات</h2><b></b></span><span class="dfx-sgc">تغيير البرج<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div></div><div class="dfx-days"><div class="dfx-chips"></div><button type="button" class="dfx-calbtn" aria-label="فتح تقويم الشهر"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><small class="dfx-mon"></small></button></div><div class="dfx-trk"></div>';
     return sec;
   }
+  var forecastCardAt = null;
+  function forecastClock() {
+    return forecastCardAt == null ? window.AqDay.get() : forecastCardAt;
+  }
+  function forecastCardMarkup() {
+    return dailyBtn() + moonAngles().map(angleBtn).join('') + PK.map(function (k, i) { return planetBtn(k, i); }).join('');
+  }
+  if (/^\/daily-horoscope(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
+    window.AqHomeForecastCards = function (sign) {
+      if (!Number.isInteger(sign) || sign < 0 || sign >= DS.length || !window.Astro || !window.AqDay || !window.AqTransit) return null;
+      var prior = dsign, at = Math.round(window.AqDay.get());
+      dsign = sign;
+      forecastCardAt = at;
+      try {
+        var bodies = window.AqTransit.bodies(at);
+        return {
+          markup: forecastCardMarkup(),
+          signs: DS,
+          positions: Object.fromEntries(Object.entries(bodies).map(function (pair) { return [pair[0], Math.floor(pair[1].lon / 30)]; })),
+          url: function (kind, event) {
+            var q = new URLSearchParams({ kind: kind, sign: readerSlugs[sign], at: String(at) });
+            if (event) q.set('event', event);
+            return '/forecast-reading/?' + q.toString();
+          }
+        };
+      } finally {
+        forecastCardAt = null;
+        dsign = prior;
+      }
+    };
+  }
   function fillTrack(sec) {
     updBanner();
-    sec.querySelector('.dfx-chips').innerHTML = chips(); sec.querySelector('.dfx-mon').textContent = MON[new Date(window.AqDay.get()).getMonth()];
-    sec.querySelector('.dfx-trk').innerHTML = '<div class="dfx-track" tabindex="0">' + dailyBtn() + moonAngles().map(angleBtn).join('') + PK.map(function (k, i) { return planetBtn(k, i); }).join('') + '</div>';
+    sec.querySelector('.dfx-chips').innerHTML = chips(); sec.querySelector('.dfx-mon').textContent = MON[new Date(forecastClock()).getMonth()];
+    sec.querySelector('.dfx-trk').innerHTML = '<div class="dfx-track" tabindex="0">' + forecastCardMarkup() + '</div>';
     var bd = null; if (bd) bd.innerHTML = '<div class="dfx-head"><h2>مقالات جريئة</h2></div><div class="dfx-trk"><div class="dfx-track" tabindex="0">' + cards.slice(0, mainN).map(function (c, i) {
       return '<button type="button" class="dfx-card" data-i="' + i + '" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>' + esc(c.tag) + '</b></span><span class="dfx-mid"><strong>' + esc(c.title) + '</strong></span><span class="dfx-more">عرض المزيد</span></button>';
     }).join('') + '</div></div>';
@@ -3211,7 +3242,7 @@ go()})();
   var ELN = ['النار','التراب','الهواء','الماء'], HGN = ["الذات والمال والكلام", "البيت والفرح والعمل اليومي", "الشريك والعمق والسفر", "المهنة والصداقة والخفاء"];
   var ASPA = ["تجلس في اجتماع أو مع صديق فيعلو صوت واحد فوق الباقين: شعورك ممتزج بطبع كوكب واحد حتى لا تفرق بينهما. اسمع هذا الصوت ولا تنسب إليه كل شيء، فهو ضوء مكبّر لا الحقيقة كاملة.", "تجد الباب مفتوحًا قليلًا: فرصة لا تحتاج دفعة قوية. رسالة تكتبها أو سؤال تطرحه يحوّل الانسجام الهادئ إلى شيء تلمسه. لا تنتظر أن يطرق الباب مرتين.", "رغبتان تتجاذبانك، قدم في الأمام وقدم في الخلف. لا تحاول إسكات إحداهما. اسأل أيهما تخدمني اليوم وأيهما عادة قديمة؟ الجواب قد يخرج ثقيلًا لكنه صريح.", "تسير الأشياء بلا مجهود ظاهر: تقول كلمة فتُفهم وتطرح فكرة فتُقبل. الخطر الوحيد أن تستسلم للراحة وتفوّت ما يستحق جهدًا. استثمر هذا السهل في شيء مؤجل.", "شعور في جهة وواجب في جهة، وأنت بينهما مثل ميزان. اليوم يعلمك أن التوازن لا يأتي باختيار طرف، بل برؤية الاثنين ثم الحركة بينهما. اكتب ما تريد وما عليك، وانظر أين يلتقيان."];
   function dailyData(rs) {
-    var ms = DOV != null ? DOV : window.AqDay.get(), B = window.AqTransit.bodies(ms), ml = B.moon.lon, m = Math.floor(ml / 30), h = (m - rs + 12) % 12;
+    var ms = DOV != null ? DOV : forecastClock(), B = window.AqTransit.bodies(ms), ml = B.moon.lon, m = Math.floor(ml / 30), h = (m - rs + 12) % 12;
     var e = (ml - B.sun.lon + 360) % 360, ph = e < 45 || e >= 315 ? 0 : e < 135 ? 1 : e < 225 ? 2 : 3, best = null;
     Object.keys(PN).forEach(function (k) { if (!B[k]) return; var d = Math.abs(ml - B[k].lon) % 360; if (d > 180) d = 360 - d; [0, 60, 90, 120, 180].forEach(function (a) { var o = Math.abs(d - a); if (o <= 5 && (!best || o < best.o)) best = { k: k, a: a, o: o }; }); });
     var hard = best && (best.a === 90 || best.a === 180 || (best.a === 0 && (best.k === 'mars' || best.k === 'saturn')));
@@ -3222,7 +3253,7 @@ go()})();
     return { bk: best ? best.k : null, ba: best ? best.a : -1, hard: !!hard, m: m, h: h, ph: ph, asp: asp, an: best ? [0, 60, 90, 120, 180].indexOf(best.a) : -1, areas: areas, chg: chg };
   }
   function dailyDay(rs) {
-    var d = dailyData(rs), sg = DS[rs], dt = new Date(DOV != null ? DOV : window.AqDay.get());
+    var d = dailyData(rs), sg = DS[rs], dt = new Date(DOV != null ? DOV : forecastClock());
     var wd = WD[dt.getDay()];
     var tm = d.chg ? 'يغادر القمر برج ' + DS[d.m] + ' إلى برج ' + DS[d.chg.to] + ' عند ' + new Date(d.chg.at).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '\u00A0') + '. وبعدها يتحول الجو: ' + MSX[d.chg.to][0].replace(/^[^:]*: /, '') : 'يبقى القمر في برج ' + DS[d.m] + ' طوال اليوم، فالمزاج واحد من أوله إلى آخره.';
     var more = ['# القمر في ' + DS[d.m], MSX[d.m][1], PH[d.ph][0] + '.', tm, '# بيتك اليوم', 'بالنسبة لطالع ' + sg + '، يقع القمر في بيتك ' + ORD[d.h] + '، بيت ' + HT[d.h] + '. ' + HS[d.h], '# زاوية اليوم', d.asp, d.an >= 0 ? ASPA[d.an] : 'حين تغيب الزوايا الدقيقة يتكلم الإيقاع العادي: لا تبحث عن علامة كبيرة، فالتفاصيل الصغيرة هي رسالة اليوم.', '# كوكب اليوم: ' + wd[0], wd[1], 'يعتمد هذا التوقع على موضع القمر وزواياه الحقيقية اليوم، وعلى اعتبار برج ' + sg + ' طالعًا لك. هو قراءة للمزاج ولا يعد بما سيحدث.'];
@@ -3243,7 +3274,7 @@ go()})();
     }).join('') + '</div>';
   }
   function dailyCard(rs, tab) {
-    var t = tab == null ? dtab : tab, base = window.AqDay.get();
+    var t = tab == null ? dtab : tab, base = forecastClock();
     DOV = base + (t - 1) * 864e5;
     var c;
     try { c = t >= 3 ? periodCard(rs, t) : dailyDay(rs); if (t < 3) { var d = dailyData(rs), mk = '<h4 class="dfx-blk dfx-bh dfx-h2">جوانب يومك', ix = c.html.indexOf(mk); c.html = ix > 0 ? c.html.slice(0, ix) + ringsHtml(d, rs) + c.html.slice(ix) : ringsHtml(d, rs) + c.html; } } finally { DOV = null; }
@@ -3252,7 +3283,7 @@ go()})();
     return c;
   }
   function periodCard(rs, t) {
-    var ms = window.AqDay.get(), days = t === 3 ? 7 : 30, B = window.AqTransit.bodies(ms), sg = DS[rs], wk = t === 3;
+    var ms = forecastClock(), days = t === 3 ? 7 : 30, B = window.AqTransit.bodies(ms), sg = DS[rs], wk = t === 3;
     var seq = [], last = -1, i, T0 = new Date(ms); T0 = new Date(T0.getFullYear(), T0.getMonth(), T0.getDate()).getTime();
     for (i = 0; i < days * 4; i++) { var tt = T0 + i * 6 * 36e5, m = Math.floor(window.AqTransit.bodies(tt).moon.lon / 30); if (m !== last) { seq.push({ at: tt, m: m }); last = m; } }
     var moonTxt = seq.slice(0, wk ? 4 : 5).map(function (q) { var h = (q.m - rs + 12) % 12; return 'من ' + new Date(q.at).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }) + ' يدخل القمر برج ' + DS[q.m] + '، وهو بيتك ' + ORD[h] + ' (' + HT[h] + ').'; }).join(' ');
@@ -3346,7 +3377,7 @@ go()})();
   }
   function plural(days) { return days < 3 ? 'يومان' : days < 45 ? nfa(Math.round(days)) + ' يومًا' : days < 700 ? nfa(Math.round(days / 30)) + ' أشهر' : nfa(Math.round(days / 365 * 10) / 10) + ' سنة'; }
   function planetBtn(k, i) {
-    var ms = window.AqDay.get(), B = window.AqTransit.bodies(ms), b = B[k]; if (!b) return '';
+    var ms = forecastClock(), B = window.AqTransit.bodies(ms), b = B[k]; if (!b) return '';
     var sg = Math.floor(b.lon / 30), pool = POOL.k, cv = 'assets/images/daily/' + (PLIMG[k] || pool[(i * 5 + 3) % pool.length]) + '.jpg', S = stay(k, ms), big = i >= 5, P = PI[k];
     var left = S && S.to ? (S.to - ms) / 864e5 : null, pill;
     if (k === 'moon' && S && S.to) pill = 'حتى ' + new Date(S.to).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '\u00A0');
@@ -3367,7 +3398,7 @@ go()})();
     }).join('') + '</div>';
   }
   function planetCard(k) {
-    var ms = window.AqDay.get(), B = window.AqTransit.bodies(ms), b = B[k], sg = Math.floor(b.lon / 30), h = (sg - dsign + 12) % 12, S = stay(k, ms), P = PI[k], rn = DS[dsign];
+    var ms = forecastClock(), B = window.AqTransit.bodies(ms), b = B[k], sg = Math.floor(b.lon / 30), h = (sg - dsign + 12) % 12, S = stay(k, ms), P = PI[k], rn = DS[dsign];
     var left = S && S.to ? (S.to - ms) / 864e5 : null, tot = S && S.from && S.to ? (S.to - S.from) / 864e5 : null;
     var time = !S ? '' : S.to ? (k === 'moon' ? 'يبقى ' + P[0] + ' في ' + DS[sg] + ' حتى ' + new Date(S.to).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '\u00A0') + '، ثم ينتقل إلى ' + DS[(sg + 1) % 12] + '.' : 'دخل ' + P[0] + ' برج ' + DS[sg] + (S.from ? ' في ' + dfmt(S.from, k === 'jupiter' || k === 'saturn' || k === 'uranus' || k === 'neptune' || k === 'pluto') : ' قبل زمن طويل') + '، ويغادره في ' + dfmt(S.to, left > 300) + ' تقريبًا، أي بعد نحو ' + plural(left) + (tot ? '، ومدة إقامته الكلية نحو ' + plural(tot) : '') + '. ' + (b.retro ? 'قد تتبدل التواريخ قليلًا بسبب التراجع.' : '')) : 'سيبقى ' + P[0] + ' في برج ' + DS[sg] + ' مدة أطول من نطاق الحساب، أي سنوات.';
     var more = ['# ما هو هذا العبور وطاقته العامة', time, vpick(PGENW[PK.indexOf(k)], vday() + PK.indexOf(k) * 2 + sg + dsign) + ' ' + P[2], vpick(SGFT, vday() + PK.indexOf(k) + sg + dsign * 5).replace('{s}', DS[sg]).replace('{f}', SGF[sg]) + (b.retro && PR[k] ? ' ' + PR[k] : ''), '# ما لا يقوله أحد عنه', vpick([PNO[PK.indexOf(k)]].concat(PNO2[PK.indexOf(k)]), vday() + PK.indexOf(k) + sg + dsign * 3), '# أثره على طالع ' + rn + ' · ' + HT[h], vpick([PHH[PK.indexOf(k)][h]].concat(PHT[h]), vday() * 3 + PK.indexOf(k) + h), '# كيف يظهر في حياتك', vpick([PEL[PK.indexOf(k)][sg % 4]].concat(PEL3[PK.indexOf(k)]), vday() * 2 + sg * 3 + dsign * 2 + PK.indexOf(k)), '# أين تشعر به', vpick([PHG[PK.indexOf(k)][Math.floor(h / 3)]].concat(PHG3[PK.indexOf(k)]), vday() + h + dsign * 7 + PK.indexOf(k)), '# مشهد من هذه الأيام', vpick([PSC[PK.indexOf(k)].replace(/^مشهد من هذه الأيام: /, '')].concat(PSC2[PK.indexOf(k)]), vday() * 2 + PK.indexOf(k) + sg + dsign * 3), '# ماذا تفعل', vpick([PDO[PK.indexOf(k)].replace(/^ماذا تفعل: /, '')].concat(PDO2[PK.indexOf(k)]), vday() + PK.indexOf(k) * 2 + sg + dsign * 3)];
@@ -3385,13 +3416,13 @@ go()})();
     return n >= Date.UTC(2001,8,9) && n < Date.UTC(2101,0,1) ? n : 0;
   }
   function readingURL(kind, key, tab, sign) {
-    var q = new URLSearchParams({kind:kind,sign:readerSlugs[sign == null ? dsign : sign],at:String(Math.round(window.AqDay.get()))});
+    var q = new URLSearchParams({kind:kind,sign:readerSlugs[sign == null ? dsign : sign],at:String(Math.round(forecastClock()))});
     if (key) q.set('event',key);
     if (tab != null && tab !== 1) q.set('period',String(tab));
     return '/forecast-reading/?' + q.toString();
   }
   function homeURL() {
-    return '/?at=' + Math.round(window.AqDay.get()) + '#home';
+    return '/?at=' + Math.round(forecastClock()) + '#home';
   }
   function replaceWithLink(node, href, text) {
     if (!node) return;

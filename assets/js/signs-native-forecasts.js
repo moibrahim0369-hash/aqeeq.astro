@@ -8,6 +8,20 @@
   base.setAttribute('role','tabpanel');
   base.setAttribute('aria-labelledby','sgf-native-tab');
 
+  const dayRoute = /^\/daily-horoscope(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  // This loader is also included for Vedic hooks by the shared shell.
+  // Only the explicit deferred copy drives the horoscope tabs on this route.
+  if (dayRoute && (document.currentScript?.src.includes('vedic-hooks=1') || pane.dataset.aqForecastController)) return;
+  if (dayRoute) pane.dataset.aqForecastController = 'true';
+  const hasDay = dayRoute && typeof window.AqHomeForecastCards === 'function';
+  const dayPanel = hasDay ? document.createElement('section') : null;
+  if (dayPanel) {
+    dayPanel.id = 'sg-day-cards';
+    dayPanel.hidden = true;
+    dayPanel.setAttribute('role', 'tabpanel');
+    dayPanel.setAttribute('aria-labelledby', 'sgf-day-tab');
+  }
+  let dayKey = '', dayRequest = 0;
   const periods = { today:'اليوم', week:'الأسبوع', month:'الشهر', year:'السنة' };
   const signs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
   const names = ['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
@@ -20,6 +34,7 @@
   let period = Object.hasOwn(periods,args.get('forecast')) ? args.get('forecast') : 'today';
   let request = 0, prior = '', applied = false, retried = 0;
   let active = args.has('forecast'), nativeSelection = 'pulse';
+  let dayActive = hasDay && !active;
 
   // The host re-creates its native tab row on every sign/tab selection. Reattach
   // our existing panel and tab after each native render; don't replace its engine.
@@ -27,8 +42,9 @@
     const row = pane.querySelector('.sg-tabs-sub');
     const onPage = location.hash === '#signs';
     if (!row) {
-      pane.classList.remove('sgf-open');
+      pane.classList.remove('sgf-open','sgday-open');
       base.hidden = true;
+      if (dayPanel) dayPanel.hidden = true;
       return null;
     }
     const original = Array.from(row.querySelectorAll('button[data-sgsub]'));
@@ -47,17 +63,37 @@
       // The original stylesheet fixes the number of columns to three.
       row.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
     }
+    let dayTab = row.querySelector('#sgf-day-tab');
+    if (hasDay && !dayTab) {
+      dayTab = make('button');
+      dayTab.type = 'button';
+      dayTab.id = 'sgf-day-tab';
+      dayTab.setAttribute('role', 'tab');
+      dayTab.setAttribute('aria-controls', dayPanel.id);
+      dayTab.innerHTML = '<i class="sg-sti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4m8-4v4M8 14h3m2 0h3M8 17h3"/></svg></i><span>توقعات يومك</span>';
+      row.prepend(dayTab);
+      row.style.removeProperty('grid-template-columns');
+      row.classList.add('sgday-tab-row');
+    }
     if (base.parentElement !== pane) row.after(base);
+    if (dayPanel && dayPanel.parentElement !== pane) row.after(dayPanel);
     const open = active && onPage;
+    const dayOpen = dayActive && !open && onPage;
     original.forEach(b => {
-      const current = !open && b.dataset.sgsub === nativeSelection;
+      const current = !open && !dayOpen && b.dataset.sgsub === nativeSelection;
       b.setAttribute('aria-selected',String(current));
       b.tabIndex = current ? 0 : -1;
     });
     tab.setAttribute('aria-selected',String(open));
     tab.tabIndex = open ? 0 : -1;
+    if (dayTab) {
+      dayTab.setAttribute('aria-selected',String(dayOpen));
+      dayTab.tabIndex = dayOpen ? 0 : -1;
+    }
     pane.classList.toggle('sgf-open',open);
+    pane.classList.toggle('sgday-open',dayOpen);
     base.hidden = !open;
+    if (dayPanel) dayPanel.hidden = !dayOpen;
     return row;
   }
 
@@ -130,6 +166,66 @@
       content.append(rest);
     }
   }
+  const planetNames = { sun:'الشمس', moon:'القمر', mercury:'عطارد', venus:'الزهرة',
+    mars:'المريخ', jupiter:'المشتري', saturn:'زحل', uranus:'أورانوس', neptune:'نبتون', pluto:'بلوتو' };
+  function paintDay(index) {
+    const slot = Math.floor((window.AqDay?.get() ?? Date.now()) / 300000);
+    const current = index + ':' + slot;
+    if (dayKey === current) return;
+    dayKey = current;
+    const ticket = ++dayRequest;
+    dayPanel.setAttribute('aria-busy','true');
+    dayPanel.replaceChildren(make('p','جارٍ تجهيز توقعات يومك…','sgday-status'));
+    requestAnimationFrame(() => setTimeout(() => {
+      if (ticket !== dayRequest) return;
+      if (!dayActive || dayPanel.hidden || location.hash !== '#signs') {
+        dayKey = '';
+        dayPanel.removeAttribute('aria-busy');
+        return;
+      }
+      try {
+        const shared = window.AqHomeForecastCards(index);
+        if (!shared) throw new Error('home forecast not ready');
+        const template = make('template');
+        template.innerHTML = shared.markup;
+        const list = make('div','','sgday-stack');
+        for (const card of template.content.querySelectorAll('.dfx-card')) {
+          const kind = card.hasAttribute('data-daily') ? 'daily' : card.dataset.asp ? 'angle' : 'planet';
+          const event = card.dataset.asp || card.dataset.pl;
+          card.querySelectorAll('.dfx-pick,.dfx-more').forEach(el => el.remove());
+          const a = make('a','','sgday-card');
+          a.href = shared.url(kind,event);
+          a.dataset.kind = kind;
+          if (event) a.dataset.event = event;
+          a.append(...card.childNodes);
+          const mid = a.querySelector('.dfx-mid');
+          const title = mid.querySelector('strong');
+          const subtitle = mid.querySelector('small');
+          if (subtitle) title.after(subtitle);
+          mid.querySelectorAll('em:nth-of-type(n+2)').forEach(el => el.remove());
+          const pairs = kind === 'daily' ? [[null,index]] : kind === 'angle'
+            ? ['moon', event.split(':')[0]].map(p => [p,shared.positions[p]]) : [[event,shared.positions[event]]];
+          if (typeof window.AqConsFig === 'function') {
+            const art = make('span','','sgday-art');
+            art.setAttribute('aria-hidden','true');
+            art.innerHTML = pairs.filter(([,sign]) => Number.isInteger(sign))
+              .map(([planet,sign]) => window.AqConsFig(sign,planet,planetNames[planet] || shared.signs[sign]))
+              .join('').replace(/id="dfxh([^"]+)"/g, (all, id) => 'id="sgday-' + list.children.length + '-' + id + '"');
+            if (art.children.length) a.insertBefore(art, mid);
+          }
+          list.append(a);
+        }
+        if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');
+        dayPanel.replaceChildren(list);
+      } catch (err) {
+        dayKey = '';
+        const retry = make('button','إعادة المحاولة','sgday-retry');
+        retry.type = 'button';
+        retry.addEventListener('click',() => paintDay(index),{once:true});
+        dayPanel.replaceChildren(make('p','تعذّر تحميل بطاقات اليوم الآن.','sgday-status'),retry);
+      } finally { dayPanel.removeAttribute('aria-busy'); }
+    },0));
+  }
   async function refresh() {
     let row = syncTabs();
     if (location.hash !== '#signs') return;
@@ -144,7 +240,9 @@
       row = syncTabs();
     }
     const index = choices.findIndex(el => el.getAttribute('aria-pressed') === 'true');
-    if (!row || !active || mode?.dataset.sgtab === 'traits' || index < 0) return;
+    if (!row || mode?.dataset.sgtab === 'traits' || index < 0) return;
+    if (hasDay && dayActive && !active) { paintDay(index); return; }
+    if (!active) return;
     const key = period;
     const sig = index + ':' + key + (key === 'today' ? ':' + new Date().toDateString() : '');
     if (sig === prior) return;
@@ -184,17 +282,26 @@
   // Let the host's original button handler run for its three tabs. Restore the
   // selected state first, including if the host doesn't re-render the same tab.
   page.addEventListener('click',e => {
-    if (e.target.closest('#sgf-native-tab')) {
+    if (e.target.closest('#sgf-day-tab')) {
+      dayActive = true;
+      active = false;
+      refresh();
+    } else if (e.target.closest('#sgf-native-tab')) {
+      dayActive = false;
       active = true;
       refresh();
     } else if (e.target.closest('.sg-tabs-sub [data-sgsub]')) {
-      if (active) {
+      if (active || dayActive) {
         active = false;
+        dayActive = false;
         syncTabs();
       }
       queueMicrotask(refresh);
     } else if (e.target.closest('[data-sgtab]')) {
-      if (e.target.closest('[data-sgtab]').dataset.sgtab === 'traits') active = false;
+      if (e.target.closest('[data-sgtab]').dataset.sgtab === 'traits') {
+        active = false;
+        dayActive = false;
+      }
       queueMicrotask(refresh);
     }
   },true);
@@ -210,7 +317,7 @@
     const target = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs.at(-1) : tabs[(at + offset + tabs.length) % tabs.length];
     const native = target.dataset.sgsub;
     target.click();
-    queueMicrotask(() => (native ? pane.querySelector('[data-sgsub="' + native + '"]') : pane.querySelector('#sgf-native-tab'))?.focus());
+    queueMicrotask(() => (native ? pane.querySelector('[data-sgsub="' + native + '"]') : pane.querySelector('#' + target.id))?.focus());
   });
   window.addEventListener('hashchange',refresh);
   window.addEventListener('focus',refresh);
