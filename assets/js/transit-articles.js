@@ -187,9 +187,9 @@
   var T0 = window.AqTransit = {
     now: simNow, bodies: bodies, fold: fold, windowOf: windowOf, span: span, SIGNS: SIGNS,
     register: function (d) { EXTRA.push(d); },
-    active: function () {
+    active: function (at) {
       if (!window.Astro || typeof window.Astro.chart !== 'function') return [];
-      var now = simNow(), out = [];
+      var now = Number.isFinite(at) ? at : simNow(), out = [];
       ARTICLES.filter(function (a) { return !/retro$|^tr-(full|new)moon/.test(a.id) && a.id.indexOf('moon') < 0 && a.id !== 'tr-sun-saturn'; }).concat(EXTRA).forEach(function (a) {
         try {
           if (!a.test(now)) return;

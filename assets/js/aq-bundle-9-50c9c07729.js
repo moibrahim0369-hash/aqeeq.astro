@@ -1636,9 +1636,9 @@ go()})();
   var T0 = window.AqTransit = {
     now: simNow, bodies: bodies, fold: fold, windowOf: windowOf, span: span, SIGNS: SIGNS,
     register: function (d) { EXTRA.push(d); },
-    active: function () {
+    active: function (at) {
       if (!window.Astro || typeof window.Astro.chart !== 'function') return [];
-      var now = simNow(), out = [];
+      var now = Number.isFinite(at) ? at : simNow(), out = [];
       ARTICLES.filter(function (a) { return !/retro$|^tr-(full|new)moon/.test(a.id) && a.id.indexOf('moon') < 0 && a.id !== 'tr-sun-saturn'; }).concat(EXTRA).forEach(function (a) {
         try {
           if (!a.test(now)) return;
@@ -3678,6 +3678,9 @@ go()})();
     uranus: 'ما كان ثابتًا أمس صار اليوم قابلًا للسؤال، وأورانوس هو الذي يفتح الباب قبل أن يقرعه أحد. هو في برج {s} منذ سنوات، ويقيم في البرج نحو سبع سنوات. هو كوكب التغيير المفاجئ والتحرر من القوالب، وأثره جيلي أكثر منه شخصي. قد تلاحظ أن الناس تعيد التفكير فيما كان يبدو ثابتًا ضمن موضوع هذا البرج. اسأل نفسك: أي عادة أحملها لأنني اخترتها، وأيها أحملها لأن أحدًا لم يسألني عنها؟',
     neptune: 'الضباب لا يخفي الحقيقة، بل يعلّمك أن تراها بحدسك لا بعينك. نبتون في برج {s}، ويقيم في البرج نحو أربعة عشر عامًا. هو كوكب الحلم والضباب والتعاطف، وأثره في الجو العام: قد تلاحظ ميلًا جماعيًا إلى المثال والخيال، وصعوبة في رؤية الحدود بوضوح ضمن موضوع هذا البرج. اكتب حلمًا واحدًا رأيته ولا تبحث عن تفسيره؛ اتركه يشتغل يومًا كاملًا.',
     pluto: 'ما يُدفن في الأرض لا يموت، بل يعود بشيء لم يكن فيه قبل الدفن. بلوتو في برج {s}، ويقيم في البرج بين اثني عشر واثنين وثلاثين عامًا. هو كوكب العمق والتحول البطيء وما يُدفن ثم يخرج، وأثره فيما يتغير ببطء داخل المجتمع وداخلك. قد تلاحظ أن موضوعات هذا البرج تُفتح بجدية أكبر من المعتاد. سمِّ شيئًا واحدًا أنهيته في حياتك ولا تعود إليه، واشكر نفسك عليه مرة واحدة بصوت مسموع.',
+  };
+  var RETRO = {
+    mercury: 'وعطارد الآن متراجع ظاهريًا. حين يبدو عطارد وكأنه يمشي إلى الخلف، ينبغي أن نفهم أن هذه صورةٌ من الأرض لا حركةٌ حقيقية في السماء. غير أن أثره في الناس مألوف: يتباطأ الكلام، وتعود أشياء ظننتها انتهت.',
     venus: 'والزهرة الآن متراجعة ظاهريًا. تعود فيها أسئلة قديمة عن الحب والقيمة وعن من يستحق مكانه في حياتك، وهي فترة لإعادة النظر أكثر منها لبدايات جديدة.',
     mars: 'والمريخ الآن متراجع ظاهريًا. يتباطأ الدافع وتعود أمور تأجلت، وقد تشعر أن طاقتك تدور في المكان نفسه، فاجعل هذا الوقت لإعادة ترتيب الخطة لا لمعركة جديدة.',
     jupiter: 'والمشتري الآن متراجع ظاهريًا. يتجه اتساعه إلى الداخل: ما الذي أؤمن به حقًا؟ وما الذي كبر أكثر من اللازم؟ هي فترة لمراجعة المعنى قبل الاتساع من جديد.',
@@ -3791,7 +3794,7 @@ go()})();
       items.push({ id: 'w-' + p, kind: SLOW[p] ? 'slow' : 'now', school: 'غربي', p: p, s: s, retro: !!o.retro, e: p === 'moon' ? e : null, title: PN[p] + ' في ' + SG[s], sub: sub, line: o.retro ? ('متراجع ℞ · ' + line) : line, bg: IMG + BG[p] + '.jpg', win: w });
     });
     try {
-      T().active().filter(function (a) { return /^tr-ecl-/.test(a.id); }).forEach(function (a) {
+      T().active(ms).filter(function (a) { return /^tr-ecl-/.test(a.id); }).forEach(function (a) {
         var em = /-(\d+)$/.exec(a.id);
         items.push({ id: 'ecl-' + a.id, kind: 'now', school: 'غربي', p: 'eclipse', s: em ? +em[1] : sgn(b.sun.lon), title: a.title, sub: 'حدث فلكي', line: a.tag, bg: IMG + BG.eclipse + '.jpg', ecl: a });
       });
@@ -3887,10 +3890,15 @@ go()})();
     else h = cons(it.s, it.p === 'eclipse' ? null : it.p);
     return '<span class="nt-cons' + (it.kind === 'aspect' ? ' nt-two' : '') + '">' + h + '</span>';
   }
-  function pageURL(id) {
+  function skyURL(q) {
+    q.set('view','transits');
+    return '/live-sky/?' + q.toString() + '#sky';
+  }
+  function pageURL(id, school) {
     var q=new URLSearchParams({at:String(Math.round(nowMs()))});
     if(id) q.set('t',id);
-    return '/transits/now/?'+q.toString();
+    if(school) q.set('school',school);
+    return skyURL(q);
   }
   function card(it) {
     var open = '<a class="nt-card" href="' + esc(pageURL(it.id)) + '" data-id="' + esc(it.id) + '"';
@@ -3900,7 +3908,7 @@ go()})();
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
-  var PILL = '<div class="nt-head"><a class="nt-pill" href="/transits/now/" aria-label="العبورات الفلكية الآن، افتح صفحة العبور واختر الحساب الغربي أو الفيدي"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> <span class="nt-period">الآن</span></h2><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
+  var PILL = '<div class="nt-head"><a class="nt-pill" href="/live-sky/?view=transits#sky" aria-label="عرض العبورات الفلكية في صفحة السماء الآن"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> <span class="nt-period">الآن</span></h2><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
   /* Calendar styling is shared; the selected date is local to general transits. */
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var CAL_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
@@ -4135,10 +4143,9 @@ go()})();
     return true;
   }
 
-  /* ---- صفحة مستقلة: /transits/now/ (كل العبورات) و ?t=<id> (عبور واحد) ----
-     نفس المكوّنات ونفس الأنماط، لكن في تدفّق الصفحة لا في نافذة فوقها. */
-  function oneCard(it) {
-    var href = pageURL(it.id);
+  /* General sky transits: the original cards, meters and full readings, shown inside Sky. */
+  function oneCard(it, school) {
+    var href = pageURL(it.id,school);
     return '<a class="nt-card" href="' + esc(href) + '" style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
       '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') +
@@ -4151,54 +4158,143 @@ go()})();
     var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
     var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
     var rest = visible.filter(function (i) { return now.indexOf(i) < 0; });
-    var queryDate = pickedTransitMs == null ? '' : 'at=' + pickedTransitMs;
-    var schoolURL = function (s) { return '/transits/now/' + (queryDate || s ? '?' + queryDate + (queryDate && s ? '&' : '') + (s ? 'school=' + s : '') : ''); };
+    var schoolURL = function (s) { return pageURL(null,s); };
+    var showCard = function (it) { return oneCard(it,school); };
     var h = '<div class="nt-pg"><nav class="nt-chips" aria-label="اختيار نظام العبور">' + [['','الكل'],['western','الغربي'],['vedic','الفيدي']].map(function (entry) {
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
-    var dateHeading = pickedTransitMs == null || new Date(pickedTransitMs).toDateString() === new Date().toDateString() ?
-      'الآن' : 'العبورات في ' + new Date(pickedTransitMs).toLocaleDateString('ar-EG', { day:'numeric',month:'long',year:'numeric' });
-    if (now.length) h += '<h2 class="nt-sec">' + esc(dateHeading) + '</h2><div class="nt-list">' + now.map(oneCard).join('') + '</div>';
-    if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(oneCard).join('') + '</div>';
+    var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
+    if (root.hasAttribute('data-sky-transits')) {
+      h += '<p class="nt-when">تاريخ القراءة: ' + esc(dateHeading) + ' · <a href="' + esc(skyURL(new URLSearchParams(school ? {school:school} : {}))) + '">العبورات الآن</a></p>';
+    }
+    dateHeading = new Date(nowMs()).toDateString() === new Date().toDateString() ? 'العبورات الجارية' : 'العبورات في ' + dateHeading;
+    if (now.length) h += '<h2 class="nt-sec">' + esc(dateHeading) + '</h2><div class="nt-list">' + now.map(showCard).join('') + '</div>';
+    if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(showCard).join('') + '</div>';
     if (!ITEMS.length) h += '<p class="nt-empty">لا توجد عبورات الآن.</p>';
     h += '</div></div>';
     root.innerHTML = h;
     if (window.AqUpGlyphs) window.AqUpGlyphs();
   }
   function renderOne(root, it) {
-    document.title = it.title + ' | عقيق أسترو';
-    var oldHeading=document.querySelector('.nt-h1'); if(oldHeading) oldHeading.hidden=true;
-    var idx=ITEMS.indexOf(it), next=ITEMS.length>1 ? ITEMS[(idx+1)%ITEMS.length] : null;
+    var embedded = root.hasAttribute('data-sky-transits');
+    if (!embedded) {
+      document.title = it.title + ' | عقيق أسترو';
+      var oldHeading=document.querySelector('.nt-h1'); if(oldHeading) oldHeading.hidden=true;
+    }
+    var school = new URLSearchParams(location.search).get('school');
+    school = school === 'western' || school === 'vedic' ? school : '';
+    var filtered = school ? ITEMS.filter(function (item) { return item.school === (school === 'western' ? 'غربي' : 'فيدي'); }) : ITEMS;
+    var pool = filtered.indexOf(it) < 0 ? ITEMS : filtered;
+    var idx=pool.indexOf(it), next=pool.length>1 ? pool[(idx+1)%pool.length] : null;
+    var tag = embedded ? 'h3' : 'h1';
     root.innerHTML = '<div class="nt-bg" style="--bg:url(' + esc(it.bg) + ')"></div><div class="nt-sin">' +
-      '<div class="nt-backbar"><a class="nt-back" href="' + esc(pageURL()) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>كل العبورات</span></a></div>' +
+      '<div class="nt-backbar"><a class="nt-back" href="' + esc(pageURL(null,school)) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>كل العبورات</span></a></div>' +
       '<article class="nt-one">' +
       '<div class="nt-top"><div class="nt-big">' + visual(it) + '</div><span class="nt-tg">' + it.school + (it.kind === 'aspect' ? ' · زاوية' : it.kind === 'phase' ? ' · طور القمر' : it.kind === 'retro' ? ' · تراجع' : '') + '</span>' +
-      '<div class="nt-orn"><i></i><b>✦</b><i></i></div><h1>' + esc(it.title) + '</h1><p class="nt-ss">' + esc(it.sub) + '</p></div>' +
+      '<div class="nt-orn" aria-hidden="true"><i></i><i></i></div><' + tag + ' class="nt-reading-title" tabindex="-1">' + esc(it.title) + '</' + tag + '><p class="nt-ss">' + esc(it.sub) + '</p></div>' +
       '<div class="nt-mtr"></div><div class="nt-pan"><div class="nt-txt"><p class="nt-wait">جارٍ تحميل النص…</p></div></div>' +
-      '<div class="nt-foot"><a class="nt-b1" href="' + esc(pageURL()) + '">كل العبورات الآن</a>' + (next ? '<a class="nt-b2" href="' + esc(pageURL(next.id)) + '">التالي: ' + esc(next.title) + '<i>←</i></a>' : '') + '</div></article></div>';
+      '<div class="nt-foot"><a class="nt-b1" href="' + esc(pageURL(null,school)) + '">كل العبورات</a>' + (next ? '<a class="nt-b2" href="' + esc(pageURL(next.id,school)) + '">التالي: ' + esc(next.title) + '<i>←</i></a>' : '') + '</div></article></div>';
     if (window.AqUpGlyphs) window.AqUpGlyphs();
     var mb = root.querySelector('.nt-mtr');
     try { var L = meters(it); if (mb) { mb.innerHTML = L.map(meterHTML).join(''); if (!L.length) mb.remove(); } } catch (e) { if (mb) mb.remove(); }
+    var readingBody = root.querySelector('.nt-txt');
     ensure().then(function () {
-      var t = root.querySelector('.nt-txt'); if (!t) return;
+      if (!readingBody || !root.contains(readingBody)) return;
       var m = text(it), o = '';
       m.forEach(function (x, i) { o += x.charAt(0) === '#' ? '<h4>' + esc(x.slice(2)) + '</h4>' : '<p' + (i === 0 ? ' class="nt-lead"' : '') + '>' + esc(x) + '</p>'; });
-      t.innerHTML = o || '<p class="nt-empty">لا يوجد نص لهذا العبور.</p>';
+      readingBody.innerHTML = o || '<p class="nt-empty">لا يوجد نص لهذا العبور.</p>';
     });
   }
+  function parsedDate(query) {
+    var raw=query.get('at') || '', ms=/^-?\d{1,13}$/.test(raw) ? Number(raw) : NaN;
+    return ms>=Date.UTC(1900,0,1) && ms<Date.UTC(2101,0,1) ? ms : null;
+  }
+
+  function renderSkyTransit(root) {
+    var q = new URLSearchParams(location.search), want = q.get('t');
+    var stamp = parsedDate(q);
+    if (stamp == null) stamp = Date.now();
+    if (!ITEMS.length || pickedTransitMs !== stamp) {
+      pickedTransitMs = stamp;
+      ITEMS = build();
+    }
+    var it = want && ITEMS.find(function (item) { return item.id === want; });
+    if (it) renderOne(root,it);
+    else {
+      renderAll(root);
+      if (want) root.insertAdjacentHTML('afterbegin','<p class="nt-when" role="status">هذا العبور غير متاح في التاريخ المحدد. إليك العبورات المتاحة.</p>');
+    }
+  }
+
+  function mountSkyTransit() {
+    if (!/^\/live-sky(?:\/index\.html|\/)?$/.test(location.pathname) || !window.Astro || !T()) return false;
+    var tabs = document.querySelector('#swc .swt-bar'), prev = document.getElementById('swp-planets');
+    if (!tabs || !prev || !tabs.querySelector('#swt-planets')) return false;
+    var tab = document.createElement('button');
+    tab.id='swt-transits'; tab.type='button'; tab.className='swt-t'; tab.dataset.tab='transits';
+    tab.setAttribute('role','tab'); tab.setAttribute('aria-selected','false'); tab.setAttribute('aria-controls','swp-transits');
+    tab.innerHTML='<span class="swt-l">العبورات</span>';
+    tabs.querySelector('#swt-planets').after(tab);
+    var panel=document.createElement('div');
+    panel.id='swp-transits'; panel.className='swt-p'; panel.hidden=true;
+    panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby',tab.id);
+    panel.innerHTML='<h2>العبورات الفلكية العامة</h2><p class="nt-sky-intro">قراءات للسماء العامة، غربية وفيدية، من دون اختيار برجك.</p><div id="nowtr-standalone" data-sky-transits></div>';
+    prev.after(panel);
+    var root=panel.querySelector('#nowtr-standalone');
+    function draw(jump) {
+      try { renderSkyTransit(root); }
+      catch (_) { root.innerHTML='<p class="nt-empty" role="status">تعذّر تحميل العبورات الآن. حدّث الصفحة للمحاولة من جديد.</p>'; }
+      if (jump) requestAnimationFrame(function () {
+        if (panel.hidden) return;
+        panel.scrollIntoView({block:'start'});
+        var heading=root.querySelector('.nt-reading-title');
+        if (heading) heading.focus({preventScroll:true});
+      });
+    }
+    var jumpOnOpen=false;
+    tab.addEventListener('click',function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get('view') !== 'transits') {
+        try { history.replaceState(history.state,'',skyURL(q)); } catch (_) {}
+      }
+      draw(jumpOnOpen);
+    });
+    function route(jump) {
+      if (new URLSearchParams(location.search).get('view') !== 'transits' || location.hash !== '#sky') return;
+      if (panel.hidden) { jumpOnOpen=jump; tab.click(); jumpOnOpen=false; }
+      else draw(jump);
+    }
+    panel.addEventListener('click',function (event) {
+      var link=event.target.closest('a[href^="/live-sky/?"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      try { history.pushState(history.state,'',link.href); } catch (_) { return; }
+      event.preventDefault(); route(true);
+    });
+    window.addEventListener('popstate',function () {
+      if (new URLSearchParams(location.search).get('view') === 'transits') route(true);
+      else if (!panel.hidden) tabs.querySelector('#swt-planets').click();
+    });
+    if (location.hash === '#sky') route(true);
+    else window.addEventListener('hashchange',function startSkyTab() {
+      if (location.hash !== '#sky') return;
+      window.removeEventListener('hashchange',startSkyTab);
+      route(true);
+    });
+    return true;
+  }
+
   function standalone() {
     var root = document.getElementById('nowtr-standalone');
-    if (!root || !window.Astro) return false;
+    if (!root || root.hasAttribute('data-sky-transits') || !window.Astro) return false;
     if (!ITEMS.length) {
-      var raw=new URLSearchParams(location.search).get('at')||'', ms=/^-?\d{1,13}$/.test(raw)?Number(raw):NaN;
-      if(ms>=Date.UTC(1900,0,1) && ms<Date.UTC(2101,0,1)) pickedTransitMs = ms;
+      pickedTransitMs = parsedDate(new URLSearchParams(location.search));
       try { ITEMS = build(); } catch (e) { return false; }
     }
     var want = root.getAttribute('data-nowtr-item') || null; try { want = (new URLSearchParams(location.search)).get('t') || want; } catch (e) { }
     if (want) {
       var it = ITEMS.filter(function (x) { return x.id === want; })[0];
       if (!it) { var k = root.getAttribute('data-nowtr-kind'); if (k) it = ITEMS.filter(function (x) { return x.kind === k; })[0]; }
-      if (!it) { root.innerHTML = '<p class="nt-empty">هذا العبور لم يعد في السماء الآن. <a href="/transits/now/">كل العبورات الآن</a></p>'; return true; }
+      if (!it) { root.innerHTML = '<p class="nt-empty">هذا العبور لم يعد في السماء الآن. <a href="/live-sky/?view=transits#sky">كل العبورات الآن</a></p>'; return true; }
       renderOne(root, it); return true;
     }
     renderAll(root); return true;
@@ -4211,7 +4307,7 @@ go()})();
   }
   function startHomeTransitProbe() {
     var tries = 0, iv = setInterval(function () {
-      if (standalone() || mount() || ++tries > 80) clearInterval(iv);
+      if (mountSkyTransit() || standalone() || mount() || ++tries > 80) clearInterval(iv);
     }, 400);
   }
   if (chartBeforeHome()) {
