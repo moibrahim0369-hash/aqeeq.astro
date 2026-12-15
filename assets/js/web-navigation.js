@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 /* مسارات التوقعات: نفصل الأبراج الغربية العامة عن قراءة القمر الفيدية.
-   الهوم يحتفظ ببرج الشخص المختار، والزر العام يفتح دليل الأبراج الاثني عشر. */
+   الهوم يحتفظ ببرج الشخص المختار، والزر العام يفتح صفحة التوقعات الأصلية. */
 (function () {
   'use strict';
   function settleForecastRoutes() {
@@ -291,8 +291,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (current && !section.querySelector('.aq-signs-directory-link')) {
       var link = document.createElement('a');
       link.className = 'aq-signs-directory-link';
-      link.href = '/signs/';
-      link.innerHTML = '<span>شاهد توقعات كل الأبراج</span><b aria-hidden="true">←</b>';
+      link.href = '/#signs';
+      link.innerHTML = '<span>افتح توقعات الأبراج</span><b aria-hidden="true">←</b>';
       current.insertAdjacentElement('afterend', link);
     }
     if (!document.getElementById('aq-signs-stability')) {
