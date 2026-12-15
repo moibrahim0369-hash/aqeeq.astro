@@ -13895,7 +13895,8 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
   var root = document.documentElement, sheet = null, curK = null, curSign = null;
   function $(s, r) { return (r || document).querySelector(s); }
   function nd(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
-  function dayIdx() { return Math.floor((Date.now() + 2 * 36e5) / 864e5); }
+  function cairoDayKey() { try { var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()), v = {}; p.forEach(function (x) { if (x.type !== 'literal') v[x.type] = x.value; }); return v.year + '-' + v.month + '-' + v.day; } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function dayIdx() { var k = cairoDayKey().split('-'); return Math.floor(Date.UTC(+k[0], +k[1] - 1, +k[2]) / 864e5); }
   function dayTxt() { try { return new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; } }
   function ensure() {
     if (sheet) return sheet;
