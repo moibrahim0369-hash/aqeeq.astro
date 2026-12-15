@@ -360,3 +360,105 @@
   document.addEventListener('DOMContentLoaded', install);
   setTimeout(install, 1200);
 })();
+
+/* مؤشرات خريطتك الآن: طبقة عرض فوق الحساب الموجود، لا تغيّر درجة أو قاعدة. */
+(() => {
+  const esc = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const context = () => {
+    const p = location.pathname;
+    if (/d9|navamsa/.test(p)) return 'relationship';
+    if (/d10|dashamsha/.test(p)) return 'career';
+    if (/d12|dvadashamsha/.test(p)) return 'family';
+    if (/d60|shashtiamsha/.test(p)) return 'deep';
+    if (/sade-sati/.test(p)) return 'sade';
+    if (/dasha|pratyantar/.test(p)) return 'timing';
+    return 'birth';
+  };
+  const icon = { red:'!', gold:'◐', green:'✦', neutral:'i' };
+  function css() {
+    if (document.getElementById('aq-indicators-css')) return;
+    const s = document.createElement('style'); s.id = 'aq-indicators-css'; s.textContent = `
+      .aq-indicators{margin:18px 0;padding:18px;border:1px solid #e6d9c2;border-radius:20px;background:#fffdf8;box-shadow:0 10px 24px rgba(57,25,36,.06)}
+      .aq-indicators h4{margin:0;color:#5a1828;font-size:1.15rem}.aq-indicators>p{margin:5px 0 14px;color:#625b56;font-size:.9rem}
+      .aq-indicator{border:1px solid #e6dccb;border-radius:15px;margin:9px 0;overflow:hidden;background:#fff}.aq-indicator summary{display:flex;align-items:center;gap:9px;padding:12px;cursor:pointer;list-style:none}.aq-indicator summary::-webkit-details-marker{display:none}
+      .aq-indicator .aqi-icon{inline-size:25px;block-size:25px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none}.aq-indicator b{color:#2d2630}.aq-indicator small{display:block;color:#716862;margin-top:2px}.aq-indicator .aqi-body{padding:0 13px 13px;color:#4e4541;font-size:.91rem;line-height:1.75}.aq-indicator .aqi-help{margin-top:7px;padding:8px 10px;border-radius:9px;background:#eef5ed;color:#285d46}
+      .aq-indicator.red{border-color:#9c4a59;background:#fffafb}.aq-indicator.red .aqi-icon{background:#74283b;color:#fff4e8}.aq-indicator.gold{border-color:#d8b86d;background:#fffdf7}.aq-indicator.gold .aqi-icon{background:#e8d39b;color:#553c15}.aq-indicator.green{border-color:#a9c5ad;background:#fbfffb}.aq-indicator.green .aqi-icon{background:#347154;color:white}.aq-indicator.neutral{background:#fbfaf7}.aq-indicator.neutral .aqi-icon{background:#e9e4dc;color:#25354b}.aq-indicator-more{margin-top:10px}.aq-indicator-more>summary{color:#5a1828;cursor:pointer;font-weight:700}
+    `; document.head.appendChild(s);
+  }
+  function card(level, title, reason, brief, relief) {
+    return { level, title, reason, brief, relief };
+  }
+  function relevant(key, ctx) {
+    if (ctx === 'relationship') return ['manglik','grahan','shrapit','kaalsarp'].includes(key);
+    if (ctx === 'family') return key === 'pitru';
+    if (ctx === 'career') return false;
+    if (ctx === 'deep') return ['pitru','kaalsarp','grahan','shrapit','kemadruma'].includes(key);
+    return true;
+  }
+  function build(res, ctx) {
+    const cards = [], d = res.doshas || {};
+    Object.keys(d).forEach(key => {
+      const x = d[key]; if (!x || !x.present || !relevant(key, ctx)) return;
+      const label = key === 'pitru' ? 'مؤشر بيتري محتمل' : ({manglik:'مانجليك دوشا',kaalsarp:'كال سارب',grahan:'غراهان',shrapit:'شرابيت',guruchandal:'غورو تشاندال',kemadruma:'كيمادروما'}[key] || key);
+      const severe = x.present === true && ['kaalsarp','grahan','shrapit'].includes(key);
+      const level = key === 'pitru' || x.present === 'partial' ? 'gold' : (severe ? 'red' : 'gold');
+      const brief = key === 'pitru' ? 'شرط من D1 ظهر في الحساب؛ لا يثبت الحكم وحده ويُقرأ مع الشمس وD12 والنظرات.' : 'هذه قراءة للشرط الفلكي المتحقق، وليست حكمًا قطعيًا على حياتك.';
+      cards.push(card(level, label, (x.lines || []).join(' '), brief, (x.cancel || []).join(' ')));
+    });
+    /* لا يتحول مؤشر ارتباط واحد إلى «تأخر زواج». لا نعرض هذا التنبيه إلا عند
+       اجتماع شرطين معتبرين أو أكثر، وفقط في صفحة نافامشا. */
+    if (ctx === 'relationship') {
+      const joint = ['manglik','shrapit','grahan','kaalsarp','kemadruma'].filter(key => d[key]?.present);
+      if (joint.length >= 2) cards.push(card('gold','مؤشرات نضج وتأخير محتمل في الارتباط',joint.map(key => ({manglik:'مانجليك',shrapit:'شرابيت',grahan:'غراهان',kaalsarp:'كال سارب',kemadruma:'كيمادروما'}[key])).join(' + '),'اجتماع أكثر من مؤشر يستحق قراءة هادئة للالتزام والتوقيت؛ لا يثبت تأخرًا ولا يحدد موعد زواج.','تُقرأ نافامشا مع D1 وحاكم السابع والداشا قبل أي خلاصة.'));
+      const navamsa = window.AqVedicChart?.build?.(window.AqVedic?.last?.ch, 9);
+      const venus = navamsa?.items?.find(x => x.key === 'venus');
+      if (venus && [1,6,11].includes(venus.sign)) cards.push(card('green','عامل دعم للارتباط في D9','الزهرة في '+(['الثور','الميزان','الحوت'][[1,6,11].indexOf(venus.sign)])+' في النافامشا.','إشارة قوة تقليدية في خريطة الارتباط؛ تُستثمر بالاختيار والوضوح ولا تضمن نتيجة بعينها.',''));
+    }
+    if (ctx === 'career') {
+      const dasamsa = window.AqVedicChart?.build?.(window.AqVedic?.last?.ch, 10);
+      const saturn = dasamsa?.items?.find(x => x.key === 'saturn');
+      if (saturn && [6,9,10].includes(saturn.sign)) cards.push(card('green','عامل مهني داعم في D10','زحل في '+(['الميزان','الجدي','الدلو'][[6,9,10].indexOf(saturn.sign)])+' في الداشامشا.','إشارة تقليدية للانضباط والبناء على المدى البعيد؛ لا تضمن منصبًا أو عائدًا.',''));
+      (res.yogas || []).filter(y => /raja|dhana|viparita|gajakesari|budhaaditya|saraswati|ruchaka|bhadra|hamsa|malavya|shasha/.test(y.id)).forEach(y => cards.push(card('green','نقطة قوة',y.line,'تشكيل داعم في D1؛ يستحق أن يُقرأ مع D10 ولا يضمن منصبًا أو مكسبًا.','')));
+    }
+    else (res.yogas || []).slice(0,4).forEach(y => cards.push(card('green','نقطة قوة',y.line,'تشكيل داعم في الخريطة؛ يصف قابلية يمكن استثمارها، لا نتيجة مضمونة.','')));
+    return cards;
+  }
+  function dashaCard() {
+    const api = window.AqVedic, last = api?.last, moon = last?.ch?.bodies?.find(x => String(x.key).toLowerCase() === 'moon');
+    if (!api?.dashas || !moon?.lon || !last?.natal?.utcMs) return null;
+    const list = api.dashas(moon.lon, last.natal.utcMs), now = Date.now();
+    const current = list?.find(x => now >= x.s && now < x.e);
+    if (!current) return null;
+    const name = api.T?.LORDS?.[current.lord] || 'الكوكب الحاكم';
+    return card('neutral','الفترة الكوكبية الحالية',name+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date(current.s))+' – '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date(current.e)),'معلومة توقيتية من الداشا الحالية؛ المعنى التفصيلي يُقرأ مع الخريطة لا كحكم منفرد.','التوقيت المعروض بحسب Africa/Cairo.');
+  }
+  function sadeCard(root) {
+    const text = root.querySelector('.vh-sade-now')?.textContent || '';
+    if (!text) return null;
+    if (/داخل ساتي ساتي/.test(text)) {
+      const peak = /المرحلة الثانية/.test(text);
+      return card(peak ? 'red' : 'gold',peak ? 'ساتي ساتي: الذروة الحالية' : 'ساتي ساتي: مرحلة نشطة',text,'التاريخ والمرحلة محسوبان من القمر وزحل الحالي؛ اللون يصف شدة المرحلة لا حكمًا على مصيرك.','');
+    }
+    return card('neutral','لا توجد دورة زحل نشطة',text,'معلومة توقيتية محايدة؛ لا تظهر كتحذير.','');
+  }
+  function render() {
+    const root = document.querySelector('#eam-result');
+    const core = window.AqDoshaCore, last = window.AqVedic?.last;
+    if (!root || root.querySelector('.aq-indicators') || !core || !last?.ch) return false;
+    const ctx = context(), cards = build(core.compute(last.ch) || {}, ctx);
+    const sade = ctx === 'sade' ? sadeCard(root) : null; if (sade) cards.unshift(sade);
+    const dasha = ctx === 'timing' ? dashaCard() : null; if (dasha) cards.unshift(dasha);
+    if (!cards.length) return false;
+    /* الواجهة القديمة كانت تعرض كل الفحوصات حتى غير المتحققة؛ يبقى دليل الخرائط
+       متاحًا، لكن يستبدل قسم الدوشات بالمؤشرات الانتقائية الجديدة. */
+    root.querySelectorAll('.dq-wrap > .dq').forEach(section => { section.hidden = true; });
+    css();
+    const visible = cards.slice(0,3), rest = cards.slice(3);
+    const view = x => '<details class="aq-indicator '+x.level+'" open><summary><i class="aqi-icon" aria-hidden="true">'+icon[x.level]+'</i><span><b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small></span></summary><div class="aqi-body">'+esc(x.brief)+(x.relief?'<div class="aqi-help"><b>عامل تخفيف</b><br>'+esc(x.relief)+'</div>':'')+'</div></details>';
+    const box=document.createElement('section'); box.className='aq-indicators'; box.innerHTML='<h4>مؤشرات خريطتك الآن</h4><p>تظهر الشروط المتحققة فقط، مع سببها وما يخففها عند وجوده.</p>'+visible.map(view).join('')+(rest.length?'<details class="aq-indicator-more"><summary>تفاصيل أعمق ('+rest.length+')</summary>'+rest.map(view).join('')+'</details>':'');
+    const first=root.querySelector('.eam-result-head,.vx-top,.vh-tabs'); (first?.parentNode || root).insertBefore(box, first?.nextSibling || root.firstChild);
+    return true;
+  }
+  let tries=0; const retry=()=>{ if(!render() && tries++<80) setTimeout(retry,250); };
+  document.addEventListener('aqeeq:natal-ready',()=>{tries=0;setTimeout(retry,30)}); document.addEventListener('DOMContentLoaded',retry); retry();
+})();
