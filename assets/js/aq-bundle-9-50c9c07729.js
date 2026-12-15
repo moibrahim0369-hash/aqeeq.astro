@@ -3840,15 +3840,21 @@ go()})();
       items.push({ id: 'v-' + p, kind: 'vedic', school: 'فيدي', p: p, s: s, retro: !!o.retro, e: p === 'moon' ? e : null, title: PN[p] + ' في ' + SG[s], sub: 'الحساب النجمي · غربيًا في ' + SG[sgn(o.lon)], line: w ? ('يغادر البرج النجمي تقريبًا ' + fdate(w[1] + 36e5)) : '', bg: IMG + 'tr-spare-' + VBG[p] + '.jpg', vedic: true, ay: ay });
     });
     ORDER.slice(1).forEach(function (p) { if (b[p] && b[p].retro && p !== 'sun') items.push({ id: 'r-' + p, kind: 'retro', school: 'غربي', p: p, s: sgn(b[p].lon), retro: true, title: PN[p] + ' متراجع', sub: 'في ' + SG[sgn(b[p].lon)], line: 'تراجع ظاهري', bg: IMG + BG[p] + '.jpg' }); });
-    var ps = ORDER.slice(1), seen = 0;
+    var ps = ORDER.slice(1), before = bodies(ms - 300000), after = bodies(ms + 300000);
+    function distance(snapshot,p,q) {
+      var delta = wrap(snapshot[p].lon - snapshot[q].lon);
+      return Math.min(delta,360-delta);
+    }
     for (i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) {
       var A = b[ps[i]], B = b[ps[j]]; if (!A || !B) continue;
       var d = Math.abs(wrap(A.lon - B.lon)); if (d > 180) d = 360 - d;
       for (var k in ASPA) {
         var orbv = Math.abs(d - ASPA[k]);
         if (orbv <= 5) {
-          var b2 = bodies(ms + 864e5), d2 = Math.abs(wrap(b2[ps[i]].lon - b2[ps[j]].lon)); if (d2 > 180) d2 = 360 - d2;
-          var app = Math.abs(d2 - ASPA[k]) < orbv;
+          // Read the direction around the selected moment, not the remaining orb tomorrow.
+          var startOrb = Math.abs(distance(before,ps[i],ps[j]) - ASPA[k]);
+          var endOrb = Math.abs(distance(after,ps[i],ps[j]) - ASPA[k]);
+          var app = endOrb < startOrb;
           items.push({ id: 'a-' + ps[i] + '-' + ps[j] + '-' + k, kind: 'aspect', school: 'غربي', p: ps[i], q: ps[j], sA: sgn(A.lon), sB: sgn(B.lon), asp: k, orb: orbv, app: app, title: PN[ps[i]] + ' ' + ASPN[k] + ' ' + PN[ps[j]], sub: orbv.toFixed(1) + ' درجة عن الدقة، ' + (app ? 'يقترب منها' : 'يبتعد عنها'), line: 'زاوية ' + ASPN[k], bg: IMG + 'tr-spare-' + ABG[k] + '.jpg' });
         }
       }
@@ -3934,12 +3940,16 @@ go()})();
     if(school) q.set('school',school);
     return skyURL(q);
   }
+  var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
   function card(it) {
-    var open = '<a class="nt-card" href="' + esc(pageURL(it.id)) + '" data-id="' + esc(it.id) + '"';
+    var open = '<a class="nt-card" href="' + esc(pageURL(it.id)) + '" data-id="' + esc(it.id) + '" data-kind="' + esc(it.kind) + '"';
+    var status = it.kind === 'aspect' ? ASPN[it.asp] : it.kind === 'phase' ? 'طور القمر' : it.kind === 'retro' ? 'تراجع جارٍ' : 'الآن';
+    var sub = it.kind !== 'aspect' ? it.sub : (it.orb < .01 ? 'أقل من ٠٫٠١°' : orbitNumber.format(it.orb) + '°') + ' عن الدقة · ' + (it.app ? 'تقترب' : 'تبتعد');
+    var line = it.kind === 'aspect' ? 'الزاوية الدقيقة: ' + orbitNumber.format(ASPA[it.asp]) + '°' : it.kind === 'retro' ? 'الحركة الظاهرية إلى الخلف' : it.line;
     var shut = '</a>';
     return open + ' style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
-      '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
-      '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
+      '<span class="nt-tx"><span class="nt-tags"><b>' + esc(status) + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
+      '<strong>' + esc(it.title) + '</strong><em>' + esc(sub) + '</em>' + (line ? '<small>' + esc(line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
   var PILL = '<div class="nt-head"><a class="nt-pill" href="/live-sky/?view=transits#sky" aria-label="عرض العبورات الفلكية في صفحة السماء الآن"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> <span class="nt-period">الآن</span></h2><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
@@ -3963,8 +3973,18 @@ go()})();
       (cal ? '<button type="button" class="nt-calbtn" aria-label="فتح تقويم الشهر">' + CAL_ICO + '<small class="nt-mon">' + MONTHS[new Date(selectedMs()).getMonth()] + '</small></button>' : '') +
       '</div>';
   }
+  function currentHomeItems(items) {
+    // These categories describe what is active at the selected moment. The phase
+    // forecasts (including the next new/full moons) remain in the Sky archive.
+    var groups = [['w-moon'],['aspect'],['retro'],['now','slow'],['vedic']];
+    return groups.flatMap(function (g,i) {
+      return items.filter(function (it) {
+        return i === 0 ? g.includes(it.id) : it.id !== 'w-moon' && g.includes(it.kind);
+      });
+    });
+  }
   function renderHome() {
-    var main = ITEMS.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
+    var main = currentHomeItems(ITEMS);
     HOME.innerHTML = PILL + daysBar() + '<div class="nt-track" tabindex="0">' + main.map(card).join('') + '</div>';
     if (pickedTransitMs != null) {
       var d = new Date(pickedTransitMs);
