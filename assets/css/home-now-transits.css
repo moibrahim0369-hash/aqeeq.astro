@@ -160,3 +160,46 @@ html body #nowtr .nt-pc{width:auto;height:34px;padding-inline:10px;gap:4px;borde
 html body #nowtr .nt-pc>span{display:inline;font-size:.76rem}
 html body #nowtr .nt-pc svg{width:15px;height:15px;stroke-width:2}
 @media(max-width:360px){html body #nowtr .nt-pill{grid-template-columns:38px minmax(0,1fr) 30px;padding-inline:8px;gap:7px}html body #nowtr .nt-pi{width:36px;height:36px}html body #nowtr .nt-head .nt-pt h2{font-size:1.02rem!important}html body #nowtr .nt-pc{width:30px;padding:0;justify-content:center}html body #nowtr .nt-pc>span{display:none}}
+
+/* The same general-transit reader, scoped to its tab in the live Sky page. */
+#swc #swp-transits {
+  scroll-margin-top:calc(var(--aqh-clearance, 126px) + 14px);
+  padding:clamp(12px,3vw,22px) 0 8px;
+}
+#swc #swp-transits[hidden]{display:none!important}
+#swc #swp-transits > h2,#swc #swp-transits > .nt-sky-intro {
+  text-align:center;margin:0 auto 10px;padding-inline:12px;
+}
+#swc #swp-transits > h2{font:850 clamp(1.15rem,4.8vw,1.6rem)/1.5 Cairo,sans-serif;color:#632539}
+#swc #swp-transits > .nt-sky-intro,#swc .nt-when{font:650 .89rem/1.7 Cairo,sans-serif;color:#594138}
+#swc #nowtr-standalone[data-sky-transits]{position:relative;isolation:isolate;overflow:hidden;border-radius:22px}
+#swc #nowtr-standalone[data-sky-transits] .nt-body{overflow:visible;padding:0 clamp(8px,2.7vw,16px) 22px}
+#swc #nowtr-standalone[data-sky-transits] .nt-pg{height:auto}
+#swc #nowtr-standalone[data-sky-transits] .nt-chips{justify-content:center;flex-wrap:wrap;padding-inline:8px}
+#swc #nowtr-standalone[data-sky-transits] .nt-chips a{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+#swc .nt-when{margin:6px 0 12px;text-align:center}
+#swc .nt-when a{color:#702b40;font-weight:800}
+#swc #nowtr-standalone[data-sky-transits] .nt-bg {inset:0;transform:none;filter:none}
+#swc #nowtr-standalone[data-sky-transits] .nt-bg::after{background:linear-gradient(160deg,#25151ee6,#20131bd8)}
+#swc #nowtr-standalone[data-sky-transits] .nt-sin{position:relative;inset:auto;z-index:1;padding:clamp(10px,3vw,20px);overflow:visible}
+#swc #nowtr-standalone[data-sky-transits] .nt-backbar{padding:3px 0}
+#swc #nowtr-standalone[data-sky-transits] .nt-reading-title{font:800 clamp(1.2rem,5.7vw,2.1rem)/1.4 Cairo,sans-serif;color:#fff1d3;margin:8px 0;overflow-wrap:anywhere}
+#swc #nowtr-standalone[data-sky-transits] .nt-pan{background:#fffaf0;padding:clamp(14px,4.2vw,24px);backdrop-filter:none;-webkit-backdrop-filter:none}
+#swc #nowtr-standalone[data-sky-transits] .nt-txt p{font:650 clamp(.98rem,4.4vw,1.24rem)/1.9 Cairo,sans-serif;color:#382629}
+#swc #nowtr-standalone[data-sky-transits] .nt-foot{flex-wrap:wrap}
+#swc #nowtr-standalone[data-sky-transits] :is(.nt-back,.nt-foot a) {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;
+  border:1px solid #d1b989;border-radius:14px;padding:5px 12px;
+  background:linear-gradient(155deg,#fffdf8,#f1e6ce);color:#632539;
+  font:800 .85rem/1.5 Cairo,sans-serif;text-decoration:none;white-space:normal;
+}
+#swc #nowtr-standalone[data-sky-transits] .nt-card {
+  background-color:#291c27;outline-offset:3px;
+  min-height:150px;height:auto;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(70px,30%);align-items:center;
+}
+#swc #nowtr-standalone[data-sky-transits] .nt-card :is(.nt-tx,.nt-vis) {
+  position:relative;inset:auto;width:auto;min-width:0;transform:none;
+}
+#swc #nowtr-standalone[data-sky-transits] .nt-card .nt-vis{justify-content:center;overflow:hidden}
+#swc #nowtr-standalone[data-sky-transits] .nt-card .nt-vis svg{max-width:100%}
