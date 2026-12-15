@@ -21,7 +21,13 @@
     dayPanel.setAttribute('role', 'tabpanel');
     dayPanel.setAttribute('aria-labelledby', 'sgf-day-tab');
   }
+  const fullPanel = hasDay ? document.createElement('section') : null;
+  if (fullPanel) {
+    fullPanel.id = 'sgday-full';
+    fullPanel.setAttribute('aria-labelledby','sgday-full-title');
+  }
   let dayKey = '', dayRequest = 0;
+  let eventsKey, eventsCache = [];
   const periods = { today:'اليوم', week:'الأسبوع', month:'الشهر', year:'السنة' };
   const signs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
   const names = ['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
@@ -94,6 +100,12 @@
     pane.classList.toggle('sgday-open',dayOpen);
     base.hidden = !open;
     if (dayPanel) dayPanel.hidden = !dayOpen;
+    if (fullPanel) {
+      const showFull = !open && !dayOpen && onPage && nativeSelection === 'transits';
+      const transits = pane.querySelector('.sg-trbox');
+      if (showFull && transits && fullPanel.parentElement !== pane) transits.after(fullPanel);
+      if ((!showFull || !transits) && fullPanel.parentElement === pane) fullPanel.remove();
+    }
     return row;
   }
 
@@ -213,6 +225,131 @@
     }
     return body.outerHTML;
   }
+  // Bound the scan to the selected civil day. Use the same apparent tropical
+  // longitudes/time conversion as the native pulse, not a list of canned dates.
+  const movingBodies = ['moon','sun','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
+  const bodyNames = ['القمر','الشمس','عطارد','الزهرة','المريخ','المشتري','زحل','أورانوس','نبتون','بلوتو'];
+  const rulerIndex = [4,3,2,0,1,2,3,9,5,6,7,8];
+  const houses = [
+    'الهوية وطريقة حضورك','المال وما تعطيه قيمة','التواصل والتنقل','البيت والعائلة',
+    'الإبداع والمتعة','الروتين والعمل اليومي','العلاقات والشراكات','الموارد المشتركة',
+    'التعلم والسفر','المهنة والمسؤوليات','الأصدقاء والمشروعات الجماعية','الراحة وما تفضّل أن تتركه بعيدًا عن الضوضاء'
+  ];
+  const angles = new Map([[0,'اقتران'],[60,'تسديس'],[90,'تربيع'],[120,'تثليث'],[180,'مقابلة'],
+    [240,'تثليث'],[270,'تربيع'],[300,'تسديس']]);
+  function dayEvents(ms,index) {
+    const day = new Date(ms);
+    const start = new Date(day.getFullYear(),day.getMonth(),day.getDate()).getTime();
+    const end = new Date(day.getFullYear(),day.getMonth(),day.getDate()+1).getTime();
+    if (eventsKey !== start) {
+      const astro = window.Astro;
+      const norm = deg => ((deg % 360) + 360) % 360;
+      const signed = deg => norm(deg + 180) - 180;
+      const hour = 3600000;
+      const memo = new Map();
+      const lon = (i,t) => {
+        let point = memo.get(t);
+        if (!point) {
+          const jd = astro.jdFromMs(t);
+          point = { jd:jd + astro.deltaT(astro.yearOf(jd)) / 86400, lon:[] };
+          memo.set(t,point);
+        }
+        return point.lon[i] ??= norm(astro.lonOf(movingBodies[i],point.jd));
+      };
+      const signAt = (i,t) => Math.floor(lon(i,t) / 30);
+      const motion = (i,t) => signed(lon(i,t+hour) - lon(i,t-hour));
+      const root = (a,b,state) => {
+        const first = state(a);
+        for (let n=0;n<16;n++) {
+          const m = (a+b)/2;
+          if (state(m) === first) a=m; else b=m;
+        }
+        return b;
+      };
+      const hits = [];
+      const add = e => { if (e.at >= start && e.at < end) hits.push(e); };
+      for (let a=start;a<end;) {
+        const b = Math.min(a+3*hour,end);
+        for (let i=0;i<movingBodies.length;i++) {
+          const from = signAt(i,a), to = signAt(i,b);
+          if (from !== to) add({kind:'ingress',i,from,to,at:root(a,b,t=>signAt(i,t)===from)});
+          if (i >= 2) {
+            const va = motion(i,a), vb = motion(i,b);
+            if ((va < 0) !== (vb < 0)) {
+              const at = root(a,b,t=>motion(i,t)<0);
+              add({kind:'station',i,to:signAt(i,at),direct:vb>=0,at});
+            }
+          }
+          for (let j=i+1;j<movingBodies.length;j++) {
+            const rel = t => norm(lon(i,t)-lon(j,t));
+            const qa = rel(a), qb = rel(b);
+            for (const [degree,name] of angles) {
+              const da = signed(qa-degree), db = signed(qb-degree);
+              if ((da < 0) === (db < 0) || Math.abs(da-db) >= 180) continue;
+              const at = root(a,b,t=>signed(rel(t)-degree)<0);
+              add({kind:'aspect',i,j,to:signAt(i,at),other:signAt(j,at),degree,name,at});
+            }
+          }
+        }
+        a=b;
+      }
+      eventsCache = hits;
+      eventsKey = start;
+    }
+    const rank = e => (e.kind === 'station' ? 60 : e.kind === 'ingress' ? 48 :
+      e.i === 0 && e.j === 1 && (e.degree === 0 || e.degree === 180) ? 58 :
+      e.degree === 0 || e.degree === 90 || e.degree === 180 || e.degree === 270 ? 34 : 23)
+      + (e.i === rulerIndex[index] || e.j === rulerIndex[index] ? 12 : 0)
+      + (e.to === index || e.other === index ? 9 : 0) + (e.i === 0 ? 5 : 0);
+    return [...eventsCache].sort((a,b) => rank(b)-rank(a) || a.at-b.at);
+  }
+  function eventCard(e,index,sequence) {
+    const stamp = new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit'}).format(e.at);
+    const date = new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(e.at);
+    const house = (e.to-index+12)%12, body = bodyNames[e.i];
+    const topic = houses[house];
+    let title, label, bodyText, preview;
+    if (e.kind === 'ingress') {
+      title = 'انتقال ' + body + ' إلى برج ' + names[e.to];
+      label = e.i === 0 ? 'انتقال القمر' : 'دخول برج';
+      preview = 'في قراءة برج ' + names[index] + '، ينتقل التركيز إلى ' + topic + '.';
+      bodyText = 'الانتقال من برج ' + names[e.from] + ' إلى برج ' + names[e.to] +
+        '. لحظة الانتقال تقع في هذا اليوم، لكن القراءة المرتبطة بالموضع تمتد إلى ما بعده.';
+    } else if (e.kind === 'station') {
+      title = (e.direct ? 'عودة الحركة المباشرة لـ' : 'بداية تراجع ') + body;
+      label = 'تغيّر اتجاه الحركة الظاهرية';
+      preview = 'يحدث التحوّل في برج ' + names[e.to] + '، ويرتبط في قراءة برجك بـ' + topic + '.';
+      bodyText = 'تتبدّل جهة حركة ' + body + ' الظاهرية كما تُرى من الأرض. الموعد يحدد بداية التحوّل، لا مدة أثره.';
+    } else {
+      const other = (e.other-index+12)%12;
+      title = e.name + ' ' + body + ' مع ' + bodyNames[e.j];
+      label = 'ذروة الزاوية';
+      preview = other===house ? 'في قراءة برجك، تبرز الزاوية موضوع ' + topic + '.' : 'في قراءة برجك، تربط الزاوية بين ' + topic + ' و' + houses[other] + '.';
+      bodyText = 'تصل المسافة الزاويّة بين ' + body + ' و' + bodyNames[e.j] + ' إلى ' +
+        Math.min(e.degree,360-e.degree) + '°. هذا موعد اكتمال الزاوية، وليس بالضرورة بداية تأثيرها أو نهايته.';
+    }
+    const a = make('button','','sgday-card');
+    a.type = 'button';
+    a.dataset.kind = 'today-event';
+    a.dataset.eventType = e.kind;
+    a.setAttribute('aria-haspopup','dialog');
+    const symbol = make('span',zodiacGlyphs[index]+'\uFE0E','sgday-symbol');
+    const arrow = make('span','←','sgday-arrow');
+    symbol.setAttribute('aria-hidden','true');
+    arrow.setAttribute('aria-hidden','true');
+    const copy = make('span','','sgday-copy');
+    copy.append(make('span',label+' · '+stamp,'sgday-meta'),make('strong',title,'sgday-title'),make('span',preview,'sgday-preview'));
+    a.append(symbol,copy,arrow);
+    const fold = make('div','','swp-fold');
+    fold.setAttribute('data-aqrich','');
+    fold.append(make('h4','ما الذي يحدث؟','sgday-section'),make('p',bodyText,'swp-read'),
+      make('h4','كيف تقرؤه على برجك؟','sgday-section'),make('p',preview,'swp-read'));
+    const pos = sequence.length;
+    sequence.push({t:title,title,sub:'برج '+names[index]+' · '+topic,span:date+' · '+stamp+' بتوقيت جهازك',html:fold.outerHTML});
+    a.addEventListener('click',() => window.AqSignDetails?.show(sequence,pos,a));
+    return a;
+  }
+
   function paintDay(index) {
     const slot = Math.floor((window.AqDay?.get() ?? Date.now()) / 300000);
     const current = index + ':' + slot;
@@ -223,7 +360,7 @@
     dayPanel.replaceChildren(make('p','جارٍ تجهيز توقعات يومك…','sgday-status'));
     requestAnimationFrame(() => setTimeout(() => {
       if (ticket !== dayRequest) return;
-      if (!dayActive || dayPanel.hidden || location.hash !== '#signs') {
+      if ((dayPanel.hidden && fullPanel.parentElement !== pane) || location.hash !== '#signs') {
         dayKey = '';
         dayPanel.removeAttribute('aria-busy');
         return;
@@ -234,7 +371,8 @@
         const template = make('template');
         template.innerHTML = shared.markup;
         const list = make('div','','sgday-stack');
-        const readings = [];
+        const details = make('div','','sgday-stack');
+        const readings = [], allReadings = [];
         for (const card of template.content.querySelectorAll('.dfx-card')) {
           const kind = card.hasAttribute('data-daily') ? 'daily' : card.dataset.asp ? 'angle' : 'planet';
           const event = card.dataset.asp || card.dataset.pl;
@@ -253,36 +391,62 @@
           const badge = card.querySelector('.dfx-top b')?.textContent.trim();
           const subtitle = card.querySelector('.dfx-mid small')?.textContent.trim();
           const preview = card.querySelector('.dfx-mid em')?.textContent.trim();
-          const label = kind === 'daily' ? badge : ['برج ' + names[index], subtitle, badge]
+          const label = kind === 'daily' ? badge : ['برج ' + names[index], subtitle, kind === 'angle' ? badge?.replace(/^اليوم · /,'') : badge]
             .filter(Boolean).filter((value,pos,all) => all.indexOf(value) === pos).join(' · ');
           if (label) copy.append(make('span',label,'sgday-meta'));
           copy.append(make('strong',heading,'sgday-title'));
           if (preview) copy.append(make('span',preview,'sgday-preview'));
           a.append(symbol,copy,arrow);
-          const pos = readings.length;
+          const sequence = kind === 'daily' ? readings : allReadings;
+          const pos = sequence.length;
           let reading, rendered;
           const read = () => reading ??= shared.read(kind,event);
           const planet = () => kind === 'planet' ? window.AqSignDetails?.planet(event,index) : null;
           reading = null;
-          readings.push({
+          sequence.push({
             t: heading,
             get title() { return planet()?.t || read()?.title || heading; },
             get sub() { return planet()?.sub || read()?.subtitle || subtitle || ''; },
             get span() { return planet()?.span || read()?.time || ''; },
-            get nxt() { return planet()?.nxt || (kind === 'angle' ? badge : '') || ''; },
+            get nxt() { return planet()?.nxt || (kind === 'angle' ? badge?.replace(/^اليوم · /,'') : '') || ''; },
             get html() { return rendered ??= read() ? nativeDayHtml(read()) : '<div data-aqrich><p>تعذّر تحميل القراءة الآن.</p></div>'; }
           });
-          a.addEventListener('click',() => window.AqSignDetails?.show(readings,pos,a));
-          list.append(a);
+          a.addEventListener('click',() => window.AqSignDetails?.show(sequence,pos,a));
+          (kind === 'daily' ? list : details).append(a);
         }
         if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');
+        let events = [];
+        try { events = dayEvents(window.AqDay?.get() ?? Date.now(),index); } catch (_) {}
+        const highlight = make('div','','sgday-stack sgday-events');
+        const remaining = make('div','','sgday-stack');
+        const overflow = [];
+        for (const [i,event] of events.entries()) {
+          const top = i < 2;
+          (top ? highlight : remaining).append(eventCard(event,index,top ? readings : overflow));
+        }
         dayPanel.replaceChildren(list);
+        if (events.length) dayPanel.append(make('h3','أهم تأثيرات اليوم','sgday-group-title'),highlight);
+        const seeMore = make('button','عرض كل العبورات والزوايا ←','sgday-retry');
+        seeMore.type = 'button';
+        seeMore.addEventListener('click',() => {
+          pane.querySelector('[data-sgsub="transits"]')?.click();
+          pane.querySelector('[data-sgsub="transits"]')?.focus({preventScroll:true});
+        });
+        dayPanel.append(seeMore);
+        const h = make('h3','قراءات العبورات والزوايا لبرجك','sgday-group-title');
+        h.id = 'sgday-full-title';
+        fullPanel.replaceChildren(h,details);
+        if (overflow.length) fullPanel.append(make('h3','باقي تأثيرات اليوم','sgday-group-title'),remaining);
       } catch (err) {
         dayKey = '';
         const retry = make('button','إعادة المحاولة','sgday-retry');
         retry.type = 'button';
         retry.addEventListener('click',() => paintDay(index),{once:true});
         dayPanel.replaceChildren(make('p','تعذّر تحميل بطاقات اليوم الآن.','sgday-status'),retry);
+        const moreRetry = make('button','إعادة تحميل القراءات','sgday-retry');
+        moreRetry.type = 'button';
+        moreRetry.addEventListener('click',() => paintDay(index),{once:true});
+        fullPanel.replaceChildren(make('p','تعذّر تحميل القراءات الإضافية الآن.','sgday-status'),moreRetry);
       } finally { dayPanel.removeAttribute('aria-busy'); }
     },0));
   }
@@ -301,7 +465,7 @@
     }
     const index = choices.findIndex(el => el.getAttribute('aria-pressed') === 'true');
     if (!row || mode?.dataset.sgtab === 'traits' || index < 0) return;
-    if (hasDay && dayActive && !active) { paintDay(index); return; }
+    if (hasDay && !active && (dayActive || nativeSelection === 'transits')) { paintDay(index); return; }
     if (!active) return;
     const key = period;
     const sig = index + ':' + key + (key === 'today' ? ':' + new Date().toDateString() : '');
@@ -381,6 +545,13 @@
   });
   window.addEventListener('hashchange',refresh);
   window.addEventListener('focus',refresh);
+  if (hasDay) {
+    const today = () => new Date(window.AqDay?.get() ?? Date.now()).toDateString();
+    let day = today();
+    setInterval(() => {
+      if (!document.hidden && location.hash === '#signs' && day !== today()) { day = today(); refresh(); }
+    },60000);
+  }
   refresh();
 })();
 

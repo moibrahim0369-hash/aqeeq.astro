@@ -22,8 +22,8 @@
   #signs #panel.sgday-open > :not(.sgq-sp,.sg-tabs-sub,#sg-day-cards,.sgq-foot) {display:none!important}
   #signs #panel #sg-day-cards[hidden] {display:none!important}
   #signs #panel #sg-day-cards {display:block!important;margin:12px 0 18px;min-width:0}
-  #sg-day-cards .sgday-stack {display:grid!important;gap:clamp(10px,3vw,16px)!important;background:transparent!important}
-  #signs #sg-day-cards .sgday-card {
+  :is(#sg-day-cards,#sgday-full) .sgday-stack {display:grid!important;gap:clamp(10px,3vw,16px)!important;background:transparent!important}
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card {
     display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
     align-items:center!important;gap:clamp(8px,2.8vw,18px)!important;
     width:100%!important;box-sizing:border-box!important;min-height:88px!important;
@@ -35,25 +35,25 @@
     font-family:Cairo,Tajawal,Arial,sans-serif!important;
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
-  #signs #sg-day-cards .sgday-card::before,
-  #signs #sg-day-cards .sgday-card::after {content:none!important;display:none!important}
-  #signs #sg-day-cards .sgday-card:focus-visible {outline:3px solid #985d36!important;outline-offset:3px!important}
-  #signs #sg-day-cards .sgday-card:active {border-color:#a77d39!important}
-  #signs #sg-day-cards .sgday-card :is(.sgday-copy,.sgday-title,.sgday-preview,.sgday-meta) {
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card::before,
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card::after {content:none!important;display:none!important}
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card:focus-visible {outline:3px solid #985d36!important;outline-offset:3px!important}
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card:active {border-color:#a77d39!important}
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card :is(.sgday-copy,.sgday-title,.sgday-preview,.sgday-meta) {
     min-width:0!important;background:none!important;box-shadow:none!important;text-shadow:none!important;
     color:inherit;-webkit-text-fill-color:currentColor!important;white-space:normal!important;
   }
-  #signs #sg-day-cards .sgday-card .sgday-copy {display:grid!important;gap:3px!important}
-  #signs #sg-day-cards .sgday-card .sgday-title {
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-copy {display:grid!important;gap:3px!important}
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-title {
     color:#842b42!important;font:900 clamp(1.03rem,4.45vw,1.44rem)/1.35 Cairo,Tajawal,sans-serif!important;
   }
-  #signs #sg-day-cards .sgday-card .sgday-preview {
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-preview {
     color:#493631!important;font:600 clamp(.82rem,3.3vw,1rem)/1.6 Cairo,Tajawal,sans-serif!important;
   }
-  #signs #sg-day-cards .sgday-card .sgday-meta {
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-meta {
     color:#69492c!important;font:800 clamp(.69rem,2.9vw,.85rem)/1.55 Cairo,Tajawal,sans-serif!important;
   }
-  #signs #sg-day-cards .sgday-card :is(.sgday-symbol,.sgday-arrow) {
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card :is(.sgday-symbol,.sgday-arrow) {
     display:grid!important;place-items:center!important;flex:none!important;
     width:clamp(29px,9vw,44px)!important;aspect-ratio:1!important;border-radius:50%!important;
     border:1px solid rgba(200,150,58,.58)!important;color:#6b1e34!important;
@@ -61,7 +61,7 @@
     font:700 clamp(1rem,4.6vw,1.3rem)/1 Arial,sans-serif!important;
     -webkit-text-fill-color:currentColor!important;
   }
-  #signs #sg-day-cards .sgday-card .sgday-arrow {width:clamp(23px,6.5vw,33px)!important;font-size:.95rem!important}
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-arrow {width:clamp(23px,6.5vw,33px)!important;font-size:.95rem!important}
   #sg-day-cards :is(.sgday-status,.sgday-retry) {color:#623049;font-weight:700}
 }
 
@@ -81,3 +81,15 @@
   font:800 .94rem/1.65 Cairo,Tajawal,sans-serif;color:#65273b;cursor:pointer;padding:3px 0;
 }
 #sgs-sheet [data-aqrich] .sgday-bullets {padding-inline-start:1.4em}
+
+@layer aq-sign-day {
+  #signs :is(#sg-day-cards,#sgday-full) .sgday-group-title {
+    color:#642638!important;
+    font:850 clamp(1.02rem,4.6vw,1.25rem)/1.45 Cairo,sans-serif!important;
+    margin:clamp(18px,5vw,26px) 0 10px!important;
+    padding:0!important;
+    text-align:start!important;
+  }
+  #signs #sgday-full {margin:18px 0;min-width:0}
+  #signs #sg-day-cards > .sgday-retry {margin-top:14px}
+}
