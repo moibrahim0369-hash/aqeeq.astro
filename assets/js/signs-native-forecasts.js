@@ -166,8 +166,7 @@
       content.append(rest);
     }
   }
-  const planetNames = { sun:'الشمس', moon:'القمر', mercury:'عطارد', venus:'الزهرة',
-    mars:'المريخ', jupiter:'المشتري', saturn:'زحل', uranus:'أورانوس', neptune:'نبتون', pluto:'بلوتو' };
+  const zodiacGlyphs = Array.from('♈♉♊♋♌♍♎♏♐♑♒♓');
   function paintDay(index) {
     const slot = Math.floor((window.AqDay?.get() ?? Date.now()) / 300000);
     const current = index + ':' + slot;
@@ -192,27 +191,26 @@
         for (const card of template.content.querySelectorAll('.dfx-card')) {
           const kind = card.hasAttribute('data-daily') ? 'daily' : card.dataset.asp ? 'angle' : 'planet';
           const event = card.dataset.asp || card.dataset.pl;
-          card.querySelectorAll('.dfx-pick,.dfx-more').forEach(el => el.remove());
+          const heading = card.querySelector('.dfx-mid strong')?.textContent.trim();
+          if (!heading) continue;
           const a = make('a','','sgday-card');
           a.href = shared.url(kind,event);
           a.dataset.kind = kind;
           if (event) a.dataset.event = event;
-          a.append(...card.childNodes);
-          const mid = a.querySelector('.dfx-mid');
-          const title = mid.querySelector('strong');
-          const subtitle = mid.querySelector('small');
-          if (subtitle) title.after(subtitle);
-          mid.querySelectorAll('em:nth-of-type(n+2)').forEach(el => el.remove());
-          const pairs = kind === 'daily' ? [[null,index]] : kind === 'angle'
-            ? ['moon', event.split(':')[0]].map(p => [p,shared.positions[p]]) : [[event,shared.positions[event]]];
-          if (typeof window.AqConsFig === 'function') {
-            const art = make('span','','sgday-art');
-            art.setAttribute('aria-hidden','true');
-            art.innerHTML = pairs.filter(([,sign]) => Number.isInteger(sign))
-              .map(([planet,sign]) => window.AqConsFig(sign,planet,planetNames[planet] || shared.signs[sign]))
-              .join('').replace(/id="dfxh([^"]+)"/g, (all, id) => 'id="sgday-' + list.children.length + '-' + id + '"');
-            if (art.children.length) a.insertBefore(art, mid);
-          }
+          const symbol = make('span',zodiacGlyphs[index] + '\uFE0E','sgday-symbol');
+          symbol.setAttribute('aria-hidden','true');
+          const arrow = make('span','←','sgday-arrow');
+          arrow.setAttribute('aria-hidden','true');
+          const copy = make('span','','sgday-copy');
+          const badge = card.querySelector('.dfx-top b')?.textContent.trim();
+          const subtitle = card.querySelector('.dfx-mid small')?.textContent.trim();
+          const preview = card.querySelector('.dfx-mid em')?.textContent.trim();
+          const label = kind === 'daily' ? badge : ['برج ' + names[index], subtitle, badge]
+            .filter(Boolean).filter((value,pos,all) => all.indexOf(value) === pos).join(' · ');
+          if (label) copy.append(make('span',label,'sgday-meta'));
+          copy.append(make('strong',heading,'sgday-title'));
+          if (preview) copy.append(make('span',preview,'sgday-preview'));
+          a.append(symbol,copy,arrow);
           list.append(a);
         }
         if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');
