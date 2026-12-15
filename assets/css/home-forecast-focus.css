@@ -1,0 +1,11 @@
+/* Home only: keep the original forecast cards and use the house glass button below them. */
+#home #dfx .dfx-home-all{display:flex;justify-content:center;padding:4px 16px 6px}
+#home #dfx .dfx-home-all a{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
+  box-sizing:border-box;max-width:100%;padding:5px 16px;border:1px solid #cdb486;border-radius:12px;
+  background:linear-gradient(155deg,#fffdf8,#f1e6ce);color:#632539;
+  font:800 .95rem/1.55 Cairo,sans-serif;text-align:center;text-decoration:none;
+  box-shadow:inset 0 1px 0 #fff,0 2px 5px #58302114;
+}
+#home #dfx .dfx-home-all a:focus-visible,#home #dfx a.dfx-highlight:focus-visible{outline:3px solid #9b613c;outline-offset:2px}
+#home #dfx a.dfx-highlight{text-decoration:none}
