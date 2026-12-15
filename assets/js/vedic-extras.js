@@ -108,7 +108,12 @@
     }
     return (start + part) % 12;
   }
-  function dt(ms) { return new Date(ms).toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  function dt(ms, timeZone) {
+    var options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+    if (timeZone) options.timeZone = timeZone;
+    try { return new Intl.DateTimeFormat('ar-EG', options).format(new Date(ms)); }
+    catch (e) { return new Date(ms).toLocaleString('ar-EG', options); }
+  }
   function dashas(moonLon, birthMs) {
     var seg = 360 / 27, n = Math.floor(moonLon / seg), frac = 1 - (moonLon % seg) / seg, i = n % 9;
     var list = [], t = birthMs - YRS[i] * (1 - frac) * DAY;
@@ -129,13 +134,13 @@
     var n = Math.floor(moon.lon / (360 / 27)), pada = Math.floor((moon.lon % (360 / 27)) / (360 / 108)) + 1, nk = NK[n];
     var h = '';
     h += '<section class="eam-card vx"><h4>منزلك القمري</h4><p><b>' + nk[0] + '</b> · القدم ' + pada + ' · قمرك في برج ' + SG[Math.floor(moon.lon / 30)] + ' · حاكم المنزل ' + LORDS[n % 9] + '</p><p>' + nk[1] + '</p></section>';
-    var ds = dashas(moon.lon, birthMs), cm = cur(ds, now), ca = cur(antars(cm), now);
+    var ds = dashas(moon.lon, birthMs), cm = cur(ds, now), ca = cur(antars(cm), now), tz = natal && natal.timeZone;
     var asc = ch.known ? Math.floor(ch.asc / 30) : null;
     var hs = function (b) { return asc === null || !b ? null : ((Math.floor(b.lon / 30) - asc + 12) % 12); };
     var lordKey = ['node', 'venus', 'sun', 'moon', 'mars', 'node', 'jupiter', 'saturn', 'mercury'][ca.lord];
     var lb = body(ch, lordKey); if (lb && ca.lord === 0) lb = { lon: norm(lb.lon + 180) };
     var lh = hs(lb);
-    var yr = '<p>أنت الآن في فترة ' + LORDS[cm.lord] + ' الكبرى، وفي داخلها فترة ' + LORDS[ca.lord] + ' الصغرى، من ' + dt(ca.s) + ' إلى ' + dt(ca.e) + '.</p><p>' + LT[ca.lord] + '</p>';
+    var yr = '<p>أنت الآن في فترة ' + LORDS[cm.lord] + ' الكبرى، وفي داخلها فترة ' + LORDS[ca.lord] + ' الصغرى، من ' + dt(ca.s, tz) + ' إلى ' + dt(ca.e, tz) + '.</p><p>' + LT[ca.lord] + '</p>';
     if (lh !== null) {
       yr += '<p>' + (ca.lord === 0 ? 'كيتو' : ca.lord === 5 ? 'راهو' : LORDS[ca.lord]) + ' في بيتك ' + (lh + 1) + ': ' + HT[lh] + '</p>';
     } else yr += '<p class="eam-note">وقت الميلاد غير معروف، لذلك لا نقدر نحدد البيت الذي تعمل فيه هذه الفترة.</p>';
@@ -145,8 +150,8 @@
       yr += '<p>' + (idx >= 0 ? SS[idx] : 'زحل الآن خارج دائرة ساتي ساتي بالنسبة لقمرك، فالضغط الأثقل ليس عليك اليوم.') + '</p>';
     }
     h += '<section class="eam-card vx"><h4>قراءة سنتك الحالية</h4>' + yr + '</section>';
-    h += '<section class="eam-card vx"><h4>رحلة الفترات الكبرى (ماها داشا)</h4>' + table(['الفترة', 'من', 'إلى'], ds.map(function (x) { return '<tr' + (x === cm ? ' class="vx-on"' : '') + '><th>' + LORDS[x.lord] + (x === cm ? ' · الآن' : '') + '</th><td>' + dt(x.s) + '</td><td>' + dt(x.e) + '</td></tr>'; })) + '</section>';
-    h += '<section class="eam-card vx"><h4>داخل فترة ' + LORDS[cm.lord] + ' (أنتر داشا)</h4>' + table(['الفترة الصغرى', 'من', 'إلى'], antars(cm).map(function (x) { return '<tr' + (x === ca ? ' class="vx-on"' : '') + '><th>' + LORDS[x.lord] + (x === ca ? ' · الآن' : '') + '</th><td>' + dt(x.s) + '</td><td>' + dt(x.e) + '</td></tr>'; })) + '</section>';
+    h += '<section class="eam-card vx"><h4>رحلة الفترات الكبرى (ماها داشا)</h4>' + table(['الفترة', 'من', 'إلى'], ds.map(function (x) { var carriesBirth=x.s<birthMs&&birthMs<x.e; return '<tr' + (x === cm ? ' class="vx-on"' : '') + '><th>' + LORDS[x.lord] + (x === cm ? ' · الآن' : '') + (carriesBirth ? ' · الرصيد عند الميلاد' : '') + '</th><td>' + dt(carriesBirth ? birthMs : x.s, tz) + '</td><td>' + dt(x.e, tz) + '</td></tr>'; })) + '</section>';
+    h += '<section class="eam-card vx"><h4>داخل فترة ' + LORDS[cm.lord] + ' (أنتر داشا)</h4>' + table(['الفترة الصغرى', 'من', 'إلى'], antars(cm).map(function (x) { return '<tr' + (x === ca ? ' class="vx-on"' : '') + '><th>' + LORDS[x.lord] + (x === ca ? ' · الآن' : '') + '</th><td>' + dt(x.s, tz) + '</td><td>' + dt(x.e, tz) + '</td></tr>'; })) + '</section>';
     h += "<p class=\"eam-note\">الحسابات على نظام لاهيري وبيوت البرج الكامل. </p>";
     var box = document.createElement('div'); box.className = 'vx-wrap'; box.innerHTML = h;
     var host = result.querySelector('.eam-copy-anchor') || result; host.insertBefore(box, result.querySelector('.aq-copy-map-btn'));
