@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     var section = document.getElementById('signs');
     var current = section && section.querySelector('.sg-cur');
-    if (current && !section.querySelector('.aq-signs-directory-link')) {
+    if (current && !section.hasAttribute('data-aq-horoscope-page') && !section.querySelector('.aq-signs-directory-link')) {
       var link = document.createElement('a');
       link.className = 'aq-signs-directory-link';
       link.href = '/daily-horoscope/';
