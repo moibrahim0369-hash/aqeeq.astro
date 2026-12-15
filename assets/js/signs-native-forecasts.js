@@ -297,3 +297,21 @@
   };
   api.__aqCairoZone = true;
 })();
+
+/* بعض صفحات الخرائط تُعرّف المحرك بعد هذا الملف. أعد ربط الإضافات مرة واحدة
+   بعد اكتمال التحميل، من غير polling دائم أو إعادة إنشاء واجهة المستخدم. */
+(() => {
+  let tries = 0;
+  const retry = () => {
+    const ready = window.AqVedicChart?.mount && window.AqPratyantar?.createCard;
+    if (ready && !window.__aqVedicHooksReloaded) {
+      window.__aqVedicHooksReloaded = true;
+      const script = document.createElement('script');
+      script.src = Array.from(document.scripts).find(s => /signs-native-forecasts\.js/.test(s.src))?.src + '&vedic-hooks=1';
+      if (script.src && script.src !== 'undefined&vedic-hooks=1') document.head.appendChild(script);
+      return;
+    }
+    if (!ready && tries++ < 30) setTimeout(retry, 250);
+  };
+  retry();
+})();
