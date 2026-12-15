@@ -7922,7 +7922,15 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     });
   });
   function pickEv(e) { var n = e.target.closest('[data-k]'); if (n) openPlanet(n.getAttribute('data-k')); }
-  function wheelEv(e) { var n = e.target.closest('.swc-pl[data-k]'); if (!n) { if (!e.target.closest('.swc-cap')) clearFocus(); return; } var k = n.getAttribute('data-k'); if (foc === k) clearFocus(); else focusPlanet(k); }
+  function wheelEv(e) {
+    var n = e.target.closest('.swc-pl[data-k]');
+    if (!n) { if (!e.target.closest('.swc-cap')) clearFocus(); return; }
+    var k = n.getAttribute('data-k');
+    // The node is a chart point and has no planet reading.
+    if (k === 'node') { if (foc === k) clearFocus(); else focusPlanet(k); return; }
+    clearFocus();
+    openPlanet(k);
+  }
   svg.addEventListener('click', wheelEv); gridEl.addEventListener('click', pickEv);
   capEl.addEventListener('click', function (e) { var o = e.target.closest('[data-open]'); if (o) { openPlanet(o.getAttribute('data-open')); return; } if (e.target.closest('[data-clear]')) clearFocus(); });
   svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wheelEv(e); } });
