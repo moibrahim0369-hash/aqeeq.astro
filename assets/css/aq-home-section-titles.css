@@ -138,3 +138,43 @@
     height: 13px !important;
   }
 }
+
+/* Keep the original gold shell; center each action on the second row. */
+@layer aqHomeSectionTitles {
+  #home #nowtr .nt-pill,
+  #home #dfx .dfx-head > .dfx-sgb {
+    display: inline-grid !important;
+    grid-template-columns: auto minmax(0, auto);
+    align-items: center !important;
+    justify-content: center !important;
+    column-gap: 9px !important;
+    row-gap: 7px !important;
+    inline-size: fit-content !important;
+    max-inline-size: 100% !important;
+    padding: 9px 14px !important;
+    border-radius: 22px !important;
+  }
+  #home #nowtr .nt-pill { text-decoration: none !important; }
+  #home #nowtr .nt-pill .nt-pc,
+  #home #dfx .dfx-head > .dfx-sgb .dfx-sgc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  #home #nowtr .nt-pill .nt-pc svg { transform: rotate(-90deg) !important; }
+  #home #dfx .dfx-head > .dfx-sgb .dfx-sgt {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    column-gap: .32em !important;
+    row-gap: 1px !important;
+    min-inline-size: 0 !important;
+  }
+  #home #dfx .aq-dfx-title-day {
+    color: #704b25;
+    font-size: clamp(.81rem, 3.55vw, 1rem);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+}

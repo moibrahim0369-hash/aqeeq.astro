@@ -155,6 +155,22 @@
       const badge = root.querySelector('.dfx-daily .dfx-top b');
       const copy = +selected === +today ? 'برجك اليوم' : dateText(selected);
       if (badge && badge.textContent !== copy) badge.textContent = copy;
+      const title = root.querySelector('.dfx-sgt');
+      if (title) {
+        let day = title.querySelector('.aq-dfx-title-day');
+        if (!day) {
+          day = document.createElement('time');
+          day.className = 'aq-dfx-title-day';
+          title.append(day);
+        }
+        const date = selected.getDate() + ' ' + M[selected.getMonth()];
+        const text = +selected === +today ? 'اليوم' :
+          selected.getFullYear() === today.getFullYear() ? date : dateText(selected);
+        const iso = [selected.getFullYear(), selected.getMonth() + 1, selected.getDate()]
+          .map(x => String(x).padStart(2, '0')).join('-');
+        if (day.dateTime !== iso) day.dateTime = iso;
+        if (day.textContent !== text) day.textContent = text;
+      }
     }
   }
   function decoratePanel() {
