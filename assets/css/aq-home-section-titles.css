@@ -178,3 +178,28 @@
     white-space: nowrap;
   }
 }
+
+@layer aqHomeSectionTitles {
+  /* Keep each top row together while the action remains centered below it. */
+  #home #nowtr .nt-pill,
+  #home #dfx .dfx-head > .dfx-sgb {
+    grid-template-columns: max-content minmax(0,max-content);
+    column-gap: 6px !important;
+    row-gap: 6px !important;
+    padding-inline: 12px !important;
+  }
+  #home #dfx .dfx-head > .dfx-sgb .dfx-sgt {
+    justify-content: flex-start !important;
+    inline-size: auto !important;
+    margin-inline: 0 !important;
+  }
+  #home #dfx .dfx-head > .dfx-sgb .dfx-sgi,
+  #home #nowtr .nt-pill .nt-pi {
+    margin: 0 !important;
+  }
+  #home #dfx .aq-dfx-title-day {
+    font-family: Cairo, sans-serif !important;
+    font-size: clamp(.97rem, 4.2vw, 1.12rem) !important;
+  }
+  #home #nowtr .nt-period { white-space: nowrap; }
+}
