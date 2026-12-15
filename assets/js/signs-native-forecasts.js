@@ -233,6 +233,24 @@
   refresh();
 })();
 
+/* قراءة بيتري في D1 وحدها مؤشر مدرسة، لا حكم نهائي. نُبقي قاعدة الحساب كما
+   هي، لكن نمنع الواجهة من تقديم العلامة المنفردة كدوشا مؤكدة. */
+(() => {
+  const core = window.AqDoshaCore;
+  if (!core?.compute || core.__aqPitruQualified) return;
+  const compute = core.compute;
+  core.compute = function (chart) {
+    const result = compute(chart), pitru = result?.doshas?.pitru;
+    if (pitru?.present) {
+      pitru.present = 'partial';
+      pitru.cancel = Array.from(new Set([...(pitru.cancel || []), 'هذه علامة أولية في D1 وليست إثباتًا لبيتري دوشا كاملة. يُراجع الحكم مع الشمس وD12 والنظرات والتخفيفات.']));
+    }
+    return result;
+  };
+  core.__aqPitruQualified = true;
+  if (window.AqDoshaTexts?.doshas?.pitru) window.AqDoshaTexts.doshas.pitru.name = 'مؤشر بيتري محتمل';
+})();
+
 /* تنقّل الخرائط الفيدية: احتفظ ببيانات النموذج المحسوبة حين يفتح D9 في صفحة
    مستقلة. لا نعيد الحساب ولا نرسل البيانات خارج الجهاز. */
 (() => {
