@@ -234,7 +234,7 @@
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
-  var PILL = '<div class="nt-head"><button type="button" class="nt-pill" data-open-page aria-label="العبارات الفلكية الآن، غربي وفيدي، افتح صفحة العبور الفلكي"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبارات <span class="aq-nt-accent">الفلكية</span> الآن</h2><small class="aq-nt-schools">غربي وفيدي</small></span><span class="nt-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></button></div>';
+  var PILL = '<div class="nt-head"><a class="nt-pill" href="/transits/now/" aria-label="العبورات الفلكية الآن، افتح صفحة العبور واختر الحساب الغربي أو الفيدي"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> الآن</h2><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
   /* شريط التواريخ: نفس شريط قسم التوقعات بالحرف (نفس الشيبس ونفس زر الشهر)
      الاختيار يمر على window.AqDay، فالعبورات تُحسب من جديد على التاريخ المختار. */
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -474,9 +474,12 @@
       '<span class="nt-vis">' + visual(it) + '</span></a>';
   }
   function renderAll(root) {
-    var now = ITEMS.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
-    var rest = ITEMS.filter(function (i) { return now.indexOf(i) < 0; });
-    var h = '<div class="nt-pg"><div class="nt-body">';
+    var school = ''; try { school = (new URLSearchParams(location.search)).get('school') || ''; } catch (e) { }
+    if (school !== 'western' && school !== 'vedic') school = '';
+    var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
+    var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
+    var rest = visible.filter(function (i) { return now.indexOf(i) < 0; });
+    var h = '<div class="nt-pg"><nav class="nt-chips" aria-label="اختيار نظام العبور"><a href="/transits/now/"' + (!school ? ' class="on" aria-current="page"' : '') + '>الكل</a><a href="/transits/now/?school=western"' + (school === 'western' ? ' class="on" aria-current="page"' : '') + '>الغربي</a><a href="/transits/now/?school=vedic"' + (school === 'vedic' ? ' class="on" aria-current="page"' : '') + '>الفيدي</a></nav><div class="nt-body">';
     if (now.length) h += '<h2 class="nt-sec">الآن</h2><div class="nt-list">' + now.map(oneCard).join('') + '</div>';
     if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(oneCard).join('') + '</div>';
     if (!ITEMS.length) h += '<p class="nt-empty">لا توجد عبورات الآن.</p>';
