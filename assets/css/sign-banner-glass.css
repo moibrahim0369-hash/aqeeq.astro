@@ -80,3 +80,32 @@
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l2::after {content:none!important;display:none!important}
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l2 {background:none!important;box-shadow:none!important}
 }
+
+/* Horoscope route heading: a small glass pill, not a second full banner. */
+@layer aqSignGlass {
+  #signs .center > .aq-sky-pulse-title {
+    box-sizing:border-box!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    max-inline-size:calc(100% - 12px)!important;
+    white-space:normal!important;
+    margin:0!important;
+    padding:8px clamp(12px,4.5vw,23px)!important;
+    border:1px solid rgba(200,150,58,.46)!important;
+    border-radius:18px!important;
+    background:linear-gradient(146deg,#fffefb,#fcf3e4 68%,#fffcf5)!important;
+    box-shadow:0 4px 12px rgba(120,80,40,.09),inset 0 1px 0 #fff!important;
+    color:#622236!important;
+    -webkit-text-fill-color:currentColor!important;
+    font:850 clamp(1.28rem,5.45vw,1.8rem)/1.4 Cairo,"El Messiri",sans-serif!important;
+    text-align:center!important;
+  }
+  #signs .center > .aq-sky-pulse-title::before {
+    flex:none!important;
+    margin-inline-end:10px!important;
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #signs .center > .aq-sky-pulse-title::before {animation:none!important}
+  }
+}
