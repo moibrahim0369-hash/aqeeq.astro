@@ -303,6 +303,14 @@
       + (e.to === index || e.other === index ? 9 : 0) + (e.i === 0 ? 5 : 0);
     return [...eventsCache].sort((a,b) => rank(b)-rank(a) || a.at-b.at);
   }
+  function readingAction(label) {
+    const action = make('span','','sgday-action');
+    const arrow = make('span','←','sgday-action-arrow');
+    arrow.setAttribute('aria-hidden','true');
+    action.append(make('span',label,'sgday-action-label'),arrow);
+    return action;
+  }
+
   function eventCard(e,index,sequence) {
     const stamp = new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit'}).format(e.at);
     const date = new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(e.at);
@@ -334,12 +342,10 @@
     a.dataset.eventType = e.kind;
     a.setAttribute('aria-haspopup','dialog');
     const symbol = make('span',zodiacGlyphs[index]+'\uFE0E','sgday-symbol');
-    const arrow = make('span','←','sgday-arrow');
     symbol.setAttribute('aria-hidden','true');
-    arrow.setAttribute('aria-hidden','true');
     const copy = make('span','','sgday-copy');
     copy.append(make('span',label+' · '+stamp,'sgday-meta'),make('strong',title,'sgday-title'),make('span',preview,'sgday-preview'));
-    a.append(symbol,copy,arrow);
+    a.append(symbol,copy,readingAction(e.kind === 'aspect' ? 'عرض تفاصيل الزاوية' : e.kind === 'ingress' ? 'عرض تفاصيل العبور' : 'عرض تفاصيل الحركة'));
     const fold = make('div','','swp-fold');
     fold.setAttribute('data-aqrich','');
     fold.append(make('h4','ما الذي يحدث؟','sgday-section'),make('p',bodyText,'swp-read'),
@@ -385,8 +391,6 @@
           if (event) a.dataset.event = event;
           const symbol = make('span',zodiacGlyphs[index] + '\uFE0E','sgday-symbol');
           symbol.setAttribute('aria-hidden','true');
-          const arrow = make('span','←','sgday-arrow');
-          arrow.setAttribute('aria-hidden','true');
           const copy = make('span','','sgday-copy');
           const badge = card.querySelector('.dfx-top b')?.textContent.trim();
           const subtitle = card.querySelector('.dfx-mid small')?.textContent.trim();
@@ -396,7 +400,7 @@
           if (label) copy.append(make('span',label,'sgday-meta'));
           copy.append(make('strong',heading,'sgday-title'));
           if (preview) copy.append(make('span',preview,'sgday-preview'));
-          a.append(symbol,copy,arrow);
+          a.append(symbol,copy,readingAction(kind === 'daily' ? 'عرض تفاصيل يومك' : kind === 'angle' ? 'عرض تفاصيل الزاوية' : 'عرض تفاصيل العبور'));
           const sequence = kind === 'daily' ? readings : allReadings;
           const pos = sequence.length;
           let reading, rendered;
@@ -426,7 +430,8 @@
         }
         dayPanel.replaceChildren(list);
         if (events.length) dayPanel.append(make('h3','أهم تأثيرات اليوم','sgday-group-title'),highlight);
-        const seeMore = make('button','عرض كل العبورات والزوايا ←','sgday-retry');
+        const seeMore = make('button','','sgday-more');
+        seeMore.append(readingAction('استكشف العبورات والزوايا'));
         seeMore.type = 'button';
         seeMore.addEventListener('click',() => {
           pane.querySelector('[data-sgsub="transits"]')?.click();
