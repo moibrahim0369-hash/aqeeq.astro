@@ -280,3 +280,20 @@
   };
   VC.__aqFactsTable=true;
 })();
+
+/* الداشا تعرض القاهرة افتراضيًا، مع إبقاء توقيت الجهاز وUTC كاختيارات صريحة. */
+(() => {
+  const api = window.AqPratyantar;
+  if (!api?.createCard || api.__aqCairoZone) return;
+  const create = api.createCard;
+  api.createCard = function () {
+    const card = create.apply(this, arguments), select = card?.querySelector?.('.vpd-zone');
+    if (!select || select.querySelector('option[value="Asia/Cairo"]')) return card;
+    const cairo = document.createElement('option');
+    cairo.value = 'Asia/Cairo'; cairo.textContent = 'Asia/Cairo · توقيت عقيق';
+    select.prepend(cairo); select.value = 'Asia/Cairo';
+    select.dispatchEvent(new Event('change'));
+    return card;
+  };
+  api.__aqCairoZone = true;
+})();
