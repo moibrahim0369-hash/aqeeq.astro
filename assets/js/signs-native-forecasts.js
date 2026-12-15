@@ -313,5 +313,6 @@
     }
     if (!ready && tries++ < 30) setTimeout(retry, 250);
   };
+  document.addEventListener('aqeeq:natal-ready', retry);
   retry();
 })();
