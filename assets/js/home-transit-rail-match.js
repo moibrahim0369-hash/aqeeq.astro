@@ -13,6 +13,16 @@
     if (artObserver) artObserver.disconnect();
     artObserver = null;
     last = rail;
+    const pill = home.querySelector('#nowtr .nt-pill');
+    const action = pill?.querySelector('.nt-pc > span');
+    if (action) action.textContent = 'عرض العبورات';
+    const label = pill?.getAttribute('aria-label');
+    if (label?.startsWith('استكشف ')) pill.setAttribute('aria-label', label.replace('استكشف ', 'عرض '));
+    const schools = pill?.querySelector('.aq-nt-schools');
+    if (schools?.firstChild?.nodeType === Node.TEXT_NODE && schools.lastChild?.nodeType === Node.TEXT_NODE) {
+      schools.firstChild.nodeValue = 'غربي ';
+      schools.lastChild.nodeValue = ' فيدي';
+    }
     if (!rail || !('IntersectionObserver' in window) || motion.matches) return;
     artObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {

@@ -207,3 +207,18 @@
   }
   #home #nowtr .nt-period { white-space: nowrap; }
 }
+
+/* Match the forecast banner: title and its qualifier above the single action. */
+@layer aqHomeSectionTitles {
+  #home #nowtr .nt-pill .nt-pt {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) max-content;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  #home #nowtr .nt-pill .nt-pt h2 { text-align: start !important; }
+  #home #nowtr .nt-pill .aq-nt-schools {
+    padding-inline: 5px;
+    font-size: clamp(.63rem, 2.85vw, .72rem);
+  }
+}
