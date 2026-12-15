@@ -4068,7 +4068,7 @@ go()})();
     return '<a class="nt-card" href="' + esc(href) + '" style="--bg:url(' + esc(it.bg) + ')"><span class="nt-sh"></span>' +
       '<span class="nt-tx"><span class="nt-tags"><b>' + (it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور' : it.kind === 'retro' ? 'تراجع' : 'الآن') + '</b><i class="' + (it.school === 'فيدي' ? 'nt-v' : 'nt-w') + '">' + it.school + '</i></span>' +
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') +
-      '<span class="nt-more">' + 'التفاصيل' + '<i>←</i></span></span>' +
+      '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span></a>';
   }
   function renderAll(root) {
