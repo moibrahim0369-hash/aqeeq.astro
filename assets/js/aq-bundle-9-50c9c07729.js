@@ -3173,6 +3173,29 @@ go()})();
         var bodies = window.AqTransit.bodies(at);
         return {
           markup: forecastCardMarkup(),
+          read: function (kind, event) {
+            // The original reader's data and wording, computed only when a card opens.
+            var oldSign = dsign, oldAt = forecastCardAt;
+            dsign = sign;
+            forecastCardAt = at;
+            try {
+              var c = kind === 'daily' ? dailyCard(sign, 1) : kind === 'angle' ? angleCard(event) : PK.indexOf(event) >= 0 ? planetCard(event) : null;
+              if (!c) return null;
+              var key = kind === 'planet' ? event : 'moon', b = bodies[key];
+              var house = (Math.floor(b.lon / 30) - sign + 12) % 12;
+              return {
+                title: c.title + (kind === 'planet' && b.retro ? ' (راجع)' : ''),
+                subtitle: 'يؤثر على بيتك ' + ORD[house] + ' · ' + HT[house],
+                time: kind === 'planet' ? c.more[1] : new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(at)),
+                html: '<p class="trm-lead">' + esc(c.lead) + '</p>' + paras(c.more || []),
+                extra: c.html || '',
+                facts: kind === 'daily' ? c.pre : ''
+              };
+            } finally {
+              dsign = oldSign;
+              forecastCardAt = oldAt;
+            }
+          },
           signs: DS,
           positions: Object.fromEntries(Object.entries(bodies).map(function (pair) { return [pair[0], Math.floor(pair[1].lon / 30)]; })),
           url: function (kind, event) {
