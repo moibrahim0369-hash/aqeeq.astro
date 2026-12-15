@@ -316,3 +316,47 @@
   document.addEventListener('aqeeq:natal-ready', retry);
   retry();
 })();
+
+/* حارس إصدار موحّد للـVargas: لا يغيّر أي درجة أو قاعدة حساب؛ يوضح المنهج
+   ويمنع خلط الرسم الغربي داخل صفحات الفيدي، حتى عند فتح أي خريطة مباشرة. */
+(() => {
+  const SPECIAL = new Set(['D5', 'D6', 'D8', 'D11']);
+  const SENSITIVE = new Set(['D30', 'D40', 'D45', 'D60']);
+  const noteFor = text => {
+    const m = /\bD(?:1|2|3|4|5|6|7|8|9|10|11|12|16|20|24|27|30|40|45|60)\b/.exec(text || '');
+    const key = m?.[0] || '';
+    let copy = 'نظام الحساب: سيديريال لاهيري · تقسيمات باراشارا · البيوت بالبرج الكامل. الرسم المتاح هنا شمالي أو جنوبي فقط.';
+    if (SPECIAL.has(key)) copy += ' هذه خريطة إضافية متقدمة؛ قواعدها ووزنها يختلفان بين المدارس وليست ضمن شُوداشافارغا الكلاسيكية.';
+    if (SENSITIVE.has(key)) copy += ' وقت الميلاد هنا شديد الأثر: حرّك الوقت بضع دقائق للمقارنة قبل تثبيت قراءة تفصيلية.';
+    return { key, copy };
+  };
+  const cleanWheels = root => {
+    (root || document).querySelectorAll?.('[data-eam-page="sidereal"] button,[data-eam-page="sidereal"] a,[data-eam-page="sidereal"] summary').forEach(el => {
+      if (/عجلة الخريطة/i.test(el.textContent || '')) el.remove();
+    });
+  };
+  const annotate = root => {
+    cleanWheels(root);
+    (root || document).querySelectorAll?.('.vc-card,.vx.vc-card').forEach(card => {
+      if (card.querySelector('.aq-varga-method')) return;
+      const { key, copy } = noteFor(card.textContent || '');
+      if (!key) return;
+      const p = document.createElement('p'); p.className = 'aq-varga-method eam-note'; p.textContent = copy;
+      const chart = card.querySelector('.vc-chartwrap');
+      if (chart) chart.insertAdjacentElement('afterend', p); else card.appendChild(p);
+    });
+  };
+  const install = () => {
+    annotate(document);
+    const body = document.body;
+    if (body && !body.__aqVargaGuard) {
+      body.__aqVargaGuard = true;
+      new MutationObserver(records => records.forEach(r => r.addedNodes.forEach(n => {
+        if (n.nodeType === 1) annotate(n);
+      }))).observe(body, { childList: true, subtree: true });
+    }
+  };
+  document.addEventListener('aqeeq:natal-ready', () => setTimeout(install, 0));
+  document.addEventListener('DOMContentLoaded', install);
+  setTimeout(install, 1200);
+})();
