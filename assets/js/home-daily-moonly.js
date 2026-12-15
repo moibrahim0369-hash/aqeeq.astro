@@ -847,7 +847,7 @@
           url: function (kind, event) {
             var q = new URLSearchParams({ kind: kind, sign: readerSlugs[sign], at: String(at) });
             if (event) q.set('event', event);
-            return '/forecast-reading/?' + q.toString();
+            return '/forecast-reading/?' + q.toString() + (horoscopeSheet ? '#horoscope-sheet' : '');
           }
         };
       } finally {
@@ -1079,6 +1079,14 @@
   var readerSlugs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
   var reader = document.getElementById('dfx-standalone');
   var readerQuery = new URLSearchParams(location.search);
+  // The initial card keeps the original Home reading URL. Only the presentation
+  // depends on where it was opened; subsequent reader links retain that choice.
+  var horoscopeSheet = reader && /^(daily|angle|planet)$/.test(readerQuery.get('kind') || 'daily') && (location.hash === '#horoscope-sheet' || (function () {
+    try {
+      var source = new URL(document.referrer);
+      return source.origin === location.origin && /^\/daily-horoscope(?:\/(?:index\.html)?)?$/.test(source.pathname);
+    } catch (_) { return false; }
+  })());
   function readerTime() {
     var raw=readerQuery.get('at') || '';
     var n=/^\d{13}$/.test(raw) ? Number(raw) : 0;
@@ -1088,7 +1096,7 @@
     var q = new URLSearchParams({kind:kind,sign:readerSlugs[sign == null ? dsign : sign],at:String(Math.round(forecastClock()))});
     if (key) q.set('event',key);
     if (tab != null && tab !== 1) q.set('period',String(tab));
-    return '/forecast-reading/?' + q.toString();
+    return '/forecast-reading/?' + q.toString() + (horoscopeSheet ? '#horoscope-sheet' : '');
   }
   function homeURL() {
     return '/?at=' + Math.round(forecastClock()) + '#home';
@@ -1115,7 +1123,7 @@
     reader.replaceWith(sh);
     var back=replaceWithLink(sh.querySelector('.dfx-x'),homeURL(),'رجوع');
     if(back)back.setAttribute('aria-label','رجوع إلى الرئيسية');
-    replaceWithLink(sh.querySelector('.dfx-foot-close'),homeURL(),'رجوع إلى الرئيسية');
+    replaceWithLink(sh.querySelector('.dfx-foot-close'),horoscopeSheet ? '/daily-horoscope/?sign=' + readerSlugs[dsign] + '#signs' : homeURL(),horoscopeSheet ? 'إغلاق' : 'رجوع إلى الرئيسية');
 
     var seq=[['daily','']].concat(moonAngles().map(function(x){return ['angle',x.k+':'+x.a];}),PK.map(function(k){return ['planet',k];}));
     var i=seq.findIndex(function(it){return it[0]===kind&&it[1]===key;}), next=seq[(i+1)%seq.length];
@@ -1124,6 +1132,12 @@
       var others=boldList(true).filter(function(x){return !x.slug;}), ix=others.findIndex(function(x){return x.id===key;});
       var nextArticle=others[(ix+1)%others.length];
       replaceWithLink(sh.querySelector('.dfx-foot-next'),readingURL('editorial',nextArticle.id,1),'المقال التالي ←');
+    } else if (horoscopeSheet) {
+      var nextLink = replaceWithLink(sh.querySelector('.dfx-foot-next'),readingURL(next[0],next[1],1));
+      var nextTitle = nextLabel, np = next[1].split(':');
+      if (next[0] === 'angle' && AS[+np[1]] && PN[np[0]]) nextTitle = AS[+np[1]][0] + ' القمر مع ' + PN[np[0]][0];
+      if (next[0] === 'planet') nextTitle = PI[next[1]][0] + ' في ' + DS[Math.floor(window.AqTransit.bodies(forecastClock())[next[1]].lon / 30)];
+      nextLink.innerHTML = '<span><small>التالي</small><strong>' + esc(nextTitle) + '</strong></span><span aria-hidden="true">←</span>';
     } else replaceWithLink(sh.querySelector('.dfx-foot-next'),readingURL(next[0],next[1],1),nextLabel+' ←');
     sh.addEventListener('click',function(e){
       if(e.target.closest('.dfx-chg')) return pickSheet();
@@ -1144,9 +1158,32 @@
       }
     };
   }
+  function openHoroscopeSheet(sh, c) {
+    var kind = readerQuery.get('kind') || 'daily', key = readerQuery.get('event') || '';
+    var at = forecastClock(), bodies = window.AqTransit.bodies(at);
+    var b = kind === 'planet' ? bodies[key] : bodies.moon;
+    var zodiac = Math.floor(b.lon / 30), house = (zodiac - dsign + 12) % 12;
+    var date = new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(at + (kind === 'daily' && dtab < 3 ? (dtab - 1) * 864e5 : 0)));
+    var heading = c.title + (kind === 'planet' && b.retro ? ' (راجع)' : '');
+    var meta = kind === 'planet' || kind === 'angle'
+      ? 'يؤثر على بيتك ' + ORD[house] + ' · ' + HT[house]
+      : 'برج ' + DS[dsign];
+    var details = date, more = (c.more || []).slice();
+    if (kind === 'planet' && more[1]) {
+      details = more[1];
+      more.splice(1,1);
+    }
+    sh.classList.add('aq-horoscope-sheet');
+    sh.innerHTML = '<div class="dfx-s-in"><div class="aqhs-ornament" aria-hidden="true"></div>'
+      + '<header class="aqhs-head"><p class="aqhs-label">' + esc(c.tag) + '</p><h1>' + esc(heading) + '</h1><p class="aqhs-meta">' + esc(meta) + '</p><p class="aqhs-details">' + esc(details) + '</p></header>'
+      + '<div class="dfx-s-body"><p class="dfx-blk dfx-lead">' + esc(c.lead) + '</p><div class="dfx-more-body">' + paras(more) + '</div>' + (c.pre || '') + (c.html || '') + '</div>'
+      + '<nav class="dfx-foot" aria-label="التنقل بين القراءات"><button type="button" class="dfx-foot-next">التالي</button><button type="button" class="dfx-foot-close">إغلاق</button></nav></div>';
+    return finishReading(sh,c);
+  }
   function open(i, obj) {
     var c = obj || cards[i], sh = document.getElementById('dfx-sheet'); if (sh) sh.remove();
     sh = document.createElement(reader ? 'main' : 'div'); sh.id = 'dfx-sheet'; if (!reader) { sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); }
+    if (horoscopeSheet) return openHoroscopeSheet(sh,c);
     sh.innerHTML = '<div class="dfx-bg" style="--img:url(\'../../' + esc(c.cover.replace(/(\.jpg)$/, '-hd$1')) + '\')"><i class="dfx-gloss"></i></div><div class="dfx-s-in"><div class="dfx-s-img" style="--img:url(\'../../' + esc(c.cover) + '\')"><button class="dfx-x" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dfx-s-top"><b>' + esc(c.tag) + '</b></div><div class="dfx-s-txt"><h3>' + esc(c.title) + '</h3></div></div><div class="dfx-s-body">' + (c.pre || '') + '<p class="dfx-blk dfx-lead">' + esc(c.lead) + '</p><div class="dfx-more-body">' + (c.more ? paras(c.more) : '') + '</div>' + (c.html || '') + '</div><div class="dfx-foot"><button type="button" class="dfx-foot-close">إغلاق</button><button type="button" class="dfx-foot-next">اليوم التالي</button></div></div>';
     if (reader) return finishReading(sh,c);
     var _nb = sh.querySelector('.dfx-foot-next'), _lbl = 'اليوم التالي', _go = null;
