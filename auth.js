@@ -383,6 +383,10 @@ function handleLinkErrors() {
 }
 
 function init() {
+  // auth.js is shared by the standalone calculators as well as the home
+  // experience. Standalone pages intentionally omit the account panel; exit
+  // cleanly instead of throwing before their own calculator scripts run.
+  if (!ui.fallback || !ui.form || !ui.guest || !ui.user) return;
   let linkPending = new URLSearchParams(location.search).has('code');   // جاي من رابط إيميل (تأكيد/استرجاع)
 
   ui.fallback.hidden = true;

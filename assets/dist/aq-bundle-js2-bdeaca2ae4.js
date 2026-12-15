@@ -1597,8 +1597,13 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   document.title = `${SITE_NAME} | مصفوفة القدر وخريطتك الفلكية وقراءات الأبراج`;
   const ig = $("#ig");
   if (ig) { ig.href = `https://instagram.com/${IG_USER}`; ig.textContent = "@" + IG_USER; openWA(ig); }
-  $("#period").textContent = FORECAST_LABEL;
-  const igTop = $("#ig-top"); igTop.href = `https://instagram.com/${IG_USER}`; openWA(igTop);
+  // This shared bundle also loads on standalone tools (including the Vedic
+  // pages). Those pages deliberately do not render the home-only period or
+  // top Instagram controls, so do not let their absence abort the bundle.
+  const periodEl = $("#period");
+  if (periodEl) periodEl.textContent = FORECAST_LABEL;
+  const igTop = $("#ig-top");
+  if (igTop) { igTop.href = `https://instagram.com/${IG_USER}`; openWA(igTop); }
 
   /* ---------- نصوص مركّبة ---------- */
   function planetInSign(k, s) {
