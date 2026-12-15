@@ -3126,8 +3126,8 @@ go()})();
       return '<a href="' + (c.slug && /^[a-z0-9-]+$/.test(c.slug) ? '/articles/' + c.slug + '/' : esc(readingURL('editorial',c._id,1))) + '" class="dfx-card" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>' + esc(c.tag) + '</b></span><span class="dfx-mid"><strong>' + esc(c.title) + '</strong><span class="dfx-lead">' + esc(c.lead || '') + '</span></span><span class="dfx-more">عرض المزيد<i aria-hidden="true">←</i></span></a>';
     }).join('') + '</div>' : '<p class="dfx-empty">لا عبور بارز في هذا اليوم.</p>');
   }
-  function calendar() {
-    var sel = new Date(window.AqDay.get()); if (!calMonth) calMonth = new Date(sel.getFullYear(), sel.getMonth(), 1);
+  function calendar(day) {
+    var sel = new Date(day.get()); if (!calMonth) calMonth = new Date(sel.getFullYear(), sel.getMonth(), 1);
     var y = calMonth.getFullYear(), m = calMonth.getMonth(), first = new Date(y, m, 1), lead = (first.getDay() + 1) % 7, n = new Date(y, m + 1, 0).getDate(), h = '';
     ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'].forEach(function (d) { h += '<i class="dfx-wd">' + d + '</i>'; });
     for (var i = 0; i < lead; i++) h += '<i></i>';
@@ -3137,17 +3137,19 @@ go()})();
     }
     return '<div class="dfx-cp-in"><div class="dfx-cp-bar"><button type="button" class="dfx-cp-x" aria-label="إغلاق">✕</button><div class="dfx-cp-nav"><button type="button" class="dfx-nav" data-nav="-1" aria-label="الشهر السابق">›</button><button type="button" class="dfx-nav" data-nav="1" aria-label="الشهر التالي">‹</button></div><h3>' + MON[m] + ' ' + y + '</h3></div><div class="dfx-grid">' + h + '</div><div class="dfx-fchips">' + A10.map(function (a, k) { return '<button type="button" class="dfx-fc' + (k === calF ? ' on' : '') + '" data-f="' + k + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + a[1] + '"/></svg>' + a[0] + '</button>'; }).join('') + '</div><p class="dfx-cp-note">النقطة الذهبية تعني يوم ولادة القمر أو اكتماله. اختر مجالًا لتُضاء الأيام التي يناسبها القمر.الأيام الجديدة تُفتح في يومها. أما الأيام التي مضت فتبقى مفتوحة دائمًا.</p></div>';
   }
-  function openCal() {
+  function openCal(day) {
+    day = day || window.AqDay;
     calMonth = null; var pg = document.getElementById('dfx-calpage'); if (pg) pg.remove();
-    pg = document.createElement('div'); pg.id = 'dfx-calpage'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.innerHTML = calendar(); document.body.appendChild(pg); document.documentElement.classList.add('dfx-lock');
+    pg = document.createElement('div'); pg.id = 'dfx-calpage'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.innerHTML = calendar(day); document.body.appendChild(pg); document.documentElement.classList.add('dfx-lock');
     pg.addEventListener('click', function (e) {
-      var fc = e.target.closest('.dfx-fc'); if (fc) { calF = calF === +fc.dataset.f ? -1 : +fc.dataset.f; pg.innerHTML = calendar(); return; }
+      var fc = e.target.closest('.dfx-fc'); if (fc) { calF = calF === +fc.dataset.f ? -1 : +fc.dataset.f; pg.innerHTML = calendar(day); return; }
       var nv = e.target.closest('.dfx-nav'), dy = e.target.closest('.dfx-day'), x = e.target.closest('.dfx-cp-x');
-      if (nv) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + (+nv.dataset.nav), 1); pg.innerHTML = calendar(); return; }
-      if (dy && !dy.disabled) { closeCal(); return window.AqDay.set(+dy.dataset.ms); }
+      if (nv) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + (+nv.dataset.nav), 1); pg.innerHTML = calendar(day); return; }
+      if (dy && !dy.disabled) { closeCal(); return day.set(+dy.dataset.ms); }
       if (x) closeCal();
     });
   }
+  window.AqOpenHomeCalendar = openCal;
   function closeCal() { var pg = document.getElementById('dfx-calpage'); if (pg) pg.remove(); document.documentElement.classList.remove('dfx-lock'); }
   function section() {
     var sec = document.createElement('section'); sec.id = 'dfx'; sec.setAttribute('aria-label', 'توقعات الأبراج');
@@ -3597,7 +3599,7 @@ go()})();
 
 /* ==== assets/js/home-now-transits.js ==== */
 /* العبورات الآن: صف عريض في الرئيسية + صفحة كاملة (غربي وفيدي، بطيئة، زوايا، تراجعات، أطوار القمر).
-   البيانات حيّة من محرك الموقع (window.AqTransit / window.Astro). المعاينة: ?dfxdate=YYYY-MM-DD تجرب تاريخًا آخر.
+   البيانات حيّة من محرك الموقع (window.AqTransit / window.Astro). تاريخ العبورات مستقل عن تاريخ توقعات البرج.
    نصوص هذا القسم كُتبت له، ونصوص السماء الموجودة تُستعمل كما هي ولا تُعدَّل. */
 (function () {
   'use strict';
@@ -3643,7 +3645,19 @@ go()})();
   var CNT = 0;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function T() { return window.AqTransit; }
-  function nowMs() { return T() ? T().now() : Date.now(); }
+  // A date chosen for general transits never changes the sign forecast cursor.
+  var pickedTransitMs = null, transitDateListeners = [];
+  function nowMs() { return pickedTransitMs == null ? Date.now() : pickedTransitMs; }
+  var transitDay = window.AqTransitDay = {
+    get: nowMs,
+    set: function (ms) {
+      var selected = new Date(ms), today = new Date();
+      if (!Number.isFinite(+selected)) return;
+      pickedTransitMs = selected.toDateString() === today.toDateString() ? null : +selected;
+      transitDateListeners.forEach(function (fn) { fn(); });
+    },
+    on: function (fn) { transitDateListeners.push(fn); }
+  };
   function fdate(ms) { return new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }); }
   function ayan(ms) { return 23.853 + (ms - Date.UTC(2000, 0, 1)) / (365.25 * 864e5) * 0.013969; }
   function wrap(x) { return ((x % 360) + 360) % 360; }
@@ -3832,12 +3846,11 @@ go()})();
       '<strong>' + esc(it.title) + '</strong><em>' + esc(it.sub) + '</em>' + (it.line ? '<small>' + esc(it.line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
-  var PILL = '<div class="nt-head"><a class="nt-pill" href="/transits/now/" aria-label="العبورات الفلكية الآن، افتح صفحة العبور واختر الحساب الغربي أو الفيدي"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> الآن</h2><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
-  /* شريط التواريخ: نفس شريط قسم التوقعات بالحرف (نفس الشيبس ونفس زر الشهر)
-     الاختيار يمر على window.AqDay، فالعبورات تُحسب من جديد على التاريخ المختار. */
+  var PILL = '<div class="nt-head"><a class="nt-pill" href="/transits/now/" aria-label="العبورات الفلكية الآن، افتح صفحة العبور واختر الحساب الغربي أو الفيدي"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> <span class="nt-period">الآن</span></h2><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
+  /* Calendar styling is shared; the selected date is local to general transits. */
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var CAL_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
-  function selectedMs() { return window.AqDay ? window.AqDay.get() : Date.now(); }
+  function selectedMs() { return transitDay.get(); }
   function endToday() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1).getTime(); }
   function chips() {
     var sel = new Date(selectedMs()), today = new Date(), out = '';
@@ -3849,7 +3862,7 @@ go()})();
     return out;
   }
   function daysBar() {
-    var cal = !!document.querySelector('#dfx .dfx-calbtn');
+    var cal = typeof window.AqOpenHomeCalendar === 'function';
     return '<div class="nt-days"><div class="nt-chips">' + chips() + '</div>' +
       (cal ? '<button type="button" class="nt-calbtn" aria-label="فتح تقويم الشهر">' + CAL_ICO + '<small class="nt-mon">' + MONTHS[new Date(selectedMs()).getMonth()] + '</small></button>' : '') +
       '</div>';
@@ -3857,6 +3870,14 @@ go()})();
   function renderHome() {
     var main = ITEMS.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
     HOME.innerHTML = PILL + daysBar() + '<div class="nt-track" tabindex="0">' + main.map(card).join('') + '</div>';
+    if (pickedTransitMs != null) {
+      var d = new Date(pickedTransitMs);
+      var label = d.getDate() + ' ' + MONTHS[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : '');
+      HOME.querySelector('.nt-period').textContent = 'في ' + label;
+      var explore = HOME.querySelector('.nt-pill');
+      explore.href = pageURL();
+      explore.setAttribute('aria-label', 'استكشف العبورات الفلكية في ' + label);
+    }
   }
   function pushH() { try { history.pushState({ nt: 1 }, ''); pushed++; } catch (e) { } }
   function closeTop() {
@@ -4047,17 +4068,16 @@ go()})();
   function mount() {
     var ts = document.getElementById('dfx-tr'); if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
     try { ITEMS = build(); } catch (e) { return false; }
-    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبارات الفلكية الآن، غربي وفيدي');
+    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبورات الفلكية، غربي وفيدي');
     ts.parentNode.insertBefore(HOME, ts); renderHome();
     HOME.addEventListener('click', function (e) {
       if (e.target.closest('[data-open-page]')) return location.assign(pageURL());
-      /* زر الشهر يفتح نفس تقويم قسم التوقعات، والشيبس تختار اليوم من نفس المفتاح */
-      if (e.target.closest('.nt-calbtn')) { var cb = document.querySelector('#dfx .dfx-calbtn'); if (cb) cb.click(); return; }
+      if (e.target.closest('.nt-calbtn')) { if (window.AqOpenHomeCalendar) window.AqOpenHomeCalendar(transitDay); return; }
       var ch = e.target.closest('.nt-chip');
-      if (ch) { if (!ch.disabled && window.AqDay) window.AqDay.set(+ch.getAttribute('data-ms')); return; }
+      if (ch) { if (!ch.disabled) transitDay.set(+ch.getAttribute('data-ms')); return; }
       // Cards are normal links to the selected transit, angle or phase.
     });
-    if (window.AqDay && window.AqDay.on) window.AqDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
+    transitDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
     return true;
   }
 
@@ -4077,8 +4097,14 @@ go()})();
     var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
     var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
     var rest = visible.filter(function (i) { return now.indexOf(i) < 0; });
-    var h = '<div class="nt-pg"><nav class="nt-chips" aria-label="اختيار نظام العبور"><a href="/transits/now/"' + (!school ? ' class="on" aria-current="page"' : '') + '>الكل</a><a href="/transits/now/?school=western"' + (school === 'western' ? ' class="on" aria-current="page"' : '') + '>الغربي</a><a href="/transits/now/?school=vedic"' + (school === 'vedic' ? ' class="on" aria-current="page"' : '') + '>الفيدي</a></nav><div class="nt-body">';
-    if (now.length) h += '<h2 class="nt-sec">الآن</h2><div class="nt-list">' + now.map(oneCard).join('') + '</div>';
+    var queryDate = pickedTransitMs == null ? '' : 'at=' + pickedTransitMs;
+    var schoolURL = function (s) { return '/transits/now/' + (queryDate || s ? '?' + queryDate + (queryDate && s ? '&' : '') + (s ? 'school=' + s : '') : ''); };
+    var h = '<div class="nt-pg"><nav class="nt-chips" aria-label="اختيار نظام العبور">' + [['','الكل'],['western','الغربي'],['vedic','الفيدي']].map(function (entry) {
+      return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
+    }).join('') + '</nav><div class="nt-body">';
+    var dateHeading = pickedTransitMs == null || new Date(pickedTransitMs).toDateString() === new Date().toDateString() ?
+      'الآن' : 'العبورات في ' + new Date(pickedTransitMs).toLocaleDateString('ar-EG', { day:'numeric',month:'long',year:'numeric' });
+    if (now.length) h += '<h2 class="nt-sec">' + esc(dateHeading) + '</h2><div class="nt-list">' + now.map(oneCard).join('') + '</div>';
     if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(oneCard).join('') + '</div>';
     if (!ITEMS.length) h += '<p class="nt-empty">لا توجد عبورات الآن.</p>';
     h += '</div></div>';
@@ -4110,8 +4136,8 @@ go()})();
     var root = document.getElementById('nowtr-standalone');
     if (!root || !window.Astro) return false;
     if (!ITEMS.length) {
-      var raw=new URLSearchParams(location.search).get('at')||'', ms=/^\d{13}$/.test(raw)?Number(raw):0;
-      if(window.AqDay && ms>=Date.UTC(2001,8,9) && ms<Date.UTC(2101,0,1)) window.AqDay.set(ms);
+      var raw=new URLSearchParams(location.search).get('at')||'', ms=/^-?\d{1,13}$/.test(raw)?Number(raw):NaN;
+      if(ms>=Date.UTC(1900,0,1) && ms<Date.UTC(2101,0,1)) pickedTransitMs = ms;
       try { ITEMS = build(); } catch (e) { return false; }
     }
     var want = root.getAttribute('data-nowtr-item') || null; try { want = (new URLSearchParams(location.search)).get('t') || want; } catch (e) { }

@@ -100,7 +100,8 @@
   const configs = [forecast, transits];
   const where = cfg => '#home ' + cfg.scope + ' ' + cfg.button;
   const roots = new Map();
-  let panel = null, opener = null, proxyOpener = null;
+  let panel = null, opener = null;
+  const dayFor = cfg => cfg === transits ? window.AqTransitDay : window.AqDay;
   const watched = '#dfx,.dfx-chips,.dfx-trk,.dfx-track,.dfx-days,#nowtr,.nt-chips,.nt-days';
   const updates = new MutationObserver(records => {
     const dirty = new Set();
@@ -126,8 +127,9 @@
     if (roots.size === configs.length) discovery.disconnect();
   }
   function sync(root, cfg) {
-    if (!root.isConnected || !window.AqDay) return;
-    const selected = noon(new Date(window.AqDay.get())), today = noon(new Date());
+    const day = dayFor(cfg);
+    if (!root.isConnected || !day) return;
+    const selected = noon(new Date(day.get())), today = noon(new Date());
     const dateButton = root.querySelector(cfg.button);
     if (dateButton && !dateButton.querySelector('.aq-date-label')) {
       const label = document.createElement('span');
@@ -180,7 +182,7 @@
     const heading = document.createElement('h2');
     heading.className = 'aq-cal-title';
     heading.id = 'aq-cal-title';
-    heading.textContent = 'اختر تاريخًا';
+    heading.textContent = opener?.cfg === transits ? 'اختر تاريخ العبورات' : 'اختر تاريخ التوقعات';
     box.prepend(heading);
     panel.setAttribute('aria-labelledby', heading.id);
     const month = bar.querySelector('h3');
@@ -200,8 +202,9 @@
     back.textContent = 'العودة لليوم';
     box.append(back);
     back.addEventListener('click', () => {
+      const day = dayFor(opener?.cfg);
       panel?.querySelector('.dfx-cp-x')?.click();
-      window.AqDay.set(Date.now());
+      day?.set(Date.now());
     });
   }
   const calendar = new MutationObserver(() => {
@@ -238,22 +241,8 @@
     });
   });
   document.addEventListener('click', e => {
-    const transitTrigger = e.target.closest?.(where(transits));
-    if (transitTrigger) {
-      // The existing home-transit handler clicks the upper trigger synchronously.
-      // Keep the actual opener, but let the native handler open the sole calendar.
-      const source = {cfg:transits, button:transitTrigger};
-      proxyOpener = source;
-      // Trusted browser clicks can flush microtasks before the event bubbles.
-      // The next event task, not the next microtask, bounds this handoff.
-      setTimeout(() => { if (proxyOpener === source) proxyOpener = null; }, 0);
-      return;
-    }
-    const forecastTrigger = e.target.closest?.(where(forecast));
-    if (forecastTrigger) {
-      opener = proxyOpener || {cfg:forecast, button:forecastTrigger};
-      proxyOpener = null;
-    }
+    const target = e.target.closest?.(where(transits) + ', ' + where(forecast));
+    if (target) opener = {cfg: target.matches(where(transits)) ? transits : forecast, button: target};
   }, true);
   calendar.observe(document.body, { childList: true });
   discovery.observe(document.getElementById('home') || document.body, { childList: true, subtree: true });
