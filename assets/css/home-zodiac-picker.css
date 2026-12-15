@@ -258,7 +258,7 @@ html body #home #dfx .aq-home-forecast-period {
   line-height: 1.55;
   vertical-align: .12em;
 }
-html body #home #dfx .aq-home-forecast-heading button.dfx-sgc {
+html body #home #dfx .aq-home-forecast-heading button.aq-home-sign-change {
   grid-column: 2;
   grid-row: 2;
   justify-self: start;
@@ -267,6 +267,10 @@ html body #home #dfx .aq-home-forecast-heading button.dfx-sgc {
   align-items: center !important;
   width: auto !important;
   min-height: 44px !important;
+  height: auto !important;
+  max-height: none !important;
+  font-family: inherit !important;
+  font-weight: 700;
   padding: 0 !important;
   margin: 0 !important;
   border: 0 !important;
@@ -278,7 +282,7 @@ html body #home #dfx .aq-home-forecast-heading button.dfx-sgc {
   font-size: .8rem !important;
   cursor: pointer;
 }
-#home #dfx .aq-home-forecast-heading button.dfx-sgc:focus-visible {
+#home #dfx .aq-home-forecast-heading button.aq-home-sign-change:focus-visible {
   outline: 2px solid #875923;
   outline-offset: 3px;
 }

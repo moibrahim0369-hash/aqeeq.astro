@@ -166,7 +166,7 @@
           heading.append(period);
           const button = document.createElement('button');
           button.type = 'button';
-          button.className = label.className;
+          button.className = 'aq-home-sign-change';
           button.setAttribute('data-pick', '1');
           button.setAttribute('aria-haspopup', 'dialog');
           button.append(...label.childNodes);
