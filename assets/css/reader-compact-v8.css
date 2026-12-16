@@ -1,0 +1,48 @@
+/* Keep the original reader and shared header; compact only its introduction. */
+@layer aq-reader-compact {
+html.aq-ivory-preview #dfx-sheet .dfx-s-img {
+  padding-top:10px!important;padding-bottom:12px!important;background:#fffdf9!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-s-img>.dfx-cons{
+  gap:7px!important;margin:0 0 9px!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-cons>.dfx-cn{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;
+  padding:4px 5px 5px!important;gap:1px 3px!important;align-items:center!important;
+  border:1px solid #ded0b8!important;border-radius:9px!important;
+  background:#fffefa!important;box-shadow:none!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-cn>svg,
+html.aq-ivory-preview #dfx-sheet .dfx-reader-character svg{
+  display:block!important;width:min(100%,61px)!important;height:clamp(31px,9vw,46px)!important;max-height:none!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-cn-l{
+  grid-column:1/-1!important;margin:0!important;line-height:1.2!important;
+  font-size:.72rem!important;gap:4px!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-cn-l i{
+  width:17px!important;height:17px!important;min-width:17px!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-cn-l i svg{width:11px!important;height:11px!important}
+html.aq-ivory-preview #dfx-sheet .dfx-s-top{margin:0 0 4px!important}
+html.aq-ivory-preview #dfx-sheet .dfx-s-top b{
+  display:inline-block!important;
+  font:600 .73rem/1.35 "IBM Plex Sans Arabic",Tajawal,Arial,sans-serif!important;
+  color:#705344!important;-webkit-text-fill-color:#705344!important;
+  border:1px solid #e7dcca!important;border-radius:999px!important;
+  padding:2px 7px!important;background:#faf6ee!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-s-img>.dfx-s-txt{
+  border:0!important;border-radius:0!important;padding:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-s-txt h3{
+  font:700 clamp(1.26rem,5.5vw,1.9rem)/1.35 "IBM Plex Sans Arabic",Tajawal,Arial,sans-serif!important;
+  color:#502e29!important;-webkit-text-fill-color:#502e29!important;max-width:none!important;
+}
+html.aq-ivory-preview #dfx-sheet .dfx-s-img>.aq-night-date{margin-top:3px!important;font-size:.76rem!important}
+html.aq-ivory-preview #dfx-sheet .dfx-facts{margin-top:9px!important;gap:6px!important}
+html.aq-ivory-preview #dfx-sheet .dfx-facts>div{min-height:43px!important;gap:1px!important;padding:4px 8px!important;border-radius:8px!important;background:#faf6ee!important;box-shadow:none!important}
+html.aq-ivory-preview #dfx-sheet .dfx-facts small{font-size:.72rem!important}
+html.aq-ivory-preview #dfx-sheet .dfx-facts b{font-size:.9rem!important}
+}

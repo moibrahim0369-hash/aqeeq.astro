@@ -1,0 +1,69 @@
+/* Daily detail: one modest title treatment, then a flat reading surface. */
+@layer aq-reader-editorial {
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-img{
+  padding:clamp(18px,5vw,37px) max(18px,calc((100% - 680px)/2)) 0!important;
+  background:var(--paper)!important;
+}
+html.aq-ivory-preview #dfx-sheet .aq-daily-heading{
+  order:-3;align-self:center;box-sizing:border-box;max-inline-size:100%;
+  margin:0!important;padding:9px clamp(16px,4vw,26px)!important;
+  text-align:center;font:750 clamp(1.2rem,5.5vw,1.95rem)/1.45 "IBM Plex Sans Arabic",Tajawal,Arial,sans-serif!important;
+  color:#fff9ee!important;-webkit-text-fill-color:#fff9ee!important;
+  border:1px solid #ac8257;border-radius:15px;background:linear-gradient(150deg,#75404b,#4e283c);
+  box-shadow:inset 0 1px 0 #ffffff21,0 4px 12px #56243823;
+}
+html.aq-ivory-preview #dfx-sheet .aq-daily-title-date{
+  display:block;margin-block-start:2px;color:#ffe5bf!important;-webkit-text-fill-color:#ffe5bf!important;
+  font:600 clamp(.78rem,3.5vw,.98rem)/1.5 "IBM Plex Sans Arabic",Tajawal,Arial,sans-serif;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-top,
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"]:has(.aq-daily-title-date) .aq-night-date{display:none!important}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"]:has(.aq-daily-title-date) .dfx-s-img>.dfx-cons{
+  margin-block-start:13px!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .aq-night-date{
+  order:-2!important;text-align:center;margin:6px 0 14px!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-img>.dfx-cons{
+  order:0!important;margin:0 0 11px!important;gap:12px!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-cons>.dfx-cn{
+  background:none!important;border:0!important;box-shadow:none!important;
+  padding:1px 4px!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-img>.dfx-facts{
+  order:1!important;margin:0!important;padding:9px 0!important;
+  border-block:1px solid #e7d7ba!important;gap:5px 12px!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-facts>div{
+  min-height:0!important;display:flex!important;align-items:baseline!important;flex-wrap:wrap;
+  gap:1px 5px!important;padding:1px 0!important;border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-img>.dfx-s-txt{
+  order:2!important;margin:17px 0 4px!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-txt h3{
+  font:700 clamp(1.42rem,6vw,2.15rem)/1.4 Amiri,Georgia,serif!important;
+  color:#702540!important;-webkit-text-fill-color:#702540!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-body{
+  padding:0 max(18px,calc((100% - 680px)/2)) 24px!important;width:100%!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-body :is(.dfx-lead,.dfx-more-body,.dfx-more-body .dfx-blk){
+  display:block!important;overflow:visible!important;max-height:none!important;
+  mask-image:none!important;-webkit-mask-image:none!important;-webkit-line-clamp:unset!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-body p{
+  font-size:clamp(1rem,4.45vw,1.125rem)!important;line-height:1.9!important;overflow-wrap:anywhere;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-body .dfx-lead{margin-block-end:13px!important}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-body h4{
+  margin-block:20px 5px!important;font-weight:700!important;
+}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-s-body .dfx-chg{
+  position:static!important;float:none!important;margin:4px 0 9px!important;
+  padding:4px 0!important;box-shadow:none!important;background:none!important;border:0!important;
+  color:#71483c!important;-webkit-text-fill-color:#71483c!important;min-height:32px!important;
+}
+}

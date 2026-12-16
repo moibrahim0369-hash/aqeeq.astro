@@ -1,0 +1,35 @@
+body[data-aq-public-reading="forecast-event"] {
+  background:#fffdf8;color:#382927;line-height:1.9;
+}
+.aq-event-main {
+  width:min(100%,716px);margin:auto;box-sizing:border-box;
+  padding:clamp(18px,5vw,37px) max(18px,4vw) 36px;
+}
+.aq-event-mast {
+  max-width:100%;width:fit-content;margin:0 auto 18px;padding:9px clamp(16px,4vw,26px);
+  border:1px solid #ac8257;border-radius:15px;background:linear-gradient(150deg,#75404b,#4e283c);
+  box-shadow:inset 0 1px 0 #ffffff21,0 4px 12px #56243823;
+  text-align:center;color:#fff9ee;
+}
+.aq-event-mast h1,.aq-event-main>h1 {
+  margin:0;font-size:clamp(1.18rem,5.3vw,1.92rem);line-height:1.45;font-weight:750;
+}
+.aq-event-main>h1,.aq-event-main h2 {color:#702540}
+.aq-event-mast p {margin:3px 0 0;font-size:.96rem;font-weight:650}
+.aq-event-mast time {display:block;margin-block-start:2px;color:#ffe5bf;font-size:.83rem}
+.aq-event-sky {
+  display:flex;flex-wrap:wrap;gap:4px 16px;padding:9px 0;border-block:1px solid #e7d7ba;
+  color:#6b4a39;font-size:.89rem;font-weight:650;
+}
+.aq-event-lead {font-weight:650}
+.aq-event-main h2 {font-size:clamp(1.15rem,4.5vw,1.35rem);margin:20px 0 4px}
+.aq-event-reading p {font-size:clamp(1rem,4.45vw,1.125rem);line-height:1.9;margin:0 0 .7em}
+.aq-event-footer {display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:20px;padding-top:14px;border-top:1px solid #e7d7ba}
+.aq-event-main a {color:#702540;text-underline-offset:.2em}
+.aq-event-art {text-align:center;margin:0 0 12px}
+.aq-event-art :is(.aq-z-event-art,.aq-z-event-icons) {display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.aq-event-art .aq-z-event-art {flex-wrap:wrap;gap:8px}
+.aq-event-art svg {width:clamp(34px,10vw,65px);height:clamp(27px,9vw,51px);overflow:visible;fill:none;stroke:#8b5836;stroke-width:2}
+.aq-event-art .aq-z-event-stars svg,.aq-event-art svg.aq-z-event-stars {stroke:#9b703e;stroke-width:2}
+.aq-event-art svg.aq-z-event-planet {width:clamp(26px,8vw,50px);stroke:#734139}
+.aq-event-art .aq-z-aspect-mark svg {width:17px;height:17px;stroke:#702540}
