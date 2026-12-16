@@ -58,7 +58,12 @@
   }
   const chartItems = () => Array.isArray(window.AqSkyChart?.items) ? window.AqSkyChart.items : [];
   function houses() {
-    const rows = chartItems().filter(i => lens[i.k] && hn[i.house - 1]).slice()
+    const rendered = all('#swc-houses .swt-h',document).flatMap(card => {
+      const house = digits(read(card,'.swt-hn'));
+      return all('.swt-hp[data-house-planet]',card).map(badge => ({k:badge.dataset.housePlanet,n:read(badge),house}));
+    });
+    const usable = rendered.length ? rendered : chartItems();
+    const rows = usable.filter(i => lens[i.k] && hn[i.house - 1]).slice()
       .sort((a,b) => a.house - b.house)
       .map(i => [i.n + ' في البيت ' + hn[i.house - 1],
         'تجمع القراءة بين ' + lens[i.k][0] + ' من جهة، وبين ' + areas[i.house - 1] + ' من جهة أخرى.']);
@@ -150,7 +155,7 @@
     requestAnimationFrame(sync);
   }
   const observer = new MutationObserver(schedule);
-  for (const id of ['swc-mine','sky-asp','swc-pgrid']) {
+  for (const id of ['swc-mine','sky-asp','swc-pgrid','swc-houses']) {
     const host = document.getElementById(id);
     if (host) observer.observe(host,{childList:true,subtree:true});
   }
