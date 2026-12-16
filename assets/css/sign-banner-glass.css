@@ -123,6 +123,9 @@ body.aq-live-sky-tabs #sky #swc-mine .swm-chg {
     transform:rotate(45deg)!important;animation:none!important;
   }
   body.aq-live-sky-tabs #sky #swc-mine .swm-chg[aria-expanded="true"]::after {transform:rotate(135deg)!important}
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban > [data-nxs] {
+    margin-block-start:clamp(10px,3vw,14px)!important;
+  }
   body.aq-live-sky-tabs #sky #swc-mine .swm-pk:not(.is-open) {display:none!important}
   body.aq-live-sky-tabs #sky #swc-mine .swm-day:empty {display:none!important}
 }
