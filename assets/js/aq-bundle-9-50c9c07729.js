@@ -3663,6 +3663,15 @@ go()})();
       '<g class="aq-z-star c"><circle cx="121" cy="61" r="4"/><path d="M121 58v6m-3-3h6"/></g>' +
       '<g class="aq-z-star d"><circle cx="12" cy="75" r="4.2"/><path d="M12 72v6m-3-3h6"/></g></svg>';
   }
+  // The transit rail shares the home forecast illustrations, not the forecast calculations.
+  if(shortHome) window.AqHomeTransitArt = function(points, degree, phase) {
+    var p=points[0];
+    if(!p || p[0]<0 || p[0]>=homeZodiacFigures.length)return '';
+    if(degree!=null)return homeSkyArt(points,degree,'angle','');
+    var sky=p[0]===7?'<img class="nt-ed-atlas" width="96" height="78" alt="" decoding="async" src="/assets/art/motifs/scorpius-atlas.svg?v=1">':homeZodiacSky(p[0]);
+    return '<span class="nt-ed-constellation" data-sign="'+p[0]+'">'+sky+
+      (homeArtUnit(p,phase?'phase':'planet',phase)||homeZodiacArt(p[0]))+'</span>';
+  };
   function dailyBtn() {
     var c = dailyCard(dsign, 1), sy = dailySynth(dsign), dd2 = dailyData(dsign), dl2 = 'القمر في بيتك ' + ORD[dd2.h] + ' (' + HT[dd2.h] + '). ' + ADV[dd2.m];
     if (shortHome && document.documentElement.hasAttribute('data-aq-home-stable')) {
@@ -4248,6 +4257,25 @@ go()})();
     return skyURL(q);
   }
   var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
+  function homeCard(it) {
+    var href=pageURL(it.id), isAspect=it.kind==='aspect', isRetro=it.kind==='retro';
+    var degree=isAspect?ASPA[it.asp]:null;
+    var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
+    var mode=isAspect?(['square','opp'].includes(it.asp)?'ruby':it.asp==='conj'?'gold':'jade'):
+      isRetro?'ruby':it.vedic?'plum':it.p==='moon'?'lunar':'gold';
+    var facts=isAspect ? [orbitNumber.format(degree)+'°', (it.orb<.01?'أقل من ٠٫٠١°':orbitNumber.format(it.orb)+'°')+' عن الدقة · '+(it.app?'تقترب':'تبتعد')] : [it.sub,it.line];
+    var preview=it.ecl?it.ecl.lead:isAspect?ASPT[it.asp]:isRetro?('في برج '+SG[it.s]+'. '+(RETRO[it.p]||'').replace(/^و/,'')):
+      (signRead(it.p,it.s)||(INTRO[it.p]||'').replace('{s}',SG[it.s]));
+    var points=isAspect?[[it.sA,it.p],[it.sB,it.q]]:[[it.s,it.p]];
+    var art=typeof window.AqHomeTransitArt==='function' && window.AqHomeTransitArt(points,degree,it.p==='moon'&&it.e!=null?phaseName(it.e):'');
+    var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':it.ecl?'تعمّق في القراءة':'تعمّق في العبور';
+    return '<a class="nt-card nt-editorial nt-ed-'+mode+'" href="'+esc(href)+'" data-id="'+esc(it.id)+'" data-kind="'+esc(it.kind)+'">'+
+      '<span class="nt-ed-heading"><strong>'+esc(it.title)+'</strong><span class="nt-ed-tags"><b>'+esc(status)+'</b><i>'+esc(it.school)+'</i></span></span>'+
+      '<span class="nt-ed-copy"><span class="nt-ed-facts">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>'+
+      (preview?'<span class="nt-ed-preview">'+esc(preview)+'</span>':'')+'</span>'+
+      '<span class="nt-vis nt-ed-art" aria-hidden="true">'+(art||visual(it))+'</span>'+
+      '<span class="nt-ed-cta">'+cta+' <i aria-hidden="true">←</i></span></a>';
+  }
   function card(it) {
     var open = '<a class="nt-card" href="' + esc(pageURL(it.id)) + '" data-id="' + esc(it.id) + '" data-kind="' + esc(it.kind) + '"';
     var status = it.kind === 'aspect' ? ASPN[it.asp] : it.kind === 'phase' ? 'طور القمر' : it.kind === 'retro' ? 'تراجع جارٍ' : 'الآن';
@@ -4292,7 +4320,7 @@ go()})();
   }
   function renderHome() {
     var main = currentHomeItems(ITEMS);
-    HOME.innerHTML = PILL + daysBar() + '<div class="nt-track" tabindex="0">' + main.map(card).join('') + '</div>';
+    HOME.innerHTML = PILL + daysBar() + '<div class="nt-track" tabindex="0">' + main.map(homeCard).join('') + '</div>';
     if (pickedTransitMs != null) {
       var d = new Date(pickedTransitMs);
       var label = d.getDate() + ' ' + MONTHS[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : '');

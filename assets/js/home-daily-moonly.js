@@ -1331,6 +1331,15 @@
       '<g class="aq-z-star c"><circle cx="121" cy="61" r="4"/><path d="M121 58v6m-3-3h6"/></g>' +
       '<g class="aq-z-star d"><circle cx="12" cy="75" r="4.2"/><path d="M12 72v6m-3-3h6"/></g></svg>';
   }
+  // The transit rail shares the home forecast illustrations, not the forecast calculations.
+  if(shortHome) window.AqHomeTransitArt = function(points, degree, phase) {
+    var p=points[0];
+    if(!p || p[0]<0 || p[0]>=homeZodiacFigures.length)return '';
+    if(degree!=null)return homeSkyArt(points,degree,'angle','');
+    var sky=p[0]===7?'<img class="nt-ed-atlas" width="96" height="78" alt="" decoding="async" src="/assets/art/motifs/scorpius-atlas.svg?v=1">':homeZodiacSky(p[0]);
+    return '<span class="nt-ed-constellation" data-sign="'+p[0]+'">'+sky+
+      (homeArtUnit(p,phase?'phase':'planet',phase)||homeZodiacArt(p[0]))+'</span>';
+  };
   function dailyBtn() {
     var c = dailyCard(dsign, 1), sy = dailySynth(dsign), dd2 = dailyData(dsign), dl2 = 'القمر في بيتك ' + ORD[dd2.h] + ' (' + HT[dd2.h] + '). ' + ADV[dd2.m];
     if (shortHome && document.documentElement.hasAttribute('data-aq-home-stable')) {
