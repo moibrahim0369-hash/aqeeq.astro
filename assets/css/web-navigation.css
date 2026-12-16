@@ -98,10 +98,10 @@
     min-width:0!important;
     padding:7px 8px 8px!important;
     gap:5px!important;
-    border:1px solid #bf984e!important;
+    border:1px solid #d1b687!important;
     border-radius:13px!important;
-    background:linear-gradient(149deg,#fff9e8 1%,#f3e0b2 61%,#eed6a2 100%)!important;
-    box-shadow:inset 0 1px 0 #fff9ea,0 2px 6px rgba(111,76,31,.13)!important;
+    background:linear-gradient(149deg,#fffefd 1%,#fcf7ed 64%,#f9f1e3 100%)!important;
+    box-shadow:inset 0 1px 0 #fff9ea,0 2px 6px rgba(111,76,31,.07)!important;
   }
   body.aq-live-sky-tabs #sky #swc #swp-houses .aq-house-planets-label {
     flex:1 0 100%!important;
