@@ -79,7 +79,7 @@ html body #home.aqh #nowtr .nt-editorial .nt-ed-cta {
 html body #home.aqh #nowtr .nt-editorial .nt-ed-art{
   grid-area:art;align-self:stretch;justify-self:stretch;position:relative!important;inset:auto!important;
   display:grid;place-items:center;width:100%!important;height:100%!important;max-width:none!important;min-height:0;
-  direction:rtl;overflow:hidden;pointer-events:none;
+  direction:rtl;overflow:hidden;pointer-events:none;transform:none!important;filter:none!important;
   background:radial-gradient(ellipse at 51% 57%,#f2dfb86b,transparent 70%);
 }
 #home #nowtr :is(.nt-ed-constellation,.nt-ed-art .aq-z-event-art){
