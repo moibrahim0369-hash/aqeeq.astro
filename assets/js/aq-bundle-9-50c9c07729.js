@@ -3371,16 +3371,38 @@ go()})();
     return t + (tail == null ? '…' : tail);
   }
   function hookTx(t) { return cutTx(t, 88, '…'); }
+  /* Decorative book-style zodiac emblems, not a map of star positions. */
+  var homeZodiacFigures = [
+    'M64 78c-9-4-14-14-14-26 0-10 6-17 14-17s14 7 14 17c0 12-5 22-14 26ZM50 46C44 54 31 54 26 45c-6-12 4-26 16-24 8 2 9 11 4 15-5 5-11 0-8-5M78 46c6 8 19 8 24-1 6-12-4-26-16-24-8 2-9 11-4 15 5 5 11 0 8-5M55 52h3m12 0h3m-12 14 3 2 3-2m-3 2v4',
+    'M43 37q-14-4-17-17-4 20 12 29l6 3m41-15q14-4 17-17 4 20-12 29l-6 3M46 37q18-10 36 0l4 23-10 15q-12 8-24 0L42 60Zm5 13 6 2m20-2-6 2M52 66q12-8 24 0v9H52zm7 3h1m8 0h1',
+    'M30 77V65c4-8 12-11 20-11s16 3 20 11v12H30ZM58 54c4-3 8-4 14-4 12 0 22 7 25 16v11H75M38 39a12 12 0 1 1 24 0 12 12 0 1 1-24 0Zm27-8a11 11 0 1 1 9 15M36 36q13 0 20-8m14 6q9 1 15-8M45 61l5 5 5-5m23-4 5 6 5-4',
+    'M44 56q0-15 20-15t20 15q0 18-20 18T44 56ZM45 49l-8-9m46 9 8-9M36 43q-10-1-13-10-2-7 3-11l4 11 7 1 5-8q6 9-6 17m56 0q10-1 13-10 2-7-3-11l-4 11-7 1-5-8q-6 9 6 17M46 55l-13 4-6 7m20-4-12 7-3 7m17-7-6 10m39-24 13 4 6 7m-20-4 12 7 3 7m-17-7 6 10M55 54h1m16 0h1m-15 9q6 4 12 0',
+    'M64 22q7-6 12 2 11-2 14 8 10 3 8 13 7 8 0 16 0 10-11 12-5 9-15 6-8 7-16 0-10 3-15-6-11-2-11-12-7-8 0-16-2-10 8-13 3-10 14-8 5-8 12-2ZM48 43q16-10 32 0l-3 17-13 9-13-9zm4 6 5 2m19-2-5 2m-11 5 4 3 4-3m-4 3v4m-13-5-9 2m10 1-7 5m32-8 9 2m-10 1 7 5',
+    'M66 20c-12 0-19 10-17 22l5 6 8 2c1 7-4 13-12 16l-9 13h46c-1-10-4-17-14-21l-2-11 6-3c4-10 1-22-11-24ZM50 36q17-2 23-12m3 19c7 6 6 16 11 25m-38-2c-4-11-6-21 0-31m36 37 14-25m-11 20 10-3m-8-1-4-10m7 6 10-4m-8 0-2-9m5 6 5-8',
+    'M64 22v47m-17 8h34m-27-8h20l7 8M36 35h56M60 26h8m-4-4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM36 36 24 58h24L36 36Zm56 0L80 58h24L92 36ZM23 58q3 11 13 11t13-11m30 0q3 11 13 11t13-11M61 44h6M62 50h4',
+    'M53 66c0-9 5-15 12-15s12 6 12 15c0 8-5 14-12 14s-12-6-12-14Zm4-10 16 0m-18 8h20m-19 8h18m-9-21c0-6 2-10 7-14s13-4 16-10-2-11-7-11-8 3-8 7l4-1M53 61l-9-10-7-1m16 18-11-6-11 2m24 10-10 3-8-1m39-14 10-10 8 1m-17 16 11-5 10 4m-23 7 11 3 8-1M44 51c-11 3-20-2-20-10l6 4 7-1 1-7q7 6 6 14m42 1c0-8 7-12 14-11l-4 5 2 6q-5 5-12 0',
+    'M35 24c20 2 25 11 33 25s18 21 35 23M35 24l17 47 51 1M31 73l70-53m-12 1 14-3-5 14M31 73l-6-1m6 1 0 7m8-13-2 9m2-9-8-1M59 40c7-5 14-5 20-4m-16 14c8 1 15 7 17 14',
+    'M31 27c6-8 15-7 20 0s0 15-6 17m17-12c3-9-4-15-9-12m-14 9c-7 5-12 12-10 18l7 6 13-6 6 6 2 17 8 8 4-5-5-7 1-13c9-3 19 2 21 9 2 8-3 13-9 13 12 8 25 0 25-11 0-5-2-9-6-13l-8 3-2-10 10 2 8-6c2 14 1 26-9 35M35 40h2m46 22q10-4 15 3',
+    'M44 23q18-8 39 1l-2 10-9 9 2 19q0 14-16 14T43 64l2-19-6-11 5-11Zm-3 13q18 5 39-1m-34 7q13 5 26 1m1 6q15-9 18-18m-14 24q20-3 21-15m-18 24q19 2 25-13m-72-6q-9 10 0 17m6 4q-8 10-3 14M56 54q7 2 12-1',
+    'M29 48q10-23 30-14l13-7-1 12 9 8-11 5-11-4q-15 13-29 0Zm14-9 7 2m-14 4h1m35 15q17-10 26 7-11 19-29 9l-13 5 2-10-9-9 11-4 12 2Zm7 9 5 2m8-5h1M23 65c11 7 19 5 24 2m34-33c9-4 17-2 24 3'
+  ];
+  function homeZodiacArt(i) {
+    return '<svg class="aq-z-illustration" viewBox="0 0 128 96" fill="none" focusable="false">' +
+      '<path class="aq-z-figure" d="' + homeZodiacFigures[i] + '"/>' +
+      '<g class="aq-z-star a"><circle cx="21" cy="28" r="4.5"/><path d="M21 24v8m-4-4h8"/></g>' +
+      '<g class="aq-z-star b"><circle cx="104" cy="23" r="5"/><path d="M104 19v8m-4-4h8"/></g>' +
+      '<g class="aq-z-star c"><circle cx="110" cy="61" r="4"/><path d="M110 58v6m-3-3h6"/></g>' +
+      '<g class="aq-z-star d"><circle cx="22" cy="75" r="4.2"/><path d="M22 72v6m-3-3h6"/></g></svg>';
+  }
   function dailyBtn() {
     var c = dailyCard(dsign, 1), sy = dailySynth(dsign), dd2 = dailyData(dsign), dl2 = 'القمر في بيتك ' + ORD[dd2.h] + ' (' + HT[dd2.h] + '). ' + ADV[dd2.m];
     if (shortHome && document.documentElement.hasAttribute('data-aq-home-stable')) {
-      var name = DS[dsign], stars = window.AqConstData && window.AqConstData[dsign];
-      var art = stars ? '<svg viewBox="-4 -4 128 88" fill="none"><path class="aq-z-path" d="' + esc(stars.d) + '"/>' +
-        stars.s.map(function (p,i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 === 0 ? 2.1 : 1.5) + '"/>'; }).join('') + '</svg>' : glyph(dsign,42);
+      var name = DS[dsign], art = homeZodiacArt(dsign);
+      var preview = cutTx(sy[2],138,'.') + ' ' + cutTx(sy[3],105,'…');
       return '<a class="dfx-card dfx-daily aq-home-sign-card" data-daily="1" href="' + esc(readingURL('daily','',1)) + '" style="--img:url(\'../../' + esc(c.cover) + '\')">' +
         '<span class="aq-z-label">برجك اليوم</span><strong class="aq-z-title">برج ' + esc(name) + '</strong>' +
         '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + art + '</span>' +
-        '<span class="aq-z-lead">' + esc(cutTx(sy[2],80,'.')) + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
+        '<span class="aq-z-lead">' + esc(preview) + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
     }
     return '<button type="button" class="dfx-card dfx-daily" data-daily="1" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>برجك اليوم</b><span class="dfx-pick" role="button" tabindex="0" data-pick="1" aria-label="اختر برجك"><span class="dfx-pi">' + glyph(dsign, 24) + '</span><i>اختر برجك</i></span></span><span class="dfx-mid dfx-gp"><small>طالع ' + DS[dsign] + '</small><strong>برج ' + DS[dsign] + '</strong><em class="dfx-tz">' + esc(cutTx(sy[2], 80, '.')) + '</em><em class="dfx-tz">' + esc(cutTx(sy[3], 62, '…')) + '</em></span><span class="dfx-more">عرض المزيد</span></button>';
   }
