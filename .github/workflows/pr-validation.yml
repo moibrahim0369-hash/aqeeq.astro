@@ -26,3 +26,9 @@ jobs:
         run: node tests/swiss-house-engine-comparison.test.js
       - name: Paymob and report-delivery contract
         run: node tests/paymob-delivery-contract.test.js
+      - name: Public reading layout and original canonical URLs
+        run: node scripts/sync-public-reading-pages.mjs --check
+      - name: Sitemap canonical contract
+        run: |
+          python3 scripts/audit-public-sitemap.py --root . --input sitemap.xml --output /tmp/audited-sitemap.xml --stamp "$(date -u +%F)"
+          python3 -c 'from xml.etree import ElementTree as E; import sys; n="{http://www.sitemaps.org/schemas/sitemap/0.9}loc"; a=[x.text for x in E.parse("sitemap.xml").iter(n)]; b=[x.text for x in E.parse("/tmp/audited-sitemap.xml").iter(n)]; assert a==b, "Sitemap includes noncanonical or duplicate URLs"'
