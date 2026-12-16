@@ -1041,6 +1041,15 @@
   function hookTx(t) { return cutTx(t, 88, '…'); }
   function dailyBtn() {
     var c = dailyCard(dsign, 1), sy = dailySynth(dsign), dd2 = dailyData(dsign), dl2 = 'القمر في بيتك ' + ORD[dd2.h] + ' (' + HT[dd2.h] + '). ' + ADV[dd2.m];
+    if (shortHome && document.documentElement.hasAttribute('data-aq-home-stable')) {
+      var name = DS[dsign], stars = window.AqConstData && window.AqConstData[dsign];
+      var art = stars ? '<svg viewBox="-4 -4 128 88" fill="none"><path class="aq-z-path" d="' + esc(stars.d) + '"/>' +
+        stars.s.map(function (p,i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 === 0 ? 2.1 : 1.5) + '"/>'; }).join('') + '</svg>' : glyph(dsign,42);
+      return '<a class="dfx-card dfx-daily aq-home-sign-card" data-daily="1" href="' + esc(readingURL('daily','',1)) + '" style="--img:url(\'../../' + esc(c.cover) + '\')">' +
+        '<span class="aq-z-label">برجك اليوم</span><strong class="aq-z-title">برج ' + esc(name) + '</strong>' +
+        '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + art + '</span>' +
+        '<span class="aq-z-lead">' + esc(cutTx(sy[2],80,'.')) + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
+    }
     return '<button type="button" class="dfx-card dfx-daily" data-daily="1" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>برجك اليوم</b><span class="dfx-pick" role="button" tabindex="0" data-pick="1" aria-label="اختر برجك"><span class="dfx-pi">' + glyph(dsign, 24) + '</span><i>اختر برجك</i></span></span><span class="dfx-mid dfx-gp"><small>طالع ' + DS[dsign] + '</small><strong>برج ' + DS[dsign] + '</strong><em class="dfx-tz">' + esc(cutTx(sy[2], 80, '.')) + '</em><em class="dfx-tz">' + esc(cutTx(sy[3], 62, '…')) + '</em></span><span class="dfx-more">عرض المزيد</span></button>';
   }
   function pickSheet() {
@@ -1272,7 +1281,7 @@
     window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
     function onClick(e) {
       if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
-      if (e.target.closest('a.dfx-highlight')) return;
+      if (e.target.closest('a.dfx-highlight, a.aq-home-sign-card')) return;
       var an = e.target.closest('.dfx-an'); if (an) return location.assign(readingURL('angle',an.dataset.asp,1));
       var pl = e.target.closest('.dfx-pl'); if (pl) return location.assign(readingURL('planet',pl.dataset.pl,1));
       var dd = e.target.closest('.dfx-daily'); if (dd) return location.assign(readingURL('daily','',1));
