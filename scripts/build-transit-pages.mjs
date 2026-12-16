@@ -5,14 +5,12 @@
    نص عادي داخل <p>، قابل للتحديد والنسخ. لا يلمس أي صفحة موجودة. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderCanonicalTransit } from './lib/canonical-transit-reader.mjs';
+import { renderPublicReading } from './lib/public-reading-shell.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DATA = path.join(ROOT, 'assets/data/transits');
 const OUT = path.join(ROOT, 'transits');
-// Pilot only: expand after browser and performance validation.
-const NATIVE_READER_PILOTS = new Set(['moon-in-taurus', 'neptune-in-aries']);
-const NATIVE_SHELL = fs.readFileSync(path.join(ROOT, 'live-sky/index.html'), 'utf8');
+const PUBLIC_SHELL = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const STAMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).release;
 
 const SIGNS = [
@@ -137,7 +135,7 @@ for (const f of files) {
     fs.mkdirSync(dir, { recursive: true });
     const slug = `${t.planet}-in-${t.sign}`;
     const article = page(t, list);
-    const output = NATIVE_READER_PILOTS.has(slug) ? renderCanonicalTransit(article, NATIVE_SHELL, slug) : article;
+    const output = renderPublicReading(article, PUBLIC_SHELL, `transits/${slug}/index.html`);
     fs.writeFileSync(path.join(dir, 'index.html'), output, 'utf8');
     count++;
   }
