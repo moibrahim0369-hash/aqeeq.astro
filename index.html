@@ -17,13 +17,17 @@
   html[data-aqr="home"] #home #dfx .aq-home-sign-card::before,
   html[data-aqr="home"] #home #dfx .aq-home-sign-card::after {content:none!important;display:none!important}
   html[data-aqr="home"] #home #dfx .aq-home-sign-card:focus-visible {outline:2px solid #6c3050!important;outline-offset:2px}
-  #home #dfx .aq-home-sign-card .aq-z-label {font:750 .75rem/1.4 Cairo,sans-serif;color:#654735}
+  #home #dfx .aq-home-sign-card .aq-z-label {font:750 .75rem/1.4 Cairo,sans-serif;color:#654735!important}
   #home #dfx .aq-home-sign-card .aq-z-title {font:900 clamp(1.3rem,5.1vw,1.72rem)/1.35 Cairo,sans-serif!important;color:#805114!important}
   #home #dfx .aq-home-sign-card .aq-z-art {
     position:relative!important; inset:auto!important; display:grid!important;
     place-items:center!important; inline-size:135px!important; block-size:83px!important;
-    margin:0!important; padding:0!important; pointer-events:none;
+    margin:0!important; padding:0!important; transform:none!important; pointer-events:none;
   }
+  #home #dfx .aq-home-sign-card :is(.aq-z-label,.aq-z-title,.aq-z-lead,.aq-z-read,.aq-z-read span) {
+    -webkit-text-fill-color:currentColor!important;
+  }
+  #home #dfx .aq-home-sign-card .aq-z-read span {color:inherit!important}
   #home #dfx .aq-home-sign-card .aq-z-orb {
     position:absolute; bottom:2px; left:50%; transform:translateX(-50%);
     width:60px; height:60px; border-radius:50%; border:1px solid #b88d464d;
@@ -33,11 +37,11 @@
   #home #dfx .aq-home-sign-card .aq-z-art svg {position:relative;z-index:1;width:128px;height:83px;color:#875021;overflow:visible}
   #home #dfx .aq-home-sign-card .aq-z-art .aq-z-path {stroke:#885317;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   #home #dfx .aq-home-sign-card .aq-z-art circle {fill:#fff9e6;stroke:#815016;stroke-width:1}
-  #home #dfx .aq-home-sign-card .aq-z-lead {font:650 .83rem/1.55 Cairo,sans-serif;color:#583f35;overflow-wrap:anywhere}
+  #home #dfx .aq-home-sign-card .aq-z-lead {font:650 .83rem/1.55 Cairo,sans-serif;color:#583f35!important;overflow-wrap:anywhere}
   #home #dfx .aq-home-sign-card .aq-z-read {
     display:inline-flex; align-items:center; justify-content:center; gap:7px; box-sizing:border-box;
     min-height:44px; max-width:100%; margin-top:4px; padding:5px 13px; border-radius:999px;
-    border:1px solid #c6a470; background:#fffaf0; color:#562236;
+    border:1px solid #c6a470; background:#fffaf0; color:#562236!important;
     font:800 .84rem/1.4 Cairo,sans-serif; box-shadow:0 3px 7px #683b2217;
   }
 }
