@@ -10909,6 +10909,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   (function articles() {
     var carousel = $('.aqh-carousel'), track = $('#aqh-track'); if (!carousel || !track) return;
     var prev = $('.aqh-car-prev'), next = $('.aqh-car-next'), msg = $('.aqh-car-msg');
+    var stableHome = document.documentElement.hasAttribute('data-aq-home-stable');
     var SRC = 'assets/data/featured-content.json';
     function state(s, text) { carousel.setAttribute('data-state', s); msg.hidden = !text; if (text) msg.innerHTML = text; }
     function fmt(a) { var parts = []; if (a.category) parts.push(esc(a.category)); if (a.date) parts.push(esc(a.date)); if (a.readMinutes) parts.push(a.readMinutes + ' دقائق قراءة'); return parts.join(' · '); }
@@ -10921,6 +10922,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       state('loading'); if (!track.querySelector('.aqh-article')) track.innerHTML = '<div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
       window.AQ_FC().then(function (j) {
         ARTICLES = ((j && j.articles) || []).map(function (a) { return { id: a.id, slug: a.slug, category: a.category, title: a.title, date: a.publishedAt, readMinutes: a.readingTime, image: a.coverImage, imageAlt: a.coverAlt, intro: a.excerpt, hook: a.hook, featured: a.featured }; });
+        if (stableHome) return; // Build the search index without repainting the homepage.
         if (!ARTICLES.length) { if (track.querySelector('.aqh-article')) { state('ready'); return; } track.innerHTML = ''; state('empty', '<p>لا يوجد محتوى حاليًا.</p>'); return; }
         /* الصف الأول: أحدث المقالات. الصف الثاني: اختيار عشوائي مرتب من بقية المقالات (بدون تكرار الصف الأول) */
         ARTICLES = ARTICLES.map(function (a, n) { return { a: a, n: n }; }).sort(function (x, y) { return String(y.a.date).localeCompare(String(x.a.date)) || y.n - x.n; }).map(function (x) { return x.a; });
@@ -10951,7 +10953,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, s: track.scrollLeft }; moved = false; track.classList.add('is-drag'); });
     window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true; if (moved) track.scrollLeft = drag.s - dx; });
     window.addEventListener('pointerup', function () { if (!drag) return; drag = null; track.classList.remove('is-drag'); });
-    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } var l = e.target.closest('.aqh-article-link'); if (l) { e.preventDefault(); openArticle(l.getAttribute('data-slug'), l); } else { var c = e.target.closest('.aqh-article'); if (c) { var a = $('.aqh-article-link', c); e.preventDefault(); openArticle(a.getAttribute('data-slug'), a); } } }, true);
+    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } if (stableHome) return; var l = e.target.closest('.aqh-article-link'); if (l) { e.preventDefault(); openArticle(l.getAttribute('data-slug'), l); } else { var c = e.target.closest('.aqh-article'); if (c) { var a = $('.aqh-article-link', c); e.preventDefault(); openArticle(a.getAttribute('data-slug'), a); } } }, true);
     document.addEventListener('keydown', function (e) { if (e.target === track && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
 
     /* --- تجديد تلقائي كل 30 ثانية: يتقدم المعرض خطوة، ويعود للبداية عند النهاية --- */
@@ -10968,7 +10970,19 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     /* --- فتح المحتوى: صفحة القراءة الداخلية (featured-content.js) --- */
     function openArticle(slug) { location.hash = '#featured-content/' + slug; }
     window.AqhArticles = { all: function () { return ARTICLES; }, open: openArticle };
-    load();
+    if (stableHome) {
+      state('ready'); update();
+      var loaded = false;
+      var prepare = function () {
+        if (loaded) return; loaded = true;
+        window.AQ_FC().then(function (j) {
+          ARTICLES = ((j && j.articles) || []).map(function (a) { return { slug:a.slug,title:a.title,category:a.category,intro:a.excerpt }; });
+        }).catch(function () { loaded = false; });
+      };
+      var idle = function () { if (window.requestIdleCallback) requestIdleCallback(prepare, { timeout:2000 }); else setTimeout(prepare, 250); };
+      document.addEventListener('aq:home-forecast-ready', idle, { once:true });
+      document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-aqh-search]')) prepare(); }, true);
+    } else load();
   })();
 
   /* =============== Search overlay (بحث في وجهات الموقع والمقالات المعروضة) =============== */
@@ -16407,7 +16421,7 @@ var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function icons(){document.querySelectorAll('.fc-chip[data-cat]').forEach(function(b){if(b.querySelector('.fc-chip-i'))return;var span=document.createElement('span');span.className='fc-chip-i';span.setAttribute('aria-hidden','true');span.innerHTML=TICO[b.getAttribute('data-cat')]||TICO['الفلك'];b.insertBefore(span,b.firstChild)})}
 function start(){
  var t=document.getElementById('aqh-track'),two=document.getElementById('aqh-track2');
- if(t&&two&&document.getElementById('aqh-row2'))window.AQ_FC().then(function(j){
+ if(!document.documentElement.hasAttribute('data-aq-home-stable')&&t&&two&&document.getElementById('aqh-row2'))window.AQ_FC().then(function(j){
  var all=(j.articles||[]).map(function(a,n){return {a:{id:a.id,slug:a.slug,category:a.category,title:a.title,date:a.publishedAt,readMinutes:a.readingTime,image:a.coverImage,imageAlt:a.coverAlt,intro:a.excerpt,hook:a.hook},n:n}}).sort(function(x,y){return String(y.a.date).localeCompare(String(x.a.date))||y.n-x.n}).map(function(x){return x.a});
  var top=all.slice(0,4),rest=['sade-sati','saturn-over-moon','saturn-hermetic-path','symbol-and-reading'].map(function(s){return all.find(function(a){return a.slug===s})}).filter(function(a){return a&&!top.some(function(x){return x.slug===a.slug})});
  if(top.length!==4||rest.length!==4||top.concat(rest).some(function(a){return !a.slug||!a.title||!a.image}))return;
@@ -16823,6 +16837,7 @@ function run(){
   var l=(j.articles||[]).map(function(a,n){return {a:{id:a.id,slug:a.slug,category:a.category,title:a.title,date:a.publishedAt,image:a.coverImage,imageAlt:a.coverAlt,intro:a.excerpt,hook:a.hook},n:n}}).sort(function(x,y){return String(y.a.date).localeCompare(String(x.a.date))||y.n-x.n}).map(function(x){return x.a});
   build(l)}).catch(function(){})}
 function start(){
+ if (document.documentElement.hasAttribute('data-aq-home-stable')) { var sec=document.getElementById('aqh-articles'); if(sec) shortcuts(sec); return; }
  var t=document.getElementById('aqh-track');if(!t)return;
  new MutationObserver(function(){setTimeout(run,60)}).observe(t,{childList:true});
  document.addEventListener('home:latest-ready',function(){setTimeout(run,120)});
@@ -19099,7 +19114,7 @@ window.AQ_REVIEW_OPEN=false;document.documentElement.classList.add("aq-review-op
    منشور بموافقة المالك (ثبت 2 ديسمبر 20:14). */
 (function () {
   'use strict';
-  if (window.__aqRotate) return;
+  if (window.__aqRotate || document.documentElement.hasAttribute('data-aq-home-stable')) return;
   window.__aqRotate = 1;
   var EVERY = 15 * 60 * 1000, ROW1 = 12, ROW2 = 10, BOLD = 10;
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';

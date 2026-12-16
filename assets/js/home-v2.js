@@ -377,6 +377,7 @@
   (function articles() {
     var carousel = $('.aqh-carousel'), track = $('#aqh-track'); if (!carousel || !track) return;
     var prev = $('.aqh-car-prev'), next = $('.aqh-car-next'), msg = $('.aqh-car-msg');
+    var stableHome = document.documentElement.hasAttribute('data-aq-home-stable');
     var SRC = 'assets/data/featured-content.json';
     function state(s, text) { carousel.setAttribute('data-state', s); msg.hidden = !text; if (text) msg.innerHTML = text; }
     function fmt(a) { var parts = []; if (a.category) parts.push(esc(a.category)); if (a.date) parts.push(esc(a.date)); if (a.readMinutes) parts.push(a.readMinutes + ' دقائق قراءة'); return parts.join(' · '); }
@@ -389,6 +390,7 @@
       state('loading'); if (!track.querySelector('.aqh-article')) track.innerHTML = '<div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div><div class="aqh-article-skel" aria-hidden="true"><i></i><i></i><i class="s"></i></div>';
       window.AQ_FC().then(function (j) {
         ARTICLES = ((j && j.articles) || []).map(function (a) { return { id: a.id, slug: a.slug, category: a.category, title: a.title, date: a.publishedAt, readMinutes: a.readingTime, image: a.coverImage, imageAlt: a.coverAlt, intro: a.excerpt, hook: a.hook, featured: a.featured }; });
+        if (stableHome) return; // Build the search index without repainting the homepage.
         if (!ARTICLES.length) { if (track.querySelector('.aqh-article')) { state('ready'); return; } track.innerHTML = ''; state('empty', '<p>لا يوجد محتوى حاليًا.</p>'); return; }
         /* الصف الأول: أحدث المقالات. الصف الثاني: اختيار عشوائي مرتب من بقية المقالات (بدون تكرار الصف الأول) */
         ARTICLES = ARTICLES.map(function (a, n) { return { a: a, n: n }; }).sort(function (x, y) { return String(y.a.date).localeCompare(String(x.a.date)) || y.n - x.n; }).map(function (x) { return x.a; });
@@ -419,7 +421,7 @@
     track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, s: track.scrollLeft }; moved = false; track.classList.add('is-drag'); });
     window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true; if (moved) track.scrollLeft = drag.s - dx; });
     window.addEventListener('pointerup', function () { if (!drag) return; drag = null; track.classList.remove('is-drag'); });
-    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } var l = e.target.closest('.aqh-article-link'); if (l) { e.preventDefault(); openArticle(l.getAttribute('data-slug'), l); } else { var c = e.target.closest('.aqh-article'); if (c) { var a = $('.aqh-article-link', c); e.preventDefault(); openArticle(a.getAttribute('data-slug'), a); } } }, true);
+    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } if (stableHome) return; var l = e.target.closest('.aqh-article-link'); if (l) { e.preventDefault(); openArticle(l.getAttribute('data-slug'), l); } else { var c = e.target.closest('.aqh-article'); if (c) { var a = $('.aqh-article-link', c); e.preventDefault(); openArticle(a.getAttribute('data-slug'), a); } } }, true);
     document.addEventListener('keydown', function (e) { if (e.target === track && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
 
     /* --- تجديد تلقائي كل 30 ثانية: يتقدم المعرض خطوة، ويعود للبداية عند النهاية --- */
@@ -436,7 +438,19 @@
     /* --- فتح المحتوى: صفحة القراءة الداخلية (featured-content.js) --- */
     function openArticle(slug) { location.hash = '#featured-content/' + slug; }
     window.AqhArticles = { all: function () { return ARTICLES; }, open: openArticle };
-    load();
+    if (stableHome) {
+      state('ready'); update();
+      var loaded = false;
+      var prepare = function () {
+        if (loaded) return; loaded = true;
+        window.AQ_FC().then(function (j) {
+          ARTICLES = ((j && j.articles) || []).map(function (a) { return { slug:a.slug,title:a.title,category:a.category,intro:a.excerpt }; });
+        }).catch(function () { loaded = false; });
+      };
+      var idle = function () { if (window.requestIdleCallback) requestIdleCallback(prepare, { timeout:2000 }); else setTimeout(prepare, 250); };
+      document.addEventListener('aq:home-forecast-ready', idle, { once:true });
+      document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-aqh-search]')) prepare(); }, true);
+    } else load();
   })();
 
   /* =============== Search overlay (بحث في وجهات الموقع والمقالات المعروضة) =============== */

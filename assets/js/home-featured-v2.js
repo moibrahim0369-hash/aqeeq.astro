@@ -55,6 +55,7 @@ function run(){
   var l=(j.articles||[]).map(function(a,n){return {a:{id:a.id,slug:a.slug,category:a.category,title:a.title,date:a.publishedAt,image:a.coverImage,imageAlt:a.coverAlt,intro:a.excerpt,hook:a.hook},n:n}}).sort(function(x,y){return String(y.a.date).localeCompare(String(x.a.date))||y.n-x.n}).map(function(x){return x.a});
   build(l)}).catch(function(){})}
 function start(){
+ if (document.documentElement.hasAttribute('data-aq-home-stable')) { var sec=document.getElementById('aqh-articles'); if(sec) shortcuts(sec); return; }
  var t=document.getElementById('aqh-track');if(!t)return;
  new MutationObserver(function(){setTimeout(run,60)}).observe(t,{childList:true});
  document.addEventListener('home:latest-ready',function(){setTimeout(run,120)});
