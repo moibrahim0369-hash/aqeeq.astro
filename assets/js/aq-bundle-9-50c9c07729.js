@@ -3234,7 +3234,7 @@ go()})();
   function homeForecastCard(card) {
     return '<a class="dfx-card aq-home-sign-card ' + card.variant + '" href="' + esc(card.href) +
       '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1"' : '') +
-      (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '"' : '') + '>' +
+      (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '" data-aq-art-key="' + esc(card.artKey) + '"' : '') + '>' +
       '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' +
       '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + card.art + '</span>' +
       '<span class="aq-z-lead">' + card.lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
@@ -3244,9 +3244,47 @@ go()})();
     return selected.toDateString() === now.toDateString() ? 'برجك اليوم' :
       new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(selected);
   }
-  function homeSkyArt(points) {
-    return window.AqConsFig && window.AqConstData && points.length ? '<span class="aq-z-pair n'+points.length+'">'+
-      points.map(function(p){return window.AqConsFig(p[0],p[1],'');}).join('')+'</span>' : '';
+  /* Illustrated celestial motifs; reading data and the actual signs are unchanged. */
+  var homePlanetEtch = {
+    moon:'M34 6C18 3 8 15 8 29c0 15 13 26 27 23 6-1 11-5 14-10-11 5-24-1-28-10-5-11 0-21 13-26z M21 25l-3 4 4 1m0 6q4 2 7 0M38 14v10m-5-5h10m3 10v6m-3-3h6',
+    sun:'M28 14a14 14 0 1 0 0 28 14 14 0 0 0 0-28zM28 2v6m0 40v6M2 28h6m40 0h6M9 9l5 5m28 28 5 5M47 9l-5 5M14 42l-5 5M21 27h2m10 0h2m-11 7q4 3 8 0',
+    mercury:'M13 34q-3-13 7-21 8-6 17-1 6 3 8 11l1 12H13zM13 35h35l-4 6H13zM24 41v7m-5 0h17M11 31C4 25 5 16 4 12q9 2 13 8m22 0q6-7 14-7-1 12-11 18M9 17l5 9m35-9-5 8M22 19q5-4 10-2',
+    venus:'M28 7a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM28 33v16m-8-8h16m-14-24 4-4m9 9-5 5M44 7v8m-4-4h8M8 30v8m-4-4h8',
+    mars:'M39 36H13q-3-8 1-15 5-11 16-11 11 0 16 10l-7 4zm-22 0 2 10h21m-13-21 4 5h8m-16-12 4-4m14-4 8-6m-6 0h6v6M8 41l-4 4m45-9h4',
+    jupiter:'M28 8a20 20 0 1 0 0 40 20 20 0 0 0 0-40zM12 18q16 7 32-1m-35 9q10 4 20 2m10-1 8-3M10 36q15 7 36-2m-30 8 17 1m-1-15a4 3 0 1 0 8 0 4 3 0 1 0-8 0',
+    saturn:'M28 10a17 17 0 1 0 0 34 17 17 0 0 0 0-34zM12 23C2 29 0 34 5 38c5 5 24 0 37-8 13-8 16-14 11-17-3-2-8-1-13 1M16 19q9 3 18 2m-17 18q8 2 15-1',
+    uranus:'M28 8a19 19 0 1 0 0 38 19 19 0 0 0 0-38zM9 17q-6 0-5 4c1 6 10 17 25 25s23 9 24 4-4-11-9-16M16 17q12 4 20 17m-7-22q6 6 13 14',
+    neptune:'M28 16a15 15 0 1 0 0 30 15 15 0 0 0 0-30zM28 4v37m-4-32 4-5 4 5M18 12v9q0 10 10 10t10-10v-9m-4 4 4-4 4 4m-28 0 4-4 4 4M4 42q6 5 12 0m26 0q6 5 11 0',
+    pluto:'M28 10a18 18 0 1 0 0 36 18 18 0 0 0 0-36zM28 24q-5-7-9-3-6 6 9 15 15-9 9-15-4-4-9 3M15 16l2-2m19 26 4-3M5 12v8m-4-4h8m40 23v8m-4-4h8'
+  };
+  var homeAspectEtch = {
+    0:'<path d="M13.5 6.5 18 2"/><circle cx="10" cy="12" r="6"/>',
+    60:'<path d="M12 2 21 18H3zm0 20L3 6h18z"/>',
+    90:'<rect x="5" y="5" width="14" height="14" rx="1"/>',
+    120:'<path d="m12 4 9 16H3z"/>',
+    180:'<circle cx="6" cy="18" r="4"/><circle cx="18" cy="6" r="4"/><path d="m9 15 6-6"/>'
+  };
+  function homeAspectDegree(n) {
+    if(!Number.isFinite(n))return null;
+    var a=Math.min(n,360-n);
+    return Object.hasOwn(homeAspectEtch,a)?a:null;
+  }
+  function homeAspectTone(n) {
+    return n==null?'':n===90||n===180?' aq-aspect-ruby':n===60||n===120?' aq-aspect-jade':' aq-aspect-bronze';
+  }
+  function homeSkyArt(points,degree) {
+    if(!points.length)return '';
+    var angle=degree==null?'':'<span class="aq-z-aspect-mark" data-angle="'+degree+'"><svg viewBox="0 0 24 24" focusable="false">'+homeAspectEtch[degree]+'</svg></span>';
+    return '<span class="aq-z-event-art n'+points.length+'">'+points.map(function(p,i){
+      var sg=p[0],key=p[1],z=homeZodiacFigures[sg],planet=homePlanetEtch[key],name=PI[key]&&PI[key][0];
+      if(!z||!planet||!name)return '';
+      var map=(window.AqConstData||[])[sg];
+      var backdrop=map?'<svg class="aq-z-event-stars" viewBox="-4 -4 136 96" focusable="false"><path d="'+esc(map.d)+'"/></svg>':'';
+      return (i===1?angle:'')+'<span class="aq-z-event-pair" data-body="'+esc(key)+'" data-sign="'+sg+'"><span class="aq-z-event-icons">'+backdrop+
+        '<svg class="aq-z-event-planet" viewBox="0 0 56 56" focusable="false"><path d="'+planet+'"/></svg>'+
+        '<svg class="aq-z-event-sign" viewBox="0 0 128 96" focusable="false"><path class="aq-z-event-outline" d="'+z[0]+'"/><path class="aq-z-event-line" d="'+z[1]+'"/></svg>'+
+        '</span><span class="aq-z-event-caption">'+esc(name+' · '+DS[sg])+'</span></span>';
+    }).join('')+'</span>';
   }
   function homeReadingLead(meta,lead) {
     return '<span class="aq-z-meta">'+esc(meta)+'</span><span class="aq-z-topic">'+esc(lead)+'</span>';
@@ -3255,19 +3293,21 @@ go()})();
     return 'assets/images/daily/'+(PLIMG[info.sky[0][1]]||SIGNIMG[info.sky[0][0]])+'.jpg';
   }
   function homeContextCard(info,slot,ms) {
+    var shape=info.id.match(/^(?:quick|long-angle):\d+:\d+:(\d+)$/);
+    var angle=homeAspectDegree(shape?Number(shape[1]):NaN);
     return {
-      slot:slot,key:info.id,variant:'dfx-highlight aq-home-context-card',
+      slot:slot,key:info.id,artKey:JSON.stringify(info.sky),variant:'dfx-highlight aq-home-context-card'+homeAspectTone(angle),
       href:readingURL('context',info.id,1),cover:homeContextCover(info),
       badge:slot==='moon' && new Date(ms).toDateString()!==new Date().toDateString() ? 'موضع القمر' : info.badge,
-      title:info.title,art:homeSkyArt(info.sky),lead:homeReadingLead(info.meta,info.lead)
+      title:info.title,art:homeSkyArt(info.sky,angle),lead:homeReadingLead(info.meta,info.lead)
     };
   }
   function homeEventCard(item) {
-    var tag=item.tag.split(' · ');
+    var tag=item.tag.split(' · '), angle=homeAspectDegree(item.source.kind==='aspect'?item.source.degree:NaN);
     return {
-      slot:'event',key:item.event,variant:'dfx-highlight',href:readingURL('highlight',item.event,1),
+      slot:'event',key:item.event,artKey:JSON.stringify(item.sky),variant:'dfx-highlight'+homeAspectTone(angle),href:readingURL('highlight',item.event,1),
       cover:item.cover,badge:tag[0] === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : tag[0],title:item.title,
-      art:homeSkyArt(item.sky),lead:homeReadingLead('تأثير على برج '+DS[dsign]+(tag[1]?' · '+tag[1]:''),item.lead)
+      art:homeSkyArt(item.sky,angle),lead:homeReadingLead('تأثير على برج '+DS[dsign]+(tag[1]?' · '+tag[1]:''),item.lead)
     };
   }
   function homeRailCards(ms) {
@@ -3314,9 +3354,9 @@ go()})();
           var t=document.createElement('template');t.innerHTML=homeForecastCard(model);
           var fresh=t.content.firstElementChild;
           if(!old){track.appendChild(fresh);return;}
-          if(old.dataset.aqKey!==model.key||old.querySelector('.aq-z-title').textContent!==model.title){
+          if(old.dataset.aqKey!==model.key||old.dataset.aqArtKey!==model.artKey||old.querySelector('.aq-z-title').textContent!==model.title){
             // Preserve the rail and the position of the card while updating the event.
-            old.className=fresh.className;old.dataset.aqKey=model.key;
+            old.className=fresh.className;old.dataset.aqKey=model.key;old.dataset.aqArtKey=model.artKey;
             old.style.cssText=fresh.style.cssText;old.replaceChildren.apply(old,Array.from(fresh.childNodes));
           } else {
             ['.aq-z-label','.aq-z-meta','.aq-z-topic'].forEach(function(sel){
