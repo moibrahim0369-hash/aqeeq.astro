@@ -253,10 +253,15 @@
     var host = $('swc-houses'); if (!host) return;
     var ch = st.ch, key = ch.asc.toFixed(2) + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
     var angs = [['الطالع', ch.asc], ['الغارب', ch.asc + 180], ['وسط السماء', ch.mc], ['وتد الأرض', ch.mc + 180]];
-    var h = '<div class="swt-angles">' + angs.map(function (a) { var s = Math.floor(mod(a[1]) / 30); return '<div class="swt-ang"><span class="swt-ang-i">' + sgIc(s) + '</span><div class="swt-ang-t"><small>' + a[0] + '</small><b>' + SIGNS_AR[s] + '</b><span>' + dmb(a[1]) + '</span></div></div>'; }).join('') + '</div>';
+    var native = document.body.classList.contains('aq-live-sky-tabs');
+    var h = native ? '<div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';
+    h += '<div class="swt-angles">' + angs.map(function (a) { var s = Math.floor(mod(a[1]) / 30); return '<div class="swt-ang"><span class="swt-ang-i">' + sgIc(s) + '</span><div class="swt-ang-t"><small>' + a[0] + '</small><b>' + SIGNS_AR[s] + '</b><span>' + dmb(a[1]) + '</span></div></div>'; }).join('') + '</div>';
+    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الفلكية</h3><p>تعرّف على مجال كل بيت، وبرج بدايته، والكواكب الموجودة فيه.</p></div>';
     h += '<div class="swt-hs">' + ch.cusps.map(function (c, i) {
       var s = Math.floor(mod(c) / 30), ps = st.items.filter(function (it) { return it.house === i + 1; }).map(function (it) { return '<span class="swt-hp"><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>'; }).join('');
-      return '<div class="swt-h"><span class="swt-hn">' + (i + 1) + '</span><div class="swt-ht"><b>البيت ' + HOUSE_AR[i] + '</b><small>' + HOUSE_AREA[i] + '</small></div><span class="swt-hc">' + sgIc(s) + SIGNS_AR[s] + ' ' + dmb(c) + '</span>' + (ps ? '<div class="swt-hps">' + ps + '</div>' : '') + '</div>';
+      var cusp = sgIc(s) + SIGNS_AR[s] + ' ' + dmb(c);
+      if (native) cusp = '<small>بداية البيت</small><span class="aq-house-cusp-value">' + cusp + '</span>';
+      return '<div class="swt-h"><span class="swt-hn">' + (i + 1) + '</span><div class="swt-ht"><b>البيت ' + HOUSE_AR[i] + '</b><small>' + HOUSE_AREA[i] + '</small></div><span class="swt-hc">' + cusp + '</span>' + (ps ? '<div class="swt-hps">' + (native ? '<small class="aq-house-planets-label">الكواكب في البيت</small>' : '') + ps + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     host.innerHTML = h; queueUp();
   }
