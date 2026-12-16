@@ -902,12 +902,14 @@
     }); } catch (_) { return []; }
   }
   function homeForecastCard(card) {
+    var art=card.art, facts=card.facts;
+    if(facts&&facts.length) art='<span class="aq-z-event-stage">'+art+
+      '<span class="aq-z-facts">'+facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span></span>';
     return '<a class="dfx-card aq-home-sign-card ' + card.variant + '" href="' + esc(card.href) +
       '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1"' : '') +
       (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '" data-aq-art-key="' + esc(card.artKey) + '"' : '') + '>' +
       '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' +
-      (card.facts && card.facts.length ? '<span class="aq-z-facts">' + card.facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('') + '</span>' : '') +
-      '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + card.art + '</span>' +
+      '<span class="dfx-cc aq-z-art"'+(facts&&facts.length?'':' aria-hidden="true"')+'><span class="aq-z-orb" aria-hidden="true"></span>' + art + '</span>' +
       '<span class="aq-z-lead">' + card.lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
   }
   function homeForecastBadge(ms) {
@@ -963,10 +965,15 @@
     if(!points.length)return '';
     if(mode==='angle'&&points.length===2&&degree!=null) {
       var p=homePlanetEtch[points[0][1]],q=homePlanetEtch[points[1][1]];
-      return '<span class="aq-z-duet"><svg class="aq-z-duet-picture" viewBox="0 0 126 66" focusable="false">'+
-        '<path class="aq-z-duet-orbit" d="M8 50Q62 19 119 31 M62 16v7m-3-3h6"/>'+
-        '<g class="aq-z-duet-body" transform="translate(67 9) scale(.97)"><path d="'+p+'"/></g>'+
-        '<g class="aq-z-duet-body" transform="translate(4 2) scale(.97)"><path d="'+q+'"/></g></svg></span>';
+      if(!p||!q)return '';
+      return '<span class="aq-z-duet"><svg class="aq-z-duet-picture" viewBox="0 0 112 111" aria-hidden="true" focusable="false">'+
+        '<path class="aq-z-duet-orbit" d="M15 88Q-1 68 37 39T96 23Q113 36 91 70T15 88"/>'+
+        '<g class="aq-z-aspect-engraving" data-angle="'+degree+'" transform="translate(18 14) scale(3.15)">'+homeAspectEtch[degree]+'</g>'+
+        '<g class="aq-z-duet-body" transform="translate(61 4) scale(.83)"><path d="'+p+'"/></g>'+
+        '<g class="aq-z-duet-body" transform="translate(5 60) scale(.81)"><path d="'+q+'"/></g>'+
+        '<circle class="aq-z-engraving-star" cx="18" cy="54" r="2"/>'+
+        '<circle class="aq-z-engraving-star" cx="91" cy="70" r="2"/>'+
+        '<path class="aq-z-duet-orbit" d="M24 23v8m-4-4h8m58 58v8m-4-4h8"/></svg></span>';
     }
     return '<span class="aq-z-event-art aq-z-visual-single">'+homeArtUnit(points[0],mode,phase)+'</span>';
   }
@@ -1586,8 +1593,8 @@
     if (firstPaint) document.dispatchEvent(new Event('aq:home-forecast-ready'));
     loadEditorial(false);
   }
-  /* v53: phone back gesture/button closes the home readers/popups (sheet, sign popup, calendar) */
-  (function () {
+  /* History entries belong to overlays, never to the standalone reading page. */
+  if (!reader) (function () {
     var IDS = ['dfx-sheet', 'dfx-pk', 'dfx-calpage'], pushed = 0, ign = 0;
     function live() { return IDS.filter(function (i) { return document.getElementById(i); }).length; }
     new MutationObserver(function () {
