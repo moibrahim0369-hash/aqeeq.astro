@@ -136,9 +136,11 @@
   html[data-aqr="home"] #home #nowtr .nt-card .nt-tags .nt-v {background:#eee9f3!important;color:#57436a!important;border-color:#cdbed9!important}
   html[data-aqr="home"] #home #nowtr .nt-card[data-kind="retro"] .nt-tags b {background:#fae8e7!important;color:#862c40!important;border-color:#e6b9be!important}
   html[data-aqr="home"] #home #nowtr .nt-card:focus-visible {outline-color:#6c3050!important}
-  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn {
-    filter:sepia(.35) saturate(.7) brightness(.77)!important;
-  }
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn :is(svg,.l,.c,.x) {filter:none!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .l {stroke:#9b6d34!important;stroke-width:1.15!important;stroke-opacity:.85!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .c {fill:#805123!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .x {stroke:#a77236!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .h {display:none!important}
 }
 
 /* Home: separate forecast and celestial card rails without changing their cards or data. */
