@@ -76,3 +76,19 @@ html body nav#aqh-menu.aqh-menu.aq-editorial-drawer .aqn-acc-panel a,html body n
 /* اختصارات خفيفة للموبايل. */
 header.aqh-header .aq-strip{scroll-behavior:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;contain:layout paint}
 header.aqh-header .aq-strip :is(a,button){touch-action:pan-x manipulation}
+
+/* Static polish: remove only the decorative sweep from transit icons and dialog actions. */
+@layer aqStaticReadingControls {
+  html body :is(#sky,#signs) .swt-bar .swt-t::after,
+  html body :is(#dfx-tr,#dfx,#nowtr) :is(.dfx-sgb,.dfx-sgi)::after,
+  html body .aqm-sheet :is(.aqm-foot-close,.aqm-foot-next)::after,
+  html body #dfx-sheet .dfx-foot :is(.dfx-foot-close,.dfx-foot-next)::before,
+  html body #dfx-sheet :is(.dfx-foot-close,.dfx-foot-next)::after {
+    content:none!important;
+    animation:none!important;
+  }
+  html body #dfx-sheet :is(.dfx-foot-close,.dfx-foot-next),
+  html body .nt-cons .dfx-cn :is(svg,.dfx-st) {animation:none!important}
+}
+/* Raw planet readings are grouped immediately before paint. Never flash the raw hero. */
+.swp-sheet #sky-panel:has(> .swp-hero) {visibility:hidden!important}

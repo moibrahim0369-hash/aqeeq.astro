@@ -1,9 +1,8 @@
 /* شيت «السماء الآن»: وضوح الكلام — نفس التصميم بالحرف (بانر عنابي + قمر صغير).
-   شغال للزوار. ?skyread=0 يرجّع الشكل القديم بالكامل. */
+   يظهر التنسيق النهائي من أول رسم، دون تبديل مؤقت إلى الشكل القديم. */
 (function () {
   'use strict';
   if (window.__aqSkyRead) return;
-  if (/[?&]skyread=0/.test(location.search)) return;
   window.__aqSkyRead = true;
 
   var CSS = [
@@ -197,10 +196,6 @@
   }
 
   function arDigits(v) { return String(v).replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); }); }
-  var remText = '';
-  var STEP = { moon: 0.25, sun: 1, mercury: 1, venus: 1, mars: 2, jupiter: 8, saturn: 20, uranus: 40, neptune: 60, pluto: 60 };
-  var CAP = { moon: 6, sun: 40, mercury: 60, venus: 90, mars: 120, jupiter: 450, saturn: 1300, uranus: 3200, neptune: 6500, pluto: 9500 };
-  var calcCache = { at: 0, v: '', k: '' };
   function arNum(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
   function spanText(left) {
     var h = left / 36e5, d = h / 24;
@@ -217,39 +212,21 @@
     for (var k in D.PLANETS) { if (D.PLANETS[k] && D.PLANETS[k].n && t.indexOf(D.PLANETS[k].n) === 0) return k; }
     return '';
   }
-  /* جملة العد: من كارت المدة لو موجود، وإلا نحسبها بنفس أرقام الموقع */
-  function calcCountdown() {
-    var k = heroKey();
-    if (calcCache.v && calcCache.k === k && Date.now() - calcCache.at < 6e5) return calcCache.v;
-    var A = window.Astro, D = window.AqSky;
-    if (!k || !A || !D || !A.lonOf || !A.jdFromMs) return calcCache.v || '';
-    var out = '';
-    try {
-      var now = Date.now();
-      var at = function (ms) { var jd = A.jdFromMs(ms), jde = jd + A.deltaT(A.yearOf(jd)) / 86400; return Math.floor(A.norm(A.lonOf(k, jde)) / 30); };
-      var sg = at(now), DAY = 864e5, st = (STEP[k] || 1) * DAY, cap = (CAP[k] || 100) * DAY, a = now, b = now, n = 0;
-      while (n * st < cap) { b = now + (++n) * st; if (at(b) !== sg) break; a = b; }
-      if (n * st < cap) {
-        for (var i = 0; i < 11; i++) { var m = (a + b) / 2; if (at(m) === sg) a = m; else b = m; }
-        var end = (a + b) / 2, nx = at(b);
-        out = 'يتبقّى ' + spanText(end - now) + ' على انتقال ' + D.PLANETS[k].n + ' إلى برج ' + D.SIGNS[nx].n;
-      }
-    } catch (e) { out = ''; }
-    calcCache.at = Date.now(); calcCache.v = out; calcCache.k = k;
-    return out;
+  /* Use the same residence calculation as the current reading, never the previous planet’s caption. */
+  function calcCountdown(p) {
+    var k = heroKey(), R = window.AqReadingBlock, D = window.AqSky;
+    if (!k || !R || !R.stay || !D || !D.PLANETS[k]) return '';
+    var slot = p.querySelector('.trm-slot[data-ms]'), d = document.getElementById('sky-date');
+    var ms = (slot && +slot.getAttribute('data-ms')) || (d && d.value ? Date.parse(d.value + 'T12:00:00Z') : Date.now());
+    if (!Number.isFinite(ms)) return '';
+    var period = R.stay(k, ms);
+    if (!period || !D.SIGNS[period.next] || period.end <= ms) return '';
+    return 'متبقٍّ ' + spanText(period.end - ms) + ' حتى انتقال ' + D.PLANETS[k].n + ' إلى برج ' + D.SIGNS[period.next].n;
   }
   function caption() {
     var p = document.getElementById('sky-panel'); if (!p) return;
-    var card = p.querySelector('.trm-ring-t'), t = '';
-    if (card) {
-      var b = card.querySelector('b'), sm = card.querySelector('small');
-      var head = b ? String(b.textContent).trim() : '';
-      var tail = sm ? String(sm.textContent).split('\u00b7')[0].trim() : '';
-      t = (head + ' ' + tail).replace(/\s+/g, ' ').trim();
-    }
-    if (!t) t = remText || calcCountdown();
+    var t = calcCountdown(p);
     if (!t) return;
-    remText = t;
     var cap = p.querySelector('.swp-deg p');
     if (!cap) return;
     var ex = cap.querySelector('.swp-rem');
@@ -348,14 +325,17 @@
   function build() { group(); swatches(); harden(); scale3(); caption(); progress(); details(); try { fixContrast(document.getElementById('sky-panel')); } catch (e) {} }
 
   function boot() {
-    inject(); build();
-    var n = 0, t = setInterval(function () { inject(); build(); if (++n > 1200) clearInterval(t); }, 300);
-    document.addEventListener('click', function () { setTimeout(build, 150); setTimeout(build, 600); }, true);
-    if (window.MutationObserver) {
-      var pend = false;
-      new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; build(); }, 150); })
-        .observe(document.documentElement, { childList: true, subtree: true });
-    }
+    inject();
+    var panel = document.getElementById('sky-panel');
+    if (!panel) return;
+    build();
+    if (!window.MutationObserver) return;
+    var observer = new MutationObserver(function () {
+      observer.disconnect();
+      try { build(); }
+      finally { observer.observe(panel, { childList: true, subtree: true }); }
+    });
+    observer.observe(panel, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
