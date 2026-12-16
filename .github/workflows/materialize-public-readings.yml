@@ -1,0 +1,57 @@
+name: Materialize public reading migration
+on:
+  push:
+    branches: [fix/canonical-transit-readers]
+    paths:
+      - '.github/workflows/materialize-public-readings.yml'
+      - 'scripts/sync-public-reading-pages.mjs'
+      - 'scripts/lib/public-reading-shell.mjs'
+      - 'assets/css/public-reading-shell.css'
+permissions:
+  contents: write
+concurrency:
+  group: public-reading-migration
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.ref == 'refs/heads/fix/canonical-transit-readers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate all existing public reading pages and verify preservation
+        run: |
+          node --check scripts/lib/public-reading-shell.mjs
+          node --check scripts/build-transit-pages.mjs
+          node --check scripts/build-sign-pages.mjs
+          node --check scripts/build-sign-today-pages.mjs
+          node scripts/sync-public-reading-pages.mjs
+          node scripts/sync-public-reading-pages.mjs --check
+          git diff --check
+      - name: Review sitemap without modifying unrelated routes
+        run: |
+          python3 scripts/audit-public-sitemap.py --root . --input sitemap.xml --output /tmp/audited-sitemap.xml --stamp 2026-12-16
+      - name: Install browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/aq-public-reader" --no-audit --no-fund playwright
+          "$RUNNER_TEMP/aq-public-reader/node_modules/.bin/playwright" install chromium
+      - name: Test public readings in mobile and desktop Chromium
+        env:
+          AQ_PLAYWRIGHT: ${{ runner.temp }}/aq-public-reader/node_modules/playwright/index.mjs
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/aq-reader-http.log 2>&1 &
+          node tests/public-reading-browser.mjs
+      - name: Commit only verified generated HTML to the draft branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --name-only | python3 -c 'import sys; p=sys.stdin.read().splitlines(); assert all(x.endswith("/index.html") for x in p),p; print(len(p),"public documents generated")'
+          git commit -m "Materialize verified public reading pages without changing their content"
+          git push origin HEAD:fix/canonical-transit-readers
