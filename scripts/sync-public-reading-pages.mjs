@@ -11,6 +11,15 @@ const signs='aries taurus gemini cancer leo virgo libra scorpio sagittarius capr
 const planets='sun moon mercury venus mars jupiter saturn uranus neptune pluto'.split(' ');
 const periods=['today','week','month','year'];
 const routes=['transits/index.html',...planets.flatMap(p=>signs.map(s=>'transits/'+p+'-in-'+s+'/index.html')),...signs.flatMap(s=>['signs/'+s+'/index.html',...periods.map(p=>'signs/'+s+'/'+p+'/index.html')])];
+// Also pick up any remaining public guide using the same old static header.
+const sitemap=read('sitemap.xml');
+for(const match of sitemap.matchAll(/<loc>https:\/\/aqeeqastro\.com\/([^<]*)<\/loc>/g)){
+ const relative=match[1]+'index.html';
+ if(routes.includes(relative)||['index.html','signs/index.html','today/index.html'].includes(relative))continue;
+ if(!/^[a-z0-9/-]+\/index\.html$/.test(relative)||!fs.existsSync(path.join(root,relative)))continue;
+ const html=read(relative);
+ if(!html.includes('id="aq-native-route"') && !/name="robots"[^>]*noindex/.test(html) && (html.includes('<header class="t">')||html.includes('<!-- aq-public-shell:start -->')) && canonicalOf(html)==='https://aqeeqastro.com/'+match[1])routes.push(relative);
+}
 const check=process.argv.includes('--check');
 const staged=[];
 for(const relative of routes){
