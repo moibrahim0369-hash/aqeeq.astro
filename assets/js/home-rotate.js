@@ -3,7 +3,7 @@
    منشور بموافقة المالك (ثبت 2 ديسمبر 20:14). */
 (function () {
   'use strict';
-  if (window.__aqRotate) return;
+  if (window.__aqRotate || document.documentElement.hasAttribute('data-aq-home-stable')) return;
   window.__aqRotate = 1;
   var EVERY = 15 * 60 * 1000, ROW1 = 12, ROW2 = 10, BOLD = 10;
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';

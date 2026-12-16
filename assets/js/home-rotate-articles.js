@@ -30,6 +30,7 @@
     });
   }
   function discover(k) {
+    if (document.documentElement.hasAttribute('data-aq-home-stable')) return;
     var tr = document.getElementById('aqh-track'); if (!tr) return;
     var tpl = tr.querySelector('.aqh-article'); if (!tpl) return;
     var sorted = pool.slice().sort(function (a, b) { return String(b.publishedAt).localeCompare(String(a.publishedAt)); });

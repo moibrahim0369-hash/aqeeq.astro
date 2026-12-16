@@ -789,7 +789,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
       setTimeout(function () { cardsOf(t).forEach(function (c) { c.style.transitionDelay = ''; }); }, 1200);
     }, reduce ? 0 : 420);
   }
-  function tracks() { return [document.querySelector('#hsx-tr .hsx-track'), document.getElementById('aqh-track'), document.getElementById('aqh-track2')].filter(Boolean); }
+  function tracks() { var rows=[document.querySelector('#hsx-tr .hsx-track')]; if (!document.documentElement.hasAttribute('data-aq-home-stable')) rows.push(document.getElementById('aqh-track'),document.getElementById('aqh-track2')); return rows.filter(Boolean); }
   function scan() { tracks().forEach(wire); }
   var sc = setInterval(scan, 700); setTimeout(function () { clearInterval(sc); setInterval(scan, 5000); }, 30000);
   window.addEventListener('hsx:tr', function () { setTimeout(scan, 50); });
@@ -833,6 +833,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
     });
   }
   function discover(k) {
+    if (document.documentElement.hasAttribute('data-aq-home-stable')) return;
     var tr = document.getElementById('aqh-track'); if (!tr) return;
     var tpl = tr.querySelector('.aqh-article'); if (!tpl) return;
     var sorted = pool.slice().sort(function (a, b) { return String(b.publishedAt).localeCompare(String(a.publishedAt)); });
@@ -3590,11 +3591,13 @@ go()})();
     }).catch(function () { if (!retry) setTimeout(function () { loadEditorial(true); }, 1500); });
   }
   function run() {
-    if (done || document.getElementById('dfx')) { done = true; return; } var anchor = document.getElementById('hsx-pair');
+    if (done || document.getElementById('dfx')) { done = true; return; } var firstPaint = document.getElementById('aq-home-forecast-first');
+    var anchor = firstPaint || document.getElementById('hsx-pair');
     if (!anchor || !window.Astro || !window.AqDay || !window.AqTransit || typeof window.AqTransit.bodies !== 'function') return;
     var s = section(), ts = document.createElement('section');
     ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'قراءات بلا قناع');
-    anchor.after(s); s.after(ts); chipsRow(ts);
+    if (firstPaint) firstPaint.replaceWith(s); else anchor.after(s);
+    s.after(ts); chipsRow(ts);
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
     done = true;
     window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
@@ -3609,6 +3612,7 @@ go()})();
       if (e.target.closest('.dfx-calbtn')) openCal();
     }
     s.addEventListener('click', onClick); ts.addEventListener('click', onClick);
+    if (firstPaint) document.dispatchEvent(new Event('aq:home-forecast-ready'));
     loadEditorial(false);
   }
   /* v53: phone back gesture/button closes the home readers/popups (sheet, sign popup, calendar) */

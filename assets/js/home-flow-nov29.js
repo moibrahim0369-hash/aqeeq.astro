@@ -30,7 +30,7 @@
       setTimeout(function () { cardsOf(t).forEach(function (c) { c.style.transitionDelay = ''; }); }, 1200);
     }, reduce ? 0 : 420);
   }
-  function tracks() { return [document.querySelector('#hsx-tr .hsx-track'), document.getElementById('aqh-track'), document.getElementById('aqh-track2')].filter(Boolean); }
+  function tracks() { var rows=[document.querySelector('#hsx-tr .hsx-track')]; if (!document.documentElement.hasAttribute('data-aq-home-stable')) rows.push(document.getElementById('aqh-track'),document.getElementById('aqh-track2')); return rows.filter(Boolean); }
   function scan() { tracks().forEach(wire); }
   var sc = setInterval(scan, 700); setTimeout(function () { clearInterval(sc); setInterval(scan, 5000); }, 30000);
   window.addEventListener('hsx:tr', function () { setTimeout(scan, 50); });
