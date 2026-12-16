@@ -1,3 +1,81 @@
+/* Live Sky: a light divider and clearer reading order for the houses. */
+@layer aqLiveSkyHouses {
+  body.aq-live-sky-tabs #sky #swc .swt-bar {
+    position:relative!important;
+    margin-block-end:23px!important;
+  }
+  body.aq-live-sky-tabs #sky #swc .swt-bar::after {
+    content:""!important;
+    position:absolute!important;
+    inset:auto auto -13px 50%!important;
+    transform:translateX(-50%)!important;
+    display:block!important;
+    width:min(128px,36%)!important;
+    height:1px!important;
+    background:linear-gradient(90deg,transparent,#bd984d 26%,#bd984d 74%,transparent)!important;
+    animation:none!important;
+    pointer-events:none;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-houses-heading {
+    margin:0 0 10px!important;
+    padding-inline:2px;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-houses-heading-list {
+    margin-block-start:20px!important;
+    padding-block-start:12px;
+    border-block-start:1px solid #e9d9bb;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-houses-heading h3 {
+    color:#632539!important;
+    margin:0 0 2px!important;
+    font:850 clamp(1.04rem,4.6vw,1.42rem)/1.45 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-houses-heading p {
+    margin:0!important;color:#675544!important;
+    font:650 clamp(.75rem,3vw,.9rem)/1.65 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-h {
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+    gap:8px clamp(6px,2vw,12px)!important;
+    padding:clamp(9px,2.8vw,14px)!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hn {
+    width:clamp(32px,9.3vw,42px)!important;
+    height:clamp(32px,9.3vw,42px)!important;
+    border-radius:50%!important;
+    border:1px solid #c8a465!important;
+    background:linear-gradient(160deg,#fffbec,#ebd49f)!important;
+    color:#624018!important;-webkit-text-fill-color:currentColor!important;
+    box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(111,76,31,.12)!important;
+    font:850 clamp(.82rem,3.8vw,1.02rem)/1 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-ht b {
+    color:#632539!important;font:800 clamp(.78rem,3.35vw,1.01rem)/1.45 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-ht small {
+    color:#6c5948!important;font:650 clamp(.66rem,2.8vw,.8rem)/1.5 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hc {
+    display:grid!important;justify-items:end!important;gap:1px!important;
+    font:750 clamp(.63rem,2.65vw,.78rem)/1.48 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hc > small,
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-house-planets-label {
+    color:#755833!important;
+    font:700 clamp(.61rem,2.6vw,.74rem)/1.38 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-house-cusp-value {
+    display:inline-flex!important;align-items:center;gap:3px;white-space:nowrap;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-house-cusp-value svg {
+    width:14px!important;height:14px!important;flex:none;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps {
+    align-items:center!important;gap:5px!important;padding-block-start:7px!important;
+    border-block-start:1px solid #e8dfcf!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .aq-house-planets-label {margin-inline-end:3px}
+}
 /* Live Sky tabs are one compact navigation row, visually separate from readings.
    This important layer overrides legacy bundled tab colors without changing other pages. */
 @layer aqLiveSkyNavigation {
