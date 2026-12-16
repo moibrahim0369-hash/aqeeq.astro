@@ -112,14 +112,21 @@
     const isList = Boolean(one('.nt-sky-glass',root));
     article.hidden = !isList;
     if (!isList || panel.hidden) return;
-    const rows = all('.nt-body .nt-card',root).flatMap(card => {
+    const cards = all('.nt-body .nt-card',root);
+    const seen = new Set();
+    const priority = cards.filter(card => {
+      const tag = read(card,'.nt-tags b');
+      if (!tag || seen.has(tag)) return false;
+      seen.add(tag); return true;
+    });
+    const rows = [...priority,...cards.filter(card => !priority.includes(card))].slice(0,6).flatMap(card => {
       const title = read(card,'.nt-tx strong'), tag = read(card,'.nt-tags b'), sub = read(card,'.nt-tx em'), line = read(card,'.nt-tx small');
       const topic = {'القمر':'المزاج والاحتياج','الشمس':'الأولويات والتعبير عن الذات','عطارد':'التواصل والمعلومات','الزهرة':'العلاقات والاختيارات','المريخ':'الدافع وطريقة التصرّف','المشتري':'فرص التوسّع والتعلّم','زحل':'الالتزام والحدود','أورانوس':'التغيير والاستقلال','نبتون':'الخيال ووضوح التوقّعات','بلوتو':'النفوذ والتغيّر العميق'}[title.split(' ')[0]];
       const note = tag === 'الآن' && topic ? 'من موضوعات قراءة هذا الكوكب: ' + topic + '.' : transitNote[tag] || '';
       return title ? [[title,[sub,line].filter(Boolean).join(' · ') + ((sub || line) ? '. ' : '') + note]] : [];
     });
     const date = read(root,'.nt-sky-date span'), school = read(root,'.nt-chips [aria-current="page"]');
-    paint('transits',[school,date].filter(Boolean).join(' · '),rows.slice(0,6),'لا توجد عبورات معروضة في هذا الاختيار.');
+    paint('transits',[school,date].filter(Boolean).join(' · '),rows,'لا توجد عبورات معروضة في هذا الاختيار.');
   }
   function planets() {
     const rows = all('.swc-pc[data-k]',one('#swc-pgrid')).flatMap(card => {
