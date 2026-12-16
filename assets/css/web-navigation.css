@@ -476,3 +476,59 @@ header.aqh-header .aq-strip :is(a,button){touch-action:pan-x manipulation}
 }
 /* Raw planet readings are grouped immediately before paint. Never flash the raw hero. */
 .swp-sheet #sky-panel:has(> .swp-hero) {visibility:hidden!important}
+
+
+/* Static, reader-first guide under the native Live Sky Elements tab. */
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide {
+  position:relative; margin:clamp(29px,7vw,43px) 0 0;
+  padding:clamp(13px,4vw,26px); border-radius:22px;
+  border:1px solid #e1d4ba;
+  background:linear-gradient(145deg,#fffefd 0%,#fffcf7 100%);
+  box-shadow:inset 0 1px 0 #fff,0 3px 14px rgba(93,67,39,.07);
+  color:#49382e; text-align:start; overflow-wrap:break-word;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide::before {
+  content:"";position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+  width:min(150px,46%);height:1px;
+  background:linear-gradient(90deg,transparent,#bb9549 28%,#bb9549 72%,transparent);
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-head > span {
+  display:block;color:#765621;font:750 .76rem/1.45 Cairo,sans-serif;margin-bottom:4px;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide :is(h2,h3,h4) {
+  margin:0;color:#632539;font-family:Cairo,sans-serif;font-weight:850;line-height:1.45;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide h2 {font-size:clamp(1.18rem,5vw,1.63rem)}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide h3 {font-size:clamp(1rem,4.3vw,1.29rem)}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide h4 {font-size:.97rem}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide :is(p,dd) {
+  margin:6px 0 0;color:#534033;font:650 clamp(.85rem,3.25vw,.98rem)/1.78 Cairo,sans-serif;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide > section {
+  margin-top:17px;padding-top:14px;border-top:1px solid #e9dfcd;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+  gap:8px 15px;margin-top:4px;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-entry {
+  padding:8px 0;min-width:0;border-bottom:1px solid #eee6d7;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-entry h4 span {
+  display:inline-block;margin-inline-start:5px;color:#6b5236;font-size:.76rem;font-weight:750;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-entry p {margin-top:3px}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-modes {margin:8px 0 0}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-modes > div {
+  padding:8px 0;border-bottom:1px solid #eee6d7;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-modes dt {
+  color:#632539;font:800 .91rem/1.45 Cairo,sans-serif;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-modes dd {margin:3px 0 0}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide-example {
+  margin-top:10px;padding:7px 10px;border-inline-start:2px solid #c4a36b;background:#fbf5e9;border-radius:6px;
+}
+body.aq-live-sky-tabs #sky #swp-elem .aq-elements-guide a {
+  color:#692438;font-weight:850;text-decoration:underline;text-underline-offset:3px;
+}
