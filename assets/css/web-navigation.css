@@ -84,8 +84,10 @@
     box-shadow:inset 0 1px 0 #fff,0 3px 7px rgba(112,77,33,.10)!important;
   }
   body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hn {
-    border-color:#b88e45!important;
-    background:linear-gradient(149deg,#fff8e4 4%,#f4e0ae 55%,#e7c77f 100%)!important;
+    border-color:#955268!important;
+    background:linear-gradient(155deg,#842245 0%,#63142f 54%,#420d21 100%)!important;
+    color:#fffaf3!important;-webkit-text-fill-color:currentColor!important;
+    box-shadow:inset 0 1px 0 rgba(255,201,220,.32),0 2px 5px rgba(66,13,33,.18)!important;
   }
   body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hc {
     padding:4px clamp(4px,1.6vw,8px)!important;
