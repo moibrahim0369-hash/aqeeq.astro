@@ -1,5 +1,6 @@
 @layer aqSignGlass {
-#signs #sg-cur > .sg-bar[data-aq-element]:not([hidden]) {
+#signs #sg-cur > .sg-bar[data-aq-element]:not([hidden]),
+body.aq-live-sky-tabs #sky #swc-mine .swm-ban {
   --el-lite:#fff1da;--el-depth:#f1c8a6;--el-edge:#d99b70;--el-ink:#742d1d;
   --r-lite:#f5edf6;--r-depth:#e2cfe7;--r-edge:#b497ba;--r-ink:#59284e;
   position:relative!important;overflow:hidden!important;display:grid!important;
@@ -26,7 +27,8 @@
 }
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-t {display:contents!important}
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l1 {grid-area:name!important;display:block!important;min-width:0!important;text-align:start!important}
-#signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l1 b {
+#signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l1 b,
+body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r b {
   font:900 clamp(1.46rem,6.35vw,2.22rem)/1.28 Cairo,sans-serif!important;
   color:#a3373d!important;-webkit-text-fill-color:currentColor!important;
 }
@@ -57,15 +59,18 @@
   color:var(--r-ink)!important;border:1px solid var(--r-edge)!important;
   background:linear-gradient(155deg,var(--r-lite),var(--r-depth))!important;
 }
-#signs #sg-cur > .sg-bar[data-aq-element] .sg-bd {
+#signs #sg-cur > .sg-bar[data-aq-element] .sg-bd,
+body.aq-live-sky-tabs #sky #swc-mine .swm-ban-g {
   grid-area:icon!important;display:grid!important;place-items:center!important;isolation:isolate!important;
   width:clamp(33px,9.5vw,47px)!important;height:clamp(33px,9.5vw,47px)!important;border-radius:50%!important;
   color:#6b1e34!important;background:linear-gradient(160deg,#fff,#f3dfae)!important;
   border:1px solid rgba(200,150,58,.7)!important;
   box-shadow:0 4px 10px rgba(150,100,40,.22),inset 0 1px 0 #fff!important;
 }
-#signs #sg-cur > .sg-bar[data-aq-element] .sg-bd .sg {color:#6b1e34!important;-webkit-text-fill-color:currentColor!important;font-size:1.2rem!important}
-#signs #sg-cur > .sg-bar[data-aq-element] .sg-chg {
+#signs #sg-cur > .sg-bar[data-aq-element] .sg-bd .sg,
+body.aq-live-sky-tabs #sky #swc-mine .swm-ban-g .sg {color:#6b1e34!important;-webkit-text-fill-color:currentColor!important;font-size:1.2rem!important}
+#signs #sg-cur > .sg-bar[data-aq-element] .sg-chg,
+body.aq-live-sky-tabs #sky #swc-mine .swm-chg {
   grid-area:btns!important;justify-self:end!important;
   min-height:44px!important;width:auto!important;padding:4px clamp(7px,2vw,12px)!important;border-radius:12px!important;
   border:1px solid #cdb486!important;background:linear-gradient(155deg,#fffdf8,#f1e6ce)!important;
@@ -79,6 +84,40 @@
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l2::before,
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l2::after {content:none!important;display:none!important}
 #signs #sg-cur > .sg-bar[data-aq-element] .sg-bar-l2 {background:none!important;box-shadow:none!important}
+}
+
+/* Same sign-banner surface, mark and button; this panel has a caption, not natal facts. */
+@layer aqSignGlass {
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban {
+    inline-size:100%!important;inset-inline-start:auto!important;
+    grid-template-areas:"icon name btns"!important;grid-template-rows:auto!important;
+    gap:clamp(6px,2.5vw,12px)!important;
+  }
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r {display:contents!important}
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r > div {
+    grid-area:name;display:grid!important;min-width:0;gap:2px;
+  }
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r small {
+    color:#785e37!important;-webkit-text-fill-color:currentColor!important;
+    font:750 clamp(.66rem,2.7vw,.88rem)/1.4 Cairo,sans-serif!important;
+  }
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban-g .sg svg {color:#6b1e34!important;stroke:currentColor!important}
+  body.aq-live-sky-tabs #sky #swc-mine .swm-chg {
+    display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+    white-space:nowrap;
+  }
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban::before,
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban::after,
+  body.aq-live-sky-tabs #sky #swc-mine .swm-chg::before {content:none!important;animation:none!important}
+  body.aq-live-sky-tabs #sky #swc-mine .swm-chg::after {
+    content:""!important;display:block!important;position:static!important;flex:none;
+    width:6px!important;height:6px!important;inset:auto!important;
+    border:solid currentColor;border-width:0 0 2px 2px;border-radius:0;
+    background:none!important;opacity:1!important;box-shadow:none!important;
+    transform:rotate(45deg)!important;animation:none!important;
+  }
+  body.aq-live-sky-tabs #sky #swc-mine .swm-chg[aria-expanded="true"]::after {transform:rotate(135deg)!important}
+  body.aq-live-sky-tabs #sky #swc-mine .swm-pk:not(.is-open) {display:none!important}
 }
 
 /* Shared horoscope / live sky glass heading. */
