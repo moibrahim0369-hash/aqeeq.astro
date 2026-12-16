@@ -1,0 +1,36 @@
+/* Public deep links reuse the native masthead wordmark/actions and Sky/editorial reader.
+ * Scoped: does not touch the SPA, tools, calculations, auth or existing native screens. */
+body[data-aq-public-reading]{--cream:#fbf8f2;--bur:#632539;margin:0;background:#fbf8f2;color:#382629;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+body[data-aq-public-reading] .aq-public-header{position:sticky;inset-block-start:0;z-index:50;background:#fffdfa;border-bottom:1px solid #d5c1ad;box-shadow:0 3px 12px rgba(80,48,31,.08);padding:0;line-height:1.5}
+.aq-public-header .aqh-header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:auto;padding:8px clamp(12px,3vw,30px)}
+.aq-public-header .aqh-brand{display:inline-flex;flex-direction:row-reverse;align-items:center;gap:8px;min-width:0;text-decoration:none;color:#632539}
+.aq-public-header .aqh-emblem{width:clamp(34px,8vw,48px);height:auto;flex:none;object-fit:contain}
+.aq-public-header .aqh-brand-wordmark{display:grid;font-weight:700;font-size:clamp(.76rem,3.5vw,1.05rem);line-height:1.35;white-space:nowrap}
+.aq-public-header .aqh-brand-wordmark [lang=en]{font-size:.66em;letter-spacing:.035em}
+.aq-public-header .aqh-tools{display:flex;align-items:center;gap:7px;flex:none}
+.aq-public-header .aqh-join{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border-radius:999px;padding:5px 12px;background:#6b263a;color:#fffaf0;font-weight:700;font-size:.8rem;text-decoration:none;white-space:nowrap}
+.aq-public-header .aqh-join svg{width:16px;height:16px}
+.aq-public-header .aq-strip-shell{border-top:1px solid #eee4d6}
+.aq-public-header .aq-strip{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:auto;padding:7px 12px}
+.aq-public-header .aq-strip a{flex:none;display:block;min-height:32px;padding:5px 11px;border:1px solid #e8d7ba;border-radius:999px;color:#632539;background:#fffdf8;text-decoration:none;font-size:.79rem;white-space:nowrap;font-weight:700}
+.aq-public-menu{position:relative}
+.aq-public-menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:36px;min-height:36px;border:1px solid #e5d7c0;border-radius:12px;color:#632539;background:#fffdf8}
+.aq-public-menu summary::-webkit-details-marker{display:none}
+.aq-public-menu nav{position:absolute;inset-inline-end:0;inset-block-start:calc(100% + 7px);z-index:60;width:min(240px,80vw);padding:8px;background:#fffdf8;border:1px solid #e5d7c0;border-radius:14px;box-shadow:0 12px 30px #38262922}
+.aq-public-menu nav a{display:block;padding:7px 9px;color:#632539;text-decoration:none;font-size:.9rem}
+.aq-public-header :is(a,summary):focus-visible{outline:2px solid #8e6038;outline-offset:2px}
+body[data-aq-public-reading] main{scroll-margin-top:120px}
+body[data-aq-public-reading="transit"] main.aq-public-transit{max-width:720px;width:100%;margin:0 auto;padding:clamp(10px,3vw,22px) 10px 36px}
+body[data-aq-public-reading="transit"] #nowtr-standalone .nt-txt :is(section,nav){margin:18px 0;position:relative}
+body[data-aq-public-reading="transit"] #nowtr-standalone .nt-txt h2{font-family:inherit;font-size:clamp(1.05rem,4vw,1.3rem);color:#632539;margin:0 0 9px;line-height:1.55}
+body[data-aq-public-reading="transit"] #nowtr-standalone .nt-txt nav a{display:inline-block;margin:3px 5px;color:#632539;text-decoration:underline}
+body[data-aq-public-reading="transit"] #nowtr-standalone .nt-txt footer{color:#695044;font-size:.8rem;padding:10px}
+body[data-aq-public-reading="forecast"] .sgt-main{max-width:720px;margin:0 auto;padding:14px clamp(12px,3vw,20px) 40px}
+body[data-aq-public-reading="forecast"] .sgt-main>h1,
+body[data-aq-public-reading="traits"] .sg-hero,
+body[data-aq-public-reading="hub"] main>h1{font-family:inherit;font-weight:700;color:#632539;border:1px solid #d9c5a5;border-radius:22px;background:linear-gradient(135deg,#fffdf7,#fbf3e3 58%,#fffaf0);box-shadow:0 6px 14px rgba(120,80,40,.13),inset 0 1px 0 #fff;padding:clamp(12px,3vw,20px);font-size:clamp(1.25rem,5vw,1.7rem);line-height:1.5}
+body[data-aq-public-reading="forecast"] #sg-editorial .np-card{border:0;background:none;box-shadow:none;padding:0;margin:16px 0}
+body[data-aq-public-reading="forecast"] #sg-editorial .np-text{font-family:inherit;font-size:clamp(.94rem,3.7vw,1.04rem);line-height:1.9;margin:0 0 .85em}
+body[data-aq-public-reading="forecast"] #sg-editorial .np-text b{color:#622439}
+body[data-aq-public-reading="traits"] .sg-hero h1{font-family:inherit;font-size:clamp(1.3rem,5vw,1.75rem)}
+body[data-aq-public-reading="traits"] .sg-sec{scroll-margin-top:120px}
