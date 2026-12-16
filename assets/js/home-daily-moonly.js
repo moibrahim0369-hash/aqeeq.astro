@@ -896,7 +896,28 @@
         sky:e.j == null ? [[e.to,body]] : [[e.to,body],[e.other,H.bodyKey(e.j)]]};
     }); } catch (_) { return []; }
   }
+  function homeForecastCard(card) {
+    return '<a class="dfx-card aq-home-sign-card ' + card.variant + '" href="' + esc(card.href) +
+      '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1"' : '') + '>' +
+      '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' +
+      '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + card.art + '</span>' +
+      '<span class="aq-z-lead">' + card.lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
+  }
+  function homeForecastBadge(ms) {
+    var selected = new Date(ms), now = new Date();
+    return selected.toDateString() === now.toDateString() ? 'برجك اليوم' :
+      new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(selected);
+  }
   function highlightMarkup(item) {
+    if (document.documentElement.hasAttribute('data-aq-home-stable')) {
+      var sky = window.AqConsFig && window.AqConstData ? '<span class="aq-z-pair n'+item.sky.length+'">' +
+        item.sky.map(function (s) { return window.AqConsFig(s[0],s[1],''); }).join('') + '</span>' : '';
+      var tag = item.tag.split(' · ');
+      return homeForecastCard({variant:'dfx-highlight', href:readingURL('highlight',item.event,1),
+        cover:item.cover,badge:tag[0] === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : tag[0],title:item.title,art:sky,
+        lead:'<span class="aq-z-meta">'+esc('تأثير على برج '+DS[dsign]+(tag[1] ? ' · '+tag[1] : ''))+
+          '</span><span class="aq-z-topic">'+esc(item.lead)+'</span>'});
+    }
     var fig = window.AqConsFig && window.AqConstData ? '<span class="dfx-cc n'+item.sky.length+'" aria-hidden="true">'+item.sky.map(function (s) { return window.AqConsFig(s[0],s[1],''); }).join('')+'</span>' : '';
     return '<a class="dfx-card dfx-pl dfx-highlight" href="'+esc(readingURL('highlight',item.event,1))+'" style="--img:url(\'../../'+esc(item.cover)+'\')"><span class="dfx-top"><b>'+esc(item.tag)+'</b></span>'+fig+'<span class="dfx-mid dfx-gp"><small>تأثير على برج '+esc(DS[dsign])+'</small><strong>'+esc(item.title)+'</strong><em class="dfx-tz dfx-sl">'+esc(item.lead)+'</em></span><span class="dfx-more">عرض المزيد</span></a>';
   }
@@ -908,7 +929,7 @@
       forecastCardAt=at;
       try {
         var items=highlightItems(at,dsign);
-        sec.querySelector('.dfx-trk').innerHTML='<div class="dfx-track" tabindex="0">'+dailyBtn()+items.map(highlightMarkup).join('')+'</div>'+
+        sec.querySelector('.dfx-trk').innerHTML='<div class="dfx-track aq-home-forecast-track" tabindex="0">'+dailyBtn()+items.map(highlightMarkup).join('')+'</div>'+
           "<nav class=\"aq-home-zodiac-nav\" aria-label=\"روابط الأبراج\"><a class=\"aq-home-zodiac-primary\" href=\"" + esc(signForecastURL(dsign,at)) + "\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L5 10l5.2-1.8L12 3Z\"/><path d=\"M18 15v6m-3-3h6\"/></svg></i><span><strong>توقعات الأبراج</strong><small>قراءة اليوم وأبرز التأثيرات على برجك</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a><a href=\"/signs.html\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13\"/></svg></i><span><strong>صفات الأبراج</strong><small>تعرّف على الأبراج الاثني عشر</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a></nav>";
       } finally { forecastCardAt=originalAt; }
     } else sec.querySelector('.dfx-trk').innerHTML = '<div class="dfx-track" tabindex="0">' + forecastCardMarkup() + '</div>';
@@ -1095,10 +1116,9 @@
       var preview = cutTx(sy[2],138,'.') + ' ' + cutTx(sy[3],105,'…');
       var expanded = readerSlugs[dsign] === 'scorpio';
       var lead = expanded ? '<span class="aq-z-intro">' + esc(preview) + '</span><span class="aq-z-extra">' + esc(cutTx(dl2,125,'.')) + '</span>' : esc(preview);
-      return '<a class="dfx-card dfx-daily aq-home-sign-card' + (expanded ? ' aq-home-sign-expanded' : '') + '" data-daily="1" href="' + esc(readingURL('daily','',1)) + '" style="--img:url(\'../../' + esc(c.cover) + '\')">' +
-        '<span class="aq-z-label">برجك اليوم</span><strong class="aq-z-title">برج ' + esc(name) + '</strong>' +
-        '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + art + '</span>' +
-        '<span class="aq-z-lead">' + lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
+      return homeForecastCard({variant:'dfx-daily'+(expanded ? ' aq-home-sign-expanded' : ''),
+        href:readingURL('daily','',1),cover:c.cover,daily:true,badge:homeForecastBadge(forecastClock()),
+        title:'برج '+name,art:art,lead:lead});
     }
     return '<button type="button" class="dfx-card dfx-daily" data-daily="1" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>برجك اليوم</b><span class="dfx-pick" role="button" tabindex="0" data-pick="1" aria-label="اختر برجك"><span class="dfx-pi">' + glyph(dsign, 24) + '</span><i>اختر برجك</i></span></span><span class="dfx-mid dfx-gp"><small>طالع ' + DS[dsign] + '</small><strong>برج ' + DS[dsign] + '</strong><em class="dfx-tz">' + esc(cutTx(sy[2], 80, '.')) + '</em><em class="dfx-tz">' + esc(cutTx(sy[3], 62, '…')) + '</em></span><span class="dfx-more">عرض المزيد</span></button>';
   }

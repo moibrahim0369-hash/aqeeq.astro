@@ -1,13 +1,17 @@
 <!DOCTYPE html><html dir="rtl" lang="ar" data-aq-home-stable><head><link rel="stylesheet" href="/assets/css/live-sky-moon-sheet.css?v=20261216-moon-sheet-expanded"><style id="aq-home-stable-style">
 /* The home forecast lead is a matte editorial banner, not another glass tile. */
 @layer aqHomeSignCard {
+  html[data-aqr="home"] #home #dfx .dfx-trk > .aq-home-forecast-track {
+    height:auto!important; min-height:0!important; max-height:none!important; align-items:stretch!important;
+  }
   html[data-aqr="home"] #home #dfx .dfx-track > .aq-home-sign-card {
     box-sizing:border-box!important; flex:0 0 min(calc(100% - 8px),510px)!important;
     inline-size:min(calc(100% - 8px),510px)!important; min-inline-size:0!important; max-inline-size:510px!important;
     height:auto!important; min-height:0!important; max-height:none!important;
-    align-self:flex-start!important; display:grid!important;
+    align-self:stretch!important; display:grid!important;
     grid-template-columns:minmax(0,1fr) clamp(72px,30%,146px)!important;
-    grid-template-areas:"heading art" "lead art" "read art"!important;
+    grid-template-areas:"heading badge" "lead art" "read art"!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
     align-items:center!important; justify-items:start!important; align-content:center!important;
     gap:7px clamp(8px,3vw,18px)!important; margin:0!important;
     padding:clamp(13px,3.8vw,22px)!important; overflow:hidden!important; isolation:isolate;
@@ -28,7 +32,15 @@
   }
   html[data-aqr="home"] #home #dfx .aq-home-sign-card::after {content:none!important;display:none!important}
   html[data-aqr="home"] #home #dfx .aq-home-sign-card:focus-visible {outline:2px solid #6c3050!important;outline-offset:2px}
-  #home #dfx .aq-home-sign-card .aq-z-label {display:none!important}
+  #home #dfx .aq-home-sign-card .aq-z-label {
+    grid-area:badge; align-self:start!important; justify-self:end!important; position:relative!important; inset:auto!important;
+    display:inline-flex!important; align-items:center; justify-content:center; box-sizing:border-box;
+    min-height:26px; max-width:100%; padding:3px 7px; border:1px solid #d4b98c!important; border-radius:999px;
+    background:#fff9efc9!important; color:#5f392f!important; -webkit-text-fill-color:currentColor!important;
+    font:800 clamp(.62rem,2.62vw,.76rem)/1.35 Cairo,sans-serif!important; white-space:normal; text-align:center;
+    box-shadow:inset 0 1px 0 #fff,0 2px 6px #6d40281e; text-shadow:none!important;
+    backdrop-filter:blur(8px);
+  }
   #home #dfx .aq-home-sign-card .aq-z-title {
     grid-area:heading; margin:0!important; font:900 clamp(1.27rem,5.3vw,1.92rem)/1.37 Cairo,sans-serif!important;
     color:#805114!important; text-wrap:balance;
@@ -54,11 +66,11 @@
   #home #dfx .aq-home-sign-card .aq-z-art .aq-z-path {stroke:#885317;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
   #home #dfx .aq-home-sign-card .aq-z-art circle {fill:#fff9e6;stroke:#815016;stroke-width:1.1}
   #home #dfx .aq-home-sign-card .aq-z-lead {
-    grid-area:lead; margin:0; font:675 clamp(.81rem,3.45vw,1rem)/1.6 Cairo,sans-serif;
+    grid-area:lead; align-self:start!important; margin:0; font:675 clamp(.81rem,3.45vw,1rem)/1.6 Cairo,sans-serif;
     color:#4d342a!important; overflow-wrap:anywhere;
   }
   #home #dfx .aq-home-sign-card .aq-z-read {
-    grid-area:read; display:inline-flex; align-items:center; justify-content:center; gap:7px; box-sizing:border-box;
+    grid-area:read; align-self:end!important; display:inline-flex; align-items:center; justify-content:center; gap:7px; box-sizing:border-box;
     min-height:44px; max-width:100%; margin-top:3px; padding:5px 12px; border-radius:11px;
     border:1px solid #6a2a41; background:#6a2a41; color:#fff8ed!important;
     font:800 .8rem/1.4 Cairo,sans-serif;
@@ -129,25 +141,43 @@
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,#0009 100%);
   }
   /* Scorpio alone pairs the original engraving with a north-up star figure. */
-  #home #dfx .aq-home-sign-card[href*="&sign=scorpio&"] .aq-z-art {
+  #home #dfx .aq-home-sign-card.dfx-daily[href*="&sign=scorpio&"] .aq-z-art {
     align-self:center!important; block-size:auto!important; min-block-size:0;
     display:flex!important; flex-direction:column; align-items:center; justify-content:center;
     isolation:isolate;
   }
-  #home #dfx .aq-home-sign-card[href*="&sign=scorpio&"] .aq-z-art::before {
+  #home #dfx .aq-home-sign-card.dfx-daily[href*="&sign=scorpio&"] .aq-z-art::before {
     content:""; display:block; flex:none; position:relative; z-index:2;
     width:116%; max-width:98px; aspect-ratio:1;
     background:url("/assets/art/motifs/scorpius-atlas.svg?v=1") center/contain no-repeat;
     margin:-3px 0 -3px;
   }
-  #home #dfx .aq-home-sign-card[href*="&sign=scorpio&"] .aq-z-orb {
+  #home #dfx .aq-home-sign-card.dfx-daily[href*="&sign=scorpio&"] .aq-z-orb {
     inset-block-start:72%; z-index:0;
   }
-  #home #dfx .aq-home-sign-card[href*="&sign=scorpio&"] .aq-z-illustration {
+  #home #dfx .aq-home-sign-card.dfx-daily[href*="&sign=scorpio&"] .aq-z-illustration {
     width:126%; max-width:148px; align-self:center;
   }
-  #home #dfx .aq-home-sign-card[href*="&sign=scorpio&"] .aq-z-illustration .aq-z-star {
+  #home #dfx .aq-home-sign-card.dfx-daily[href*="&sign=scorpio&"] .aq-z-illustration .aq-z-star {
     display:none!important;
+  }
+  /* Adjacent events reuse the card frame without borrowing the sign's illustration. */
+  #home #dfx .dfx-track > .aq-home-sign-card .aq-z-title {color:#805114!important}
+  #home #dfx .aq-home-sign-card .aq-z-pair {
+    display:grid; align-items:center; justify-items:center; width:100%; position:relative; z-index:1;
+  }
+  #home #dfx .aq-home-sign-card .aq-z-pair.n2 {gap:4px; grid-template-columns:minmax(0,1fr)}
+  #home #dfx .aq-home-sign-card .aq-z-pair .dfx-cn {max-width:100%;min-width:0}
+  #home #dfx .aq-home-sign-card .aq-z-pair.n2 .dfx-cn {width:80%;max-width:108px}
+  #home #dfx .aq-home-sign-card .aq-z-pair .dfx-cn svg {width:100%;height:auto}
+  #home #dfx .aq-home-sign-card .aq-z-pair .dfx-cn-l {display:none!important}
+  #home #dfx .aq-home-sign-card .aq-z-meta {
+    display:block; margin-bottom:3px; color:#715235!important;
+    font:750 .74rem/1.5 Cairo,sans-serif!important;
+  }
+  #home #dfx .aq-home-sign-card .aq-z-topic {color:#4d342a!important}
+  #home #dfx .aq-home-sign-card :is(.aq-z-meta,.aq-z-topic) {
+    -webkit-text-fill-color:currentColor!important;text-shadow:none!important;
   }
   @keyframes aq-home-star-breathe {0%,100%{opacity:.5}50%{opacity:1}}
   @media (prefers-reduced-motion:reduce) {
@@ -157,12 +187,12 @@
 
 /* Home previews: one family of light paper cards; full readers keep their artwork. */
 @layer aqHomeSignCard {
-  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .dfx-track > .dfx-highlight,
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .dfx-track > .dfx-highlight:not(.aq-home-sign-card),
   html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr .nt-track > .nt-card {
     background:#fffdf8!important;border:1px solid #d8c39d!important;color:#502838!important;
     box-shadow:0 9px 15px -8px #61383160!important;
   }
-  html[data-aqr="home"] #home #dfx .dfx-highlight::before,
+  html[data-aqr="home"] #home #dfx .dfx-highlight:not(.aq-home-sign-card)::before,
   html[data-aqr="home"] #home #dfx .dfx-highlight::after {content:none!important;background:none!important}
   html[data-aqr="home"] #home #nowtr .nt-card .nt-sh {background:none!important}
   html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) :is(strong,small,em,.nt-more,.nt-more i,.dfx-more) {
@@ -1056,7 +1086,7 @@ html:has(#chart[data-nr-compact] #result>:is(.nr-reworked,.pd-root)) .ndr-sheet:
 <script src="account-profile.js?v=202612091150" type="module"></script>
 <script src="assets/js/aq-bundle-8-5c747a668f.js" defer></script><script id="aq-read-hide">(function(){var ex=document.getElementById("eam-explain");if(!ex)return;function f(){ex.querySelectorAll(":scope > h3").forEach(function(h){var hide=/^\s*\u0643\u064a\u0641 \u062a\u0642\u0631\u0623/.test(h.textContent);h.style.display=hide?"none":"";var n=h.nextElementSibling;while(n&&n.classList.contains("y27-ex")){n.style.display=hide?"none":"";n=n.nextElementSibling}})}new MutationObserver(f).observe(ex,{childList:true});f()})();</script>
 
-<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script src="assets/js/aq-bundle-9-50c9c07729.js?v=20261216-scorpio-preview" defer fetchpriority="high"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-e3d3d5254c.js?v=20261214-guide-load" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261216-static-readings" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"><link rel="stylesheet" href="assets/css/vedic-match.css?v=202612121720"><script src="assets/js/vedic-compat-core.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-data.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-ui.js?v=20261211vc1" defer></script><script src="assets/js/vedic-kaalsarp-types.js?v=20261211vc1" defer></script><script src="assets/js/vedic-match-texts.js?v=20261211vm1" defer></script><script src="assets/js/vedic-match.js?v=20261211vm1" defer></script><script defer src="lifepath-tree.js?v=202612100134"></script>
+<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script src="assets/js/aq-bundle-9-50c9c07729.js?v=20261216-forecast-glass-pair" defer fetchpriority="high"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-e3d3d5254c.js?v=20261214-guide-load" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261216-static-readings" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"><link rel="stylesheet" href="assets/css/vedic-match.css?v=202612121720"><script src="assets/js/vedic-compat-core.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-data.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-ui.js?v=20261211vc1" defer></script><script src="assets/js/vedic-kaalsarp-types.js?v=20261211vc1" defer></script><script src="assets/js/vedic-match-texts.js?v=20261211vm1" defer></script><script src="assets/js/vedic-match.js?v=20261211vm1" defer></script><script defer src="lifepath-tree.js?v=202612100134"></script>
 <script defer src="assets/js/year2027-map.js?v=202612112352"></script><script defer src="assets/js/year2027-calendar-corrections.js?v=202612120017"></script><script defer src="assets/js/year2027-export.js?v=202612120017"></script><script defer src="assets/js/year2027-detail.js?v=202612112352"></script><script defer src="assets/js/year2027-paid-layout.js?v=20261213-reader"></script><script defer src="assets/js/home-zodiac-picker.js?v=20261215-independent-dates"></script>
 <script defer src="/assets/js/signs-native-forecasts.js?v=20261215-stable-daily"></script>
 <script defer src="/assets/js/home-transit-rail-match.js?v=20261215-inline-schools"></script>
