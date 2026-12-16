@@ -3,10 +3,10 @@
   #sky #swc #swp-elem .aq-elem-overview {
     margin:0 0 12px!important;
     padding:clamp(10px,3vw,16px)!important;
-    border:1px solid #d5b77e!important;
+    border:1px solid #e2dfe7!important;
     border-radius:20px!important;
-    background:linear-gradient(145deg,#fffdfa,#fcf2e2 65%,#fffaf0)!important;
-    box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(106,71,35,.10)!important;
+    background:linear-gradient(147deg,#fff 0%,#f7f8fb 70%,#fcfbfd 100%)!important;
+    box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(66,49,78,.08)!important;
   }
   #sky #swc #swp-elem .aq-elem-overview h3 {
     margin:0!important;color:#632539!important;
@@ -21,17 +21,29 @@
     display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
   }
   #sky #swc #swp-elem .aq-elem-stat {
-    min-width:0;padding:6px 7px;border:1px solid #e2cfa5;border-radius:11px;background:#fffaf1;
+    min-width:0;padding:6px 7px;border:1px solid rgba(var(--elem-tone,169,157,180),.26);border-radius:12px;
+    background:linear-gradient(148deg,#fffffff7,rgba(var(--elem-tone,211,207,223),.14));
+    box-shadow:inset 0 1px 0 #fff;
   }
   #sky #swc #swp-elem .aq-elem-stat > small {
-    display:block;margin-bottom:4px;color:#765721;font:750 clamp(.66rem,2.9vw,.81rem)/1.4 Cairo,sans-serif;
+    display:block;margin-bottom:4px;color:#66566a;font:750 clamp(.66rem,2.9vw,.81rem)/1.4 Cairo,sans-serif;
   }
   #sky #swc #swp-elem .aq-elem-stat > div {display:flex;flex-wrap:wrap;gap:3px 6px}
   #sky #swc #swp-elem .aq-elem-lead {
-    display:inline-flex;align-items:baseline;gap:4px;
-    color:#632539;font:800 clamp(.75rem,3.25vw,.92rem)/1.45 Cairo,sans-serif;
+    display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;
+    padding:2px 7px;border-radius:999px;border:1px solid rgba(var(--elem-tone,169,157,180),.60);
+    background:linear-gradient(155deg,#ffffffe8,rgba(var(--elem-tone,175,160,190),.29));
+    box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(66,49,78,.08);
+    color:var(--elem-ink,#584562);font:800 clamp(.75rem,3.25vw,.92rem)/1.45 Cairo,sans-serif;
   }
-  #sky #swc #swp-elem .aq-elem-lead bdi {font-weight:750;color:#735327}
+  #sky #swc #swp-elem .aq-elem-lead bdi {font-weight:800;color:inherit}
+  #sky #swc #swp-elem .aq-elem-overview [data-elem-tone="fire"] {--elem-tone:222,112,119;--elem-ink:#852732}
+  #sky #swc #swp-elem .aq-elem-overview [data-elem-tone="earth"] {--elem-tone:190,151,104;--elem-ink:#674322}
+  #sky #swc #swp-elem .aq-elem-overview [data-elem-tone="air"] {--elem-tone:126,181,177;--elem-ink:#315b58}
+  #sky #swc #swp-elem .aq-elem-overview [data-elem-tone="water"] {--elem-tone:116,167,221;--elem-ink:#23547e}
+  #sky #swc #swp-elem .aq-elem-overview [data-elem-tone="cardinal"] {--elem-tone:222,154,113;--elem-ink:#754021}
+  #sky #swc #swp-elem .aq-elem-overview [data-elem-tone="fixed"] {--elem-tone:147,176,116;--elem-ink:#42602e}
+  #sky #swc #swp-elem .aq-elem-overview [data-elem-tone="mutable"] {--elem-tone:170,145,219;--elem-ink:#594184}
   #sky #swc #swp-elem .aq-elem-card h4 {
     margin:0 0 3px!important;color:#632539!important;
     font:850 clamp(1rem,4.4vw,1.33rem)/1.45 Cairo,sans-serif!important;
