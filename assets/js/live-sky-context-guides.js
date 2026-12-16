@@ -1,0 +1,170 @@
+/* Context guides use the site’s rendered chart and transit data, not a second calculation engine. */
+(function () {
+  'use strict';
+  if (!document.body.classList.contains('aq-live-sky-tabs')) return;
+  const one = (sel, root = document) => root.querySelector(sel);
+  const all = (sel, root) => root ? Array.from(root.querySelectorAll(sel)) : [];
+  const read = (root, sel) => (sel ? one(sel, root) : root)?.textContent.replace(/\s+/g, ' ').trim() || '';
+  const areas = [
+    'المبادرة وطريقة الحضور في موقف جديد', 'الدخل والمهارات والموارد التي تديرها بنفسك',
+    'المحادثات والتعلّم والتنقلات القريبة', 'البيت والأسرة والحياة الخاصة',
+    'الهوايات والإبداع وبدايات الحب', 'المهام اليومية والعادات وتقسيم المسؤوليات',
+    'الشراكات والاتفاقات بين طرفين', 'الموارد المشتركة والالتزامات ومسائل الثقة',
+    'السفر البعيد أو الدراسة المتقدمة أو القناعات', 'العمل والمسؤولية والصورة أمام الآخرين',
+    'الأصدقاء والعمل الجماعي والأهداف المشتركة', 'مساحة الراحة والخصوصية وما يجري خلف الكواليس'
+  ];
+  const lens = {
+    sun: ['الحضور وما تنصرف إليه الأولوية', 'تحديد ما يستحق أن تمنحه وقتك'],
+    moon: ['المزاج والحاجة إلى الراحة', 'ملاحظة ما يمنحك شعورًا بالأمان'],
+    mercury: ['التفكير والكلام وتبادل المعلومات', 'طرح سؤال واضح بدل ترك الأمر للافتراضات'],
+    venus: ['العلاقات والذوق وما تمنحه قيمة', 'التعبير عمّا تقدّره من دون مجاملة زائدة'],
+    mars: ['الدافع والمبادرة وكيفية التعامل مع الاحتكاك', 'اختيار خطوة واضحة بدل الاستعجال'],
+    jupiter: ['التوسّع والتعلّم ورؤية الاحتمالات', 'تجربة فرصة يمكنك متابعتها فعلًا'],
+    saturn: ['المسؤولية والحدود وما يحتاج إلى وقت', 'وضع حد أو التزام واقعي بدل وعد أكبر من قدرتك'],
+    uranus: ['التجديد والرغبة في كسر المألوف', 'تجربة طريقة مختلفة قبل تغيير كل شيء دفعة واحدة'],
+    neptune: ['الخيال والحساسية وما يصعب تحديده', 'التمييز بين ما لاحظته وما تمنّيت حدوثه'],
+    pluto: ['النفوذ وما يحتاج إلى تغيير عميق', 'مراجعة نمط متكرر بدل الاكتفاء بمعالجة آخر موقف']
+  };
+  const hn = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
+  const digits = s => Number(s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,''));
+  function node(tag, value, className) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    el.textContent = value;
+    return el;
+  }
+  const signatures = new WeakMap();
+  function paint(key, label, rows, empty) {
+    const target = one('[data-aq-context="' + key + '"]');
+    if (!target || target.closest('[role="tabpanel"]')?.hidden) return;
+    const sig = JSON.stringify([label, rows, empty]);
+    if (signatures.get(target) === sig) return;
+    signatures.set(target, sig);
+    const fragment = document.createDocumentFragment();
+    if (label) fragment.append(node('p',label,'aq-context-note'));
+    if (!rows.length) {
+      fragment.append(node('p',empty));
+    } else {
+      const dl = document.createElement('dl');
+      dl.className = 'aq-elements-guide-modes';
+      for (const [title, desc] of rows) {
+        const row = document.createElement('div');
+        row.append(node('dt',title),node('dd',desc));
+        dl.append(row);
+      }
+      fragment.append(dl);
+    }
+    target.replaceChildren(fragment);
+  }
+  const chartItems = () => Array.isArray(window.AqSkyChart?.items) ? window.AqSkyChart.items : [];
+  function houses() {
+    const rendered = all('#swc-houses .swt-h',document).flatMap(card => {
+      const house = digits(read(card,'.swt-hn'));
+      return all('.swt-hp[data-house-planet]',card).map(badge => ({k:badge.dataset.housePlanet,n:read(badge),house}));
+    });
+    const usable = rendered.length ? rendered : chartItems();
+    const rows = usable.filter(i => lens[i.k] && hn[i.house - 1]).slice()
+      .sort((a,b) => a.house - b.house)
+      .map(i => [i.n + ' في البيت ' + hn[i.house - 1],
+        'تجمع القراءة بين ' + lens[i.k][0] + ' من جهة، وبين ' + areas[i.house - 1] + ' من جهة أخرى.']);
+    paint('houses', '',rows,'ستظهر هنا قراءة الكواكب الموجودة في بيوت الخريطة بعد تحميلها.');
+  }
+  function mine() {
+    const sign = read(one('#swc-mine'),'.swm-ban-r > div b');
+    const rows = all('#swc-mine .swg-c[data-mk]',document).flatMap(card => {
+      const p = lens[card.dataset.mk], h = digits(read(card,'.swg-h')), planet = read(card,'b');
+      return p && hn[h-1] && planet ? [[planet + ' في البيت ' + hn[h-1],
+        'المجال هنا: ' + areas[h-1] + '. وفي قراءة هذا الموضع، يمكنك البدء من هنا: ' + p[1] + '.']] : [];
+    });
+    paint('mine', sign ? 'القراءة بحسب اختيارك: ' + sign + '.' : '', rows, 'اختر برجك الشمسي أو طالعك لتظهر قراءة هذا الاختيار.');
+  }
+  const angleRules = [
+    [/اقتران/, 'تتقارب دلالتا الكوكبين، فتُقرآن معًا بدل النظر إلى كلٍّ منهما بمعزل عن الآخر.'],
+    [/تسديس|سداسي/, 'توجد مساحة تعاون بين دلالتي الكوكبين؛ يسهل ملاحظتها عندما تبدأ بخطوة عملية.'],
+    [/تربيع|مربّع|مربع/, 'يدفع كل كوكب في اتجاه مختلف. قراءة الزاوية تبدأ من تحديد الأولويتين اللتين تتنافسان.'],
+    [/تثليث|مثلّث|مثلث/, 'تنسجم دلالتا الكوكبين، فيسهل التعبير عنهما معًا.'],
+    [/مقابلة/, 'تظهر الدلالتان على طرفين متقابلين؛ ركّز على ما يحتاج إلى موازنة بينهما.']
+  ];
+  function angles() {
+    const cards = all('.ax',one('#sky-asp')).map(el => ({
+      title:read(el,'.ax-t b'), meta:read(el,'.ax-t small'), orb:parseFloat(el.dataset.orb)
+    })).filter(x => x.title);
+    const rows = cards.map(item => {
+      const rule = angleRules.find(([re]) => re.test(item.title + ' ' + item.meta));
+      const delta = Number.isFinite(item.orb) ? 'الفارق عن الزاوية الدقيقة: ' + item.orb.toLocaleString('ar-EG',{maximumFractionDigits:2}) + '°.' : '';
+      return [item.title, [item.meta && item.meta !== item.title ? item.meta + '.' : '', rule ? rule[1] : '', delta].filter(Boolean).join(' ')];
+    });
+    paint('angles','',rows,'لا توجد زوايا معروضة لهذا الاختيار.');
+  }
+  const transitNote = {
+    'الآن':'يصف هذا البند موقع الكوكب أو مروره بالبرج في تاريخ القراءة.',
+    'تراجع':'اقرأ هذا البند بوصفه فترة حركة ظاهرية للخلف، لا انتقالًا إلى برج آخر بالضرورة.',
+    'زاوية':'يتناول هذا البند العلاقة الزاويّة بين الكوكبين، لا دخول أحدهما إلى برج جديد.',
+    'طور':'يتناول هذا البند مرحلة إضاءة القمر، وهي معلومة مختلفة عن موقعه في الأبراج.'
+  };
+  let transitObserver;
+  function transits() {
+    const panel = one('#swp-transits'), article = one('#aq-transits-guide');
+    if (!panel || !article) return;
+    if (article.parentNode !== panel) panel.append(article);
+    const root = one('#nowtr-standalone',panel);
+    if (!root) return;
+    if (!transitObserver) {
+      transitObserver = new MutationObserver(schedule);
+      transitObserver.observe(root,{childList:true,subtree:true});
+      transitObserver.observe(panel,{attributes:true,attributeFilter:['hidden']});
+    }
+    const isList = Boolean(one('.nt-sky-glass',root));
+    article.hidden = !isList;
+    if (!isList || panel.hidden) return;
+    const cards = all('.nt-body .nt-card',root);
+    const seen = new Set();
+    const priority = cards.filter(card => {
+      const tag = read(card,'.nt-tags b');
+      if (!tag || seen.has(tag)) return false;
+      seen.add(tag); return true;
+    });
+    const rows = [...priority,...cards.filter(card => !priority.includes(card))].slice(0,6).flatMap(card => {
+      const title = read(card,'.nt-tx strong'), tag = read(card,'.nt-tags b'), sub = read(card,'.nt-tx em'), line = read(card,'.nt-tx small');
+      const topic = {'القمر':'المزاج والاحتياج','الشمس':'الأولويات والتعبير عن الذات','عطارد':'التواصل والمعلومات','الزهرة':'العلاقات والاختيارات','المريخ':'الدافع وطريقة التصرّف','المشتري':'فرص التوسّع والتعلّم','زحل':'الالتزام والحدود','أورانوس':'التغيير والاستقلال','نبتون':'الخيال ووضوح التوقّعات','بلوتو':'النفوذ والتغيّر العميق'}[title.split(' ')[0]];
+      const note = tag === 'الآن' && topic ? 'من موضوعات قراءة هذا الكوكب: ' + topic + '.' : transitNote[tag] || '';
+      return title ? [[title,[sub,line].filter(Boolean).join(' · ') + ((sub || line) ? '. ' : '') + note]] : [];
+    });
+    const date = read(root,'.nt-sky-date span'), school = read(root,'.nt-chips [aria-current="page"]');
+    paint('transits',[school,date].filter(Boolean).join(' · '),rows,'لا توجد عبورات معروضة في هذا الاختيار.');
+  }
+  function planets() {
+    const rows = all('.swc-pc[data-k]',one('#swc-pgrid')).flatMap(card => {
+      const title = read(card,'.swc-pc-t b'), place = read(card,'.swc-pc-t small'), status = read(card,'.swc-pc-st'), p = lens[card.dataset.k];
+      return title && p ? [[title,[place,status].filter(Boolean).join(' · ') + '. في قراءة الخريطة يشير هذا الكوكب إلى ' + p[0] + '.']] : [];
+    });
+    paint('planets','',rows,'ستظهر المواضع هنا بعد تحميل الخريطة.');
+  }
+  let queued = false;
+  function sync() {
+    queued = false;
+    for (const [id,fn] of [['houses',houses],['mine',mine],['asp',angles],['planets',planets]]) {
+      const panel = one('#swp-' + id);
+      if (panel && !panel.hidden) fn();
+    }
+    transits();
+  }
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(sync);
+  }
+  const observer = new MutationObserver(schedule);
+  for (const id of ['swc-mine','sky-asp','swc-pgrid','swc-houses']) {
+    const host = document.getElementById(id);
+    if (host) observer.observe(host,{childList:true,subtree:true});
+  }
+  for (const id of ['swp-houses','swp-mine','swp-asp','swp-planets']) {
+    const panel = document.getElementById(id);
+    if (panel) observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
+  }
+  const tabsHost = one('#swp-planets')?.parentElement;
+  if (tabsHost) observer.observe(tabsHost,{childList:true});
+  document.addEventListener('aq:chart-data',schedule);
+  schedule();
+})();
