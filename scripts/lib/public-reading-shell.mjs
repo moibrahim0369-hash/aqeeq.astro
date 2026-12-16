@@ -60,8 +60,7 @@ export function renderPublicReading(html,shell,relative) {
     if(!out.includes('id="signs"'))throw Error('Missing forecast main');
     out=out.replace('</h1>','</h1><div id="sg-editorial">');
     out=out.replace('</main>','</div></main>');
-    out=out.replace(/class="np-flow"/g,'class="np-flow sgf-body"');
-    out=out.replace('id="sgt-body"','id="sgt-body" class="sgf-body"');
+    out=out.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,m=>m.replace(/class="np-flow"/g,'class="np-flow sgf-body"').replace('id="sgt-body"','id="sgt-body" class="sgf-body"'));
     out=out.replace('</head>','<link rel="stylesheet" href="/assets/css/signs-native-forecasts.css?v=20261215-stable-daily">\n</head>');
   }
   if(canonicalOf(out)!==canonical)throw Error('Canonical changed: '+relative);
