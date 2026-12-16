@@ -7780,6 +7780,32 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     st.items.forEach(function (it) { elc[SIGN_EL[it.sign]]++; mdc[SIGN_MOD[it.sign]]++; });
     var n = st.items.length, pc = function (v) { return Math.round(v / n * 100); };
     var retro = st.items.filter(function (it) { return it.retro && it.k !== 'sun' && it.k !== 'moon'; });
+    if (document.body.classList.contains('aq-live-sky-tabs')) {
+      if (!n) { host.innerHTML = '<p class="swt-empty">لا تتوافر مواضع كافية لعرض التوزيع لهذا الوقت.</p>'; return; }
+      var elements = ['النار', 'التراب', 'الهواء', 'الماء'];
+      var modes = ['المبادر', 'الثابت', 'المتغيّر'];
+      var modeLabels = ['مبادر (كاردينال)', 'ثابت', 'متغيّر'];
+      function lead(title, names, counts) {
+        var best = Math.max.apply(null, counts);
+        return '<div class="aq-elem-stat"><small>' + title + '</small><div>' +
+          names.filter(function (_, i) { return counts[i] === best; }).map(function (name) { return '<span class="aq-elem-lead"><b>' + name + '</b><bdi dir="ltr">' + pc(best) + '%</bdi></span>'; }).join('') +
+          '</div></div>';
+      }
+      function rows(names, counts, cls) {
+        var best = Math.max.apply(null, counts);
+        return names.map(function (name, i) {
+          var percent = pc(counts[i]);
+          return '<div class="swb aq-elem-row' + (counts[i] === best ? ' is-leading' : '') + '"><span>' + name +
+            '</span><i aria-hidden="true"><u class="' + cls + i + '" style="width:' + percent + '%"></u></i><b><bdi dir="ltr">' + percent + '%</bdi></b></div>';
+        }).join('');
+      }
+      host.innerHTML = '<section class="aq-elem-overview" aria-label="ملخّص توزيع السماء"><h3>ملخّص التوزيع</h3><p>حسب وقت الخريطة المختار</p><div class="aq-elem-stats">' +
+        lead('العنصر الأبرز', elements, elc) + lead('النمط الأبرز', modes, mdc) + '</div></section>' +
+        '<section class="swt-card aq-elem-card"><h4>توزيع العناصر</h4><p class="aq-elem-note">النسب توضّح توزيع الكواكب بحسب عناصر الأبراج التي تقع فيها.</p>' + rows(elements, elc, 'e') + '</section>' +
+        '<section class="swt-card aq-elem-card"><h4>توزيع الأنماط</h4><p class="aq-elem-note">المبادر يبدأ، والثابت يحافظ، والمتغيّر يتكيّف.</p>' + rows(modeLabels, mdc, 'm') + '</section>' +
+        '<section class="swt-card aq-elem-card"><h4>الكواكب المتراجعة</h4>' + (retro.length ? '<div class="swt-rx">' + retro.map(function (it) { return '<span class="swt-rxi"><em class="rx-b">' + RX + '</em>' + it.n + ' في ' + SIGNS_AR[it.sign] + '</span>'; }).join('') + '</div>' : '<p class="swt-empty is-in">لا يوجد كوكب متراجع في الوقت المختار.</p>') + '</section>';
+      return;
+    }
     var h = '<section class="swt-card"><h4>توزيع العناصر</h4>' + barRow('نار', pc(elc[0]), 'e0') + barRow('تراب', pc(elc[1]), 'e1') + barRow('هواء', pc(elc[2]), 'e2') + barRow('ماء', pc(elc[3]), 'e3') + '</section>' +
       '<section class="swt-card"><h4>توزيع الأنماط</h4>' + barRow('كاردينال', pc(mdc[0]), 'm0') + barRow('ثابت', pc(mdc[1]), 'm1') + barRow('متحول', pc(mdc[2]), 'm2') + '</section>' +
       '<section class="swt-card"><h4>الكواكب المتراجعة</h4>' + (retro.length ? '<div class="swt-rx">' + retro.map(function (it) { return '<span class="swt-rxi"><em class="rx-b">' + RX + '</em>' + it.n + ' في ' + SIGNS_AR[it.sign] + '</span>'; }).join('') + '</div>' : '<p class="swt-empty is-in">لا يوجد كوكب متراجع في هذه اللحظة، فكل الكواكب تسير مباشرة.</p>') + '</section>';
