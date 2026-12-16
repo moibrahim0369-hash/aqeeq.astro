@@ -3220,9 +3220,12 @@ go()})();
   function highlightItems(ms,sign) {
     var H = window.AqDayHighlights;
     if (!H) return [];
-    try { return H.events(ms,sign).slice(0,2).map(function(e) {
+    try { return H.events(ms,sign).map(function(e) {
       var reading = H.describe(e,sign), body = H.bodyKey(e.i);
-      return {id:'highlight-'+reading.key,event:reading.key,tag:reading.label+' · '+reading.stamp,title:reading.title,
+      var moonPhase = e.kind==='aspect' && e.i===0 && e.j===1 && (e.degree===0 || e.degree===180);
+      return {id:'highlight-'+reading.key,event:reading.key,source:e,
+        tag:(moonPhase?'طور القمر':reading.label)+' · '+reading.stamp,
+        title:moonPhase?(e.degree===0?'لحظة محاق القمر':'اكتمال البدر'):reading.title,
         lead:reading.preview,more:['# ما الذي يحدث؟',reading.bodyText,'# توقيت الحدث',reading.date+' · '+reading.stamp+' بتوقيت جهازك.'],
         cover:'assets/images/daily/'+(PLIMG[body] || SIGNIMG[sign])+'.jpg',
         sky:e.j == null ? [[e.to,body]] : [[e.to,body],[e.other,H.bodyKey(e.j)]]};
@@ -3230,7 +3233,8 @@ go()})();
   }
   function homeForecastCard(card) {
     return '<a class="dfx-card aq-home-sign-card ' + card.variant + '" href="' + esc(card.href) +
-      '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1"' : '') + '>' +
+      '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1"' : '') +
+      (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '"' : '') + '>' +
       '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' +
       '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + card.art + '</span>' +
       '<span class="aq-z-lead">' + card.lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
@@ -3240,18 +3244,94 @@ go()})();
     return selected.toDateString() === now.toDateString() ? 'برجك اليوم' :
       new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(selected);
   }
-  function highlightMarkup(item) {
-    if (document.documentElement.hasAttribute('data-aq-home-stable')) {
-      var sky = window.AqConsFig && window.AqConstData ? '<span class="aq-z-pair n'+item.sky.length+'">' +
-        item.sky.map(function (s) { return window.AqConsFig(s[0],s[1],''); }).join('') + '</span>' : '';
-      var tag = item.tag.split(' · ');
-      return homeForecastCard({variant:'dfx-highlight', href:readingURL('highlight',item.event,1),
-        cover:item.cover,badge:tag[0] === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : tag[0],title:item.title,art:sky,
-        lead:'<span class="aq-z-meta">'+esc('تأثير على برج '+DS[dsign]+(tag[1] ? ' · '+tag[1] : ''))+
-          '</span><span class="aq-z-topic">'+esc(item.lead)+'</span>'});
+  function homeSkyArt(points) {
+    return window.AqConsFig && window.AqConstData && points.length ? '<span class="aq-z-pair n'+points.length+'">'+
+      points.map(function(p){return window.AqConsFig(p[0],p[1],'');}).join('')+'</span>' : '';
+  }
+  function homeReadingLead(meta,lead) {
+    return '<span class="aq-z-meta">'+esc(meta)+'</span><span class="aq-z-topic">'+esc(lead)+'</span>';
+  }
+  function homeContextCover(info) {
+    return 'assets/images/daily/'+(PLIMG[info.sky[0][1]]||SIGNIMG[info.sky[0][0]])+'.jpg';
+  }
+  function homeContextCard(info,slot,ms) {
+    return {
+      slot:slot,key:info.id,variant:'dfx-highlight aq-home-context-card',
+      href:readingURL('context',info.id,1),cover:homeContextCover(info),
+      badge:slot==='moon' && new Date(ms).toDateString()!==new Date().toDateString() ? 'موضع القمر' : info.badge,
+      title:info.title,art:homeSkyArt(info.sky),lead:homeReadingLead(info.meta,info.lead)
+    };
+  }
+  function homeEventCard(item) {
+    var tag=item.tag.split(' · ');
+    return {
+      slot:'event',key:item.event,variant:'dfx-highlight',href:readingURL('highlight',item.event,1),
+      cover:item.cover,badge:tag[0] === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : tag[0],title:item.title,
+      art:homeSkyArt(item.sky),lead:homeReadingLead('تأثير على برج '+DS[dsign]+(tag[1]?' · '+tag[1]:''),item.lead)
+    };
+  }
+  function homeRailCards(ms) {
+    var items=highlightItems(ms,dsign);
+    var e=items.find(function(x){return x.source.kind!=='ingress'||x.source.i!==0;});
+    var ctx=window.AqHomeForecastContext;
+    if(!ctx)return items.slice(0,2).map(homeEventCard);
+    try {
+      var data=ctx.cards(ms,dsign,e&&e.source), out=[
+        e ? homeEventCard(e) : homeContextCard(data.quick,'event',ms),
+        homeContextCard(data.moon,'moon',ms)
+      ];
+      if(data.long)out.push(homeContextCard(data.long,'extended',ms));
+      return out;
+    } catch (_) { return items.slice(0,2).map(homeEventCard); }
+  }
+  function contextReading(ms,idx,id) {
+    var ctx=window.AqHomeForecastContext, info=ctx&&ctx.byId(ms,idx,id);
+    if(!info)return null;
+    return {id:'home-context-'+id,tag:info.badge+' · برج '+DS[idx],title:info.title,lead:info.meta,
+      more:info.lines.filter(Boolean),cover:homeContextCover(info)};
+  }
+  function installHomeForecastClock(sec) {
+    if(!shortHome||!document.documentElement.hasAttribute('data-aq-home-stable'))return;
+    var lastMotion=0,touching=false,queued=0,day=new Date().toDateString();
+    sec.addEventListener('scroll',function(e){if(e.target.matches&&e.target.matches('.aq-home-forecast-track'))lastMotion=Date.now();},true);
+    sec.addEventListener('touchstart',function(e){if(e.target.closest('.aq-home-forecast-track'))touching=true;},{passive:true});
+    ['touchend','touchcancel'].forEach(function(name){sec.addEventListener(name,function(){touching=false;lastMotion=Date.now();},{passive:true});});
+    function tick(){
+      queued=0;
+      if(document.hidden||window.AqDay.isSet()||!sec.isConnected)return;
+      if(touching||Date.now()-lastMotion<650){queued=setTimeout(tick,900);return;}
+      var track=sec.querySelector('.aq-home-forecast-track'), at=Date.now();
+      if(!track)return;
+      if(new Date(at).toDateString()!==day){day=new Date(at).toDateString();fillTrack(sec);return;}
+      var before=forecastCardAt;forecastCardAt=at;
+      try {
+        var cards=homeRailCards(at);
+        if(cards.length<2)return;
+        var currentDaily=track.querySelector('.dfx-daily');
+        if(currentDaily)currentDaily.href=readingURL('daily','',1);
+        cards.forEach(function(model){
+          var old=track.querySelector('[data-aq-slot="'+model.slot+'"]');
+          var t=document.createElement('template');t.innerHTML=homeForecastCard(model);
+          var fresh=t.content.firstElementChild;
+          if(!old){track.appendChild(fresh);return;}
+          if(old.dataset.aqKey!==model.key||old.querySelector('.aq-z-title').textContent!==model.title){
+            // Preserve the rail and the position of the card while updating the event.
+            old.className=fresh.className;old.dataset.aqKey=model.key;
+            old.style.cssText=fresh.style.cssText;old.replaceChildren.apply(old,Array.from(fresh.childNodes));
+          } else {
+            ['.aq-z-label','.aq-z-meta','.aq-z-topic'].forEach(function(sel){
+              var a=old.querySelector(sel),b=fresh.querySelector(sel);
+              if(a&&b&&a.textContent!==b.textContent)a.textContent=b.textContent;
+            });
+          }
+          old.href=model.href;
+        });
+        var ext=track.querySelector('[data-aq-slot="extended"]');
+        if(cards.length===2&&ext)ext.remove();
+      } finally {forecastCardAt=before;}
     }
-    var fig = window.AqConsFig && window.AqConstData ? '<span class="dfx-cc n'+item.sky.length+'" aria-hidden="true">'+item.sky.map(function (s) { return window.AqConsFig(s[0],s[1],''); }).join('')+'</span>' : '';
-    return '<a class="dfx-card dfx-pl dfx-highlight" href="'+esc(readingURL('highlight',item.event,1))+'" style="--img:url(\'../../'+esc(item.cover)+'\')"><span class="dfx-top"><b>'+esc(item.tag)+'</b></span>'+fig+'<span class="dfx-mid dfx-gp"><small>تأثير على برج '+esc(DS[dsign])+'</small><strong>'+esc(item.title)+'</strong><em class="dfx-tz dfx-sl">'+esc(item.lead)+'</em></span><span class="dfx-more">عرض المزيد</span></a>';
+    setInterval(function(){if(!queued)tick();},60000);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&!queued)tick();});
   }
   function fillTrack(sec) {
     updBanner();
@@ -3260,8 +3340,8 @@ go()})();
       var at=forecastClock(), originalAt=forecastCardAt;
       forecastCardAt=at;
       try {
-        var items=highlightItems(at,dsign);
-        sec.querySelector('.dfx-trk').innerHTML='<div class="dfx-track aq-home-forecast-track" tabindex="0">'+dailyBtn()+items.map(highlightMarkup).join('')+'</div>'+
+        var items=homeRailCards(at);
+        sec.querySelector('.dfx-trk').innerHTML='<div class="dfx-track aq-home-forecast-track" tabindex="0">'+dailyBtn()+items.map(homeForecastCard).join('')+'</div>'+
           "<nav class=\"aq-home-zodiac-nav\" aria-label=\"روابط الأبراج\"><a class=\"aq-home-zodiac-primary\" href=\"" + esc(signForecastURL(dsign,at)) + "\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L5 10l5.2-1.8L12 3Z\"/><path d=\"M18 15v6m-3-3h6\"/></svg></i><span><strong>توقعات الأبراج</strong><small>قراءة اليوم وأبرز التأثيرات على برجك</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a><a href=\"/signs.html\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13\"/></svg></i><span><strong>صفات الأبراج</strong><small>تعرّف على الأبراج الاثني عشر</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a></nav>";
       } finally { forecastCardAt=originalAt; }
     } else sec.querySelector('.dfx-trk').innerHTML = '<div class="dfx-track" tabindex="0">' + forecastCardMarkup() + '</div>';
@@ -3599,7 +3679,7 @@ go()})();
       var others=boldList(true).filter(function(x){return !x.slug;}), ix=others.findIndex(function(x){return x.id===key;});
       var nextArticle=others[(ix+1)%others.length];
       replaceWithLink(sh.querySelector('.dfx-foot-next'),readingURL('editorial',nextArticle.id,1),'المقال التالي ←');
-    } else if (kind==='highlight') {
+    } else if (kind==='highlight'||kind==='context') {
       replaceWithLink(sh.querySelector('.dfx-foot-next'),signForecastURL(dsign,forecastClock()),'عرض كل توقعات برجك ←');
     } else {
       var seq=[['daily','']].concat(moonAngles().map(function(x){return ['angle',x.k+':'+x.a];}),PK.map(function(k){return ['planet',k];}));
@@ -3695,6 +3775,7 @@ go()})();
     s.after(ts); chipsRow(ts);
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
     done = true;
+    installHomeForecastClock(s);
     window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
     function onClick(e) {
       if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
@@ -3751,6 +3832,7 @@ go()})();
       if(readerQuery.has('period') && [0,1,2,3,4].indexOf(period)>=0) dtab=period;
       var p=key.split(':'), obj=kind==='editorial'?boldList(true).find(function(x){return x.id===key&&!x.slug;}):
         kind==='daily'?dailyCard(dsign):
+        kind==='context'?contextReading(forecastClock(),dsign,key):
         kind==='highlight'?highlightItems(forecastClock(),dsign).find(function (item) { return item.event===key; }):
         kind==='planet' && PK.indexOf(key)>=0 ? planetCard(key):
         kind==='angle' && p.length===2 && Object.hasOwn(PN,p[0]) &&
