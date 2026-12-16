@@ -17,6 +17,37 @@
     main.prepend(section);
   };
   mount();
+  const repairSharedStubs = () => {
+    const date = document.getElementById('f-date');
+    if (date && !date.closest('.field')) {
+      const field = document.createElement('div');
+      field.className = 'field';
+      date.replaceWith(field);
+      field.appendChild(date);
+    }
+    if (typeof window.__aqCITIES !== 'function') window.__aqCITIES = () => [];
+  };
+  const loadScript = (src, done) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = false;
+    script.onload = done;
+    script.onerror = () => console.warn('تعذر تحميل جزء من محرك الخريطة الفيدية.');
+    document.head.appendChild(script);
+  };
+  /* Standalone result URLs used to put the calculation bundle at the very end
+     of a copied home document.  Some browsers left that deferred asset behind
+     the UI bundle, so the form appeared but could not calculate.  Load the
+     two existing bundles in their required order here instead. */
+  if (standalone && !window.__aqVedicStandaloneRuntime) {
+    window.__aqVedicStandaloneRuntime = true;
+    repairSharedStubs();
+    loadScript('/assets/dist/aq-bundle-js2-bdeaca2ae4.js?v=20261216-vedic-runtime', () => {
+      loadScript('/assets/js/aq-bundle-7-7c0095ea3d.js?v=20261216-vedic-ui', () => {
+        document.dispatchEvent(new Event('aqeeq:vedic-runtime-ready'));
+      });
+    });
+  }
   if (location.pathname === '/vedic-varga-charts/' && location.hash === '#astro-maps/sidereal' && !params.has('vedic')) {
     location.replace('/?maps=vedic#individual');
     return;
