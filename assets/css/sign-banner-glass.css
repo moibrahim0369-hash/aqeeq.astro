@@ -90,14 +90,20 @@ body.aq-live-sky-tabs #sky #swc-mine .swm-chg {
 @layer aqSignGlass {
   body.aq-live-sky-tabs #sky #swc-mine .swm-ban {
     inline-size:100%!important;inset-inline-start:auto!important;
-    grid-template-areas:"icon name btns"!important;grid-template-rows:auto!important;
-    gap:clamp(6px,2.5vw,12px)!important;
+    display:block!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    max-block-size:none!important;overflow:visible!important;
   }
-  body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r {display:contents!important}
+  body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r {
+    display:grid!important;grid-template-areas:"icon name btns"!important;
+    grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;
+    gap:clamp(6px,2vw,12px)!important;
+  }
   body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r > div {
-    grid-area:name;display:grid!important;min-width:0;gap:2px;
+    grid-area:name;display:grid!important;min-width:0;gap:2px;text-align:start;
   }
   body.aq-live-sky-tabs #sky #swc-mine .swm-ban-r small {
+    display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;
     color:#785e37!important;-webkit-text-fill-color:currentColor!important;
     font:750 clamp(.66rem,2.7vw,.88rem)/1.4 Cairo,sans-serif!important;
   }
@@ -118,6 +124,7 @@ body.aq-live-sky-tabs #sky #swc-mine .swm-chg {
   }
   body.aq-live-sky-tabs #sky #swc-mine .swm-chg[aria-expanded="true"]::after {transform:rotate(135deg)!important}
   body.aq-live-sky-tabs #sky #swc-mine .swm-pk:not(.is-open) {display:none!important}
+  body.aq-live-sky-tabs #sky #swc-mine .swm-day:empty {display:none!important}
 }
 
 /* Shared horoscope / live sky glass heading. */
