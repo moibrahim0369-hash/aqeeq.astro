@@ -14,10 +14,12 @@ html[data-aqr="home"][data-aq-home-stable] #home.aqh :is(#dfx,#nowtr,#dfx-tr)::a
   background:var(--aq-home-rule);
   pointer-events:none;
 }
-html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .dfx-track > .dfx-card,
-html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr .nt-track > .nt-card,
-html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx-tr > .dfx-track > .dfx-card::before {
-  box-shadow:var(--aq-home-rail-shadow);
+@layer aqHomeRailDepth {
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .dfx-track > .dfx-card,
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr .nt-track > .nt-card,
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx-tr > .dfx-track > .dfx-card::before {
+    box-shadow:var(--aq-home-rail-shadow)!important;
+  }
 }
 html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .aq-home-zodiac-nav {
   margin-top:22px;
