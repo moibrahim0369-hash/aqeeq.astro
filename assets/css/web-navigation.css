@@ -1,27 +1,23 @@
-/* Live Sky navigation: equal tiles, warm selected state, no animated gloss.
-   Important layer intentionally overrides the legacy bundled theme. */
+/* Live Sky tabs are one compact navigation row, visually separate from readings.
+   This important layer overrides legacy bundled tab colors without changing other pages. */
 @layer aqLiveSkyNavigation {
   body.aq-live-sky-tabs #sky #swc .swt {container-type:inline-size}
   body.aq-live-sky-tabs #sky #swc .swt-bar {
     display:grid!important;
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
     align-items:stretch!important;
-    grid-auto-rows:1fr;
-    gap:6px!important;
-    padding:7px!important;
-    border:1px solid #e2d3b5!important;
-    border-radius:20px!important;
-    background:linear-gradient(180deg,#fdfaf3,#f7f0e3)!important;
-    box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(86,58,29,.06)!important;
+    gap:clamp(2px,1cqi,10px)!important;
+    padding:clamp(3px,1cqi,9px)!important;
+    border:1px solid #e4d6bd!important;
+    border-radius:18px!important;
+    background:#f4ebdc!important;
+    box-shadow:inset 0 1px 0 #fffcf5!important;
     overflow:visible!important;
-  }
-  @container (min-width:640px) {
-    body.aq-live-sky-tabs #sky #swc .swt-bar {grid-template-columns:repeat(6,minmax(0,1fr))!important}
   }
   body.aq-live-sky-tabs #sky #swc .swt-bar > .swt-t {
     position:relative;
     display:grid!important;
-    grid-template-rows:30px 2.6em;
+    grid-template-rows:18px 2.45em;
     align-self:stretch!important;
     justify-items:center;
     align-content:center;
@@ -30,15 +26,15 @@
     width:100%!important;
     max-width:none!important;
     min-width:0!important;
-    min-height:74px!important;
+    min-height:62px!important;
     margin:0!important;
-    padding:6px 3px 10px!important;
+    padding:5px 1px!important;
     border:1px solid transparent!important;
-    border-radius:14px!important;
+    border-radius:13px!important;
     color:#60493d!important;
     background:transparent!important;
     box-shadow:none!important;
-    font:700 .83rem/1.3 Cairo,sans-serif!important;
+    font:750 clamp(.625rem,3.16cqi,.9rem)/1.22 Cairo,sans-serif!important;
     text-align:center;
     transform:none!important;
     animation:none!important;
@@ -52,24 +48,25 @@
     color:inherit!important;
     text-shadow:none!important;
     white-space:normal!important;
+    text-wrap:balance;
   }
   body.aq-live-sky-tabs #sky #swc .swt-bar > .swt-t .swt-i {
     display:grid!important;
     place-items:center;
     box-sizing:border-box;
-    width:30px!important;
-    height:30px!important;
+    width:18px!important;
+    height:18px!important;
     margin:0!important;
-    border:1px solid #ddc99d!important;
-    border-radius:50%!important;
-    background:#fffaf1!important;
-    color:#783e47!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:inherit!important;
     box-shadow:none!important;
   }
   body.aq-live-sky-tabs #sky #swc .swt-bar > .swt-t .swt-i svg {
     display:block!important;
-    width:17px!important;
-    height:17px!important;
+    width:18px!important;
+    height:18px!important;
     color:inherit!important;
   }
   body.aq-live-sky-tabs #sky #swc .swt-bar > .swt-t::before,
@@ -77,40 +74,27 @@
     content:none!important;
     animation:none!important;
   }
-  /* The transit tab is added dynamically; pair its text with an orbit icon. */
+  /* The transit tab is mounted dynamically and has no inline glyph. */
   body.aq-live-sky-tabs #sky #swc .swt-bar > #swt-transits:not(:has(.swt-i))::before {
     content:""!important;
     position:static!important;
     display:block!important;
-    box-sizing:border-box;
-    width:30px;
-    height:30px;
-    margin:0;
-    border:1px solid #ddc99d;
-    border-radius:50%;
+    width:18px!important;
+    height:18px!important;
+    margin:0!important;
+    border:0!important;
     opacity:1!important;
     transform:none!important;
-    background:#fffaf1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23783e47' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15a8 8 0 0 1 13-8l2 2m0-4v4h-4m3 0a8 8 0 0 1-13 8l-2-2m0 4v-4h4'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E") center/17px no-repeat!important;
+    background:currentColor!important;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23783e47' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15a8 8 0 0 1 13-8l2 2m0-4v4h-4m3 0a8 8 0 0 1-13 8l-2-2m0 4v-4h4'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23783e47' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15a8 8 0 0 1 13-8l2 2m0-4v4h-4m3 0a8 8 0 0 1-13 8l-2-2m0 4v-4h4'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E") center/contain no-repeat;
   }
   body.aq-live-sky-tabs #sky #swc .swt-bar > .swt-t[aria-selected="true"] {
-    border-color:#c9ac71!important;
-    background:linear-gradient(180deg,#fffcf4,#f7ebcc)!important;
-    color:#4f3323!important;
-    box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(117,78,34,.12)!important;
-    font-weight:800!important;
-  }
-  body.aq-live-sky-tabs #sky #swc .swt-bar > .swt-t[aria-selected="true"]::after {
-    content:""!important;
-    position:absolute!important;
-    display:block!important;
-    inset:auto calc(50% - 8px) 4px!important;
-    width:16px!important;
-    height:2px!important;
-    border-radius:2px!important;
-    background:#ad8139!important;
-    opacity:1!important;
-    transform:none!important;
-    pointer-events:none;
+    border-color:#b28a42!important;
+    background:linear-gradient(135deg,#d1aa60 0%,#f4dfaa 42%,#e0bd77 100%)!important;
+    color:#462c1d!important;
+    box-shadow:inset 0 1px 0 #fff1c7,0 2px 5px rgba(108,68,26,.18)!important;
+    font-weight:850!important;
   }
   body.aq-live-sky-tabs #sky #swc .swt-bar > .swt-t:focus-visible {
     outline:2px solid #805920!important;
