@@ -12,8 +12,8 @@
     gap:7px clamp(8px,3vw,18px)!important; margin:0!important;
     padding:clamp(13px,3.8vw,22px)!important; overflow:hidden!important; isolation:isolate;
     position:relative!important; direction:rtl!important;
-    border:1px solid #ddc49b!important; border-radius:21px!important;
-    background:linear-gradient(105deg,#efdcb7 0%,#f9efdb 41%,#fcf6e9 80%)!important;
+    border:1px solid #d8c39d!important; border-radius:21px!important;
+    background:#fffdf8!important;
     color:#3f2725!important; text-align:start!important; text-decoration:none!important;
     transform:none!important; animation:none!important; transition:none!important;
     box-shadow:0 9px 15px -7px #61383160!important;
@@ -22,8 +22,8 @@
     content:""!important; display:block!important; position:absolute!important;
     inset:0 auto 0 0!important; width:43%!important; height:100%!important;
     transform:none!important; filter:sepia(.74) saturate(.55)!important;
-    opacity:.15!important; border-radius:0!important; box-shadow:none!important;
-    background:linear-gradient(90deg,#f9efdb00 0%,#f9efdb55 45%,#f9efdb 100%),var(--img) left center/cover!important;
+    opacity:.11!important; border-radius:0!important; box-shadow:none!important;
+    background:linear-gradient(90deg,#fffdf800 0%,#fffdf858 45%,#fffdf8 100%),var(--img) left center/cover!important;
     mask-image:none!important; -webkit-mask-image:none!important; z-index:-1!important; pointer-events:none!important;
   }
   html[data-aqr="home"] #home #dfx .aq-home-sign-card::after {content:none!important;display:none!important}
@@ -69,13 +69,13 @@
 /* Keep the art and preview on the same matte banner; only the reading action is frosted. */
 @layer aqHomeSignCard {
   html[data-aqr="home"] #home #dfx .dfx-track > .aq-home-sign-card {
-    min-height:clamp(201px,52vw,244px)!important;
+    min-height:clamp(222px,56vw,258px)!important;
     row-gap:9px!important;
     padding-block:clamp(15px,4.1vw,25px)!important;
   }
   #home #dfx .aq-home-sign-card .aq-z-lead {
-    line-height:1.65;
-    max-height:8.25em;
+    line-height:1.68;
+    max-height:8.4em;
     overflow:hidden;
     mask-image:linear-gradient(180deg,#000 0%,#000 74%,#0002 100%);
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,#0002 100%);
@@ -91,13 +91,14 @@
     #home #dfx .aq-home-sign-card .aq-z-read {background:#fffbf2ac;backdrop-filter:blur(8px)}
   }
   #home #dfx .aq-home-sign-card .aq-z-orb {
-    width:96%; border-color:#a8752e3b;
-    background:radial-gradient(circle,#fdf1d690 0%,#e3c69045 62%,#be98621c 100%);
+    width:114%; border-color:transparent;box-shadow:none;
+    background:radial-gradient(circle,#f2dfb878 0%,#f6ead64d 56%,#fffdf800 75%);
   }
-  #home #dfx .aq-home-sign-card .aq-z-art .aq-z-illustration {width:123%;max-height:149px}
+  #home #dfx .aq-home-sign-card .aq-z-art .aq-z-illustration {width:126%;max-height:158px}
   #home #dfx .aq-home-sign-card .aq-z-figure {
-    stroke:#82521e; stroke-width:1.72; stroke-linecap:round; stroke-linejoin:round;
+    fill:#a76b2312; stroke:#77441d; stroke-width:1.95; stroke-linecap:round; stroke-linejoin:round;
   }
+  #home #dfx .aq-home-sign-card .aq-z-etch {stroke:#99652e;stroke-width:1.23;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
   #home #dfx .aq-home-sign-card .aq-z-star {
     opacity:.68; animation:aq-home-star-breathe 6.5s ease-in-out infinite!important;
   }
@@ -110,6 +111,36 @@
   @media (prefers-reduced-motion:reduce) {
     #home #dfx .aq-home-sign-card .aq-z-star {animation:none!important;opacity:.8}
   }
+}
+
+/* Home previews: one family of light paper cards; full readers keep their artwork. */
+@layer aqHomeSignCard {
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .dfx-track > .dfx-highlight,
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr .nt-track > .nt-card {
+    background:#fffdf8!important;border:1px solid #d8c39d!important;color:#502838!important;
+    box-shadow:0 9px 15px -8px #61383160!important;
+  }
+  html[data-aqr="home"] #home #dfx .dfx-highlight::before,
+  html[data-aqr="home"] #home #dfx .dfx-highlight::after {content:none!important;background:none!important}
+  html[data-aqr="home"] #home #nowtr .nt-card .nt-sh {background:none!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) :is(strong,small,em,.nt-more,.nt-more i,.dfx-more) {
+    -webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+  }
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) strong {color:#57283c!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) :is(small,em) {color:#664d39!important}
+  html[data-aqr="home"] #home #dfx .dfx-highlight :is(.dfx-top b,.dfx-more),
+  html[data-aqr="home"] #home #nowtr .nt-card :is(.nt-tags b,.nt-tags i,.nt-more) {
+    background:#faf1e1!important;color:#6b411f!important;border-color:#d9c4a0!important;
+    text-shadow:none!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html[data-aqr="home"] #home #nowtr .nt-card .nt-tags .nt-v {background:#eee9f3!important;color:#57436a!important;border-color:#cdbed9!important}
+  html[data-aqr="home"] #home #nowtr .nt-card[data-kind="retro"] .nt-tags b {background:#fae8e7!important;color:#862c40!important;border-color:#e6b9be!important}
+  html[data-aqr="home"] #home #nowtr .nt-card:focus-visible {outline-color:#6c3050!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn :is(svg,.l,.c,.x) {filter:none!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .l {stroke:#9b6d34!important;stroke-width:1.15!important;stroke-opacity:.85!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .c {fill:#805123!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .x {stroke:#a77236!important}
+  html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .h {display:none!important}
 }
 
 /* Home: separate forecast and celestial card rails without changing their cards or data. */
@@ -983,7 +1014,7 @@ html:has(#chart[data-nr-compact] #result>:is(.nr-reworked,.pd-root)) .ndr-sheet:
 <script src="account-profile.js?v=202612091150" type="module"></script>
 <script src="assets/js/aq-bundle-8-5c747a668f.js" defer></script><script id="aq-read-hide">(function(){var ex=document.getElementById("eam-explain");if(!ex)return;function f(){ex.querySelectorAll(":scope > h3").forEach(function(h){var hide=/^\s*\u0643\u064a\u0641 \u062a\u0642\u0631\u0623/.test(h.textContent);h.style.display=hide?"none":"";var n=h.nextElementSibling;while(n&&n.classList.contains("y27-ex")){n.style.display=hide?"none":"";n=n.nextElementSibling}})}new MutationObserver(f).observe(ex,{childList:true});f()})();</script>
 
-<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script src="assets/js/aq-bundle-9-50c9c07729.js?v=20261216-sign-illustrations" defer fetchpriority="high"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-e3d3d5254c.js?v=20261214-guide-load" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261216-static-readings" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"><link rel="stylesheet" href="assets/css/vedic-match.css?v=202612121720"><script src="assets/js/vedic-compat-core.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-data.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-ui.js?v=20261211vc1" defer></script><script src="assets/js/vedic-kaalsarp-types.js?v=20261211vc1" defer></script><script src="assets/js/vedic-match-texts.js?v=20261211vm1" defer></script><script src="assets/js/vedic-match.js?v=20261211vm1" defer></script><script defer src="lifepath-tree.js?v=202612100134"></script>
+<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script src="assets/js/aq-bundle-9-50c9c07729.js?v=20261216-ivory-atlas" defer fetchpriority="high"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-e3d3d5254c.js?v=20261214-guide-load" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261216-static-readings" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"><link rel="stylesheet" href="assets/css/vedic-match.css?v=202612121720"><script src="assets/js/vedic-compat-core.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-data.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-ui.js?v=20261211vc1" defer></script><script src="assets/js/vedic-kaalsarp-types.js?v=20261211vc1" defer></script><script src="assets/js/vedic-match-texts.js?v=20261211vm1" defer></script><script src="assets/js/vedic-match.js?v=20261211vm1" defer></script><script defer src="lifepath-tree.js?v=202612100134"></script>
 <script defer src="assets/js/year2027-map.js?v=202612112352"></script><script defer src="assets/js/year2027-calendar-corrections.js?v=202612120017"></script><script defer src="assets/js/year2027-export.js?v=202612120017"></script><script defer src="assets/js/year2027-detail.js?v=202612112352"></script><script defer src="assets/js/year2027-paid-layout.js?v=20261213-reader"></script><script defer src="assets/js/home-zodiac-picker.js?v=20261215-independent-dates"></script>
 <script defer src="/assets/js/signs-native-forecasts.js?v=20261215-stable-daily"></script>
 <script defer src="/assets/js/home-transit-rail-match.js?v=20261215-inline-schools"></script>
