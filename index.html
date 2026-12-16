@@ -1,4 +1,31 @@
 <!DOCTYPE html><html dir="rtl" lang="ar" data-aq-home-stable><head><link rel="stylesheet" href="/assets/css/live-sky-moon-sheet.css?v=20261216-moon-sheet-expanded"><style id="aq-home-stable-style">
+/* Home: separate forecast and celestial card rails without changing their cards or data. */
+html[data-aqr="home"][data-aq-home-stable] #home.aqh {
+  --aq-home-rule:linear-gradient(90deg,rgba(195,157,87,.12),rgba(181,139,63,.55) 50%,rgba(195,157,87,.12));
+  --aq-home-rail-shadow:0 7px 12px -6px rgba(74,31,36,.34),0 2px 5px rgba(74,31,36,.08);
+}
+html[data-aqr="home"][data-aq-home-stable] #home.aqh :is(#dfx,#nowtr,#dfx-tr)::after {
+  content:"";
+  display:block;
+  box-sizing:border-box;
+  width:min(1100px,calc(100% - 26px));
+  height:1px;
+  margin:clamp(16px,3vw,26px) auto 0;
+  background:var(--aq-home-rule);
+  pointer-events:none;
+}
+@layer aqHomeRailDepth {
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .dfx-track > .dfx-card,
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr .nt-track > .nt-card,
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx-tr > .dfx-track > .dfx-card::before {
+    box-shadow:var(--aq-home-rail-shadow)!important;
+  }
+}
+html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .aq-home-zodiac-nav {
+  margin-top:22px;
+  gap:10px;
+}
+
 html[data-aqr="home"] #home #aqh-articles .aqh-article{animation:none!important;transition:none!important}
 html[data-aqr="home"] #home #aq-home-forecast-first{box-sizing:border-box;width:min(1120px,calc(100% - 36px));margin:24px auto 28px;padding:clamp(14px,4vw,24px);min-height:clamp(170px,28vw,240px);background:#fffdf8;color:#562237;border:1px solid #dfcaa3;border-radius:22px;box-shadow:0 4px 13px #60382112}
 #home #aq-home-forecast-first h2{font:850 clamp(1.2rem,5vw,1.68rem)/1.4 Cairo,sans-serif;margin:0 0 .32rem;color:#562237}
@@ -214,11 +241,11 @@ html[data-aqr="home"] body #home.aqh .aqh-hero .aqh-hero-band.hs-band .aqh-eyebr
  text-shadow:0 0 10px rgba(251,247,241,.95),0 0 20px rgba(251,247,241,.9),0 0 30px rgba(251,247,241,.75),0 1px 1px rgba(60,40,10,.18)!important}
 html[data-aqr="home"] body #home.aqh .aqh-hero .aqh-eyebrow:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i)::before,
 html[data-aqr="home"] body #home.aqh .aqh-hero .aqh-eyebrow:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i)::after{content:none!important;display:none!important}
-html body #home.aqh section#dfx:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:18px!important;margin-bottom:6px!important}
+html body #home.aqh section#dfx:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:26px!important;margin-bottom:26px!important}
 html body #home.aqh #dfx .dfx-days{margin-bottom:18px!important}
 html body #home.aqh #dfx-chips:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:22px!important;margin-bottom:16px!important;padding:2px 0!important}
-html body #home.aqh #nowtr:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:22px!important;margin-bottom:16px!important}
-html body #home.aqh #dfx-tr:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:22px!important;margin-bottom:16px!important}
+html body #home.aqh #nowtr:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:28px!important;margin-bottom:24px!important}
+html body #home.aqh #dfx-tr:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:28px!important;margin-bottom:24px!important}
 html body #home.aqh .aqh-band-arts:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){padding-bottom:14px!important}
 html body #home.aqh .aqh-hero .hs-tail{margin-top:0!important;padding-bottom:0!important}
 html body #home.aqh .aqh-hero #aqh-fuse:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i){margin-top:0!important;padding-bottom:12px!important}
