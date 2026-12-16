@@ -2576,6 +2576,7 @@ go()})();
     return [out[0]].concat(pick);
   }
   function chipsRow(ts) {
+    if (document.documentElement.hasAttribute('data-aq-home-stable')) return;
     if (document.getElementById('dfx-chips')) return;
     var IC = {
       sky: '<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/>',
@@ -3240,7 +3241,7 @@ go()})();
       try {
         var items=highlightItems(at,dsign);
         sec.querySelector('.dfx-trk').innerHTML='<div class="dfx-track" tabindex="0">'+dailyBtn()+items.map(highlightMarkup).join('')+'</div>'+
-          '<div class="dfx-home-all"><a href="'+esc(signForecastURL(dsign,at))+'">عرض كل توقعات برجك <span aria-hidden="true">←</span></a></div>';
+          "<nav class=\"aq-home-zodiac-nav\" aria-label=\"روابط الأبراج\"><a class=\"aq-home-zodiac-primary\" href=\"" + esc(signForecastURL(dsign,at)) + "\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L5 10l5.2-1.8L12 3Z\"/><path d=\"M18 15v6m-3-3h6\"/></svg></i><span><strong>توقعات الأبراج</strong><small>قراءة اليوم وأبرز التأثيرات على برجك</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a><a href=\"/signs.html\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13\"/></svg></i><span><strong>صفات الأبراج</strong><small>تعرّف على الأبراج الاثني عشر</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a></nav>";
       } finally { forecastCardAt=originalAt; }
     } else sec.querySelector('.dfx-trk').innerHTML = '<div class="dfx-track" tabindex="0">' + forecastCardMarkup() + '</div>';
     var bd = null; if (bd) bd.innerHTML = '<div class="dfx-head"><h2>مقالات جريئة</h2></div><div class="dfx-trk"><div class="dfx-track" tabindex="0">' + cards.slice(0, mainN).map(function (c, i) {
