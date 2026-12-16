@@ -50,38 +50,69 @@
   }
   #sky #swc #swp-elem .aq-elem-row {
     display:grid!important;align-items:center!important;
-    grid-template-columns:clamp(61px,22%,106px) minmax(0,1fr) auto!important;
+    grid-template-columns:clamp(69px,23%,112px) minmax(0,1fr) auto!important;
     gap:clamp(5px,2vw,12px)!important;
-    margin:2px 0!important;padding:5px 6px!important;
-    border:1px solid transparent;border-radius:9px;
+    margin:4px 0!important;padding:7px 7px!important;
+    min-height:40px!important;border:1px solid transparent;border-radius:13px;
   }
   #sky #swc #swp-elem .aq-elem-row.is-leading {
-    background:#fff8eb!important;border-color:#e5c990!important;
+    background:linear-gradient(150deg,#fff,#f7f8fb)!important;border-color:#e1dae5!important;
+    box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(74,49,81,.06)!important;
   }
   #sky #swc #swp-elem .aq-elem-row > span {
     white-space:normal!important;color:#65263a!important;
-    font:750 clamp(.7rem,3vw,.9rem)/1.4 Cairo,sans-serif!important;
+    font:800 clamp(.82rem,3.7vw,1.03rem)/1.36 Cairo,sans-serif!important;
   }
   #sky #swc #swp-elem .aq-elem-row > b {
-    min-width:3.1ch;font:800 clamp(.74rem,3.2vw,.92rem)/1.4 Cairo,sans-serif!important;
+    min-width:3.1ch;font:850 clamp(.83rem,3.75vw,1.04rem)/1.36 Cairo,sans-serif!important;
     color:#694d36!important;text-align:end!important;font-variant-numeric:tabular-nums;
   }
   #sky #swc #swp-elem .aq-elem-row > i {
-    display:block!important;position:relative!important;height:12px!important;min-width:0!important;
-    overflow:hidden!important;border-radius:20px!important;background:#eee3d2!important;
+    display:block!important;position:relative!important;height:clamp(18px,4.9vw,22px)!important;min-width:0!important;
+    overflow:hidden!important;border-radius:20px!important;background:#efedf1!important;
+    box-shadow:inset 0 1px 2px rgba(62,44,65,.08)!important;
   }
   #sky #swc #swp-elem .aq-elem-row > i > u {
     display:block!important;height:100%!important;margin-inline:0 auto!important;
     border-radius:20px!important;box-sizing:border-box!important;min-width:0!important;
     animation:none!important;transition:none!important;
   }
-  #sky #swc #swp-elem .aq-elem-row u.e0 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20fill%3D%22%23fff0cd%22%20fill-opacity%3D%22.64%22%20d%3D%22M12%2012c-3%200-4-2-4-4%200-2%202-3%202-5%202%201%203%202%203%204%201%200%202-1%202-2%202%202%202%204%201%205-1%202-2%202-4%202Z%22%2F%3E%3C%2Fsvg%3E") right center/20px 12px repeat-x,linear-gradient(90deg,#b96435,#852d36)!important}
-  #sky #swc #swp-elem .aq-elem-row u.e1 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20stroke%3D%22%23fff0d7%22%20stroke-opacity%3D%22.72%22%20stroke-width%3D%221.05%22%20fill%3D%22none%22%20d%3D%22M0%204l6%201%206-2%206%201%206-1M0%208l6-1%206%202%206-1%206%200M0%2011l6%201%206-1%206%201%206-1%22%2F%3E%3C%2Fsvg%3E") right center/20px 12px repeat-x,linear-gradient(90deg,#aa7c4f,#825439)!important}
-  #sky #swc #swp-elem .aq-elem-row u.e2 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.72%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M2%205h13c4%200%204-3%201-3M1%208h17c4%200%204%203%201%203M5%2011h6%22%2F%3E%3C%2Fsvg%3E") right center/20px 12px repeat-x,linear-gradient(90deg,#a3b9b8,#597f82)!important}
-  #sky #swc #swp-elem .aq-elem-row u.e3 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20stroke%3D%22%23e7fbff%22%20stroke-opacity%3D%22.77%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M0%205q3-3%206%200t6%200t6%200t6%200M0%209q3-3%206%200t6%200t6%200t6%200%22%2F%3E%3C%2Fsvg%3E") right center/20px 12px repeat-x,linear-gradient(90deg,#70a3b5,#396a87)!important}
+  #sky #swc #swp-elem .aq-elem-row u.e0 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20fill%3D%22%23fff0cd%22%20fill-opacity%3D%22.64%22%20d%3D%22M12%2012c-3%200-4-2-4-4%200-2%202-3%202-5%202%201%203%202%203%204%201%200%202-1%202-2%202%202%202%204%201%205-1%202-2%202-4%202Z%22%2F%3E%3C%2Fsvg%3E") right center/29px 17px repeat-x,linear-gradient(90deg,#b96435,#852d36)!important}
+  #sky #swc #swp-elem .aq-elem-row u.e1 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20stroke%3D%22%23fff0d7%22%20stroke-opacity%3D%22.72%22%20stroke-width%3D%221.05%22%20fill%3D%22none%22%20d%3D%22M0%204l6%201%206-2%206%201%206-1M0%208l6-1%206%202%206-1%206%200M0%2011l6%201%206-1%206%201%206-1%22%2F%3E%3C%2Fsvg%3E") right center/29px 17px repeat-x,linear-gradient(90deg,#aa7c4f,#825439)!important}
+  #sky #swc #swp-elem .aq-elem-row u.e2 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.72%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M2%205h13c4%200%204-3%201-3M1%208h17c4%200%204%203%201%203M5%2011h6%22%2F%3E%3C%2Fsvg%3E") right center/29px 17px repeat-x,linear-gradient(90deg,#a3b9b8,#597f82)!important}
+  #sky #swc #swp-elem .aq-elem-row u.e3 {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2014%22%3E%3Cpath%20stroke%3D%22%23e7fbff%22%20stroke-opacity%3D%22.77%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M0%205q3-3%206%200t6%200t6%200t6%200M0%209q3-3%206%200t6%200t6%200t6%200%22%2F%3E%3C%2Fsvg%3E") right center/29px 17px repeat-x,linear-gradient(90deg,#70a3b5,#396a87)!important}
   #sky #swc #swp-elem .aq-elem-row u.m0 {background:#812d45!important}
   #sky #swc #swp-elem .aq-elem-row u.m1 {background:#b18a45!important}
   #sky #swc #swp-elem .aq-elem-row u.m2 {background:#95795c!important}
+  #sky #swc #swp-elem .aq-elem-card .swt-rx {
+    display:flex!important;flex-wrap:wrap!important;gap:7px!important;
+  }
+  #sky #swc #swp-elem .aq-elem-card .swt-rxi {
+    display:inline-flex!important;align-items:center!important;gap:6px!important;
+    padding:5px 8px!important;border-radius:999px!important;max-width:100%;
+    border:1px solid #dc969e!important;
+    background:linear-gradient(152deg,#fff9f9,#fce4e7)!important;
+    color:#8f2635!important;-webkit-text-fill-color:currentColor!important;
+    font:800 clamp(.79rem,3.45vw,.97rem)/1.4 Cairo,sans-serif!important;
+  }
+  #sky #swc #swp-elem .aq-elem-card .swt-rxi .rx-b {
+    position:static!important;inset:auto!important;float:none!important;
+    display:inline-grid!important;place-items:center!important;flex:0 0 23px!important;
+    width:23px!important;height:23px!important;margin:0!important;padding:0!important;
+    border:0!important;border-radius:50%!important;
+    background:#a52c3c!important;color:#fff8f8!important;-webkit-text-fill-color:currentColor!important;
+    opacity:1!important;visibility:visible!important;box-shadow:none!important;
+    animation:none!important;transform:none!important;
+  }
+  #sky #swc #swp-elem .aq-elem-card .swt-rxi .rx-b::before {
+    content:"℞"!important;display:block!important;position:static!important;
+    background:none!important;animation:none!important;transform:none!important;
+    font:750 16px/1 Arial,sans-serif!important;color:inherit!important;
+  }
+  #sky #swc #swp-elem .aq-elem-card .swt-rxi .rx-b::after {
+    content:none!important;animation:none!important;
+  }
+  #sky #swc #swp-elem .aq-elem-card .swt-rxi .rx-b svg {display:none!important}
 }
 /* Live Sky: a light divider and clearer reading order for the houses. */
 @layer aqLiveSkyHouses {
