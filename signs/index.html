@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex,follow">
   <meta http-equiv="refresh" content="0; url=/daily-horoscope/">
   <link rel="canonical" href="https://aqeeqastro.com/daily-horoscope/">
-  <script>location.replace('/daily-horoscope/' + location.search + location.hash);</script>
+  <script>var q=new URLSearchParams(location.search),p=q.get('period');if(!q.has('forecast')&&['today','week','month','year'].includes(p))q.set('forecast',p);q.delete('period');location.replace('/daily-horoscope/'+(q.toString()?'?'+q.toString():'')+'#signs');</script>
   <title>توقعات الأبراج | عقيق أسترو</title>
 </head>
 <body><a href="/daily-horoscope/">افتح توقعات الأبراج</a></body>

@@ -5,8 +5,10 @@
    التشغيل: node scripts/build-sign-pages.mjs  (idempotent) */
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderPublicReading } from './lib/public-reading-shell.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const PUBLIC_SHELL = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const SRC = path.join(ROOT, 'assets/js/inline/page-06.js');
 const STAMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).release;
 const LASTMOD = '2026-12-07';
@@ -182,15 +184,17 @@ function hub() {
 for (const r of rows) {
   const dir = path.join(ROOT, 'signs', r.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), page(r));
+  fs.writeFileSync(path.join(dir, 'index.html'), renderPublicReading(page(r), PUBLIC_SHELL, `signs/${r.slug}/index.html`));
 }
 fs.mkdirSync(path.join(ROOT, 'signs'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'signs/index.html'), hub());
+// /signs/ already redirects to the approved native horoscope route. Do not resurrect the old hub.
+const hubPath = path.join(ROOT, 'signs/index.html');
+if (!fs.existsSync(hubPath) || !fs.readFileSync(hubPath,'utf8').includes('/daily-horoscope/')) throw Error('Missing canonical signs redirect');
 
 // ---- sitemap block
 const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
-const urls = [{ u: 'https://aqeeqastro.com/signs/', p: '0.8' }, ...rows.map(r => ({ u: 'https://aqeeqastro.com/signs/' + r.slug + '/', p: '0.7' }))];
+const urls = rows.map(r => ({ u: 'https://aqeeqastro.com/signs/' + r.slug + '/', p: '0.7' }));
 const block = '<!-- signs:start -->\n' + urls.map(x => `  <url>\n    <loc>${x.u}</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${x.p}</priority>\n  </url>\n`).join('') + '<!-- signs:end -->';
 if (/<!-- signs:start -->[\s\S]*?<!-- signs:end -->/.test(sm)) sm = sm.replace(/<!-- signs:start -->[\s\S]*?<!-- signs:end -->/, block);
 else sm = sm.replace('</urlset>', block + '\n</urlset>');

@@ -5,10 +5,12 @@
    نص عادي داخل <p>، قابل للتحديد والنسخ. لا يلمس أي صفحة موجودة. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderPublicReading } from './lib/public-reading-shell.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DATA = path.join(ROOT, 'assets/data/transits');
 const OUT = path.join(ROOT, 'transits');
+const PUBLIC_SHELL = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const STAMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).release;
 
 const SIGNS = [
@@ -131,7 +133,10 @@ for (const f of files) {
     if (!t.planet || !t.sign) continue;
     const dir = path.join(OUT, `${t.planet}-in-${t.sign}`);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), page(t, list), 'utf8');
+    const slug = `${t.planet}-in-${t.sign}`;
+    const article = page(t, list);
+    const output = renderPublicReading(article, PUBLIC_SHELL, `transits/${slug}/index.html`);
+    fs.writeFileSync(path.join(dir, 'index.html'), output, 'utf8');
     count++;
   }
 }
