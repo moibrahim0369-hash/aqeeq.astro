@@ -4,8 +4,10 @@
    لا نصوص جديدة هنا؛ الصفحة قالب فقط، والنص يأتي من المكتبة نفسها. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderPublicReading } from './lib/public-reading-shell.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const PUBLIC_SHELL = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 import { SIGNS, STYLE_TAG, forecastNav, signCalendarLink } from './lib/forecast-navigation.mjs';
 
 // Evergreen explanation of the same relative-house calculation used by AqSignDaily.compose.
@@ -113,7 +115,7 @@ ${houseGuide(name, i)}
 SIGNS.forEach(([slug, name], i) => {
   const dir = path.join(ROOT, 'signs', slug, 'today');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), page(slug, name, i));
+  fs.writeFileSync(path.join(dir, 'index.html'), renderPublicReading(page(slug, name, i), PUBLIC_SHELL, `signs/${slug}/today/index.html`));
 });
 // Only stable, bare canonicals. The HTML has no fixed forecast date or artificial lastmod.
 const smPath = path.join(ROOT, 'sitemap.xml');
