@@ -948,34 +948,25 @@
   function homeArtUnit(p,mode,phase) {
     var sg=p[0],key=p[1],z=homeZodiacFigures[sg],planet=homePlanetEtch[key],name=PI[key]&&PI[key][0];
     if(!z||!planet||!name)return '';
-    var local=mode==='sign'?DS[sg]:name;
-    var caption='';
     if(mode==='phase'&&key==='moon'){
       if(phase==='بدر')planet='M28 7a21 21 0 1 0 0 42 21 21 0 0 0 0-42zM18 20q3-3 6 0m10 0q3-3 6 0m-18 13q6 5 12 0M16 14l2-1m20 25 3-2';
       if(phase==='محاق')planet='M28 9a19 19 0 1 0 0 38 19 19 0 0 0 0-38zM13 28h5m19 0h6m-18 6q3 2 6 0M8 12v7m-4-4h8m39 20v7m-4-4h8';
       if(phase==='تربيع أول'||phase==='تربيع أخير')planet='M28 7a21 21 0 1 0 0 42 21 21 0 0 0 0-42zM28 8v40m5-22h4m-4 9 4-2';
     }
-    var drawing=mode==='sign'?
-      '<svg class="aq-z-event-sign" viewBox="0 0 128 96" focusable="false"><path class="aq-z-event-outline" d="'+z[0]+'"/><path class="aq-z-event-line" d="'+z[1]+'"/></svg>':
-      '<svg class="aq-z-event-planet" viewBox="0 0 56 56" focusable="false"><path d="'+planet+'"/></svg>';
-    return '<span class="aq-z-event-pair" data-body="'+esc(key)+'" data-sign="'+sg+'">'+drawing+caption+'</span>';
+    var sign='<svg class="aq-z-event-sign" viewBox="0 0 128 96" aria-hidden="true" focusable="false"><path class="aq-z-event-outline" d="'+z[0]+'"/><path class="aq-z-event-line" d="'+z[1]+'"/></svg>';
+    var body='<svg class="aq-z-event-planet" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="'+planet+'"/></svg>';
+    var map=(window.AqConstData||[])[sg];
+    var stars=map?'<svg class="aq-z-event-stars" viewBox="-4 -4 136 96" aria-hidden="true" focusable="false"><path d="'+esc(map.d)+'"/></svg>':'';
+    var drawing=mode==='sign'?sign:'<span class="aq-z-event-icons">'+stars+body+sign+'</span>';
+    return '<span class="aq-z-event-pair" data-body="'+esc(key)+'" data-sign="'+sg+'">'+drawing+'</span>';
   }
   var homeAspectWord={0:'اقتران',60:'تسديس',90:'تربيع',120:'تثليث',180:'مقابلة'};
   function homeSkyArt(points,degree,mode,phase) {
     if(!points.length)return '';
-    if(mode==='angle'&&points.length===2&&degree!=null) {
-      var p=homePlanetEtch[points[0][1]],q=homePlanetEtch[points[1][1]];
-      if(!p||!q)return '';
-      return '<span class="aq-z-duet"><svg class="aq-z-duet-picture" viewBox="0 0 112 111" aria-hidden="true" focusable="false">'+
-        '<path class="aq-z-duet-orbit" d="M15 88Q-1 68 37 39T96 23Q113 36 91 70T15 88"/>'+
-        '<g class="aq-z-aspect-engraving" data-angle="'+degree+'" transform="translate(18 14) scale(3.15)">'+homeAspectEtch[degree]+'</g>'+
-        '<g class="aq-z-duet-body" transform="translate(61 4) scale(.83)"><path d="'+p+'"/></g>'+
-        '<g class="aq-z-duet-body" transform="translate(5 60) scale(.81)"><path d="'+q+'"/></g>'+
-        '<circle class="aq-z-engraving-star" cx="18" cy="54" r="2"/>'+
-        '<circle class="aq-z-engraving-star" cx="91" cy="70" r="2"/>'+
-        '<path class="aq-z-duet-orbit" d="M24 23v8m-4-4h8m58 58v8m-4-4h8"/></svg></span>';
-    }
-    return '<span class="aq-z-event-art aq-z-visual-single">'+homeArtUnit(points[0],mode,phase)+'</span>';
+    var angle=mode==='angle'&&points.length===2&&degree!=null;
+    var stamp=angle?'<span class="aq-z-aspect-mark" data-angle="'+degree+'" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">'+homeAspectEtch[degree]+'</svg></span>':'';
+    return '<span class="aq-z-event-art aq-z-visual-etch">'+homeArtUnit(points[0],mode,phase)+
+      (angle?stamp+homeArtUnit(points[1],mode,''):'')+'</span>';
   }
   function homeCardFacts(sky,degree,phase,extra) {
     var facts=phase?[phase]:degree==null?[]:[homeAspectWord[degree]+' '+nfa(degree)+'°'];
@@ -1039,7 +1030,8 @@
     return suggestion;
   }
   function homeReadingLead(meta,lead,detail) {
-    return '<span class="aq-z-meta">'+esc(meta)+'</span><span class="aq-z-prose">'+
+    return '<span class="aq-z-meta"><strong class="aq-z-impact">تأثيره على برج '+esc(DS[dsign])+'</strong>'+
+      (meta?'<span class="aq-z-context">'+esc(meta)+'</span>':'')+'</span><span class="aq-z-prose">'+
       esc([lead,detail].filter(Boolean).join(' '))+'</span>';
   }
   function homeContextCover(info) {
@@ -1067,7 +1059,7 @@
       variant:'dfx-highlight aq-rich-event'+homeContextTone(mode,item.source.kind,angle),
       facts:homeCardFacts(item.phase?item.sky.slice(0,1):item.sky,angle,item.phase,item.source.kind==='station'?(item.source.direct?'حركة مباشرة':'حركة متراجعة'):''),href:readingURL('highlight',item.event,1),
       cover:item.cover,badge:tag[0] === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : tag[0],title:item.title,
-      art:homeSkyArt(item.sky,angle,mode,item.phase),lead:homeReadingLead('تأثير على برج '+DS[dsign]+(tag[1]?' · '+tag[1]:''),item.lead,homeEventDetail(item))
+      art:homeSkyArt(item.sky,angle,mode,item.phase),lead:homeReadingLead(tag[1]||'',item.lead,homeEventDetail(item))
     };
   }
   function homeRailCards(ms) {
@@ -1121,7 +1113,7 @@
             old.className=fresh.className;old.dataset.aqKey=model.key;old.dataset.aqArtKey=model.artKey;
             old.style.cssText=fresh.style.cssText;old.replaceChildren.apply(old,Array.from(fresh.childNodes));
           } else {
-            ['.aq-z-label','.aq-z-meta','.aq-z-prose'].forEach(function(sel){
+            ['.aq-z-label','.aq-z-impact','.aq-z-context','.aq-z-prose'].forEach(function(sel){
               var a=old.querySelector(sel),b=fresh.querySelector(sel);
               if(a&&b&&a.textContent!==b.textContent)a.textContent=b.textContent;
             });
