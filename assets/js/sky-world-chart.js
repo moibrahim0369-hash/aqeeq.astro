@@ -258,7 +258,7 @@
     h += '<div class="swt-angles">' + angs.map(function (a) { var s = Math.floor(mod(a[1]) / 30); return '<div class="swt-ang"><span class="swt-ang-i">' + sgIc(s) + '</span><div class="swt-ang-t"><small>' + a[0] + '</small><b>' + SIGNS_AR[s] + '</b><span>' + dmb(a[1]) + '</span></div></div>'; }).join('') + '</div>';
     if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الفلكية</h3><p>تعرّف على مجال كل بيت، وبرج بدايته، والكواكب الموجودة فيه.</p></div>';
     h += '<div class="swt-hs">' + ch.cusps.map(function (c, i) {
-      var s = Math.floor(mod(c) / 30), ps = st.items.filter(function (it) { return it.house === i + 1; }).map(function (it) { return '<span class="swt-hp"><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>'; }).join('');
+      var s = Math.floor(mod(c) / 30), ps = st.items.filter(function (it) { return it.house === i + 1; }).map(function (it) { return '<span class="swt-hp"' + (native ? ' data-house-planet="' + it.k + '"' : '') + '><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>'; }).join('');
       var cusp = sgIc(s) + SIGNS_AR[s] + ' ' + dmb(c);
       if (native) cusp = '<small>بداية البيت</small><span class="aq-house-cusp-value">' + cusp + '</span>';
       return '<div class="swt-h"><span class="swt-hn">' + (i + 1) + '</span><div class="swt-ht"><b>البيت ' + HOUSE_AR[i] + '</b><small>' + HOUSE_AREA[i] + '</small></div><span class="swt-hc">' + cusp + '</span>' + (ps ? '<div class="swt-hps">' + (native ? '<small class="aq-house-planets-label">الكواكب في البيت</small>' : '') + ps + '</div>' : '') + '</div>';

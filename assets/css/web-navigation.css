@@ -96,27 +96,52 @@
   }
   body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps {
     min-width:0!important;
-    padding:7px 8px 8px!important;
-    gap:5px!important;
-    border:1px solid #d1b687!important;
-    border-radius:13px!important;
-    background:linear-gradient(149deg,#fffefd 1%,#fcf7ed 64%,#f9f1e3 100%)!important;
-    box-shadow:inset 0 1px 0 #fff9ea,0 2px 6px rgba(111,76,31,.07)!important;
+    padding:7px 0 0!important;
+    gap:5px 7px!important;
+    border:0!important;
+    border-block-start:1px solid #e8dfcf!important;
+    border-radius:0!important;
+    background:none!important;
+    box-shadow:none!important;
   }
   body.aq-live-sky-tabs #sky #swc #swp-houses .aq-house-planets-label {
     flex:1 0 100%!important;
-    margin:0!important;
+    margin:0 0 1px!important;
     color:#63431e!important;
     font-weight:800!important;
   }
-  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps .swt-hp {
-    padding:2px 8px 2px 4px!important;
-    border:1px solid #c8a76e!important;
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps .swt-hp[data-house-planet] {
+    --planet-tint:178,151,118;
+    --planet-ink:#584537;
+    gap:5px!important;
+    padding:3px 9px!important;
+    border:1px solid rgba(var(--planet-tint),.76)!important;
     border-radius:999px!important;
-    background:linear-gradient(155deg,#fffefb,#f7ecd7)!important;
-    color:#632539!important;
-    box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(111,76,31,.10)!important;
+    background:linear-gradient(158deg,rgba(255,255,255,.88),rgba(var(--planet-tint),.28))!important;
+    color:var(--planet-ink)!important;
+    -webkit-text-fill-color:currentColor!important;
+    box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(95,62,37,.08)!important;
   }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hp[data-house-planet] i {
+    display:grid!important;place-items:center!important;
+    width:20px!important;height:20px!important;min-width:20px!important;
+    border:0!important;background:none!important;box-shadow:none!important;color:inherit!important;
+  }
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hp[data-house-planet] .swt-pg {
+    width:17px!important;height:17px!important;color:inherit!important;stroke:currentColor!important;
+  }
+  /* Muted colors inspired by the bodies' appearance, not a data encoding. */
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="sun"].swt-hp {--planet-tint:226,183,61;--planet-ink:#65450f}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="moon"].swt-hp {--planet-tint:165,184,204;--planet-ink:#34475a}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="mercury"].swt-hp {--planet-tint:132,144,148;--planet-ink:#37464c}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="venus"].swt-hp {--planet-tint:213,182,144;--planet-ink:#654631}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="mars"].swt-hp {--planet-tint:217,121,102;--planet-ink:#742a22}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="jupiter"].swt-hp {--planet-tint:216,153,105;--planet-ink:#69401d}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="saturn"].swt-hp {--planet-tint:189,160,103;--planet-ink:#5a4522}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="uranus"].swt-hp {--planet-tint:116,190,184;--planet-ink:#245a55}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="neptune"].swt-hp {--planet-tint:124,157,212;--planet-ink:#304c79}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="pluto"].swt-hp {--planet-tint:181,145,137;--planet-ink:#59403e}
+  body.aq-live-sky-tabs #sky #swc #swp-houses .swt-hps [data-house-planet="node"].swt-hp {--planet-tint:158,144,186;--planet-ink:#514065}
 }
 @layer aqAspectQuestionContrast {
   body.aq-live-sky-tabs .axs-sheet .axs-body > .swm-q {
