@@ -160,32 +160,10 @@
         (fixed ? '' : '<i class="swc-pc-st ' + (it.retro ? 'is-retro' : 'is-direct') + '">' + (it.retro ? 'متراجع' : 'مباشر') + '</i>') +
         '<span class="swc-pc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button>';
     }).join('');
-    if (foc) focusPlanet(foc, true); else idleCap(st);
+    idleCap(st);
     renderTabs(st);
   }
   function idleCap(st) { capEl.className = 'swc-cap'; capEl.textContent = wd(st) + ' ' + st.d + '/' + st.m + '/' + st.y + ' · ' + p2(st.hh) + ':' + p2(st.mm) + ' · ' + st.city[0] + (live ? ' · الآن' : ''); }
-
-  /* ---------- تركيز على كوكب: شريط قراءة حي فوق العجلة + إبراز زواياه وتعتيم الباقي ---------- */
-  var foc = null;
-  function focusPlanet(k, keep) {
-    var st = cur, it = null; if (!st) return;
-    st.items.concat(st.node ? [st.node] : []).forEach(function (x) { if (x.k === k) it = x; });
-    if (!it) { foc = null; idleCap(st); return; }
-    foc = k; highlight(k);
-    var n = 0;
-    [].forEach.call(svg.querySelectorAll('.swc-al'), function (l) { var inv = l.getAttribute('data-a') === k || l.getAttribute('data-b') === k; l.classList.toggle('is-hot', inv); l.classList.toggle('is-dim', !inv); });
-    st.asp.forEach(function (x) { if (x.A.k === k || x.B.k === k) n++; });
-    svg.classList.add('has-foc');
-    capEl.className = 'swc-cap is-focus';
-    capEl.innerHTML = '<span class="swc-fp-g">' + path(k, 'swc-fp-gi', 1.8) + '</span><span class="swc-fp-t"><b>' + it.n + (it.retro ? ' <em class="rx-b" title="متراجع">' + RX + '</em>' : '') + '</b><small>' + SIGNS_AR[it.sign] + ' ' + dmb(it.lon) + ' · البيت ' + (it.house || 1) + (k === 'node' ? '' : ' · ' + (n ? n + (n > 2 ? ' زوايا' : n === 2 ? ' زاويتان' : ' زاوية') : 'بلا زوايا قوية')) + '</small></span>' +
-      (k === 'node' ? '' : '<button type="button" class="swc-fp-go" data-open="' + k + '">القراءة</button>') + '<button type="button" class="swc-fp-x" data-clear aria-label="إلغاء التركيز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
-  }
-  function clearFocus() {
-    foc = null; svg.classList.remove('has-foc');
-    [].forEach.call(svg.querySelectorAll('.swc-al'), function (l) { l.classList.remove('is-hot', 'is-dim'); });
-    [].forEach.call(svg.querySelectorAll('.swc-pl.is-sel'), function (g) { g.classList.remove('is-sel'); });
-    if (cur) idleCap(cur);
-  }
 
   /* ---------- التبويبات الخمسة ---------- */
   var sigs = {};
@@ -318,7 +296,7 @@
       errEl.textContent = e.message === 'range' ? 'اختر تاريخاً بين 1900 و2100.' : (e.message === 'empty' ? 'أدخل التاريخ والوقت أولاً.' : 'تعذر حساب الخريطة حالياً.');
       errEl.hidden = false; return false;
     }
-    cur = st; renderCard(st); syncSky(); var pc = document.querySelector('#sky-chips .chip[aria-pressed="true"]'); if (pc) sel = pc.getAttribute('data-k'); if (foc) focusPlanet(foc, true); else if (sel) highlight(sel);
+    cur = st; renderCard(st); syncSky(); var pc = document.querySelector('#sky-chips .chip[aria-pressed="true"]'); if (pc) sel = pc.getAttribute('data-k'); if (sel) highlight(sel);
     return true;
   }
   function syncSky() {
@@ -344,21 +322,38 @@
     sheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
     return sheet;
   }
-  function showSheet() {
+  var nodeMode = false;
+  function showSheet(point) {
     var s = ensureSheet(), body = s.querySelector('.swp-body'), panel = document.getElementById('sky-panel');
+    var nodeCard = body.querySelector('.swp-node-card');
+    nodeMode = !!point;
     if (panel && panel.parentNode !== body) body.appendChild(panel);
+    if (panel) panel.hidden = nodeMode;
+    if (point) {
+      if (!nodeCard) {
+        nodeCard = document.createElement('div'); nodeCard.className = 'swp-node-card';
+        body.insertBefore(nodeCard, body.firstChild);
+      }
+      nodeCard.hidden = false;
+      nodeCard.innerHTML = '<div class="swp-hero"><span class="swp-med">' + path('node', 'sg-svg') +
+        '</span><div class="swp-ht"><h3>' + point.n + '</h3><p>' + SIGNS_AR[point.sign] + ' ' + dmb(point.lon) +
+        (point.house ? ' · البيت ' + point.house : '') + '</p></div></div><p>' + dateTxt(cur) + '</p>';
+    } else if (nodeCard) {
+      nodeCard.remove();
+    }
+    s.querySelector('.aqm-sheet-panel').setAttribute('aria-label', point ? point.n : 'قراءة الكوكب');
     openSh(s);
     updNext(); queueUp();
   }
   function closeSheet() { closeSh(sheet); }
   /* زر «القسم التالي»: ينتقل للكوكب التالي بنفس ترتيب الشبكة */
   function planetOrder() { return [].map.call(gridEl.querySelectorAll('.swc-pc'), function (b) { return b.getAttribute('data-k'); }); }
-  function nextKey() { var o = planetOrder(), i = o.indexOf(sel); return o.length ? o[(i + 1) % o.length] : null; }
+  function nextKey() { var o = planetOrder(), i = nodeMode ? -1 : o.indexOf(sel); return o.length ? o[(i + 1) % o.length] : null; }
   function planetName(k) { for (var i = 0; i < PL.length; i++) if (PL[i][0] === k) return PL[i][1]; return ''; }
   function updNext() { if (!sheet) return; var b = sheet.querySelector('[data-swpn] b'), k = nextKey(); if (b && k) b.textContent = planetName(k); }
   function nextPlanet() { var k = nextKey(); if (k) openPlanet(k); }
   function openPlanet(k) {
-    if (k === 'node') return;
+    if (k === 'node') { if (cur && cur.node) { highlight(k); showSheet(cur.node); } return; }
     highlight(k);
     var n = 0;
     (function go() {
@@ -417,15 +412,10 @@
   function pickEv(e) { var n = e.target.closest('[data-k]'); if (n) openPlanet(n.getAttribute('data-k')); }
   function wheelEv(e) {
     var n = e.target.closest('.swc-pl[data-k]');
-    if (!n) { if (!e.target.closest('.swc-cap')) clearFocus(); return; }
-    var k = n.getAttribute('data-k');
-    // The node is a chart point and has no planet reading.
-    if (k === 'node') { if (foc === k) clearFocus(); else focusPlanet(k); return; }
-    clearFocus();
-    openPlanet(k);
+    if (n) openPlanet(n.getAttribute('data-k'));
+    else [].forEach.call(svg.querySelectorAll('.swc-pl.is-sel'), function (g) { g.classList.remove('is-sel'); });
   }
   svg.addEventListener('click', wheelEv); gridEl.addEventListener('click', pickEv);
-  capEl.addEventListener('click', function (e) { var o = e.target.closest('[data-open]'); if (o) { openPlanet(o.getAttribute('data-open')); return; } if (e.target.closest('[data-clear]')) clearFocus(); });
   svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wheelEv(e); } });
   function toWorld() { if (location.hash === '#world') { try { location.replace(location.pathname + location.search + '#sky'); } catch (e) { location.hash = '#sky'; } setTab('houses'); } }
   window.addEventListener('hashchange', toWorld);
