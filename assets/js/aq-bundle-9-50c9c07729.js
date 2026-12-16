@@ -3432,6 +3432,22 @@ go()})();
     ['M20 45q12-19 35-16l17 6 13-9-3 11 4 11-14-6-17 8q-23 4-35-5zm89 19q-12 19-35 16l-17-6-13 9 3-11-4-11 14 6 17-8q23-4 35 5zM82 37q19-5 22 3 6 17-39 15-42-1-42 11-1 9 24 6',
      'M29 41h1m6-5q5 4 2 11m12-16-3-8 15 5 3 5m-12 15 3 7 8-10m36 21h-1m-6 5q-5-4-2-11m-12 16 3 8-15-5-3-5m12-15-3-7-8 10M59 53l7 5m-7 0 7-5']
   ];
+  /* Reuse the site's equatorial star figures; Scorpio keeps its checked OAE rendering. */
+  function homeZodiacSky(i) {
+    var map = i === 7 ? null : (window.AqConstData || [])[i];
+    if (!map || !map.d || !Array.isArray(map.s)) return '';
+    var sky = '<svg class="aq-z-atlas" viewBox="-4 -4 136 96" fill="none" focusable="false">' +
+      '<path class="aq-z-sky-line" d="' + esc(map.d) + '"/>';
+    var middle = Math.floor(map.s.length / 2);
+    map.s.forEach(function (point, j) {
+      var x = Number(point[0]), y = Number(point[1]);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      var glint = j === 0 || j === middle || j === map.s.length - 1;
+      sky += (glint ? '<circle class="aq-z-sky-glint g' + (j === 0 ? '1' : j === middle ? '2' : '3') + '" cx="' + x + '" cy="' + y + '" r="4"/>' : '') +
+        '<circle class="aq-z-sky-star" cx="' + x + '" cy="' + y + '" r="' + (glint ? '1.9' : '1.5') + '"/>';
+    });
+    return sky + '</svg>';
+  }
   function homeZodiacArt(i) {
     return '<svg class="aq-z-illustration" viewBox="0 0 128 96" fill="none" focusable="false">' +
       '<path class="aq-z-figure" d="' + homeZodiacFigures[i][0] + '"/>' +
@@ -3444,11 +3460,10 @@ go()})();
   function dailyBtn() {
     var c = dailyCard(dsign, 1), sy = dailySynth(dsign), dd2 = dailyData(dsign), dl2 = 'القمر في بيتك ' + ORD[dd2.h] + ' (' + HT[dd2.h] + '). ' + ADV[dd2.m];
     if (shortHome && document.documentElement.hasAttribute('data-aq-home-stable')) {
-      var name = DS[dsign], art = homeZodiacArt(dsign);
+      var name = DS[dsign], art = homeZodiacSky(dsign) + homeZodiacArt(dsign);
       var preview = cutTx(sy[2],138,'.') + ' ' + cutTx(sy[3],105,'…');
-      var expanded = readerSlugs[dsign] === 'scorpio';
-      var lead = expanded ? '<span class="aq-z-intro">' + esc(preview) + '</span><span class="aq-z-extra">' + esc(cutTx(dl2,125,'.')) + '</span>' : esc(preview);
-      return homeForecastCard({variant:'dfx-daily'+(expanded ? ' aq-home-sign-expanded' : ''),
+      var lead = '<span class="aq-z-intro">' + esc(preview) + '</span><span class="aq-z-extra">' + esc(cutTx(dl2,125,'.')) + '</span>';
+      return homeForecastCard({variant:'dfx-daily aq-home-sign-expanded',
         href:readingURL('daily','',1),cover:c.cover,daily:true,badge:homeForecastBadge(forecastClock()),
         title:'برج '+name,art:art,lead:lead});
     }
