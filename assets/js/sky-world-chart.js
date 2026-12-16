@@ -278,10 +278,12 @@
       var elements = ['النار', 'التراب', 'الهواء', 'الماء'];
       var modes = ['المبادر', 'الثابت', 'المتغيّر'];
       var modeLabels = ['مبادر (كاردينال)', 'ثابت', 'متغيّر'];
-      function lead(title, names, counts) {
-        var best = Math.max.apply(null, counts);
-        return '<div class="aq-elem-stat"><small>' + title + '</small><div>' +
-          names.filter(function (_, i) { return counts[i] === best; }).map(function (name) { return '<span class="aq-elem-lead"><b>' + name + '</b><bdi dir="ltr">' + pc(best) + '%</bdi></span>'; }).join('') +
+      function lead(title, names, counts, tones) {
+        var best = Math.max.apply(null, counts), leaders = [];
+        names.forEach(function (name, i) { if (counts[i] === best) leaders.push({ name: name, tone: tones[i] }); });
+        var paint = leaders.length === 1 ? ' data-elem-tone="' + leaders[0].tone + '"' : '';
+        return '<div class="aq-elem-stat"' + paint + '><small>' + title + '</small><div>' +
+          leaders.map(function (item) { return '<span class="aq-elem-lead" data-elem-tone="' + item.tone + '"><b>' + item.name + '</b><bdi dir="ltr">' + pc(best) + '%</bdi></span>'; }).join('') +
           '</div></div>';
       }
       function rows(names, counts, cls) {
@@ -293,7 +295,7 @@
         }).join('');
       }
       host.innerHTML = '<section class="aq-elem-overview" aria-label="ملخّص توزيع السماء"><h3>ملخّص التوزيع</h3><p>حسب وقت الخريطة المختار</p><div class="aq-elem-stats">' +
-        lead('العنصر الأبرز', elements, elc) + lead('النمط الأبرز', modes, mdc) + '</div></section>' +
+        lead('العنصر الأبرز', elements, elc, ['fire','earth','air','water']) + lead('النمط الأبرز', modes, mdc, ['cardinal','fixed','mutable']) + '</div></section>' +
         '<section class="swt-card aq-elem-card"><h4>توزيع العناصر</h4><p class="aq-elem-note">النسب توضّح توزيع الكواكب بحسب عناصر الأبراج التي تقع فيها.</p>' + rows(elements, elc, 'e') + '</section>' +
         '<section class="swt-card aq-elem-card"><h4>توزيع الأنماط</h4><p class="aq-elem-note">المبادر يبدأ، والثابت يحافظ، والمتغيّر يتكيّف.</p>' + rows(modeLabels, mdc, 'm') + '</section>' +
         '<section class="swt-card aq-elem-card"><h4>الكواكب المتراجعة</h4>' + (retro.length ? '<div class="swt-rx">' + retro.map(function (it) { return '<span class="swt-rxi"><em class="rx-b">' + RX + '</em>' + it.n + ' في ' + SIGNS_AR[it.sign] + '</span>'; }).join('') + '</div>' : '<p class="swt-empty is-in">لا يوجد كوكب متراجع في الوقت المختار.</p>') + '</section>';
