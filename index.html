@@ -410,6 +410,40 @@
   html[data-aqr="home"] #home :is(.dfx-highlight,.nt-card) .dfx-cn .h {display:none!important}
 }
 
+/* Keep the last preview line in soft focus, with a clear ivory break before the link. */
+#home #dfx .aq-rich-event .aq-z-prose,
+#home #nowtr .nt-editorial .nt-ed-preview {
+  position:relative;
+  flex:0 1 auto;
+  margin-block-end:clamp(14px,4.3vw,21px);
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+#home #dfx .aq-home-sign-expanded .aq-z-extra {
+  position:relative;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+#home #dfx :is(.aq-rich-event .aq-z-prose,.aq-home-sign-expanded .aq-z-extra)::after,
+#home #nowtr .nt-editorial .nt-ed-preview::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  block-size:clamp(22px,6vw,27px);
+  max-block-size:100%;
+  pointer-events:none;
+  background:linear-gradient(to bottom,#fffdf800 0%,#fffdf878 38%,#fffdf8ef 78%,#fffdf8 100%);
+}
+@supports (backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px)) {
+  #home #dfx :is(.aq-rich-event .aq-z-prose,.aq-home-sign-expanded .aq-z-extra)::after,
+  #home #nowtr .nt-editorial .nt-ed-preview::after {
+    -webkit-backdrop-filter:blur(2.4px);
+    backdrop-filter:blur(2.4px);
+    -webkit-mask-image:linear-gradient(transparent,#000a 43%,#000 84%);
+    mask-image:linear-gradient(transparent,#000a 43%,#000 84%);
+  }
+}
+
 /* Home: separate forecast and celestial card rails without changing their cards or data. */
 html[data-aqr="home"][data-aq-home-stable] #home.aqh {
   --aq-home-rule:linear-gradient(90deg,rgba(195,157,87,.12),rgba(181,139,63,.55) 50%,rgba(195,157,87,.12));
