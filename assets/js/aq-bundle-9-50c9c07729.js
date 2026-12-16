@@ -3425,10 +3425,12 @@ go()})();
     if (shortHome && document.documentElement.hasAttribute('data-aq-home-stable')) {
       var name = DS[dsign], art = homeZodiacArt(dsign);
       var preview = cutTx(sy[2],138,'.') + ' ' + cutTx(sy[3],105,'…');
-      return '<a class="dfx-card dfx-daily aq-home-sign-card" data-daily="1" href="' + esc(readingURL('daily','',1)) + '" style="--img:url(\'../../' + esc(c.cover) + '\')">' +
+      var expanded = readerSlugs[dsign] === 'scorpio';
+      var lead = expanded ? '<span class="aq-z-intro">' + esc(preview) + '</span><span class="aq-z-extra">' + esc(cutTx(dl2,125,'.')) + '</span>' : esc(preview);
+      return '<a class="dfx-card dfx-daily aq-home-sign-card' + (expanded ? ' aq-home-sign-expanded' : '') + '" data-daily="1" href="' + esc(readingURL('daily','',1)) + '" style="--img:url(\'../../' + esc(c.cover) + '\')">' +
         '<span class="aq-z-label">برجك اليوم</span><strong class="aq-z-title">برج ' + esc(name) + '</strong>' +
         '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb"></span>' + art + '</span>' +
-        '<span class="aq-z-lead">' + esc(preview) + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
+        '<span class="aq-z-lead">' + lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
     }
     return '<button type="button" class="dfx-card dfx-daily" data-daily="1" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>برجك اليوم</b><span class="dfx-pick" role="button" tabindex="0" data-pick="1" aria-label="اختر برجك"><span class="dfx-pi">' + glyph(dsign, 24) + '</span><i>اختر برجك</i></span></span><span class="dfx-mid dfx-gp"><small>طالع ' + DS[dsign] + '</small><strong>برج ' + DS[dsign] + '</strong><em class="dfx-tz">' + esc(cutTx(sy[2], 80, '.')) + '</em><em class="dfx-tz">' + esc(cutTx(sy[3], 62, '…')) + '</em></span><span class="dfx-more">عرض المزيد</span></button>';
   }
