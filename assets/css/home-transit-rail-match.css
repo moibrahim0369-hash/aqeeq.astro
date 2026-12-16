@@ -107,3 +107,5 @@ html body #home.aqh #nowtr .nt-editorial .nt-ed-art{
     scroll-snap-stop:always!important;
   }
 }
+/* Leave room for the engraving below the taller Scorpio atlas. */
+#home #nowtr .nt-ed-art img.nt-ed-atlas {max-height:74px!important}
