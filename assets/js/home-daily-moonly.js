@@ -1208,7 +1208,7 @@
     var pre = '<button type="button" class="dfx-chg">' + glyph(rs, 20) + '<span>تغيير البرج · ' + sg + '</span></button>' + '<div class="dfx-facts"><div><small>القمر في</small><b>' + DS[d.m] + '</b></div><div><small>طور القمر</small><b>' + PHN[d.ph] + '</b></div><div><small>بيتك</small><b>' + ORD[d.h] + '</b></div><div><small>كوكب اليوم</small><b>' + wd[0] + '</b></div></div>';
     var html = '<div class="dfx-adv"><b>نصيحتك لليوم</b><p>' + esc(ADV[d.m]) + '</p></div><h4 class="dfx-blk dfx-bh dfx-h2">جوانب يومك</h4><div class="dfx-acc">' + A10.map(function (a, ai) { return '<div class="dfx-ac"><button type="button" class="dfx-ac-h"><span class="dfx-ac-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + a[1] + '"/></svg></span><span class="dfx-ac-t"><b>' + a[0] + '</b><i>' + esc(ARX.short[ai][d.m]) + '</i></span><span class="dfx-ac-p">' + SCORE[relOf((d.m - (rs + AX[ai]) % 12 + 12) % 12)] + '٪</span><svg class="dfx-ac-c" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dfx-ac-b"><p>' + esc(ARS[ai][d.m]) + '</p><p>' + esc(ARX.rel[ai][relOf((d.m - (rs + AX[ai]) % 12 + 12) % 12)]) + '</p><p class="dfx-ac-x"><b>تجربة اليوم:</b> ' + esc(ARX.exp[ai][DEL[d.m]]) + '</p></div></div>'; }).join('') + '</div><h4 class="dfx-blk dfx-bh dfx-h2">نعم لليوم</h4><ul class="dfx-yes"><li>' + HY[d.h] + '</li><li>' + YE[DEL[d.m]] + '</li><li>' + PH[d.ph][1] + '</li></ul>';
     var pool = (POOL.b || POOL.k);
-    return { id: 'daily-' + rs, tag: 'توقع اليوم · طالع ' + sg, title: 'يومك مع القمر في ' + DS[d.m], lead: dailySynth(rs).slice(0, 2).join(' '), more: more, cover: 'assets/images/daily/' + SIGNIMG[rs] + '.jpg', pre: pre, html: html, rs: rs, mname: DS[d.m] };
+    return { id: 'daily-' + rs, readingDate: dt.getTime(), tag: 'توقع اليوم · طالع ' + sg, title: 'يومك مع القمر في ' + DS[d.m], lead: dailySynth(rs).slice(0, 2).join(' '), more: more, cover: 'assets/images/daily/' + SIGNIMG[rs] + '.jpg', pre: pre, html: html, rs: rs, mname: DS[d.m] };
   }
 
   var TABN = ['أمس', 'اليوم', 'غدًا', 'الأسبوع', 'الشهر'];
@@ -1439,6 +1439,7 @@
   // reading, zodiac sign and exact sky timestamp to a normal page.
   var readerSlugs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
   var reader = document.getElementById('dfx-standalone');
+  if (reader) window.AqReaderCharacter = function(i) { return homeZodiacFigures[i] ? homeZodiacArt(i) : ''; };
   var readerQuery = new URLSearchParams(location.search);
   function readerTime() {
     var raw=readerQuery.get('at') || '';
@@ -1449,6 +1450,7 @@
     var q = new URLSearchParams({kind:kind,sign:readerSlugs[sign == null ? dsign : sign],at:String(Math.round(forecastClock()))});
     if (key) q.set('event',key);
     if (tab != null && tab !== 1) q.set('period',String(tab));
+    if (kind==='daily' && (tab==null||tab===1)) return '/signs/'+q.get('sign')+'/today/?at='+q.get('at');
     return '/forecast-reading/?' + q.toString();
   }
   function homeURL() {
@@ -1473,6 +1475,30 @@
     sh.style.setProperty('--earth',colors[hh%colors.length]);
     sh.classList.add('dfx-in');
     sh.dataset.k=kind==='planet' ? key : kind==='editorial' ? '' : 'daily';
+    sh.dataset.readerKind=kind;
+    if (kind==='daily' && Number.isInteger(c.rs) && DS[c.rs]) {
+      var pageHeading=document.createElement('h1');
+      pageHeading.className='aq-daily-heading';
+      var headingLabel='توقعات برج '+DS[c.rs], dateLabel='';
+      pageHeading.textContent=headingLabel;
+      if (Number.isFinite(c.readingDate)) {
+        var day=new Date(c.readingDate), localYmd=[
+          day.getFullYear(), String(day.getMonth()+1).padStart(2,'0'), String(day.getDate()).padStart(2,'0')
+        ].join('-');
+        var date=document.createElement('time');
+        date.className='aq-daily-title-date';
+        date.dateTime=localYmd;
+        dateLabel='يوم '+new Intl.DateTimeFormat('ar-EG-u-ca-gregory-nu-latn',{
+          weekday:'long', day:'numeric', month:'long', year:'numeric'
+        }).format(day);
+        date.textContent=dateLabel;
+        pageHeading.append(document.createTextNode(' '),date);
+      }
+      sh.querySelector('.dfx-s-img').prepend(pageHeading);
+      if (title) title.setAttribute('aria-level','2');
+      document.documentElement.classList.add('aq-daily-reader-mounted');
+      document.title=headingLabel+(dateLabel?' '+dateLabel:'')+' | عقيق أسترو';
+    }
     reader.replaceWith(sh);
     var back=replaceWithLink(sh.querySelector('.dfx-x'),homeURL(),'رجوع');
     if(back)back.setAttribute('aria-label','رجوع إلى الرئيسية');
@@ -1629,7 +1655,7 @@
     try {
       if(!window.Astro || !window.AqDay || !window.AqTransit) throw new Error('deps');
       if(at) window.AqDay.set(at);
-      var sign=readerSlugs.indexOf(readerQuery.get('sign'));
+      var sign=readerSlugs.indexOf(reader.dataset.sign || readerQuery.get('sign'));
       if(sign>=0) dsign=sign;
       var period=Number(readerQuery.get('period'));
       if(readerQuery.has('period') && [0,1,2,3,4].indexOf(period)>=0) dtab=period;
@@ -1642,6 +1668,16 @@
           ['0','60','90','120','180'].indexOf(p[1])>=0 ? angleCard(key) : null;
       if(!obj) throw new Error('reading');
       open(0,obj);
+      // A fixed timestamp is an historical selection. Keep it pinned.
+      if(!at && kind==='daily' && dtab===1) {
+        var openDate=new Date().toDateString();
+        function advanceIfNewDay(){
+          if (!document.hidden && new Date().toDateString()!==openDate) location.reload();
+        }
+        document.addEventListener('visibilitychange',advanceIfNewDay);
+        window.addEventListener('pageshow',advanceIfNewDay);
+        setInterval(advanceIfNewDay,60e3);
+      }
     } catch (e) {
       var st=document.getElementById('dfx-reading-status');
       if(st) st.textContent='تعذّر فتح هذه القراءة. ارجع إلى الرئيسية واختر البطاقة مرة أخرى.';

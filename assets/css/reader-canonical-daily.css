@@ -1,0 +1,7 @@
+@layer aq-reader-editorial {
+html.aq-daily-reader-mounted .sgt-main>h1,
+html.aq-daily-reader-mounted .sgt-main #np-card{display:none!important}
+html.aq-ivory-preview #dfx-sheet[data-reader-kind="daily"] .dfx-foot-next{display:none!important}
+html.aq-ivory-preview #dfx-sheet,html.aq-ivory-preview #dfx-sheet .dfx-s-in{min-height:0!important}
+html.aq-ivory-preview #dfx-standalone{margin:18px auto!important}
+}

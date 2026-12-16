@@ -16,7 +16,7 @@
       var dg = deg[p[0] + ' ' + p[1]] || 1, r = dg > 2 ? 2.3 : dg > 1 ? 1.7 : 1.3, dl = (-(n * 0.73) % 3.4).toFixed(2), sp = big.indexOf(p[0] + ',' + p[1]) > -1;
       return '<g class="dfx-st" style="animation-delay:' + dl + 's;transform-origin:' + p[0] + 'px ' + p[1] + 'px"><circle class="h" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * 3.2) + '"/><circle class="c" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '"/>' + (sp ? '<path class="x" d="M' + (p[0] - 6) + ' ' + p[1] + 'H' + (+p[0] + 6) + 'M' + p[0] + ' ' + (p[1] - 6) + 'V' + (+p[1] + 6) + '"/>' : '') + '</g>';
     }).join('');
-    return '<div class="dfx-cn"><svg viewBox="-4 -4 128 88" aria-hidden="true"><defs><radialGradient id="dfxh' + i + k + '"><stop offset="0" stop-color="#fff3cf" stop-opacity=".85"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient></defs><path class="l" pathLength="1" d="' + D.d + '"/>' + st + '</svg><div class="dfx-cn-l">' + (k ? '<i>' + pg(k) + '</i>' : '') + '<span>' + lbl + '</span></div></div>';
+    return '<div class="dfx-cn"><svg viewBox="-4 -4 128 88" aria-hidden="true"><defs><radialGradient id="dfxh' + i + k + '"><stop offset="0" stop-color="#fff3cf" stop-opacity=".85"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient></defs><path class="l" pathLength="1" d="' + D.d + '"/>' + st + '</svg>' + (typeof window.AqReaderCharacter === 'function' ? '<span class="dfx-reader-character" aria-hidden="true">' + window.AqReaderCharacter(i) + '</span>' : '') + '<div class="dfx-cn-l">' + (k ? '<i>' + pg(k) + '</i>' : '') + '<span>' + lbl + '</span></div></div>';
   }
   window.AqConsFig = fig; window.AqConsSG = SG; window.AqConsSignOf = signOf;
   function build(sh) {
@@ -53,7 +53,7 @@
         if (!isNaN(day.getTime())) {
           var stamp = document.createElement('time');
           stamp.className = 'aq-night-date';
-          stamp.textContent = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day:'numeric', month:'long', year:'numeric' }).format(day);
+          stamp.textContent = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(day);
           hero.appendChild(stamp);
         }
       }
