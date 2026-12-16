@@ -891,12 +891,14 @@
     try { return H.events(ms,sign).map(function(e) {
       var reading = H.describe(e,sign), body = H.bodyKey(e.i);
       var moonPhase = e.kind==='aspect' && e.i===0 && e.j===1 && (e.degree===0 || e.degree===180);
-      return {id:'highlight-'+reading.key,event:reading.key,source:e,
+      var item={id:'highlight-'+reading.key,event:reading.key,source:e,phase:moonPhase?(e.degree===0?'محاق':'بدر'):null,
         tag:(moonPhase?'طور القمر':reading.label)+' · '+reading.stamp,
         title:moonPhase?(e.degree===0?'لحظة محاق القمر':'اكتمال البدر'):reading.title,
         lead:reading.preview,more:['# ما الذي يحدث؟',reading.bodyText,'# توقيت الحدث',reading.date+' · '+reading.stamp+' بتوقيت جهازك.'],
         cover:'assets/images/daily/'+(PLIMG[body] || SIGNIMG[sign])+'.jpg',
         sky:e.j == null ? [[e.to,body]] : [[e.to,body],[e.other,H.bodyKey(e.j)]]};
+      item.more.push('# كيف تقرأ الحدث',item.lead,homeEventDetail(item));
+      return item;
     }); } catch (_) { return []; }
   }
   function homeForecastCard(card) {
@@ -940,22 +942,70 @@
   function homeAspectTone(n) {
     return n==null?'':n===90||n===180?' aq-aspect-ruby':n===60||n===120?' aq-aspect-jade':' aq-aspect-bronze';
   }
-  function homeSkyArt(points,degree) {
-    if(!points.length)return '';
-    var angle=degree==null?'':'<span class="aq-z-aspect-mark" data-angle="'+degree+'"><svg viewBox="0 0 24 24" focusable="false">'+homeAspectEtch[degree]+'</svg></span>';
-    return '<span class="aq-z-event-art n'+points.length+'">'+points.map(function(p,i){
-      var sg=p[0],key=p[1],z=homeZodiacFigures[sg],planet=homePlanetEtch[key],name=PI[key]&&PI[key][0];
-      if(!z||!planet||!name)return '';
-      var map=(window.AqConstData||[])[sg];
-      var backdrop=map?'<svg class="aq-z-event-stars" viewBox="-4 -4 136 96" focusable="false"><path d="'+esc(map.d)+'"/></svg>':'';
-      return (i===1?angle:'')+'<span class="aq-z-event-pair" data-body="'+esc(key)+'" data-sign="'+sg+'"><span class="aq-z-event-icons">'+backdrop+
-        '<svg class="aq-z-event-planet" viewBox="0 0 56 56" focusable="false"><path d="'+planet+'"/></svg>'+
-        '<svg class="aq-z-event-sign" viewBox="0 0 128 96" focusable="false"><path class="aq-z-event-outline" d="'+z[0]+'"/><path class="aq-z-event-line" d="'+z[1]+'"/></svg>'+
-        '</span><span class="aq-z-event-caption">'+esc(name+' · '+DS[sg])+'</span></span>';
-    }).join('')+'</span>';
+  function homeArtUnit(p,mode,phase) {
+    var sg=p[0],key=p[1],z=homeZodiacFigures[sg],planet=homePlanetEtch[key],name=PI[key]&&PI[key][0];
+    if(!z||!planet||!name)return '';
+    var local=mode==='sign'?DS[sg]:name;
+    var caption=mode==='angle'?'<span class="aq-z-event-caption">'+esc(name)+'<small>'+esc(DS[sg])+'</small></span>':
+      '<span class="aq-z-event-caption">'+esc(mode==='sign'?'برج '+local:local+' · '+DS[sg])+'</span>';
+    if(mode==='phase'&&key==='moon'){
+      if(phase==='بدر')planet='M28 7a21 21 0 1 0 0 42 21 21 0 0 0 0-42zM18 20q3-3 6 0m10 0q3-3 6 0m-18 13q6 5 12 0M16 14l2-1m20 25 3-2';
+      if(phase==='محاق')planet='M28 9a19 19 0 1 0 0 38 19 19 0 0 0 0-38zM13 28h5m19 0h6m-18 6q3 2 6 0M8 12v7m-4-4h8m39 20v7m-4-4h8';
+      if(phase==='تربيع أول'||phase==='تربيع أخير')planet='M28 7a21 21 0 1 0 0 42 21 21 0 0 0 0-42zM28 8v40m5-22h4m-4 9 4-2';
+    }
+    var drawing=mode==='sign'?
+      '<svg class="aq-z-event-sign" viewBox="0 0 128 96" focusable="false"><path class="aq-z-event-outline" d="'+z[0]+'"/><path class="aq-z-event-line" d="'+z[1]+'"/></svg>':
+      '<svg class="aq-z-event-planet" viewBox="0 0 56 56" focusable="false"><path d="'+planet+'"/></svg>';
+    return '<span class="aq-z-event-pair" data-body="'+esc(key)+'" data-sign="'+sg+'">'+drawing+caption+'</span>';
   }
-  function homeReadingLead(meta,lead) {
-    return '<span class="aq-z-meta">'+esc(meta)+'</span><span class="aq-z-topic">'+esc(lead)+'</span>';
+  function homeSkyArt(points,degree,mode,phase) {
+    if(!points.length)return '';
+    if(mode==='angle'&&points.length===2&&degree!=null) {
+      return '<span class="aq-z-event-art aq-z-visual-angle">'+homeArtUnit(points[0],'angle')+
+        '<span class="aq-z-aspect-mark" data-angle="'+degree+'"><svg viewBox="0 0 24 24" focusable="false">'+homeAspectEtch[degree]+'</svg></span>'+
+        homeArtUnit(points[1],'angle')+'</span>';
+    }
+    return '<span class="aq-z-event-art aq-z-visual-single">'+homeArtUnit(points[0],mode,phase)+'</span>';
+  }
+  var homeAnglePractical={
+    0:'اختر فعلًا واحدًا يجمع بين ما تشعر به وما تريد أن تبدأه.',
+    60:'ابدأ بالخطوة التي تفتح بابًا بين الجانبين، ولو كانت رسالة أو اقتراحًا بسيطًا.',
+    90:'إذا تزاحم عليك أمران، حدّد ما يحتاج ردًّا الآن وما يمكن أن تنتظر حتى تتضح صورته.',
+    120:'استفد مما يأتي بسهولة لتنجز خطوة ظلّت مؤجّلة بدل أن تترك الفرصة تمرّ.',
+    180:'أعطِ كل طرف مساحته قبل أن تختار بينهما؛ قد يكون المطلوب ترتيب الأولويات لا إلغاء أحدها.'
+  };
+  var homePlanetPractical={
+    mercury:'إذا كتبت ردًّا وأنت منزعج، اتركه قليلًا ثم راجعه قبل الإرسال.',
+    venus:'اسأل نفسك عمّا تقدّره فعلًا قبل أن توافق على ترتيب لا يناسبك.',
+    mars:'امنح اندفاعك مهمة واضحة بدل أن تحوّله إلى خلاف جانبي.',
+    jupiter:'راجع الوعد أو المشروع الذي وسّعته مؤخرًا، واختر ما يستحق أن تكمله.',
+    saturn:'حدّد مسؤولية واحدة يمكنك ترتيبها الآن بدل محاولة إصلاح كل شيء دفعة واحدة.',
+    uranus:'جرّب تعديلًا صغيرًا يمكن التراجع عنه قبل أي تغيير كبير.',
+    neptune:'افصل بين ما لاحظته وما افترضته قبل أن تبني قرارًا على انطباع.',
+    pluto:'لاحظ ما تتمسك به بحكم العادة، وابدأ بتغيير واحد تستطيع الاستمرار فيه.'
+  };
+  function homeAngleInsight(degree,sky) {
+    var keys=sky.map(function(x){return x[1];});
+    var note=degree===90&&keys.indexOf('mercury')>=0?homePlanetPractical.mercury:homeAnglePractical[degree];
+    return 'زاوية '+nfa(degree)+'° بين '+PI[keys[0]][0]+' في '+DS[sky[0][0]]+' و'+PI[keys[1]][0]+' في '+DS[sky[1][0]]+'. '+note;
+  }
+  function homeEventDetail(item) {
+    var source=item.source, sky=item.sky, degree=homeAspectDegree(source.degree);
+    if(item.phase==='محاق')return 'يلتقي القمر والشمس في البرج نفسه. حدّد ما يستحق أن تبدأه، بدل أن تحاول حسم كل شيء اليوم.';
+    if(item.phase==='بدر')return 'يقابل القمر الشمس. انتبه لما اتّضح في الأيام الأخيرة قبل أن تقرر ما ستُبقيه معك.';
+    if(source.kind==='aspect'&&degree!=null&&sky.length===2)return homeAngleInsight(degree,sky);
+    if(source.kind==='ingress')return 'ينتقل '+PI[sky[0][1]][0]+' من '+DS[source.from]+' إلى '+DS[source.to]+'. وقت الانتقال يحدد بداية هذا الموضع، لا نهاية أثره.';
+    return homePlanetPractical[sky[0][1]]||'الموعد يحدد تغيّر اتجاه الحركة الظاهرية. راجع الخطوة التالية قبل أن تستعجل حسمها.';
+  }
+  function homeContextDetail(info,degree) {
+    if(degree!=null&&info.sky.length===2)return homeAngleInsight(degree,info.sky);
+    if(info.id==='moon')return info.lines.find(function(line){return line.indexOf('مدة مروره')===0;})||info.lines.find(function(line){return line.indexOf('دخل برج')===0;})||'يتغيّر موضوع القراءة عندما ينتقل القمر إلى البرج التالي.';
+    if(info.id==='solar-context')return 'هذا موضع ممتد خلال اليوم. اختر مهمة واحدة مرتبطة بالجانب المذكور، بدل أن تشتّت انتباهك بين أكثر من اتجاه.';
+    return homePlanetPractical[info.sky[0][1]]||'موعد الانتقال بداية لهذه المرحلة؛ راقب ما يتغيّر تدريجيًا، لا في لحظة واحدة.';
+  }
+  function homeReadingLead(meta,lead,detail) {
+    return '<span class="aq-z-meta">'+esc(meta)+'</span><span class="aq-z-topic">'+esc(lead)+'</span>'+
+      (detail?'<span class="aq-z-explainer">'+esc(detail)+'</span>':'');
   }
   function homeContextCover(info) {
     return 'assets/images/daily/'+(PLIMG[info.sky[0][1]]||SIGNIMG[info.sky[0][0]])+'.jpg';
@@ -963,19 +1013,22 @@
   function homeContextCard(info,slot,ms) {
     var shape=info.id.match(/^(?:quick|long-angle):\d+:\d+:(\d+)$/);
     var angle=homeAspectDegree(shape?Number(shape[1]):NaN);
+    var mode=angle!=null?'angle':info.id==='moon'?'phase':/^ingress:/.test(info.id)?'sign':'planet';
+    var phase=info.id==='moon'?info.meta.split(' · ')[0]:'';
     return {
-      slot:slot,key:info.id,artKey:JSON.stringify(info.sky),variant:'dfx-highlight aq-home-context-card'+homeAspectTone(angle),
+      slot:slot,key:info.id,artKey:JSON.stringify([info.sky,mode,phase]),variant:'dfx-highlight aq-home-context-card'+homeAspectTone(angle),
       href:readingURL('context',info.id,1),cover:homeContextCover(info),
       badge:slot==='moon' && new Date(ms).toDateString()!==new Date().toDateString() ? 'موضع القمر' : info.badge,
-      title:info.title,art:homeSkyArt(info.sky,angle),lead:homeReadingLead(info.meta,info.lead)
+      title:info.title,art:homeSkyArt(info.sky,angle,mode,phase),lead:homeReadingLead(info.meta,info.lead,homeContextDetail(info,angle))
     };
   }
   function homeEventCard(item) {
     var tag=item.tag.split(' · '), angle=homeAspectDegree(item.source.kind==='aspect'?item.source.degree:NaN);
+    var mode=item.phase?'phase':angle!=null?'angle':item.source.kind==='ingress'?'sign':'planet';
     return {
       slot:'event',key:item.event,artKey:JSON.stringify(item.sky),variant:'dfx-highlight'+homeAspectTone(angle),href:readingURL('highlight',item.event,1),
       cover:item.cover,badge:tag[0] === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : tag[0],title:item.title,
-      art:homeSkyArt(item.sky,angle),lead:homeReadingLead('تأثير على برج '+DS[dsign]+(tag[1]?' · '+tag[1]:''),item.lead)
+      art:homeSkyArt(item.sky,angle,mode,item.phase),lead:homeReadingLead('تأثير على برج '+DS[dsign]+(tag[1]?' · '+tag[1]:''),item.lead,homeEventDetail(item))
     };
   }
   function homeRailCards(ms) {
@@ -995,8 +1048,10 @@
   function contextReading(ms,idx,id) {
     var ctx=window.AqHomeForecastContext, info=ctx&&ctx.byId(ms,idx,id);
     if(!info)return null;
+    var shape=id.match(/^(?:quick|long-angle):\d+:\d+:(\d+)$/);
+    var detail=homeContextDetail(info,homeAspectDegree(shape?Number(shape[1]):NaN));
     return {id:'home-context-'+id,tag:info.badge+' · برج '+DS[idx],title:info.title,lead:info.meta,
-      more:info.lines.filter(Boolean),cover:homeContextCover(info)};
+      more:info.lines.filter(Boolean).concat(info.lines.indexOf(detail)<0?['# كيف تقرأ الحدث',detail]:[]),cover:homeContextCover(info)};
   }
   function installHomeForecastClock(sec) {
     if(!shortHome||!document.documentElement.hasAttribute('data-aq-home-stable'))return;
@@ -1027,7 +1082,7 @@
             old.className=fresh.className;old.dataset.aqKey=model.key;old.dataset.aqArtKey=model.artKey;
             old.style.cssText=fresh.style.cssText;old.replaceChildren.apply(old,Array.from(fresh.childNodes));
           } else {
-            ['.aq-z-label','.aq-z-meta','.aq-z-topic'].forEach(function(sel){
+            ['.aq-z-label','.aq-z-meta','.aq-z-topic','.aq-z-explainer'].forEach(function(sel){
               var a=old.querySelector(sel),b=fresh.querySelector(sel);
               if(a&&b&&a.textContent!==b.textContent)a.textContent=b.textContent;
             });
