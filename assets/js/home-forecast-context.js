@@ -52,7 +52,9 @@
     var hr=(to-ms)/HOUR;
     if(hr<1)return 'أقل من ساعة';
     var h=Math.ceil(hr),d=Math.floor(h/24),r=h%24;
-    return (d ? number.format(d)+' يوم' : '')+(d&&r?' و':'')+(r?number.format(r)+' ساعة':'');
+    var days=d===1?'يوم':d===2?'يومين':d<=10?number.format(d)+' أيام':number.format(d)+' يومًا';
+    var hours=r===1?'ساعة':r===2?'ساعتين':r<=10?number.format(r)+' ساعات':number.format(r)+' ساعة';
+    return 'نحو '+(d?days:'')+(d&&r?' و':'')+(r?hours:'');
   }
   function topic(i,s){return houses[(s-i+12)%12];}
   function labelMoment(at,ms){return (at>ms?'تكتمل في ':'اكتملت في ')+fmt.format(at);}
@@ -108,12 +110,12 @@
   }
   function makeMoon(ms,idx,b){
     var current=b.moon, next=b.to?state(0,b.to+60000):null;
-    var detail=b.phase+(b.to?' · يتبقّى نحو '+remaining(b.to,ms):'');
+    var detail=b.phase+(b.to?' · يتبقّى '+remaining(b.to,ms):'');
     var movement=next!==null?'ينتقل إلى '+signs[next]+' في '+fmt.format(b.to)+'. ':'';
     return {id:'moon',badge:'القمر الآن',title:'القمر في '+signs[current],meta:detail,
       lead:movement+'في قراءة برجك، يلفت الانتباه إلى '+topic(idx,current)+'.',sky:[[current,'moon']],
       lines:[b.phase+'.',b.from?'دخل برج '+signs[current]+' في '+fmt.format(b.from)+'.':'',movement,
-        b.from&&b.to?'مدة مروره في هذا البرج في هذه الدورة: نحو '+remaining(b.to,b.from)+'.':'',
+        b.from&&b.to?'مدة مروره في هذا البرج في هذه الدورة: '+remaining(b.to,b.from)+'.':'',
         'في قراءة برجك، يلفت الانتباه إلى '+topic(idx,current)+'.']};
   }
   function makeAngle(ms,idx,b,def,slow){
