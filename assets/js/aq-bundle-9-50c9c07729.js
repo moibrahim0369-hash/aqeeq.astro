@@ -4208,23 +4208,29 @@ go()})();
   }
   function renderAll(root) {
     var school = ''; try { school = (new URLSearchParams(location.search)).get('school') || ''; } catch (e) { }
-    if (school !== 'western' && school !== 'vedic') school = '';
+    var embedded = root.hasAttribute('data-sky-transits');
+    if (school !== 'western' && school !== 'vedic') school = embedded ? 'western' : '';
     var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
-    var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow'; });
+    var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow' || (embedded && i.kind === 'vedic'); });
     var rest = visible.filter(function (i) { return now.indexOf(i) < 0; });
     var schoolURL = function (s) { return pageURL(null,s); };
     var showCard = function (it) { return oneCard(it,school); };
-    var h = '<div class="nt-pg"><nav class="nt-chips" aria-label="اختيار نظام العبور">' + [['','الكل'],['western','الغربي'],['vedic','الفيدي']].map(function (entry) {
+    var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
+    var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
+    var today = new Date(nowMs()).toDateString() === new Date().toDateString();
+    var h = '<div class="nt-pg">';
+    if (embedded) {
+      h += '<header class="nt-sky-glass"><div class="nt-sky-date"><span>تاريخ القراءة: ' + esc(dateHeading) + '</span>' +
+        (today ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة لليوم</a>') +
+        '</div><h2>العبورات الفلكية العامة</h2><p class="nt-sky-intro">قراءة للسماء من دون اختيار برجك.</p></header>';
+    }
+    h += '<nav class="nt-chips" aria-label="اختيار نظام العبور">' + schools.map(function (entry) {
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
-    var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
-    if (root.hasAttribute('data-sky-transits')) {
-      h += '<p class="nt-when">تاريخ القراءة: ' + esc(dateHeading) + ' · <a href="' + esc(skyURL(new URLSearchParams(school ? {school:school} : {}))) + '">العبورات الآن</a></p>';
-    }
-    dateHeading = new Date(nowMs()).toDateString() === new Date().toDateString() ? 'العبورات الجارية' : 'العبورات في ' + dateHeading;
-    if (now.length) h += '<h2 class="nt-sec">' + esc(dateHeading) + '</h2><div class="nt-list">' + now.map(showCard).join('') + '</div>';
+    var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
+    if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2><div class="nt-list">' + now.map(showCard).join('') + '</div>';
     if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(showCard).join('') + '</div>';
-    if (!ITEMS.length) h += '<p class="nt-empty">لا توجد عبورات الآن.</p>';
+    if (!visible.length) h += '<p class="nt-empty">لا توجد عبورات لهذا الاختيار.</p>';
     h += '</div></div>';
     root.innerHTML = h;
     if (window.AqUpGlyphs) window.AqUpGlyphs();
@@ -4236,18 +4242,19 @@ go()})();
       var oldHeading=document.querySelector('.nt-h1'); if(oldHeading) oldHeading.hidden=true;
     }
     var school = new URLSearchParams(location.search).get('school');
-    school = school === 'western' || school === 'vedic' ? school : '';
+    school = embedded ? (it.school === 'فيدي' ? 'vedic' : 'western') : (school === 'western' || school === 'vedic' ? school : '');
+    var backLabel = embedded ? (school === 'vedic' ? 'العبورات الفيدية' : 'العبورات الغربية') : 'كل العبورات';
     var filtered = school ? ITEMS.filter(function (item) { return item.school === (school === 'western' ? 'غربي' : 'فيدي'); }) : ITEMS;
     var pool = filtered.indexOf(it) < 0 ? ITEMS : filtered;
     var idx=pool.indexOf(it), next=pool.length>1 ? pool[(idx+1)%pool.length] : null;
     var tag = embedded ? 'h3' : 'h1';
     root.innerHTML = '<div class="nt-bg" style="--bg:url(' + esc(it.bg) + ')"></div><div class="nt-sin">' +
-      '<div class="nt-backbar"><a class="nt-back" href="' + esc(pageURL(null,school)) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>كل العبورات</span></a></div>' +
+      '<div class="nt-backbar"><a class="nt-back" href="' + esc(pageURL(null,school)) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>' + backLabel + '</span></a></div>' +
       '<article class="nt-one">' +
       '<div class="nt-top"><div class="nt-big">' + visual(it) + '</div><span class="nt-tg">' + it.school + (it.kind === 'aspect' ? ' · زاوية' : it.kind === 'phase' ? ' · طور القمر' : it.kind === 'retro' ? ' · تراجع' : '') + '</span>' +
       '<div class="nt-orn" aria-hidden="true"><i></i><i></i></div><' + tag + ' class="nt-reading-title" tabindex="-1">' + esc(it.title) + '</' + tag + '><p class="nt-ss">' + esc(it.sub) + '</p></div>' +
       '<div class="nt-mtr"></div><div class="nt-pan"><div class="nt-txt"><p class="nt-wait">جارٍ تحميل النص…</p></div></div>' +
-      '<div class="nt-foot"><a class="nt-b1" href="' + esc(pageURL(null,school)) + '">كل العبورات</a>' + (next ? '<a class="nt-b2" href="' + esc(pageURL(next.id,school)) + '">التالي: ' + esc(next.title) + '<i>←</i></a>' : '') + '</div></article></div>';
+      '<div class="nt-foot"><a class="nt-b1" href="' + esc(pageURL(null,school)) + '">' + backLabel + '</a>' + (next ? '<a class="nt-b2" href="' + esc(pageURL(next.id,school)) + '">التالي: ' + esc(next.title) + '<i>←</i></a>' : '') + '</div></article></div>';
     if (window.AqUpGlyphs) window.AqUpGlyphs();
     var mb = root.querySelector('.nt-mtr');
     try { var L = meters(it); if (mb) { mb.innerHTML = L.map(meterHTML).join(''); if (!L.length) mb.remove(); } } catch (e) { if (mb) mb.remove(); }
@@ -4276,7 +4283,10 @@ go()})();
     if (it) renderOne(root,it);
     else {
       renderAll(root);
-      if (want) root.insertAdjacentHTML('afterbegin','<p class="nt-when" role="status">هذا العبور غير متاح في التاريخ المحدد. إليك العبورات المتاحة.</p>');
+      if (want) {
+        var intro = root.querySelector('.nt-sky-glass');
+        (intro || root).insertAdjacentHTML(intro ? 'afterend' : 'afterbegin','<p class="nt-when" role="status">هذا العبور غير متاح في التاريخ المحدد. إليك العبورات المتاحة.</p>');
+      }
     }
   }
 
@@ -4292,7 +4302,7 @@ go()})();
     var panel=document.createElement('div');
     panel.id='swp-transits'; panel.className='swt-p'; panel.hidden=true;
     panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby',tab.id);
-    panel.innerHTML='<h2>العبورات الفلكية العامة</h2><p class="nt-sky-intro">قراءات للسماء العامة، غربية وفيدية، من دون اختيار برجك.</p><div id="nowtr-standalone" data-sky-transits></div>';
+    panel.innerHTML='<div id="nowtr-standalone" data-sky-transits></div>';
     prev.after(panel);
     var root=panel.querySelector('#nowtr-standalone');
     function draw(jump) {
