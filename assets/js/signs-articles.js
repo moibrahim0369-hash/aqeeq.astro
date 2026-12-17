@@ -43,9 +43,9 @@
     return '<article class="fc-card ' + (cls || '') + '" data-sign="' + key + '">' +
       (src ? '<div class="fc-card-img"><img src="' + esc(src) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" width="470" height="180"></div>' : '') +
       '<div class="fc-card-b"><span class="fc-cat">برج ' + esc(name) + '</span>' +
-      '<h3><a href="' + (myth ? './#featured-content/' + esc(myth.slug) : '/signs/' + key + '/') + '">' + esc(title) + '</a></h3>' +
+      '<h3><a href="#signs/' + key + '">' + esc(title) + '</a></h3>' +
       ((myth && myth.excerpt) ? '<p>' + esc(myth.excerpt) + '</p>' : '') +
-      '<div class="fc-card-f"><div class="fc-meta"><a href="/signs/' + key + '/">صفات البرج</a></div><span class="fc-go" aria-hidden="true">' + ARROW + '</span></div>' +
+      '<div class="fc-card-f"><div class="fc-meta"><span>صفاته وأسطورته</span></div><span class="fc-go" aria-hidden="true">' + ARROW + '</span></div>' +
       '</div></article>';
   }
   function sec(title, leadHtml, restHtml, n) {
@@ -74,8 +74,61 @@
     if (shared.length) html += sec('مقالات بتخص كل الأبراج', card(shared[0], ''), shared.slice(1).map(function (a) { return card(a, ''); }).join(''), shared.length);
     root.innerHTML = html;
 
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-sign]');
+      if (!a) return;
+      e.preventDefault();
+      openSign(a.getAttribute('data-sign'), all, bySlug, myth);
+    });
+
+    if (/^#signs\//.test(location.hash)) {
+      openSign(location.hash.split('/')[1], all, bySlug, myth);
+    }
   }).catch(function () {
     root.innerHTML = '<p class="sg-empty">تعذر تحميل المقالات. جرّب تحديث الصفحة.</p>';
   });
 
+  var traitsLoaded = false;
+  function withTraits(cb) {
+    if (window.AQ_SIGN_TRAITS) return cb();
+    if (traitsLoaded) return;
+    traitsLoaded = true;
+    var s = document.createElement('script');
+    s.src = 'assets/js/sign-traits-lib.js?v=202612052400';
+    s.onload = cb;
+    document.head.appendChild(s);
+  }
+
+  function openSign(key, all, bySlug, myth) {
+    var idx = SIGNS.map(function (s) { return s[0]; }).indexOf(key);
+    if (idx < 0) return;
+    var name = SIGNS[idx][1];
+    var m = myth[key];
+    var rel = all.filter(function (a) {
+      if (!a || !a.slug) return false;
+      if (a.slug.indexOf(key + '-') === 0) return true;
+      var t = (a.title || '') + ' ' + (a.keywords || '');
+      return t.indexOf(name) > -1 && a.slug !== key + '-myth';
+    }).slice(0, 10);
+
+    var view = document.createElement('div');
+    view.className = 'sg-view';
+    view.innerHTML = '<button type="button" class="sg-back">→ رجوع لكل الأبراج</button>' +
+      '<h2>برج ' + esc(name) + '</h2>' +
+      '<div class="sg-traits" id="sg-traits"><p class="sg-empty">بنجهّز صفات البرج…</p></div>' +
+      (m ? '<div class="sg-more"><a href="./#featured-content/' + esc(m.slug) + '">أسطورة البرج: ' + esc(m.title) + '</a></div>' : '') +
+      (rel.length ? '<h2 class="bg-sh" style="margin:18px 0 8px"><span>مقالات بتخص ' + esc(name) + '</span><i>' + rel.length + '</i></h2><div class="sg-grid">' + rel.map(function (a) { return card(a, ''); }).join('') + '</div>' : '');
+    root.innerHTML = '';
+    root.appendChild(view);
+    window.scrollTo(0, 0);
+    view.querySelector('.sg-back').addEventListener('click', function () {
+      history.replaceState(null, '', location.pathname + location.search);
+      location.reload();
+    });
+    withTraits(function () {
+      var box = document.getElementById('sg-traits');
+      var block = window.AQ_SIGN_TRAITS && window.AQ_SIGN_TRAITS[String(idx)];
+      if (box) box.innerHTML = block || '<p class="sg-empty">صفات البرج مش متاحة دلوقتي.</p>';
+    });
+  }
 })();

@@ -12,8 +12,7 @@
   function clean(s) { return String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
 
   function render(arr) {
-    var html = '', nav = '', total = 0, grouped = {};
-    var order = ['personality','personality','personality','personality','personality','love','work','shadow','shadow','secrets','secrets'];
+    var html = '', nav = '', total = 0;
     for (var i = 0; i < arr.length; i++) {
       var sec = String(arr[i] || '');
       if (!sec) continue;
@@ -25,15 +24,9 @@
       var id = 'sg-s' + (i + 1);
       nav += '<li><a href="#' + id + '">' + title + '</a></li>';
       html += '<section class="sg-sec" id="' + id + '"><h2>' + title + '</h2>' + sec + '</section>';
-      var group = order[i] || 'personality';
-      grouped[group] = (grouped[group] || '') + '<details class="zt-card" id="' + id + '"><summary>' + title + '</summary><div class="zt-card-body">' + sec + '</div></details>';
     }
     if (!html) return false;
-    var slots = body.querySelectorAll('[data-zt-slot]');
-    if (slots.length) {
-      slots.forEach(function (slot) { slot.innerHTML = grouped[slot.getAttribute('data-zt-slot')] || ''; });
-      updateAnchor(true);
-    } else { body.innerHTML = html; }
+    body.innerHTML = html;
     if (list) list.innerHTML = nav;
     /* الزائر بياخد نسخة مختصرة (~1.3 ألف حرف للقسم)، والحساب بياخد النص الكامل (~5 آلاف). */
     var nudge = document.getElementById('sg-nudge');
@@ -42,24 +35,8 @@
     return true;
   }
 
-  function updateAnchor(open) {
-    var id = location.hash.slice(1);
-    var el = document.getElementById(id);
-    var panel = el && el.closest('.zt-panel');
-    document.querySelectorAll('.zt-tabs a').forEach(function (a) {
-      if (a.hash === '#' + (panel ? panel.id : 'personality')) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    });
-    if (el && el.tagName === 'DETAILS' && open) {
-      el.open = true;
-      el.scrollIntoView({block:'start'});
-    }
-  }
-  addEventListener('hashchange', function () { updateAnchor(true); });
-  updateAnchor(false);
-
   function fallback() {
-    if (!body.querySelector('[data-zt-slot]')) body.innerHTML = '';
+    body.innerHTML = '';
     var box = document.getElementById('sg-fallback');
     if (box) box.hidden = false;
   }
