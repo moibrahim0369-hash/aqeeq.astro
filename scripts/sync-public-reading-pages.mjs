@@ -10,9 +10,23 @@ const shell=read('index.html');
 const signs='aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn aquarius pisces'.split(' ');
 const planets='sun moon mercury venus mars jupiter saturn uranus neptune pluto'.split(' ');
 const periods=['today','week','month','year'];
-const routes=['transits/index.html',...planets.flatMap(p=>signs.map(s=>'transits/'+p+'-in-'+s+'/index.html')),...signs.flatMap(s=>['signs/'+s+'/index.html',...periods.map(p=>'signs/'+s+'/'+p+'/index.html')])];
+const routes=['transits/index.html',...planets.flatMap(p=>signs.map(s=>'transits/'+p+'-in-'+s+'/index.html')),...signs.flatMap(s=>periods.map(p=>'signs/'+s+'/'+p+'/index.html'))];
 // Also pick up any remaining public guide using the same old static header.
 const sitemap=read('sitemap.xml');
+// These exact 12 legacy traits URLs are permanent-style HTML forwards to the
+// native traits view. Their four forecast children remain standard readings.
+for(const sign of signs){
+ const relative='signs/'+sign+'/index.html';
+ const target='/daily-horoscope/?view=zodiac-traits&amp;trait-sign='+sign;
+ const html=read(relative);
+ if(canonicalOf(html)!=='https://aqeeqastro.com'+target ||
+    !html.includes('<meta http-equiv="refresh" content="0;url='+target+'#signs">') ||
+    !html.includes('<a href="'+target+'#signs">') ||
+    sitemap.includes('<loc>https://aqeeqastro.com/signs/'+sign+'/</loc>')){
+   throw Error('Incorrect native traits forward: '+relative);
+ }
+}
+if(!read('daily-horoscope/index.html').includes('/assets/js/native-traits-entry.js?v=1'))throw Error('Native traits entry is missing');
 for(const match of sitemap.matchAll(/<loc>https:\/\/aqeeqastro\.com\/([^<]*)<\/loc>/g)){
  const relative=match[1]+'index.html';
  if(routes.includes(relative)||['index.html','signs/index.html','today/index.html'].includes(relative))continue;
