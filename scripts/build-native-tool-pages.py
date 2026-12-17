@@ -138,7 +138,15 @@ def project(shell, slug, item, guide_html=""):
                            f'width="{int(vis.get("width",720))}" height="{int(vis.get("height",720))}" '
                            f'loading="lazy" decoding="async" alt="{escape(vis["alt"], quote=True)}">'
                            '<figcaption>مثال تعليمي حُسب ببيانات افتراضية، وليس خريطة لشخص بعينه.</figcaption></figure>')
-        shell = shell[:marker.end] + contextual + guide_html + "</section>" + shell[marker.end:]
+        if slug == "live-sky" and guide_html:
+            # Embed the independent article inside the live-sky wrap, ahead of
+            # the context that the live-sky route's presentation layer adapts.
+            close_wrap = marker.end - len("</div>")
+            if shell[close_wrap:marker.end] != "</div>":
+                raise ValueError("Missing live-sky wrap anchor")
+            shell = shell[:close_wrap] + guide_html.strip() + shell[close_wrap:marker.end] + contextual + "</section>" + shell[marker.end:]
+        else:
+            shell = shell[:marker.end] + contextual + guide_html + "</section>" + shell[marker.end:]
     head, body = shell.split("</head>", 1)
     generic_title = re.search(r"<title>(.*?)</title>", head, flags=re.S).group(1)
     head = substitute(r"<title>.*?</title>", f"<title>{escape(title)}</title>", head)
