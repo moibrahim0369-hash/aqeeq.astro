@@ -15,7 +15,7 @@
     try { return new Date(String(d) + 'T12:00:00').toLocaleDateString('ar-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }); }
     catch (e) { return String(d || ''); }
   }
-  function artHref(a) { return '/articles/' + encodeURIComponent(a && a.slug || ''); }
+  function artHref(a) { return '/articles/' + encodeURIComponent(a && a.slug || '') + '/'; }
   function row(a) {
     var src = a && a.coverImage ? abs(a.coverImage) : '';
     var mins = a && a.readingTime ? (a.readingTime + ' دقائق قراءة') : '';
