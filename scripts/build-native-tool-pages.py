@@ -92,7 +92,7 @@ def project(shell, slug, item, guide_html=""):
         raise ValueError(f"Missing native section #{target} for /{slug}/.")
     # Destiny Matrix shares its full educational guide with the native form.
     # Do not generate a second guide or a visible post-result context block.
-    if slug in {"destiny-matrix", "life-path"}:
+    if slug in {"destiny-matrix", "life-path", "destiny-matrix-child", "destiny-matrix-compatibility", "life-path-compatibility"}:
         if not guide_html or shell.count(guide_html.strip()) != 1:
             raise ValueError("Editorial guide must match the shared form source")
     elif item.get("heading") and item.get("intro"):
