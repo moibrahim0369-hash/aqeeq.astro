@@ -28,6 +28,8 @@ jobs:
         run: node tests/paymob-delivery-contract.test.js
       - name: Public reading layout and original canonical URLs
         run: node scripts/sync-public-reading-pages.mjs --check
+      - name: Specialized Vedic editorial routes and generator
+        run: python3 tests/vedic-editorial-guides.test.py
       - name: Sitemap canonical contract
         run: |
           python3 scripts/audit-public-sitemap.py --root . --input sitemap.xml --output /tmp/audited-sitemap.xml --stamp "$(date -u +%F)"

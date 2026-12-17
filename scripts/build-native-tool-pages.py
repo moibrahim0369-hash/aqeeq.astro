@@ -96,7 +96,20 @@ def project(shell, slug, item, guide_html=""):
         # The D1 entry reader lives inside the shared route, not after its result.
         if shell.count('id="aq-editorial-vedic-chart"') != 1 or (guide_html and shell.count(guide_html.strip()) != 1):
             raise ValueError("Vedic D1 editorial guide must match the shared form source")
-    elif slug in {"destiny-matrix", "life-path", "destiny-matrix-child", "destiny-matrix-compatibility", "life-path-compatibility"}:
+    elif route == "astro-maps/sidereal" and item.get("params", {}).get("vedic"):
+        # Embed only this tool's article for crawlers and visitors. Other guides
+        # remain lazy assets, and the original D1 reader is not duplicated here.
+        key = item["params"]["vedic"]
+        if key == "lunar":
+            key = "nak"
+        slot = '<div id="aq-vedic-specialized-slot" hidden></div>'
+        if not guide_html or shell.count(slot) != 1:
+            raise ValueError(f"Missing specialized guide for /{slug}/.")
+        shell = shell.replace(slot, f'<div id="aq-vedic-specialized-slot" data-vedic-key="{escape(key, quote=True)}">{guide_html.strip()}</div>', 1)
+        shell, removed = re.subn(r'<div class="aq-vedic-ed-wrap">.*?</article></div><script id="aq-d1-guide-state">.*?</script>', "", shell, count=1, flags=re.S)
+        if removed != 1:
+            raise ValueError("Missing shared D1 reader")
+    elif slug in {"destiny-matrix", "life-path", "destiny-matrix-child", "destiny-matrix-compatibility", "life-path-compatibility", "vedic-marriage-match"}:
         if not guide_html or shell.count(guide_html.strip()) != 1:
             raise ValueError("Editorial guide must match the shared form source")
     elif item.get("heading") and item.get("intro"):
@@ -197,6 +210,17 @@ def main():
         if guide and guide != slug:
             raise ValueError(f"Unexpected guide name for /{slug}/.")
         guide_html = (root / "scripts" / "native-tool-guides" / (slug + ".html")).read_text() if guide else ""
+        key = item.get("params", {}).get("vedic") if item.get("hash") == "astro-maps/sidereal" else None
+        if key and slug != "vedic-d1-rashi":
+            if key == "lunar":
+                key = "nak"
+            file = "vargas" if re.fullmatch(r"c:[0-9]+", key) else "tools"
+            entries = json.loads((root / "assets" / "data" / f"vedic-editorial-{file}.json").read_text())
+            entry = entries.get(key)
+            if not entry or entry["slug"] != slug:
+                raise ValueError(f"Missing specialized Vedic guide for /{slug}/")
+            guide_html = entry["html"]
+
         content = project(shell, slug, item, guide_html)
         if args.check:
             if not dest.is_file() or dest.read_text() != content:

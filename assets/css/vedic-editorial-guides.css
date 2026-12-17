@@ -1,0 +1,22 @@
+/* Scoped to existing Vedic input views. No calculator or result styles. */
+#astro-maps #aq-vedic-specialized-slot[hidden]{display:none!important}
+#astro-maps.eam-view-result #aq-vedic-specialized-slot,#astro-maps:has(#eam-result:not([hidden])) #aq-vedic-specialized-slot,#vedic-match:has(#vm-out:not([hidden])) .aq-vedic-match-reader{display:none!important}
+#astro-maps #aq-vedic-specialized-slot,#vedic-match .aq-vedic-match-reader{box-sizing:border-box;width:min(920px,calc(100% - 24px));margin:28px auto 36px}
+:is(#astro-maps #aq-vedic-specialized-slot,#vedic-match .aq-vedic-match-reader)>.aq-editorial-guide{box-sizing:border-box;width:100%;margin:0;padding:clamp(18px,4vw,36px);border:1px solid #e6d5bd;border-radius:20px;background:#fffdf8;color:#47342c;direction:rtl;text-align:start;line-height:1.9;overflow-wrap:anywhere;box-shadow:none}
+:is(#astro-maps #aq-vedic-specialized-slot,#vedic-match .aq-vedic-match-reader) h2{color:#482332;font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.45;text-align:start}
+:is(#astro-maps #aq-vedic-specialized-slot,#vedic-match .aq-vedic-match-reader) h3{margin:28px 0 10px;color:#522733;font-size:clamp(1.1rem,3vw,1.3rem);line-height:1.55;text-align:start}
+:is(#astro-maps #aq-vedic-specialized-slot,#vedic-match .aq-vedic-match-reader) p{max-width:none;line-height:1.9;margin:0 0 12px;color:#47342c;text-align:start}
+.aq-vedic-specialized .aq-ed-kicker,.aq-vedic-match-reader .aq-ed-kicker{font-size:.84rem;color:#785537;font-weight:700}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-dl{margin:12px 0;display:grid;gap:0}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-dl>div{padding:10px 12px;border-bottom:1px solid #e8dace}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-dl>div:nth-child(odd){background:#faf2e6}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-dl dt{font-weight:750;color:#56253b}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-dl dd{margin:5px 0 0;line-height:1.8}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-faq{border:1px solid #e6d5bd;border-radius:10px;padding:10px 14px;margin:9px 0}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-faq summary{margin:0;cursor:pointer;color:#522733;font-weight:700}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-vedic-ed-faq p{margin:10px 0 0}
+.aq-vedic-specialized ol{padding-inline-start:1.4em}
+.aq-vedic-specialized li+li{margin-block-start:8px}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-ed-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+:is(.aq-vedic-specialized,.aq-vedic-match-reader) .aq-ed-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid #dbc299;border-radius:10px;background:#f8eedb;color:#522733;font-weight:700;text-decoration:none}
+@media print{#aq-vedic-specialized-slot,.aq-vedic-match-reader{display:none!important}}
