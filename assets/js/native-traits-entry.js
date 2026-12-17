@@ -31,7 +31,11 @@
     location.assign(next);
   }, true);
   const args = new URLSearchParams(location.search);
-  if (pathname !== daily || args.get('view') !== view) return;
+  if (pathname !== daily) return;
+  if (args.get('view') !== view) {
+    try { sessionStorage.removeItem('aq-signs-page'); } catch (_) {}
+    return;
+  }
   if (location.hash !== '#signs') history.replaceState(history.state,'',location.pathname+location.search+'#signs');
   const sign = signs.indexOf(args.get('trait-sign'));
   try { if (sign >= 0) localStorage.setItem('aq-sky-sign',String(sign)); } catch (_) {}
