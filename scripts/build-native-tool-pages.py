@@ -112,6 +112,20 @@ def project(shell, slug, item, guide_html=""):
     elif slug in {"destiny-matrix", "life-path", "destiny-matrix-child", "destiny-matrix-compatibility", "life-path-compatibility", "vedic-marriage-match"}:
         if not guide_html or shell.count(guide_html.strip()) != 1:
             raise ValueError("Editorial guide must match the shared form source")
+    elif slug == "vedic-varga-charts":
+        # Use the existing D1 entry visibility controls on the directory only.
+        # The original D1 text remains intact in the root and D1 pages.
+        if not guide_html or shell.count('id="aq-editorial-vedic-chart"') != 1:
+            raise ValueError("Missing Vedic directory or shared entry reader")
+        shell = substitute(r'<div class="aq-vedic-ed-wrap">.*?</article></div>',
+                           '<div class="aq-vedic-ed-wrap">' + guide_html.strip() + '</div>', shell)
+    elif slug == "vedic-year-2027":
+        # Keep the samples and comparison first, and keep the guide inside the
+        # public reader so the existing result-view controls also hide it.
+        anchor = '<section class="r27-tool-search" aria-labelledby="r27-tool-search-title">'
+        if not guide_html or shell.count(anchor) != 1:
+            raise ValueError("Missing 2027 public reader anchor")
+        shell = shell.replace(anchor, guide_html.strip() + "\n" + anchor, 1)
     elif item.get("heading") and item.get("intro"):
         contextual = ('<section class="aq-native-context" aria-labelledby="aq-native-context-title">'
                       f'<h1 id="aq-native-context-title">{escape(item["heading"])}</h1>'
