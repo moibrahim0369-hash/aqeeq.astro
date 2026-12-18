@@ -149,6 +149,7 @@ def project(shell, slug, item, guide_html=""):
         else:
             shell = shell[:marker.end] + contextual + guide_html + "</section>" + shell[marker.end:]
     head, body = shell.split("</head>", 1)
+    head = re.sub(r"web-navigation\.css(?:\?v=[^\"\x27]*)?", "web-navigation.css?v=20261218-editorial-reader", head)
     generic_title = re.search(r"<title>(.*?)</title>", head, flags=re.S).group(1)
     head = substitute(r"<title>.*?</title>", f"<title>{escape(title)}</title>", head)
     for name,val in (("description",desc),("og:title",title),("og:description",desc),
