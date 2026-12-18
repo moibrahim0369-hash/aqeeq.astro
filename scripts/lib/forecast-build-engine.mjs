@@ -38,7 +38,7 @@ const hooks=`
         return {events:highlights.map(function(item){
           return {key:item.event,kind:'highlight',slug:item.source.kind,
             at:item.source.at,source:item.source,title:item.title,tag:item.tag,
-            lead:item.lead,body:paras(item.more),cover:item.cover,sky:item.sky,
+            lead:item.lead,body:paras(item.more.concat(eventReadingParts(item.source,idx,false,true))),cover:item.cover,sky:item.sky,
             art:homeSkyArt(item.sky,homeAspectDegree(item.source.degree),item.phase?'phase':item.source.kind==='aspect'?'angle':item.source.kind==='ingress'?'sign':'planet',item.phase)};
         }),contexts:items.map(function(info){
           var r=contextReading(ms,idx,info.id);

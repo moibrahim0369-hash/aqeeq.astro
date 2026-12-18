@@ -199,9 +199,7 @@ const HOUSES = [
   const qPl = (k, h) => `كيف يظهر ${PLANETS[k].theme} في ${HOUSES[h - 1].area} عندك الآن، وما الخطوة الصغيرة التي تعبّر عنه بصدق؟`;
   const qAs = (a, b) => `أين تلتقي ${PLANETS[a].theme} مع ${PLANETS[b].theme} في يومك، وما القرار الهادئ الذي يوازن بينهما؟`;
   const aspKey = x => [x.A.key, x.B.key].sort((a, b) => PLANET_KEYS.indexOf(a) - PLANET_KEYS.indexOf(b)).join("|") + "|" + x.k;
-  const aspLib = x => { const L = window.AqAspLib; return L && L.ready() ? L.get(aspKey(x)) : null; };
-  const aspBody = x => { const e = aspLib(x); return e && e.t.length ? e.t.map(p => `<p>${p}</p>`).join("") : `<p>${ASP_MEAN[x.k]}</p>`; };
-  const aspQ = x => { const e = aspLib(x); return e && e.q ? e.q : qAs(x.A.key, x.B.key); };
+  const aspBody = x => `<p>${ASP_MEAN[x.k]}</p>`;
 
 /* ---- signLive ---- */
   function signLive(i) {
@@ -241,8 +239,8 @@ const HOUSES = [
     found.sort((x, y) => x.orb - y.orb);
     const mk = x => {
       const hard = x.k === "square" || x.k === "opp", tone = x.k === "conj" ? "اندماج" : hard ? "متوتر" : "داعم", rx = [x.A, x.B].filter(z => z.retro).map(z => PLANETS[z.key].n);
-      return { pair: true, A: x.A.key, B: x.B.key, g: PLANETS[x.A.key].g, tc: x.k === "conj" ? "n" : hard ? "h" : "s", t: `${PLANETS[x.A.key].n} ${x.name} ${PLANETS[x.B.key].n}`, sub: `${tone} · فارق ${nAr(x.orb.toFixed(1))}°`,
-        html: `${aspBody(x)}${rx.length ? `<p class="sg-rx">ومع تراجع ${rx.join(" و")}، يتجه هذا الحوار إلى الداخل، فراجع قبل أن تقرر.</p>` : ""}`, q: aspQ(x) };
+      return { pair: true, aspectKey: aspKey(x), A: x.A.key, B: x.B.key, g: PLANETS[x.A.key].g, tc: x.k === "conj" ? "n" : hard ? "h" : "s", t: `${PLANETS[x.A.key].n} ${x.name} ${PLANETS[x.B.key].n}`, sub: `${tone} · فارق ${nAr(x.orb.toFixed(1))}°`,
+        html: `${aspBody(x)}${rx.length ? `<p class="sg-rx">ومع تراجع ${rx.join(" و")}، يتجه هذا الحوار إلى الداخل، فراجع قبل أن تقرر.</p>` : ""}`, q: qAs(x.A.key, x.B.key) };
     };
     const asp = found.map(x => ({ x, it: mk(x) }));
     const bucketOf = x => (x.A.key === "moon" || x.B.key === "moon") ? "near" : ([x.A.key, x.B.key].some(k => mid.includes(k)) ? "mid" : "far");
@@ -288,7 +286,7 @@ const HOUSES = [
     const P = t => paras(t).map(x => `<p>${x}</p>`).join("");
     const secs = [];
     secs.push({ k: "moon", svg: ZI.crescent, t: "نبض القمر وحركته", span: (L.near[0] || {}).span, nxt: (L.near[0] || {}).nxt, sub: (L.near[0] || {}).sub, html: `<div class="sg-flow">${head ? `<p class="sg-lead">${head}</p>` : ""}${P(day)}</div>` });
-    if (mAsp) secs.push({ k: "aspect", svg: ZI.conj, t: "أهم زاوية اليوم", sub: mAsp.t, html: `<div class="sg-flow">${mAsp.html}</div>` });
+    if (mAsp) secs.push({ k: "aspect", aspectKey: mAsp.aspectKey, svg: ZI.conj, t: "أهم زاوية اليوم", sub: mAsp.t, html: `<div class="sg-flow">${mAsp.html}</div>` });
     secs.push({ k: "week", svg: AICs.sun, t: "خلفية أسبوعك", sub: `الشمس في بيتك ${HOUSES[L.sunH - 1].n}`, html: `<div class="sg-flow">${P(liveText("sun", L.sunH))}</div>` });
     if (pRx) secs.push({ k: "rx", svg: ZI.orbit, t: "حالة التراجع", sub: pRx.t, html: `<div class="sg-flow">${pRx.html}</div>` });
     if (L.lun && L.lun.txt) secs.push({ k: "lun", svg: ZI.star, t: L.lun.t, sub: L.lun.cap, html: `<div class="sg-flow">${P(L.lun.txt)}</div>` });

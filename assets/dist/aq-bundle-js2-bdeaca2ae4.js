@@ -3092,9 +3092,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   const qPl = (k, h) => `كيف يظهر ${PLANETS[k].theme} في ${HOUSES[h - 1].area} عندك الآن، وما الخطوة الصغيرة التي تعبّر عنه بصدق؟`;
   const qAs = (a, b) => `أين تلتقي ${PLANETS[a].theme} مع ${PLANETS[b].theme} في يومك، وما القرار الهادئ الذي يوازن بينهما؟`;
   const aspKey = x => [x.A.key, x.B.key].sort((a, b) => PLANET_KEYS.indexOf(a) - PLANET_KEYS.indexOf(b)).join("|") + "|" + x.k;
-  const aspLib = x => { const L = window.AqAspLib; return L && L.ready() ? L.get(aspKey(x)) : null; };
-  const aspBody = x => { const e = aspLib(x); return e && e.t.length ? e.t.map(p => `<p>${p}</p>`).join("") : `<p>${ASP_MEAN[x.k]}</p>`; };
-  const aspQ = x => { const e = aspLib(x); return e && e.q ? e.q : qAs(x.A.key, x.B.key); };
+  const aspBody = x => `<p>${ASP_MEAN[x.k]}</p>`;
   function signLive(i) {
     const ms = Date.now(), now = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false });
     const nb = k => now.bodies.find(b => b.key === k), hOf = k => ((nb(k).sign - i + 12) % 12) + 1;
@@ -3132,8 +3130,8 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     found.sort((x, y) => x.orb - y.orb);
     const mk = x => {
       const hard = x.k === "square" || x.k === "opp", tone = x.k === "conj" ? "اندماج" : hard ? "متوتر" : "داعم", rx = [x.A, x.B].filter(z => z.retro).map(z => PLANETS[z.key].n);
-      return { pair: true, A: x.A.key, B: x.B.key, g: PLANETS[x.A.key].g, tc: x.k === "conj" ? "n" : hard ? "h" : "s", t: `${PLANETS[x.A.key].n} ${x.name} ${PLANETS[x.B.key].n}`, sub: `${tone} · فارق ${nAr(x.orb.toFixed(1))}°`,
-        html: `${aspBody(x)}${rx.length ? `<p class="sg-rx">ومع تراجع ${rx.join(" و")}، يتجه هذا الحوار إلى الداخل، فراجع قبل أن تقرر.</p>` : ""}`, q: aspQ(x) };
+      return { pair: true, aspectKey: aspKey(x), A: x.A.key, B: x.B.key, g: PLANETS[x.A.key].g, tc: x.k === "conj" ? "n" : hard ? "h" : "s", t: `${PLANETS[x.A.key].n} ${x.name} ${PLANETS[x.B.key].n}`, sub: `${tone} · فارق ${nAr(x.orb.toFixed(1))}°`,
+        html: `${aspBody(x)}${rx.length ? `<p class="sg-rx">ومع تراجع ${rx.join(" و")}، يتجه هذا الحوار إلى الداخل، فراجع قبل أن تقرر.</p>` : ""}`, q: qAs(x.A.key, x.B.key) };
     };
     const asp = found.map(x => ({ x, it: mk(x) }));
     const bucketOf = x => (x.A.key === "moon" || x.B.key === "moon") ? "near" : ([x.A.key, x.B.key].some(k => mid.includes(k)) ? "mid" : "far");
@@ -3219,6 +3217,29 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const it = sgList[sgIdx];
     return `<header class="swp-hero sgs-hero"><div class="swp-ht"><h3>${it.title || it.t}</h3>${it.sub ? `<small>${it.sub}</small>` : ""}</div>${(it.span || it.nxt) ? `<div class="sgs-time">${it.span ? `<span>${it.span}</span>` : ""}${it.nxt ? `<span>${it.nxt}</span>` : ""}</div>` : ""}</header>`;
   }
+  function appendOpenSignAspect() {
+    const it = sgList[sgIdx];
+    if (!it?.aspectKey || !sgBody || !window.AqAspLib) return;
+    const target = sgBody.querySelector(".swp-fold");
+    if (!target || target.querySelector("[data-sg-aspect-original]")) return;
+    const original = window.AqAspLib.get(it.aspectKey);
+    if (!original?.t?.length) return;
+    const detail = document.createElement("section");
+    detail.setAttribute("data-sg-aspect-original", "");
+    const h = document.createElement("h4");
+    h.className = "swp-h2"; h.textContent = "قراءة الزاوية من مكتبة عقيق";
+    detail.append(h);
+    for (const t of original.t) {
+      const p = document.createElement("p"); p.className = "swp-read"; p.textContent = t; detail.append(p);
+    }
+    if (original.q) {
+      const q = document.createElement("p"); q.className = "swp-read"; q.textContent = original.q; detail.append(q);
+    }
+    target.append(detail);
+  }
+  document.addEventListener("aq:sky-aspects-ready", () => {
+    if (sgSheet && !sgSheet.hidden && !sgSheet.classList.contains("is-closing")) appendOpenSignAspect();
+  });
   function sgFill() {
     const it = sgList[sgIdx];
     const tmp = document.createElement("div"); tmp.innerHTML = it.html || "";
@@ -3236,6 +3257,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const rows = (it.span ? `<p class="swp-ing"><span>${it.span}</span></p>` : "") + (it.nxt ? `<p class="swp-ing"><span>${it.nxt}</span></p>` : "");
     sgBody.className = "aqm-sheet-body swp-body sgs-body";
     sgBody.innerHTML = sgHero() + `<div class="swp-fold">${lead ? `<p class="trm-lead">${lead}</p>` : ""}${ps.map(x => `<p class="swp-read">${x}</p>`).join("")}${qs.length ? `<div class="swp-psy swp-story">${qs.join("")}</div>` : ""}${it.q ? `<div class="swp-q"><p>${it.q}</p></div>` : ""}</div>`;
+    appendOpenSignAspect();
     sgRewind();
     const nb = sgSheet.querySelector("[data-sgn]"); nb.hidden = sgList.length < 2; const nx = sgList[(sgIdx + 1) % sgList.length]; nb.querySelector("b").textContent = nx ? nx.t : "";
   }

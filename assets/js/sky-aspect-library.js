@@ -4,22 +4,47 @@
    إن لم يوجد نص للتركيبة يبقى القالب القديم كما هو. */
 (function () {
   'use strict';
-  var BASE = 'assets/data/sky-aspects/';
-  var LIB = {}, STAGES = null, ready = false, busy = false;
+  var BASE = 'sky-aspects/';
+  var LIB = Object.create(null), jobs = Object.create(null), STAGES = null, ready = false;
+  var order = ['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
 
-  function getJSON(name) {
-    return fetch(BASE + name, { cache: 'default' }).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); });
+  function groupOf(pair) {
+    var p=String(pair||'').split('|'), a=order.indexOf(p[0]), b=order.indexOf(p[1]);
+    if (p.length!==3 || a<0 || b<=a || ['conj','sext','square','trine','opp','era'].indexOf(p[2])<0) return '';
+    return p[0]==='moon'||p[1]==='moon'?'moon':p[0];
   }
-  function load() {
-    if (busy) return; busy = true;
-    getJSON('index.json').then(function (idx) {
-      var v = idx.version ? '?v=' + idx.version : '';
-      var jobs = (idx.groups || []).map(function (g) {
-        return fetch(BASE + g + '.json' + v).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { for (var k in d) LIB[k] = d[k]; }).catch(function () { });
-      });
-      jobs.push(fetch(BASE + 'stages.json' + v).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { STAGES = s; }).catch(function () { }));
-      return Promise.all(jobs);
-    }).then(function () { ready = true; if (!apply()) notify(); }).catch(function () { busy = false; });
+  function ensure(group) {
+    var j=jobs[group];
+    if (!j) j=jobs[group]={pending:false, loaded:false, retryAt:0, failures:0};
+    if (j.pending || j.loaded || Date.now()<j.retryAt || typeof window.AqLockFile!=='function') return;
+    j.pending=true;
+    Promise.resolve().then(function () {
+      return window.AqLockFile(BASE+group+'.json');
+    }).then(function (file) {
+      if (!file || typeof file!=='object' || file.locked===true) return false;
+      if (group==='stages') {
+        if (!['conj','hard','soft'].some(function(k){return file[k]&&typeof file[k]==='object';})) return false;
+        STAGES=file;
+      } else {
+        var ids=Object.keys(file).filter(function(k){
+          var e=file[k];return groupOf(k)===group && e && Array.isArray(e.t) && e.t.some(function(p){return typeof p==='string' && p.trim();});
+        });
+        if (!ids.length) return false;
+        ids.forEach(function(k){LIB[k]=file[k];});
+        ready=true;
+      }
+      return true;
+    }).catch(function(){return false;}).then(function (ok) {
+      j.pending=false;
+      if (!ok) {
+        // A busy or unavailable response is not a loaded group. Retry only on
+        // a later visit/open, with backoff; no polling or extra authorization.
+        j.retryAt=Date.now()+Math.min(300000,30000*Math.pow(2,j.failures++));
+        return;
+      }
+      j.loaded=true;
+      if (!apply()) notify();
+    });
   }
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function stageLine(pair, ph) {
@@ -36,8 +61,16 @@
     for (var i = 0; i < list.length; i++) {
       var el = list[i], e = LIB[el.getAttribute('data-pair')];
       if (e && e.alt && (hash(el.getAttribute('data-pair')) + Math.floor(Date.now() / 864e5)) % 2) e = e.alt;
-      if (!e || el.getAttribute('data-lib') === '1') continue;
+      if (!e) continue;
       var bx = el.querySelector('.ax-b'); if (!bx) continue;
+      if (el.getAttribute('data-lib') === '1') {
+        var stage=stageLine(el.getAttribute('data-pair'),el.getAttribute('data-ph'));
+        if (stage && !bx.querySelector('.ax-stage')) {
+          var p=document.createElement('p'); p.className='ax-note ax-stage'; p.textContent=stage;
+          bx.appendChild(p); changed=true;
+        }
+        continue;
+      }
       var kids = [].slice.call(bx.children), intro = '', reality = '', oldQ = '', keep = '';
       kids.forEach(function (c) {
         if (c.classList.contains('ax-q')) oldQ += c.outerHTML;
@@ -56,14 +89,27 @@
     if (changed) notify();
     return changed;
   }
-  window.AqAspLib = { get: function (pair) { var e = LIB[pair]; if (!e) return null; if (e.alt && (hash(pair) + Math.floor(Date.now() / 864e5)) % 2) e = e.alt; return { t: e.t || [], q: e.q || '' }; }, ready: function () { return ready; } };
+  window.AqAspLib = {
+    get: function (pair, request, stages) {
+      var group=groupOf(pair);
+      if (!group || /\|era$/.test(pair)) return null;
+      if (request!==false) {
+        if (stages) ensure('stages');
+        ensure(group);
+      }
+      var e=LIB[pair];
+      if (!e) return null;
+      if (e.alt && (hash(pair)+Math.floor(Date.now()/864e5))%2) e=e.alt;
+      var t=Array.isArray(e.t)?e.t.filter(function(p){return typeof p==='string' && p.trim();}):[];
+      return {t:t,q:typeof e.q==='string'?e.q:''};
+    },
+    ready: function () {return ready;}
+  };
   function boot() {
-    /* لا تحميل عند البدء: وقت الخمول بعد اكتمال الصفحة، أو فور ظهور بطاقات الأسبكتات في #sky (المراقب أدناه) */
-    var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 3500); })(load, { timeout: 6000 }); };
-    if (document.readyState === 'complete') idle(); else window.addEventListener('load', function () { setTimeout(idle, 1200); });
-    var host = document.getElementById('sky-asp'); if (!host) return;
-    new MutationObserver(function () { if (!ready) { load(); } else { apply(); } }).observe(host, { childList: true, subtree: false });
-    if (host.children.length) load();
+    var host=document.getElementById('sky-asp');
+    if (!host) return;
+    new MutationObserver(apply).observe(host,{childList:true});
+    apply();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();

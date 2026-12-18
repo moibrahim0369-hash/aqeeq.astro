@@ -29,8 +29,7 @@ function day(s){
   if(dayKey(dt)!==s)throw Error('Invalid calendar date '+s);
   return dt;
 }
-const today=new Date(), from=day(arg('--from')??dayKey(today)), through=day(arg('--through')??dayKey(today));
-if(from>through||(through-from)>31*864e5)throw Error('Specify a forward range of at most 32 days');
+const today=new Date(),refreshExisting=process.argv.includes('--refresh-existing');
 const dataFile='assets/js/forecast-event-routes-data.js';
 const dataMarker='window.AqForecastEventRoutes = ';
 const data=fs.existsSync(path.join(root,dataFile))?JSON.parse(read(dataFile).split(dataMarker)[1].trim().replace(/;$/,'')):{};
@@ -55,6 +54,23 @@ const metaPath='assets/data/forecast-event-index.json';
 let old=[];
 if(fs.existsSync(path.join(root,metaPath)))old=JSON.parse(read(metaPath));
 const indexed=new Map(old.map(x=>[x.href,x]));
+const knownDates=[...new Set(old.map(x=>x.date))].sort();
+if(refreshExisting && !knownDates.length)throw Error('No existing archive');
+const from=day(arg('--from')??(refreshExisting?knownDates[0]:dayKey(today)));
+const through=day(arg('--through')??(refreshExisting?knownDates.at(-1):dayKey(today)));
+if(from>through||(through-from)>31*864e5)throw Error('Specify a forward range of at most 32 days');
+function aspectKey(r){
+  const key=r.kind==='context'?r.key.match(/^(?:quick|long-angle):(\d+):(\d+):(\d+)$/):null;
+  const e=key?{kind:'aspect',i:+key[1],j:+key[2],degree:+key[3]}:r.source;
+  if(e?.kind!=='aspect')return '';
+  const shape={0:'conj',60:'sext',90:'square',120:'trine',180:'opp'}[Math.min(e.degree,360-e.degree)];
+  const order=['sun','moon',...bodies.slice(2)];
+  return shape?[bodies[e.i],bodies[e.j]].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).join('|')+'|'+shape:'';
+}
+const readStart='<div class="aq-event-reading">';
+const readEnd='</div>\n<footer class="aq-event-footer">';
+const aspectScript='<script defer src="/assets/js/forecast-event-editorial.js?v=1"></script>';
+const patched=new Map();
 function html({heading,description,href,content}){
   const absolute=origin+href;
   return `<!doctype html>
@@ -86,6 +102,22 @@ for(let dt=new Date(from);dt<=through;dt.setDate(dt.getDate()+1)){
       const title=r.title+' · برج '+signName+' · '+when;
       const timing=scene.format(r.at)+' بتوقيت القاهرة', mainBody=r.kind==='highlight'?
         r.body.replace('بتوقيت جهازك.','بتوقيت القاهرة.'):r.body;
+      const aspect=aspectKey(r);
+      const contentBody=mainBody.replace(/<(\/?)(h4)\b/g,'<$1h2')+
+        (aspect?'<section data-aq-event-aspect="'+esc(aspect)+'" hidden></section>':'');
+      if(refreshExisting) {
+        const original=indexed.get(href);
+        if(!original)continue;
+        if(original.sign!==sign||original.date!==key||original.title!==r.title)throw Error('Archive identity changed: '+href);
+        const file=href.slice(1)+'index.html', before=read(file);
+        if(!before.includes('<time datetime="'+new Date(r.at).toISOString()+'">'))throw Error('Archive time changed: '+href);
+        const a=before.indexOf(readStart), b=before.indexOf(readEnd,a);
+        if(a<0||b<0)throw Error('Archive reader markup changed: '+href);
+        const next=(before.slice(0,a+readStart.length)+contentBody+before.slice(b))
+          .replace('</body>', (aspect&&!before.includes(aspectScript)?aspectScript:'')+'</body>');
+        patched.set(file,next);
+        continue;
+      }
       const assets=r.sky.map(([z,b])=>`<span>${esc(({moon:'القمر',sun:'الشمس',mercury:'عطارد',venus:'الزهرة',mars:'المريخ',jupiter:'المشتري',saturn:'زحل',uranus:'أورانوس',neptune:'نبتون',pluto:'بلوتو'})[b])} في ${esc(build.names[z])}</span>`).join('');
       const content=`<main class="aq-event-main"><article>
 <header class="aq-event-mast"><h1>${esc(r.title)}</h1><p>توقعات برج ${esc(signName)}</p>
@@ -93,9 +125,9 @@ for(let dt=new Date(from);dt<=through;dt.setDate(dt.getDate()+1)){
 <div class="aq-event-art" aria-hidden="true">${r.art||''}</div>
 <div class="aq-event-sky">${assets}</div>
 <p class="aq-event-lead">${esc(r.lead)}</p>
-<div class="aq-event-reading">${mainBody.replace(/<(\/?)(h4)\b/g,'<$1h2')}</div>
+<div class="aq-event-reading">${contentBody}</div>
 <footer class="aq-event-footer"><a href="/signs/${sign}/today/">توقعات برج ${esc(signName)} اليوم</a><a href="${baseIndex}">كل قراءات الزوايا والعبورات</a></footer>
-</article></main>`;
+</article></main>${aspect?aspectScript:''}`;
       write(href.slice(1)+'index.html',html({heading:title,description:r.lead,href,content}));
       indexed.set(href,{href,title:r.title,sign,date:key});
     }
@@ -114,6 +146,13 @@ for(let dt=new Date(from);dt<=through;dt.setDate(dt.getDate()+1)){
       }
     }
   }
+}
+if(refreshExisting) {
+  const count=old.filter(x=>x.date>=dayKey(from)&&x.date<=dayKey(through)).length;
+  if(patched.size!==count)throw Error('Refusing partial archive rebuild: '+patched.size+'/'+count);
+  for(const [file,body] of patched) if(read(file)!==body)write(file,body);
+  console.log('Verified '+count+' original archive URLs and updated only their reader bodies.');
+  process.exit(0);
 }
 const index=[...indexed.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.href.localeCompare(b.href));
 write(metaPath,JSON.stringify(index)+'\n');

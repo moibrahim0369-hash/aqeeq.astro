@@ -28,6 +28,10 @@ jobs:
         run: node tests/paymob-delivery-contract.test.js
       - name: Original forecast event readings
         run: node --test tests/forecast-full-event-reading.test.mjs
+      - name: Archived reading integrity and optional editorial access
+        run: |
+          node --test tests/archive-aspect-editorial.test.mjs tests/sky-aspect-on-open.test.mjs
+          node scripts/verify-forecast-event-pages.mjs
       - name: Public reading layout and original canonical URLs
         run: node scripts/sync-public-reading-pages.mjs --check
       - name: Specialized Vedic editorial routes and generator
