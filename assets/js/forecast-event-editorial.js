@@ -22,7 +22,10 @@
     });
   }
   function line(parent,tag,text) {
-    var el=document.createElement(tag); el.textContent=text; parent.appendChild(el);
+    var standalone=section.dataset.aqReadingStyle==='standalone';
+    var el=document.createElement(standalone&&tag==='h2'?'h4':tag);
+    if(standalone) el.className=tag==='h2'?'dfx-blk dfx-bh':'dfx-blk';
+    el.textContent=text; parent.appendChild(el);
   }
   function render(file) {
     if (!section.isConnected || !file || typeof file !== 'object' || file.locked === true) return;

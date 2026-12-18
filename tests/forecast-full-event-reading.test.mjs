@@ -7,8 +7,8 @@ const readSource = read('assets/js/home-daily-moonly.js');
 const bundle = read('assets/js/aq-bundle-9-50c9c07729.js');
 const now = Date.parse('2026-12-18T12:00:00+02:00');
 
-function browser(pathname = '/daily-horoscope/') {
-  const c = vm.createContext({Intl,URLSearchParams,location:{pathname,search:'',hash:'#signs'},setInterval:()=>0,setTimeout:()=>0,
+function browser(pathname = '/daily-horoscope/', search = '') {
+  const c = vm.createContext({Intl,URLSearchParams,location:{pathname,search,hash:'#signs'},setInterval:()=>0,setTimeout:()=>0,
     document:{getElementById:()=>null,body:{}},MutationObserver:class {observe() {}}});
   c.window=c;
   c.addEventListener=()=>{};
@@ -16,8 +16,13 @@ function browser(pathname = '/daily-horoscope/') {
   for(const file of ['astronomy.min.js','assets/js/astro-engine.js','assets/js/forecast-constellations.js','assets/js/transit-articles.js','assets/js/forecast-day-highlights.js','assets/js/home-forecast-context.js']){
     vm.runInContext(read(file),c,{filename:file});
   }
-  vm.runInContext(readSource.replace('  function startForecastMount() {',
-    '  window.testHighlights = highlightItems; return; function startForecastMount() {'),c);
+  const standalone=pathname==='/forecast-reading/';
+  if(standalone) c.document.getElementById=id=>id==='dfx-standalone'?{dataset:{}}:null;
+  const js=standalone?readSource.replace('      open(0,obj);',
+    '      window.testReading = {card:obj, aspect:standaloneAspect(kind,key,obj)}; return;'):
+    readSource.replace('  function startForecastMount() {',
+    '  window.testHighlights = highlightItems; return; function startForecastMount() {');
+  vm.runInContext(js,c);
   return c;
 }
 test('forecast event reader source stays in sync with served bundle', () => {
@@ -66,4 +71,21 @@ test('planet ingress uses its selected sign house and appends only the available
   assert.match(out,/أثره على طالع العقرب/);
   assert.match(scope.eventReading(e,false,true),/النص الأصلي لهذا البيت/);
   assert.doesNotMatch(out,/النص الأصلي لهذا البيت/);
+});
+
+test('standalone fallback preserves the original sign-specific text and requests only its own aspect',()=>{
+  const c=browser(), exact=c.AqDayHighlights.events(now,7).find(e=>e.i===0 && e.j===6 && e.degree===0);
+  assert.ok(exact);
+  const event=c.AqDayHighlights.describe(exact,7).key;
+  const run=(kind,key)=>browser('/forecast-reading/','?'+new URLSearchParams({kind,event:key,sign:'scorpio',at:String(now)})).testReading;
+  const r=run('highlight',event);
+  assert.equal(r.aspect,'moon|saturn|conj');
+  assert.match(r.card.more.join(' '),/أثرها على طالع العقرب/);
+  assert.equal(run('angle','mercury:90').aspect,'moon|mercury|square');
+  assert.equal(run('planet','moon').aspect,'');
+  assert.equal(run('angle','unknown:90'),undefined);
+  const context=c.AqHomeForecastContext.cards(now,7,exact).long;
+  if(context?.id.startsWith('long-angle:')) assert.ok(run('context',context.id)?.aspect);
+  const html=read('forecast-reading/index.html');
+  assert.ok(html.indexOf('home-daily-moonly.js')<html.indexOf('forecast-event-editorial.js'));
 });
