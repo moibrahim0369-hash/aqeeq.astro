@@ -42,6 +42,12 @@ for(const {href,sign,date} of rows){
  assert.ok(html.includes('href="/signs/'+sign+'/today/"'));
  assert.ok(html.includes('name="robots" content="index,follow'));
  assert.ok(html.includes('class="aq-event-reading"'));assert.ok(html.includes('class="aq-event-art"'));
+ if(html.includes('data-aq-event-aspect=')){
+   assert.equal((html.match(/data-aq-event-aspect=/g)||[]).length,1);
+   assert.ok(/data-aq-event-aspect="[a-z]+\|[a-z]+\|(conj|sext|square|trine|opp)" hidden/.test(html));
+   assert.ok(html.includes('src="/assets/js/forecast-event-editorial.js?'));
+ }
+
  assert.equal((html.match(/<h1>/g)||[]).length,1);
  assert.ok(sitemap.includes(href));assert.ok(html.includes(date));
 }
@@ -56,7 +62,11 @@ for(const d of Object.keys(all)){
    const url=c.AqForecastEventURL('highlight',event.key,sign,at,event.sky);
    assert.ok(url,sign+' missing exact event '+event.key);
    const html=read(url.slice(1)+'index.html');
-   assert.ok(html.includes('<h1>'+event.title+'</h1>'));seen++;
+   assert.ok(html.includes('<h1>'+event.title+'</h1>'));
+   assert.ok(html.includes('<time datetime="'+new Date(event.at).toISOString()+'">'));
+   const originalBody=event.body.replace('بتوقيت جهازك.','بتوقيت القاهرة.').replace(/<(\/?)(h4)\b/g,'<$1h2');
+   assert.ok(html.includes('<div class="aq-event-reading">'+originalBody), sign+' mismatched archived reading '+event.key);
+   seen++;
   }
  }
 }

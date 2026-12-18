@@ -3235,7 +3235,7 @@ go()})();
     if(includeBase) {
       dsign=sign;
       // Ingress/station roots may be rounded to the previous side of the change.
-      forecastCardAt=source.at+(source.kind==='aspect'?0:60000);
+      forecastCardAt=source.at+((source.kind==='ingress'||source.kind==='station')?60000:0);
       try {
         if(source.kind==='aspect' && (a==='moon' || b==='moon')) {
           var other=a==='moon'?b:a;
@@ -3464,8 +3464,14 @@ go()})();
     if(!info)return null;
     var shape=id.match(/^(?:quick|long-angle):\d+:\d+:(\d+)$/);
     var detail=homeContextDetail(info,homeAspectDegree(shape?Number(shape[1]):NaN));
+    var m=id.match(/^(?:quick|long-angle):(\d+):(\d+):(\d+)$/);
+    var bodies=['moon','sun','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
+    var source=m?{kind:'aspect',i:+m[1],j:+m[2],degree:+m[3],at:ms}:
+      {kind:'context',i:bodies.indexOf(info.sky[0][1]),at:ms};
+    var more=info.lines.filter(Boolean).concat(info.lines.indexOf(detail)<0?['# كيف تقرأ الحدث',detail]:[]);
+    if(window.AqDayHighlights) more=more.concat(eventReadingParts(source,idx,false,true));
     return {id:'home-context-'+id,tag:info.badge+' · برج '+DS[idx],title:info.title,lead:info.meta,
-      more:info.lines.filter(Boolean).concat(info.lines.indexOf(detail)<0?['# كيف تقرأ الحدث',detail]:[]),cover:homeContextCover(info)};
+      more:more,cover:homeContextCover(info)};
   }
   function installHomeForecastClock(sec) {
     if(!shortHome||!document.documentElement.hasAttribute('data-aq-home-stable'))return;
