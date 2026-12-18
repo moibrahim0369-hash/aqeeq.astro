@@ -26,6 +26,8 @@ jobs:
         run: node tests/swiss-house-engine-comparison.test.js
       - name: Paymob and report-delivery contract
         run: node tests/paymob-delivery-contract.test.js
+      - name: Original forecast event readings
+        run: node --test tests/forecast-full-event-reading.test.mjs
       - name: Public reading layout and original canonical URLs
         run: node scripts/sync-public-reading-pages.mjs --check
       - name: Specialized Vedic editorial routes and generator

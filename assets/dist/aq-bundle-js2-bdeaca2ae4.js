@@ -2864,6 +2864,14 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       <div class="swp-ingwrap">${ingTxt}</div>`;
     $("#sky-panel").innerHTML = o;
   }
+  document.addEventListener("aq:sky-texts", () => {
+    if (!/^\/live-sky(?:\/index\.html|\/)?$/.test(location.pathname)) return;
+    const panel = $("#sky-panel"), moonPanel = $("#sky-moon");
+    if (!panel || !moonPanel) return;
+    const ms = skyMs(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false });
+    renderSkyPanel(ch, ms);
+    moonCard(ms, ch.bodies.find(x => x.key === "moon"), ch.bodies.find(x => x.key === "sun"));
+  });
   skyDateInput.addEventListener("change", renderSky);
   renderSky();
 

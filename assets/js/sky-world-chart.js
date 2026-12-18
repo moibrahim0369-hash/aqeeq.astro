@@ -237,7 +237,7 @@
     return mineSheet;
   }
   function st_items() { return cur ? cur.items.map(function (i) { return i.k; }) : []; }
-  function showMine(k) {
+  function showMine(k, refresh) {
     var A = window.AqSky; if (!cur || !A || A.getSign() === null) return;
     mineK = k; var d = mineData(cur, k), bd = d.bd, s = ensureMine(), sg = A.getSign(), o = st_items(), nk = o[(o.indexOf(k) + 1) % o.length], nm = '';
     cur.items.forEach(function (i) { if (i.k === nk) nm = i.n; });
@@ -245,7 +245,8 @@
       (window.AqReadingBlock ? '<div class="mns-txt">' + window.AqReadingBlock.block(k, d.hh, d.txt) + '</div>' : '<p class="mns-txt">' + d.txt + '</p>') + (d.rt ? '<p class="swm-rt">' + d.rt + '</p>' : '') +
       '<div class="swm-q"><ul><li>' + d.q1 + '</li></ul></div>';
     s.querySelector('[data-mnn] b').textContent = nm;
-    openSh(s); queueUp();
+    if (!refresh) openSh(s);
+    queueUp();
   }
   function closeMine() { closeSh(mineSheet); }
 
@@ -313,7 +314,12 @@
   }
   window.addEventListener('hashchange', function () { /* #world دُمجت في #sky */ });
   /* وصلت نصوص السماء المؤجلة: أعد رسم تبويب «برجك» الذي كان يعرض «قيد التحميل» */
-  document.addEventListener('aq:sky-texts', function () { try { sigs.mine = ''; if (cur) renderMine(cur); } catch (e) { } });
+  document.addEventListener('aq:sky-texts', function () {
+    try {
+      sigs.mine = ''; if (cur) renderMine(cur);
+      if (mineK && mineSheet && !mineSheet.hidden && !mineSheet.classList.contains('is-closing')) showMine(mineK, true);
+    } catch (e) { }
+  });
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('.swt-t'); if (t) { setTab(t.getAttribute('data-tab')); return; }
     var sgb = e.target.closest && e.target.closest('#swc-mine .sky-sg'); if (sgb && window.AqSky) { window.AqSky.setSign(+sgb.getAttribute('data-i')); mineOpen = false; renderMine(cur); return; }
@@ -409,17 +415,25 @@
     axSheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAx(); });
     return axSheet;
   }
-  function renderAx(i) {
+  var axPair = null;
+  function renderAx(i, refresh) {
     var L = axList(); if (!L.length) return; axI = ((i % L.length) + L.length) % L.length;
     var el = L[axI], s = ensureAx(), body = s.querySelector('.axs-body'), tone = (el.className.match(/axt-(\w)/) || [])[1] || 'n';
-    var bx = el.querySelector('.ax-b'), qs = [].slice.call(bx.querySelectorAll('.ax-q')).slice(0, 2), orb = parseFloat(el.getAttribute('data-orb')), lim = parseFloat(el.getAttribute('data-lim')) || 8, pct = isNaN(orb) ? 0 : Math.max(2, Math.min(100, (1 - orb / lim) * 100)), tight = !isNaN(orb) && orb <= lim / 3;
+    axPair = el.getAttribute('data-pair');
+    var bx = el.querySelector('.ax-b'), qs = [].slice.call(bx.querySelectorAll('.ax-q')), orb = parseFloat(el.getAttribute('data-orb')), lim = parseFloat(el.getAttribute('data-lim')) || 8, pct = isNaN(orb) ? 0 : Math.max(2, Math.min(100, (1 - orb / lim) * 100)), tight = !isNaN(orb) && orb <= lim / 3;
     var txt = [].filter.call(bx.children, function (c) { return !c.classList.contains('ax-q'); }).map(function (c) { return c.outerHTML; }).join('');
     body.innerHTML = '<div class="axs-hero axt-' + tone + '">' + el.querySelector('.ax-pair').outerHTML + '<div class="axs-t"><b>' + el.querySelector('.ax-t b').innerHTML + '</b><small>' + el.querySelector('.ax-t small').innerHTML + '</small></div></div>' +
       (isNaN(orb) ? '' : '<div class="axs-orb"><div class="axs-orb-h"><b>دقة الزاوية</b><span>' + (tight ? 'زاوية قوية' : orb <= lim * .66 ? 'زاوية متوسطة' : 'زاوية خفيفة') + ' · <bdi dir="ltr">' + orb.toFixed(1).replace(/\.0$/, '') + '°</bdi></span></div><div class="axs-orb-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="axs-orb-s"><span><bdi dir="ltr">0°</bdi></span><span><bdi dir="ltr">' + lim + '°</bdi></span></div></div>') +
       '<div class="axs-txt">' + txt + '</div>' + (qs.length ? '<div class="swm-q"><ul>' + qs.map(function (z) { return '<li>' + z.innerHTML + '</li>'; }).join('') + '</ul></div>' : '');
     var nx = L[(axI + 1) % L.length], nb = s.querySelector('[data-axn]'); nb.hidden = L.length < 2; nb.querySelector('b').textContent = nx.querySelector('.ax-t b').textContent;
-    openSh(s); queueUp();
+    if (!refresh) openSh(s);
+    queueUp();
   }
+  document.addEventListener('aq:sky-aspects-ready', function () {
+    if (!axPair || !axSheet || axSheet.hidden || axSheet.classList.contains('is-closing')) return;
+    var i = axList().findIndex(function (el) { return el.getAttribute('data-pair') === axPair && el.getAttribute('data-lib') === '1'; });
+    if (i !== -1) renderAx(i, true);
+  });
   function closeAx() { closeSh(axSheet); }
   var axHost = document.getElementById('sky-asp');
   if (axHost) axHost.addEventListener('click', function (e) { var b = e.target.closest('.ax-s'); if (!b) return; var L = axList(), i = L.indexOf(b.parentNode); if (i > -1) renderAx(i); });

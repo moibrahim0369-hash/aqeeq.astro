@@ -232,7 +232,12 @@
     return action;
   }
 
-  function eventCard(e,index,sequence) {
+  let refreshOpenEvent = null;
+  if (hasDay) {
+    document.addEventListener('aq:sky-texts',() => refreshOpenEvent?.());
+    document.addEventListener('aq:sky-aspects-ready',() => refreshOpenEvent?.());
+  }
+  function eventCard(e,index,sequence,shared) {
     const {stamp,date,topic,title,label,bodyText,preview} = window.AqDayHighlights.describe(e,index);
     const a = make('button','','sgday-card');
     a.type = 'button';
@@ -241,15 +246,51 @@
     a.setAttribute('aria-haspopup','dialog');
     const symbol = make('span',zodiacGlyphs[index]+'\uFE0E','sgday-symbol');
     symbol.setAttribute('aria-hidden','true');
-    const copy = make('span','','sgday-copy');
-    copy.append(make('span',label+' · '+stamp,'sgday-meta'),make('strong',title,'sgday-title'),make('span',preview,'sgday-preview'));
-    a.append(symbol,copy,readingAction(e.kind === 'aspect' ? 'عرض تفاصيل الزاوية' : e.kind === 'ingress' ? 'عرض تفاصيل العبور' : 'عرض تفاصيل الحركة'));
+    const cardCopy = make('span','','sgday-copy');
+    cardCopy.append(make('span',label+' · '+stamp,'sgday-meta'),make('strong',title,'sgday-title'),make('span',preview,'sgday-preview'));
+    a.append(symbol,cardCopy,readingAction(e.kind === 'aspect' ? 'عرض تفاصيل الزاوية' : e.kind === 'ingress' ? 'عرض تفاصيل العبور' : 'عرض تفاصيل الحركة'));
     const fold = make('div','','swp-fold');
     fold.setAttribute('data-aqrich','');
     fold.append(make('h4','ما الذي يحدث؟','sgday-section'),make('p',bodyText,'swp-read'),
       make('h4','كيف تقرؤه على برجك؟','sgday-section'),make('p',preview,'swp-read'));
     const pos = sequence.length;
-    sequence.push({t:title,title,sub:'برج '+names[index]+' · '+topic,span:date+' · '+stamp+' بتوقيت جهازك',html:fold.outerHTML});
+    const extension = make('div','','sgday-original');
+    extension.dataset.sgdayKey = window.AqDayHighlights.key(e) + ':' + index;
+    fold.append(extension);
+    // Cache the date-specific base prose, but re-read editorial text when it arrives.
+    let baseHTML;
+    function fillOriginal(target) {
+      const reading = make('template');
+      try {
+        baseHTML ??= shared.eventReading(e,true,false);
+        reading.innerHTML = baseHTML + shared.eventReading(e,false,true);
+      } catch (_) { return; }
+      const parts = Array.from(reading.content.children);
+      if (!parts.length) return;
+      const out = document.createDocumentFragment();
+      for (const part of parts) {
+        if (part.tagName === 'H4') out.append(make('h4',part.textContent,'sgday-section'));
+        else {
+          const p = make('p','','swp-read');
+          part.childNodes.forEach(child => copy(child,p));
+          out.append(p);
+        }
+      }
+      if (target.textContent !== out.textContent) target.replaceChildren(out);
+    }
+    const refreshVisible = () => {
+      const sheet = document.getElementById('sgs-sheet');
+      const current = sheet && !sheet.hidden && sheet.querySelector('.sgday-original');
+      if (current && current.dataset.sgdayKey === extension.dataset.sgdayKey) fillOriginal(current);
+    };
+    sequence.push({
+      t:title,title,sub:'برج '+names[index]+' · '+topic,span:date+' · '+stamp+' بتوقيت جهازك',
+      get html() {
+        fillOriginal(extension);
+        refreshOpenEvent = refreshVisible;
+        return fold.outerHTML;
+      }
+    });
     a.addEventListener('click',() => window.AqSignDetails?.show(sequence,pos,a));
     return a;
   }
@@ -324,7 +365,7 @@
         const overflow = [];
         for (const [i,event] of events.entries()) {
           const top = i < 2;
-          (top ? highlight : remaining).append(eventCard(event,index,top ? readings : overflow));
+          (top ? highlight : remaining).append(eventCard(event,index,top ? readings : overflow,shared));
         }
         dayPanel.replaceChildren(list);
         if (events.length) dayPanel.append(make('h3','أهم تأثيرات اليوم','sgday-group-title'),highlight);

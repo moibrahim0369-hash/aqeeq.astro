@@ -3199,6 +3199,14 @@ go()})();
               forecastCardAt = oldAt;
             }
           },
+          eventReading: function (source,includeBase,includeLibrary) {
+            var parts=eventReadingParts(source,sign,includeLibrary,includeBase);
+            if(includeBase && source.kind==='aspect' && source.i!==0) {
+              var H=window.AqDayHighlights, d=homeAspectDegree(source.degree);
+              if(d!=null) parts.unshift('# قراءة الزاوية',homeAngleInsight(d,[[source.to,H.bodyKey(source.i)],[source.other,H.bodyKey(source.j)]]));
+            }
+            return paras(parts);
+          },
           signs: DS,
           positions: Object.fromEntries(Object.entries(bodies).map(function (pair) { return [pair[0], Math.floor(pair[1].lon / 30)]; })),
           url: function (kind, event) {
@@ -3217,7 +3225,49 @@ go()})();
     var q = new URLSearchParams({sign:readerSlugs[sign], at:String(Math.round(at))});
     return '/daily-horoscope/?' + q.toString() + '#signs';
   }
-  function highlightItems(ms,sign) {
+  // Use the original long reader for the exact event, not the card's preview.
+  // Optional editorial additions come from the already policy-filtered libraries.
+  function eventReadingParts(source,sign,includeLibrary,includeBase) {
+    var H=window.AqDayHighlights, a=H.bodyKey(source.i), b=H.bodyKey(source.j);
+    var degree=source.kind==='aspect'?Math.min(source.degree,360-source.degree):null;
+    var labels={0:'conj',60:'sext',90:'square',120:'trine',180:'opp'};
+    var oldSign=dsign, oldAt=forecastCardAt, parts=[], card;
+    if(includeBase) {
+      dsign=sign;
+      // Ingress/station roots may be rounded to the previous side of the change.
+      forecastCardAt=source.at+(source.kind==='aspect'?0:60000);
+      try {
+        if(source.kind==='aspect' && (a==='moon' || b==='moon')) {
+          var other=a==='moon'?b:a;
+          if(PN[other] && labels[degree]) card=angleCard(other+':'+degree);
+        } else if(source.kind!=='aspect' && PK.indexOf(a)>=0) {
+          card=planetCard(a);
+        }
+        if(card) parts.push(card.lead,...card.more);
+      } finally { dsign=oldSign; forecastCardAt=oldAt; }
+    }
+
+    if(includeLibrary && source.kind==='aspect' && labels[degree]) {
+      var order=['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
+      var pair=[a,b].sort(function(x,y){return order.indexOf(x)-order.indexOf(y);}).join('|');
+      var entry=window.AqAspLib && window.AqAspLib.get(pair+'|'+labels[degree]);
+      if(entry && entry.t && entry.t.length) {
+        parts.push('# قراءة الزاوية من مكتبة عقيق',...entry.t);
+        if(entry.q) parts.push('# سؤال للتأمل',entry.q);
+      }
+    } else if(includeLibrary && source.kind!=='aspect') {
+      var R=window.AqReadings, house=(source.to-sign+12)%12;
+      var transit=R && R.TR && R.TR[a] && R.TR[a][house];
+      var layer=window.AqLayer2 && window.AqLayer2[a] && window.AqLayer2[a][house];
+      if(transit) parts.push('# قراءة العبور في بيتك',transit);
+      if(layer && layer.x) parts.push('# '+(layer.t || 'قراءة أعمق'),layer.x);
+      var motion=source.kind==='station' && !source.direct && R && R.RT && R.RT[a];
+      if(motion) parts.push('# قراءة التراجع',motion);
+    }
+    return parts.filter(function(line){return typeof line==='string' && line.trim();});
+  }
+
+  function highlightItems(ms,sign,readingKey) {
     var H = window.AqDayHighlights;
     if (!H) return [];
     try { return H.events(ms,sign).map(function(e) {
@@ -3230,6 +3280,7 @@ go()})();
         cover:'assets/images/daily/'+(PLIMG[body] || SIGNIMG[sign])+'.jpg',
         sky:e.j == null ? [[e.to,body]] : [[e.to,body],[e.other,H.bodyKey(e.j)]]};
       item.more.push('# كيف تقرأ الحدث',item.lead,homeEventDetail(item));
+      if(item.event===readingKey) item.more=item.more.concat(eventReadingParts(e,sign,false,true));
       return item;
     }); } catch (_) { return []; }
   }
@@ -3968,7 +4019,7 @@ go()})();
       var p=key.split(':'), obj=kind==='editorial'?boldList(true).find(function(x){return x.id===key&&!x.slug;}):
         kind==='daily'?dailyCard(dsign):
         kind==='context'?contextReading(forecastClock(),dsign,key):
-        kind==='highlight'?highlightItems(forecastClock(),dsign).find(function (item) { return item.event===key; }):
+        kind==='highlight'?highlightItems(forecastClock(),dsign,key).find(function (item) { return item.event===key; }):
         kind==='planet' && PK.indexOf(key)>=0 ? planetCard(key):
         kind==='angle' && p.length===2 && Object.hasOwn(PN,p[0]) &&
           ['0','60','90','120','180'].indexOf(p[1])>=0 ? angleCard(key) : null;
@@ -4197,13 +4248,22 @@ go()})();
     return window.AqSignReads && window.AqSignReads[p] && window.AqSignReads[p][s] || '';
   }
   function closing(p) { return CLOSE[Math.max(0, ORDER.indexOf(p)) % 3]; }
-  function text(it) {
+  function text(it, extended) {
     var m = [], ms = nowMs();
     if (it.ecl) return [it.ecl.lead].concat(it.ecl.more || []);
     if (it.kind === 'aspect') {
       m.push('يلتقي ' + PN[it.p] + ' (' + THEME[it.p] + ') مع ' + PN[it.q] + ' (' + THEME[it.q] + ') بزاوية ' + ASPN[it.asp] + ' الآن، والفرق عن الدقة نحو ' + it.orb.toFixed(1) + ' درجة، وهو ' + (it.app ? 'يقترب منها' : 'يبتعد عنها') + '.');
       m.push('# ما نوع هذه الزاوية'); m.push(ASPT[it.asp]);
       m.push('# ما قد تلاحظه'); m.push('الموضوعان اللذان يجمعهما هذا العبور هما ' + THEME[it.p] + ' من جهة، و' + THEME[it.q] + ' من جهة أخرى. قد تلاحظ أن أمرًا من الأول يلتقي بأمر من الثاني في حياتك اليومية، وأن الطريقة التي يتعاونان بها أو يتجاذبان هي ما تحمله ' + ASPN[it.asp] + '.');
+      if (extended && !it.vedic && window.AqAspLib) {
+        var order = ['sun', 'moon'].concat(ORDER.slice(2));
+        var pair = [it.p, it.q].sort(function (a,b) { return order.indexOf(a) - order.indexOf(b); }).join('|') + '|' + (it.asp === 'sextile' ? 'sext' : it.asp);
+        var original = window.AqAspLib.get(pair);
+        if (original) {
+          (Array.isArray(original.t) ? original.t : []).forEach(function (p) { if (typeof p === 'string' && p.trim()) m.push(p); });
+          if (typeof original.q === 'string' && original.q.trim()) m.push(original.q);
+        }
+      }
       m.push(closing(it.p)); return m;
     }
     if (it.kind === 'phase') {
@@ -4219,6 +4279,12 @@ go()})();
       m.push('# ما هو التراجع الظاهري'); m.push('التراجع ليس توقفًا حقيقيًا للكوكب، بل تأثير بصري يحدث لأن الأرض تتجاوزه في مدارها. في الرمز الفلكي يُقرأ كوقت للمراجعة والعودة بدل البدء.');
       m.push('# ما قد تلاحظه'); m.push(RETRO[p].replace(/^و/, ''));
       m.push('# ' + 'الموضوع الذي يمسه'); m.push(PN[p] + ' يتعلق بـ' + THEME[p] + '، فهو الموضوع الذي قد تعود إليه في هذه الفترة.');
+      if (extended) {
+        var position = signRead(p, s);
+        if (position) { m.push('# ما قد تلاحظه في برج ' + SG[s]); m.push(position); }
+        var originalRetro = window.AqReadings && window.AqReadings.RT && window.AqReadings.RT[p];
+        if (typeof originalRetro === 'string' && originalRetro.trim() && !m.includes(originalRetro)) m.push(originalRetro);
+      }
       m.push(closing(p)); return m;
     }
     var sr = signRead(p, s), nm = it.vedic ? 'الحساب الفيدي (النجمي) يقيس الأبراج على النجوم الثابتة، فيتأخر الموضع نحو ' + Math.round(it.ay) + ' درجة عن الحساب الغربي. لذلك ' + PN[p] + ' الآن في برج ' + SG[s] + ' في الحساب الفيدي، بينما هو في برج ' + SG[sgn(bodies(ms)[p].lon)] + ' في الحساب الغربي. القراءتان لا تتعارضان، فكل مدرسة تنظر من زاوية.' : null;
@@ -4570,6 +4636,10 @@ go()})();
     root.innerHTML = h;
     if (window.AqUpGlyphs) window.AqUpGlyphs();
   }
+  var refreshSkyTransitText = null;
+  ['aq:sky-texts', 'aq:sky-aspects-ready'].forEach(function (name) {
+    document.addEventListener(name, function () { if (refreshSkyTransitText) refreshSkyTransitText(); });
+  });
   function renderOne(root, it) {
     var embedded = root.hasAttribute('data-sky-transits');
     if (!embedded) {
@@ -4593,13 +4663,18 @@ go()})();
     if (window.AqUpGlyphs) window.AqUpGlyphs();
     var mb = root.querySelector('.nt-mtr');
     try { var L = meters(it); if (mb) { mb.innerHTML = L.map(meterHTML).join(''); if (!L.length) mb.remove(); } } catch (e) { if (mb) mb.remove(); }
-    var readingBody = root.querySelector('.nt-txt');
-    ensure().then(function () {
+    var readingBody = root.querySelector('.nt-txt'), lastText = null;
+    function paintText() {
       if (!readingBody || !root.contains(readingBody)) return;
-      var m = text(it), o = '';
+      var m = text(it, embedded), o = '';
       m.forEach(function (x, i) { o += x.charAt(0) === '#' ? '<h4>' + esc(x.slice(2)) + '</h4>' : '<p' + (i === 0 ? ' class="nt-lead"' : '') + '>' + esc(x) + '</p>'; });
-      readingBody.innerHTML = o || '<p class="nt-empty">لا يوجد نص لهذا العبور.</p>';
-    });
+      if (o !== lastText) {
+        lastText = o;
+        readingBody.innerHTML = o || '<p class="nt-empty">لا يوجد نص لهذا العبور.</p>';
+      }
+    }
+    if (embedded) refreshSkyTransitText = paintText;
+    ensure().then(paintText);
   }
   function parsedDate(query) {
     var raw=query.get('at') || '', ms=/^-?\d{1,13}$/.test(raw) ? Number(raw) : NaN;
@@ -4607,6 +4682,7 @@ go()})();
   }
 
   function renderSkyTransit(root) {
+    refreshSkyTransitText = null;
     var q = new URLSearchParams(location.search), want = q.get('t');
     var stamp = parsedDate(q);
     if (stamp == null) stamp = Date.now();

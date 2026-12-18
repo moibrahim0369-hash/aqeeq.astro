@@ -19,7 +19,7 @@
       });
       jobs.push(fetch(BASE + 'stages.json' + v).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { STAGES = s; }).catch(function () { }));
       return Promise.all(jobs);
-    }).then(function () { ready = true; apply(); }).catch(function () { busy = false; });
+    }).then(function () { ready = true; if (!apply()) notify(); }).catch(function () { busy = false; });
   }
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function stageLine(pair, ph) {
@@ -29,9 +29,10 @@
     return arr[(hash(pair) + Math.floor(Date.now() / 864e5)) % arr.length];
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function notify() { document.dispatchEvent(new Event('aq:sky-aspects-ready')); }
   function apply() {
-    if (!ready) return;
-    var list = document.querySelectorAll('#sky-asp .ax[data-pair]');
+    if (!ready) return false;
+    var changed = false, list = document.querySelectorAll('#sky-asp .ax[data-pair]');
     for (var i = 0; i < list.length; i++) {
       var el = list[i], e = LIB[el.getAttribute('data-pair')];
       if (e && e.alt && (hash(el.getAttribute('data-pair')) + Math.floor(Date.now() / 864e5)) % 2) e = e.alt;
@@ -50,7 +51,10 @@
         (st ? '<p class="ax-note ax-stage">' + esc(st) + '</p>' : '') + keep +
         (e.q ? '<p class="ax-q">' + esc(e.q) + '</p>' : '') + oldQ;
       el.setAttribute('data-lib', '1');
+      changed = true;
     }
+    if (changed) notify();
+    return changed;
   }
   window.AqAspLib = { get: function (pair) { var e = LIB[pair]; if (!e) return null; if (e.alt && (hash(pair) + Math.floor(Date.now() / 864e5)) % 2) e = e.alt; return { t: e.t || [], q: e.q || '' }; }, ready: function () { return ready; } };
   function boot() {
