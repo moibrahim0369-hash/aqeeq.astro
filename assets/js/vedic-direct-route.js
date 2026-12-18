@@ -1,7 +1,7 @@
-/* Old directory bookmarks land on the current Vedic tab, not another list. */
+/* Keep dedicated Vedic pages on their canonical URLs, including the public directory. */
 (() => {
   const params = new URLSearchParams(location.search);
-  const standalone = /^\/vedic-(?:chart|d1-rashi|sun-chart|moon-chart|d(?:2-hora|3-drekkana|4-chaturthamsha|5-panchamsha|6-shashthamsha|7-saptamsha|8-ashtamsha|9-navamsa|10-dashamsha|11-ekadashamsha|12-dvadashamsha|16-shodashamsha|20-vimshamsha|24-siddhamsha|27-bhamsha|30-trimshamsha|40-khavedamsha|45-akshavedamsha|60-shashtiamsha)|nakshatra|dasha|pratyantar|sade-sati|shadbala|ashtakavarga|varshaphala|marriage-match)\/$/.test(location.pathname);
+  const standalone = /^\/vedic-(?:chart|varga-charts|d1-rashi|sun-chart|moon-chart|d(?:2-hora|3-drekkana|4-chaturthamsha|5-panchamsha|6-shashthamsha|7-saptamsha|8-ashtamsha|9-navamsa|10-dashamsha|11-ekadashamsha|12-dvadashamsha|16-shodashamsha|20-vimshamsha|24-siddhamsha|27-bhamsha|30-trimshamsha|40-khavedamsha|45-akshavedamsha|60-shashtiamsha)|nakshatra|dasha|pratyantar|sade-sati|shadbala|ashtakavarga|varshaphala|marriage-match)\/$/.test(location.pathname);
   /* The standalone Vedic URLs intentionally share the same result engine as
      the home route.  Some older static copies were published without the
      mount node, leaving a header-only page.  Restore the mount before the
@@ -47,10 +47,6 @@
         document.dispatchEvent(new Event('aqeeq:vedic-runtime-ready'));
       });
     });
-  }
-  if (location.pathname === '/vedic-varga-charts/' && location.hash === '#astro-maps/sidereal' && !params.has('vedic')) {
-    location.replace('/?maps=vedic#individual');
-    return;
   }
   if (params.get('maps') !== 'vedic') return;
   const select = () => {
