@@ -25,7 +25,8 @@
 
   
   function reduceArcana(value) {
-    let n = Math.abs(Math.trunc(value));
+    if ((typeof value !== 'number' && typeof value !== 'string') || String(value).trim() === '' || !Number.isSafeInteger(Number(value))) throw new TypeError('قيمة الأركانا غير صالحة');
+    let n = Math.abs(Number(value));
     while (n > 22) {
       n = digitSum(n);
     }
@@ -36,37 +37,21 @@
    * التحقق من تاريخ الميلاد وضبطه
    */
   function normalizeBirthDate(value) {
+    let y, m, d;
     if (value instanceof Date && !Number.isNaN(value.getTime())) {
-      return {
-        year: value.getFullYear(),
-        month: value.getMonth() + 1,
-        day: value.getDate()
-      };
+      y = value.getFullYear(); m = value.getMonth() + 1; d = value.getDate();
+    } else if (typeof value === 'object' && value !== null) {
+      y = Number(value.year); m = Number(value.month); d = Number(value.day);
+    } else {
+      const match = /^(\d{4})([-/])(\d{1,2})\2(\d{1,2})$/.exec(String(value || '').trim());
+      if (!match) throw new TypeError('تاريخ الميلاد مطلوب بصيغة YYYY-MM-DD أو Date object');
+      y = +match[1]; m = +match[3]; d = +match[4];
     }
-
-    if (typeof value === 'object' && value !== null && value.year && value.month && value.day) {
-      return {
-        year: Number(value.year),
-        month: Number(value.month),
-        day: Number(value.day)
-      };
-    }
-
-    const match = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(String(value || '').trim());
-    if (!match) {
-      throw new TypeError('تاريخ الميلاد مطلوب بصيغة YYYY-MM-DD أو Date object');
-    }
-
-    const [, y, m, d] = match.map(Number);
-    const check = new Date(Date.UTC(y, m - 1, d));
-    if (
-      check.getUTCFullYear() !== y ||
-      check.getUTCMonth() !== m - 1 ||
-      check.getUTCDate() !== d
-    ) {
+    const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (![y,m,d].every(Number.isInteger) || y < 1 || y > 9999 || m < 1 || m > 12 || d < 1 || d > days[m - 1]) {
       throw new RangeError('تاريخ الميلاد غير صالح (مثل 31/2 في سنة غير كبيسة)');
     }
-
     return { year: y, month: m, day: d };
   }
 
@@ -413,21 +398,32 @@
     const { year, month, day } = m.birthDate;
     const now = today instanceof Date && !Number.isNaN(today.getTime()) ? today : new Date();
     const dayMs = 86400000;
-    const utc = (y, mo, d) => Date.UTC(y, mo, d);
+    const utc = (y, mo, d) => { const t = new Date(0); t.setUTCFullYear(y, mo, d); return t.getTime(); };
     const nowUtc = utc(now.getFullYear(), now.getMonth(), now.getDate());
     const before = now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day);
     const age = now.getFullYear() - year - (before ? 1 : 0);
     const bd = y => utc(y, month - 1, day); // 29/2 في سنة غير كبيسة يتحول تلقائيًا إلى 1/3
     const start = bd(year + age), end = bd(year + age + 1);
+    if (age < 0 || nowUtc < start || nowUtc >= end) throw new RangeError('تاريخ الميلاد في المستقبل أو خارج الدورة الحالية');
     const span = (end - start) / dayMs;
     const points = buildAgeRing(m);
     const ringAtMs = ms => ringAt(points, age + (ms - start) / dayMs / span);
     const fmt = ms => new Date(ms).toISOString().slice(0, 10);
     const personalYear = m.yearEnergy.number;
 
+    // The annual 29 Feb birthday convention remains March 1 in non-leap years.
+    // Interior monthly anniversaries clamp to the last day of the target month.
+    // Otherwise Jan 31 + 1 month skips February altogether.
+    const monthStart = i => {
+      if (i === 0) return start;
+      if (i === 12) return end;
+      const base = new Date(utc(year + age, month - 1 + i, 1));
+      const last = new Date(utc(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
+      return utc(base.getUTCFullYear(), base.getUTCMonth(), Math.min(day, last));
+    };
     const months = [];
     for (let i = 0; i < 12; i++) {
-      const ms = utc(year + age, month - 1 + i, day), nx = i === 11 ? end : utc(year + age, month + i, day);
+      const ms = monthStart(i), nx = monthStart(i + 1);
       months.push(Object.assign({ index: i + 1, from: fmt(ms), to: fmt(nx - dayMs), msFrom: ms, msTo: nx - dayMs,
         number: reduceArcana(personalYear + i + 1) }, ringAtMs(ms)));
     }
@@ -455,7 +451,11 @@
       currentMonth: strip(monthOf(nowUtc)),
       currentWeek: strip(weekOf(nowUtc)),
       today: dayOf(nowUtc),
-      dayAt: (y, mo, d) => dayOf(utc(y, mo - 1, d)) // يوم داخل السنة الحالية للدورة (للتقويم لاحقًا)
+      dayAt: (y, mo, d) => {
+        const checked = normalizeBirthDate({ year: y, month: mo, day: d });
+        const ms = utc(checked.year, checked.month - 1, checked.day);
+        return ms >= start && ms < end ? dayOf(ms) : null;
+      } // يوم داخل السنة الحالية للدورة
     };
   }
 

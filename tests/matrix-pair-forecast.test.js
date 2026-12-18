@@ -64,9 +64,10 @@ test('Day tags: exactly the five approved groups', () => {
   }
 });
 
-test('Forecast sweep: every date 1900-2026 yields numbers 1..22 only', () => {
+test('Forecast sweep: every completed birth date 1900-2026 yields numbers 1..22 only', () => {
   const today = new Date(2026, 10, 16);
   for (let y = 1900; y <= 2026; y += 1) for (let mo = 1; mo <= 12; mo++) for (const d of [1, 15, 28, new Date(y, mo, 0).getDate()]) {
+    if (new Date(y, mo - 1, d) > today) continue;
     const f = M.calculateForecast({ year: y, month: mo, day: d }, today);
     const nums = [f.yearPersonal, f.yearRing.ring, f.today.number, f.currentWeek.number, ...f.months.map(x => x.number), ...f.weeks.map(x => x.number)];
     nums.forEach(n => assert.ok(n >= 1 && n <= 22, `${y}-${mo}-${d}: ${n}`));

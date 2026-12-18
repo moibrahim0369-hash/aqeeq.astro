@@ -529,16 +529,10 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       .reduce((sum, digit) => sum + Number(digit), 0);
   }
 
-  /**
-   * قاعدة الاختزال الوحيدة المعتمدة في منهج ناتاليا لاديني
-   * النطاق: 1 إلى 22.
-   * - الأعداد من 1 إلى 22 تحتفظ بقيمتها دون تعديل.
-   * - العدد 22 يحتفظ بقيمته كطاقة للأحمق/البدايات المفتوحة ولا يتحول إلى 4 أو 0.
-   * - الأعداد الأكبر من 22 تُختزل بجمع أرقام خاناتها حتى تصل إلى نطاق 1–22.
-   * - الصفر يُختزل إلى 22 (حالة للأحمق/نقطة الصفر في التاروت).
-   */
+  
   function reduceArcana(value) {
-    let n = Math.abs(Math.trunc(value));
+    if ((typeof value !== 'number' && typeof value !== 'string') || String(value).trim() === '' || !Number.isSafeInteger(Number(value))) throw new TypeError('قيمة الأركانا غير صالحة');
+    let n = Math.abs(Number(value));
     while (n > 22) {
       n = digitSum(n);
     }
@@ -549,37 +543,21 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
    * التحقق من تاريخ الميلاد وضبطه
    */
   function normalizeBirthDate(value) {
+    let y, m, d;
     if (value instanceof Date && !Number.isNaN(value.getTime())) {
-      return {
-        year: value.getFullYear(),
-        month: value.getMonth() + 1,
-        day: value.getDate()
-      };
+      y = value.getFullYear(); m = value.getMonth() + 1; d = value.getDate();
+    } else if (typeof value === 'object' && value !== null) {
+      y = Number(value.year); m = Number(value.month); d = Number(value.day);
+    } else {
+      const match = /^(\d{4})([-/])(\d{1,2})\2(\d{1,2})$/.exec(String(value || '').trim());
+      if (!match) throw new TypeError('تاريخ الميلاد مطلوب بصيغة YYYY-MM-DD أو Date object');
+      y = +match[1]; m = +match[3]; d = +match[4];
     }
-
-    if (typeof value === 'object' && value !== null && value.year && value.month && value.day) {
-      return {
-        year: Number(value.year),
-        month: Number(value.month),
-        day: Number(value.day)
-      };
-    }
-
-    const match = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(String(value || '').trim());
-    if (!match) {
-      throw new TypeError('تاريخ الميلاد مطلوب بصيغة YYYY-MM-DD أو Date object');
-    }
-
-    const [, y, m, d] = match.map(Number);
-    const check = new Date(Date.UTC(y, m - 1, d));
-    if (
-      check.getUTCFullYear() !== y ||
-      check.getUTCMonth() !== m - 1 ||
-      check.getUTCDate() !== d
-    ) {
+    const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (![y,m,d].every(Number.isInteger) || y < 1 || y > 9999 || m < 1 || m > 12 || d < 1 || d > days[m - 1]) {
       throw new RangeError('تاريخ الميلاد غير صالح (مثل 31/2 في سنة غير كبيسة)');
     }
-
     return { year: y, month: m, day: d };
   }
 
@@ -926,21 +904,32 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     const { year, month, day } = m.birthDate;
     const now = today instanceof Date && !Number.isNaN(today.getTime()) ? today : new Date();
     const dayMs = 86400000;
-    const utc = (y, mo, d) => Date.UTC(y, mo, d);
+    const utc = (y, mo, d) => { const t = new Date(0); t.setUTCFullYear(y, mo, d); return t.getTime(); };
     const nowUtc = utc(now.getFullYear(), now.getMonth(), now.getDate());
     const before = now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day);
     const age = now.getFullYear() - year - (before ? 1 : 0);
     const bd = y => utc(y, month - 1, day); // 29/2 في سنة غير كبيسة يتحول تلقائيًا إلى 1/3
     const start = bd(year + age), end = bd(year + age + 1);
+    if (age < 0 || nowUtc < start || nowUtc >= end) throw new RangeError('تاريخ الميلاد في المستقبل أو خارج الدورة الحالية');
     const span = (end - start) / dayMs;
     const points = buildAgeRing(m);
     const ringAtMs = ms => ringAt(points, age + (ms - start) / dayMs / span);
     const fmt = ms => new Date(ms).toISOString().slice(0, 10);
     const personalYear = m.yearEnergy.number;
 
+    // The annual 29 Feb birthday convention remains March 1 in non-leap years.
+    // Interior monthly anniversaries clamp to the last day of the target month.
+    // Otherwise Jan 31 + 1 month skips February altogether.
+    const monthStart = i => {
+      if (i === 0) return start;
+      if (i === 12) return end;
+      const base = new Date(utc(year + age, month - 1 + i, 1));
+      const last = new Date(utc(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
+      return utc(base.getUTCFullYear(), base.getUTCMonth(), Math.min(day, last));
+    };
     const months = [];
     for (let i = 0; i < 12; i++) {
-      const ms = utc(year + age, month - 1 + i, day), nx = i === 11 ? end : utc(year + age, month + i, day);
+      const ms = monthStart(i), nx = monthStart(i + 1);
       months.push(Object.assign({ index: i + 1, from: fmt(ms), to: fmt(nx - dayMs), msFrom: ms, msTo: nx - dayMs,
         number: reduceArcana(personalYear + i + 1) }, ringAtMs(ms)));
     }
@@ -968,7 +957,11 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       currentMonth: strip(monthOf(nowUtc)),
       currentWeek: strip(weekOf(nowUtc)),
       today: dayOf(nowUtc),
-      dayAt: (y, mo, d) => dayOf(utc(y, mo - 1, d)) // يوم داخل السنة الحالية للدورة (للتقويم لاحقًا)
+      dayAt: (y, mo, d) => {
+        const checked = normalizeBirthDate({ year: y, month: mo, day: d });
+        const ms = utc(checked.year, checked.month - 1, checked.day);
+        return ms >= start && ms < end ? dayOf(ms) : null;
+      } // يوم داخل السنة الحالية للدورة
     };
   }
 
@@ -3294,7 +3287,40 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
    القيمة تُكتب في الحقل الأصلي بصيغة YYYY-MM-DD ويُطلق عليه input/change. */
 (function () {
   'use strict';
-  var IDS = ['f-date'];
+  // This component exists in two historical bundles. Only one observer/sync
+  // loop may exist per document, even when both bundles are loaded.
+  if (window.__aqDateSelectorsInstalled) return;
+  window.__aqDateSelectorsInstalled = true;
+  var bindings = new Set(), observer = null, timer = null, scanTimer = null;
+  var BIRTH_IDS = new Set(['q-date','m-date','lp-date','syn-date-a','syn-date-b','eam-b-date','mxm-d1','mxm-d2','mxm-d3','mxc-d1','mxc-d2','mxk-d','kt-date','iv-date','y27-date','f-date','cp1-date','cp2-date','mc-date']);
+  function track(inp, sync) {
+    var binding = { inp: inp, sync: sync };
+    bindings.add(binding);
+    inp.addEventListener('input', sync);
+    inp.addEventListener('change', sync);
+    inp.tabIndex = -1; // hidden source, not a second keyboard target
+    sync();
+  }
+  function syncAll() {
+    if (document.hidden) return;
+    bindings.forEach(function (b) {
+      if (!b.inp.isConnected) { bindings.delete(b); return; }
+      b.sync();
+    });
+  }
+  function updateDays(inp, d, m, y, pad) {
+    var dv = +d.value, mv = +m.value, yv = +y.value;
+    var now = new Date(), max = mv && yv ? new Date(yv, mv, 0).getDate() : 31;
+    if (BIRTH_IDS.has(inp.id) && yv === now.getFullYear() && mv === now.getMonth() + 1) max = Math.min(max, now.getDate());
+    // Don't silently change a birthday; ask for a new day when the old day
+    // doesn't exist in the chosen month. Keep non-birth tools' legacy clamp.
+    if (dv > max) { dv = BIRTH_IDS.has(inp.id) ? 0 : max; d.value = dv ? String(dv) : ''; }
+    Array.prototype.forEach.call(d.options, function (o) { if (o.value) o.disabled = +o.value > max; });
+    var future = BIRTH_IDS.has(inp.id) && yv && mv && dv && (yv > now.getFullYear() || (yv === now.getFullYear() && (mv > now.getMonth() + 1 || (mv === now.getMonth() + 1 && dv > now.getDate()))));
+    d.setCustomValidity(future ? 'تاريخ الميلاد لا يمكن أن يكون في المستقبل.' : '');
+    return future ? '' : (dv && mv && yv ? yv + '-' + pad(mv) + '-' + pad(dv) : '');
+  }
+  var IDS = ['m-date', 'lp-date', 'f-date', 'syn-date-a', 'syn-date-b', 'eam-b-date', 'mxm-d1', 'mxm-d2', 'mxm-d3', 'mxc-d1', 'mxc-d2', 'mxk-d', 'y27-date', 'kt-date', 'iv-date'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var ARD = '٠١٢٣٤٥٦٧٨٩';
   function ARN(s) { return String(s).replace(/[0-9]/g, function (d) { return ARD[+d]; }); }
@@ -3315,23 +3341,21 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-ds-src');
+    if (BIRTH_IDS.has(inp.id)) inp.max = now + '-' + pad2(new Date().getMonth()+1) + '-' + pad2(new Date().getDate());
     var last = '';
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function fromSelects() {
-      var dv = +d.value, mv = +m.value, yv = +y.value;
-      if (mv && yv) { var max = new Date(yv, mv, 0).getDate(); if (dv > max) { dv = max; d.value = String(max); } }
-      var v = (dv && mv && yv) ? (yv + '-' + pad(mv) + '-' + pad(dv)) : '';
+      var v = updateDays(inp, d, m, y, pad);
       last = v;
       if (inp.value !== v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
     }
     function toSelects() {
       var v = inp.value; if (v === last) return; last = v;
       var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
-      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); } else { y.value = ''; m.value = ''; d.value = ''; }
+      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); updateDays(inp, d, m, y, pad2); } else { y.value = ''; m.value = ''; d.value = ''; updateDays(inp, d, m, y, pad2); }
     }
     [d, m, y].forEach(function (s) { s.addEventListener('change', fromSelects); });
-    inp.addEventListener('change', toSelects);
-    toSelects(); setInterval(toSelects, 400);
+    track(inp, toSelects);
   }
   /* موسّع: يشمل أي حقل تاريخ/ساعة آخر في الموقع بنفس الأسلوب (يوم / شهر / سنة — ساعة / دقيقة / ص م) */
   function mkx(ph, cls, label, req) {
@@ -3350,22 +3374,20 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-dsx-src');
+    if (BIRTH_IDS.has(inp.id)) inp.max = now + '-' + pad2(new Date().getMonth()+1) + '-' + pad2(new Date().getDate());
     var last = null;
     function fromSel() {
-      var dv = +d.value, mv = +m.value, yv = +y.value;
-      if (mv && yv) { var max = new Date(yv, mv, 0).getDate(); if (dv > max) { dv = max; d.value = String(max); } }
-      var v = (dv && mv && yv) ? (yv + '-' + pad2(mv) + '-' + pad2(dv)) : '';
+      var v = updateDays(inp, d, m, y, pad2);
       last = v;
       if (inp.value !== v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
     }
     function toSel() {
       var v = inp.value; if (v === last) return; last = v;
       var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
-      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); } else { y.value = ''; m.value = ''; d.value = ''; }
+      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); updateDays(inp, d, m, y, pad2); } else { y.value = ''; m.value = ''; d.value = ''; updateDays(inp, d, m, y, pad2); }
     }
     [d, m, y].forEach(function (x) { x.addEventListener('change', fromSel); });
-    inp.addEventListener('change', toSel);
-    toSel(); setInterval(toSel, 500);
+    track(inp, toSel);
   }
   function enhanceTime(inp) {
     if (!inp || inp.__aqds) return; inp.__aqds = true;
@@ -3391,23 +3413,38 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       if (p) { var hh = +p[1]; ap.value = hh >= 12 ? 'pm' : 'am'; h.value = String(hh % 12 === 0 ? 12 : hh % 12); mi.value = String(+p[2]); } else { h.value = ''; mi.value = ''; ap.value = ''; }
     }
     [h, mi, ap].forEach(function (x) { x.addEventListener('change', fromSel); });
-    inp.addEventListener('change', toSel);
-    toSel(); setInterval(toSel, 500);
+    track(inp, toSel);
   }
   function runAll() {
     IDS.forEach(function (id) { enhance(document.getElementById(id)); });
-    var ds = document.querySelectorAll('#chart input[type="date"]');
+    var ds = document.querySelectorAll('input[type="date"],input.aq-ar-date');
     for (var i = 0; i < ds.length; i++) { if (!ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
-    var ts = document.querySelectorAll('#chart input[type="time"]');
+    var ts = document.querySelectorAll('input[type="time"],input.aq-ar-time');
     for (var k = 0; k < ts.length; k++) { if (!ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
   }
   function run() {
     runAll();
-    var t = null;
-    if (window.MutationObserver) new MutationObserver(function () { clearTimeout(t); t = setTimeout(runAll, 250); }).observe(document.body, { childList: true, subtree: true });
+    if (!timer) {
+      timer = setInterval(syncAll, 500); // single lightweight fallback for silent profile autofill
+      document.addEventListener('visibilitychange', syncAll);
+    }
+    if (!observer && window.MutationObserver) {
+      observer = new MutationObserver(function (records) {
+        var relevant = false;
+        for (var i = 0; i < records.length && !relevant; i++) {
+          relevant = Array.prototype.some.call(records[i].addedNodes, function (el) {
+            return el.nodeType === 1 && (el.matches('input[type="date"],input[type="time"],input.aq-ar-date,input.aq-ar-time') ||
+              el.querySelector('input[type="date"],input[type="time"],input.aq-ar-date,input.aq-ar-time'));
+          });
+        }
+        if (!relevant) return;
+        clearTimeout(scanTimer); scanTimer = setTimeout(runAll, 50);
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  setTimeout(run, 1200);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  setTimeout(runAll, 1200);
 })();
 
 ;
@@ -8480,6 +8517,39 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
    القيمة تُكتب في الحقل الأصلي بصيغة YYYY-MM-DD ويُطلق عليه input/change. */
 (function () {
   'use strict';
+  // This component exists in two historical bundles. Only one observer/sync
+  // loop may exist per document, even when both bundles are loaded.
+  if (window.__aqDateSelectorsInstalled) return;
+  window.__aqDateSelectorsInstalled = true;
+  var bindings = new Set(), observer = null, timer = null, scanTimer = null;
+  var BIRTH_IDS = new Set(['q-date','m-date','lp-date','syn-date-a','syn-date-b','eam-b-date','mxm-d1','mxm-d2','mxm-d3','mxc-d1','mxc-d2','mxk-d','kt-date','iv-date','y27-date','f-date','cp1-date','cp2-date','mc-date']);
+  function track(inp, sync) {
+    var binding = { inp: inp, sync: sync };
+    bindings.add(binding);
+    inp.addEventListener('input', sync);
+    inp.addEventListener('change', sync);
+    inp.tabIndex = -1; // hidden source, not a second keyboard target
+    sync();
+  }
+  function syncAll() {
+    if (document.hidden) return;
+    bindings.forEach(function (b) {
+      if (!b.inp.isConnected) { bindings.delete(b); return; }
+      b.sync();
+    });
+  }
+  function updateDays(inp, d, m, y, pad) {
+    var dv = +d.value, mv = +m.value, yv = +y.value;
+    var now = new Date(), max = mv && yv ? new Date(yv, mv, 0).getDate() : 31;
+    if (BIRTH_IDS.has(inp.id) && yv === now.getFullYear() && mv === now.getMonth() + 1) max = Math.min(max, now.getDate());
+    // Don't silently change a birthday; ask for a new day when the old day
+    // doesn't exist in the chosen month. Keep non-birth tools' legacy clamp.
+    if (dv > max) { dv = BIRTH_IDS.has(inp.id) ? 0 : max; d.value = dv ? String(dv) : ''; }
+    Array.prototype.forEach.call(d.options, function (o) { if (o.value) o.disabled = +o.value > max; });
+    var future = BIRTH_IDS.has(inp.id) && yv && mv && dv && (yv > now.getFullYear() || (yv === now.getFullYear() && (mv > now.getMonth() + 1 || (mv === now.getMonth() + 1 && dv > now.getDate()))));
+    d.setCustomValidity(future ? 'تاريخ الميلاد لا يمكن أن يكون في المستقبل.' : '');
+    return future ? '' : (dv && mv && yv ? yv + '-' + pad(mv) + '-' + pad(dv) : '');
+  }
   var IDS = ['m-date', 'lp-date', 'f-date', 'syn-date-a', 'syn-date-b', 'eam-b-date', 'mxm-d1', 'mxm-d2', 'mxm-d3', 'mxc-d1', 'mxc-d2', 'mxk-d', 'y27-date', 'kt-date', 'iv-date'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var ARD = '٠١٢٣٤٥٦٧٨٩';
@@ -8501,23 +8571,21 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-ds-src');
+    if (BIRTH_IDS.has(inp.id)) inp.max = now + '-' + pad2(new Date().getMonth()+1) + '-' + pad2(new Date().getDate());
     var last = '';
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function fromSelects() {
-      var dv = +d.value, mv = +m.value, yv = +y.value;
-      if (mv && yv) { var max = new Date(yv, mv, 0).getDate(); if (dv > max) { dv = max; d.value = String(max); } }
-      var v = (dv && mv && yv) ? (yv + '-' + pad(mv) + '-' + pad(dv)) : '';
+      var v = updateDays(inp, d, m, y, pad);
       last = v;
       if (inp.value !== v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
     }
     function toSelects() {
       var v = inp.value; if (v === last) return; last = v;
       var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
-      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); } else { y.value = ''; m.value = ''; d.value = ''; }
+      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); updateDays(inp, d, m, y, pad2); } else { y.value = ''; m.value = ''; d.value = ''; updateDays(inp, d, m, y, pad2); }
     }
     [d, m, y].forEach(function (s) { s.addEventListener('change', fromSelects); });
-    inp.addEventListener('change', toSelects);
-    toSelects(); setInterval(toSelects, 400);
+    track(inp, toSelects);
   }
   /* موسّع: يشمل أي حقل تاريخ/ساعة آخر في الموقع بنفس الأسلوب (يوم / شهر / سنة — ساعة / دقيقة / ص م) */
   function mkx(ph, cls, label, req) {
@@ -8536,22 +8604,20 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-dsx-src');
+    if (BIRTH_IDS.has(inp.id)) inp.max = now + '-' + pad2(new Date().getMonth()+1) + '-' + pad2(new Date().getDate());
     var last = null;
     function fromSel() {
-      var dv = +d.value, mv = +m.value, yv = +y.value;
-      if (mv && yv) { var max = new Date(yv, mv, 0).getDate(); if (dv > max) { dv = max; d.value = String(max); } }
-      var v = (dv && mv && yv) ? (yv + '-' + pad2(mv) + '-' + pad2(dv)) : '';
+      var v = updateDays(inp, d, m, y, pad2);
       last = v;
       if (inp.value !== v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
     }
     function toSel() {
       var v = inp.value; if (v === last) return; last = v;
       var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
-      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); } else { y.value = ''; m.value = ''; d.value = ''; }
+      if (p) { y.value = String(+p[1]); m.value = String(+p[2]); d.value = String(+p[3]); updateDays(inp, d, m, y, pad2); } else { y.value = ''; m.value = ''; d.value = ''; updateDays(inp, d, m, y, pad2); }
     }
     [d, m, y].forEach(function (x) { x.addEventListener('change', fromSel); });
-    inp.addEventListener('change', toSel);
-    toSel(); setInterval(toSel, 500);
+    track(inp, toSel);
   }
   function enhanceTime(inp) {
     if (!inp || inp.__aqds) return; inp.__aqds = true;
@@ -8577,8 +8643,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       if (p) { var hh = +p[1]; ap.value = hh >= 12 ? 'pm' : 'am'; h.value = String(hh % 12 === 0 ? 12 : hh % 12); mi.value = String(+p[2]); } else { h.value = ''; mi.value = ''; ap.value = ''; }
     }
     [h, mi, ap].forEach(function (x) { x.addEventListener('change', fromSel); });
-    inp.addEventListener('change', toSel);
-    toSel(); setInterval(toSel, 500);
+    track(inp, toSel);
   }
   function runAll() {
     IDS.forEach(function (id) { enhance(document.getElementById(id)); });
@@ -8589,11 +8654,27 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function run() {
     runAll();
-    var t = null;
-    if (window.MutationObserver) new MutationObserver(function () { clearTimeout(t); t = setTimeout(runAll, 250); }).observe(document.body, { childList: true, subtree: true });
+    if (!timer) {
+      timer = setInterval(syncAll, 500); // single lightweight fallback for silent profile autofill
+      document.addEventListener('visibilitychange', syncAll);
+    }
+    if (!observer && window.MutationObserver) {
+      observer = new MutationObserver(function (records) {
+        var relevant = false;
+        for (var i = 0; i < records.length && !relevant; i++) {
+          relevant = Array.prototype.some.call(records[i].addedNodes, function (el) {
+            return el.nodeType === 1 && (el.matches('input[type="date"],input[type="time"],input.aq-ar-date,input.aq-ar-time') ||
+              el.querySelector('input[type="date"],input[type="time"],input.aq-ar-date,input.aq-ar-time'));
+          });
+        }
+        if (!relevant) return;
+        clearTimeout(scanTimer); scanTimer = setTimeout(runAll, 50);
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  setTimeout(run, 1200);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  setTimeout(runAll, 1200);
 })();
 
 ;

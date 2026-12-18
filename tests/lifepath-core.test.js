@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
   .forEach(([d, e]) => assert.equal(C.fromISO(d), e, d));
 
 // لا نسخ محلية للحساب: كل الصفحات تستدعي الدالة المرجعية
-const mustUseCore = ['assets/js/inline/page-06.js', 'assets/js/numerology-matrix.js', 'assets/js/aqeeq-platform.js', 'assets/js/you-page.js'];
+const mustUseCore = ['assets/dist/aq-bundle-js2-bdeaca2ae4.js', 'assets/js/numerology-matrix.js', 'assets/js/aqeeq-platform.js', 'assets/js/you-page.js'];
 mustUseCore.forEach(f => assert.ok(fs.readFileSync(path.join(root, f), 'utf8').includes('AqeqLifePathCore'), f + ' must call AqeqLifePathCore'));
 
 // القمة الثالثة: جذرا P1 وP2 (11→2، 22→4)
