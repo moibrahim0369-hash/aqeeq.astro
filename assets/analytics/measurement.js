@@ -12,6 +12,7 @@
     if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ref = u.origin + '/';
   } catch {}
   history.replaceState(null, '', route);
+  Object.defineProperty(document, 'referrer', { value: ref });
   document.title = 'عقيق أسترو';
   const id = 'G-LBG4F0V767';
   const page = {page_location: 'https://aqeeqastro.com' + route, page_referrer: ref};
