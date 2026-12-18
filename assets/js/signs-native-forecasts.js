@@ -237,6 +237,14 @@
     document.addEventListener('aq:sky-texts',() => refreshOpenEvent?.());
     document.addEventListener('aq:sky-aspects-ready',() => refreshOpenEvent?.());
   }
+  function eventAspectPair(e) {
+    if (e.kind!=='aspect') return '';
+    const shape={0:'conj',60:'sext',90:'square',120:'trine',180:'opp'}[Math.min(e.degree,360-e.degree)];
+    const order=['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
+    const a=order.indexOf(window.AqDayHighlights.bodyKey(e.i));
+    const b=order.indexOf(window.AqDayHighlights.bodyKey(e.j));
+    return shape && a>=0 && b>=0 && a!==b ? order[Math.min(a,b)]+'|'+order[Math.max(a,b)]+'|'+shape : '';
+  }
   function eventCard(e,index,sequence,shared) {
     const {stamp,date,topic,title,label,bodyText,preview} = window.AqDayHighlights.describe(e,index);
     const a = make('button','','sgday-card');
@@ -257,13 +265,21 @@
     const extension = make('div','','sgday-original');
     extension.dataset.sgdayKey = window.AqDayHighlights.key(e) + ':' + index;
     fold.append(extension);
+    const pair=eventAspectPair(e);
+    if(pair) {
+      const editorial = make('section');
+      editorial.hidden=true;
+      editorial.dataset.aqEventAspect=pair;
+      editorial.dataset.aqReadingStyle='horoscope';
+      fold.append(editorial);
+    }
     // Cache the date-specific base prose, but re-read editorial text when it arrives.
     let baseHTML;
     function fillOriginal(target) {
       const reading = make('template');
       try {
         baseHTML ??= shared.eventReading(e,true,false);
-        reading.innerHTML = baseHTML + shared.eventReading(e,false,true);
+        reading.innerHTML = baseHTML + (pair ? '' : shared.eventReading(e,false,true));
       } catch (_) { return; }
       const parts = Array.from(reading.content.children);
       if (!parts.length) return;
@@ -288,6 +304,15 @@
       get html() {
         fillOriginal(extension);
         refreshOpenEvent = refreshVisible;
+        if(pair) queueMicrotask(() => {
+          // show()/Next clones the HTML synchronously. Load only the mounted
+          // reading, and never replace it with a late result from another card.
+          const sheet=document.getElementById('sgs-sheet');
+          const current=sheet && !sheet.hidden && sheet.querySelector('.sgday-original');
+          if(current?.dataset.sgdayKey===extension.dataset.sgdayKey) {
+            window.AqForecastEventEditorial?.load(current.nextElementSibling);
+          }
+        });
         return fold.outerHTML;
       }
     });
