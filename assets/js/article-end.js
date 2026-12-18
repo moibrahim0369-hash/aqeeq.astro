@@ -72,3 +72,15 @@
   new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true });
   scan();
 })();
+
+
+/* Aqeeq Analytics: install the first-party consent interface once. */
+(() => {
+  if (!['aqeeqastro.com','www.aqeeqastro.com'].includes(location.hostname) || window.top !== window ||
+      document.querySelector('script[data-aq-analytics]')) return;
+  const el = document.createElement('script');
+  el.async = true;
+  el.dataset.aqAnalytics = '1';
+  el.src = '/assets/analytics/consent.js';
+  document.head.append(el);
+})();
