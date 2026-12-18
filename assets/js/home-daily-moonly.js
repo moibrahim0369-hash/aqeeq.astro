@@ -898,7 +898,7 @@
   function eventReadingParts(source,sign,includeLibrary,includeBase) {
     var H=window.AqDayHighlights, a=H.bodyKey(source.i), b=H.bodyKey(source.j);
     var degree=source.kind==='aspect'?Math.min(source.degree,360-source.degree):null;
-    var labels={0:'conj',60:'sextile',90:'square',120:'trine',180:'opp'};
+    var labels={0:'conj',60:'sext',90:'square',120:'trine',180:'opp'};
     var oldSign=dsign, oldAt=forecastCardAt, parts=[], card;
     if(includeBase) {
       dsign=sign;
