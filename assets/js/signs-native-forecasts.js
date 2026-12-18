@@ -246,9 +246,9 @@
     a.setAttribute('aria-haspopup','dialog');
     const symbol = make('span',zodiacGlyphs[index]+'\uFE0E','sgday-symbol');
     symbol.setAttribute('aria-hidden','true');
-    const copy = make('span','','sgday-copy');
-    copy.append(make('span',label+' · '+stamp,'sgday-meta'),make('strong',title,'sgday-title'),make('span',preview,'sgday-preview'));
-    a.append(symbol,copy,readingAction(e.kind === 'aspect' ? 'عرض تفاصيل الزاوية' : e.kind === 'ingress' ? 'عرض تفاصيل العبور' : 'عرض تفاصيل الحركة'));
+    const cardCopy = make('span','','sgday-copy');
+    cardCopy.append(make('span',label+' · '+stamp,'sgday-meta'),make('strong',title,'sgday-title'),make('span',preview,'sgday-preview'));
+    a.append(symbol,cardCopy,readingAction(e.kind === 'aspect' ? 'عرض تفاصيل الزاوية' : e.kind === 'ingress' ? 'عرض تفاصيل العبور' : 'عرض تفاصيل الحركة'));
     const fold = make('div','','swp-fold');
     fold.setAttribute('data-aqrich','');
     fold.append(make('h4','ما الذي يحدث؟','sgday-section'),make('p',bodyText,'swp-read'),
@@ -281,7 +281,7 @@
     const refreshVisible = () => {
       const sheet = document.getElementById('sgs-sheet');
       const current = sheet && !sheet.hidden && sheet.querySelector('.sgday-original');
-      if (current?.dataset.sgdayKey === extension.dataset.sgdayKey) fillOriginal(current);
+      if (current && current.dataset.sgdayKey === extension.dataset.sgdayKey) fillOriginal(current);
     };
     sequence.push({
       t:title,title,sub:'برج '+names[index]+' · '+topic,span:date+' · '+stamp+' بتوقيت جهازك',
