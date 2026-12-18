@@ -1522,6 +1522,25 @@
     node.replaceWith(a);
     return a;
   }
+  // Standalone fallback routes are also used outside the published archive.
+  // Match the validated reading, not a user-supplied planet path.
+  function standaloneAspect(kind, key, card) {
+    var order=['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
+    var shapes={0:'conj',60:'sext',90:'square',120:'trine',180:'opp'};
+    var a,b,degree,H=window.AqDayHighlights;
+    if(kind==='highlight' && card.source && card.source.kind==='aspect' && H) {
+      a=H.bodyKey(card.source.i); b=H.bodyKey(card.source.j); degree=card.source.degree;
+    } else if(kind==='context' && H) {
+      var m=key.match(/^(?:quick|long-angle):(\d+):(\d+):(\d+)$/);
+      if(!m)return '';
+      a=H.bodyKey(+m[1]); b=H.bodyKey(+m[2]); degree=+m[3];
+    } else if(kind==='angle') {
+      var pair=key.split(':'); a='moon'; b=pair[0]; degree=Number(pair[1]);
+    }
+    var shape=shapes[homeAspectDegree(degree)], i=order.indexOf(a), j=order.indexOf(b);
+    if(!shape || i<0 || j<0 || i===j)return '';
+    return [order[Math.min(i,j)],order[Math.max(i,j)],shape].join('|');
+  }
   function finishReading(sh, c) {
     var kind=readerQuery.get('kind') || 'daily', key=readerQuery.get('event') || '';
     var title=sh.querySelector('.dfx-s-txt h3');
@@ -1555,6 +1574,14 @@
       if (title) title.setAttribute('aria-level','2');
       document.documentElement.classList.add('aq-daily-reader-mounted');
       document.title=headingLabel+(dateLabel?' '+dateLabel:'')+' | عقيق أسترو';
+    }
+    var aspect=standaloneAspect(kind,key,c);
+    if(aspect) {
+      var editorial=document.createElement('section');
+      editorial.hidden=true;
+      editorial.dataset.aqEventAspect=aspect;
+      editorial.dataset.aqReadingStyle='standalone';
+      sh.querySelector('.dfx-more-body').appendChild(editorial);
     }
     reader.replaceWith(sh);
     var back=replaceWithLink(sh.querySelector('.dfx-x'),homeURL(),'رجوع');
@@ -1719,11 +1746,12 @@
       var p=key.split(':'), obj=kind==='editorial'?boldList(true).find(function(x){return x.id===key&&!x.slug;}):
         kind==='daily'?dailyCard(dsign):
         kind==='context'?contextReading(forecastClock(),dsign,key):
-        kind==='highlight'?highlightItems(forecastClock(),dsign,key).find(function (item) { return item.event===key; }):
+        kind==='highlight'?highlightItems(forecastClock(),dsign).find(function (item) { return item.event===key; }):
         kind==='planet' && PK.indexOf(key)>=0 ? planetCard(key):
         kind==='angle' && p.length===2 && Object.hasOwn(PN,p[0]) &&
           ['0','60','90','120','180'].indexOf(p[1])>=0 ? angleCard(key) : null;
       if(!obj) throw new Error('reading');
+      if(kind==='highlight') obj.more=obj.more.concat(eventReadingParts(obj.source,dsign,false,true));
       open(0,obj);
       // A fixed timestamp is an historical selection. Keep it pinned.
       if(!at && kind==='daily' && dtab===1) {
