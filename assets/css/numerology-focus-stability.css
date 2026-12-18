@@ -1,0 +1,20 @@
+/* Numerology calculators: focus belongs to the field, not the containing panel.
+   Keep the approved palette and dimensions; avoid layout/transform animations. */
+:root :is(#mform,#lpform,#mxc-form,#mxk-form,#kt-form,#cp-form,#synastry-form):focus-within,
+:root :is(#mform,#lpform,#mxc-form,#mxk-form,#kt-form,#cp-form,#synastry-form) :is(.field,.aq-ds,.aq-dsx):focus-within {
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+}
+:root :is(#mform,#lpform,#mxc-form,#mxk-form,#kt-form,#cp-form,#synastry-form):focus-within::before,
+:root :is(#mform,#lpform,#mxc-form,#mxk-form,#kt-form,#cp-form,#synastry-form) :is(.field,.aq-ds,.aq-dsx):focus-within::before,
+:root :is(#mform,#lpform,#mxc-form,#mxk-form,#kt-form,#cp-form,#synastry-form):focus-within::after,
+:root :is(#mform,#lpform,#mxc-form,#mxk-form,#kt-form,#cp-form,#synastry-form) :is(.field,.aq-ds,.aq-dsx):focus-within::after {
+  animation:none !important;
+  transition:none !important;
+}
+:root :is(#mform,#lpform,#mxc-form,#mxk-form,#kt-form,#cp-form,#synastry-form) :is(.aq-ds,.aq-dsx) select:focus {
+  outline:2px solid #c9a35a !important;
+  outline-offset:1px !important;
+  box-shadow:0 0 0 2px #c9a35a26 !important;
+}
