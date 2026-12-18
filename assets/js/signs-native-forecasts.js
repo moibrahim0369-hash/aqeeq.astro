@@ -760,3 +760,15 @@
   function boot(){style();removeWheels();const root=document.querySelector('#eam-result');if(root)decorate(root);const form=document.getElementById('eam-form'), date=document.getElementById('eam-b-date');if(form&&date?.value){const submit=form.querySelector('button[type="submit"],input[type="submit"]');if(submit){if(submit.tagName==='INPUT')submit.value='افتح خريطتي';else submit.textContent='افتح خريطتي';}}const pre=document.querySelector('.vh-pre');if(pre&&!root?.querySelector('#vx-vargas')&&!document.querySelector('.aqv-skeleton')){const sk=document.createElement('div');sk.className='aqv-skeleton';sk.setAttribute('aria-label','جارٍ تجهيز الخريطة');sk.innerHTML='<i></i><i></i><i></i>';pre.insertAdjacentElement('afterend',sk);}if(root?.querySelector('#vx-vargas'))document.querySelector('.aqv-skeleton')?.remove();}
   document.addEventListener('aqeeq:natal-ready',()=>setTimeout(boot,80));document.addEventListener('DOMContentLoaded',boot);new MutationObserver(boot).observe(document.documentElement,{childList:true,subtree:true});let checks=0;const refill=()=>{boot();if(checks++<24)setTimeout(refill,250)};refill();
 })();
+
+
+/* Aqeeq Analytics: install the first-party consent interface once. */
+(() => {
+  if (!['aqeeqastro.com','www.aqeeqastro.com'].includes(location.hostname) || window.top !== window ||
+      document.querySelector('script[data-aq-analytics]')) return;
+  const el = document.createElement('script');
+  el.async = true;
+  el.dataset.aqAnalytics = '1';
+  el.src = '/assets/analytics/consent.js';
+  document.head.append(el);
+})();
