@@ -11,14 +11,17 @@
     const u = new URL(opts.get('ref'));
     if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ref = u.origin + '/';
   } catch {}
+  history.replaceState(null, '', route);
+  Object.defineProperty(document, 'referrer', { value: ref });
+  document.title = 'عقيق أسترو';
   const id = 'G-LBG4F0V767';
   const page = {page_location: 'https://aqeeqastro.com' + route, page_referrer: ref};
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js', new Date());
-  gtag('config', id, {...page, send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false});
-  gtag('event','page_view',{...page,send_to:id});
+  gtag('set', {...page, page_title:'عقيق أسترو'});
+  gtag('config', id, {...page, send_page_view:true, allow_google_signals:false, allow_ad_personalization_signals:false});
   const tag = document.createElement('script');
   tag.async = true;
   tag.referrerPolicy = 'no-referrer';
