@@ -62,19 +62,19 @@ body.aq-live-sky-tabs #sky #swc-pgrid .is-retro .aq-sky-degree {color:#a13437}
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-retro-mark {font:700 .85em/1 Georgia,serif}
 @media (max-width:450px){
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row {
-    grid-template-areas:"glyph title action" "meta meta duration"!important;
-    grid-template-columns:42px minmax(0,1fr) clamp(102px,29vw,115px)!important;
+    grid-template-areas:"glyph title title action" "meta meta duration duration"!important;
+    grid-template-columns:42px minmax(0,1fr) 27px 96px!important;
     column-gap:10px!important;row-gap:7px!important;min-height:108px!important;
     padding:12px!important;
   }
-  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-row-cta {justify-self:end!important}
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-row-cta {justify-self:end!important;font-size:.71rem!important}
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-planet-data {align-self:center}
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row > .aq-sky-stay-chip {
     box-sizing:border-box;white-space:normal!important;text-align:center;padding:3px 6px;font-size:.73rem;
   }
 
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-m {width:42px!important;height:42px!important}
-  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t small {font-size:.86rem!important;white-space:normal!important;max-width:100%!important}
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t small {font-size:.84rem!important;line-height:1.35!important;white-space:normal!important;max-width:100%!important}
 }
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-heading {
   display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;min-width:0;
@@ -91,7 +91,7 @@ body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row > .aq-sky-stay-chip {
   grid-area:duration;justify-self:end;white-space:nowrap;max-width:100%;
 }
 @media (max-width:359px){
-  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row {grid-template-columns:36px minmax(0,1fr) 102px!important;column-gap:8px!important;padding-inline:10px!important}
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row {grid-template-columns:36px minmax(0,1fr) 32px 92px!important;column-gap:8px!important;padding:10px!important}
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-m {width:36px!important;height:36px!important}
 }
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row:focus-visible {outline:2px solid #8b5d2a!important;outline-offset:2px}
