@@ -23,7 +23,10 @@ try {
     await page.evaluate(async()=>{await document.fonts.ready;});
     await sun.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/planet-rows-${width}.png`,animations:'disabled'});
-    await sun.locator('.swc-pc-go').click();
+    const cta=sun.locator('.aq-sky-row-cta');
+    assert.equal(await cta.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
+    assert.ok(await cta.locator('svg').isVisible());
+    await cta.click();
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').waitFor({state:'visible'});
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').click();
     const card=page.locator('#swc > .aq-sky-chart-panel');

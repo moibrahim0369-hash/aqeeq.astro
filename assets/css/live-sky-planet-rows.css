@@ -18,17 +18,17 @@ body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row.is-retro {border-color:
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-m {grid-area:glyph!important;position:static!important}
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t {grid-area:title!important;min-width:0;text-align:start!important}
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t b {font-size:clamp(1.08rem,4.6vw,1.4rem)!important}
-body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-go {
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-row-cta {
   grid-area:action!important;position:static!important;display:inline-flex!important;
   align-items:center;justify-content:center;gap:5px;white-space:nowrap;
-  min-width:0!important;width:auto!important;min-height:34px!important;margin:0!important;
+  min-width:0!important;width:auto!important;min-height:34px!important;margin:0!important;box-sizing:border-box!important;
   padding:6px clamp(6px,1.7vw,12px)!important;border-radius:12px!important;
   color:#69253b!important;border:1px solid #d8c098!important;
   background:linear-gradient(145deg,#fffdf6,#f4e9d8)!important;
   box-shadow:inset 0 1px 0 #fff,0 2px 8px #79582c10!important;
   font:700 clamp(.73rem,2.8vw,.89rem)/1.3 'IBM Plex Sans Arabic',Tahoma,sans-serif!important;
 }
-body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-go svg {width:12px!important;height:12px!important;flex:none}
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-row-cta svg {width:12px!important;height:12px!important;flex:none}
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-data {
   grid-area:meta;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;
 }

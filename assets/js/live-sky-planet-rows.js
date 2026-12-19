@@ -31,7 +31,17 @@
       if(status)data.append(status);
       button.append(data);
       const action=button.querySelector('.swc-pc-go');
-      if(action){action.removeAttribute('aria-hidden');action.prepend(node('span','aq-sky-row-action-label','عرض التفاصيل'));}
+      if(action){
+        const cta=node('span','aq-sky-row-cta');
+        cta.append(node('span','aq-sky-row-action-label','عرض التفاصيل'));
+        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('viewBox','0 0 16 16');svg.setAttribute('aria-hidden','true');
+        const arrow=document.createElementNS('http://www.w3.org/2000/svg','path');
+        arrow.setAttribute('d','M10 3.5 5.5 8l4.5 4.5');
+        arrow.setAttribute('fill','none');arrow.setAttribute('stroke','currentColor');
+        arrow.setAttribute('stroke-width','1.55');arrow.setAttribute('stroke-linecap','round');arrow.setAttribute('stroke-linejoin','round');
+        svg.append(arrow);cta.append(svg);action.replaceWith(cta);
+      }
     }
     const data=button.querySelector('.aq-sky-planet-data');
     let house=data.querySelector('.aq-sky-house-chip');
