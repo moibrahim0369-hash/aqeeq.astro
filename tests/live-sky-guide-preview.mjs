@@ -19,7 +19,9 @@ try {
     assert.deepEqual(await page.locator('#swc').evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopWidth,s.backgroundColor,s.boxShadow];}),['0px','rgba(0, 0, 0, 0)','none']);
     const line=page.locator('#swc > .aq-sky-chart-divider');
     assert.ok((await card.boundingBox()).y < (await line.boundingBox()).y);
-    assert.ok((await line.boundingBox()).y < (await reading.boundingBox()).y);
+    const intro=page.getByRole('heading',{name:'كيف تقرأ السماء الآن؟',exact:true});
+    assert.ok((await line.boundingBox()).y < (await intro.boundingBox()).y);
+    assert.ok((await intro.boundingBox()).y < (await reading.boundingBox()).y);
     const cap=page.locator('#swc-cap');
     const now=await cap.innerText();
     await page.locator('#swc [data-off="1"]').click();
