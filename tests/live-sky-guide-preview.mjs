@@ -149,7 +149,10 @@ try {
     assert.equal(await western.locator('.nt-ed-tags i').innerText(),'غربي');
     assert.ok(await western.locator('.nt-ed-art :is(svg,img)').count()>0);
     const height=async c=>Math.round((await c.boundingBox()).height);
-    assert.equal(await height(western),width===390?273:272);
+    await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
+    const box=await western.evaluate(e=>{const s=getComputedStyle(e);return [s.height,s.minHeight,s.maxHeight,s.display,s.gridTemplateAreas,getComputedStyle(e.parentElement).display];});
+    assert.equal(await height(western),width===390?273:272,JSON.stringify(box));
     assert.ok(await panel.locator('.nt-sky-editorial-track').first().evaluate(el=>el.scrollWidth>el.clientWidth));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));

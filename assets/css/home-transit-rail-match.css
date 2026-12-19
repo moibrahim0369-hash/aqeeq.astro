@@ -134,3 +134,20 @@ html body #sky #swc #swp-transits .nt-sky-editorial-track:focus-visible,
 html body #sky #swc #swp-transits .nt-editorial:focus-visible {
   outline:2px solid #8c5b37;outline-offset:-3px;
 }
+
+/* Lock the Sky rail to the Home editorial dimensions even when old card skin is loaded late. */
+html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sky-editorial-track > a.nt-editorial {
+  box-sizing:border-box!important;flex:0 0 min(460px,100%)!important;
+  inline-size:min(460px,100%)!important;max-inline-size:100%!important;
+  height:272px!important;min-height:272px!important;max-height:272px!important;
+  block-size:272px!important;min-block-size:272px!important;max-block-size:272px!important;
+  aspect-ratio:auto!important;align-self:flex-start!important;
+}
+@media(max-width:600px){
+  html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sky-editorial-track > a.nt-editorial {
+    --nt-sky-height:clamp(272px,calc(495px - 57vw),313px);
+    flex-basis:100%!important;inline-size:100%!important;
+    height:var(--nt-sky-height)!important;min-height:var(--nt-sky-height)!important;max-height:var(--nt-sky-height)!important;
+    block-size:var(--nt-sky-height)!important;min-block-size:var(--nt-sky-height)!important;max-block-size:var(--nt-sky-height)!important;
+  }
+}
