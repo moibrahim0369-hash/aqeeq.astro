@@ -15,7 +15,9 @@ try {
     assert.equal(await rows.count(),10);
     const sun=rows.filter({hasText:'الشمس'});
     await sun.locator('.aq-sky-house-chip').waitFor({state:'visible',timeout:15000});
-    await sun.locator('.aq-sky-stay-chip').waitFor({state:'visible',timeout:20000});
+    await sun.locator('.aq-sky-stay-chip[data-state="ready"]').waitFor({state:'visible',timeout:20000});
+    assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
+    assert.equal(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),'المدة غير متاحة');
     assert.match(await sun.innerText(),/عرض التفاصيل/);
     assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
@@ -59,7 +61,7 @@ try {
     const phase=page.locator('#swc-moon .swc-moon-txt > b');
     assert.equal(await moonRow.locator('.aq-sky-moon-phase').innerText(),'الطور: '+await phase.textContent());
     const moonDuration=moonRow.locator(':scope > .aq-sky-stay-chip');
-    await moonDuration.waitFor({state:'visible',timeout:20000});
+    await moonRow.locator('.aq-sky-stay-chip[data-state="ready"]').waitFor({state:'visible',timeout:20000});
     const moonAction=moonRow.locator('.aq-sky-row-cta');
     assert.ok((await moonDuration.boundingBox()).y>(await moonAction.boundingBox()).y);
     await moonRow.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
@@ -67,6 +69,7 @@ try {
     const cta=sun.locator('.aq-sky-row-cta');
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
     assert.ok(await cta.locator('svg').isVisible());
+    assert.deepEqual(await cta.evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).textShadow]),['rgb(255, 255, 255)','none']);
     await cta.click();
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').waitFor({state:'visible'});
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').click();
@@ -119,12 +122,15 @@ try {
     await page.screenshot({path:`live-sky-guide-preview/chart-split-${width}.png`,animations:'disabled'});
     await frame(page.locator('#aq-planets-guide-title'),`live-sky-guide-preview/quick-${width}.png`);
     await frame(divider,`live-sky-guide-preview/transition-${width}.png`);
+    const timing=await sun.locator('.aq-sky-stay-chip').innerText();
     await page.locator('#swt-asp').click();
     await page.locator('#aq-aspects-guide').waitFor({state:'visible'});
     assert.equal(await general.isVisible(),true);
     assert.equal(await first.isVisible(),false);
     await page.locator('#swt-planets').click();
     await first.waitFor({state:'visible'});
+    assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
+    assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
   }
 } finally {await browser.close();}

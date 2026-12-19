@@ -96,11 +96,38 @@
         if(label.textContent!==words)label.textContent=words;
       }else label?.remove();
     }
-    const durationBox=button;
-    const duration=durationBox.querySelector('.aq-sky-stay-chip');
-    if(duration && (!time||duration.dataset.snap!==String(time.ms)))duration.remove();
-    if(!time||!bounds[k]||idx<0||duration?.isConnected)return;
-    work.set(k,{button,data:durationBox,idx,k,ms:time.ms});
+    let chip=button.querySelector('.aq-sky-stay-chip');
+    if(!chip){chip=node('span','aq-sky-stay-chip');button.append(chip);}
+    if(!time||!bounds[k]||idx<0||typeof window.AqTransit?.bodies!=='function'){
+      showDuration(chip,time?.ms,null);
+      return;
+    }
+    const {ms}=time;
+    const key=k+'|'+idx+'|'+Math.floor(ms/(3*hour));
+    const entry=cache.get(key);
+    if(entry && ((entry.exit>ms && entry.from<=ms)||(!entry.exit && entry.from===ms))){
+      showDuration(chip,ms,entry.exit);
+      return;
+    }
+    showDuration(chip,ms,undefined);
+    work.set(k,{button,chip,idx,k,ms,key});
+  }
+  function showDuration(chip,ms,exit){
+    let label='المدة غير متاحة', state='unavailable', delta=0;
+    if(exit===undefined){
+      label='جارٍ تقدير المدة…';state='pending';
+    }else if(exit>ms){
+      delta=exit-ms;state='ready';
+      const inHours=delta<2*day;
+      const count=Math.max(1,Math.round(delta/(inHours?hour:day)));
+      const plural=count>=3&&count<=10;
+      const unit=inHours?(plural?'ساعات':'ساعة'):(plural?'أيام':'يومًا');
+      label='باقٍ في البرج: نحو '+digits.format(count)+' '+unit;
+    }
+    if(chip.textContent!==label)chip.textContent=label;
+    chip.dataset.state=state;
+    chip.classList.toggle('is-near-exit',delta>0&&delta<=day);
+    chip.title=state==='ready'?'تقدير من وقت الخريطة المختار':'';
   }
   function computeExit(k, idx, ms) {
     const read=window.AqTransit?.bodies;
@@ -128,33 +155,16 @@
     if(working||!work.size)return;
     working=true;idle(()=>{
       working=false;
-      if(grid.closest('[hidden]')){work.clear();return;}
       const value=work.values().next().value;
       if(!value)return;
-      const {k,idx,ms,data,button}=value;
+      const {k,idx,ms,chip,button,key}=value;
       work.delete(k);
       if(button.isConnected && snapshot?.ms===ms){
-        // Reuse an exit while the same sign and three-hour decision window remain valid.
-        const key=k+'|'+idx+'|'+Math.floor(ms/(3*hour));
-        let exit=cache.get(key);
-        if(!cache.has(key)||exit&&exit<=ms){
-          try{exit=computeExit(k,idx,ms);}catch{exit=null;}
-          if(cache.size>210)cache.clear();
-          if(exit)cache.set(key,exit);
-        }
-        if(exit>ms){
-          const delta=exit-ms;
-          const inHours=delta<2*day;
-          const count=Math.max(1,Math.round(delta/(inHours?hour:day)));
-          const plural=count>=3&&count<=10;
-          const unit=inHours?(plural?'ساعات':'ساعة'):(plural?'أيام':'يومًا');
-          const words='نحو '+digits.format(count)+' '+unit;
-          const chip=node('span','aq-sky-stay-chip','باقٍ في البرج: '+words);
-          if(delta<=day)chip.classList.add('is-near-exit');
-          chip.dataset.snap=String(ms);
-          chip.title='تقدير من وقت الخريطة المختار';
-          data.append(chip);
-        }
+        let exit=null;
+        try{exit=computeExit(k,idx,ms);}catch{}
+        if(cache.size>=210)cache.clear();
+        cache.set(key,{exit,from:ms});
+        showDuration(chip,ms,exit);
       }
       next();
     });
@@ -169,7 +179,8 @@
     work.clear();
     const phase=moon?.querySelector('.swc-moon-txt > b')?.textContent.trim();
     grid.querySelectorAll('.swc-pc[data-k]').forEach(button=>coat(button,map,snapshot,phase));
-    if(!grid.closest('[hidden]'))next();
+    // Keep queued work through tab switches; no scroll listeners or polling.
+    next();
   }
   const refresh=()=>{if(!queued){queued=true;requestAnimationFrame(paint);}};
   const watch=new MutationObserver(refresh);
@@ -177,5 +188,6 @@
   if(moon)watch.observe(moon,{childList:true});
   watch.observe(grid.parentElement,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('aq:chart-data',refresh);
+  window.addEventListener('load',refresh,{once:true});
   refresh();
 })();
