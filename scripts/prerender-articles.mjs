@@ -66,15 +66,15 @@ function schema(a, url) {
     headline:a.title, datePublished:a.publishedAt, inLanguage:'ar', image:[SITE + asset(a.coverImage)],
     publisher:{'@type':'Organization', name:'عقيق أسترو', url:SITE + '/'}
   };
-  if (a.excerpt) entry.description = a.excerpt;
+  if (a.excerpt || a.hook) entry.description = a.excerpt || a.hook;
   return '<script type="application/ld+json">' + JSON.stringify(entry).replace(/</g, '\\u003c') + '</script>';
 }
 // Source each share field from the same public article record, never another template page.
 function updateShare(html, a, url) {
   const values = {
-    'og:title': a.title, 'og:description': a.excerpt || a.title,
+    'og:title': a.title, 'og:description': a.excerpt || a.hook || a.title,
     'og:url': url, 'og:image': SITE + asset(a.coverImage), 'og:image:alt': a.coverAlt,
-    'twitter:title': a.title, 'twitter:description': a.excerpt || a.title,
+    'twitter:title': a.title, 'twitter:description': a.excerpt || a.hook || a.title,
     'twitter:image': SITE + asset(a.coverImage), 'twitter:image:alt': a.coverAlt
   };
   for (const [k,v] of Object.entries(values)) {

@@ -32,6 +32,149 @@ const THEME = {
   pluto: 'العمق والتحول'
 };
 
+const SEO_TOPICS = {
+  "sun": [
+    "الشجاعة والبدايات",
+    "الاستقرار والقيمة",
+    "التواصل والتعلم",
+    "البيت والمشاعر",
+    "الإبداع والقيادة",
+    "العمل والنظام",
+    "العلاقات والتوازن",
+    "العمق والتحول",
+    "السفر والمعنى",
+    "الطموح والمسؤولية",
+    "الأصدقاء والتجديد",
+    "الخيال والختام"
+  ],
+  "moon": [
+    "المبادرة والمزاج",
+    "الراحة والأمان",
+    "الفضول والتواصل",
+    "الحنين والاحتواء",
+    "الدفء والحضور",
+    "الترتيب والاعتناء",
+    "الانسجام العاطفي",
+    "المشاعر العميقة",
+    "الحرية والمرح",
+    "الجدية والاحتواء",
+    "الاستقلال والمزاج",
+    "الحدس والرحمة"
+  ],
+  "mercury": [
+    "سرعة الأفكار والكلام",
+    "التفكير الهادئ والقيمة",
+    "الفضول وتعدد الأفكار",
+    "الذاكرة ولغة المشاعر",
+    "التعبير والحضور",
+    "الدقة والتحليل",
+    "الحوار والتفاوض",
+    "العمق والأسرار",
+    "الأفكار والمعنى",
+    "الواقعية والتخطيط",
+    "الأفكار الجديدة",
+    "الخيال والحدس"
+  ],
+  "venus": [
+    "الانجذاب والمبادرة",
+    "الأمان والحب الحسي",
+    "الحوار والانجذاب",
+    "الحنان والأمان",
+    "الحب والتقدير",
+    "الحب بالتفاصيل",
+    "الشراكة والتوازن",
+    "العمق والغيرة",
+    "الحب والحرية",
+    "الالتزام والنضج",
+    "الصداقة والاستقلال",
+    "الرحمة والحب"
+  ],
+  "mars": [
+    "المبادرة والحسم",
+    "الصبر والعناد",
+    "الكلام والاندفاع",
+    "الحماية والمشاعر",
+    "الشجاعة والإبداع",
+    "الطاقة والعمل الدقيق",
+    "التفاوض والمواجهة",
+    "الإرادة والعمق",
+    "المغامرة والدافع",
+    "العزيمة والطموح",
+    "التمرد والابتكار",
+    "الحدس والدافع"
+  ],
+  "jupiter": [
+    "الشجاعة والفرص",
+    "النمو والاستقرار",
+    "التعلم واتساع الفكر",
+    "البيت والجذور",
+    "الإبداع والثقة",
+    "التفاصيل والعمل",
+    "العدل والشراكة",
+    "الثقة والتحول",
+    "السفر والمعنى",
+    "النمو بالصبر",
+    "الابتكار والجماعة",
+    "الرحمة والإيمان"
+  ],
+  "saturn": [
+    "الصبر والانضباط",
+    "المال والاستقرار",
+    "التواصل والتعلم",
+    "الأمان والحدود",
+    "التألق والمسؤولية",
+    "العمل والنظام",
+    "الالتزام والشراكة",
+    "الثقة والتحول",
+    "الإيمان والمعنى",
+    "البناء والمسؤولية",
+    "الجماعة والحدود",
+    "الخيال والانضباط"
+  ],
+  "uranus": [
+    "الهوية والاستقلال",
+    "المال وتغيير الاستقرار",
+    "الأفكار والتواصل",
+    "البيت والأمان",
+    "الإبداع والتحرر",
+    "تجديد العمل والروتين",
+    "الحرية في العلاقات",
+    "الأسرار والتحول",
+    "المعتقدات والحرية",
+    "المهنة والهياكل",
+    "الابتكار والجماعة",
+    "الحدس والخيال"
+  ],
+  "neptune": [
+    "الحلم والهوية",
+    "القيمة والخيال",
+    "الأفكار والحدس",
+    "الذاكرة والعائلة",
+    "الإبداع والمثالية",
+    "الخدمة والمثالية",
+    "المثالية العاطفية",
+    "الأسرار والحدس",
+    "الإيمان والمعتقدات",
+    "الحلم والطموح",
+    "المستقبل والمثالية",
+    "الروحانية والحدس"
+  ],
+  "pluto": [
+    "الهوية والتحول",
+    "الموارد والقيمة",
+    "الفكر والمعلومات",
+    "الجذور والتحول",
+    "الإبداع والقوة",
+    "العمل وإعادة البناء",
+    "القوة في العلاقات",
+    "العمق والتجدد",
+    "المعتقدات والتحول",
+    "السلطة والهياكل",
+    "الجماعة والتقنية",
+    "الخيال والتحول"
+  ]
+};
+
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* لافتات المسرح التي تتكرر في كل صفحة: «مشهد من هذه الأيام:»، «ومشهد آخر:»، «نصيحة غريبة:»، «والوعد:».
@@ -69,7 +212,11 @@ function page(t, all) {
   const sAr = SIGN_AR[t.sign] || t.sign;
   const slug = `${t.planet}-in-${t.sign}`;
   const title = `${pAr} في ${sAr}`;
-  const desc = `ماذا يعني ${pAr} في ${sAr}: تفاصيل العبور ومدته، ثم تأثيره الكامل على مواليد ${sAr}.`;
+  const topic = SEO_TOPICS[t.planet]?.[SIGNS.findIndex(([slug]) => slug === t.sign)];
+  if (!topic) throw Error('Missing SEO topic for '+slug);
+  const seoTitle = `${title}: ${topic} | عقيق أسترو`;
+  const desc = t.planet === 'moon' ? `ماذا يعني ${title}؟ اقرأ دلالات ${topic} على مزاج برج ${sAr}، وتعرّف إلى مدة مرور القمر وتأثيره العام.` : t.planet === 'sun' ? `تعرّف إلى موسم ${title} ومدته في الفلك الغربي، ودلالات ${topic} وتأثير الشهر العام على مواليد برج ${sAr}.` : `ماذا يعني ${title} وكم يدوم عبوره؟ اقرأ دلالاته في ${topic} وتأثيره العام على مواليد برج ${sAr}، مع المدة التقريبية.`;
+  const seoImage = `https://aqeeqastro.com/assets/images/transits/tr-${t.planet}.jpg`;
   const url = `https://aqeeqastro.com/transits/${slug}/`;
 
   const det = splitCaveat(destage(t.details));
@@ -84,18 +231,24 @@ function page(t, all) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: title,
+    headline: seoTitle,
+    description: desc,
     inLanguage: 'ar',
     mainEntityOfPage: url,
     publisher: { '@type': 'Organization', name: 'عقيق أسترو', url: 'https://aqeeqastro.com/' }
   };
 
   return `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}: التفاصيل ومدته وتأثيره على ${esc(sAr)} | عقيق أسترو</title>
+<title>${esc(seoTitle)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="عقيق أسترو">
-<meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}"><meta property="og:title" content="${esc(seoTitle)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${seoImage}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(seoTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${seoImage}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="../../assets/css/seo-pages.css?v=${STAMP}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
