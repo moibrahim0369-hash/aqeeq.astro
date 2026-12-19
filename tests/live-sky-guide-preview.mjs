@@ -159,6 +159,9 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
+    assert.equal(await western.locator('.nt-ed-cta i').evaluate(e=>getComputedStyle(e).borderRadius),'50%');
+    const accent=await western.locator('.nt-ed-cta').evaluate(e=>getComputedStyle(e).color);
+    assert.deepEqual(accent,await western.locator('.nt-ed-tags i').evaluate(e=>getComputedStyle(e).color));
     await western.locator('.nt-ed-cta').click();
     await panel.locator('.nt-reading-title').waitFor({state:'visible'});
     await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});

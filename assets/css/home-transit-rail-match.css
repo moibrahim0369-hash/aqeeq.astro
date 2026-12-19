@@ -169,3 +169,20 @@ html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sec::
     padding:12px!important;row-gap:7px;
   }
 }
+/* Sky rail only: continue each transit badge's palette through its reading action. */
+html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-editorial .nt-ed-cta {
+  gap:7px;padding:5px 9px!important;
+  color:var(--nt-ink,#612640)!important;
+  border-color:#d4b788;
+  border-color:color-mix(in srgb,var(--nt-ink,#612640) 28%,#e3cda8);
+  background:linear-gradient(150deg,#fffdf8,var(--nt-tint,#f3e6d2));
+  box-shadow:inset 0 1px 0 #fff,0 2px 5px #6d402812;
+  text-shadow:none;
+}
+html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-editorial .nt-ed-cta i {
+  box-sizing:border-box;flex:0 0 23px;width:23px;height:23px;
+  display:inline-grid;place-items:center;border-radius:50%;
+  color:inherit;border:1px solid #cfb58f;border-color:color-mix(in srgb,currentColor 23%,#e3cda8);
+  background:#fffaf1;box-shadow:inset 0 1px 0 #fff;
+  font:800 13px/1 Cairo,sans-serif;
+}
