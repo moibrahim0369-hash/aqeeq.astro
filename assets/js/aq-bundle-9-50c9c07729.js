@@ -4623,7 +4623,7 @@ go()})();
     var schoolURL = function (s) { return pageURL(null,s); };
     var showCard = function (it) { return embedded?homeCard(it,school):oneCard(it,school); };
     var cardList = function (label) {
-      return embedded?'<div class="nt-list nt-track nt-sky-editorial-track" role="region" tabindex="0" aria-label="'+esc(label)+'">':'<div class="nt-list">';
+      return embedded?'<div class="nt-track nt-sky-editorial-track" role="region" tabindex="0" aria-label="'+esc(label)+'">':'<div class="nt-list">';
     };
     var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
     var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});

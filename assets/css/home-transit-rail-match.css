@@ -115,8 +115,8 @@ html body #sky #swc #swp-transits [data-sky-transits] .nt-body:has(.nt-sky-edito
   padding-inline:0;
 }
 html body #sky #swc #swp-transits [data-sky-transits] .nt-sky-editorial-track {
-  box-sizing:border-box;display:flex;align-items:stretch;gap:12px;
-  margin:0;padding:4px 12px 18px;overflow:auto hidden;scroll-snap-type:x mandatory;
+  box-sizing:border-box;display:flex!important;flex-direction:row!important;align-items:stretch;gap:12px;
+  margin:0;padding:4px 12px 18px;overflow:auto hidden!important;scroll-snap-type:x mandatory;
   scroll-padding-inline:12px;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;
 }
 html body #sky #swc #swp-transits [data-sky-transits] .nt-sky-editorial-track>.nt-editorial {
