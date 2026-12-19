@@ -70,11 +70,11 @@ body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-retro-mark {font:700 .85em/1 Georg
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-row-cta {justify-self:end!important}
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-planet-data {align-self:center}
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row > .aq-sky-stay-chip {
-    box-sizing:border-box;white-space:normal;text-align:center;padding:3px 6px;font-size:.73rem;
+    box-sizing:border-box;white-space:normal!important;text-align:center;padding:3px 6px;font-size:.73rem;
   }
 
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-m {width:42px!important;height:42px!important}
-  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t small {font-size:.86rem!important}
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t small {font-size:.86rem!important;white-space:normal!important;max-width:100%!important}
 }
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-heading {
   display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;min-width:0;
