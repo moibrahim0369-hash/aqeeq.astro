@@ -160,6 +160,7 @@ try {
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
     assert.equal(await western.locator('.nt-ed-cta i').evaluate(e=>getComputedStyle(e).borderRadius),'50%');
+    assert.equal(await western.locator('.nt-ed-cta i svg path').count(),1);
     const accent=await western.locator('.nt-ed-cta').evaluate(e=>getComputedStyle(e).color);
     assert.deepEqual(accent,await western.locator('.nt-ed-tags i').evaluate(e=>getComputedStyle(e).color));
     await western.locator('.nt-ed-cta').click();
@@ -180,6 +181,41 @@ try {
     await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
     await page.close();
   }
+  const liveTransits=await browser.newPage({viewport:{width:390,height:900}});
+  const transitURL='http://127.0.0.1:8765/live-sky/?view=transits';
+  const april=new Date('2026-04-15T12:00:00Z');
+  await liveTransits.clock.install({time:april});
+  await liveTransits.goto(transitURL+'#sky',{waitUntil:'domcontentloaded'});
+  const jp=liveTransits.locator('#swp-transits [data-id="w-jupiter"]');
+  await jp.waitFor({state:'attached',timeout:25000});
+  assert.match(await jp.textContent(),/المشتري في السرطان/);
+  assert.equal(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count(),0);
+  const vedicSwitch=liveTransits.locator('#swp-transits .nt-chips a').filter({hasText:'الفيدي'});
+  assert.equal(new URL(await vedicSwitch.getAttribute('href'),transitURL).searchParams.has('at'),false);
+  await liveTransits.clock.setSystemTime(new Date('2026-12-20T12:00:00Z'));
+  await liveTransits.clock.fastForward(301000);
+  await liveTransits.waitForFunction(()=>document.querySelector('#swp-transits [data-id="w-jupiter"] strong')?.textContent.includes('الأسد'),{},{timeout:25000});
+  assert.ok(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count()>0);
+  await liveTransits.goto(transitURL+'&at='+Number(april)+'#sky',{waitUntil:'domcontentloaded'});
+  await jp.waitFor({state:'attached',timeout:25000});
+  assert.match(await jp.textContent(),/المشتري في السرطان/);
+  await liveTransits.clock.fastForward(301000);
+  assert.match(await jp.textContent(),/المشتري في السرطان/);
+  await liveTransits.close();
+
+  const dailySnapshots=[];
+  for(const stamp of ['2026-12-19T12:00:00Z','2026-12-20T12:00:00Z']){
+    const forecast=await browser.newPage({viewport:{width:390,height:900},timezoneId:'Africa/Cairo'});
+    await forecast.clock.setFixedTime(new Date(stamp));
+    await forecast.goto('http://127.0.0.1:8765/signs/pisces/today/',{waitUntil:'domcontentloaded'});
+    const today=forecast.locator('.aq-daily-heading time');
+    await today.waitFor({state:'visible',timeout:20000});
+    assert.equal(await today.getAttribute('datetime'),stamp.slice(0,10));
+    dailySnapshots.push(await forecast.locator('#dfx-sheet .dfx-lead').first().textContent());
+    await forecast.close();
+  }
+  assert.notEqual(dailySnapshots[0],dailySnapshots[1]);
+
   const clockPage=await browser.newPage({viewport:{width:390,height:900}});
   await clockPage.clock.install({time:new Date('2026-12-19T12:00:00Z')});
   await clockPage.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});
