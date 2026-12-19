@@ -10,7 +10,8 @@
   const hour=3600000, day=24*hour;
   // Limit sampling to the same fast/common bodies and horizons used by Live Sky's transit reader.
   const bounds={moon:[3,5],sun:[12,40],mercury:[12,60],venus:[18,75],mars:[24,95],jupiter:[72,455],saturn:[168,1120]};
-  const digits=new Intl.NumberFormat('ar-EG');
+  const digits=new Intl.NumberFormat('ar-EG-u-nu-latn',{useGrouping:false});
+  const western=value=>value.replace(/[٠-٩۰-۹]/g,n=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(n)%10));
   let snapshot=null, queued=false;
   const work=new Map(), cache=new Map();
   const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;};
@@ -28,7 +29,14 @@
       button.setAttribute('aria-haspopup','dialog');
       const data=node('span','aq-sky-planet-data');
       const status=button.querySelector('.swc-pc-st');
-      if(status)data.append(status);
+      if(status){
+        data.append(status);
+        if(button.classList.contains('is-retro')){
+          const mark=node('bdi','aq-sky-retro-mark','℞');
+          mark.setAttribute('aria-hidden','true');
+          status.append(' ',mark);
+        }
+      }
       button.append(data);
       const action=button.querySelector('.swc-pc-go');
       if(action){
@@ -48,8 +56,18 @@
     if(local){if(!house){house=node('span','aq-sky-house-chip');data.prepend(house);}
       house.textContent='البيت '+digits.format(local);house.title='البيت في خريطة السماء حسب الوقت والمدينة';
     }else house?.remove();
-    const position=button.querySelector('.swc-pc-t small')?.textContent.trim()||'';
-    const idx=signs.findIndex(name=>position.startsWith(name+' '));
+    const line=button.querySelector('.swc-pc-t small');
+    const position=western(line?.textContent.trim()||'');
+    const idx=signs.findIndex(name=>position.startsWith(name+' ')||position.startsWith('في '+name+' ·'));
+    if(line&&idx>=0&&!line.querySelector('bdi')){
+      const degree=position.slice(signs[idx].length).trim();
+      if(/^[0-9]+\s*°/.test(degree)){
+        const value=node('bdi','aq-sky-degree-value',degree);
+        value.dir='ltr';
+        line.replaceChildren('في '+signs[idx]+' · ',node('span','aq-sky-degree','الدرجة '));
+        line.lastElementChild.append(value);
+      }
+    }
     const duration=data.querySelector('.aq-sky-stay-chip');
     if(duration && (!time||duration.dataset.snap!==String(time.ms)))duration.remove();
     if(!time||!bounds[k]||idx<0||data.querySelector('.aq-sky-stay-chip'))return;
@@ -99,6 +117,7 @@
           const delta=exit-ms;
           const words=delta<2*day?'نحو '+digits.format(Math.max(1,Math.round(delta/hour)))+' ساعة':'نحو '+digits.format(Math.max(1,Math.round(delta/day)))+' يومًا';
           const chip=node('span','aq-sky-stay-chip','باقٍ في البرج: '+words);
+          if(delta<=day)chip.classList.add('is-near-exit');
           chip.dataset.snap=String(ms);
           chip.title='تقدير من وقت الخريطة المختار';
           data.append(chip);
