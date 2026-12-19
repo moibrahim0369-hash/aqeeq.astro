@@ -1,23 +1,10 @@
 /* Live Sky only: the reading companion and the full reference feel like the same book. */
-body.aq-live-sky-tabs #sky .aq-sky-guide-break {
-  box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:clamp(58px,9vw,86px) auto clamp(32px,5vw,48px);
-  text-align:center;color:#654a36;padding:0 clamp(6px,2vw,18px);
+body.aq-live-sky-tabs #sky hr.aq-sky-guide-break {
+  display:block;box-sizing:border-box;width:min(480px,calc(100% - 64px));
+  height:1px;min-height:1px;padding:0;border:0;
+  margin:clamp(58px,9vw,86px) auto clamp(40px,6vw,58px);
+  background:linear-gradient(90deg,transparent,#bd9a5a 20%,#bd9a5a 80%,transparent);
 }
-body.aq-live-sky-tabs #sky .aq-sky-guide-break-line {
-  display:flex;align-items:center;gap:11px;max-width:370px;margin:0 auto 10px;color:#a77e3a;
-}
-body.aq-live-sky-tabs #sky .aq-sky-guide-break-line::before,
-body.aq-live-sky-tabs #sky .aq-sky-guide-break-line::after {
-  content:"";flex:1;height:1px;background:linear-gradient(to right,transparent,#b18a47);
-}
-body.aq-live-sky-tabs #sky .aq-sky-guide-break-line::after {transform:scaleX(-1)}
-body.aq-live-sky-tabs #sky .aq-sky-guide-break-line i {
-  width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor;background:#fffaf0;
-}
-body.aq-live-sky-tabs #sky .aq-sky-guide-break p {
-  margin:0;color:#69513e;font-size:clamp(.93rem,2.8vw,1.04rem);line-height:1.75;text-wrap:pretty;
-}
-body.aq-live-sky-tabs #sky .aq-sky-guide-break strong {display:block;color:#65263a;font-weight:750}
 /* Guides are on-page reading, not cards; the chart and tabs are untouched. */
 html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full,article.aq-elements-guide.aq-context-guide,article.aq-elements-guide.aq-houses-guide,article#aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
   width:min(100%,76ch)!important;max-width:76ch!important;min-width:0!important;
