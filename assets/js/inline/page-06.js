@@ -911,7 +911,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   $$("[data-wa]").forEach(a => { a.href = waLink(MSG[a.dataset.wa]); openWA(a); });
   $$("[data-brand]").forEach(e => { e.textContent = SITE_NAME; });
   $$("[data-tagline]").forEach(e => { e.textContent = SITE_TAGLINE; });
-  document.title = `${SITE_NAME} | مصفوفة القدر وخريطتك الفلكية وقراءات الأبراج`;
+  if (!document.title.trim()) document.title = `${SITE_NAME} | احسب خريطتك الفلكية واكتشف أسرار شخصيتك`;
   const ig = $("#ig");
   if (ig) { ig.href = `https://instagram.com/${IG_USER}`; ig.textContent = "@" + IG_USER; openWA(ig); }
   $("#period").textContent = FORECAST_LABEL;
