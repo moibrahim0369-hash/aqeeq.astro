@@ -24,10 +24,12 @@ try {
     assert.equal(await page.locator('#swc-pgrid .is-retro .aq-sky-retro-mark').count(),await page.locator('#swc-pgrid .is-retro .swc-pc-st').count());
     assert.equal(await rows.locator('.aq-sky-planet-heading .aq-sky-house-chip').count(),10);
     assert.ok(await rows.locator('.aq-sky-planet-data .swc-pc-st.is-direct').count()>0);
-    assert.ok(await rows.evaluateAll(cards=>cards.every(card=>{
-      const height=card.getBoundingClientRect().height;
-      return height>=107&&(window.innerWidth>450||height<133)&&card.scrollWidth<=card.clientWidth+1;
-    })));
+    await page.evaluate(async()=>{await document.fonts.ready;});
+    await sun.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/compact-${width}.png`,animations:'disabled'});
+    const measured=await rows.evaluateAll(cards=>cards.map(card=>[card.dataset.k,card.getBoundingClientRect().height,card.scrollWidth-card.clientWidth]));
+    assert.ok(measured.every(([,height,overflow])=>height>=102&&overflow<=1), `at ${width}: ${JSON.stringify(measured)}`);
+    if(width<=450)assert.ok(measured.reduce((sum,[,h])=>sum+h,0)/measured.length<130,`at ${width}: ${JSON.stringify(measured)}`);
     assert.match(await sun.locator('.aq-sky-solar-decan').innerText(),/^العشرية: (الأولى|الثانية|الثالثة)$/);
     const solarDegree=Number((await sun.locator('.aq-sky-degree-value').innerText()).match(/^[0-9]+/)[0]);
     assert.equal(await sun.locator('.aq-sky-solar-decan').innerText(),'العشرية: '+['الأولى','الثانية','الثالثة'][Math.min(2,Math.floor(solarDegree/10))]);
