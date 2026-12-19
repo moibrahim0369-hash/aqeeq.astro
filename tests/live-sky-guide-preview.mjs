@@ -15,7 +15,9 @@ try {
     assert.equal(await rows.count(),10);
     const sun=rows.filter({hasText:'الشمس'});
     await sun.locator('.aq-sky-house-chip').waitFor({state:'visible',timeout:15000});
-    await sun.locator('.aq-sky-stay-chip').waitFor({state:'visible',timeout:20000});
+    await sun.locator('.aq-sky-stay-chip[data-state="ready"]').waitFor({state:'visible',timeout:20000});
+    assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
+    assert.equal(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),'المدة غير متاحة');
     assert.match(await sun.innerText(),/عرض التفاصيل/);
     assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
@@ -44,7 +46,7 @@ try {
       const row=getComputedStyle(e), icon=getComputedStyle(e.querySelector('.swc-pc-m'));
       return [row.backgroundColor,row.boxShadow,icon.color,icon.borderRadius];
     });
-    assert.equal(surfaces[0],'rgb(255, 255, 255)');
+    assert.equal(surfaces[0],'rgb(255, 253, 249)');
     assert.notEqual(surfaces[1],'none');
     assert.deepEqual(surfaces.slice(2),['rgb(100, 28, 54)','50%']);
     const y=await rows.evaluateAll(xs=>xs.slice(0,3).map(x=>x.getBoundingClientRect().top));
@@ -59,7 +61,7 @@ try {
     const phase=page.locator('#swc-moon .swc-moon-txt > b');
     assert.equal(await moonRow.locator('.aq-sky-moon-phase').innerText(),'الطور: '+await phase.textContent());
     const moonDuration=moonRow.locator(':scope > .aq-sky-stay-chip');
-    await moonDuration.waitFor({state:'visible',timeout:20000});
+    await moonRow.locator('.aq-sky-stay-chip[data-state="ready"]').waitFor({state:'visible',timeout:20000});
     const moonAction=moonRow.locator('.aq-sky-row-cta');
     assert.ok((await moonDuration.boundingBox()).y>(await moonAction.boundingBox()).y);
     await moonRow.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
@@ -67,6 +69,13 @@ try {
     const cta=sun.locator('.aq-sky-row-cta');
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
     assert.ok(await cta.locator('svg').isVisible());
+    assert.deepEqual(await cta.evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).textShadow]),['rgb(87, 28, 52)','none']);
+    assert.equal(await cta.evaluate(e=>getComputedStyle(e).borderRadius),'999px');
+    assert.deepEqual(await sun.locator('.aq-sky-planet-heading > b').evaluate(e=>{
+      const st=getComputedStyle(e);
+      return [st.color,st.webkitTextFillColor,st.opacity,st.textShadow];
+    }),['rgb(74, 18, 36)','rgb(74, 18, 36)','1','none']);
+    assert.equal(await sun.evaluate(e=>getComputedStyle(e,'::after').content),'none');
     await cta.click();
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').waitFor({state:'visible'});
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').click();
@@ -119,12 +128,52 @@ try {
     await page.screenshot({path:`live-sky-guide-preview/chart-split-${width}.png`,animations:'disabled'});
     await frame(page.locator('#aq-planets-guide-title'),`live-sky-guide-preview/quick-${width}.png`);
     await frame(divider,`live-sky-guide-preview/transition-${width}.png`);
+    const timing=await sun.locator('.aq-sky-stay-chip').innerText();
     await page.locator('#swt-asp').click();
     await page.locator('#aq-aspects-guide').waitFor({state:'visible'});
     assert.equal(await general.isVisible(),true);
     assert.equal(await first.isVisible(),false);
     await page.locator('#swt-planets').click();
     await first.waitFor({state:'visible'});
+    assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
+    assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
   }
+  const clockPage=await browser.newPage({viewport:{width:390,height:900}});
+  await clockPage.clock.install({time:new Date('2026-12-19T12:00:00Z')});
+  await clockPage.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});
+  const clockSun=clockPage.locator('#swc-pgrid [data-k="sun"]');
+  const ready=clockSun.locator('.aq-sky-stay-chip[data-state="ready"]');
+  const position=clockSun.locator('.swc-pc-t small');
+  const cap=clockPage.locator('#swc-cap');
+  await ready.waitFor({state:'visible',timeout:20000});
+  const first=await position.textContent();
+  const lessThan=(s)=>{
+    const n=Number(s.match(/[0-9]+/)?.[0]);
+    return /ساعة|ساعات/.test(s)?n:24*n;
+  };
+  const before=lessThan(await ready.innerText());
+  await clockPage.clock.setSystemTime(new Date('2026-12-20T12:00:00Z'));
+  await clockPage.clock.fastForward(61000);
+  await clockPage.waitForFunction(()=>document.querySelector('#swc-cap')?.textContent.includes('20/12/2026'));
+  await ready.waitFor({state:'visible',timeout:20000});
+  assert.match(await position.textContent(),/في القوس/);
+  assert.notEqual(await position.textContent(),first);
+  assert.ok(lessThan(await ready.innerText())<before);
+  await clockPage.clock.setSystemTime(new Date('2026-12-22T12:00:00Z'));
+  await clockPage.clock.fastForward(61000);
+  await clockPage.waitForFunction(()=>document.querySelector('#swc-cap')?.textContent.includes('22/12/2026'));
+  await ready.waitFor({state:'visible',timeout:20000});
+  assert.match(await position.textContent(),/في الجدي/);
+  await clockPage.locator('#swc [data-off="1"]').click();
+  const fixed=await cap.textContent();
+  const fixedDuration=await ready.innerText();
+  const fixedDegree=await position.textContent();
+  assert.doesNotMatch(fixed,/الآن/);
+  await clockPage.clock.setSystemTime(new Date('2026-12-24T12:00:00Z'));
+  await clockPage.clock.fastForward(61000);
+  assert.equal(await cap.textContent(),fixed);
+  assert.equal(await position.textContent(),fixedDegree);
+  assert.equal(await ready.innerText(),fixedDuration);
+  await clockPage.close();
 } finally {await browser.close();}
