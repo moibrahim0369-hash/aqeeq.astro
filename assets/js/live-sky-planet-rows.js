@@ -27,6 +27,8 @@
     if(!button.classList.contains('aq-sky-planet-row')){
       button.classList.add('aq-sky-planet-row');
       button.setAttribute('aria-haspopup','dialog');
+      // The shared renderer assigns a per-icon inline accent; use the reference palette only in this row.
+      button.querySelector('.swc-pc-m')?.style.setProperty('color','var(--aq-sky-glyph-ink, #641c36)','important');
       const data=node('span','aq-sky-planet-data');
       const status=button.querySelector('.swc-pc-st');
       if(status){
