@@ -81,9 +81,20 @@
       if(/^[0-9]+\s*°/.test(degree)){
         const value=node('bdi','aq-sky-degree-value',degree);
         value.dir='ltr';
-        line.replaceChildren('في '+signs[idx]+' · ',node('span','aq-sky-degree','الدرجة '));
+        line.replaceChildren(node('span','aq-sky-position-sign','في '+signs[idx]+' ·'),' ',node('span','aq-sky-degree','الدرجة '));
         line.lastElementChild.append(value);
       }
+    }
+    if(k==='sun'){
+      // Each sign has three ten-degree parts. Use the position already displayed by the chart.
+      const degree=Number(line?.querySelector('.aq-sky-degree-value')?.textContent.match(/^[0-9]+/)?.[0]);
+      const decan=Number.isFinite(degree)?['الأولى','الثانية','الثالثة'][Math.min(2,Math.floor(degree/10))]:null;
+      let label=data.querySelector('.aq-sky-solar-decan');
+      if(decan){
+        if(!label){label=node('span','aq-sky-solar-decan');data.append(label);}
+        const words='العشرية: '+decan;
+        if(label.textContent!==words)label.textContent=words;
+      }else label?.remove();
     }
     const durationBox=button;
     const duration=durationBox.querySelector('.aq-sky-stay-chip');

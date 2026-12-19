@@ -19,12 +19,20 @@ try {
     assert.match(await sun.innerText(),/عرض التفاصيل/);
     assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
-    assert.match(await sun.locator('.swc-pc-t small').innerText(),/^في .+ · الدرجة [0-9]+°/);
+    assert.match(await sun.locator('.swc-pc-t small').textContent(),/^في .+ · الدرجة [0-9]+°/);
     assert.equal(await sun.locator('bdi.aq-sky-degree-value').getAttribute('dir'),'ltr');
     assert.equal(await page.locator('#swc-pgrid .is-retro .aq-sky-retro-mark').count(),await page.locator('#swc-pgrid .is-retro .swc-pc-st').count());
     assert.equal(await rows.locator('.aq-sky-planet-heading .aq-sky-house-chip').count(),10);
     assert.ok(await rows.locator('.aq-sky-planet-data .swc-pc-st.is-direct').count()>0);
     assert.ok(await rows.evaluateAll(cards=>cards.every(card=>card.getBoundingClientRect().height>=111&&card.scrollWidth<=card.clientWidth+1)));
+    assert.match(await sun.locator('.aq-sky-solar-decan').innerText(),/^العشرية: (الأولى|الثانية|الثالثة)$/);
+    const solarDegree=Number((await sun.locator('.aq-sky-degree-value').innerText()).match(/^[0-9]+/)[0]);
+    assert.equal(await sun.locator('.aq-sky-solar-decan').innerText(),'العشرية: '+['الأولى','الثانية','الثالثة'][Math.min(2,Math.floor(solarDegree/10))]);
+    assert.ok(await rows.evaluateAll(cards=>cards.every(card=>{
+      const degree=card.querySelector('.aq-sky-degree')?.getBoundingClientRect();
+      const action=card.querySelector('.aq-sky-row-cta')?.getBoundingClientRect();
+      return degree&&action&&degree.left-action.right>=6;
+    })));
     const gap=await rows.evaluateAll(([a,b])=>b.getBoundingClientRect().top-a.getBoundingClientRect().bottom);
     assert.ok(gap>=14);
     const surfaces=await sun.evaluate(e=>{
