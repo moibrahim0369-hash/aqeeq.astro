@@ -24,11 +24,20 @@ try {
     assert.equal(await page.locator('#swc-pgrid .is-retro .aq-sky-retro-mark').count(),await page.locator('#swc-pgrid .is-retro .swc-pc-st').count());
     const gap=await rows.evaluateAll(([a,b])=>b.getBoundingClientRect().top-a.getBoundingClientRect().bottom);
     assert.ok(gap>=14);
+    const surfaces=await sun.evaluate(e=>{
+      const row=getComputedStyle(e), icon=getComputedStyle(e.querySelector('.swc-pc-m'));
+      return [row.backgroundColor,row.boxShadow,icon.color,icon.borderRadius];
+    });
+    assert.equal(surfaces[0],'rgb(255, 255, 255)');
+    assert.notEqual(surfaces[1],'none');
+    assert.deepEqual(surfaces.slice(2),['rgb(100, 28, 54)','50%']);
     const y=await rows.evaluateAll(xs=>xs.slice(0,3).map(x=>x.getBoundingClientRect().top));
     assert.ok(y[0]<y[1]&&y[1]<y[2]);
     await page.evaluate(async()=>{await document.fonts.ready;});
     await sun.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/planet-rows-${width}.png`,animations:'disabled'});
+    await rows.nth(4).evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/planet-details-${width}.png`,animations:'disabled'});
     const cta=sun.locator('.aq-sky-row-cta');
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
     assert.ok(await cta.locator('svg').isVisible());
