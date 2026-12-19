@@ -35,9 +35,12 @@ try {
     await page.locator('#swt-asp').click();
     await page.locator('#aq-aspects-guide').waitFor({state:'visible'});
     assert.equal(await general.isVisible(),true);
+    assert.equal(await general.evaluate(el=>getComputedStyle(el,'::before').backgroundColor),'rgb(243, 235, 223)');
+    assert.equal(await page.locator('#aq-aspects-guide').evaluate(el=>getComputedStyle(el,'::before').backgroundColor),'rgb(248, 241, 231)');
     assert.equal(await first.isVisible(),false);
     await page.locator('#swt-planets').click();
     await first.waitFor({state:'visible'});
+    assert.equal(await first.isVisible(),false);
     await page.close();
   }
 } finally {await browser.close();}

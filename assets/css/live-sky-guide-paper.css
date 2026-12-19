@@ -46,3 +46,19 @@ body.aq-live-sky-tabs #sky:has(#swt-mine[aria-selected="true"]) .aq-sky-contexts
 body.aq-live-sky-tabs #sky:has(#swt-asp[aria-selected="true"]) .aq-sky-contexts > #aq-aspects-guide:not([hidden]),
 body.aq-live-sky-tabs #sky:has(#swt-houses[aria-selected="true"]) .aq-sky-contexts > #aq-houses-guide:not([hidden]),
 body.aq-live-sky-tabs #sky:has(#swt-elem[aria-selected="true"]) .aq-sky-contexts > #aq-elements-guide:not([hidden]) {display:block}
+
+/* Edge-to-edge color field; the readable measure remains unchanged. */
+html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full,.aq-sky-contexts > article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
+  position:relative;isolation:isolate;
+  --aq-sky-band:#f3ebdf;
+  padding-block:clamp(28px,5vw,58px)!important;
+}
+html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full,.aq-sky-contexts > article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3)::before {
+  display:block!important;content:""!important;position:absolute;inset:0;z-index:-1;
+  pointer-events:none;background:var(--aq-sky-band);
+  box-shadow:0 0 0 100vmax var(--aq-sky-band);
+  clip-path:inset(0 -100vmax);
+}
+html body.aq-live-sky-tabs #sky :is(.aq-sky-contexts > article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
+  --aq-sky-band:#f8f1e7;
+}
