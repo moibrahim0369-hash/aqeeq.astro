@@ -74,13 +74,50 @@ function chart(c,m){heading(c,'ذيلك داخل مصفوفة القدر');para(
 function energies(c,m){heading(c,'الطاقات الثلاث');para(c,'تعرّف على الأركانا المرتبطة بأرقام ذيلك قبل قراءة التقرير التفصيلي.',R,280,34,CW);m.nums.slice().reverse().forEach((n,i)=>{let y=410+i*350;rect(c,M,y,CW,305,C.soft,'#D5BD95');circle(c,M+150,y+150,96,C.paper,C.gold,3);icon(c,n,M+150,y+150,138);txt(c,['الرقم الأقرب إلى المركز','الرقم الأوسط','الرقم الخارجي'][i],R-45,y+55,28,{color:C.muted});fit(c,arc[n],R-45,y+135,56,CW-350,{title:true,bold:true,color:C.wine});txt(c,n,R-45,y+228,51,{ltr:true,bold:true,color:C.wine});});}
 function model(d,adapter){if(!d||!keys[d.triad]||keys[d.triad]!==d.code||!/^\d{4}-\d{2}-\d{2}$/.test(d.date))throw Error('invalid report identity');let [year,month,day]=d.date.split('-').map(Number),mat=adapter.calculateDestinyMatrix({year,month,day});if([mat.anchors.D,mat.intermediate.D3,mat.intermediate.D2].join('-')!==d.triad)throw Error('calculation mismatch');if(!d.report||!Array.isArray(d.report.intro)||!Array.isArray(d.report.sections)||!d.report.sections.length)throw Error('missing report');return {...d,person:String(d.person||'').trim(),name:names[d.triad],nums:d.triad.split('-').map(Number),mat};}
 function blocks(r){let a=[];for(let b of r||[]){if(b.t==='ul')for(let x of b.items||[])a.push({t:'p',v:'– '+x});else a.push({t:b.t,v:String(b.text||'')});}return a;}
-function layout(c,m){let chapters=[{title:'افتتاحية تقريرك',blocks:[...(m.report.tagline?[{t:'p',v:m.report.tagline}]:[]),...blocks(m.report.intro)]},...m.report.sections.map(s=>({title:String(s.title),blocks:blocks(s.blocks)}))];
-let pages=[],toc=[];for(let ch of chapters){let p={title:ch.title,lines:[],continued:false};let y=335;toc.push({title:ch.title,index:pages.length});for(let b of ch.blocks){let n=b.t==='h'?41:35,lead=b.t==='h'?65:59;let lines=wrap(c,b.v,n,CW-36,b.t==='h',b.t==='h');if(b.t==='h'&&y+lead*(lines.length+2)>1595&&p.lines.length){pages.push(p);p={title:ch.title,lines:[],continued:true};y=335;}for(let v of lines){if(y+lead>1600&&p.lines.length){pages.push(p);p={title:ch.title,lines:[],continued:true};y=335;}p.lines.push({v,y,n,bold:b.t==='h'});y+=lead;}y+=22;}pages.push(p);}
-return {pages,toc};}
-function content(c,p){heading(c,p.title);txt(c,p.continued?'تابع الفصل':'قراءة مفصّلة',R,265,26,{color:C.muted});line(c,[[M,300],[R,300]],C.gold);p.lines.forEach(l=>txt(c,l.v,R-15,l.y,l.n,{bold:l.bold,title:l.bold,color:l.bold?C.wine:C.ink}));}
-async function build(d,opts={}){if(!opts.canvas)await deps();let cv=opts.canvas||(()=>{let c=document.createElement('canvas');c.width=W;c.height=H;return c;}),P=opts.pdf||root.PDFLib,adapter=opts.adapter||root.AqeeqMatrixMethodAdapter,m=model(d,adapter),doc=await P.PDFDocument.create(),cvs=cv(),c=cvs.getContext('2d'),pageNum=0;let plan=layout(c,m),per=15,count=Math.ceil(plan.toc.length/per),start=4+count+1;
+function layout(c,m){
+ let chapters=[{title:'افتتاحية تقريرك',blocks:[...(m.report.tagline?[{t:'p',v:m.report.tagline}]:[]),...blocks(m.report.intro)]},...m.report.sections.map(s=>({title:String(s.title),blocks:blocks(s.blocks)}))];
+ let pages=[],toc=[],p=null,y=0;
+ const bottom=1600;
+ function fresh(){p={items:[]};pages.push(p);y=172;}
+ function section(title,continued){p.items.push({type:'section',title,continued,y});y+=112;}
+ function carry(title){fresh();section(title,true);}
+ fresh();
+ for(let ch of chapters){
+   if(y+112+2*59>bottom)fresh();
+   if(p.items.length)y+=22;
+   if(y+112+2*59>bottom)fresh();
+   toc.push({title:ch.title,index:pages.length-1});section(ch.title,false);
+   for(let b of ch.blocks){
+     let n=b.t==='h'?41:35,lead=b.t==='h'?65:59,rows=wrap(c,b.v,n,CW-36,b.t==='h',b.t==='h');
+     if(!rows.length)continue;
+     if(b.t==='h'&&y+lead*rows.length+2*59>bottom)carry(ch.title);
+     let i=0;
+     while(i<rows.length){
+       let remaining=rows.length-i, slots=Math.floor((bottom-y)/lead)+1;
+       if(slots<Math.min(2,remaining)){carry(ch.title);slots=Math.floor((bottom-y)/lead)+1;}
+       let count=Math.min(slots,remaining);
+       if(remaining-count===1&&count>2)count--;
+       for(let k=0;k<count;k++)p.items.push({type:'line',v:rows[i++],y:y+k*lead,n,bold:b.t==='h'});
+       y+=count*lead;
+       if(i<rows.length)carry(ch.title);
+     }
+     y+=22;
+   }
+ }
+ return {pages,toc};
+}
+function content(c,p){
+ for(let item of p.items){
+  if(item.type==='section'){
+   rect(c,M,item.y-14,CW,78,C.soft,'#D5BD95');
+   rect(c,R-8,item.y-14,8,78,C.wine);
+   fit(c,item.title+(item.continued?' - تابع':''),R-29,item.y+26,42,CW-62,{title:true,bold:true,color:C.wine});
+  }else txt(c,item.v,R-15,item.y,item.n,{bold:item.bold,title:item.bold,color:item.bold?C.wine:C.ink});
+ }
+}
+async function build(d,opts={}){if(!opts.canvas)await deps();let cv=opts.canvas||(()=>{let c=document.createElement('canvas');c.width=W;c.height=H;return c;}),P=opts.pdf||root.PDFLib,adapter=opts.adapter||root.AqeeqMatrixMethodAdapter,m=model(d,adapter),doc=await P.PDFDocument.create(),cvs=cv(),c=cvs.getContext('2d'),pageNum=0;let plan=layout(c,m),per=17,count=Math.ceil(plan.toc.length/per),start=4+count+1;
 doc.setTitle('تقرير الذيل الكرمي - '+m.name);doc.setAuthor('Aqeeq Astro');
 async function add(draw,first=false){pageNum++;if(first)draw(c);else{frame(c,pageNum);draw(c);}let jpg=await doc.embedJpg(cvs.toDataURL('image/jpeg',.91));let p=doc.addPage([595.28,841.89]);p.drawImage(jpg,{x:0,y:0,width:595.28,height:841.89});if(opts.progress)opts.progress(pageNum,4+count+plan.pages.length);await new Promise(ok=>setTimeout(ok,0));}
-await add(c=>cover(c,m),true);await add(c=>intro(c,m));await add(c=>chart(c,m));await add(c=>energies(c,m));for(let i=0;i<count;i++)await add(c=>{heading(c,'فهرس التقرير');plan.toc.slice(i*per,(i+1)*per).forEach((v,j)=>{let y=310+j*83;if(j%2===0)rect(c,M,y-31,CW,68,C.soft);fit(c,v.title,R-22,y,33,CW-130,{bold:true});txt(c,v.index+start,M+42,y,30,{align:'left',ltr:true,color:C.wine,bold:true});});});for(let p of plan.pages)await add(c=>content(c,p));return doc.save();}
+await add(c=>cover(c,m),true);await add(c=>intro(c,m));await add(c=>chart(c,m));await add(c=>energies(c,m));for(let i=0;i<count;i++)await add(c=>{heading(c,'فهرس التقرير');plan.toc.slice(i*per,(i+1)*per).forEach((v,j)=>{let y=300+j*74;if(j%2===0)rect(c,M,y-30,CW,61,C.soft);fit(c,v.title,R-22,y,33,CW-130,{bold:true});txt(c,v.index+start,M+42,y,30,{align:'left',ltr:true,color:C.wine,bold:true});});});for(let p of plan.pages)await add(c=>content(c,p));return doc.save();}
 root.AqeeqKarmicBookPDF={build,model,names,keys};if(typeof module!=='undefined'&&module.exports)module.exports=root.AqeeqKarmicBookPDF;
 })(typeof window!=='undefined'?window:globalThis);
