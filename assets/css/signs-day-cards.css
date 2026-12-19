@@ -12,7 +12,7 @@
     max-width:960px!important; margin-inline:auto!important; padding-inline:0!important;
   }
   #signs[data-aq-horoscope-page] .center > .aq-horoscope-kicker {
-    font-size:.83rem!important; color:#795f3e!important; letter-spacing:0!important;
+    font-size:.83rem!important; color:#795f3e!important; letter-spacing:0!important; background:transparent!important;
   }
   #signs[data-aq-horoscope-page] .center > .aq-sky-pulse-title {
     background:transparent!important; border:0!important; box-shadow:none!important;
@@ -45,7 +45,7 @@
   }
   #signs[data-aq-horoscope-page] #panel > .sgq-sp:first-child {height:18px!important}
   #signs[data-aq-horoscope-page] #panel .sgday-tab-row {
-    grid-template-columns:repeat(5,minmax(0,1fr))!important; gap:5px!important;
+    display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important; gap:5px!important;
     padding:5px!important; border:1px solid var(--hp-line)!important;
     background:#eee7db!important; border-radius:15px!important; box-shadow:none!important;
     margin:0 0 18px!important;
@@ -178,7 +178,7 @@
     font-family:inherit!important; font-size:clamp(1rem,3.8vw,1.13rem)!important;
     color:var(--hp-ink)!important; line-height:1.95!important; max-width:70ch!important;
   }
-  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-body p {margin-block:0 .85em!important}
+  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-body p {margin-block:0 .85em!important; color:var(--hp-ink)!important; font-weight:500!important; background:transparent!important}
   #signs[data-aq-horoscope-page] :is(.sgf-more,.aq-forecast-guide details) > summary,
   html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet details > summary {
     list-style:none!important; cursor:pointer; min-height:44px!important; box-sizing:border-box!important;
@@ -233,6 +233,8 @@
     outline:2px solid #92652f!important; outline-offset:3px!important;
   }
   @media(min-width:760px) {
+    #signs[data-aq-horoscope-page] #sg-day-cards .sgday-card[data-kind=daily] {grid-template-columns:auto minmax(0,1fr) auto!important; grid-template-areas:"symbol copy action"!important; align-items:center!important}
+    #signs[data-aq-horoscope-page] #sg-day-cards .sgday-card[data-kind=daily] .sgday-action {align-self:center!important; justify-self:end!important}
     #signs[data-aq-horoscope-page] #sg-day-cards .sgday-events,
     #signs[data-aq-horoscope-page] #sgday-full .sgday-stack {grid-template-columns:repeat(2,minmax(0,1fr))!important}
     #signs[data-aq-horoscope-page] #panel .pv-list {display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -242,8 +244,8 @@
   @media(max-width:520px) {
     #signs[data-aq-horoscope-page] > .wrap {width:calc(100% - 22px)!important}
     #signs[data-aq-horoscope-page] #panel .sgday-tab-row {grid-template-columns:repeat(6,minmax(0,1fr))!important; gap:4px!important}
-    #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button {grid-column:span 2; min-height:57px!important; font-size:.8rem!important}
-    #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button:nth-last-child(-n+2) {grid-column:span 3}
+    #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button {grid-column:span 2!important; min-height:53px!important; font-size:.8rem!important}
+    #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button:nth-last-child(-n+2) {grid-column:span 3!important}
     #signs[data-aq-horoscope-page] #sg-cur .aq-zodiac-facts {justify-content:start!important}
     #signs[data-aq-horoscope-page] #sg-cur .sg-bar-l2 {justify-content:start!important}
     #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-card {grid-template-areas:"symbol copy" "action action"!important}
