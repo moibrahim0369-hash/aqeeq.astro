@@ -48,7 +48,7 @@ body.aq-live-sky-tabs #sky:has(#swt-houses[aria-selected="true"]) .aq-sky-contex
 body.aq-live-sky-tabs #sky:has(#swt-elem[aria-selected="true"]) .aq-sky-contexts > #aq-elements-guide:not([hidden]) {display:block}
 
 /* Edge-to-edge color field; the readable measure remains unchanged. */
-html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full,.aq-sky-contexts > article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
+html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full,.aq-sky-contexts > article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3):not(#aq-ed-band-padding-guard) {
   position:relative;isolation:isolate;
   --aq-sky-band:#f3ebdf;
   padding-block:clamp(28px,5vw,58px)!important;

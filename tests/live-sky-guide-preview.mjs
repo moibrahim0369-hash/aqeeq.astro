@@ -27,10 +27,10 @@ try {
     await page.evaluate(async()=>{await document.fonts.ready;});
     const frame=async (locator,file)=> {
       await locator.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-      await page.waitForFunction(sel=>{const r=document.querySelector(sel)?.getBoundingClientRect();return !!r&&r.top>65&&r.top<innerHeight-95;},locator===divider?'.aq-sky-guide-break':'#aq-planets-guide-title',{timeout:8000});
+      await page.waitForFunction(sel=>{const r=document.querySelector(sel)?.getBoundingClientRect();return !!r&&r.top>65&&r.top<innerHeight-95;},locator===divider?'.aq-sky-guide-break':'#aq-editorial-live-sky',{timeout:8000});
       await page.screenshot({path:file,animations:'disabled'});
     };
-    await frame(page.locator('#aq-planets-guide-title'),`live-sky-guide-preview/quick-${width}.png`);
+    await frame(page.locator('#aq-editorial-live-sky'),`live-sky-guide-preview/quick-${width}.png`);
     await frame(divider,`live-sky-guide-preview/transition-${width}.png`);
     await page.locator('#swt-asp').click();
     await page.locator('#aq-aspects-guide').waitFor({state:'visible'});
