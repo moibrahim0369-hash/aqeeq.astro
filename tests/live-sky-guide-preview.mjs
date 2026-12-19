@@ -40,7 +40,6 @@ try {
     assert.equal(await first.isVisible(),false);
     await page.locator('#swt-planets').click();
     await first.waitFor({state:'visible'});
-    assert.equal(await first.isVisible(),false);
     await page.close();
   }
 } finally {await browser.close();}
