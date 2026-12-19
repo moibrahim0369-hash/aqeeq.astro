@@ -190,3 +190,18 @@ html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-edito
 html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-editorial .nt-ed-cta i svg {
   display:block;flex:none;width:14px;height:14px;filter:none;transform:none;
 }
+
+/* All available transit cards stay in normal reading order, without a swipe requirement. */
+html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sky-complete-list {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,460px));
+  justify-content:center;align-items:start;gap:14px!important;
+  overflow:visible!important;scroll-snap-type:none!important;
+}
+html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sky-complete-list > a.nt-editorial {
+  justify-self:stretch;scroll-snap-align:none!important;scroll-snap-stop:normal!important;
+}
+@media(max-width:760px){
+  html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sky-complete-list {
+    grid-template-columns:minmax(0,1fr);
+  }
+}

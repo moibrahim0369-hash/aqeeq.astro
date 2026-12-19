@@ -270,10 +270,11 @@
   var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
   function homeCard(it, school) {
     var href=pageURL(it.id,typeof school==='string'?school:undefined), isAspect=it.kind==='aspect', isRetro=it.kind==='retro', isPhase=it.kind==='phase';
+    var isSkyRetro=typeof school==='string' && it.retro && !isAspect && !isPhase && !isRetro;
     var degree=isAspect?ASPA[it.asp]:null;
-    var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':isPhase?'طور القمر':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
+    var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':isSkyRetro?'متراجع ℞':isPhase?'طور القمر':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
     var mode=isAspect?(['square','opp'].includes(it.asp)?'ruby':it.asp==='conj'?'gold':'jade'):
-      isRetro?'ruby':it.vedic?'plum':it.p==='moon'?'lunar':'gold';
+      isRetro||isSkyRetro?'ruby':it.vedic?'plum':it.p==='moon'?'lunar':'gold';
     var facts=isAspect ? [orbitNumber.format(degree)+'°', (it.orb<.01?'أقل من ٠٫٠١°':orbitNumber.format(it.orb)+'°')+' عن الدقة · '+(it.app?'تقترب':'تبتعد')] : [it.sub,it.line];
     var preview=isPhase?'':it.ecl?it.ecl.lead:isAspect?ASPT[it.asp]:isRetro?('في برج '+SG[it.s]+'. '+(RETRO[it.p]||'').replace(/^و/,'')):
       (signRead(it.p,it.s)||(INTRO[it.p]||'').replace('{s}',SG[it.s]));
@@ -559,15 +560,18 @@
     var embedded = root.hasAttribute('data-sky-transits');
     if (school !== 'western' && school !== 'vedic') school = embedded ? 'western' : '';
     var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
-    var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow' || (embedded && i.kind === 'vedic'); });
-    var rest = visible.filter(function (i) { return now.indexOf(i) < 0; });
+    var slow = embedded?visible.filter(function(i){return i.kind==='slow'||(i.kind==='vedic'&&SLOW[i.p]);}):[];
+    var now = visible.filter(function (i) {
+      return slow.indexOf(i)<0&&(i.kind === 'now' || i.kind === 'slow' || (embedded && i.kind === 'vedic'));
+    });
+    var rest = visible.filter(function (i) { return now.indexOf(i)<0&&slow.indexOf(i)<0; });
     var schoolURL = function (s) {
       if(embedded && parsedDate(new URLSearchParams(location.search))==null) return skyURL(new URLSearchParams({school:s}));
       return pageURL(null,s);
     };
     var showCard = function (it) { return embedded?homeCard(it,school):oneCard(it,school); };
     var cardList = function (label) {
-      return embedded?'<div class="nt-track nt-sky-editorial-track" role="region" tabindex="0" aria-label="'+esc(label)+'">':'<div class="nt-list">';
+      return embedded?'<div class="nt-track nt-sky-editorial-track nt-sky-complete-list" role="region" aria-label="'+esc(label)+'">':'<div class="nt-list">';
     };
     var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
     var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
@@ -583,6 +587,7 @@
     }).join('') + '</nav><div class="nt-body">';
     var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
     if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2>' + cardList(listTitle) + now.map(showCard).join('') + '</div>';
+    if (slow.length) h += '<h2 class="nt-sec">العبورات البطيئة</h2>' + cardList('العبورات البطيئة') + slow.map(showCard).join('') + '</div>';
     if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2>' + cardList('بقية العبورات') + rest.map(showCard).join('') + '</div>';
     if (!visible.length) h += '<p class="nt-empty">لا توجد عبورات لهذا الاختيار.</p>';
     h += '</div></div>';
