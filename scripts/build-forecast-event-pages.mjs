@@ -71,14 +71,36 @@ const readStart='<div class="aq-event-reading">';
 const readEnd='</div>\n<footer class="aq-event-footer">';
 const aspectScript='<script defer src="/assets/js/forecast-event-editorial.js?v=1"></script>';
 const patched=new Map();
+function seoFor(heading,description,href){
+ if(href===baseIndex)return {title:'الزوايا الفلكية والعبورات: تأثيرها على الأبراج حسب التاريخ | عقيق أسترو',desc:'تصفّح القراءات المؤرخة لزوايا الكواكب والتراجعات والانتقالات ومواضع القمر، واختر برجك والتاريخ للاطلاع على التوقيت والدلالة الفلكية.'};
+ const [event,sign,when,...rest]=heading.split(' · ');
+ if(!event||!sign||!when||rest.length)throw Error('Unexpected event heading: '+heading);
+ const date=when.replace(/^[^،]+،\s*/,'');
+ const slug=href.split('/').filter(Boolean).at(-1),extended=slug.startsWith('long-angle-'),quick=slug.startsWith('quick-');
+ const topic=extended?'تأثير ممتد':quick?'تأثير متغير':'تأثيره';
+ const title=`${event}: ${topic} على ${sign} | ${date}`;
+ const lead=String(description||'').trim();
+ let summary;
+ if(/^في قراءة برج/.test(lead)) summary=lead;
+ else if(extended) summary='قراءة للتأثير الممتد للزاوية وسياق الكواكب وتوقيت اكتمالها بتوقيت القاهرة.';
+ else if(quick) summary='قراءة لسياق الزاوية المتغير بحسب مواضع الكواكب وتوقيت القراءة.';
+ else if(/^retro-/.test(slug)) summary='قراءة لدلالات التراجع ونطاق تأثيره العام في هذه الفترة، مع سياقه الفلكي.';
+ else if(/^moon-in-/.test(slug)) summary='قراءة لدلالات موضع القمر وبيته بالنسبة إلى برجك، وطور القمر في هذا التاريخ.';
+ else if(/^solar-context|^ingress-/.test(slug)) summary='قراءة لسياق انتقال الكوكب ودلالاته على مجالات الحياة المرتبطة ببرجك.';
+ else summary='قراءة للحدث الفلكي ودلالاته على برجك، مع توقيته بتوقيت القاهرة.';
+ return {title,desc:`${event} · ${sign} · ${date}. ${summary}`};
+}
+function social(title,desc,absolute,hub){return `<meta property="og:type" content="${hub?'website':'article'}"><meta property="og:locale" content="ar_AR"><meta property="og:description" content="${esc(desc)}">\n<meta property="og:image" content="https://aqeeqastro.com/assets/images/og-aqeeq-2.png">\n<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://aqeeqastro.com/assets/images/og-aqeeq-2.png">\n<script type="application/ld+json">${JSON.stringify(hub?{"@context":"https://schema.org","@type":"CollectionPage","@id":absolute,url:absolute,name:title,description:desc,inLanguage:"ar"}:{"@context":"https://schema.org","@type":"Article",headline:title,description:desc,url:absolute,mainEntityOfPage:absolute,inLanguage:"ar",publisher:{"@type":"Organization",name:"عقيق أسترو",url:origin+"/"}}).replace(/</g,'\\u003c')}</script>`}
 function html({heading,description,href,content}){
   const absolute=origin+href;
+  const {title,desc}=seoFor(heading,description,href);
   return `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(heading)} | عقيق أسترو</title>
-<meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${absolute}"><meta property="og:url" content="${absolute}">
-<meta property="og:site_name" content="عقيق أسترو"><meta property="og:title" content="${esc(heading)}">
+<meta property="og:site_name" content="عقيق أسترو"><meta property="og:title" content="${esc(title)}">
+${social(title,desc,absolute,href===baseIndex)}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
 <link rel="stylesheet" href="/assets/css/forecast-event-page.css?v=1"></head>
 <body data-aq-public-reading="forecast-event">${shell}${content}</body></html>\n`;
