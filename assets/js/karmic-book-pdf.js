@@ -163,6 +163,63 @@ function organize(m){
  sections.forEach((s,i)=>{let title=String(s.title),key=exact?assignment[1][i]:fallbackTheme(title,i);grouped[key].sections.push({title,blocks:blocks(s.blocks),source:i});});
  return themes.map(([k])=>grouped[k]).filter(g=>g.sections.length);
 }
+/* Topic-specific visual exercises. These are prompts for the reader, not scores,
+ * new paid interpretations, or claims inferred from the date of birth. */
+const visualCards={
+ P:{h:270,title:'دائرة النمط المتكرر',hint:'تتبّع ما يحدث قبل رد فعلك وما يترتب عليه.'},
+ F:{h:334,title:'من البيت إلى الحاضر',hint:'ميّز ما تريد الاحتفاظ به مما تريد مراجعته.'},
+ R:{h:345,title:'مساحة العلاقة المتبادلة',hint:'ما الذي تحتاجه أنت؟ وما الذي يحتاجه الطرف الآخر؟'},
+ M:{h:365,title:'جدول مراجعة المال والعمل',hint:'دوّن مثالًا من واقعك أمام كل مجال.'},
+ D:{h:270,title:'خريطة اتخاذ القرار',hint:'مرّ بهذه المحطات قبل الحسم.'},
+ B:{h:270,title:'خريطة ملاحظة يومية',hint:'لاحظ دون إصدار حكم على نفسك.'},
+ A:{h:356,title:'خطة تطبيق شخصية',hint:'اختر خطوتين صغيرتين ووقتًا لمراجعتهما.'}
+};
+function sketchBox(c,x,y,w,h,headline,detail){
+ rect(c,x,y,w,h,C.paper,'#D9C8AA');
+ fit(c,headline,x+w/2,y+(detail?29:h/2),34,w-24,{align:'center',bold:true,color:C.wine});
+ if(detail)fit(c,detail,x+w/2,y+65,25,w-20,{align:'center',color:C.muted});
+}
+function arrow(c,x1,y1,x2,y2){line(c,[[x1,y1],[x2,y2]],C.gold,2.6);let a=Math.atan2(y2-y1,x2-x1),l=11;line(c,[[x2-l*Math.cos(a-.48),y2-l*Math.sin(a-.48)],[x2,y2],[x2-l*Math.cos(a+.48),y2-l*Math.sin(a+.48)]],C.gold,2.6);}
+function drawVisual(c,item){
+ const key=item.key,v=visualCards[key],y=item.y,h=v.h,mid=W/2;
+ rect(c,M,y,CW,h,C.soft);rect(c,R-5,y,5,h,C.gold);
+ txt(c,v.title,R-28,y+34,35,{title:true,bold:true,color:C.wine});
+ const boxY=y+82,iw=CW-56,ix=M+28;
+ if(key==='P'||key==='D'||key==='B'){
+   const labels=key==='P'?[['الموقف','ما الذي حدث؟'],['رد الفعل','ما الذي فعلته؟'],['النتيجة','ما الذي تكرر؟']]:key==='D'?[['الخيار','ما المتاح؟'],['الأثر','ما الذي قد يتغير؟'],['القرار','ما الأنسب الآن؟']]:[['الموقف','ما الذي حدث؟'],['الإحساس','ماذا لاحظت؟'],['الاستجابة','ماذا احتجت؟']];
+   const bw=(iw-80)/3;
+   labels.forEach((a,i)=>{let x=R-28-bw-i*(bw+40);sketchBox(c,x,boxY,bw,98,a[0],a[1]);if(i<2)arrow(c,x-7,boxY+49,x-33,boxY+49);});
+   if(key==='P'){let x1=ix+bw/2,x2=R-28-bw/2;line(c,[[x1,boxY+99],[x1,boxY+122],[x2,boxY+122]],C.gold,2);arrow(c,x2,boxY+122,x2,boxY+101);}
+ }else if(key==='F'){
+   const topW=375,botW=360,topY=boxY,botY=y+190;
+   sketchBox(c,mid-topW/2,topY,topW,74,'ما تعلّمته في البيت','');
+   const bx1=M+60,bx2=R-60-botW;
+   line(c,[[mid,topY+74],[mid,topY+89]],C.gold,2.3);
+   line(c,[[bx1+botW/2,topY+89],[bx2+botW/2,topY+89]],C.gold,2.3);
+   arrow(c,bx1+botW/2,topY+89,bx1+botW/2,botY);arrow(c,bx2+botW/2,topY+89,bx2+botW/2,botY);
+   sketchBox(c,bx2,botY,botW,75,'ما أحتفظ به','');sketchBox(c,bx1,botY,botW,75,'ما أعيد النظر فيه','');
+ }else if(key==='R'){
+   const cy=y+176,r=92,dx=48;
+   circle(c,mid-dx,cy,r,'#FBF6EB',C.gold,2.1);circle(c,mid+dx,cy,r,null,C.wine,2.1);
+   // Three labels remain outside the narrow overlap and point to the relevant areas.
+   const lx=mid-350,rx=mid+350,ty=cy-5;
+   fit(c,'احتياج الآخر',lx,ty,32,235,{align:'center',bold:true,color:C.wine});
+   fit(c,'احتياجي',rx,ty,32,235,{align:'center',bold:true,color:C.wine});
+   line(c,[[lx+105,ty+25],[mid-dx-r,ty+25]],C.gold,2);
+   line(c,[[rx-82,ty+25],[mid+dx+r,ty+25]],C.gold,2);
+   const cy2=cy-13;
+   txt(c,'اتفاق',mid,cy2,25,{align:'center',bold:true,color:C.wine});
+   txt(c,'مشترك',mid,cy2+33,24,{align:'center',color:C.wine});
+ }else{
+   const columns=key==='M'?['مجال المراجعة','ملاحظتي']:['الخطوة','متى؟','كيف أراجعها؟'];
+   const rows=key==='M'?[['الوقت والجهد',''],['الدخل والفرص',''],['حدودي في العمل','']]:[['١','',''],['٢','','']];
+   const widths=key==='M'?[iw*.42,iw*.58]:[iw*.37,iw*.25,iw*.38];
+   const headH=50,rowH=key==='M'?55:80;let xx=R-28;
+   columns.forEach((label,i)=>{xx-=widths[i];rect(c,xx,boxY,widths[i],headH,C.wine,'#E9DCC5');fit(c,label,xx+widths[i]/2,boxY+25,29,widths[i]-18,{bold:true,align:'center',color:C.white});});
+   rows.forEach((row,i)=>{let x=R-28,yy=boxY+headH+i*rowH;row.forEach((val,j)=>{x-=widths[j];rect(c,x,yy,widths[j],rowH,C.paper,'#D9C8AA');if(val)fit(c,val,x+widths[j]-16,yy+rowH/2,29,widths[j]-30,{bold:true,color:C.wine});if(!val||key==='A')line(c,[[x+21,yy+rowH-16],[x+widths[j]-(val?65:21),yy+rowH-16]],'#D9C8AA',1.8);});});
+ }
+ fit(c,v.hint,R-28,y+h-27,29,CW-56,{color:C.muted});
+}
 function layout(c,m){
  let groups=organize(m),pages=[],toc=[],p=null,y=0,g,sTitle='';
  const bottom=1580;
@@ -175,6 +232,8 @@ function layout(c,m){
  function carry(){fresh(true);if(sTitle)sub(sTitle,true);}
  for(g of groups){
    sTitle='';toc.push({title:g.title,index:pages.length});fresh();
+   const hasSpecificCycle=g.key==='P'&&g.sections.some(s=>s.title==='كيف يهتز القناع'&&/ضغط/.test(s.blocks.map(b=>b.v).join(' '))&&/استراحة/.test(s.blocks.map(b=>b.v).join(' '))&&/المحاكمة/.test(s.blocks.map(b=>b.v).join(' ')));
+   if(visualCards[g.key]&&!hasSpecificCycle){p.items.push({type:'visual',key:g.key,y:340});y=340+visualCards[g.key].h+48;}
    for(let section of g.sections){
      const nonempty=section.blocks.filter(b=>b.v.trim());
      if(!nonempty.length){if(y+90>bottom)fresh(true);sub(section.title);continue;}
@@ -239,6 +298,7 @@ function content(c,p){
   if(item.type==='sub'){
    rect(c,M,item.y-18,CW,66,C.soft);rect(c,R-5,item.y-18,5,66,C.gold);
    fit(c,item.title+(item.continued?' - تابع':''),R-25,item.y+16,39,CW-52,{title:true,bold:true,color:C.wine});
+  }else if(item.type==='visual'){drawVisual(c,item);
   }else if(item.type==='cycle'){
    const labels=['ضغط','استراحة','محاكمة'],w=(CW-96)/3;
    labels.forEach((label,i)=>{let x=R-w-i*(w+48);rect(c,x,item.y,w,108,C.soft);line(c,[[x,item.y],[x+w,item.y]],C.gold,3);txt(c,label,x+w/2,item.y+56,38,{align:'center',bold:true,color:C.wine});if(i<2)txt(c,'←',x-24,item.y+56,38,{align:'center',ltr:true,color:C.gold});});
