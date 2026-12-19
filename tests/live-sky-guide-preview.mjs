@@ -16,6 +16,8 @@ try {
     assert.ok(await general.locator('p').count()>25);
     assert.equal(await page.locator('#sky .aq-elements-guide-head .aq-sky-guide-badge').count(),6);
     assert.equal(await tabs.count(),6);
+    assert.equal(await divider.evaluate(e=>e.tagName),'HR');
+    assert.equal(await divider.evaluate(e=>Math.round(e.getBoundingClientRect().height)),1);
     const readingOrder=await page.evaluate(()=>['.aq-sky-guide-full','.aq-sky-guide-break','#aq-planets-guide'].map(x=>document.querySelector(x).getBoundingClientRect().top));
     assert.ok(readingOrder[0]<readingOrder[1] && readingOrder[1]<readingOrder[2]);
     assert.equal(await first.evaluate(el=>el.closest('[role=tabpanel]')),null);
