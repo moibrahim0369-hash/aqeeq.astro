@@ -41,13 +41,11 @@
         }
       }
       button.append(data);
-      if(isMoon){
-        const name=button.querySelector('.swc-pc-t > b');
-        if(name){
-          const heading=node('span','aq-sky-moon-heading');
-          name.before(heading);
-          heading.append(name);
-        }
+      const name=button.querySelector('.swc-pc-t > b');
+      if(name){
+        const heading=node('span','aq-sky-planet-heading');
+        name.before(heading);
+        heading.append(name);
       }
       const action=button.querySelector('.swc-pc-go');
       if(action){
@@ -63,9 +61,9 @@
       }
     }
     const data=button.querySelector('.aq-sky-planet-data');
-    const houseBox=isMoon?(button.querySelector('.aq-sky-moon-heading')||data):data;
+    const houseBox=button.querySelector('.aq-sky-planet-heading')||data;
     let house=houseBox.querySelector('.aq-sky-house-chip');
-    if(local){if(!house){house=node('span','aq-sky-house-chip');if(isMoon)houseBox.append(house);else houseBox.prepend(house);}
+    if(local){if(!house){house=node('span','aq-sky-house-chip');houseBox.append(house);}
       house.textContent='البيت '+digits.format(local);house.title='البيت في خريطة السماء حسب الوقت والمدينة';
     }else house?.remove();
     if(isMoon){
@@ -87,7 +85,7 @@
         line.lastElementChild.append(value);
       }
     }
-    const durationBox=isMoon?button:data;
+    const durationBox=button;
     const duration=durationBox.querySelector('.aq-sky-stay-chip');
     if(duration && (!time||duration.dataset.snap!==String(time.ms)))duration.remove();
     if(!time||!bounds[k]||idx<0||duration?.isConnected)return;
@@ -135,7 +133,11 @@
         }
         if(exit>ms){
           const delta=exit-ms;
-          const words=delta<2*day?'نحو '+digits.format(Math.max(1,Math.round(delta/hour)))+' ساعة':'نحو '+digits.format(Math.max(1,Math.round(delta/day)))+' يومًا';
+          const inHours=delta<2*day;
+          const count=Math.max(1,Math.round(delta/(inHours?hour:day)));
+          const plural=count>=3&&count<=10;
+          const unit=inHours?(plural?'ساعات':'ساعة'):(plural?'أيام':'يومًا');
+          const words='نحو '+digits.format(count)+' '+unit;
           const chip=node('span','aq-sky-stay-chip','باقٍ في البرج: '+words);
           if(delta<=day)chip.classList.add('is-near-exit');
           chip.dataset.snap=String(ms);

@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 await mkdir('live-sky-guide-preview',{recursive:true});
 const browser=await chromium.launch({args:['--no-sandbox']});
 try {
-  for (const width of [360,390,1440]) {
+  for (const width of [320,360,390,1440]) {
     const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
     await page.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});
     const general=page.locator('.aq-sky-guide-full'), divider=page.locator('.aq-sky-guide-break');
@@ -17,11 +17,14 @@ try {
     await sun.locator('.aq-sky-house-chip').waitFor({state:'visible',timeout:15000});
     await sun.locator('.aq-sky-stay-chip').waitFor({state:'visible',timeout:20000});
     assert.match(await sun.innerText(),/عرض التفاصيل/);
-    assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|يومًا)/);
+    assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
     assert.match(await sun.locator('.swc-pc-t small').innerText(),/^في .+ · الدرجة [0-9]+°/);
     assert.equal(await sun.locator('bdi.aq-sky-degree-value').getAttribute('dir'),'ltr');
     assert.equal(await page.locator('#swc-pgrid .is-retro .aq-sky-retro-mark').count(),await page.locator('#swc-pgrid .is-retro .swc-pc-st').count());
+    assert.equal(await rows.locator('.aq-sky-planet-heading .aq-sky-house-chip').count(),10);
+    assert.ok(await rows.locator('.aq-sky-planet-data .swc-pc-st.is-direct').count()>0);
+    assert.ok(await rows.evaluateAll(cards=>cards.every(card=>card.getBoundingClientRect().height>=111&&card.scrollWidth<=card.clientWidth+1)));
     const gap=await rows.evaluateAll(([a,b])=>b.getBoundingClientRect().top-a.getBoundingClientRect().bottom);
     assert.ok(gap>=14);
     const surfaces=await sun.evaluate(e=>{
@@ -39,7 +42,7 @@ try {
     await rows.nth(4).evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/planet-details-${width}.png`,animations:'disabled'});
     const moonRow=page.locator('#swc-pgrid .aq-sky-planet-row[data-k="moon"]');
-    await moonRow.locator('.aq-sky-moon-heading .aq-sky-house-chip').waitFor({state:'visible'});
+    await moonRow.locator('.aq-sky-planet-heading .aq-sky-house-chip').waitFor({state:'visible'});
     const phase=page.locator('#swc-moon .swc-moon-txt > b');
     assert.equal(await moonRow.locator('.aq-sky-moon-phase').innerText(),'الطور: '+await phase.textContent());
     const moonDuration=moonRow.locator(':scope > .aq-sky-stay-chip');
