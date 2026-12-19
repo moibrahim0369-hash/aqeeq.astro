@@ -290,25 +290,46 @@
   }
 
   /* ---------- PDF: the branded file from the locked bucket, streamed by the gated function ---------- */
+  var bookPdfReady = null;
+  function loadBookPdf() {
+    if (window.AqeeqKarmicBookPDF) return Promise.resolve(window.AqeeqKarmicBookPDF);
+    if (!bookPdfReady) bookPdfReady = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = '/assets/js/karmic-book-pdf.js?v=20261219-book1';
+      script.onload = function () { window.AqeeqKarmicBookPDF ? resolve(window.AqeeqKarmicBookPDF) : reject(Error('book renderer')); };
+      script.onerror = function () { reject(Error('book renderer')); };
+      document.head.appendChild(script);
+    }).catch(function (e) { bookPdfReady = null; throw e; });
+    return bookPdfReady;
+  }
   async function downloadPdf(btn) {
-    var date = S.date; if (!date) return;
+    var date = S.date, triad = S.triad, code = S.code, person = el('kt-name');
+    if (!date || !triad || !code || S.mode !== 'open') return;
+    person = person ? person.value.trim() : '';
     var old = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'جاري التحضير…'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'جاري تجهيز كتابك…'; }
     try {
       var sb = window.aqeeqSupabase, ses = null;
       try { ses = sb && sb.auth ? (await sb.auth.getSession()).data.session : null; } catch (e) { ses = null; }
-      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (ses && ses.access_token ? ses.access_token : KEY) }, body: JSON.stringify({ mode: 'pdf', date: date, review: window.AQ_REVIEW_OPEN === true }) });
-      if (!r.ok) throw new Error('http ' + r.status);
-      var blob = await r.blob();
-      var cd = r.headers.get('Content-Disposition') || '', m = /filename="([^"]+)"/.exec(cd);
-      var name = m ? m[1] : ('aqeeq-karmic-' + (S.code || 'report') + '.pdf');
+      /* Reauthorize this exact date. Never use public excerpts or stale state as paid content. */
+      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (ses && ses.access_token ? ses.access_token : KEY) }, body: JSON.stringify({ mode: 'report', date: date, review: window.AQ_REVIEW_OPEN === true }), cache: 'no-store' });
+      if (!r.ok) throw Error('http ' + r.status);
+      var j = await r.json();
+      if (!j || j.code !== code || !j.report) throw Error('report identity');
+      if (S.date !== date || S.triad !== triad || ctx().date !== date || ctx().triad !== triad) throw Error('selection changed');
+      var renderer = await loadBookPdf();
+      var bytes = await renderer.build({date: date, triad: triad, code: code, person: person, report: j.report}, {progress: function (n, total) {
+        if (btn) btn.textContent = 'جاري تجهيز الصفحة ' + n + ' من ' + total;
+      }});
+      if (S.date !== date || S.triad !== triad || ctx().date !== date || ctx().triad !== triad) throw Error('selection changed');
+      var blob = new Blob([bytes], {type: 'application/pdf'});
       var u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(u); }, 20000);
-      if (btn) { btn.textContent = 'تم التحميل'; setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2500); }
+      a.href = u; a.download = 'aqeeq-karmic-' + triad + '.pdf'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+      if (btn) { btn.textContent = 'تم تجهيز الملف'; setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2500); }
     } catch (e) {
-      if (btn) { btn.disabled = false; btn.textContent = old; }
-      printReport(); /* fallback: the printable page still works */
+      /* Paid reading stays accessible in the page; do not silently give an old or incorrect PDF. */
+      if (btn) { btn.disabled = false; btn.textContent = 'تعذّر التجهيز — حاول مجددًا'; setTimeout(function () { if (!btn.disabled) btn.textContent = old; }, 4500); }
     }
   }
 
@@ -356,3 +377,4 @@
     vst.textContent = '.kt-verbar{display:flex;gap:8px;margin:10px 0 4px}.kt-ver{flex:1;border:1px solid #e3d3b3;background:#fff;color:#7d6a52;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}.kt-ver.on{background:#650d35;border-color:#650d35;color:#fff}';
     document.head.appendChild(vst);
 })();
+
