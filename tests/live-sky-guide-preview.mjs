@@ -139,6 +139,39 @@ try {
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
   }
+  for(const width of [390,1440]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    const route='http://127.0.0.1:8765/live-sky/?view=transits&at=1797739200000';
+    await page.goto(route+'#sky',{waitUntil:'domcontentloaded'});
+    const panel=page.locator('#swp-transits');
+    const western=panel.locator('.nt-editorial').first();
+    await western.waitFor({state:'visible',timeout:25000});
+    assert.equal(await western.locator('.nt-ed-tags i').innerText(),'غربي');
+    assert.ok(await western.locator('.nt-ed-art :is(svg,img)').count()>0);
+    const height=async c=>Math.round((await c.boundingBox()).height);
+    assert.equal(await height(western),width===390?273:272);
+    assert.ok(await panel.locator('.nt-sky-editorial-track').first().evaluate(el=>el.scrollWidth>el.clientWidth));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
+    await western.locator('.nt-ed-cta').click();
+    await panel.locator('.nt-reading-title').waitFor({state:'visible'});
+    await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
+    assert.ok(new URL(page.url()).searchParams.get('t'));
+    await page.goBack();
+    await western.waitFor({state:'visible'});
+    await panel.locator('.nt-chips a').filter({hasText:'الفيدي'}).click();
+    const vedic=panel.locator('.nt-editorial').first();
+    await vedic.waitFor({state:'visible'});
+    assert.equal(await vedic.locator('.nt-ed-tags i').innerText(),'فيدي');
+    assert.equal(await height(vedic),await height(western));
+    assert.ok((await vedic.getAttribute('href')).includes('school=vedic'));
+    await vedic.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/transits-vedic-${width}.png`,animations:'disabled'});
+    await vedic.locator('.nt-ed-cta').click();
+    await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
+    await page.close();
+  }
   const clockPage=await browser.newPage({viewport:{width:390,height:900}});
   await clockPage.clock.install({time:new Date('2026-12-19T12:00:00Z')});
   await clockPage.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});

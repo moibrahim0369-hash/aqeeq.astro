@@ -268,18 +268,18 @@
     return skyURL(q);
   }
   var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
-  function homeCard(it) {
-    var href=pageURL(it.id), isAspect=it.kind==='aspect', isRetro=it.kind==='retro';
+  function homeCard(it, school) {
+    var href=pageURL(it.id,typeof school==='string'?school:undefined), isAspect=it.kind==='aspect', isRetro=it.kind==='retro', isPhase=it.kind==='phase';
     var degree=isAspect?ASPA[it.asp]:null;
-    var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
+    var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':isPhase?'طور القمر':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
     var mode=isAspect?(['square','opp'].includes(it.asp)?'ruby':it.asp==='conj'?'gold':'jade'):
       isRetro?'ruby':it.vedic?'plum':it.p==='moon'?'lunar':'gold';
     var facts=isAspect ? [orbitNumber.format(degree)+'°', (it.orb<.01?'أقل من ٠٫٠١°':orbitNumber.format(it.orb)+'°')+' عن الدقة · '+(it.app?'تقترب':'تبتعد')] : [it.sub,it.line];
-    var preview=it.ecl?it.ecl.lead:isAspect?ASPT[it.asp]:isRetro?('في برج '+SG[it.s]+'. '+(RETRO[it.p]||'').replace(/^و/,'')):
+    var preview=isPhase?'':it.ecl?it.ecl.lead:isAspect?ASPT[it.asp]:isRetro?('في برج '+SG[it.s]+'. '+(RETRO[it.p]||'').replace(/^و/,'')):
       (signRead(it.p,it.s)||(INTRO[it.p]||'').replace('{s}',SG[it.s]));
     var points=isAspect?[[it.sA,it.p],[it.sB,it.q]]:[[it.s,it.p]];
     var art=typeof window.AqHomeTransitArt==='function' && window.AqHomeTransitArt(points,degree,it.p==='moon'&&it.e!=null?phaseName(it.e):'');
-    var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':it.ecl?'تعمّق في القراءة':'تعمّق في العبور';
+    var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
     return '<a class="nt-card nt-editorial nt-ed-'+mode+'" href="'+esc(href)+'" data-id="'+esc(it.id)+'" data-kind="'+esc(it.kind)+'">'+
       '<span class="nt-ed-heading"><strong>'+esc(it.title)+'</strong><span class="nt-ed-tags"><b>'+esc(status)+'</b><i>'+esc(it.school)+'</i></span></span>'+
       '<span class="nt-ed-copy"><span class="nt-ed-facts">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>'+
@@ -560,7 +560,10 @@
     var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow' || (embedded && i.kind === 'vedic'); });
     var rest = visible.filter(function (i) { return now.indexOf(i) < 0; });
     var schoolURL = function (s) { return pageURL(null,s); };
-    var showCard = function (it) { return oneCard(it,school); };
+    var showCard = function (it) { return embedded?homeCard(it,school):oneCard(it,school); };
+    var cardList = function (label) {
+      return embedded?'<div class="nt-list nt-track nt-sky-editorial-track" role="region" tabindex="0" aria-label="'+esc(label)+'">':'<div class="nt-list">';
+    };
     var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
     var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
     var today = new Date(nowMs()).toDateString() === new Date().toDateString();
@@ -574,8 +577,8 @@
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
     var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
-    if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2><div class="nt-list">' + now.map(showCard).join('') + '</div>';
-    if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(showCard).join('') + '</div>';
+    if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2>' + cardList(listTitle) + now.map(showCard).join('') + '</div>';
+    if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2>' + cardList('بقية العبورات') + rest.map(showCard).join('') + '</div>';
     if (!visible.length) h += '<p class="nt-empty">لا توجد عبورات لهذا الاختيار.</p>';
     h += '</div></div>';
     root.innerHTML = h;
