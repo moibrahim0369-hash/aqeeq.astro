@@ -1084,9 +1084,9 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     + 'color:#6A2038!important;opacity:1!important;transform:none!important;margin-inline-start:auto!important}'
     + '.swc-pc .swc-pc-go svg{width:10px!important;height:10px!important;stroke:#c2ac86!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}'
     + '.swc-pc:hover .swc-pc-go,.swc-pc:focus-visible .swc-pc-go{background:none!important;box-shadow:none!important;color:#8A2646!important}'
-    + '.swc-pc .swc-pc-m,.swc-pc .swc-pc-m *{color:#B08A3E!important;-webkit-text-fill-color:#B08A3E!important}'
-    + '.swc-pc .swc-pc-m svg,.swc-pc .swc-pc-m svg *{stroke:#B08A3E!important}'
-    + '.swc-pc .swc-pc-m svg [fill]:not([fill="none"]){fill:#B08A3E!important}'
+    + '.swc-pc:not(.aq-sky-planet-row) .swc-pc-m,.swc-pc:not(.aq-sky-planet-row) .swc-pc-m *{color:#B08A3E!important;-webkit-text-fill-color:#B08A3E!important}'
+    + '.swc-pc:not(.aq-sky-planet-row) .swc-pc-m svg,.swc-pc:not(.aq-sky-planet-row) .swc-pc-m svg *{stroke:#B08A3E!important}'
+    + '.swc-pc:not(.aq-sky-planet-row) .swc-pc-m svg [fill]:not([fill="none"]){fill:#B08A3E!important}'
     + '.aq-shine{background-image:linear-gradient(165deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 32%,rgba(0,0,0,.06) 62%,rgba(0,0,0,.16) 100%)!important;'
     + 'background-color:#7E2340!important;box-shadow:0 4px 12px rgba(92,21,48,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.20)!important;'
     + 'border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}';
@@ -1136,7 +1136,7 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
   }
   function paint() {
     [].forEach.call(document.querySelectorAll('.swc-pc-go'), arrow);
-    [].forEach.call(document.querySelectorAll('.swc-pc .swc-pc-m'), function (m) {
+    [].forEach.call(document.querySelectorAll('.swc-pc:not(.aq-sky-planet-row) .swc-pc-m'), function (m) {
       m.style.setProperty('color', '#B08A3E', 'important');
       m.style.setProperty('-webkit-text-fill-color', '#B08A3E', 'important');
       [].forEach.call(m.querySelectorAll('*'), function (el) {
