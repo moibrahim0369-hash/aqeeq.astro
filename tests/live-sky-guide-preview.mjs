@@ -133,4 +133,39 @@ try {
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
   }
+  const clockPage=await browser.newPage({viewport:{width:390,height:900}});
+  await clockPage.clock.install({time:new Date('2026-12-19T12:00:00Z')});
+  await clockPage.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});
+  const clockSun=clockPage.locator('#swc-pgrid [data-k="sun"]');
+  const ready=clockSun.locator('.aq-sky-stay-chip[data-state="ready"]');
+  const position=clockSun.locator('.swc-pc-t small');
+  const cap=clockPage.locator('#swc-cap');
+  await ready.waitFor({state:'visible',timeout:20000});
+  const first=await position.textContent();
+  const lessThan=(s)=>{
+    const n=Number(s.match(/[0-9]+/)?.[0]);
+    return /ساعة|ساعات/.test(s)?n:24*n;
+  };
+  const before=lessThan(await ready.innerText());
+  await clockPage.clock.setSystemTime(new Date('2026-12-20T12:00:00Z'));
+  await clockPage.clock.fastForward(61000);
+  await clockPage.waitForFunction(()=>document.querySelector('#swc-cap')?.textContent.includes('20/12/2026'));
+  assert.match(await position.textContent(),/في القوس/);
+  assert.notEqual(await position.textContent(),first);
+  assert.ok(lessThan(await ready.innerText())<before);
+  await clockPage.clock.setSystemTime(new Date('2026-12-22T12:00:00Z'));
+  await clockPage.clock.fastForward(61000);
+  await clockPage.waitForFunction(()=>document.querySelector('#swc-cap')?.textContent.includes('22/12/2026'));
+  assert.match(await position.textContent(),/في الجدي/);
+  await clockPage.locator('#swc [data-off="1"]').click();
+  const fixed=await cap.textContent();
+  const fixedDegree=await position.textContent();
+  const fixedDuration=await ready.innerText();
+  assert.doesNotMatch(fixed,/الآن/);
+  await clockPage.clock.setSystemTime(new Date('2026-12-24T12:00:00Z'));
+  await clockPage.clock.fastForward(61000);
+  assert.equal(await cap.textContent(),fixed);
+  assert.equal(await position.textContent(),fixedDegree);
+  assert.equal(await ready.innerText(),fixedDuration);
+  await clockPage.close();
 } finally {await browser.close();}
