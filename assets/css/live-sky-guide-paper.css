@@ -60,5 +60,5 @@ html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full
   clip-path:inset(0 -100vmax);
 }
 html body.aq-live-sky-tabs #sky :is(.aq-sky-contexts > article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
-  --aq-sky-band:#f8f1e7;
+  --aq-sky-band:#f8f1e7!important;
 }
