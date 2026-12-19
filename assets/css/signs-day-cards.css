@@ -1,3 +1,258 @@
+/* Native daily horoscope only: presentation, never visibility or routing.
+   First layer intentionally wins over the legacy layered !important rules.
+   Keep this block before aq-sign-day so shared sky/home styles stay untouched. */
+@layer aqHoroscopePolish {
+  #signs[data-aq-horoscope-page] {
+    --hp-paper:#fffdf9; --hp-cream:#f9f5ed; --hp-ink:#382b2a;
+    --hp-wine:#632239; --hp-deep:#471728; --hp-gold:#a9864e;
+    --hp-line:#e3d8c5; --hp-shadow:0 5px 18px #4f2b2010;
+  }
+  #signs[data-aq-horoscope-page] > .wrap {
+    box-sizing:border-box!important; width:min(100% - 28px, 960px)!important;
+    max-width:960px!important; margin-inline:auto!important; padding-inline:0!important;
+  }
+  #signs[data-aq-horoscope-page] .center > .aq-horoscope-kicker {
+    font-size:.83rem!important; color:#795f3e!important; letter-spacing:0!important;
+  }
+  #signs[data-aq-horoscope-page] .center > .aq-sky-pulse-title {
+    background:transparent!important; border:0!important; box-shadow:none!important;
+    color:var(--hp-wine)!important; font-size:clamp(1.55rem,5.7vw,2.2rem)!important;
+    line-height:1.35!important; padding:4px 0!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-cur > .sg-bar[data-aq-element] {
+    inline-size:100%!important; inset-inline-start:auto!important;
+    padding:clamp(14px,3.5vw,24px)!important; gap:10px!important;
+    border:1px solid var(--hp-line)!important; border-radius:20px!important;
+    background:linear-gradient(110deg,#fffdf9,#f6eddb)!important;
+    box-shadow:var(--hp-shadow)!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-cur .sg-bar-l1 b {
+    color:var(--hp-wine)!important; font-size:clamp(1.35rem,5.15vw,2rem)!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-cur .sg-bar .sg-bd {
+    background:#fffdf8!important; border:1px solid #c9ab76!important; box-shadow:none!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-cur .sg-chg {
+    background:#fffdf8!important; box-shadow:none!important;
+    font-size:.84rem!important; border-color:#cbb68f!important;
+    white-space:normal!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-cur .aq-zodiac-facts small {font-size:.82rem!important; font-weight:650!important}
+  #signs[data-aq-horoscope-page] #sg-cur .sg-bar-l2 i {font-size:.75rem!important; box-shadow:none!important}
+  #signs[data-aq-horoscope-page] #panel {
+    box-sizing:border-box!important; max-inline-size:100%!important; min-inline-size:0!important;
+    padding-inline:0!important; border:0!important; box-shadow:none!important;
+  }
+  #signs[data-aq-horoscope-page] #panel > .sgq-sp:first-child {height:18px!important}
+  #signs[data-aq-horoscope-page] #panel .sgday-tab-row {
+    grid-template-columns:repeat(5,minmax(0,1fr))!important; gap:5px!important;
+    padding:5px!important; border:1px solid var(--hp-line)!important;
+    background:#eee7db!important; border-radius:15px!important; box-shadow:none!important;
+    margin:0 0 18px!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button {
+    min-height:58px!important; padding:7px 4px!important; border-radius:11px!important;
+    background:transparent!important; border:1px solid transparent!important;
+    box-shadow:none!important; color:var(--hp-wine)!important; font-size:.88rem!important;
+    font-weight:700!important; line-height:1.4!important;
+    white-space:normal!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button[aria-selected=true] {
+    background:var(--hp-wine)!important; color:#fff9ee!important; border-color:var(--hp-wine)!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button[aria-selected=true] :is(span,i,svg) {
+    color:#fff9ee!important; -webkit-text-fill-color:currentColor!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sgday-tab-row .sg-sti {color:inherit!important; background:none!important; box-shadow:none!important}
+  #signs[data-aq-horoscope-page] #panel #sg-day-cards {margin:0 0 20px!important}
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-stack {gap:12px!important}
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-card {
+    align-content:start!important; align-items:start!important;
+    grid-template-columns:auto minmax(0,1fr)!important;
+    grid-template-areas:"symbol copy" ". action"!important;
+    background:var(--hp-paper)!important; border:1px solid var(--hp-line)!important;
+    border-radius:17px!important; padding:clamp(15px,3.5vw,23px)!important;
+    box-shadow:var(--hp-shadow)!important; gap:10px 13px!important;
+    min-inline-size:0!important;
+  }
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-copy {gap:5px!important}
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-title {
+    color:var(--hp-wine)!important; font-size:clamp(1.06rem,3.9vw,1.28rem)!important;
+    font-weight:800!important; line-height:1.5!important;
+  }
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-preview {
+    color:var(--hp-ink)!important; font-size:clamp(.95rem,3.5vw,1.06rem)!important;
+    font-weight:500!important; line-height:1.85!important; overflow-wrap:anywhere!important;
+  }
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-meta {
+    color:#765d3b!important; font-size:.79rem!important; font-weight:700!important; line-height:1.65!important;
+  }
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-symbol {
+    background:#f5ebd9!important; border-color:#e0caa1!important;
+    width:clamp(36px,9vw,46px)!important; box-shadow:none!important;
+  }
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-action {
+    border:0!important; border-radius:8px!important; background:transparent!important;
+    color:var(--hp-wine)!important; box-shadow:none!important;
+    padding:4px 0!important; font-size:.86rem!important; min-height:44px!important;
+    justify-self:start!important; text-decoration:underline!important; text-underline-offset:.24em;
+  }
+  #signs[data-aq-horoscope-page] #sg-day-cards .sgday-card[data-kind=daily] {
+    background:linear-gradient(125deg,#692740,#471728)!important; border-color:#85516a!important;
+    padding:clamp(20px,5vw,30px)!important; box-shadow:0 8px 22px #4717281a!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-day-cards .sgday-card[data-kind=daily] .sgday-title {
+    color:#fff8e9!important; font-size:clamp(1.35rem,5vw,1.9rem)!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-day-cards .sgday-card[data-kind=daily] .sgday-preview {color:#fff7ee!important}
+  #signs[data-aq-horoscope-page] #sg-day-cards .sgday-card[data-kind=daily] .sgday-meta {color:#f0d39f!important}
+  #signs[data-aq-horoscope-page] #sg-day-cards .sgday-card[data-kind=daily] .sgday-action {
+    background:#f5e5c8!important; color:#522033!important; border-radius:9px!important; padding-inline:12px!important;
+    text-decoration:none!important;
+  }
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-group-title {
+    font-size:1.25rem!important; border-block-end:1px solid var(--hp-line)!important;
+    padding-block-end:10px!important; margin:23px 0 12px!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-day-cards .sgday-more .sgday-action {
+    border:1px solid #c8ac7c!important; padding-inline:14px!important; background:#f4e9d6!important;
+    text-decoration:none!important;
+  }
+  #signs[data-aq-horoscope-page] #panel :is(.sg-trbox,.sg-sec:not(.pv-list)) {
+    border-color:var(--hp-line)!important; border-radius:16px!important; box-shadow:none!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sg-chips {gap:8px!important; margin-block:12px!important}
+  #signs[data-aq-horoscope-page] #panel .sg-chip {
+    background:var(--hp-paper)!important; border:1px solid var(--hp-line)!important; border-radius:12px!important;
+    box-shadow:none!important; font-size:.87rem!important; line-height:1.65!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sg-tap {
+    color:#72583b!important; background:#f7f0e4!important; border:1px solid var(--hp-line)!important;
+    border-radius:10px!important; line-height:1.65!important; font-size:.85rem!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sg-h {font-size:1.08rem!important; color:var(--hp-wine)!important; line-height:1.55!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lrow {
+    background:var(--hp-paper)!important; border:1px solid var(--hp-line)!important;
+    border-radius:12px!important; box-shadow:none!important; min-height:56px!important;
+    padding:11px 13px!important; gap:10px!important; color:var(--hp-ink)!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sg-lrow b {font-size:.98rem!important; color:var(--hp-wine)!important; line-height:1.55!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lrow small {line-height:1.7!important; color:#67554b!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lrow.is-rx b {color:#932f46!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-bd {box-shadow:none!important; border-color:#d6be92!important}
+  #signs[data-aq-horoscope-page] #panel .sg-tabs-per {
+    padding:4px!important; gap:4px!important; border-radius:12px!important;
+    background:#eee7db!important; border:1px solid var(--hp-line)!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sg-tabs-per > button {
+    min-height:44px!important; white-space:normal!important; line-height:1.4!important;
+    border-radius:8px!important; box-shadow:none!important; font-size:.85rem!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .pv-list {gap:12px!important}
+  #signs[data-aq-horoscope-page] #panel .pv-card {
+    border:1px solid var(--hp-line)!important; border-radius:17px!important;
+    padding:16px!important; background:var(--hp-paper)!important; box-shadow:var(--hp-shadow)!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .pv-card.pv-hero {background:#f5e9d7!important; border-color:#c9ab76!important}
+  #signs[data-aq-horoscope-page] #panel .pv-t {font-size:1.15rem!important; color:var(--hp-wine)!important; line-height:1.5!important}
+  #signs[data-aq-horoscope-page] #panel .pv-s {font-size:.85rem!important; color:#765d3b!important; line-height:1.7!important}
+  #signs[data-aq-horoscope-page] #panel .pv-x {font-size:1rem!important; line-height:1.85!important; color:var(--hp-ink)!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lmore {font-size:.88rem!important; color:var(--hp-wine)!important}
+  #signs[data-aq-horoscope-page] #panel #sg-editorial h3 {
+    font-family:inherit!important; font-size:1.35rem!important; font-weight:800!important;
+    color:var(--hp-wine)!important;
+  }
+  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-periods {
+    background:#eee7db!important; border:1px solid var(--hp-line)!important; padding:5px!important;
+    gap:4px!important; border-radius:12px!important;
+  }
+  #signs[data-aq-horoscope-page] #panel #sg-editorial [data-sgf-copy] {
+    background:var(--hp-paper)!important; border:1px solid var(--hp-line)!important;
+    border-radius:17px!important; box-shadow:var(--hp-shadow)!important;
+    padding:clamp(17px,4vw,30px)!important;
+  }
+  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-date {
+    font-size:.85rem!important; color:#765d3b!important; margin-block-end:12px!important;
+  }
+  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-body {
+    font-family:inherit!important; font-size:clamp(1rem,3.8vw,1.13rem)!important;
+    color:var(--hp-ink)!important; line-height:1.95!important; max-width:70ch!important;
+  }
+  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-body p {margin-block:0 .85em!important}
+  #signs[data-aq-horoscope-page] :is(.sgf-more,.aq-forecast-guide details) > summary,
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet details > summary {
+    list-style:none!important; cursor:pointer; min-height:44px!important; box-sizing:border-box!important;
+    display:flex!important; align-items:center!important; justify-content:space-between!important;
+    gap:12px!important; background:#f6eee0!important; border:1px solid #e2d3b8!important;
+    border-radius:10px!important; padding:10px 13px!important; color:#632239!important;
+    font-size:.98rem!important; font-weight:750!important; line-height:1.65!important;
+  }
+  #signs[data-aq-horoscope-page] :is(.sgf-more,.aq-forecast-guide details) > summary::-webkit-details-marker,
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet details > summary::-webkit-details-marker {display:none}
+  #signs[data-aq-horoscope-page] :is(.sgf-more,.aq-forecast-guide details) > summary::after,
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet details > summary::after {
+    content:""!important; display:block!important; width:8px!important; height:8px!important;
+    flex:none!important; border:solid currentColor!important; border-width:0 2px 2px 0!important;
+    transform:rotate(45deg)!important; margin-inline-end:3px!important;
+  }
+  #signs[data-aq-horoscope-page] :is(.sgf-more,.aq-forecast-guide details)[open] > summary::after,
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet details[open] > summary::after {transform:rotate(225deg)!important}
+  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-more {border:0!important; margin-top:16px!important}
+  #signs[data-aq-horoscope-page] #panel #sg-editorial .sgf-more[open] > .sgf-body {padding-top:12px!important}
+  #signs[data-aq-horoscope-page] .aq-forecast-guide {
+    background:var(--hp-paper)!important; border-color:var(--hp-line)!important;
+    box-shadow:none!important; border-radius:19px!important;
+    width:min(960px,100% - 28px)!important; max-width:960px!important;
+  }
+  #signs[data-aq-horoscope-page] .aq-forecast-guide :is(h1,h2,h3) {color:var(--hp-wine)!important; line-height:1.6!important}
+  #signs[data-aq-horoscope-page] .aq-forecast-guide p {color:var(--hp-ink)!important; line-height:1.9!important}
+  #signs[data-aq-horoscope-page] .aq-forecast-guide details p {padding-block:7px!important; border-block-end:1px solid var(--hp-line)!important; overflow-wrap:anywhere}
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .aqm-sheet-panel {
+    background:#fffdf9!important; border-color:#e0cfb2!important;
+  }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgs-hero {
+    background:#f6eee0!important; border:1px solid #e1d1b5!important; border-radius:15px!important;
+    padding:clamp(14px,4vw,22px)!important; box-shadow:none!important;
+  }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgs-hero h3 {
+    color:#632239!important; font-family:inherit!important; line-height:1.45!important;
+  }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet :is(.swp-read,.swp-fold p,.sgday-bullets) {
+    color:#382b2a!important; font-size:clamp(1rem,3.7vw,1.1rem)!important;
+    line-height:1.95!important; overflow-wrap:anywhere!important;
+  }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet :is(.trm-lead,.sgday-section) {
+    color:#632239!important; font-weight:750!important;
+  }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .swp-q {
+    background:#f7efe1!important; border:1px solid #e2d3b8!important; border-radius:12px!important;
+    padding:12px!important; box-shadow:none!important;
+  }
+  #signs[data-aq-horoscope-page] :is(button,a,summary,[role=button]):focus-visible,
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet :is(button,a,summary):focus-visible {
+    outline:2px solid #92652f!important; outline-offset:3px!important;
+  }
+  @media(min-width:760px) {
+    #signs[data-aq-horoscope-page] #sg-day-cards .sgday-events,
+    #signs[data-aq-horoscope-page] #sgday-full .sgday-stack {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #signs[data-aq-horoscope-page] #panel .pv-list {display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #signs[data-aq-horoscope-page] #panel .pv-list .pv-hero {grid-column:1/-1!important}
+    #signs[data-aq-horoscope-page] #panel .sg-trbox .sg-lrows {display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important}
+  }
+  @media(max-width:520px) {
+    #signs[data-aq-horoscope-page] > .wrap {width:calc(100% - 22px)!important}
+    #signs[data-aq-horoscope-page] #panel .sgday-tab-row {grid-template-columns:repeat(6,minmax(0,1fr))!important; gap:4px!important}
+    #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button {grid-column:span 2; min-height:57px!important; font-size:.8rem!important}
+    #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button:nth-last-child(-n+2) {grid-column:span 3}
+    #signs[data-aq-horoscope-page] #sg-cur .aq-zodiac-facts {justify-content:start!important}
+    #signs[data-aq-horoscope-page] #sg-cur .sg-bar-l2 {justify-content:start!important}
+    #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-card {grid-template-areas:"symbol copy" "action action"!important}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #signs[data-aq-horoscope-page] :is(.sgday-card,.pv-card,.sg-lrow,summary,.sgday-tab-row > button) {animation:none!important; transition:none!important}
+  }
+}
+
 /* Only the native daily horoscope tab. The existing rail and other tabs retain their layout. */
 @layer aq-sign-day {
   #signs #panel .sgday-tab-row {

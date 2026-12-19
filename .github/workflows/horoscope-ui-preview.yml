@@ -1,0 +1,32 @@
+name: Horoscope UI preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/css/signs-day-cards.css'
+      - 'tests/horoscope-ui-preview.mjs'
+      - '.github/workflows/horoscope-ui-preview.yml'
+permissions:
+  contents: read
+jobs:
+  responsive-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Render real horoscope route
+        run: |
+          python3 -m http.server 8765 > /tmp/horoscope-preview-server.log 2>&1 &
+          node tests/horoscope-ui-preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horoscope-ui-preview
+          path: horoscope-ui-preview/

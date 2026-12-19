@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const browser=await chromium.launch({headless:true});
+await fs.mkdir('horoscope-ui-preview',{recursive:true});
+try{
+ for(const width of [360,390,768,1440]){
+  const page=await browser.newPage({viewport:{width,height:1000},deviceScaleFactor:1});
+  await page.goto('http://127.0.0.1:8765/daily-horoscope/#signs',{waitUntil:'domcontentloaded'});
+  await page.locator('#sgf-day-tab').waitFor({state:'visible',timeout:90000});
+  const consent=page.getByRole('button',{name:'رفض',exact:true});
+  if(await consent.isVisible()) await consent.click();
+  const names=['توقعات يومك','نبض اليوم','العبورات والزوايا','خريطة الفترات','التوقعات'];
+  for(let i=0;i<names.length;i++){
+   const tab=page.locator('#panel .sgday-tab-row').getByRole('tab',{name:names[i],exact:true});
+   await tab.click();
+   await page.waitForFunction(name=>[...document.querySelectorAll('#panel .sgday-tab-row button')].some(x=>x.textContent.trim()===name&&x.getAttribute('aria-selected')==='true'),names[i]);
+   const selectors=['#sg-day-cards .sgday-card','#panel .pv-card','#panel .sg-lrow','#panel .sg-lrow','#sg-editorial [data-sgf-copy]'];
+   await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
+   const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),color:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundColor}});
+   assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));
+   assert(metrics.tabMin>=44,JSON.stringify(metrics));
+   assert.equal(metrics.color,'rgb(99, 34, 57)',JSON.stringify(metrics));
+   console.log(width,names[i],JSON.stringify(metrics));
+   if(i===4){
+    const summary=page.locator('#sg-editorial .sgf-more summary').first();
+    if(await summary.isVisible()){await summary.click();assert(await page.locator('#sg-editorial .sgf-more').first().getAttribute('open')!==null)}
+   }
+   await page.screenshot({path:`horoscope-ui-preview/${width}-${i}.png`});
+  }
+  await page.close();
+ }
+} finally{await browser.close()}
