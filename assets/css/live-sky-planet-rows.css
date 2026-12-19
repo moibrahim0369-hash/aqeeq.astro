@@ -61,6 +61,13 @@ body.aq-live-sky-tabs #sky #swc-pgrid :is(.aq-sky-degree,.aq-sky-position-sign) 
 body.aq-live-sky-tabs #sky #swc-pgrid .is-retro .aq-sky-degree {color:#a13437}
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-retro-mark {font:700 .85em/1 Georgia,serif}
 @media (max-width:450px){
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row {
+    grid-template-areas:"glyph title title title" "meta meta action action" "meta meta duration duration"!important;
+    grid-template-columns:auto minmax(0,1fr) 14px max-content!important;row-gap:8px!important;
+  }
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-row-cta {justify-self:end!important}
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-planet-data {align-self:start}
+
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-m {width:42px!important;height:42px!important}
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t small {font-size:.86rem!important}
 }

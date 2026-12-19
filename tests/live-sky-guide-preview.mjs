@@ -31,7 +31,7 @@ try {
     assert.ok(await rows.evaluateAll(cards=>cards.every(card=>{
       const degree=card.querySelector('.aq-sky-degree')?.getBoundingClientRect();
       const action=card.querySelector('.aq-sky-row-cta')?.getBoundingClientRect();
-      return degree&&action&&degree.left-action.right>=6;
+      return degree&&action&&Math.max(degree.left-action.right,action.top-degree.bottom)>=6;
     })));
     const gap=await rows.evaluateAll(([a,b])=>b.getBoundingClientRect().top-a.getBoundingClientRect().bottom);
     assert.ok(gap>=14);
