@@ -72,7 +72,7 @@ function intro(c,m){
  y=para(c,'هذا الكتاب مساحة لفهم ما يتكرر في حياتك، وليس حكمًا عليك.',R,y,49,CW,{title:true,bold:true,color:C.wine,leading:78})+36;
  y=para(c,'في مصفوفة القدر، يشير الذيل الكرمي إلى ثلاثة مواضع رقمية تقرأ معًا. تبدأ من القاعدة، ثم تمر بالوسط، وتصل إلى القمة الأقرب إلى المركز. المعنى يتضح من العلاقة بين الأرقام الثلاثة، لا من كل رقم وحده.',R,y,35,CW,{leading:64})+40;
  y=para(c,'اقرأ على مهل. توقف عند المواقف التي تعرفها في حياتك، ولا تجبر نفسك على تبنّي ما لا يشبه تجربتك. يمكنك الانتقال من الفهرس إلى العلاقات أو المال والعمل أو أسئلة التأمل متى أردت.',R,y,35,CW,{leading:64})+55;
- if(m.report.tagline){
+ if(m.report.tagline&&!m.longTagline){
    let n=43,rows=wrap(c,m.report.tagline,n,CW-85,false,true);
    while(rows.length>5&&n>29){n--;rows=wrap(c,m.report.tagline,n,CW-85,false,true);}
    let h=95+rows.length*65;
@@ -109,7 +109,8 @@ function chart(c,m){
  rect(c,M,1345,CW,94,C.wine);
  txt(c,'مسار القراءة: القاعدة ثم الوسط ثم القمة',R-24,1392,28,{color:C.white,bold:true});
  txt(c,m.nums.join(' - '),M+28,1392,35,{align:'left',ltr:true,bold:true,color:C.white});
- para(c,'يبدأ الذيل من أسفل الخريطة، ويصعد باتجاه المركز. أما ترتيب الأرقام على الغلاف فيطابق مواضعها في الرسم من أعلى إلى أسفل.',R,1495,29,CW,{leading:52,color:C.muted});
+ const orientation=m.code!==m.triad?'تُظهر الخريطة أرقامك من القاعدة إلى القمة. أما النص الأصلي لهذه التركيبة فيتبع الترتيب المعتمد المعاكس، دون تغيير مواضع الأرقام.':'يبدأ الذيل من أسفل الخريطة، ويصعد باتجاه المركز. أما ترتيب الأرقام على الغلاف فيطابق مواضعها في الرسم من أعلى إلى أسفل.';
+ para(c,orientation,R,1495,29,CW,{leading:52,color:C.muted});
 }
 function energies(c,m){
  heading(c,'تشريح الطاقات الثلاث',204);
@@ -140,25 +141,31 @@ const themes = [
  ['B','الجسد والحياة اليومية','كيف تلاحظ أثر النمط في عاداتك وتجربتك اليومية.'],
  ['A','خطوات عملية للتغيير','تمارين واقتراحات للاستفادة من القراءة.'],
  ['Q','أسئلة للتأمل والمراجعة','مساحة للتوقف والكتابة ومراجعة ما لاحظته.'],
+ ['U','فصول إضافية','نصوص أخرى من التقرير الأصلي.'],
  ['C','كلمة أخيرة','ختام القراءة وما يمكن أن تصنعه بعدها.']
 ];
 function fingerprint(titles){let h=2166136261,s=titles.join('\n');for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(16);}
 function fallbackTheme(title,i){
- if(/الأرقام الثلاثة|الطاقات الثلاث/.test(title))return 'T';
- if(i===0)return 'I';
- if(/أسئلة|مقياس الوعي/.test(title))return 'Q';
- if(/الميثاق|^رسالة إلى|مشهد من الحياة بعد التحول|جملة تقال/.test(title))return 'C';
- if(/كيف تستثمر|خطة |^تمرين|ما تتجنبه|كيف تعرف أنك/.test(title))return 'A';
- if(/في المال|في العمل|^المال|العمل مع/.test(title))return 'M';
- if(/في القرارات|^القرار/.test(title))return 'D';
- if(/في العلاقات|بين الأهل والأصدقاء|الصداقة|الانجذاب|الزوج|الشريك/.test(title))return 'R';
- if(/^البيت|العائلة|السلالة|الطفولة|^الأب |^الأم /.test(title))return 'F';
- if(/الجسد|بالجسد|بجسدك/.test(title))return 'B';
- return 'P';
+ // A rewritten source can retain familiar subject headings; unfamiliar headings
+ // remain in their own original wording rather than guessing what they mean.
+ const t=String(title).replace(/[\u064B-\u065F\u0670]/g,'').trim();
+ if(/الأرقام الثلاثة|الطاقات الثلاث|تشريح الأرقام|قراءة الأرقام/.test(t))return 'T';
+ if(/أسئلة|مقياس الوعي|للتأمل|للمراجعة/.test(t))return 'Q';
+ if(/الميثاق|^رسالة إلى|مشهد من الحياة بعد التحول|جملة تقال|^كلمة أخيرة|^الخاتمة|^ختام/.test(t))return 'C';
+ if(/كيف تستثمر|خطة |^تمرين|ما تتجنبه|كيف تعرف أنك|خطوات عملية|التغيير|للتطبيق/.test(t))return 'A';
+ if(/المال|العمل|المهنة|الدخل|الفرص المالية|الاستحقاق/.test(t))return 'M';
+ if(/القرارات|^القرار|اتخاذ القرار|الاختيارات/.test(t))return 'D';
+ if(/العلاقات|الأصدقاء|الصداقة|الانجذاب|الزوج|الشريك|الحب|الارتباط/.test(t))return 'R';
+ if(/الأسرة|العائلة|السلالة|الطفولة|^الأب |^الأم |البيت/.test(t))return 'F';
+ if(/الجسد|بالجسد|بجسدك|الحياة اليومية|العادات/.test(t))return 'B';
+ if(/الأنماط النفسية|النمط المتكرر|كيف يهتز القناع|ردود الفعل|الظل/.test(t))return 'P';
+ if(i===0||/مقدمة|افتتاحية|^مدخل|ماذا يروي/.test(t))return 'I';
+ return 'U';
 }
 function organize(m){
  let sections=m.report.sections,assignment=editorialAssignments[m.code],exact=assignment&&assignment[0]===fingerprint(sections.map(s=>String(s.title)))&&assignment[1].length===sections.length;
  let grouped={};themes.forEach(([k,t,d])=>grouped[k]={key:k,title:t,desc:d,sections:[]});
+ if(m.longTagline&&m.report.tagline)grouped.I.sections.push({title:'مفتاح القراءة',blocks:[{t:'p',v:String(m.report.tagline)}]});
  if(m.report.intro.length)grouped.I.sections.push({title:'مدخل القراءة',blocks:blocks(m.report.intro)});
  sections.forEach((s,i)=>{let title=String(s.title),key=exact?assignment[1][i]:fallbackTheme(title,i);grouped[key].sections.push({title,blocks:blocks(s.blocks),source:i});});
  return themes.map(([k])=>grouped[k]).filter(g=>g.sections.length);
@@ -310,6 +317,7 @@ function content(c,p){
 async function build(d,opts={}){
  if(!opts.canvas)await deps();
  let cv=opts.canvas||(()=>{let c=document.createElement('canvas');c.width=W;c.height=H;return c;}),P=opts.pdf||root.PDFLib,adapter=opts.adapter||root.AqeeqMatrixMethodAdapter,m=model(d,adapter),doc=await P.PDFDocument.create(),cvs=cv(),c=cvs.getContext('2d'),pageNum=0;
+ m.longTagline=!!(m.report.tagline&&wrap(c,m.report.tagline,29,CW-85,false,true).length>5);
  let plan=layout(c,m),per=16,count=Math.ceil((plan.toc.length+3)/per),chartIndex=3+count,energyIndex=4+count,start=5+count;
  let toc=[{title:'قبل أن تبدأ القراءة',page:2},{title:'مصفوفة القدر الشخصية',page:chartIndex},{title:'تشريح الطاقات الثلاث',page:energyIndex},...plan.toc.map(v=>({title:v.title,page:v.index+start}))];
  doc.setTitle('تقرير الذيل الكرمي - '+m.name);doc.setAuthor('Aqeeq Astro');
