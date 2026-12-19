@@ -17,7 +17,13 @@ try {
     await sun.locator('.aq-sky-house-chip').waitFor({state:'visible',timeout:15000});
     await sun.locator('.aq-sky-stay-chip').waitFor({state:'visible',timeout:20000});
     assert.match(await sun.innerText(),/عرض التفاصيل/);
-    assert.match(await sun.innerText(),/باقٍ في البرج/);
+    assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|يومًا)/);
+    assert.match(await sun.innerText(),/البيت [0-9]+/);
+    assert.match(await sun.locator('.swc-pc-t small').innerText(),/^في .+ · الدرجة [0-9]+°/);
+    assert.equal(await sun.locator('bdi.aq-sky-degree-value').getAttribute('dir'),'ltr');
+    assert.equal(await page.locator('#swc-pgrid .is-retro .aq-sky-retro-mark').count(),await page.locator('#swc-pgrid .is-retro .swc-pc-st').count());
+    const gap=await rows.evaluateAll(([a,b])=>b.getBoundingClientRect().top-a.getBoundingClientRect().bottom);
+    assert.ok(gap>=14);
     const y=await rows.evaluateAll(xs=>xs.slice(0,3).map(x=>x.getBoundingClientRect().top));
     assert.ok(y[0]<y[1]&&y[1]<y[2]);
     await page.evaluate(async()=>{await document.fonts.ready;});
