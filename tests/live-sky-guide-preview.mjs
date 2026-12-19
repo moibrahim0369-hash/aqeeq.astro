@@ -139,6 +139,83 @@ try {
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
   }
+  for(const width of [390,1440]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    const route='http://127.0.0.1:8765/live-sky/?view=transits&at=1797739200000';
+    await page.goto(route+'#sky',{waitUntil:'domcontentloaded'});
+    const panel=page.locator('#swp-transits');
+    const western=panel.locator('.nt-editorial').first();
+    await western.waitFor({state:'visible',timeout:25000});
+    assert.equal(await western.locator('.nt-ed-tags i').innerText(),'غربي');
+    assert.ok(await western.locator('.nt-ed-art :is(svg,img)').count()>0);
+    const height=async c=>Math.round((await c.boundingBox()).height);
+    await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
+    const box=await western.evaluate(e=>{const s=getComputedStyle(e);return [s.height,s.minHeight,s.maxHeight,s.display,s.gridTemplateAreas,getComputedStyle(e.parentElement).display];});
+    assert.equal(await height(western),width===390?246:272,JSON.stringify(box));
+    assert.ok(await panel.locator('.nt-sec').first().evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('data:image/svg+xml')));
+    if(width===390)assert.ok((await western.boundingBox()).width>=346);
+    assert.ok(await panel.locator('.nt-sky-editorial-track').first().evaluate(el=>el.scrollWidth>el.clientWidth));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
+    assert.equal(await western.locator('.nt-ed-cta i').evaluate(e=>getComputedStyle(e).borderRadius),'50%');
+    assert.equal(await western.locator('.nt-ed-cta i svg path').count(),1);
+    const accent=await western.locator('.nt-ed-cta').evaluate(e=>getComputedStyle(e).color);
+    assert.deepEqual(accent,await western.locator('.nt-ed-tags i').evaluate(e=>getComputedStyle(e).color));
+    await western.locator('.nt-ed-cta').click();
+    await panel.locator('.nt-reading-title').waitFor({state:'visible'});
+    await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
+    assert.ok(new URL(page.url()).searchParams.get('t'));
+    await page.goBack();
+    await western.waitFor({state:'visible'});
+    await panel.locator('.nt-chips a').filter({hasText:'الفيدي'}).click();
+    const vedic=panel.locator('.nt-editorial').first();
+    await vedic.waitFor({state:'visible'});
+    assert.equal(await vedic.locator('.nt-ed-tags i').innerText(),'فيدي');
+    assert.equal(await height(vedic),await height(western));
+    assert.ok((await vedic.getAttribute('href')).includes('school=vedic'));
+    await vedic.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/transits-vedic-${width}.png`,animations:'disabled'});
+    await vedic.locator('.nt-ed-cta').click();
+    await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
+    await page.close();
+  }
+  const liveTransits=await browser.newPage({viewport:{width:390,height:900}});
+  const transitURL='http://127.0.0.1:8765/live-sky/?view=transits';
+  const april=new Date('2026-04-15T12:00:00Z');
+  await liveTransits.clock.install({time:april});
+  await liveTransits.goto(transitURL+'#sky',{waitUntil:'domcontentloaded'});
+  const jp=liveTransits.locator('#swp-transits [data-id="w-jupiter"]');
+  await jp.waitFor({state:'attached',timeout:25000});
+  assert.match(await jp.textContent(),/المشتري في السرطان/);
+  assert.equal(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count(),0);
+  const vedicSwitch=liveTransits.locator('#swp-transits .nt-chips a').filter({hasText:'الفيدي'});
+  assert.equal(new URL(await vedicSwitch.getAttribute('href'),transitURL).searchParams.has('at'),false);
+  await liveTransits.clock.setSystemTime(new Date('2026-12-20T12:00:00Z'));
+  await liveTransits.clock.fastForward(301000);
+  await liveTransits.waitForFunction(()=>document.querySelector('#swp-transits [data-id="w-jupiter"] strong')?.textContent.includes('الأسد'),{},{timeout:25000});
+  assert.ok(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count()>0);
+  await liveTransits.goto(transitURL+'&at='+Number(april)+'#sky',{waitUntil:'domcontentloaded'});
+  await jp.waitFor({state:'attached',timeout:25000});
+  assert.match(await jp.textContent(),/المشتري في السرطان/);
+  await liveTransits.clock.fastForward(301000);
+  assert.match(await jp.textContent(),/المشتري في السرطان/);
+  await liveTransits.close();
+
+  const dailySnapshots=[];
+  for(const stamp of ['2026-12-19T12:00:00Z','2026-12-20T12:00:00Z']){
+    const forecast=await browser.newPage({viewport:{width:390,height:900},timezoneId:'Africa/Cairo'});
+    await forecast.clock.setFixedTime(new Date(stamp));
+    await forecast.goto('http://127.0.0.1:8765/signs/pisces/today/',{waitUntil:'domcontentloaded'});
+    const today=forecast.locator('.aq-daily-heading time');
+    await today.waitFor({state:'visible',timeout:20000});
+    assert.equal(await today.getAttribute('datetime'),stamp.slice(0,10));
+    dailySnapshots.push(await forecast.locator('#dfx-sheet .dfx-lead').first().textContent());
+    await forecast.close();
+  }
+  assert.notEqual(dailySnapshots[0],dailySnapshots[1]);
+
   const clockPage=await browser.newPage({viewport:{width:390,height:900}});
   await clockPage.clock.install({time:new Date('2026-12-19T12:00:00Z')});
   await clockPage.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});

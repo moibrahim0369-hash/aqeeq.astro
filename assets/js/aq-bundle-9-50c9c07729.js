@@ -3721,7 +3721,7 @@ go()})();
       '<g class="aq-z-star d"><circle cx="12" cy="75" r="4.2"/><path d="M12 72v6m-3-3h6"/></g></svg>';
   }
   // The transit rail shares the home forecast illustrations, not the forecast calculations.
-  if(shortHome) window.AqHomeTransitArt = function(points, degree, phase) {
+  if(shortHome || /^\/live-sky(?:\/(?:index\.html)?)?$/.test(location.pathname)) window.AqHomeTransitArt = function(points, degree, phase) {
     var p=points[0];
     if(!p || p[0]<0 || p[0]>=homeZodiacFigures.length)return '';
     if(degree!=null)return homeSkyArt(points,degree,'angle','');
@@ -4329,24 +4329,26 @@ go()})();
     return skyURL(q);
   }
   var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
-  function homeCard(it) {
-    var href=pageURL(it.id), isAspect=it.kind==='aspect', isRetro=it.kind==='retro';
+  function homeCard(it, school) {
+    var href=pageURL(it.id,typeof school==='string'?school:undefined), isAspect=it.kind==='aspect', isRetro=it.kind==='retro', isPhase=it.kind==='phase';
     var degree=isAspect?ASPA[it.asp]:null;
-    var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
+    var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':isPhase?'طور القمر':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
     var mode=isAspect?(['square','opp'].includes(it.asp)?'ruby':it.asp==='conj'?'gold':'jade'):
       isRetro?'ruby':it.vedic?'plum':it.p==='moon'?'lunar':'gold';
     var facts=isAspect ? [orbitNumber.format(degree)+'°', (it.orb<.01?'أقل من ٠٫٠١°':orbitNumber.format(it.orb)+'°')+' عن الدقة · '+(it.app?'تقترب':'تبتعد')] : [it.sub,it.line];
-    var preview=it.ecl?it.ecl.lead:isAspect?ASPT[it.asp]:isRetro?('في برج '+SG[it.s]+'. '+(RETRO[it.p]||'').replace(/^و/,'')):
+    var preview=isPhase?'':it.ecl?it.ecl.lead:isAspect?ASPT[it.asp]:isRetro?('في برج '+SG[it.s]+'. '+(RETRO[it.p]||'').replace(/^و/,'')):
       (signRead(it.p,it.s)||(INTRO[it.p]||'').replace('{s}',SG[it.s]));
     var points=isAspect?[[it.sA,it.p],[it.sB,it.q]]:[[it.s,it.p]];
     var art=typeof window.AqHomeTransitArt==='function' && window.AqHomeTransitArt(points,degree,it.p==='moon'&&it.e!=null?phaseName(it.e):'');
-    var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':it.ecl?'تعمّق في القراءة':'تعمّق في العبور';
+    var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
+    var arrow=typeof school==='string' ?
+      '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15.5 10h-11m4.5-4.5L4.5 10 9 14.5"/></svg>' : '←';
     return '<a class="nt-card nt-editorial nt-ed-'+mode+'" href="'+esc(href)+'" data-id="'+esc(it.id)+'" data-kind="'+esc(it.kind)+'">'+
       '<span class="nt-ed-heading"><strong>'+esc(it.title)+'</strong><span class="nt-ed-tags"><b>'+esc(status)+'</b><i>'+esc(it.school)+'</i></span></span>'+
       '<span class="nt-ed-copy"><span class="nt-ed-facts">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>'+
       (preview?'<span class="nt-ed-preview">'+esc(preview)+'</span>':'')+'</span>'+
       '<span class="nt-vis nt-ed-art" aria-hidden="true">'+(art||visual(it))+'</span>'+
-      '<span class="nt-ed-cta">'+cta+' <i aria-hidden="true">←</i></span></a>';
+      '<span class="nt-ed-cta">'+cta+' <i aria-hidden="true">'+arrow+'</i></span></a>';
   }
   function card(it) {
     var open = '<a class="nt-card" href="' + esc(pageURL(it.id)) + '" data-id="' + esc(it.id) + '" data-kind="' + esc(it.kind) + '"';
@@ -4620,8 +4622,14 @@ go()})();
     var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
     var now = visible.filter(function (i) { return i.kind === 'now' || i.kind === 'slow' || (embedded && i.kind === 'vedic'); });
     var rest = visible.filter(function (i) { return now.indexOf(i) < 0; });
-    var schoolURL = function (s) { return pageURL(null,s); };
-    var showCard = function (it) { return oneCard(it,school); };
+    var schoolURL = function (s) {
+      if(embedded && parsedDate(new URLSearchParams(location.search))==null) return skyURL(new URLSearchParams({school:s}));
+      return pageURL(null,s);
+    };
+    var showCard = function (it) { return embedded?homeCard(it,school):oneCard(it,school); };
+    var cardList = function (label) {
+      return embedded?'<div class="nt-track nt-sky-editorial-track" role="region" tabindex="0" aria-label="'+esc(label)+'">':'<div class="nt-list">';
+    };
     var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
     var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
     var today = new Date(nowMs()).toDateString() === new Date().toDateString();
@@ -4635,8 +4643,8 @@ go()})();
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
     var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
-    if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2><div class="nt-list">' + now.map(showCard).join('') + '</div>';
-    if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2><div class="nt-list">' + rest.map(showCard).join('') + '</div>';
+    if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2>' + cardList(listTitle) + now.map(showCard).join('') + '</div>';
+    if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2>' + cardList('بقية العبورات') + rest.map(showCard).join('') + '</div>';
     if (!visible.length) h += '<p class="nt-empty">لا توجد عبورات لهذا الاختيار.</p>';
     h += '</div></div>';
     root.innerHTML = h;
@@ -4687,11 +4695,13 @@ go()})();
     return ms>=Date.UTC(1900,0,1) && ms<Date.UTC(2101,0,1) ? ms : null;
   }
 
+  var SKY_REFRESH_MS=5*60*1000;
+  function skyRefreshStamp() { return Math.floor(Date.now()/SKY_REFRESH_MS)*SKY_REFRESH_MS; }
   function renderSkyTransit(root) {
     refreshSkyTransitText = null;
     var q = new URLSearchParams(location.search), want = q.get('t');
     var stamp = parsedDate(q);
-    if (stamp == null) stamp = Date.now();
+    if (stamp == null) stamp = skyRefreshStamp();
     if (!ITEMS.length || pickedTransitMs !== stamp) {
       pickedTransitMs = stamp;
       ITEMS = build();
@@ -4751,6 +4761,40 @@ go()})();
       try { history.pushState(history.state,'',link.href); } catch (_) { return; }
       event.preventDefault(); route(true);
     });
+    // Only the visible, live list refreshes. A selected event/date keeps its exact timestamp.
+    var refreshQueued=false;
+    function canRefreshSkyList() {
+      var q=new URLSearchParams(location.search);
+      return !document.hidden&&!panel.hidden&&location.hash==='#sky'&&q.get('view')==='transits'&&!q.has('t')&&
+        parsedDate(q)==null&&pickedTransitMs!==skyRefreshStamp();
+    }
+    function refreshSkyList() {
+      if(refreshQueued||!canRefreshSkyList())return;
+      refreshQueued=true;
+      var run=function(){
+        refreshQueued=false;
+        if(!canRefreshSkyList())return;
+        var rails=[].slice.call(root.querySelectorAll('.nt-sky-editorial-track'));
+        var offsets=rails.map(function(el){return el.scrollLeft;});
+        var focused=document.activeElement;
+        var id=root.contains(focused)&&focused.getAttribute('data-id');
+        var href=root.contains(focused)&&focused.getAttribute('href');
+        draw(false);
+        [].forEach.call(root.querySelectorAll('.nt-sky-editorial-track'),function(el,i){if(Number.isFinite(offsets[i]))el.scrollLeft=offsets[i];});
+        if(id||href){
+          var target=[].find.call(root.querySelectorAll('a'),function(el){
+            return id?el.getAttribute('data-id')===id:el.getAttribute('href')===href;
+          });
+          if(target)target.focus({preventScroll:true});
+        }
+      };
+      if(window.requestIdleCallback)window.requestIdleCallback(run,{timeout:1800});
+      else setTimeout(run,60);
+    }
+    setInterval(refreshSkyList,SKY_REFRESH_MS);
+    document.addEventListener('visibilitychange',refreshSkyList);
+    window.addEventListener('focus',refreshSkyList);
+    window.addEventListener('pageshow',refreshSkyList);
     window.addEventListener('popstate',function () {
       if (new URLSearchParams(location.search).get('view') === 'transits') route(true);
       else if (!panel.hidden) tabs.querySelector('#swt-planets').click();
