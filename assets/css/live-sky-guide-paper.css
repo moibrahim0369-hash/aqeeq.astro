@@ -26,7 +26,7 @@ html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full
   background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 html body.aq-live-sky-tabs #sky article.aq-editorial-guide.aq-sky-guide-full:not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
-  margin-block-start:clamp(32px,5vw,48px)!important;
+  margin-block-start:clamp(24px,5vw,44px)!important;
 }
 html body.aq-live-sky-tabs #sky :is(article.aq-sky-guide-full,article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) h2 {
   border-bottom-color:#dfd0b8!important;
@@ -37,3 +37,12 @@ body.aq-live-sky-tabs #sky .aq-sky-guide-badge::after {
   mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 @media print {body.aq-live-sky-tabs #sky .aq-sky-guide-break{display:none!important}}
+
+/* Context guides follow the active data tab without being inside its frame. */
+body.aq-live-sky-tabs #sky .aq-sky-contexts > article {display:none}
+body.aq-live-sky-tabs #sky:has(#swt-planets[aria-selected="true"]) .aq-sky-contexts > #aq-planets-guide:not([hidden]),
+body.aq-live-sky-tabs #sky:has(#swt-transits[aria-selected="true"]) .aq-sky-contexts > #aq-transits-guide:not([hidden]),
+body.aq-live-sky-tabs #sky:has(#swt-mine[aria-selected="true"]) .aq-sky-contexts > #aq-sign-impact-guide:not([hidden]),
+body.aq-live-sky-tabs #sky:has(#swt-asp[aria-selected="true"]) .aq-sky-contexts > #aq-aspects-guide:not([hidden]),
+body.aq-live-sky-tabs #sky:has(#swt-houses[aria-selected="true"]) .aq-sky-contexts > #aq-houses-guide:not([hidden]),
+body.aq-live-sky-tabs #sky:has(#swt-elem[aria-selected="true"]) .aq-sky-contexts > #aq-elements-guide:not([hidden]) {display:block}

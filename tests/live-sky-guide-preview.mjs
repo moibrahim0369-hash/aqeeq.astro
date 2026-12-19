@@ -16,6 +16,9 @@ try {
     assert.ok(await general.locator('p').count()>25);
     assert.equal(await page.locator('#sky .aq-elements-guide-head .aq-sky-guide-badge').count(),6);
     assert.equal(await tabs.count(),6);
+    const readingOrder=await page.evaluate(()=>['.aq-sky-guide-full','.aq-sky-guide-break','#aq-planets-guide'].map(x=>document.querySelector(x).getBoundingClientRect().top));
+    assert.ok(readingOrder[0]<readingOrder[1] && readingOrder[1]<readingOrder[2]);
+    assert.equal(await first.evaluate(el=>el.closest('[role=tabpanel]')),null);
     assert.ok(await divider.evaluate(e=>parseFloat(getComputedStyle(e).marginTop)>=58));
     for(const guide of [first,general]) assert.deepEqual(await guide.evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopWidth,s.boxShadow,s.backgroundImage];}),['0px','none','none']);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -32,6 +35,9 @@ try {
     await page.locator('#swt-asp').click();
     await page.locator('#aq-aspects-guide').waitFor({state:'visible'});
     assert.equal(await general.isVisible(),true);
+    assert.equal(await first.isVisible(),false);
+    await page.locator('#swt-planets').click();
+    await first.waitFor({state:'visible'});
     await page.close();
   }
 } finally {await browser.close();}
