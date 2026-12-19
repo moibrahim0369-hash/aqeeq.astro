@@ -38,6 +38,16 @@ try {
     await page.screenshot({path:`live-sky-guide-preview/planet-rows-${width}.png`,animations:'disabled'});
     await rows.nth(4).evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/planet-details-${width}.png`,animations:'disabled'});
+    const moonRow=page.locator('#swc-pgrid .aq-sky-planet-row[data-k="moon"]');
+    await moonRow.locator('.aq-sky-moon-heading .aq-sky-house-chip').waitFor({state:'visible'});
+    const phase=page.locator('#swc-moon .swc-moon-txt > b');
+    assert.equal(await moonRow.locator('.aq-sky-moon-phase').innerText(),'الطور: '+await phase.textContent());
+    const moonDuration=moonRow.locator(':scope > .aq-sky-stay-chip');
+    await moonDuration.waitFor({state:'visible',timeout:20000});
+    const moonAction=moonRow.locator('.aq-sky-row-cta');
+    assert.ok((await moonDuration.boundingBox()).y>(await moonAction.boundingBox()).y);
+    await moonRow.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/moon-row-${width}.png`,animations:'disabled'});
     const cta=sun.locator('.aq-sky-row-cta');
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
     assert.ok(await cta.locator('svg').isVisible());

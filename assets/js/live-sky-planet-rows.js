@@ -4,6 +4,7 @@
   const root=document.querySelector('body.aq-live-sky-tabs #sky');
   const grid=root?.querySelector('#swc-pgrid'), houses=root?.querySelector('#swc-houses');
   const cap=root?.querySelector('#swc-cap'), form=root?.querySelector('#swc-form');
+  const moon=root?.querySelector('#swc-moon');
   if(!grid||!houses||!cap||!form) return;
   const zones={"القاهرة":"Africa/Cairo","الإسكندرية":"Africa/Cairo","الرياض":"Asia/Riyadh","مكة المكرمة":"Asia/Riyadh","جدة":"Asia/Riyadh","دبي":"Asia/Dubai","أبوظبي":"Asia/Dubai","الدوحة":"Asia/Qatar","الكويت":"Asia/Kuwait","المنامة":"Asia/Bahrain","مسقط":"Asia/Muscat","بغداد":"Asia/Baghdad","عمّان":"Asia/Amman","بيروت":"Asia/Beirut","دمشق":"Asia/Damascus","القدس":"Asia/Jerusalem","طهران":"Asia/Tehran","إسطنبول":"Europe/Istanbul","الخرطوم":"Africa/Khartoum","طرابلس":"Africa/Tripoli","تونس":"Africa/Tunis","الجزائر":"Africa/Algiers","الرباط":"Africa/Casablanca","لاغوس":"Africa/Lagos","نيروبي":"Africa/Nairobi","أديس أبابا":"Africa/Addis_Ababa","جوهانسبرغ":"Africa/Johannesburg","لندن":"Europe/London","باريس":"Europe/Paris","برلين":"Europe/Berlin","مدريد":"Europe/Madrid","روما":"Europe/Rome","أمستردام":"Europe/Amsterdam","موسكو":"Europe/Moscow","أثينا":"Europe/Athens","كراتشي":"Asia/Karachi","نيودلهي":"Asia/Kolkata","مومباي":"Asia/Kolkata","دكا":"Asia/Dhaka","بانكوك":"Asia/Bangkok","جاكرتا":"Asia/Jakarta","سنغافورة":"Asia/Singapore","بكين":"Asia/Shanghai","هونغ كونغ":"Asia/Hong_Kong","سيول":"Asia/Seoul","طوكيو":"Asia/Tokyo","نيويورك":"America/New_York","واشنطن":"America/New_York","شيكاغو":"America/Chicago","دنفر":"America/Denver","لوس أنجلوس":"America/Los_Angeles","تورنتو":"America/Toronto","مكسيكو سيتي":"America/Mexico_City","بوغوتا":"America/Bogota","ساو باولو":"America/Sao_Paulo","بوينس آيرس":"America/Argentina/Buenos_Aires","سيدني":"Australia/Sydney","أوكلاند":"Pacific/Auckland"};
   const signs=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
@@ -22,8 +23,8 @@
     if(!tz||!root.querySelector('#swc-err')?.hidden) return null;
     try { const ms=window.Astro.localToUtcMs(+a[3],+a[2],+a[1],+a[4],+a[5],tz); return Number.isFinite(ms)?{ms,tz}:null; } catch {return null;}
   }
-  function coat(button, map, time) {
-    const k=button.dataset.k, local=map.get(k);
+  function coat(button, map, time, phase) {
+    const k=button.dataset.k, local=map.get(k), isMoon=k==='moon';
     if(!button.classList.contains('aq-sky-planet-row')){
       button.classList.add('aq-sky-planet-row');
       button.setAttribute('aria-haspopup','dialog');
@@ -40,6 +41,14 @@
         }
       }
       button.append(data);
+      if(isMoon){
+        const name=button.querySelector('.swc-pc-t > b');
+        if(name){
+          const heading=node('span','aq-sky-moon-heading');
+          name.before(heading);
+          heading.append(name);
+        }
+      }
       const action=button.querySelector('.swc-pc-go');
       if(action){
         const cta=node('span','aq-sky-row-cta');
@@ -54,10 +63,18 @@
       }
     }
     const data=button.querySelector('.aq-sky-planet-data');
-    let house=data.querySelector('.aq-sky-house-chip');
-    if(local){if(!house){house=node('span','aq-sky-house-chip');data.prepend(house);}
+    const houseBox=isMoon?(button.querySelector('.aq-sky-moon-heading')||data):data;
+    let house=houseBox.querySelector('.aq-sky-house-chip');
+    if(local){if(!house){house=node('span','aq-sky-house-chip');if(isMoon)houseBox.append(house);else houseBox.prepend(house);}
       house.textContent='البيت '+digits.format(local);house.title='البيت في خريطة السماء حسب الوقت والمدينة';
     }else house?.remove();
+    if(isMoon){
+      let label=data.querySelector('.aq-sky-moon-phase');
+      if(phase){
+        if(!label){label=node('span','aq-sky-moon-phase');data.append(label);}
+        if(label.textContent!=='الطور: '+phase)label.textContent='الطور: '+phase;
+      }else label?.remove();
+    }
     const line=button.querySelector('.swc-pc-t small');
     const position=western(line?.textContent.trim()||'');
     const idx=signs.findIndex(name=>position.startsWith(name+' ')||position.startsWith('في '+name+' ·'));
@@ -70,10 +87,11 @@
         line.lastElementChild.append(value);
       }
     }
-    const duration=data.querySelector('.aq-sky-stay-chip');
+    const durationBox=isMoon?button:data;
+    const duration=durationBox.querySelector('.aq-sky-stay-chip');
     if(duration && (!time||duration.dataset.snap!==String(time.ms)))duration.remove();
-    if(!time||!bounds[k]||idx<0||data.querySelector('.aq-sky-stay-chip'))return;
-    work.set(k,{button,data,idx,k,ms:time.ms});
+    if(!time||!bounds[k]||idx<0||duration?.isConnected)return;
+    work.set(k,{button,data:durationBox,idx,k,ms:time.ms});
   }
   function computeExit(k, idx, ms) {
     const read=window.AqTransit?.bodies;
@@ -136,12 +154,14 @@
       if(n>0&&n<13)row.querySelectorAll('[data-house-planet]').forEach(x=>map.set(x.dataset.housePlanet,n));
     });
     work.clear();
-    grid.querySelectorAll('.swc-pc[data-k]').forEach(button=>coat(button,map,snapshot));
+    const phase=moon?.querySelector('.swc-moon-txt > b')?.textContent.trim();
+    grid.querySelectorAll('.swc-pc[data-k]').forEach(button=>coat(button,map,snapshot,phase));
     if(!grid.closest('[hidden]'))next();
   }
   const refresh=()=>{if(!queued){queued=true;requestAnimationFrame(paint);}};
   const watch=new MutationObserver(refresh);
   watch.observe(grid,{childList:true});watch.observe(houses,{childList:true});watch.observe(cap,{childList:true});
+  if(moon)watch.observe(moon,{childList:true});
   watch.observe(grid.parentElement,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('aq:chart-data',refresh);
   refresh();

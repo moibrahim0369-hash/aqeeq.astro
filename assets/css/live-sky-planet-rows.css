@@ -65,5 +65,21 @@ body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-retro-mark {font:700 .85em/1 Georg
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-m {width:42px!important;height:42px!important}
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-t small {font-size:.86rem!important}
 }
+/* Moon: show the chart house next to the name, with phase and timing as two distinct facts. */
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row[data-k="moon"] {
+  grid-template-areas:"glyph title action" "meta meta duration"!important;
+}
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-moon-heading {
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;min-width:0;
+}
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-moon-heading .aq-sky-house-chip {
+  padding:2px 7px;white-space:nowrap;
+}
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-moon-phase {
+  color:#5a263b;font:700 .79rem/1.45 'IBM Plex Sans Arabic',Tahoma,sans-serif;
+}
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row[data-k="moon"] > .aq-sky-stay-chip {
+  grid-area:duration;justify-self:end;white-space:nowrap;max-width:100%;
+}
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row:focus-visible {outline:2px solid #8b5d2a!important;outline-offset:2px}
 }
