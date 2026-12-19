@@ -33,7 +33,8 @@ try{
     await page.locator("#sg-day-cards .sgday-card").first().click();
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"visible",timeout:30000});
     await page.screenshot({path:`horoscope-ui-preview/${width}-modal.png`});
-    await page.locator("#sgs-sheet .aqm-sheet-x").click();
+    const close=page.locator("#sgs-sheet .aqm-sheet-x:visible, #sgs-sheet .aqm-foot-close:visible").first();
+    await close.click();
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"hidden",timeout:30000});
    }
   }

@@ -214,9 +214,23 @@
     background:#f6eee0!important; border:1px solid #e1d1b5!important; border-radius:15px!important;
     padding:clamp(14px,4vw,22px)!important; box-shadow:none!important;
   }
-  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgs-hero h3 {
-    color:#632239!important; font-family:inherit!important; line-height:1.45!important;
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgs-hero :is(h1,h2,h3,h4,b,strong,small,p,span,div) {
+    color:#632239!important; -webkit-text-fill-color:currentColor!important;
+    text-shadow:none!important; line-height:1.55!important;
   }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgs-hero :is(h1,h2,h3,h4) {
+    font-family:inherit!important; font-weight:800!important;
+  }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .aqm-sheet-x {
+    display:grid!important; place-items:center!important; position:absolute!important;
+    inset-block-start:8px!important; inset-inline-end:10px!important; z-index:5!important;
+    width:44px!important; height:44px!important; border-radius:50%!important;
+    background:#fffdf9!important; border:1px solid #e0cfb2!important; color:#632239!important;
+    box-shadow:none!important; opacity:1!important; visibility:visible!important;
+  }
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .aqm-sheet-x svg {stroke:currentColor!important}
+  html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .aqm-sheet-body {padding-block-start:54px!important}
+
   html[data-aqr=signs]:has(#signs[data-aq-horoscope-page]) #sgs-sheet :is(.swp-read,.swp-fold p,.sgday-bullets) {
     color:#382b2a!important; font-size:clamp(1rem,3.7vw,1.1rem)!important;
     line-height:1.95!important; overflow-wrap:anywhere!important;
