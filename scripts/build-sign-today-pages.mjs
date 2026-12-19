@@ -25,8 +25,20 @@ function houseGuide(name, signIndex) {
 </details></section>`;
 }
 const page = (slug, name, i) => `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نبض اليوم: برج ${name} | عقيق أسترو</title>
-<meta name="description" content="نبض اليوم لبرج ${name} بحسب حركة القمر ومنزلته، مع دليل يوضح ترتيب بيوت القمر انطلاقًا من البرج.">
+<title>توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو</title>
+<meta name="description" content="كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="عقيق أسترو">
+<meta property="og:url" content="https://aqeeqastro.com/signs/${slug}/today/">
+<meta property="og:title" content="توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو">
+<meta property="og:description" content="كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.">
+<meta property="og:image" content="https://aqeeqastro.com/assets/images/og-aqeeq-2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو">
+<meta name="twitter:description" content="كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.">
+<meta name="twitter:image" content="https://aqeeqastro.com/assets/images/og-aqeeq-2.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://aqeeqastro.com/signs/${slug}/today/","url":"https://aqeeqastro.com/signs/${slug}/today/","name":"توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو","description":"كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.","inLanguage":"ar","isPartOf":{"@id":"https://aqeeqastro.com/#website"}}</script>
 <link rel="canonical" href="https://aqeeqastro.com/signs/${slug}/today/">
 <link rel="alternate" hreflang="ar" href="https://aqeeqastro.com/signs/${slug}/today/"/>
 <link rel="alternate" hreflang="x-default" href="https://aqeeqastro.com/signs/${slug}/today/"/>
