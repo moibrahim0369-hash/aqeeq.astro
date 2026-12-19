@@ -59,7 +59,7 @@
     const line=button.querySelector('.swc-pc-t small');
     const position=western(line?.textContent.trim()||'');
     const idx=signs.findIndex(name=>position.startsWith(name+' ')||position.startsWith('في '+name+' ·'));
-    if(line&&idx>=0&&!line.querySelector('bdi')){
+    if(line&&idx>=0&&!line.querySelector('.aq-sky-degree-value')){
       const degree=position.slice(signs[idx].length).trim();
       if(/^[0-9]+\s*°/.test(degree)){
         const value=node('bdi','aq-sky-degree-value',degree);
