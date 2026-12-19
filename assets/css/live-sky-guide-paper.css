@@ -1,6 +1,6 @@
 /* Live Sky only: the reading companion and the full reference feel like the same book. */
 body.aq-live-sky-tabs #sky .aq-sky-guide-break {
-  box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:26px auto 18px;
+  box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin:clamp(58px,9vw,86px) auto clamp(32px,5vw,48px);
   text-align:center;color:#654a36;padding:0 clamp(6px,2vw,18px);
 }
 body.aq-live-sky-tabs #sky .aq-sky-guide-break-line {
@@ -26,7 +26,7 @@ html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full
   background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 html body.aq-live-sky-tabs #sky article.aq-editorial-guide.aq-sky-guide-full:not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
-  margin-block-start:clamp(20px,4vw,38px)!important;
+  margin-block-start:clamp(32px,5vw,48px)!important;
 }
 html body.aq-live-sky-tabs #sky :is(article.aq-sky-guide-full,article.aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) h2 {
   border-bottom-color:#dfd0b8!important;
