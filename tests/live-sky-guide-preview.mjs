@@ -147,6 +147,10 @@ try {
     const western=panel.locator('.nt-editorial').first();
     await western.waitFor({state:'visible',timeout:25000});
     assert.equal(await western.locator('.nt-ed-tags i').innerText(),'غربي');
+    assert.equal(await panel.locator('.nt-school-hero h2').innerText(),'العبورات الفلكية الغربية');
+    assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج الاستوائية/);
+    assert.equal(await panel.locator('.nt-school-switch a svg').count(),2);
+    assert.equal(await panel.locator('.nt-school-switch a[aria-current="page"] small').innerText(),'استوائي');
     assert.ok(await western.locator('.nt-ed-art :is(svg,img)').count()>0);
     const height=async c=>Math.round((await c.boundingBox()).height);
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
@@ -180,6 +184,9 @@ try {
     const vedic=panel.locator('.nt-editorial').first();
     await vedic.waitFor({state:'visible'});
     assert.equal(await vedic.locator('.nt-ed-tags i').innerText(),'فيدي');
+    assert.equal(await panel.locator('.nt-school-hero h2').innerText(),'العبورات الفلكية الفيدية');
+    assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج النجمية/);
+    assert.equal(await panel.locator('.nt-school-switch a[aria-current="page"] small').innerText(),'نجمي');
     assert.equal(await panel.locator('.nt-editorial[data-id^="v-"]').count(),7);
     const vedicSlow=panel.getByRole('region',{name:'العبورات البطيئة',exact:true});
     await vedicSlow.locator('[data-id="v-saturn"]').waitFor({state:'visible'});

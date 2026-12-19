@@ -261,3 +261,47 @@ html body #nowtr .nt-pc svg{width:15px;height:15px;stroke-width:2}
 }
 #swc #nowtr-standalone[data-sky-transits] .nt-card .nt-vis{justify-content:center;overflow:hidden}
 #swc #nowtr-standalone[data-sky-transits] .nt-card .nt-vis svg{max-width:100%}
+
+@layer aqSkyTransitHeader {
+  #sky #swc #swp-transits [data-sky-transits] .nt-school-hero {
+    padding-block:clamp(15px,4.2vw,24px)!important;
+    margin-bottom:12px!important;
+  }
+  #sky #swc #swp-transits [data-sky-transits] .nt-school-hero h2 {
+    margin:6px auto 5px!important;
+  }
+  #sky #swc #swp-transits [data-sky-transits] .nt-school-hero .nt-sky-intro {
+    max-width:40rem;margin:0 auto!important;text-wrap:pretty;
+    color:#594035!important;
+  }
+  #sky #swc #swp-transits [data-sky-transits] .nt-school-switch.nt-chips {
+    width:min(100%,520px)!important;gap:7px!important;border-radius:19px!important;
+    background:linear-gradient(160deg,#fbf6ed,#f1e6d4)!important;
+  }
+  #sky #swc #swp-transits [data-sky-transits] .nt-school-switch.nt-chips a {
+    min-height:58px!important;gap:9px;border-radius:14px!important;
+    background:#fffbf3!important;border-color:#e1d0b4!important;color:#552337!important;
+  }
+  #sky #swc #swp-transits [data-sky-transits] .nt-school-switch.nt-chips a[aria-current="page"] {
+    color:#fff8ed!important;background:linear-gradient(150deg,#812848,#57162f)!important;
+    border-color:#9d5771!important;box-shadow:inset 0 1px 0 #fff3,0 2px 5px #55162c22!important;
+  }
+  #sky #swc #swp-transits .nt-school-icon {
+    width:33px;height:33px;box-sizing:border-box;display:grid;place-items:center;flex:none;
+    border:1px solid #d8bf8a;border-radius:50%;color:#8b622e;background:#fff8ea;
+  }
+  #sky #swc #swp-transits .nt-school-icon svg {display:block;width:21px;height:21px}
+  #sky #swc #swp-transits .nt-school-switch [aria-current="page"] .nt-school-icon {
+    color:#fff0cb;background:#ffffff15;border-color:#f1cf8c8c;
+  }
+  #sky #swc #swp-transits .nt-school-label {
+    display:grid;min-width:0;justify-items:start;text-align:start;
+    color:inherit;font:800 .92rem/1.35 Cairo,sans-serif;
+  }
+  #sky #swc #swp-transits .nt-school-label small {
+    font:650 .73rem/1.45 Cairo,sans-serif;color:#775c43!important;
+  }
+  #sky #swc #swp-transits .nt-school-switch [aria-current="page"] .nt-school-label small {
+    color:#f6dfbc!important;
+  }
+}
