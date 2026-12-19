@@ -106,7 +106,7 @@
   function transits() {
     const panel = one('#swp-transits'), article = one('#aq-transits-guide');
     if (!panel || !article) return;
-    if (article.parentNode !== panel) panel.append(article);
+    // The guide follows the active tab in the shared reading area below the full guide.
     const root = one('#nowtr-standalone',panel);
     if (!root) return;
     if (!transitObserver) {
