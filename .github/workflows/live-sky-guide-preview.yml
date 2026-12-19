@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   verify-guides:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save playwright@1.58.2
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8765 > /tmp/sky-guide-server.log 2>&1 &
           node tests/live-sky-guide-preview.mjs
