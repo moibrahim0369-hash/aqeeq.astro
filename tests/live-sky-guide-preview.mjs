@@ -152,7 +152,9 @@ try {
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
     const box=await western.evaluate(e=>{const s=getComputedStyle(e);return [s.height,s.minHeight,s.maxHeight,s.display,s.gridTemplateAreas,getComputedStyle(e.parentElement).display];});
-    assert.equal(await height(western),width===390?273:272,JSON.stringify(box));
+    assert.equal(await height(western),width===390?246:272,JSON.stringify(box));
+    assert.ok(await panel.locator('.nt-sec').first().evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('data:image/svg+xml')));
+    if(width===390)assert.ok((await western.boundingBox()).width>=346);
     assert.ok(await panel.locator('.nt-sky-editorial-track').first().evaluate(el=>el.scrollWidth>el.clientWidth));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
