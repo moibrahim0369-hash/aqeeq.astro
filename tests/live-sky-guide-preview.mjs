@@ -46,7 +46,7 @@ try {
       const row=getComputedStyle(e), icon=getComputedStyle(e.querySelector('.swc-pc-m'));
       return [row.backgroundColor,row.boxShadow,icon.color,icon.borderRadius];
     });
-    assert.equal(surfaces[0],'rgb(255, 255, 255)');
+    assert.equal(surfaces[0],'rgb(255, 253, 249)');
     assert.notEqual(surfaces[1],'none');
     assert.deepEqual(surfaces.slice(2),['rgb(100, 28, 54)','50%']);
     const y=await rows.evaluateAll(xs=>xs.slice(0,3).map(x=>x.getBoundingClientRect().top));
@@ -69,7 +69,13 @@ try {
     const cta=sun.locator('.aq-sky-row-cta');
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
     assert.ok(await cta.locator('svg').isVisible());
-    assert.deepEqual(await cta.evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).textShadow]),['rgb(255, 255, 255)','none']);
+    assert.deepEqual(await cta.evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).textShadow]),['rgb(87, 28, 52)','none']);
+    assert.equal(await cta.evaluate(e=>getComputedStyle(e).borderRadius),'999px');
+    assert.deepEqual(await sun.locator('.aq-sky-planet-heading > b').evaluate(e=>{
+      const st=getComputedStyle(e);
+      return [st.color,st.webkitTextFillColor,st.opacity,st.textShadow];
+    }),['rgb(74, 18, 36)','rgb(74, 18, 36)','1','none']);
+    assert.equal(await sun.evaluate(e=>getComputedStyle(e,'::after').content),'none');
     await cta.click();
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').waitFor({state:'visible'});
     await page.locator('.swp-sheet:not(.axs-sheet):not(.mns-sheet):not([hidden]) .aqm-foot-close').click();
