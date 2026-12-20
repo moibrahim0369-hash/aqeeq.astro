@@ -144,6 +144,7 @@ try{
     if(i===1){
      const links=page.locator('#sg-editorial .sgday-card');
      assert.equal(await links.count(),3);
+     assert.equal(await page.locator('#sg-editorial [data-sgf-copy]').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
      assert.equal(await page.locator('#sgday-home-rail').count(),0);
      const labels=['الأسبوع','الشهر','السنة'];
      for(const [pos,key] of ['week','month','year'].entries()){
