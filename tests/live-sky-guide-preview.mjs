@@ -152,8 +152,7 @@ try {
     assert.equal(await title.innerText(),'برج العقرب');
     const banner=mine.locator('.swm-ban');
     assert.match(await banner.evaluate(e=>getComputedStyle(e).backgroundImage),/255, 254, 250/);
-    assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء الله هذه اللحظة على');
-    assert.match(await banner.locator('.swm-intro').innerText(),/اختر كوكبًا/);
+    assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء هذه اللحظة على');
     assert.equal(await mine.locator('.swm-nx').count(),0);
     const cards=mine.locator('.swg-c');
     assert.equal(await cards.count(),10);
@@ -161,8 +160,9 @@ try {
     await page.screenshot({path:`live-sky-guide-preview/impact-hero-${width}.png`,animations:'disabled'});
     const change=mine.locator('.swm-chg');
     assert.equal(await change.getAttribute('aria-expanded'),'false');
-    const [br, cr]=await Promise.all([banner.boundingBox(),change.boundingBox()]);
-    assert.ok(br && cr && Math.abs(br.x+br.width/2-cr.x-cr.width/2)<=2);
+    const [br, cr, glyph]=await Promise.all([banner.boundingBox(),change.boundingBox(),banner.locator('.swm-ban-g').boundingBox()]);
+    assert.ok(br && cr && glyph && cr.x>=br.x && (cr.x+cr.width)<=glyph.x);
+    assert.ok(Math.abs(cr.y+cr.height/2-glyph.y-glyph.height/2)<=2);
     await change.click();
     assert.equal(await change.getAttribute('aria-expanded'),'true');
     assert.equal(await sign.getAttribute('aria-pressed'),'true');
