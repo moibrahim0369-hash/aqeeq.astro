@@ -4634,29 +4634,17 @@ go()})();
     var cardList = function (label) {
       return embedded?'<div class="nt-track nt-sky-editorial-track nt-sky-complete-list" role="region" aria-label="'+esc(label)+'">':'<div class="nt-list">';
     };
-    var schoolInfo = {
-      western:{label:'الغربي',basis:'استوائي',title:'العبورات الفلكية الغربية',
-        intro:'تعرّف إلى مواقع الكواكب في الأبراج الاستوائية، وتابع انتقالاتها والزوايا بينها والكواكب المتراجعة في التاريخ المختار.',
-        icon:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-28 12 12)"/><circle cx="18.6" cy="7.7" r="1" fill="currentColor" stroke="none"/>'},
-      vedic:{label:'الفيدي',basis:'نجمي',title:'العبورات الفلكية الفيدية',
-        intro:'تابع مواقع الكواكب وانتقالاتها في الأبراج النجمية حسب الحساب الفيدي. قد يختلف موضع الكوكب عن القراءة الغربية لأن مرجع الحساب مختلف.',
-        icon:'<path d="m12 3 1.9 5.7L20 11l-6.1 2.3L12 19l-1.9-5.7L4 11l6.1-2.3L12 3Z"/><path d="M19 16v4m-2-2h4"/>'}
-    };
     var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
     var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
     var today = new Date(nowMs()).toDateString() === new Date().toDateString();
     var h = '<div class="nt-pg">';
     if (embedded) {
-      var info=schoolInfo[school];
-      h += '<header class="nt-sky-glass nt-school-hero" data-nt-school="'+school+'"><div class="nt-sky-date"><span>تاريخ القراءة: ' + esc(dateHeading) + '</span>' +
+      h += '<header class="nt-sky-glass"><div class="nt-sky-date"><span>تاريخ القراءة: ' + esc(dateHeading) + '</span>' +
         (today ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة لليوم</a>') +
-        '</div><h2>'+esc(info.title)+'</h2><p class="nt-sky-intro">'+esc(info.intro)+'</p></header>';
+        '</div><h2>العبورات الفلكية العامة</h2><p class="nt-sky-intro">قراءة للسماء من دون اختيار برجك.</p></header>';
     }
-    h += '<nav class="nt-chips'+(embedded?' nt-school-switch':'')+'" aria-label="اختيار نظام العبور">' + schools.map(function (entry) {
-      var tab=embedded?schoolInfo[entry[0]]:null;
-      var content=tab?'<span class="nt-school-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+tab.icon+'</svg></span>'+
-        '<span class="nt-school-label"><b>'+esc(tab.label)+'</b><small>'+esc(tab.basis)+'</small></span>':entry[1];
-      return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + content + '</a>';
+    h += '<nav class="nt-chips" aria-label="اختيار نظام العبور">' + schools.map(function (entry) {
+      return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
     var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
     if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2>' + cardList(listTitle) + now.map(showCard).join('') + '</div>';
