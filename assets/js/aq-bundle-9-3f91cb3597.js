@@ -3215,7 +3215,7 @@ go()})();
     function stop(){if(!homeStopped){homeStopped=true;apply();}}
     sec.addEventListener('focusin',function(e){if(e.target!==toggle)stop();});
     sec.addEventListener('pointerdown',function(e){if(!toggle.contains(e.target))stop();},{passive:true});
-    toggle.addEventListener('click',function(){homeStopped=!homeStopped;apply();});
+    toggle.addEventListener('click',function(){homeStopped=!homeStopped;hovered=false;apply();});
     sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hovered=true;apply();}});
     sec.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hovered=false;apply();}});
     m.addEventListener('change',function(e){if(e.matches)stop();});

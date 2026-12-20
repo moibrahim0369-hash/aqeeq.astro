@@ -19,3 +19,17 @@
 }
 #home #dfx :is(.aq-hr-period,.aq-hr-choice,.aq-hr-motion):focus-visible{outline:2px solid #6a2740;outline-offset:2px}
 #home #dfx[data-home-sign-rail] .aq-home-forecast-track{overflow-anchor:none}
+/* A satin reading surface inside a narrow, raised glass rim. No glaze over the text. */
+#home #dfx[data-home-sign-rail] .aq-hr-banner{width:calc(100% - 24px)}
+#home #dfx[data-home-sign-rail] .aq-hr-periods{margin-inline:12px}
+@layer aq-ivory-first{
+ html[data-aqr="home"] body #home #dfx[data-home-sign-rail] .dfx-track > .aq-home-sign-card.aq-home-sign-expanded{
+  border:6px solid transparent!important;
+  background:linear-gradient(#fbf7ef,#fbf7ef) padding-box,
+    linear-gradient(151deg,#f2e1c4 0%,#fffcf1 24%,#d7bc8b 62%,#f7e9cd 83%,#c5a573 100%) border-box!important;
+  box-shadow:0 1px 0 #bd9d6570,0 9px 22px #4f293024,inset 0 1px 2px #5a301a22!important;
+ }
+ html[data-aqr="home"] body #home #dfx[data-home-sign-rail] .aq-home-sign-expanded .aq-z-read{
+  background:#fff9ef!important;backdrop-filter:none!important;
+ }
+}
