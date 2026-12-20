@@ -223,7 +223,13 @@ try {
   assert.match(await jp.textContent(),/المشتري في السرطان/);
   const liveDate=liveTransits.locator('#swp-transits .nt-sky-date-stamp time');
   assert.equal(await liveDate.getAttribute('datetime'),'2026-04-15');
-  assert.equal(await liveTransits.locator('#swp-transits .nt-sky-date-mode').innerText(),'يتحدّث تلقائيًا');
+  assert.equal(await liveTransits.locator('#swp-transits .nt-sky-date-mode').innerText(),'تُحدَّث العبورات تلقائيًا');
+  assert.ok(await liveTransits.locator('#swp-transits .nt-sky-date').evaluate(e=>{
+    const stamp=e.querySelector('.nt-sky-date-stamp').getBoundingClientRect();
+    const mode=e.querySelector('.nt-sky-date-mode').getBoundingClientRect();
+    const base=e.getBoundingClientRect(), middle=base.left+base.width/2;
+    return mode.bottom<stamp.top && Math.abs(stamp.left+stamp.width/2-middle)<2 && Math.abs(mode.left+mode.width/2-middle)<2;
+  }));
   await liveTransits.locator('#swp-transits .nt-sky-glass').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
   await liveTransits.screenshot({path:'live-sky-guide-preview/transits-date-live-390.png',animations:'disabled'});
   assert.equal(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count(),0);

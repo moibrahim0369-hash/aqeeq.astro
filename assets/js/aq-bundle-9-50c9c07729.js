@@ -4647,8 +4647,10 @@ go()})();
       var isLive=parsedDate(new URLSearchParams(location.search))==null;
       var iso=[readingMoment.getFullYear(),String(readingMoment.getMonth()+1).padStart(2,'0'),String(readingMoment.getDate()).padStart(2,'0')].join('-');
       var dateLabel=readingMoment.toLocaleDateString('ar-EG-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-      h += '<header class="nt-sky-glass"><div class="nt-sky-date"><span class="nt-sky-date-stamp"><b>تاريخ القراءة</b><time datetime="'+esc(iso)+'">'+esc(dateLabel)+'</time></span>'+
-        (isLive ? '<span class="nt-sky-date-mode">يتحدّث تلقائيًا</span>' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة إلى العرض الحي</a>') +
+      h += '<header class="nt-sky-glass"><div class="nt-sky-date">'+
+        (isLive ? '<span class="nt-sky-date-mode">تُحدَّث العبورات تلقائيًا</span>' : '')+
+        '<span class="nt-sky-date-stamp"><b>تاريخ القراءة</b><time datetime="'+esc(iso)+'">'+esc(dateLabel)+'</time></span>'+
+        (isLive ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة إلى العرض الحي</a>') +
         '</div><h2>'+esc(heading)+'</h2><p class="nt-sky-intro">'+esc(intro)+'</p></header>';
     }
     h += '<nav class="nt-chips" aria-label="اختيار نظام العبور">' + schools.map(function (entry) {
