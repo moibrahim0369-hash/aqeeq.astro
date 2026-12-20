@@ -16,6 +16,7 @@
     /* Equal flexible side tracks center the illustrated title as a single unit. */
     grid-template-columns:minmax(0,1fr) auto minmax(0,max-content) minmax(0,1fr)!important;
     grid-template-areas:". icon name ." "facts facts facts facts" "jump jump jump jump"!important;
+    background:#f6eddf!important; /* Matte ivory, without the white side highlight. */
     gap:8px clamp(6px,2vw,11px)!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .sg-bar-l1 {
