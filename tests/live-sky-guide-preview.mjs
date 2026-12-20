@@ -159,11 +159,11 @@ try {
       assert.equal(await houses.count(),12);
       assert.equal(await page.locator('#swp-houses .swt-ang').count(),4);
       assert.equal(await houses.locator('[data-house-planet]').count(),10);
-      const occupied=houses.filter({has:page.locator('[data-house-planet]')}).first();
-      await occupied.locator('.aq-house-cta').click();
-      assert.ok(await occupied.locator('[data-house-planet]').first().isVisible());
-      await occupied.locator('.aq-house-cta').click();
-      assert.equal(await occupied.locator('[data-house-planet]').first().isVisible(),false);
+      assert.equal(await houses.locator('.aq-house-planet-notes > span').count(),10);
+      assert.equal(await houses.locator('summary, button').count(),0);
+      assert.ok(await houses.locator('[data-house-planet]').first().isVisible());
+      const pair=await houses.evaluateAll(rows=>rows.slice(0,2).map(el=>el.getBoundingClientRect().top));
+      assert.equal(pair[0],pair[1]);
     }
     await page.close();
   }
