@@ -64,15 +64,32 @@ try{
   assert.equal(scorpio.legacy,0);
   await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'العقرب'}).waitFor();
   if(width===390) await page.locator('#picker').screenshot({path:'horoscope-ui-preview/390-picker.png'});
-  const names=['توقعات يومك','نبض اليوم','العبورات والزوايا','خريطة الفترات','التوقعات'];
+  const names=['توقعات يومك','توقعات الفترات','العبورات والزوايا','دورات الكواكب'];
+  assert.equal(await page.locator('.sgday-tab-row [role=tab]:not([hidden])').count(),4);
+  assert.equal(await page.locator('.sgday-tab-row').getByRole('tab',{name:'نبض اليوم',exact:true}).count(),0);
   for(let i=0;i<names.length;i++){
    const tab=page.locator('#panel .sgday-tab-row').getByRole('tab',{name:names[i],exact:true});
-   await tab.click();
+   if(i<2) await tab.click();
+   else {
+    await tab.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    const position=()=>page.evaluate(()=>({
+     top:document.querySelector('#panel .sgday-tab-row').getBoundingClientRect().top,
+     offset:document.getElementById('signs').scrollTop,
+     window:window.scrollY
+    }));
+    const before=await position();
+    await tab.click();
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const after=await position();
+    assert(before.offset>0 || before.window>0,JSON.stringify(before));
+    assert(Math.abs(after.top-before.top)<2,JSON.stringify({before,after}));
+   }
    await page.waitForFunction(name=>[...document.querySelectorAll('#panel .sgday-tab-row button')].some(x=>x.textContent.trim()===name&&x.getAttribute('aria-selected')==='true'),names[i]);
-   const selectors=['#sg-day-cards .sgday-card','#panel .pv-card','#panel .sg-lrow','#panel .sg-lrow','#sg-editorial [data-sgf-copy]'];
+   const selectors=['#sg-day-cards [data-kind=daily]','#sg-editorial .sgday-card','#panel .sg-lrow','#panel .sg-lrow'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
-   if(i<2){
-    const rail=i===0?'#sg-day-cards > #sgday-home-rail':'#panel > #sgday-home-rail';
+   if(i===0){
+    const rail='#sg-day-cards > #sgday-home-rail';
+    assert.equal(await page.locator('#sgday-home-rail').count(),1);
     const featured=page.locator(rail+' .sgday-card').first();
     await featured.waitFor({state:'visible',timeout:90000});
     if(homeCards) assert.deepEqual(await identities(rail+' .sgday-card'),homeCards);
@@ -100,7 +117,7 @@ try{
     await sheet.waitFor({state:'hidden'});
     assert(await featured.evaluate(el=>el===document.activeElement));
    }
-   const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
+   const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button:not([hidden])')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
    assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));
    assert(metrics.tabMin>=44,JSON.stringify(metrics));
    assert.equal(metrics.scrollWidth,width,JSON.stringify(metrics));
@@ -108,10 +125,6 @@ try{
    assert.equal(metrics.bar,'rgb(244, 235, 220)',JSON.stringify(metrics));
    assert.match(metrics.active,/linear-gradient.*132, 34, 69/,JSON.stringify(metrics));
    console.log(width,names[i],JSON.stringify(metrics));
-   if(i===4){
-    const summary=page.locator('#sg-editorial .sgf-more summary').first();
-    if(await summary.isVisible()){await summary.click();assert(await page.locator('#sg-editorial .sgf-more').first().getAttribute('open')!==null)}
-   }
    await page.screenshot({path:`horoscope-ui-preview/${width}-${i}.png`});
    if(i<4){
     const card=page.locator(selectors[i]).first();
@@ -123,6 +136,29 @@ try{
     const dialog=page.locator('#sgs-sheet [role=dialog]');
     assert.equal(await dialog.getAttribute('aria-labelledby'),'horo-active-reading');
     assert(await dialog.locator('.aqm-foot-close').isVisible());
+    if(i===0){
+     assert.equal(await dialog.locator('h3').textContent(),'توقعات برجك ونبض يومك');
+     assert(await dialog.getByRole('heading',{name:'نبض يومك',exact:true}).isVisible());
+     assert.equal(await dialog.getByRole('heading',{name:'سؤال اليوم',exact:true}).count(),1);
+    }
+    if(i===1){
+     const links=page.locator('#sg-editorial .sgday-card');
+     assert.equal(await links.count(),3);
+     assert.equal(await page.locator('#sg-editorial [data-sgf-copy]').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+     assert.equal(await page.locator('#sgday-home-rail').count(),0);
+     const labels=['الأسبوع','الشهر','السنة'];
+     for(const [pos,key] of ['week','month','year'].entries()){
+      assert.match(await links.nth(pos).getAttribute('href'),new RegExp('/'+key+'/$'));
+      assert.equal(await dialog.locator('h3').textContent(),'توقعات '+labels[pos]);
+      const original=await page.evaluate(async k=>{
+       const html=await (await fetch('/signs/scorpio/'+k+'/')).text();
+       return [...new DOMParser().parseFromString(html,'text/html').querySelectorAll('#np-card .np-flow p')].map(x=>x.textContent);
+      },key);
+      assert(original.length>5);
+      assert.deepEqual(await dialog.locator('.swp-fold p').allTextContents(),original);
+      if(pos<2) await dialog.locator('[data-sgn]').click();
+     }
+    }
     assert.equal(await dialog.locator('.aqm-sheet-foot').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(248, 239, 217)');
 
     const prose=page.locator('#sgs-sheet .swp-fold p').first();
