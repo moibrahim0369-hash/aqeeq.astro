@@ -99,10 +99,22 @@ try {
     assert.ok((await intro.boundingBox()).y < (await reading.boundingBox()).y);
     const cap=page.locator('#swc-cap');
     const now=await cap.innerText();
-    await page.locator('#swc [data-off="1"]').click();
-    assert.notEqual(await cap.innerText(),now);
-    await page.locator('#swc [data-off="0"]').click();
+    const quick=page.locator('#swc .swc-quick');
+    const scene=page.locator('.aq-sky-scene-label');
+    for (const offset of ['1','7','30']) {
+      const btn=quick.locator('[data-off="'+offset+'"]');
+      await btn.click();
+      assert.equal(await btn.getAttribute('aria-pressed'),'true');
+      assert.equal(await quick.locator('[aria-pressed="true"]').count(),1);
+      assert.notEqual(await cap.textContent(),now);
+      assert.match(await scene.innerText(),/^مشهد السماء بتاريخ \d/);
+      assert.equal((await cap.textContent()).includes('الآن'),false);
+    }
+    await quick.locator('[data-off="0"]').click();
+    assert.equal(await quick.locator('[data-off="0"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await scene.innerText(),'مشهد السماء الآن');
     assert.match(await cap.innerText(),/الآن/);
+    assert.equal(await page.getByRole('link',{name:'الانتقال إلى الخريطة'}).count(),1);
     const moon=card.getByRole('button',{name:'عرض تفاصيل القمر',exact:true});
     await moon.click();
     await page.locator('.mn-sheet:not([hidden])').waitFor({state:'visible'});
