@@ -26,4 +26,8 @@
    margin:10px 0;padding:8px 10px;border:1px solid #e1cfaa;border-radius:12px;
    color:#49352b;background:#fff;font:750 .8rem/1.55 Cairo,sans-serif;
  }
+ body.aq-live-sky-tabs .axs-sheet .aq-ax-loading {
+   display:grid;place-items:center;min-block-size:6rem;margin:0;padding:10px;
+   color:#60493a;text-align:center;font:700 .88rem/1.55 Cairo,sans-serif;
+ }
 }
