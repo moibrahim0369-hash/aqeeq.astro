@@ -33,4 +33,26 @@
     filter: none !important;
     opacity: 1 !important;
   }
+  /* Enlarge the glyphs, not their badges or the accordion rows. */
+  body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .swc-pc-m svg,
+  body.aq-live-sky-tabs #sky #swp-mine .swg-impact-row > .swg-g svg,
+  body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g) svg {
+    width: 76% !important;
+    height: 76% !important;
+    max-width: none !important;
+    max-height: none !important;
+    flex: none;
+  }
+  body.aq-live-sky-tabs :is(#sky #sky-asp,.axs-sheet .axs-hero) .ax-pl .sg {
+    width: 76% !important;
+    height: 76% !important;
+    display: grid;
+    place-items: center;
+  }
+  body.aq-live-sky-tabs :is(#sky #sky-asp,.axs-sheet .axs-hero) .ax-pl .sg svg {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
 }
