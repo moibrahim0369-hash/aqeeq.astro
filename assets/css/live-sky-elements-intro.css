@@ -1,0 +1,18 @@
+@layer aqSkyElementsIntro {
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-intro-head {
+   display:grid;justify-items:center;gap:5px;text-align:center;margin:0 0 12px;padding:13px 12px 14px;
+   background:linear-gradient(150deg,#fff 6%,#fffefa 48%,#f8efd9 100%);border:1px solid #dfcaa4;
+   border-radius:19px;box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px #63304342;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-intro-mark {
+   display:grid;place-items:center;width:40px;height:40px;border:1px solid #d8bb83;
+   border-radius:50%;color:#785828;background:#fff;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-intro-head h3 {
+   margin:0!important;color:#542034!important;font:800 clamp(1.14rem,4.6vw,1.55rem)/1.36 "El Messiri",Cairo,sans-serif!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-intro-head p {
+   margin:0!important;max-width:45ch;color:#49362d!important;
+   font:700 clamp(.8rem,3.25vw,.95rem)/1.58 Cairo,sans-serif!important;text-wrap:balance;
+ }
+}
