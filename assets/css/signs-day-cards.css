@@ -99,6 +99,13 @@
     color:var(--h-ink)!important;font:650 clamp(.9rem,3.6vw,1.04rem)/1.74 Cairo,sans-serif!important;
     opacity:1!important; text-shadow:none!important;
   }
+  #signs[data-aq-horoscope-page] #panel :is(.sg-row-t,.sg-row-t>b,.sg-row-t small,.sg-lcell>b,.pv-ht,.pv-x,.pv-x p) {
+    background:transparent!important; box-shadow:none!important; -webkit-text-fill-color:currentColor!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sg-row-t small {font-weight:650!important; font-size:.86rem!important}
+  #signs[data-aq-horoscope-page] #panel .sg-row-t .horo-rx {
+    background:#fae9ee!important; -webkit-text-fill-color:#8e2338!important;
+  }
   #signs[data-aq-horoscope-page] #panel :is(.sgday-meta,.pv-s) {
     color:var(--h-muted)!important;font:750 .83rem/1.6 Cairo,sans-serif!important;opacity:1!important;
   }
@@ -118,6 +125,14 @@
   #signs[data-aq-horoscope-page] .sgday-symbol[data-horo-tone="support"] {color:#286641!important;border-color:#9fbc9b!important}
   #signs[data-aq-horoscope-page] .sgday-symbol[data-horo-tone="tense"] {color:#962b43!important;border-color:#daa3ae!important}
   #signs[data-aq-horoscope-page] .sgday-symbol[data-horo-tone="merge"] {color:#815719!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-bd .sg {
+    display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+    background:transparent!important;color:#601b34!important;filter:none!important;text-shadow:none!important;
+    opacity:1!important;font-size:1.24rem!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-bd :is(svg,path) {
+    color:#601b34!important;stroke:#601b34!important;filter:none!important;
+  }
   #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair {display:flex!important;gap:2px!important}
   #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair .sg-bd {width:28px!important;height:28px!important}
   #signs[data-aq-horoscope-page] #panel :is(.sgday-action,.sg-lmore,.sg-lgo,.sg-lchev) {
