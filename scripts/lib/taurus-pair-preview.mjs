@@ -17,7 +17,7 @@ const pairs=[
 ];
 
 export function addTaurusPairPreview(html,relative) {
- if(relative!=='signs/taurus/today/index.html'||html.includes('id="taurus-compatibility"'))return html;
+ if(relative!=='signs/taurus/today/index.html')return html;
  const section=`<section id="taurus-compatibility" class="aq-tcp" aria-labelledby="aq-tcp-title">
 <p class="aq-tcp-kicker">عقيق أسترو · دليل العلاقات</p><h2 id="aq-tcp-title">توافق الثور مع الأبراج</h2>
 <p class="aq-tcp-intro">اختر برجًا واقرأ كيف قد يظهر التقارب والاختلاف في موقف يومي. هذه قراءة عامة للبرج الشمسي، وليست حكمًا على العلاقة.</p>
@@ -27,6 +27,9 @@ export function addTaurusPairPreview(html,relative) {
  }).join('')}</div>
 <nav class="aq-tcp-links" aria-label="اعرف أكثر عن التوافق"><a href="/articles/zodiac-compatibility-guide/">كيف نقارن بين الأبراج؟</a><a href="/synastry/">قارن خريطتي الميلاد</a></nav>
 </section>`;
+ const current=/<section id="taurus-compatibility"[\s\S]*?<\/section>/;
+ if(current.test(html))return html.replace(current,()=>section)
+  .replace('taurus-pair-preview.css?v=1','taurus-pair-preview.css?v=2');
  if(!html.includes('<section class="aq-fw-related"'))throw new Error('Missing Taurus related section');
  return html.replace('</head>','<link rel="stylesheet" href="/assets/css/taurus-pair-preview.css?v=2">\n<script defer src="/assets/js/taurus-pair-preview.js?v=1"></script>\n</head>')
   .replace('<section class="aq-fw-related"',section+'\n<section class="aq-fw-related"');
