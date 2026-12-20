@@ -15,5 +15,5 @@ body.aq-live-sky-tabs .mn-sheet .mnx-hint{margin:2px 0 0;color:#634c40;font:750 
 body.aq-live-sky-tabs .mn-sheet .mnx-sign{border-bottom:1px solid #dfcfad;padding:7px 3px 9px;margin-bottom:11px;color:#412b29}
 body.aq-live-sky-tabs .mn-sheet .mnx-sign h4{margin:0 0 3px;color:#61213a;font:850 .97rem/1.5 Cairo,sans-serif}
 body.aq-live-sky-tabs .mn-sheet .mnx-sign p{margin:4px 0;font:650 .85rem/1.7 Cairo,sans-serif}
-body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-halo{display:none!important}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-halo,.mn-sheet .mnx-glass .mn-stage::before{display:none!important;content:none!important}
 }
