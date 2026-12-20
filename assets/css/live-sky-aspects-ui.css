@@ -51,8 +51,14 @@
   }
   body.aq-live-sky-tabs #sky #sky-asp .ax-s:focus-visible {outline:2px solid #875c37!important;outline-offset:-2px}
   @media (max-width:550px) {
-    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-s {grid-template-columns:auto minmax(0,1fr)!important;gap:5px 9px!important;padding:10px 11px!important}
-    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-pair {grid-row:1/span 2;align-self:center}
-    body.aq-live-sky-tabs #sky #sky-asp .aq-aspect-cta {grid-column:2;justify-self:end}
+    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-s {
+      grid-template-columns:max-content minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+      gap:3px 12px!important;padding:8px 11px!important;
+    }
+    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-pair {grid-area:1/1;justify-self:center}
+    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-t {grid-area:1/2/span 2;align-self:center}
+    body.aq-live-sky-tabs #sky #sky-asp .aq-aspect-cta {
+      grid-area:2/1;justify-self:center;min-height:25px;padding:1px 7px;
+    }
   }
 }
