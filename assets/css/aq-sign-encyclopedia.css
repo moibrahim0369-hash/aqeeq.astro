@@ -43,10 +43,16 @@ body[data-aq-public-reading=traits] *,body[data-aq-public-reading=traits] *::bef
 .aq-e-body table{display:block;overflow:auto}
 .aq-e-body select{display:block;margin:5px 0 13px;min-height:42px;width:min(100%,230px);color:var(--wine);border:1px solid var(--gold);border-radius:9px;background:#fffdf9;padding-inline:10px;font:inherit}
 .aq-e-body .aq-e-note{font-size:.84rem;color:#654e40}
-.aq-e-periods,.aq-e-more{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.aq-e-periods a,.aq-e-more a{min-height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:12px;padding:6px 12px;background:#fffdf6;text-decoration:none;font-weight:800}
+.aq-e-related{display:grid;gap:10px}
+.aq-e-related a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 10px;text-decoration:none;background:linear-gradient(150deg,#fffdfa,#f6ecdc);border:1px solid var(--gold);border-radius:16px;box-shadow:0 5px 13px #52233512}
+.aq-e-related a:hover{border-color:#a68044;background:#fffaf1}
+.aq-e-related-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid #cbb180;border-radius:50%;background:#fffdf6}
+.aq-e-related-icon svg{width:21px;height:21px}
+.aq-e-related strong{display:block;font-size:clamp(.95rem,3.7vw,1.12rem);line-height:1.5}
+.aq-e-related-copy{display:block;color:var(--ink);font-size:clamp(.75rem,3.2vw,.92rem);line-height:1.65;margin-top:3px}
+.aq-e-related-arrow{display:grid;place-items:center;width:22px;height:22px}
 body[data-aq-public-reading=traits] .foot{background:#f5ebdb;color:#483229;border-top:1px solid #e5d4b4;padding:18px 12px;font-size:.86rem}
 body[data-aq-public-reading=traits] .foot>.wrap{width:min(100%,860px);margin:auto}
 body[data-aq-public-reading=traits] .foot a{color:#641e34;display:inline-block;margin-inline-end:.4rem}
 body[data-aq-public-reading=traits] .foot .brand{display:flex;align-items:center;gap:9px;font-weight:800}
-@media(min-width:680px){.aq-e-nav{grid-template-columns:repeat(7,minmax(0,1fr))}.aq-e-banner{grid-template-columns:auto minmax(0,1fr) auto}.aq-e-jump{grid-column:auto}.aq-e-fold summary{padding-inline:17px}}
+@media(min-width:680px){.aq-e-nav{grid-template-columns:repeat(8,minmax(0,1fr))}.aq-e-banner{grid-template-columns:auto minmax(0,1fr) auto}.aq-e-jump{grid-column:auto}.aq-e-fold summary{padding-inline:17px}}

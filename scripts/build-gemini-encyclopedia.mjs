@@ -14,7 +14,8 @@ if(!footer)throw Error('Missing site footer');
 const paths=['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m12-14a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z','M12 20S4 15 4 10a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 20 10c0 5-8 10-8 10Z','M4 7h16v13H4zM8 7V4h8v3M4 13h16','M12 19l-4 3v-6H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4z','M20 15a8 8 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z','M12 6v14M12 6C9.5 4.5 6.4 4.2 3 5v13c3.4-.8 6.5-.5 9 1 2.5-1.5 5.6-1.8 9-1V5c-3.4-.8-6.5-.5-9 1Z','M4 5h16v15H4zM8 3v4m8-4v4M4 9h16m-11 5h6m-3-3v6'];
 const svg=d=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const down=svg('m6 9 6 6 6-6');
-const nav=[['personality','الشخصية'],['love','الحب'],['career','العمل'],['compatibility','التوافق'],['shadow','الظل'],['secrets','الأسرار'],['forecast','التوقعات']];
+const nav=[['#personality','الشخصية',0],['#childhood','الطفولة',7],['#love','الحب',1],['#career','العمل',2],['#compatibility','التوافق',3],['#shadow','الظل',4],['#secrets','الأسرار',5],['/signs/gemini/today/','التوقعات',6]];
+paths.push('M12 2.8l2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z');
 const signs=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
 const original=(index,title,intro,id='')=>fold(title,'',id,index,intro);
 function fold(title,body,id='',index=null,intro=''){
@@ -25,13 +26,15 @@ function fold(title,body,id='',index=null,intro=''){
 const section=(id,title,intro,body)=>`<section class="aq-e-section" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2><p class="aq-e-lead">${intro}</p><div class="aq-e-stack">${body}</div></section>`;
 const personality=section('personality','الشخصية والصفات','كيف يفكّر الجوزاء، وكيف يتغيّر أسلوبه من طفولته إلى علاقاته اليوم؟',[
  original(0,'جوهر الشخصية والهوية الفلكية','يستكشف هذا القسم فضول الجوزاء وطريقته في ملاحظة أكثر من وجه للموقف نفسه.','trait-personality'),
- original(1,'الطفولة والتنشئة','كيف يتعامل الطفل الفضولي مع بيئة تشجّع أسئلته، أو تستعجل صمته؟','trait-childhood'),
- fold('الجسد وطريقة الحضور','<p>هذا القسم عن الإيماءات وإيقاع الكلام وطريقة الحضور، لا عن الصحة أو التشخيص.</p>','body-presence'),
- original(2,'المراهقة ومراحل العمر','من تكوين الصداقات الأولى إلى اختبار الاستقلال واتخاذ القرارات.','trait-life-stages'),
  fold('نقاط القوة والضعف','<p>قد تساعدك رؤية أكثر من احتمال على إيجاد حل، لكنها قد تؤخّر قرارًا يحتاج ببساطة إلى أن يُتخذ.</p>','strengths'),
  fold('كيف يراك الآخرون؟','<p>قد ينتبه الناس أولًا إلى سرعة ردّك، قبل أن يفهموا كم من التفاصيل لاحظتها في الموقف نفسه.</p>','first-impression'),
  original(4,'الرجل والمرأة','قراءة عن أنماط التعبير والتواصل، لا عن أدوار ثابتة يفرضها الجنس.','trait-man-woman'),
  fold('العشريات الثلاث','<p>كل عشرية تمتد عشر درجات من البرج. تُحدَّد العشرية بدرجة الشمس، لا بتاريخ تقريبي وحده.</p><ol><li>الأولى: من 0° إلى أقل من 10°.</li><li>الثانية: من 10° إلى أقل من 20°.</li><li>الثالثة: من 20° إلى أقل من 30°.</li></ol>','decans')
+].join(''));
+const childhood=section('childhood','الطفولة ومراحل النضج','من أول الأسئلة في البيت إلى طريقة تكوين الصداقات واختبار الاستقلال.',[
+ original(1,'الطفولة والتنشئة','كيف يتعامل الطفل الفضولي مع بيئة تشجّع أسئلته، أو تستعجل صمته؟','trait-childhood'),
+ fold('الجسد وطريقة الحضور','<p>هذا القسم عن الإيماءات وإيقاع الكلام وطريقة الحضور، لا عن الصحة أو التشخيص.</p>','body-presence'),
+ original(2,'المراهقة ومراحل العمر','من تكوين الصداقات الأولى إلى اختبار الاستقلال واتخاذ القرارات.','trait-life-stages'),
 ].join(''));
 const love=section('love','الحب والعلاقات','ما الذي يقرّب الجوزاء من شخص، وما الذي يجعله يبتعد حتى وهو ما زال مهتمًا؟',
  original(5,'الحب والارتباط','عن دور الحوار والمساحة الشخصية في بناء الألفة.','trait-love'));
@@ -49,8 +52,13 @@ const shadow=section('shadow','الظل والجانب الخفي','ما الذ�
 const secrets=section('secrets','الأساطير والأسرار','قراءة في الحكايات والتقاليد التي ارتبطت بالجوزاء، وكيف اختلف معناها مع الوقت.',
  original(9,'التاريخ والأساطير','اقرأ عن صورة التوأمين في الحكايات المرتبطة بالبرج.','trait-myths')+
  original(10,'التقاليد الروحية والباطنية','مكان القراءات الأصلية عن التاروت والتقاليد الباطنية المرتبطة بالجوزاء.','trait-traditions'));
-const forecast=section('forecast','توقعات برج الجوزاء','الصفات قراءة ثابتة، أما التوقعات فتتغيّر مع الفترة التي تختارها.',
- `<nav class="aq-e-periods" aria-label="فترات التوقعات">${[['today','اليومية'],['week','الأسبوعية'],['month','الشهرية'],['year','السنوية']].map(([k,n])=>`<a href="/signs/gemini/${k}/">${n}</a>`).join('')}</nav>`);
+const nextLinks=[
+ ['/daily-horoscope/','توقعات الأبراج','اختر برجك واقرأ توقعات اليوم والفترات القادمة.',paths[6]],
+ ['/live-sky/','السماء الآن','شاهد خريطة السماء ومواقع الكواكب وحركة القمر الآن.','M4 12a8 4 0 1 0 16 0 8 4 0 1 0-16 0Zm8-8v16m-8-8h16'],
+ ['/natal-chart/','الخريطة الفلكية','اكتشف برج الشمس والقمر والطالع في خريطة ميلادك.','M12 3v3m0 12v3M3 12h3m12 0h3m-2 0a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z']
+];
+const related=section('forecast','استكشف المزيد في عقيق أسترو','اختر أين تكمّل: التوقعات، مشهد السماء، أو خريطة ميلادك.',
+ `<nav class="aq-e-related" aria-label="صفحات قد تهمك">${nextLinks.map(([url,name,copy,icon])=>`<a href="${url}"><span class="aq-e-related-icon">${svg(icon)}</span><span><strong>${name}</strong><span class="aq-e-related-copy">${copy}</span></span><span class="aq-e-related-arrow">${svg('m14 6-6 6 6 6')}</span></a>`).join('')}</nav>`);
 const explicitFooter=footer.replaceAll('src="assets/','src="/assets/').replace('data-brand=""></span>','data-brand="">عقيق أسترو</span>').replace(/href="#([^"]+)"/g,(_,h)=>`href="/#${h}"`);
 const out=`<!doctype html>
 <!-- Generated by scripts/build-gemini-encyclopedia.mjs -->
@@ -61,7 +69,7 @@ ${meta}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/fonts-local.css">
 <link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=1">
+<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=2">
 <script defer src="/assets/js/aq-sign-encyclopedia.js?v=1"></script>
 </head><body data-aq-public-reading="traits">
 ${sharedHeader(shell)}
@@ -75,9 +83,8 @@ ${sharedHeader(shell)}
 <a class="aq-e-jump" href="#personality">تعرّف على كل صفات برجك${svg('m6 6 6 6 6-6m-12 6 6 6 6-6')}</a>
 </div>
 </header>
-<nav class="aq-e-nav" aria-label="أقسام موسوعة الجوزاء">${nav.map(([id,n],i)=>`<a href="#${id}"${i?'':' aria-current="location"'}>${svg(paths[i])}<span>${n}</span></a>`).join('')}</nav>
-${personality+love+career+compatibility+shadow+secrets+forecast}
-<div class="aq-e-more"><a href="/zodiac-traits/">استكشف صفات الأبراج الأخرى</a><a href="/natal-chart/">احسب خريطتك الفلكية</a></div>
+<nav class="aq-e-nav" aria-label="أقسام موسوعة الجوزاء">${nav.map(([url,n,icon],i)=>`<a href="${url}"${i?'':' aria-current="location"'}>${svg(paths[icon])}<span>${n}</span></a>`).join('')}</nav>
+${personality+childhood+love+career+compatibility+shadow+secrets+related}
 </main>
 ${explicitFooter}
 </body></html>\n`;
