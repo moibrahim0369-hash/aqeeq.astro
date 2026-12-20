@@ -149,6 +149,11 @@ try {
     assert.equal(await western.locator('.nt-ed-tags i').innerText(),'غربي');
     assert.equal(await panel.locator('.nt-sky-glass h2').innerText(),'العبورات الفلكية الغربية');
     assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج الاستوائية/);
+    assert.equal(await panel.locator('.nt-sky-date-stamp b').innerText(),'تاريخ القراءة');
+    assert.equal(await panel.locator('.nt-sky-date-stamp time').getAttribute('datetime'),'2026-12-20');
+    assert.match(await panel.locator('.nt-sky-date-stamp time').innerText(),/20 ديسمبر 2026/);
+    assert.equal(await panel.locator('.nt-sky-date-mode').count(),0);
+    await panel.getByRole('link',{name:'العودة إلى العرض الحي'}).waitFor({state:'visible'});
     const activeSchool=()=>panel.locator('.nt-chips a[aria-current="page"]');
     assert.equal(await activeSchool().innerText(),'الغربي');
     const activeInk=await activeSchool().evaluate(e=>getComputedStyle(e).color);
@@ -216,6 +221,9 @@ try {
   const jp=liveTransits.locator('#swp-transits [data-id="w-jupiter"]');
   await jp.waitFor({state:'attached',timeout:25000});
   assert.match(await jp.textContent(),/المشتري في السرطان/);
+  const liveDate=liveTransits.locator('#swp-transits .nt-sky-date-stamp time');
+  assert.equal(await liveDate.getAttribute('datetime'),'2026-04-15');
+  assert.equal(await liveTransits.locator('#swp-transits .nt-sky-date-mode').innerText(),'يتحدّث تلقائيًا');
   assert.equal(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count(),0);
   const vedicSwitch=liveTransits.locator('#swp-transits .nt-chips a').filter({hasText:'الفيدي'});
   assert.equal(new URL(await vedicSwitch.getAttribute('href'),transitURL).searchParams.has('at'),false);
@@ -223,6 +231,7 @@ try {
   await liveTransits.clock.fastForward(301000);
   await liveTransits.waitForFunction(()=>document.querySelector('#swp-transits [data-id="w-jupiter"] strong')?.textContent.includes('الأسد'),{},{timeout:25000});
   assert.ok(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count()>0);
+  assert.equal(await liveDate.getAttribute('datetime'),'2026-12-20');
   await liveTransits.goto(transitURL+'&at='+Number(april)+'#sky',{waitUntil:'domcontentloaded'});
   await jp.waitFor({state:'attached',timeout:25000});
   assert.match(await jp.textContent(),/المشتري في السرطان/);
