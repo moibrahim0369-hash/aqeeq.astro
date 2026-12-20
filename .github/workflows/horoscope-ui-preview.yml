@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'assets/css/signs-day-cards.css'
+      - 'assets/js/signs-native-forecasts.js'
+      - 'daily-horoscope/index.html'
       - 'tests/horoscope-ui-preview.mjs'
       - '.github/workflows/horoscope-ui-preview.yml'
 permissions:

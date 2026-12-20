@@ -114,6 +114,127 @@
     if (cls) n.className = cls;
     return n;
   };
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = (paths, cls, weight = '2.35') => {
+    const icon = document.createElementNS(ns, 'svg');
+    for (const [k,v] of Object.entries({class:cls,viewBox:'0 0 24 24',width:'24',height:'24',fill:'none',stroke:'currentColor','stroke-width':weight,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) icon.setAttribute(k,v);
+    for (const [kind,attrs] of paths) {
+      const node = document.createElementNS(ns,kind);
+      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+      icon.append(node);
+    }
+    return icon;
+  };
+  const angleMarks = [
+    [/تربيع/, 'M6 6h12v12H6Z', 'tense'],
+    [/تثليث/, 'M12 5 20 19H4Z', 'support'],
+    [/تسديس/, 'M12 4v16M5 8l14 8M19 8 5 16', 'support'],
+    [/مقابلة/, 'M9 15l6-6M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM21 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z', 'tense'],
+    [/اقتران/, 'M14 13a5 5 0 1 1-10 0 5 5 0 1 1 10 0Zm0-4 5-5', 'merge']
+  ];
+  const planetLabels = [
+    ['الشمس','sun'],['القمر','moon'],['عطارد','mercury'],['الزهرة','venus'],['المريخ','mars'],
+    ['المشتري','jupiter'],['زحل','saturn'],['أورانوس','uranus'],['نبتون','neptune'],['بلوتو','pluto']
+  ];
+  const findPlanet = text => planetLabels.find(([ar]) => text.startsWith(ar+' في '))?.[1];
+  function forecastMark(host,text,kind) {
+    const mark = kind !== 'daily' && angleMarks.find(([match])=>match.test(text));
+    const key = kind !== 'daily' && findPlanet(text.replace(/^انتقال /,''));
+    const d = mark?.[1] || (key && window.AqeeqGL?.[key]);
+    if (!d) return false;
+    if (mark) host.dataset.horoTone = mark[2];
+    host.replaceChildren(svg([['path',{d}]],'horo-reading-mark','1.9'));
+    return true;
+  }
+  // Pure presentation: keep the native sign state, reading text and dialog lifecycle.
+  function polishForecastCards() {
+    const scope = () => page.dataset.mode !== 'traits' && location.hash === '#signs';
+    const zodiacArt = () => {
+      if (!scope()) return;
+      picker.querySelectorAll('.sg-pick>.sg-bd').forEach((badge,i) => {
+        if (badge.querySelector('.horo-sky-mark')) return;
+        const d = window.AqeeqGL?.['s'+i];
+        if (!d) return;
+        // Same engraved SVG and Cancer geometry as “تأثيرها على برجك”.
+        const paths = i === 3 ? [
+          ['circle',{cx:'6.6',cy:'8.5',r:'2.5'}],['circle',{cx:'17.4',cy:'15.5',r:'2.5'}],
+          ['path',{d:'M6.6 6C10.9 3.8 16.6 3.8 20.4 6M17.4 18C13.1 20.2 7.4 20.2 3.6 18'}]
+        ] : [['path',{d}]];
+        badge.prepend(svg(paths,'horo-sky-mark'));
+        badge.classList.add('horo-picker-engraved');
+      });
+    };
+    const cards = () => {
+      if (!scope()) return;
+      zodiacArt();
+      const selectedIndex = Array.from(picker.querySelectorAll('.sg-pick')).findIndex(n=>n.getAttribute('aria-pressed')==='true');
+      for(const row of pane.querySelectorAll('.pv-card[data-sgrow],.sg-lrow[data-sgrow]')){
+        if (row.dataset.horoCard) continue;
+        row.dataset.horoCard = 'true';
+        row.setAttribute('aria-haspopup','dialog');
+        const action = row.querySelector('.sg-lmore,.sg-lgo,.sg-lchev');
+        if (action) {
+          action.textContent = 'عرض التفاصيل';
+          action.removeAttribute('aria-hidden');
+        }
+        if (row.matches('[data-sgrow^="tr:"]') && selectedIndex >= 0) {
+          const title = row.querySelector(':scope > b');
+          const planet = title && window.AqSignDetails?.planet(findPlanet(title.textContent.trim()),selectedIndex);
+          if (planet?.sub) {
+            const copy = make('span','','sg-row-t');
+            title.replaceWith(copy);
+            copy.append(title,make('small',planet.sub));
+          }
+        }
+        if (row.matches('.is-rx')) {
+          const title = row.querySelector('.sg-row-t > b,:scope > b');
+          if (title) {
+            // The original state already reports retrograde; avoid saying it twice.
+            if (!title.querySelector('.rxb')) title.textContent = title.textContent.replace(/\s*\(راجع\)\s*$/,'');
+            else title.querySelector('.rxb').setAttribute('aria-hidden','true');
+            title.append(make('span','℞ متراجع','horo-rx'));
+          }
+        }
+      }
+      const pulse = pane.querySelector('.pv-list');
+      if (pulse && !pane.querySelector('.horo-tab-intro')) {
+        pulse.before(make('p','اضغط على أي بطاقة لقراءة تأثيرها على برجك.','horo-tab-intro'));
+      }
+    };
+    const markDialog = sheet => {
+      const hero = sheet.querySelector('.sgs-body > .sgs-hero');
+      if (!scope() || !hero || hero.querySelector('.horo-sheet-icon')) return;
+      const title = hero.querySelector('h3')?.textContent.trim() || '';
+      const mark = make('span','','horo-sheet-icon');
+      mark.setAttribute('aria-hidden','true');
+      if (!forecastMark(mark,title)) mark.append(svg([['path',{d:'M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v13'}]],'horo-reading-mark','1.85'));
+      hero.prepend(mark);
+    };
+    const watchDialog = sheet => {
+      markDialog(sheet);
+      const body = sheet.querySelector('.sgs-body');
+      if (body) new MutationObserver(()=>markDialog(sheet)).observe(body,{childList:true});
+    };
+    const presentDialog = document.getElementById('sgs-sheet');
+    if (presentDialog) watchDialog(presentDialog);
+    else {
+      const onMount = new MutationObserver(()=>{
+        const sheet = document.getElementById('sgs-sheet');
+        if (!sheet) return;
+        onMount.disconnect();
+        watchDialog(sheet);
+      });
+      onMount.observe(document.body,{childList:true});
+    }
+    new MutationObserver(records=>{
+      if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1 &&
+          (n.matches('.pv-list,.sg-trbox,.sg-sec,#sgday-full') || n.querySelector('.pv-list,.sg-trbox,.sg-sec'))))) cards();
+    }).observe(pane,{childList:true,subtree:true});
+    window.addEventListener('hashchange',cards);
+    window.addEventListener('load',cards,{once:true});
+    cards();
+  }
+  if (hasDay) polishForecastCards();
   // Copy only the text and the approved typographic elements from our published pages.
   const allowed = new Set(['P','B','STRONG','EM','I','UL','OL','LI','H3','H4','BR']);
   function copy(node, out) {
@@ -254,9 +375,10 @@
     a.setAttribute('aria-haspopup','dialog');
     const symbol = make('span',zodiacGlyphs[index]+'\uFE0E','sgday-symbol');
     symbol.setAttribute('aria-hidden','true');
+    forecastMark(symbol,title,e.kind);
     const cardCopy = make('span','','sgday-copy');
     cardCopy.append(make('span',label+' · '+stamp,'sgday-meta'),make('strong',title,'sgday-title'),make('span',preview,'sgday-preview'));
-    a.append(symbol,cardCopy,readingAction(e.kind === 'aspect' ? 'عرض تفاصيل الزاوية' : e.kind === 'ingress' ? 'عرض تفاصيل العبور' : 'عرض تفاصيل الحركة'));
+    a.append(symbol,cardCopy,readingAction('عرض التفاصيل'));
     const fold = make('div','','swp-fold');
     fold.setAttribute('data-aqrich','');
     fold.append(make('h4','ما الذي يحدث؟','sgday-section'),make('p',bodyText,'swp-read'),
@@ -355,6 +477,7 @@
           if (event) a.dataset.event = event;
           const symbol = make('span',zodiacGlyphs[index] + '\uFE0E','sgday-symbol');
           symbol.setAttribute('aria-hidden','true');
+          forecastMark(symbol,heading,kind);
           const copy = make('span','','sgday-copy');
           const badge = card.querySelector('.dfx-top b')?.textContent.trim();
           const subtitle = card.querySelector('.dfx-mid small')?.textContent.trim();
@@ -364,7 +487,7 @@
           if (label) copy.append(make('span',label,'sgday-meta'));
           copy.append(make('strong',heading,'sgday-title'));
           if (preview) copy.append(make('span',preview,'sgday-preview'));
-          a.append(symbol,copy,readingAction(kind === 'daily' ? 'عرض تفاصيل يومك' : kind === 'angle' ? 'عرض تفاصيل الزاوية' : 'عرض تفاصيل العبور'));
+          a.append(symbol,copy,readingAction(kind === 'daily' ? 'عرض تفاصيل يومك' : 'عرض التفاصيل'));
           const sequence = kind === 'daily' ? readings : allReadings;
           const pos = sequence.length;
           let reading, rendered;

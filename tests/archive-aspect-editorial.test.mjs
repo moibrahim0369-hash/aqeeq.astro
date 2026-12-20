@@ -65,6 +65,7 @@ test('daily forecast waits for the modal clone and uses its correct angle',async
   assert.equal(run({kind:'aspect',i:0,j:4,degree:300}),'moon|mars|sext');
   assert.equal(run({kind:'ingress',i:0}),'');
   const html=read('daily-horoscope/index.html');
-  assert.ok(html.indexOf('forecast-event-editorial.js?v=3')>0);
-  assert.ok(html.indexOf('forecast-event-editorial.js?v=3')<html.indexOf('signs-native-forecasts.js?v=20261218-modal-editorial'));
+  const editorial=html.search(/<script\b[^>]*\bsrc="\/assets\/js\/forecast-event-editorial\.js(?:\?[^"]*)?"/);
+  const controller=html.search(/<script\b[^>]*\bsrc="\/assets\/js\/signs-native-forecasts\.js(?:\?[^"]*)?"/);
+  assert.ok(editorial>=0 && controller>editorial,'the forecast editorial loader must precede the native forecast controller');
 });

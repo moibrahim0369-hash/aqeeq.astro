@@ -4,12 +4,24 @@ import fs from 'node:fs/promises';
 const browser=await chromium.launch({headless:true});
 await fs.mkdir('horoscope-ui-preview',{recursive:true});
 try{
- for(const width of [360,390,768,1440]){
+ for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:1000},deviceScaleFactor:1});
   await page.goto('http://127.0.0.1:8765/daily-horoscope/#signs',{waitUntil:'domcontentloaded'});
   await page.locator('#sgf-day-tab').waitFor({state:'visible',timeout:90000});
   const consent=page.getByRole('button',{name:'رفض',exact:true});
   if(await consent.isVisible()) await consent.click();
+  const picker=page.locator('#picker .sg-pick');
+  await picker.first().waitFor({state:'visible',timeout:30000});
+  assert.equal(await picker.count(),12);
+  assert.equal(await page.locator('#picker .horo-sky-mark').count(),12);
+  assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
+  await picker.nth(2).click();
+  await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'الجوزاء'}).waitFor();
+  assert.equal(await picker.nth(2).getAttribute('aria-pressed'),'true');
+  assert(await picker.last().isVisible());
+  await picker.nth(7).click();
+  await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'العقرب'}).waitFor();
+  if(width===390) await page.locator('#picker').screenshot({path:'horoscope-ui-preview/390-picker.png'});
   const names=['توقعات يومك','نبض اليوم','العبورات والزوايا','خريطة الفترات','التوقعات'];
   for(let i=0;i<names.length;i++){
    const tab=page.locator('#panel .sgday-tab-row').getByRole('tab',{name:names[i],exact:true});
@@ -30,16 +42,21 @@ try{
     if(await summary.isVisible()){await summary.click();assert(await page.locator('#sg-editorial .sgf-more').first().getAttribute('open')!==null)}
    }
    await page.screenshot({path:`horoscope-ui-preview/${width}-${i}.png`});
-   if(i===0){
-    await page.locator("#sg-day-cards .sgday-card").first().click();
+   if(i<4){
+    const card=page.locator(selectors[i]).first();
+    assert.match(await card.textContent(),i===0?/عرض تفاصيل يومك/:/عرض التفاصيل/);
+    await card.click();
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"visible",timeout:30000});
+    assert.equal(await page.locator('#sgs-sheet .horo-sheet-icon').count(),1);
+    const prose=page.locator('#sgs-sheet .swp-fold p').first();
+    assert(Number(await prose.evaluate(el=>getComputedStyle(el).fontWeight))>=650);
     const fold=page.locator('#sgs-sheet details > summary').first();
     if(await fold.isVisible()){
       assert.equal(await fold.evaluate(x=>getComputedStyle(x,'::after').inlineSize),'30px');
       await fold.click();
       assert(await fold.evaluate(x=>x.parentElement.open));
     }
-    await page.screenshot({path:`horoscope-ui-preview/${width}-modal.png`});
+    await page.screenshot({path:`horoscope-ui-preview/${width}-modal-${i}.png`});
     const close=page.locator("#sgs-sheet .aqm-sheet-x:visible, #sgs-sheet .aqm-foot-close:visible").first();
     await close.click();
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"hidden",timeout:30000});
