@@ -8031,21 +8031,44 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       (trend ? '<p class="aq-orb-trend">' + trend + '</p>' : '') +
       '<p class="aq-orb-note">التطابق يعني أن الفرق عن الدرجة الدقيقة يساوي صفرًا. النسبة لا تقيس شدّة التأثير.</p></div>';
   }
+  function skyAxReadingText(bx) {
+    var parts = [].slice.call(bx.children), lines = [], prompts = [];
+    parts.forEach(function (part) {
+      if (part.classList.contains('ax-q')) prompts.push('<li>' + part.innerHTML + '</li>');
+      else lines.push(part.outerHTML);
+    });
+    return '<div class="axs-txt">' + lines.join('') + '</div>' + (prompts.length ? '<div class="swm-q"><ul>' + prompts.join('') + '</ul></div>' : '');
+  }
   function renderAx(i, refresh) {
     var L = axList(); if (!L.length) return; axI = ((i % L.length) + L.length) % L.length;
     var el = L[axI], s = ensureAx(), body = s.querySelector('.axs-body'), tone = (el.className.match(/axt-(\w)/) || [])[1] || 'n';
     axPair = el.getAttribute('data-pair');
-    if (!refresh && window.AqAspLib) window.AqAspLib.get(axPair, true, true);
-    var bx = el.querySelector('.ax-b'), qs = [].slice.call(bx.querySelectorAll('.ax-q')), orb = parseFloat(el.getAttribute('data-orb')), lim = parseFloat(el.getAttribute('data-lim')) || 8, pct = isNaN(orb) ? 0 : Math.max(2, Math.min(100, (1 - orb / lim) * 100)), tight = !isNaN(orb) && orb <= lim / 3;
-    var txt = [].filter.call(bx.children, function (c) { return !c.classList.contains('ax-q'); }).map(function (c) { return c.outerHTML; }).join('');
+    var library = window.AqAspLib, native = document.body.classList.contains('aq-live-sky-tabs');
+    var prepare = native && library && typeof library.prepareReading === 'function';
+    if (!refresh && library && !prepare) library.get(axPair, true, true);
+    var bx = el.querySelector('.ax-b'), orb = parseFloat(el.getAttribute('data-orb')), lim = parseFloat(el.getAttribute('data-lim')) || 8, pct = isNaN(orb) ? 0 : Math.max(2, Math.min(100, (1 - orb / lim) * 100)), tight = !isNaN(orb) && orb <= lim / 3;
     body.innerHTML = '<div class="axs-hero axt-' + tone + '">' + el.querySelector('.ax-pair').outerHTML + '<div class="axs-t"><b>' + el.querySelector('.ax-t b').innerHTML + '</b><small>' + el.querySelector('.ax-t small').innerHTML + '</small></div></div>' +
       (document.body.classList.contains('aq-live-sky-tabs') && !isNaN(orb) ? skyOrbMeter(orb, lim, axPair, el.getAttribute('data-ph')) : isNaN(orb) ? '' : '<div class="axs-orb"><div class="axs-orb-h"><b>دقة الزاوية</b><span>' + (tight ? 'زاوية قوية' : orb <= lim * .66 ? 'زاوية متوسطة' : 'زاوية خفيفة') + ' · <bdi dir="ltr">' + orb.toFixed(1).replace(/\.0$/, '') + '°</bdi></span></div><div class="axs-orb-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="axs-orb-s"><span><bdi dir="ltr">0°</bdi></span><span><bdi dir="ltr">' + lim + '°</bdi></span></div></div>') +
-      '<div class="axs-txt">' + txt + '</div>' + (qs.length ? '<div class="swm-q"><ul>' + qs.map(function (z) { return '<li>' + z.innerHTML + '</li>'; }).join('') + '</ul></div>' : '');
+      (prepare ? '<div class="aq-ax-reading" aria-busy="true"><p class="aq-ax-loading" role="status">جارٍ تحميل القراءة…</p></div>' : skyAxReadingText(bx));
     var nx = L[(axI + 1) % L.length], nb = s.querySelector('[data-axn]'); nb.hidden = L.length < 2; nb.querySelector('b').textContent = nx.querySelector('.ax-t b').textContent;
     if (!refresh) openSh(s);
+    if (prepare) {
+      var pair = axPair, slot = body.querySelector('.aq-ax-reading');
+      library.get(pair, true, true);
+      var showText = function () {
+        if (axPair !== pair || !slot.isConnected || s.hidden || s.classList.contains('is-closing')) return;
+        var current = axList().find(function (card) { return card.getAttribute('data-pair') === pair; });
+        var content = current && current.querySelector('.ax-b');
+        slot.innerHTML = skyAxReadingText(content || bx);
+        slot.setAttribute('aria-busy', 'false');
+        queueUp();
+      };
+      library.prepareReading(pair).then(showText, showText);
+    }
     queueUp();
   }
   document.addEventListener('aq:sky-aspects-ready', function () {
+    if (document.body.classList.contains('aq-live-sky-tabs')) return;
     if (!axPair || !axSheet || axSheet.hidden || axSheet.classList.contains('is-closing')) return;
     var i = axList().findIndex(function (el) { return el.getAttribute('data-pair') === axPair && el.getAttribute('data-lib') === '1'; });
     if (i !== -1) renderAx(i, true);
@@ -14100,9 +14123,10 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
   function ensure(group) {
     var j=jobs[group];
     if (!j) j=jobs[group]={pending:false, loaded:false, retryAt:0, failures:0};
-    if (j.pending || j.loaded || Date.now()<j.retryAt || typeof window.AqLockFile!=='function') return;
+    if (j.pending) return j.promise;
+    if (j.loaded || Date.now()<j.retryAt || typeof window.AqLockFile!=='function') return;
     j.pending=true;
-    Promise.resolve().then(function () {
+    j.promise = Promise.resolve().then(function () {
       return window.AqLockFile(BASE+group+'.json');
     }).then(function (file) {
       if (!file || typeof file!=='object' || file.locked===true) return false;
@@ -14129,6 +14153,7 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
       j.loaded=true;
       if (!apply()) notify();
     });
+    return j.promise;
   }
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function stageLine(pair, ph) {
@@ -14186,6 +14211,11 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
       if (e.alt && (hash(pair)+Math.floor(Date.now()/864e5))%2) e=e.alt;
       var t=Array.isArray(e.t)?e.t.filter(function(p){return typeof p==='string' && p.trim();}):[];
       return {t:t,q:typeof e.q==='string'?e.q:''};
+    },
+    prepareReading: function (pair) {
+      var group=groupOf(pair);
+      if (!group) return Promise.resolve();
+      return Promise.all([ensure(group), ensure('stages')]).then(function () { apply(); });
     },
     ready: function () {return ready;}
   };
