@@ -117,6 +117,7 @@ try{
      assert(all.every(x=>x.background==='rgba(0, 0, 0, 0)'&&x.image==='none'&&x.disks.length===2&&x.disks.every(r=>r==='50%')));
      if(width===390&&i===3) await pairs.first().locator('xpath=..').screenshot({path:'horoscope-ui-preview/390-clean-pair.png'});
     }
+    if(i===3) await page.locator('#panel [data-sgper="near"]').click();
    }
    assert.equal(await page.locator('#panel .pv-list').count(),0);
    const foot=page.locator('#panel .horo-link-cards');
