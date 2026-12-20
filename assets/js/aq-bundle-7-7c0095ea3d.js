@@ -7809,13 +7809,35 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var ch = st.ch, key = ch.asc.toFixed(2) + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
     var angs = [['الطالع', ch.asc], ['الغارب', ch.asc + 180], ['وسط السماء', ch.mc], ['وتد الأرض', ch.mc + 180]];
     var native = document.body.classList.contains('aq-live-sky-tabs');
-    var h = native ? '<div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';
+    var houseNotes = [
+      'يشرح طريقة حضورك والانطباع الأول الذي تتركه قبل أن يعرفك الناس عن قرب.',
+      'يتناول ما تعتبره ذا قيمة، وكيف تستخدم دخلك ومهاراتك لبناء الاستقرار.',
+      'يتناول أسلوبك في الكلام والتعلّم، وطريقة تعاملك مع محيطك القريب.',
+      'يتناول معنى الأمان والخصوصية عندك، وما تحمله من البيت والعائلة.',
+      'يتناول ما تفعله بدافع المتعة، وكيف تجرّب وتبدع وتعبّر عن إعجابك.',
+      'يتناول إيقاع يومك: العادات التي تساعدك، وطريقتك في ترتيب المهام.',
+      'يتناول كيف تتفق مع طرف آخر، وما تحتاجه لتوازن بين الأخذ والعطاء.',
+      'يتناول الثقة وما تشاركه مع غيرك، من مسؤوليات وموارد والتزامات.',
+      'يتناول كيف تتسع نظرتك للحياة بالسفر أو الدراسة أو مراجعة قناعاتك.',
+      'يتناول العمل والدور الذي تظهر به أمام الناس، وما تريد أن تُعرف به.',
+      'يتناول الصداقات والعمل الجماعي والأهداف التي لا تسعى إليها وحدك.',
+      'يتناول حاجتك إلى الهدوء والابتعاد، وما تفضّل أن تعالجه بعيدًا عن الأنظار.'
+    ];
+    var planetNotes = {sun:'الحضور وما يأخذ الأولوية',moon:'المشاعر والحاجة إلى الأمان',mercury:'التفكير وطريقة الكلام',venus:'الذوق وما تقدّره في العلاقات',mars:'المبادرة وطريقة التصرّف',jupiter:'التعلّم وتوسيع الفرص',saturn:'المسؤولية والحدود',uranus:'التجديد وكسر الروتين',neptune:'الخيال والحساسية',pluto:'النفوذ والتغيير العميق'};
+    var h = native ? '<header class="aq-houses-intro"><span class="aq-houses-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M12 12l6-6"/></svg></span><h3>البيوت الفلكية</h3><p>كل بيت يخصّ جانبًا من الحياة. البطاقات تبيّن أين يبدأ البيت، وما الذي تقرأه فيه من الكواكب في الوقت والمدينة المختارين.</p></header><div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';
     h += '<div class="swt-angles">' + angs.map(function (a) { var s = Math.floor(mod(a[1]) / 30); return '<div class="swt-ang"><span class="swt-ang-i">' + sgIc(s) + '</span><div class="swt-ang-t"><small>' + a[0] + '</small><b>' + SIGNS_AR[s] + '</b><span>' + dmb(a[1]) + '</span></div></div>'; }).join('') + '</div>';
-    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الفلكية</h3><p>تعرّف على مجال كل بيت، وبرج بدايته، والكواكب الموجودة فيه.</p></div>';
-    h += '<div class="swt-hs">' + ch.cusps.map(function (c, i) {
-      var s = Math.floor(mod(c) / 30), ps = st.items.filter(function (it) { return it.house === i + 1; }).map(function (it) { return '<span class="swt-hp"' + (native ? ' data-house-planet="' + it.k + '"' : '') + '><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>'; }).join('');
+    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الاثنا عشر</h3><p>تحت كل بيت ستجد مجاله، والبرج والدرجة عند بدايته، والكواكب الموجودة فيه.</p></div>';
+    h += '<div class="swt-hs' + (native ? ' aq-house-pairs' : '') + '">' + ch.cusps.map(function (c, i) {
+      var s = Math.floor(mod(c) / 30), occupants = st.items.filter(function (it) { return it.house === i + 1; }), ps = occupants.map(function (it) {
+        var chip = '<span class="swt-hp"' + (native ? ' data-house-planet="' + it.k + '"' : '') + '><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>';
+        return native ? '<span class="aq-house-planet-fact">' + chip + '<span class="aq-house-planet-role">' + planetNotes[it.k] + '</span></span>' : chip;
+      }).join('');
       var cusp = sgIc(s) + SIGNS_AR[s] + ' ' + dmb(c);
       if (native) cusp = '<small>بداية البيت</small><span class="aq-house-cusp-value">' + cusp + '</span>';
+      if (native) {
+        return '<article class="swt-h aq-house-card" data-house="' + (i + 1) + '"><div class="aq-house-name"><span class="swt-hn" aria-hidden="true">' + (i + 1) + '</span><h4>البيت ' + HOUSE_AR[i] + '</h4></div><div class="swt-ht"><small>' + HOUSE_AREA[i] + '</small><p class="aq-house-meaning">' + houseNotes[i] + '</p></div><span class="swt-hc">' + cusp + '</span>' +
+          (ps ? '<div class="swt-hps"><small class="aq-house-planets-label">الكواكب في البيت</small>' + ps + '</div>' : '<p class="aq-house-empty">لا كواكب معروضة فيه</p>') + '</article>';
+      }
       return '<div class="swt-h"><span class="swt-hn">' + (i + 1) + '</span><div class="swt-ht"><b>البيت ' + HOUSE_AR[i] + '</b><small>' + HOUSE_AREA[i] + '</small></div><span class="swt-hc">' + cusp + '</span>' + (ps ? '<div class="swt-hps">' + (native ? '<small class="aq-house-planets-label">الكواكب في البيت</small>' : '') + ps + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     host.innerHTML = h; queueUp();

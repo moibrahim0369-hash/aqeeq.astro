@@ -152,6 +152,20 @@ try {
     assert.ok(await first.evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.aq-sky-guide-full').getBoundingClientRect().top));
     assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
+    if (width === 320) {
+      await page.locator('#swt-houses').click();
+      const houses=page.locator('#swp-houses .aq-house-card');
+      await houses.last().waitFor();
+      assert.equal(await houses.count(),12);
+      assert.equal(await page.locator('#swp-houses .swt-ang').count(),4);
+      assert.equal(await houses.locator('[data-house-planet]').count(),10);
+      assert.equal(await houses.locator('.aq-house-planet-role').count(),10);
+      assert.equal(await houses.locator('summary, button').count(),0);
+      assert.ok(await houses.locator('[data-house-planet]').first().isVisible());
+      const pair=await houses.evaluateAll(rows=>rows.slice(0,2).map(el=>el.getBoundingClientRect().top));
+      assert.ok(pair[1]>pair[0]);
+      assert.equal(await houses.locator(".swt-hn").first().evaluate(el=>getComputedStyle(el).color),"rgb(20, 18, 19)");
+    }
     await page.close();
   }
   for(const width of [320,390,1440]){
