@@ -154,6 +154,21 @@
   // Pure presentation: keep the native sign state, reading text and dialog lifecycle.
   function polishForecastCards() {
     const scope = () => page.dataset.mode !== 'traits' && location.hash === '#signs';
+    const signBanner = page.querySelector('#sg-cur > .sg-bar');
+    if (signBanner && !signBanner.querySelector('.horo-picker-jump')) {
+      const jump = make('button','','horo-picker-jump');
+      jump.type='button';
+      jump.setAttribute('aria-controls',picker.id);
+      jump.append(make('span','اختر برجك لعرض توقعاتك'),
+        svg([['path',{d:'m5 6 7 7 7-7m-14 6 7 7 7-7'}]],'horo-picker-arrow','2'));
+      jump.addEventListener('click',()=>{
+        if (!scope()) return;
+        const selected = picker.querySelector('.sg-pick[aria-pressed="true"]') || picker.querySelector('.sg-pick');
+        selected?.focus({preventScroll:true});
+        picker.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      });
+      signBanner.append(jump);
+    }
     const zodiacArt = () => {
       if (!scope()) return;
       picker.querySelectorAll('.sg-pick>.sg-bd').forEach((badge,i) => {

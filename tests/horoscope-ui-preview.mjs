@@ -28,6 +28,17 @@ try{
   assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
   await picker.nth(2).click();
   await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'الجوزاء'}).waitFor();
+  const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
+  await jump.waitFor({state:'visible',timeout:30000});
+  const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
+   const title=el.getBoundingClientRect(), banner=el.closest('.sg-bar').getBoundingClientRect();
+   return Math.abs(title.left+title.width/2-banner.left-banner.width/2);
+  });
+  assert(aligned<2,'banner title must be centered');
+  await jump.click();
+  assert.equal(await page.evaluate(()=>location.hash),'#signs');
+  assert(await page.locator('#picker .sg-pick[aria-pressed="true"]').evaluate(el=>el===document.activeElement));
+
   assert.equal(await picker.nth(2).getAttribute('aria-pressed'),'true');
   assert(await picker.last().isVisible());
   await picker.nth(7).click();
