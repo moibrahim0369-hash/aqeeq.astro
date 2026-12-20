@@ -45,18 +45,6 @@
   const introStore = hasDay && document.getElementById('horo-intro-store');
   const intros = introStore ? new Map(Array.from(introStore.children,n=>[n.dataset.horoIntro,n])) : new Map();
   const linkTemplate = hasDay && document.getElementById('horo-link-template');
-  const introTargets = {
-    daily: '#sg-day-cards .sgday-card',
-    forecast:'#sg-editorial .sgday-card',
-    transits:'.sg-trbox .sg-lrow',
-    periods:'.sg-tabs-per button[aria-selected="true"]'
-  };
-  for (const [key,intro] of intros) intro.querySelector('.horo-guide-jump')?.addEventListener('click',()=>{
-    const target = pane.querySelector(introTargets[key]);
-    if (!target || !target.getClientRects().length) return;
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  });
   function placeTabGuide(row,key) {
     const wanted = row && intros.get(key);
     for (const intro of intros.values()) if (intro!==wanted && intro.parentElement!==introStore) introStore.append(intro);
@@ -203,20 +191,22 @@
   function polishForecastCards() {
     const scope = () => page.dataset.mode !== 'traits' && location.hash === '#signs';
     const signBanner = page.querySelector('#sg-cur > .sg-bar');
-    if (signBanner && !signBanner.querySelector('.horo-picker-jump')) {
-      const jump = make('button','','horo-picker-jump');
-      jump.type='button';
-      jump.setAttribute('aria-controls',picker.id);
-      jump.append(make('span','اختر برجك لعرض توقعاتك'),
-        svg([['path',{d:'m5 6 7 7 7-7m-14 6 7 7 7-7'}]],'horo-picker-arrow','2'));
-      jump.addEventListener('click',()=>{
-        if (!scope()) return;
-        const selected = picker.querySelector('.sg-pick[aria-pressed="true"]') || picker.querySelector('.sg-pick');
-        selected?.focus({preventScroll:true});
-        picker.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      });
-      signBanner.append(jump);
+    if (signBanner && !signBanner.querySelector('.horo-sign-line')) {
+      const original = page.querySelector('.center > .aq-sky-pulse-title');
+      const pulseTitle = original?.cloneNode(true) || make('h2','نبض السماء على برجك','aq-sky-pulse-title');
+      // Reuse the original heading without carrying the legacy host's inline
+      // positioning resets into the selected sign card.
+      pulseTitle.removeAttribute('style');
+      pulseTitle.classList.add('horo-sign-line');
+      signBanner.prepend(pulseTitle);
     }
+    const jump = page.querySelector('.horo-overview .horo-picker-jump');
+    jump?.addEventListener('click',()=>{
+      if (!scope()) return;
+      const selected = picker.querySelector('.sg-pick[aria-pressed="true"]') || picker.querySelector('.sg-pick');
+      selected?.focus({preventScroll:true});
+      picker.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
     const zodiacArt = () => {
       if (!scope()) return;
       picker.querySelectorAll('.sg-pick>.sg-bd').forEach((badge,i) => {
@@ -537,10 +527,36 @@
           for (const item of node.querySelectorAll('.dfx-ac')) {
             const toggle = make('details','','sgday-extra');
             const name = item.querySelector('.dfx-ac-t');
+            const label = name.querySelector('b').textContent;
+            const preview = name.querySelector('i')?.textContent.trim();
             const score = item.querySelector('.dfx-ac-p,.dfx-rgc b')?.textContent.trim();
-            toggle.append(make('summary',name.querySelector('b').textContent + (score ? ' · ' + score : '')));
-            const preview = name.querySelector('i')?.textContent;
-            if (preview) toggle.append(make('p',preview,'swp-read'));
+            const normalized = score?.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+              .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+            const match = normalized?.match(/^(\d{1,3}(?:[.٫]\d+)?)\s*[%٪]$/);
+            const value = match ? Number(match[1].replace('٫','.')) : NaN;
+            const summary = make('summary','','horo-extra-summary');
+            const text = make('span','','horo-extra-copy');
+            text.append(make('span',label,'horo-score-label'));
+            if (preview) text.append(make('span',preview,'horo-extra-preview'));
+            if (value >= 0 && value <= 100) {
+              const theme = /حب|عاطف|جمال|جاذب/.test(label) ? 'rose' :
+                /صح|جسم|طاق|راحة/.test(label.replace(/^طاقتك في\s*/,'')) ? 'sage' :
+                /مال|عائل|بيت/.test(label) ? 'gold' :
+                /مهن|عمل|طموح|إنجاز/.test(label) ? 'wine' : 'plum';
+              toggle.dataset.horoScore = theme;
+              const ring = make('span','','horo-score-ring');
+              const number = make('bdi',score,'horo-score-value');
+              number.dir = 'ltr';
+              ring.style.setProperty('--horo-score', value + '%');
+              ring.append(number);
+              summary.append(ring);
+            } else if (score) text.append(make('span',score,'horo-extra-preview'));
+            const action = make('span','','horo-extra-action');
+            action.append(make('span','عرض التفاصيل','horo-extra-open'),
+              make('span','إخفاء التفاصيل','horo-extra-close'),
+              svg([['path',{d:'m5 9 7 7 7-7'}]],'horo-extra-chevron','2'));
+            summary.append(text,action);
+            toggle.append(summary);
             for (const part of item.querySelectorAll('.dfx-ac-b p')) {
               part.className='swp-read'; toggle.append(part.cloneNode(true));
             }

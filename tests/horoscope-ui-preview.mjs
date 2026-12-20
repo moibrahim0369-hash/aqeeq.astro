@@ -44,6 +44,17 @@ try{
   const birth=page.locator('#sg-cur .aq-zodiac-facts > small');
   assert.match(await birth.textContent(),/مواليد برج الجوزاء من .+ إلى .+/);
   assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
+  const hero=page.locator('#signs .horo-overview');
+  assert.equal(await hero.getByRole('heading').textContent(),'توقعات برجك اليوم');
+  assert(await hero.evaluate(el=>el.getBoundingClientRect().bottom <= document.querySelector('#sg-cur > .sg-bar').getBoundingClientRect().top+1));
+  const signTitle=page.locator('#sg-cur .horo-sign-line');
+  assert.equal(await signTitle.textContent(),'نبض السماء على برجك');
+  assert(await signTitle.isVisible());
+  assert.equal(await signTitle.evaluate(x=>getComputedStyle(x,'::before').backgroundColor),'rgb(217, 58, 58)');
+  assert.equal(await hero.evaluate(x=>getComputedStyle(x).backgroundColor),'rgb(255, 255, 255)');
+  assert.equal(await hero.getByRole('heading').evaluate(x=>getComputedStyle(x,'::before').display),'none');
+
+  assert.equal(await page.locator('#signs .center > .aq-sky-pulse-title').isVisible(),false);
   const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
   const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
@@ -63,7 +74,12 @@ try{
   assert.equal(scorpio.id,'8');
   assert.equal(scorpio.legacy,0);
   await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'العقرب'}).waitFor();
-  if(width===390) await page.locator('#picker').screenshot({path:'horoscope-ui-preview/390-picker.png'});
+  if(width===390) {
+   await page.locator('#signs').evaluate(el=>el.scrollTo({top:0,behavior:'instant'}));
+   await hero.waitFor({state:'visible'});
+   await page.screenshot({path:'horoscope-ui-preview/390-top-overview.png'});
+   await page.locator('#picker').screenshot({path:'horoscope-ui-preview/390-picker.png'});
+  }
   const names=['توقعات يومك','توقعات الفترات','العبورات والزوايا','دورات الكواكب'];
   assert.equal(await page.locator('.sgday-tab-row [role=tab]:not([hidden])').count(),4);
   assert.equal(await page.locator('.sgday-tab-row').getByRole('tab',{name:'نبض اليوم',exact:true}).count(),0);
@@ -88,10 +104,13 @@ try{
    const selectors=['#sg-day-cards [data-kind=daily]','#sg-editorial .sgday-card','#panel .sg-lrow','#panel .sg-lrow'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
    const guide=page.locator('#panel .horo-tab-guide');
-   assert.equal(await guide.count(),1);
-   assert(await guide.isVisible());
-   assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
-   assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
+   assert.equal(await guide.count(),i===0?0:1);
+   if(i>0){
+    assert(await guide.isVisible());
+    assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
+    assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
+    assert.equal(await guide.locator('p,button').count(),0);
+   }
    assert.equal(await page.locator('#panel .pv-list').count(),0);
    const foot=page.locator('#panel .horo-link-cards');
    assert(await foot.isVisible());
@@ -161,6 +180,22 @@ try{
      assert.equal(await dialog.locator('h3').textContent(),'توقعات برجك ونبض يومك');
      assert(await dialog.getByRole('heading',{name:'نبض يومك',exact:true}).isVisible());
      assert.equal(await dialog.getByRole('heading',{name:'سؤال اليوم',exact:true}).count(),1);
+     const expected=await page.evaluate(()=>{
+      const raw=window.AqHomeForecastCards(7).read('daily').extra;
+      const doc=new DOMParser().parseFromString(raw,'text/html');
+      return [...doc.querySelectorAll('.dfx-ac-p,.dfx-rgc b')].map(el=>el.textContent.trim());
+     });
+     const actual=await dialog.locator('.horo-score-value').allTextContents();
+     assert(expected.length>=10);
+     assert.deepEqual(actual,expected);
+     const colors=await dialog.locator('.horo-score-ring').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).getPropertyValue('--hs-ring').trim()));
+     assert(new Set(colors).size>=3);
+     assert.equal(await dialog.locator('.sgday-extra[data-horo-score]').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+     if(width===390){
+      await dialog.locator('.horo-score-ring').first().evaluate(el=>el.closest('details').scrollIntoView({block:'start',behavior:'instant'}));
+      await dialog.screenshot({path:'horoscope-ui-preview/390-score-glass.png'});
+     }
+
     }
     if(i===1){
      const links=page.locator('#sg-editorial .sgday-card');
@@ -186,9 +221,20 @@ try{
     assert(Number(await prose.evaluate(el=>getComputedStyle(el).fontWeight))>=650);
     const fold=page.locator('#sgs-sheet details > summary').first();
     if(await fold.isVisible()){
-      assert.equal(await fold.evaluate(x=>getComputedStyle(x,'::after').inlineSize),'30px');
+      const isScore = await fold.evaluate(x=>x.classList.contains('horo-extra-summary'));
+      if(isScore){
+        assert(await fold.getByText('عرض التفاصيل',{exact:true}).isVisible());
+        assert(await fold.locator('.horo-extra-preview').isVisible());
+        assert.equal(await fold.evaluate(x=>getComputedStyle(x,'::after').display),'none');
+      }else{
+        assert.equal(await fold.evaluate(x=>getComputedStyle(x,'::after').inlineSize),'30px');
+      }
       await fold.click();
       assert(await fold.evaluate(x=>x.parentElement.open));
+      if(isScore){
+        assert(await fold.getByText('إخفاء التفاصيل',{exact:true}).isVisible());
+        assert(await fold.locator('xpath=..').locator('p').first().isVisible());
+      }
     }
     await page.screenshot({path:`horoscope-ui-preview/${width}-modal-${i}.png`});
     const close=page.locator("#sgs-sheet .aqm-foot-close");
