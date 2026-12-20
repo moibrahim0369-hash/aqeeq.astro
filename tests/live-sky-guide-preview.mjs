@@ -165,8 +165,12 @@ try {
     assert.match(await banner.evaluate(e=>getComputedStyle(e).backgroundImage),/255, 254, 250/);
     assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء هذه اللحظة على');
     assert.equal(await mine.locator('.swm-nx').count(),0);
-    assert.match(await title.evaluate(e=>getComputedStyle(e).fontFamily),/El Messiri/);
-    assert.equal(await title.evaluate(e=>getComputedStyle(e).color),'rgb(74, 18, 36)');
+    await page.waitForFunction(()=>{
+      const e=document.querySelector('#swp-mine .swm-ban-r>div>b');
+      if(!e||!e.isConnected) return false;
+      const s=getComputedStyle(e);
+      return s.fontFamily.includes('El Messiri') && s.color==='rgb(74, 18, 36)';
+    });
     assert.equal(await mine.locator('.swm-impact-note').innerText(),'تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره.');
     assert.equal(await mine.locator('.swm-impact-note').count(),1);
     const cards=mine.locator('.swg-c');
