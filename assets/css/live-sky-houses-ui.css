@@ -14,40 +14,41 @@
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-houses-heading p {color:#594438!important}
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-pairs {
-   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(7px,2.2vw,13px)!important;
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-card {
-   display:flex!important;flex-direction:column;align-items:stretch;gap:6px!important;min-width:0!important;
-   padding:clamp(7px,2.5vw,14px)!important;background:#fffefa!important;border:1px solid #e3d2ad!important;
+   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,max-content)!important;align-items:center;gap:7px 9px!important;min-width:0!important;
+   padding:clamp(9px,2.8vw,15px)!important;background:linear-gradient(153deg,#fff 4%,#fffdfa 56%,#f5ecdc 100%)!important;border:1px solid #c7a56d!important;
    border-radius:16px!important;box-shadow:0 5px 13px -9px #682d3e4d!important;text-align:start;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-name {
-   display:flex;align-items:center;gap:5px;color:#602238;min-width:0;
+   display:flex;align-items:center;gap:8px;color:#602238;min-width:0;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-name h4 {
-   margin:0;color:inherit;font:850 clamp(.83rem,3.55vw,1.05rem)/1.35 Cairo,sans-serif;overflow-wrap:anywhere;
+   margin:0!important;color:#602238!important;font:850 clamp(.98rem,4vw,1.17rem)/1.36 Cairo,sans-serif!important;overflow-wrap:anywhere;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-name .swt-hn {
-   box-sizing:border-box;width:29px!important;height:29px!important;min-width:29px!important;display:grid!important;place-items:center;
-   border:1px solid #d8bf8e!important;border-radius:50%!important;background:#fff!important;color:#66203a!important;
-   box-shadow:0 2px 5px #60223815!important;font:850 .8rem Cairo,sans-serif!important;
+   box-sizing:border-box;width:36px!important;height:36px!important;min-width:36px!important;display:grid!important;place-items:center;
+   border:1px solid #d8bf8e!important;border-radius:50%!important;background:#fff!important;color:#141213!important;
+   box-shadow:inset 0 1.5px 2px #3e30251f,inset 0 -1px 0 #fff!important;
+   text-shadow:0 .65px 0 #aba198!important;font:850 .98rem Cairo,sans-serif!important;
  }
- body.aq-live-sky-tabs #sky #swp-houses .aq-house-card .swt-ht {display:grid!important;gap:2px;min-width:0}
+ body.aq-live-sky-tabs #sky #swp-houses .aq-house-card .swt-ht {grid-column:1/-1;display:grid!important;gap:2px;min-width:0}
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-card .swt-ht>small {color:#664b35!important;font:800 clamp(.67rem,2.7vw,.87rem)/1.45 Cairo,sans-serif!important;white-space:normal}
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-meaning {
    margin:0!important;color:#594538;font:650 clamp(.72rem,2.8vw,.9rem)/1.62 Cairo,sans-serif;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-card .swt-hc {
-   display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start!important;gap:2px 5px!important;
-   width:fit-content!important;max-width:100%;padding:2px 5px!important;margin:0!important;
+   grid-area:1/2;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start!important;gap:2px 5px!important;
+   width:fit-content!important;max-width:100%;padding:3px 6px!important;margin:0!important;
    background:#fbf3e4!important;border:1px solid #e3cc9e!important;border-radius:8px!important;color:#634926!important;
    font:800 clamp(.68rem,2.62vw,.78rem)/1.5 Cairo,sans-serif!important;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-card .aq-house-cusp-value {display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
- body.aq-live-sky-tabs #sky #swp-houses .aq-house-card .swt-hps {margin:0!important;gap:4px!important}
+ body.aq-live-sky-tabs #sky #swp-houses .aq-house-card .swt-hps {grid-column:1/-1;margin:0!important;gap:4px!important}
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-planet-notes {
-   display:grid;gap:1px;color:#634b3b;font:650 clamp(.69rem,2.68vw,.86rem)/1.55 Cairo,sans-serif;
+   grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 12px;color:#634b3b;font:650 clamp(.69rem,2.68vw,.86rem)/1.55 Cairo,sans-serif;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-planet-notes b {color:#63233b}
- body.aq-live-sky-tabs #sky #swp-houses .aq-house-empty {margin:0;color:#716052;font:700 .72rem/1.5 Cairo,sans-serif}
+ body.aq-live-sky-tabs #sky #swp-houses .aq-house-empty {grid-column:1/-1;margin:0;color:#716052;font:700 .72rem/1.5 Cairo,sans-serif}
 }

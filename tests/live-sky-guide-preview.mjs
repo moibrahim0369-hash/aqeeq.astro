@@ -163,7 +163,8 @@ try {
       assert.equal(await houses.locator('summary, button').count(),0);
       assert.ok(await houses.locator('[data-house-planet]').first().isVisible());
       const pair=await houses.evaluateAll(rows=>rows.slice(0,2).map(el=>el.getBoundingClientRect().top));
-      assert.equal(pair[0],pair[1]);
+      assert.ok(pair[1]>pair[0]);
+      assert.equal(await houses.locator(".swt-hn").first().evaluate(el=>getComputedStyle(el).color),"rgb(20, 18, 19)");
     }
     await page.close();
   }
