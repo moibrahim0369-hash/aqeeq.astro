@@ -106,7 +106,7 @@
   function transits() {
     const panel = one('#swp-transits'), article = one('#aq-transits-guide');
     if (!panel || !article) return;
-    // The guide follows the active tab in the shared reading area below the full guide.
+    // The guide follows the active tab in the shared reading area.
     const root = one('#nowtr-standalone',panel);
     if (!root) return;
     if (!transitObserver) {
@@ -140,6 +140,27 @@
     });
     paint('planets','',rows,'ستظهر المواضع هنا بعد تحميل الخريطة.');
   }
+  // Keep the reference first on the general landing. A tab choice promotes its own
+  // guide in DOM order too, so keyboard and reading order match the screen.
+  const sky = one('#sky');
+  const reference = one('.aq-sky-guide-full', sky);
+  const divider = one('.aq-sky-guide-break', sky);
+  const contexts = one('.aq-sky-contexts', sky);
+  let choseTab = false;
+  function orderGuides() {
+    if (!reference || !divider || !contexts) return;
+    const tab = one('.swt-t[aria-selected="true"]', sky)?.dataset.tab;
+    const contextFirst = Boolean(tab && (tab !== 'planets' || choseTab));
+    if (contextFirst && reference.nextElementSibling === divider) reference.before(contexts, divider);
+    if (!contextFirst && contexts.nextElementSibling === divider) contexts.before(reference, divider);
+    divider.hidden = tab === 'transits' && Boolean(one('#aq-transits-guide')?.hidden);
+  }
+  sky?.addEventListener('click', event => {
+    if (!event.target.closest?.('.swt-t')) return;
+    choseTab = true;
+    schedule();
+  });
+
   let queued = false;
   function sync() {
     queued = false;
@@ -148,6 +169,7 @@
       if (panel && !panel.hidden) fn();
     }
     transits();
+    orderGuides();
   }
   function schedule() {
     if (queued) return;
@@ -159,7 +181,7 @@
     const host = document.getElementById(id);
     if (host) observer.observe(host,{childList:true,subtree:true});
   }
-  for (const id of ['swp-houses','swp-mine','swp-asp','swp-planets']) {
+  for (const id of ['swp-houses','swp-mine','swp-asp','swp-planets','swp-elem','swp-transits']) {
     const panel = document.getElementById(id);
     if (panel) observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
   }

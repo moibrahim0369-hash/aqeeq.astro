@@ -139,8 +139,15 @@ try {
     await page.locator('#aq-aspects-guide').waitFor({state:'visible'});
     assert.equal(await general.isVisible(),true);
     assert.equal(await first.isVisible(),false);
+    await page.waitForFunction(() => {
+      const reference=document.querySelector('.aq-sky-guide-full');
+      const divider=document.querySelector('.aq-sky-guide-break');
+      return document.querySelector('.aq-sky-contexts')?.nextElementSibling===divider
+        && divider?.nextElementSibling===reference;
+    });
     await page.locator('#swt-planets').click();
     await first.waitFor({state:'visible'});
+    assert.ok(await first.evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.aq-sky-guide-full').getBoundingClientRect().top));
     assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
