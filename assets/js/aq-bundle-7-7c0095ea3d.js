@@ -7855,6 +7855,14 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       var elements = ['النار', 'التراب', 'الهواء', 'الماء'];
       var modes = ['المبادر', 'الثابت', 'المتغيّر'];
       var modeLabels = ['مبادر (كاردينال)', 'ثابت', 'متغيّر'];
+      var elementIcons = [
+        '<path d="M12 3c1.5 3-1 4.3.8 7.2 1.4-.6 2.1-1.7 2.4-3 2 2 3.2 4.2 3.2 6.8a6.4 6.4 0 0 1-12.8 0c0-2.4 1.4-5.5 3.4-7.1-.1 1.9.8 3.2 1.8 3.6C9.9 7.8 12.8 6 12 3Z"/>',
+        '<path d="M3.5 17h17M5 14l4.4-6.3 3.4 4.5 2.4-3.3 3.8 5.1M8 19.5h8"/>',
+        '<path d="M3 9h12.5a2.5 2.5 0 1 0-2.3-3.4M3 13h16a2 2 0 1 1-1.8 2.9M5 17h9"/>',
+        '<path d="M12 3.5c2 4 5.2 6.7 5.2 10a5.2 5.2 0 1 1-10.4 0c0-3.3 3.2-6 5.2-10Z"/><path d="M9.6 14.5a2.7 2.7 0 0 0 2 2.1"/>'
+      ];
+      function elemMark(i) { return '<span class="aq-elem-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + elementIcons[i] + '</svg></span>'; }
+
       function lead(title, names, counts, tones) {
         var best = Math.max.apply(null, counts), leaders = [];
         names.forEach(function (name, i) { if (counts[i] === best) leaders.push({ name: name, tone: tones[i] }); });
@@ -7867,15 +7875,15 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
         var best = Math.max.apply(null, counts);
         return names.map(function (name, i) {
           var percent = pc(counts[i]);
-          return '<div class="swb aq-elem-row' + (counts[i] === best ? ' is-leading' : '') + '"><span>' + name +
+          return '<div class="swb aq-elem-row' + (counts[i] === best ? ' is-leading' : '') + '"' + (cls === 'e' ? ' data-elem-tone="' + ['fire','earth','air','water'][i] + '"' : '') + '><span class="aq-elem-label">' + (cls === 'e' ? elemMark(i) : '') + '<span>' + name + '</span>' +
             '</span><i aria-hidden="true"><u class="' + cls + i + '" style="width:' + percent + '%"></u></i><b><bdi dir="ltr">' + percent + '%</bdi></b></div>';
         }).join('');
       }
-      host.innerHTML = '<section class="aq-elem-overview" aria-label="ملخّص توزيع السماء"><h3>ملخّص التوزيع</h3><p>حسب وقت الخريطة المختار</p><div class="aq-elem-stats">' +
+      host.innerHTML = '<section class="aq-elem-overview" aria-label="ملخّص توزيع السماء"><span class="aq-elem-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12zM12 3.5v17M3.5 12h17"/></svg></span><h3>لوحة العناصر والأنماط</h3><p>شاهد كيف تتوزّع الكواكب على عناصر الأبراج وأنماطها في الوقت المختار.</p><div class="aq-elem-stats">' +
         lead('العنصر الأبرز', elements, elc, ['fire','earth','air','water']) + lead('النمط الأبرز', modes, mdc, ['cardinal','fixed','mutable']) + '</div></section>' +
-        '<section class="swt-card aq-elem-card"><h4>توزيع العناصر</h4><p class="aq-elem-note">النسب توضّح توزيع الكواكب بحسب عناصر الأبراج التي تقع فيها.</p>' + rows(elements, elc, 'e') + '</section>' +
+        '<div class="aq-elem-panels"><section class="swt-card aq-elem-card"><h4>توزيع العناصر</h4><p class="aq-elem-note">النسب توضّح توزيع الكواكب بحسب عناصر الأبراج التي تقع فيها.</p>' + rows(elements, elc, 'e') + '</section>' +
         '<section class="swt-card aq-elem-card"><h4>توزيع الأنماط</h4><p class="aq-elem-note">المبادر يبدأ، والثابت يحافظ، والمتغيّر يتكيّف.</p>' + rows(modeLabels, mdc, 'm') + '</section>' +
-        '<section class="swt-card aq-elem-card"><h4>الكواكب المتراجعة</h4>' + (retro.length ? '<div class="swt-rx">' + retro.map(function (it) { return '<span class="swt-rxi"><em class="rx-b">' + RX + '</em>' + it.n + ' في ' + SIGNS_AR[it.sign] + '</span>'; }).join('') + '</div>' : '<p class="swt-empty is-in">لا يوجد كوكب متراجع في الوقت المختار.</p>') + '</section>';
+        '<section class="swt-card aq-elem-card"><h4>الكواكب المتراجعة</h4>' + (retro.length ? '<div class="swt-rx">' + retro.map(function (it) { return '<span class="swt-rxi"><em class="rx-b">' + RX + '</em>' + it.n + ' في ' + SIGNS_AR[it.sign] + '</span>'; }).join('') + '</div>' : '<p class="swt-empty is-in">لا يوجد كوكب متراجع في الوقت المختار.</p>') + '</section></div>';
       return;
     }
     var h = '<section class="swt-card"><h4>توزيع العناصر</h4>' + barRow('نار', pc(elc[0]), 'e0') + barRow('تراب', pc(elc[1]), 'e1') + barRow('هواء', pc(elc[2]), 'e2') + barRow('ماء', pc(elc[3]), 'e3') + '</section>' +

@@ -1,0 +1,64 @@
+@layer aqSkyElementsUi {
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-overview {
+   display:grid!important;justify-items:center;gap:5px!important;padding:12px clamp(9px,3vw,18px)!important;
+   margin:0 0 12px!important;background:#fff!important;border:1px solid #e4d2ad!important;
+   border-radius:19px!important;text-align:center!important;box-shadow:0 8px 18px -12px #63304342!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-overview-icon {
+   display:grid;place-items:center;width:40px;height:40px;border:1px solid #d8bb83;
+   border-radius:50%;color:#785828;background:#fff;box-shadow:0 3px 8px #6746291a;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-overview h3 {
+   margin:0!important;color:#542034!important;font:800 clamp(1.14rem,4.6vw,1.55rem)/1.36 "El Messiri",Cairo,sans-serif!important;
+   text-wrap:balance;text-align:center!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-overview p {
+   max-width:42ch;margin:0 auto!important;color:#584338!important;
+   font:700 clamp(.8rem,3.25vw,.95rem)/1.6 Cairo,sans-serif!important;text-wrap:balance;text-align:center!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-stats {
+   width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   gap:7px!important;margin:6px 0 0!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-stat {
+   min-width:0;padding:6px!important;text-align:center!important;
+   background:#fffcf5!important;border:1px solid #ebdfc7!important;border-radius:12px!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-stat>div {justify-content:center}
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-panels {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-card {
+   min-width:0;margin:0!important;padding:9px clamp(9px,3vw,16px)!important;
+   background:#fffefa!important;border:1px solid #e5d1a6!important;border-radius:16px!important;
+   box-shadow:0 5px 12px -8px #682d3e40!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-card h4 {
+   color:#592236!important;margin:0 0 2px!important;font:850 clamp(.98rem,3.8vw,1.13rem)/1.45 Cairo,sans-serif!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-note {
+   color:#594437!important;margin:0 0 8px!important;font:650 clamp(.73rem,2.85vw,.86rem)/1.6 Cairo,sans-serif!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-row {
+   display:grid!important;grid-template-columns:minmax(80px,1.12fr) minmax(0,2fr) 4.5ch!important;
+   align-items:center;gap:7px!important;min-width:0;min-height:32px;margin:0!important;padding:4px 0!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-label {
+   display:flex;align-items:center;gap:5px;min-width:0;color:#543548!important;font-size:clamp(.76rem,3.05vw,.9rem)!important;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-label span {white-space:normal;overflow-wrap:anywhere}
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-mark {
+   display:grid!important;place-items:center;width:23px!important;height:23px!important;flex:none;
+   background:#fff;border:1px solid currentColor;border-radius:50%;
+ }
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-mark svg {width:14px;height:14px}
+ body.aq-live-sky-tabs #sky #swp-elem [data-elem-tone="fire"] .aq-elem-mark {color:#a44333;background:#fef4ef}
+ body.aq-live-sky-tabs #sky #swp-elem [data-elem-tone="earth"] .aq-elem-mark {color:#805733;background:#faf1e5}
+ body.aq-live-sky-tabs #sky #swp-elem [data-elem-tone="air"] .aq-elem-mark {color:#427672;background:#ebf6f4}
+ body.aq-live-sky-tabs #sky #swp-elem [data-elem-tone="water"] .aq-elem-mark {color:#385f86;background:#eef4fa}
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-row>i {width:100%!important;min-width:0!important;height:7px!important;max-width:none!important}
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-row>b {font-size:.82rem!important;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+ body.aq-live-sky-tabs #sky #swp-elem .aq-elem-card .swt-rx {margin:5px 0 0!important;gap:5px!important}
+ @media(min-width:900px){
+   body.aq-live-sky-tabs #sky #swp-elem .aq-elem-panels {grid-template-columns:repeat(2,minmax(0,1fr))}
+   body.aq-live-sky-tabs #sky #swp-elem .aq-elem-panels>:last-child {grid-column:1/-1}
+ }
+}

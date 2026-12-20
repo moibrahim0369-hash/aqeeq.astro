@@ -162,6 +162,15 @@ try {
       assert.equal(await houses.locator('.aq-house-planet-role').count(),10);
       assert.equal(await houses.locator('summary, button').count(),0);
       assert.ok(await houses.locator('[data-house-planet]').first().isVisible());
+      await page.locator('#swt-elem').click();
+      const elements=page.locator('#swp-elem');
+      await elements.locator('.aq-elem-row').last().waitFor();
+      assert.equal(await elements.locator('.aq-elem-overview p').evaluate(el=>getComputedStyle(el).textAlign),'center');
+      assert.equal(await elements.locator('.aq-elem-mark').count(),4);
+      assert.equal(await elements.locator('.aq-elem-row').count(),7);
+      const percentages=await elements.locator('.aq-elem-row').evaluateAll(rows=>rows.map(el=>[parseInt(el.querySelector('bdi').textContent,10),parseInt(el.querySelector('u').style.width,10)]));
+      assert.ok(percentages.every(([number,bar])=>number===bar));
+
       const pair=await houses.evaluateAll(rows=>rows.slice(0,2).map(el=>el.getBoundingClientRect().top));
       assert.ok(pair[1]>pair[0]);
       assert.equal(await houses.locator(".swt-hn").first().evaluate(el=>getComputedStyle(el).color),"rgb(20, 18, 19)");
