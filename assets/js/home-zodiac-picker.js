@@ -128,7 +128,7 @@
   }
   function sync(root, cfg) {
     const day = dayFor(cfg);
-    if (!root.isConnected || !day) return;
+    if (!root.isConnected || !day || (cfg === forecast && root.hasAttribute('data-home-sign-rail'))) return;
     const selected = noon(new Date(day.get())), today = noon(new Date());
     const dateButton = root.querySelector(cfg.button);
     if (dateButton && !dateButton.querySelector('.aq-date-label')) {
