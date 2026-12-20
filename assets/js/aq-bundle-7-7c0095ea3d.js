@@ -7589,7 +7589,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       for (var a = 0; a < ASP.length; a++) { var o = Math.abs(d - ASP[a][1]), lim = ASP[a][3] + (lum ? 1 : 0) - (ASP[a][0] === 'conj' || lum ? 0 : 0); if (o <= lim) { asp.push({ A: items[i], B: items[j2], t: ASP[a], o: o }); break; } }
     }
     asp.sort(function (x, y) { return x.o - y.o; });
-    return { ch: ch, city: c, y: dp[0], m: dp[1], d: dp[2], hh: tp[0], mm: tp[1], items: items, node: node, asp: asp };
+    return { ch: ch, utcMs: utc, city: c, y: dp[0], m: dp[1], d: dp[2], hh: tp[0], mm: tp[1], items: items, node: node, asp: asp };
   }
 
   /* ---------- العجلة بمعيار Astro.com: درجات ودقائق، تدريج 1°/5°/10°، تباعد ذكي وخطوط توصيل، وتركيز على كوكب ---------- */
@@ -7796,7 +7796,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     mineK = k; var d = mineData(cur, k), bd = d.bd, s = ensureMine(), sg = A.getSign(), o = st_items(), nk = o[(o.indexOf(k) + 1) % o.length], nm = '';
     cur.items.forEach(function (i) { if (i.k === nk) nm = i.n; });
     s.querySelector('.mns-body').innerHTML = '<div class="mns-hero"><span class="swm-g">' + path(k, 'swm-gi') + '</span><div><span class="mns-sg"><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[sg].g) + '</span>برج ' + A.SIGNS[sg].n + '</span><h3>' + bd.n + ' في بيتك ' + d.H.n + '</h3><span class="mns-meta">' + SIGNS_AR[bd.sign] + ' ' + dmb(bd.lon) + ' · ' + d.H.area + (bd.retro ? ' <em class="rx-b" title="متراجع">' + RX + '</em>' : '') + '</span></div></div>' +
-      (window.AqReadingBlock ? '<div class="mns-txt">' + window.AqReadingBlock.block(k, d.hh, d.txt) + '</div>' : '<p class="mns-txt">' + d.txt + '</p>') + (d.rt ? '<p class="swm-rt">' + d.rt + '</p>' : '') +
+      (window.AqReadingBlock ? '<div class="mns-txt">' + window.AqReadingBlock.block(k, d.hh, d.txt, cur.utcMs) + '</div>' : '<p class="mns-txt">' + d.txt + '</p>') + (d.rt ? '<p class="swm-rt">' + d.rt + '</p>' : '') +
       '<div class="swm-q"><ul><li>' + d.q1 + '</li></ul></div>';
     s.querySelector('[data-mnn] b').textContent = nm;
     if (!refresh) openSh(s);
@@ -7806,12 +7806,12 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
 
   function renderHouses(st) {
     var host = $('swc-houses'); if (!host) return;
-    var ch = st.ch, key = ch.asc.toFixed(2) + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
+    var ch = st.ch, key = [ch.asc, ch.mc].concat(ch.cusps).map(dmb).join('|') + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
     var angs = [['الطالع', ch.asc], ['الغارب', ch.asc + 180], ['وسط السماء', ch.mc], ['وتد الأرض', ch.mc + 180]];
     var native = document.body.classList.contains('aq-live-sky-tabs');
     var h = native ? '<div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';
     h += '<div class="swt-angles">' + angs.map(function (a) { var s = Math.floor(mod(a[1]) / 30); return '<div class="swt-ang"><span class="swt-ang-i">' + sgIc(s) + '</span><div class="swt-ang-t"><small>' + a[0] + '</small><b>' + SIGNS_AR[s] + '</b><span>' + dmb(a[1]) + '</span></div></div>'; }).join('') + '</div>';
-    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الفلكية</h3><p>تعرّف على مجال كل بيت، وبرج بدايته، والكواكب الموجودة فيه.</p></div>';
+    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الفلكية</h3><p>تتغيّر بدايات البيوت والمواضع بحسب التاريخ والساعة والمدينة في الخريطة أعلاه.</p></div>';
     h += '<div class="swt-hs">' + ch.cusps.map(function (c, i) {
       var s = Math.floor(mod(c) / 30), ps = st.items.filter(function (it) { return it.house === i + 1; }).map(function (it) { return '<span class="swt-hp"' + (native ? ' data-house-planet="' + it.k + '"' : '') + '><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>'; }).join('');
       var cusp = sgIc(s) + SIGNS_AR[s] + ' ' + dmb(c);
@@ -7894,7 +7894,12 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function syncSky() {
     var s = document.getElementById('sky-date'); if (!s) return;
-    var v = live ? '' : dateI.value; if (s.value === v) return; s.value = v; s.dispatchEvent(new Event('change', { bubbles: true }));
+    var v = live ? '' : dateI.value, native = document.body.classList.contains('aq-live-sky-tabs');
+    var stamp = native && cur && Number.isFinite(cur.utcMs) ? String(cur.utcMs) : '';
+    var unchanged = s.value === v && (!native || s.dataset.aqSkyChartMs === stamp);
+    if (native) s.dataset.aqSkyChartMs = stamp;
+    if (unchanged) return;
+    s.value = v; s.dispatchEvent(new Event('change', { bubbles: true }));
   }
   function highlight(k) {
     sel = k;

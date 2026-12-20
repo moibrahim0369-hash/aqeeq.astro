@@ -2742,7 +2742,12 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       <p class="swp-tease">هذا ما يظهر على السطح فقط. أما السبب، وما يمكنك فعله به، فيخص برجك وحده.</p></article>`;
   }
   window.AqSky = { skyCard, PLANETS, SIGNS, HOUSES, gl, HQ, HEX, PF, PQ, PQH, getSign: () => skySign, setSign: v => { skySign = (v === null || v === undefined) ? null : +v; try { if (skySign === null) localStorage.removeItem("aq-sky-sign"); else localStorage.setItem("aq-sky-sign", skySign); } catch (e) { } } };
-  const skyMs = () => { const v = skyDateInput.value; if (!v) return Date.now(); const [y, m, d] = v.split("-").map(Number); return Date.UTC(y, m - 1, d, 12, 0); };
+  const skyMs = () => {
+    const synced = skyDateInput.dataset.aqSkyChartMs;
+    if (document.body.classList.contains("aq-live-sky-tabs") && synced && Number.isFinite(Number(synced))) return Number(synced);
+    const v = skyDateInput.value; if (!v) return Date.now();
+    const [y, m, d] = v.split("-").map(Number); return Date.UTC(y, m - 1, d, 12, 0);
+  };
 
   /* ---------- كارت منازل القمر: اسم الطور + شكل القمر الحقيقي ---------- */
   const MOON_NAMES = ["محاق", "هلال متزايد", "تربيع أول", "أحدب متزايد", "بدر", "أحدب متناقص", "تربيع أخير", "هلال متناقص"];
@@ -2778,7 +2783,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       ${(() => { const E = window.AqMoonSigns && window.AqMoonSigns[moon.sign], LG = window.AqReadingBlock && window.AqReadingBlock.natParas ? window.AqReadingBlock.natParas('moon', moon.sign) : null; return E ? `<div class="mn-sign">${LG && LG.length ? LG.map(x => `<p>${x}</p>`).join("") : `<p>${E.t}</p>`}<p class="mn-sign-q">${E.q}</p></div>` : ""; })()}
       <small class="mn-date">${dtxt}${ttxt}</small></div>`;
   }
-  setInterval(() => { if (!skyDateInput.value && !document.hidden) { const ms = Date.now(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false }); moonCard(ms, ch.bodies.find(x => x.key === "moon"), ch.bodies.find(x => x.key === "sun")); } }, 60000);
+  setInterval(() => { if (!skyDateInput.value && !document.hidden && !document.body.classList.contains("aq-live-sky-tabs")) { const ms = Date.now(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false }); moonCard(ms, ch.bodies.find(x => x.key === "moon"), ch.bodies.find(x => x.key === "sun")); } }, 60000);
 
   function renderSky() {
     const ms = skyMs(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false });
@@ -2821,7 +2826,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       const hard = ["square", "opp"].includes(x.k), neu = x.k === "conj", tc = neu ? "n" : hard ? "h" : "s", tone = neu ? "اندماج" : hard ? "متوتر" : "داعم";
       const rb = r => r ? ` <em class="ax-r">راجع</em>` : "";
       const retroNote = (x.A.retro || x.B.retro) ? `<p class="ax-note">ومع تراجع ${[x.A, x.B].filter(z => z.retro).map(z => PLANETS[z.key].n).join(" و")}، يتجه هذا الحوار إلى الداخل، فراجع قبل أن تقرر.</p>` : "";
-      return `<div class="ax axt-${tc}" data-ax="${ix}" data-pair="${aspPair(x)}" data-ph="${aspPhase(x)}" data-orb="${x.orb.toFixed(2)}" data-lim="${x.lim}"><button type="button" class="ax-s" aria-haspopup="dialog"><span class="ax-pair"><span class="ax-pl"><span class="sg" aria-hidden="true">${gl(PLANETS[x.A.key].g)}</span></span><span class="ax-ln"><svg viewBox="0 0 24 24" aria-hidden="true">${AG[x.k]}</svg></span><span class="ax-pl"><span class="sg" aria-hidden="true">${gl(PLANETS[x.B.key].g)}</span></span></span><span class="ax-t"><b>${PLANETS[x.A.key].n} <u>${x.name}</u> ${PLANETS[x.B.key].n}</b><small><i class="ax-tone">${tone}</i><span>أورب ${x.orb.toFixed(1)}°</span>${(x.A.retro || x.B.retro) ? `<em class="ax-r">${[x.A, x.B].filter(z => z.retro).map(z => PLANETS[z.key].n).join(" و")} راجع</em>` : ""}</small></span><span class="ax-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button><div class="ax-b" hidden><p>${PLANETS[x.A.key].theme} مع ${PLANETS[x.B.key].theme}: ${AM[x.k]}</p><p class="ax-q">${AQ[x.k]}</p><p><b>في الواقع:</b> ${AR[x.k]}</p>${retroNote}</div></div>`;
+      return `<div class="ax axt-${tc}" data-ax="${ix}" data-pair="${aspPair(x)}" data-ph="${aspPhase(x)}" data-orb="${x.orb.toFixed(2)}" data-lim="${x.lim}"><button type="button" class="ax-s" aria-haspopup="dialog"><span class="ax-pair"><span class="ax-pl"><span class="sg" aria-hidden="true">${gl(PLANETS[x.A.key].g)}</span></span><span class="ax-ln"><svg viewBox="0 0 24 24" aria-hidden="true">${AG[x.k]}</svg></span><span class="ax-pl"><span class="sg" aria-hidden="true">${gl(PLANETS[x.B.key].g)}</span></span></span><span class="ax-t"><b>${PLANETS[x.A.key].n} <u>${x.name}</u> ${PLANETS[x.B.key].n}</b><small><i class="ax-tone">${tone}</i><span>أورب ${x.orb.toFixed(1)}°</span>${(x.A.retro || x.B.retro) ? `<em class="ax-r">${[x.A, x.B].filter(z => z.retro).map(z => PLANETS[z.key].n).join(" و")} راجع</em>` : ""}</small></span>${document.body.classList.contains("aq-live-sky-tabs") ? '<span class="aq-angle-details">عرض التفاصيل<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>' : '<span class="ax-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>'}</button><div class="ax-b" hidden><p>${PLANETS[x.A.key].theme} مع ${PLANETS[x.B.key].theme}: ${AM[x.k]}</p><p class="ax-q">${AQ[x.k]}</p><p><b>في الواقع:</b> ${AR[x.k]}</p>${retroNote}</div></div>`;
     }).join("") + `</div>`;
   }
   function renderSkyPanel(ch, ms) {
