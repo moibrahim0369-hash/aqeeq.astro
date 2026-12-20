@@ -147,9 +147,16 @@
 }
 
 /* Keep the countdown in the existing header, never in a second card. */
-body.aq-live-sky-tabs .mns-sheet .mns-hero .aq-impact-countdown {
+body.aq-live-sky-tabs :is(.mns-sheet .mns-hero,.swp-sheet #sky-panel .swp-hero,.aq-tr-sheet .aq-tr-sheet-head) :is(.aq-impact-countdown,.aq-transit-countdown) {
   margin: 7px 0 0;
-  color: #63223a;
+  color: #63223a !important;
   font: 750 .9rem/1.65 Cairo,sans-serif;
   overflow-wrap: anywhere;
+}
+
+body.aq-live-sky-tabs .swp-sheet #sky-panel .swp-deg .swp-rem,
+body.aq-live-sky-tabs .swp-sheet #sky-panel .trm-ring { display: none !important; }
+body.aq-live-sky-tabs #swp-transits .aq-tr-sheet .aq-transit-dates .nt-me {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  overflow-wrap:anywhere;
 }
