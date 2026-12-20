@@ -135,7 +135,10 @@ try{
    assert(await foot.isVisible());
    assert.deepEqual(await foot.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/zodiac-traits/','/live-sky/','/natal-chart/']);
    assert.equal(await foot.locator('.horo-link-action').count(),3);
-   assert(await foot.locator('a').evaluateAll(links=>links.every((el,k)=>!k || el.getBoundingClientRect().top > links[k-1].getBoundingClientRect().bottom)));
+   await page.waitForFunction(()=>{
+    const links=[...document.querySelectorAll('#panel .horo-link-cards a')];
+    return links.length===3 && links.every((el,k)=>el.getBoundingClientRect().height>0 && (!k || el.getBoundingClientRect().top > links[k-1].getBoundingClientRect().bottom));
+   },null,{timeout:10000});
    if(i===1){
     assert.equal(await page.locator('#sg-editorial .sgday-card').count(),3);
     assert.equal(await page.locator('#panel .sgday-events:visible,#panel .sg-trbox:visible,#panel .sg-lper:visible').count(),0);
