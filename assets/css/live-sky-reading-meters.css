@@ -37,6 +37,13 @@
     background: #dfeadd !important; color: #244831 !important; -webkit-text-fill-color: #244831 !important;
     border-color: #aec4aa !important; box-shadow: none !important;
   }
+  body.aq-live-sky-tabs .axs-sheet .axs-hero .ax-pl {
+    background: #f4eadb !important; box-shadow: 0 2px 5px #65422f22 !important;
+  }
+  body.aq-live-sky-tabs .axs-sheet .axs-hero .ax-ln {
+    background: #f4eadb !important; box-shadow: none !important;
+  }
+  body.aq-live-sky-tabs .mn-sheet .aqm-sheet-head .aqm-sheet-ic svg path { stroke: #692840 !important; }
   body.aq-live-sky-tabs .axs-sheet .axs-hero .axs-t small {
     color: #574033 !important; -webkit-text-fill-color: #574033 !important; opacity: 1 !important; text-shadow: none !important;
   }
