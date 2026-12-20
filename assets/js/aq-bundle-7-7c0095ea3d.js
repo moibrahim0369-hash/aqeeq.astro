@@ -4927,10 +4927,25 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function telHTML(c) { return tel('il', 'الإضاءة', Math.round(c.il * 100) + '%') + tel('age', 'عمر القمر', c.age.toFixed(1).replace('.', '٫') + ' يوم') + tel('sign', 'البرج', c.sign + ' ' + c.deg + '°') + tel('dist', 'المسافة عن الأرض', num(c.dist) + ' كم'); }
   function signHTML(c) { var si = SIGNS.indexOf(c.sign), d = ''; for (var i = 0; i < 12; i++) d += '<i class="' + (i === si ? 'is-on' : '') + '"></i>'; return '<div class="mn-sign" id="mn-sign"><b>القمر في ' + c.sign + ' ' + c.deg + '°</b><span class="mn-dots" aria-hidden="true">' + d + '</span></div>'; }
+  var skyMoon = document.body && document.body.classList.contains('aq-live-sky-tabs'), moonFollowNow = true;
+  function moonDate(c) { return '<time datetime="' + c.d.toISOString() + '">' + fmtD(c.d) + ' ' + c.d.getFullYear() + (off===0 && moonFollowNow ? ' · الآن' : '') + '</time>'; }
+  function moonToday(c, p, flags) {
+    var item = window.AqMoonSigns && window.AqMoonSigns[SIGNS.indexOf(c.sign)];
+    var read = item && item.t ? '<section class="mnx-sign"><h4>القمر في ' + c.sign + '</h4><p>' + item.t + '</p>' + (item.q ? '<p>' + item.q + '</p>' : '') + '</section>' : '';
+    return '<div class="mnx-glass"><span class="mnx-kicker">رصد القمر</span><h4 class="mnx-phase">' + p[0] + '</h4><div class="mn-bs">' + badges(c) + '</div>' +
+      '<div class="mn-stage' + flags + '"><div class="mn-halo" style="--mnh:' + Math.max(0,(c.il-.6)/.4).toFixed(2) + '"></div><div id="mn-moon" class="mn-moon" tabindex="0" aria-label="اسحب أفقيًا أو استخدم مفاتيح الأسهم لتغيير اليوم">' + moonSvg(c,212) + '</div></div>' +
+      '<div class="mnx-facts"><span>إضاءة <b>' + Math.round(c.il*100) + '%</b></span><span>القمر في <b>' + c.sign + '</b></span></div>' +
+      '<div class="mn-date mnx-date"><button type="button" data-mn-step="-1" aria-label="اليوم السابق">السابق</button><span aria-live="polite">' + moonDate(c) + '</span><button type="button" data-mn-step="1" aria-label="اليوم التالي">التالي</button></div>' +
+      '<input class="mn-range" id="mn-range" type="range" min="-45" max="45" step="1" value="' + off + '" aria-label="اختيار يوم رصد القمر"><p class="mnx-hint">اسحب القمر أفقيًا للتنقّل بين الأيام</p><button type="button" class="mn-now" data-mn-now' + (off===0 && moonFollowNow ? ' hidden' : '') + '>العودة إلى الآن</button></div>' +
+      '<details class="mn-acc" open><summary>قراءة القمر في هذا اليوم</summary>' + read + phBody(p,{label:'ماذا يعني هذا الطور لك'}) + '</details>' +
+      '<details class="mn-acc" open><summary>حركة القمر</summary><div class="mn-tel">' + telHTML(c) + '</div></details>' +
+      '<details class="mn-acc" open><summary>متى يتحرك</summary><div class="mn-facts">' + nextEv(c) + '</div></details>';
+  }
   function moonView() {
     var c = calc(base + off * 864e5), p = PH[c.ph];
     var halo = c.full ? ' is-full' : '', ecl = c.lunar ? ' is-lunar' : c.solar ? ' is-solar' : '';
     var scale = c.supr ? ' is-super' : '';
+    if (skyMoon) return moonToday(c,p,halo+ecl+scale);
     return signHTML(c) + '<div class="mn-stage' + halo + ecl + scale + '"><div class="mn-halo" style="--mnh:' + Math.max(0, (c.il - .6) / .4).toFixed(2) + '"></div><div class="mn-moon" id="mn-moon" tabindex="0" aria-label="اسحب القمر لتغيير اليوم">' + moonSvg(c, 232) + '</div></div>' +
       '<p class="mn-hint">اسحب القمر يمينًا أو يسارًا للتنقل بين الأيام</p>' +
       '<div class="mn-title"><h4>' + p[0] + '</h4><div class="mn-bs">' + badges(c) + '</div></div>' +
@@ -4967,7 +4982,15 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function render() {
     var s = ensure(), b = $('.aqm-sheet-body', s), st = b.scrollTop;
     var Z = A(); if (!Z) { b.innerHTML = '<p class="mn-hint">تعذر تحميل بيانات القمر حاليًا.</p>'; return; }
+    var states = skyMoon ? Array.from(b.querySelectorAll('.mn-acc'), function(d){return d.open;}) : [];
+    var lastFocus = document.activeElement, focusId = b.contains(lastFocus) && lastFocus.id;
+    var step = b.contains(lastFocus) && lastFocus.getAttribute('data-mn-step');
     b.innerHTML = '<div class="mn-tabs" role="tablist"><button type="button" role="tab" data-mn-tab="moon" class="' + (tab === 'moon' ? 'is-on' : '') + '">القمر</button><button type="button" role="tab" data-mn-tab="compass" class="' + (tab === 'compass' ? 'is-on' : '') + '">بوصلة الأطوار</button></div><div class="mn-pane">' + (tab === 'moon' ? moonView() : compassView()) + '</div>';
+    if (skyMoon) {
+      Array.from(b.querySelectorAll('.mn-acc')).forEach(function(d,i){if(i<states.length)d.open=states[i];});
+      var target=focusId&&document.getElementById(focusId) || (step && b.querySelector('[data-mn-step="'+step+'"]'));
+      if (target) target.focus({preventScroll:true});
+    }
     b.scrollTop = st;
     var c = calc(base + off * 864e5); $('.aqm-sheet-sub', s).textContent = PH[c.ph][0] + ' · ' + Math.round(c.il * 100) + '%';
     var nb = $('[data-mn-next] b', s); if (nb) nb.textContent = PH[((tab === 'compass' && pick != null ? pick : c.ph) + 1) % 8][0];
@@ -4983,7 +5006,14 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function setOff(v) { v = Math.max(-45, Math.min(45, v)); if (v === off) return; off = v; render(); }
   function bind() {
     var m = $('#mn-moon');
-    if (m) {
+    if (m && skyMoon) {
+      var x,y,dx=0,pid=null;
+      m.addEventListener('pointerdown',function(e){if(!e.isPrimary||e.button!==0)return;x=e.clientX;y=e.clientY;dx=0;pid=e.pointerId;});
+      m.addEventListener('pointermove',function(e){if(pid!==e.pointerId)return;dx=e.clientX-x;if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(e.clientY-y)*1.25){try{m.setPointerCapture(pid);}catch(er){} m.style.setProperty('--mnx-shift',Math.max(-27,Math.min(27,dx*.18))+'px');}});
+      m.addEventListener('pointerup',function(e){if(pid!==e.pointerId)return;pid=null;m.style.removeProperty('--mnx-shift');if(Math.abs(dx)>=28&&Math.abs(dx)>Math.abs(e.clientY-y)*1.25)setOff(off+(dx<0?1:-1)*Math.min(7,Math.max(1,Math.round(Math.abs(dx)/55))));});
+      m.addEventListener('pointercancel',function(){pid=null;m.style.removeProperty('--mnx-shift');});
+      m.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setOff(off+(e.key==='ArrowLeft'?1:-1));}});
+    } else if (m) { 
       var sx = 0, so = 0, moved = false;
       m.addEventListener('pointerdown', function (e) { dragging = true; sx = e.clientX; so = off; moved = false; try { m.setPointerCapture(e.pointerId); } catch (x) {} });
       m.addEventListener('pointermove', function (e) { if (!dragging) return; var n = so + Math.round((sx - e.clientX) / 14); if (n !== off) { moved = true; var nn = Math.max(-45, Math.min(45, n)); off = nn; softUpdate(); } });
@@ -4999,7 +5029,10 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     m.innerHTML = moonSvg(c, 232);
     var st = $('.mn-stage'); if (st) { st.className = 'mn-stage' + (c.full ? ' is-full' : '') + (c.lunar ? ' is-lunar' : c.solar ? ' is-solar' : '') + (c.supr ? ' is-super' : ''); $('.mn-halo', st).style.setProperty('--mnh', Math.max(0, (c.il - .6) / .4).toFixed(2)); }
     var h = $('.mn-title h4'); if (h) h.textContent = PH[c.ph][0]; var bs = $('.mn-bs'); if (bs) bs.innerHTML = badges(c);
-    var ds = $('.mn-date span'); if (ds) ds.textContent = fmtD(c.d) + (off === 0 ? ' · الآن' : '');
+    var ds = $('.mn-date span'); if (ds) {
+      if(skyMoon){ds.innerHTML=moonDate(c); $('.mnx-phase').textContent=PH[c.ph][0]; $('.mnx-facts').innerHTML='<span>إضاءة <b>'+Math.round(c.il*100)+'%</b></span><span>القمر في <b>'+c.sign+'</b></span>'; var badge=$('.mnx-glass .mn-bs'); if(badge)badge.innerHTML=badges(c);}
+      else ds.textContent=fmtD(c.d)+(off===0?' · الآن':'');
+    }
     var r = $('#mn-range'); if (r) r.value = off;
     var sg = $('#mn-sign'); if (sg) sg.outerHTML = signHTML(c); var tl = $('.mn-tel'); if (tl) tl.innerHTML = telHTML(c);
   }
@@ -5016,14 +5049,14 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       if (e.target.closest('[data-mn-next]')) return nextPhase();
       var t = e.target.closest('[data-mn-tab]'); if (t) { tab = t.getAttribute('data-mn-tab'); return render(); }
       var s = e.target.closest('[data-mn-step]'); if (s) return setOff(off + (+s.getAttribute('data-mn-step')));
-      if (e.target.closest('[data-mn-now]')) { off = 0; return render(); }
+      if (e.target.closest('[data-mn-now]')) { if(skyMoon){base=Date.now();moonFollowNow=true;} off = 0; return render(); }
       var p = e.target.closest('[data-mn-ph]'); if (p) { pick = +p.getAttribute('data-mn-ph'); return render(); }
       var g = e.target.closest('[data-mn-go]'); if (g) { var i = +g.getAttribute('data-mn-go'); try { var d = A().SearchMoonPhase(i * 45, new Date(base), 40).date; off = Math.max(-45, Math.min(45, Math.round((d - base) / 864e5))); } catch (x) {} tab = 'moon'; pick = null; return render(); }
     });
     sheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); var p = e.target.closest && e.target.closest('[data-mn-ph]'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick = +p.getAttribute('data-mn-ph'); render(); } });
     return sheet;
   }
-  function open(t) { base = Date.now(); off = 0; pick = null; tab = t || 'moon'; var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); }
+  function open(t) { var moment=skyMoon && typeof window.AqeeqSkyMoonMoment==='function' && window.AqeeqSkyMoonMoment(); moonFollowNow=!moment||moment.live; base=moment&&!moment.live ? moment.utcMs : Date.now(); off = 0; pick = null; tab = t || 'moon'; var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); }
   function close() { if (!sheet || sheet.hidden) return; sheet.classList.add('is-closing'); var s = sheet; setTimeout(function () { s.hidden = true; s.classList.remove('is-closing'); root.classList.remove('aqm-sheet-open'); }, 230); }
   window.AqeeqMoonSheet = { open: open, close: close };
 
@@ -7933,6 +7966,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     cur = st; renderCard(st); syncSky(); var pc = document.querySelector('#sky-chips .chip[aria-pressed="true"]'); if (pc) sel = pc.getAttribute('data-k'); if (sel) highlight(sel);
     return true;
   }
+  if(document.body.classList.contains('aq-live-sky-tabs'))window.AqeeqSkyMoonMoment=function(){return cur?{utcMs:cur.utcMs,live:live}:null;};
   var skyAspectMinute;
   function syncSky() {
     var s = document.getElementById('sky-date'); if (!s) return;
