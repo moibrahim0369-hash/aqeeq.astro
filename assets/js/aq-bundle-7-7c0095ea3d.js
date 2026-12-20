@@ -3367,10 +3367,12 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     if (!inp || inp.__aqds) return; inp.__aqds = true;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-date'; wrap.dir = 'rtl';
     var d = mkx('اليوم', 'aq-dsx-d', 'اليوم', inp.required), m = mkx('الشهر', 'aq-dsx-m', 'الشهر', inp.required), y = mkx('السنة', 'aq-dsx-y', 'السنة', inp.required);
-    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), ARN(String(i))));
+    var skyDate = inp.id === 'swc-date' && document.body.classList.contains('aq-live-sky-tabs');
+    var showN = skyDate ? String : ARN;
+    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), showN(String(i))));
     MONTHS.forEach(function (n, i) { m.appendChild(opt(String(i + 1), n)); });
     var now = new Date().getFullYear();
-    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), ARN(String(yy))));
+    for (var yy = skyDate ? 2100 : now; yy >= 1900; yy--) y.appendChild(opt(String(yy), showN(String(yy))));
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-dsx-src');
@@ -3391,7 +3393,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function enhanceTime(inp) {
     if (!inp || inp.__aqds) return; inp.__aqds = true;
-    var displayNumber = inp.id === 'f-time' ? String : ARN;
+    var displayNumber = inp.id === 'f-time' || (inp.id === 'swc-time' && document.body.classList.contains('aq-live-sky-tabs')) ? String : ARN;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-time' + (inp.closest && inp.closest('#chart,#matrix,#lifepath,#year2027,#karmic') ? ' aq-ds' : ''); wrap.dir = 'rtl';
     var h = mkx('ساعة', 'aq-dsx-h', 'الساعة', inp.required), mi = mkx('دقيقة', 'aq-dsx-mi', 'الدقيقة', false), ap = mkx('ص / م', 'aq-dsx-ap', 'صباحًا أو مساءً', inp.required);
     for (var i = 1; i <= 12; i++) h.appendChild(opt(String(i), displayNumber(String(i))));
@@ -7590,6 +7592,25 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   var live = true, cur = null, sel = null;
 
   var ci = 0; GROUPS.forEach(function (g) { var og = document.createElement('optgroup'); og.label = g[0]; g[1].forEach(function (c) { var o = document.createElement('option'); o.value = ci++; o.textContent = c[0]; og.appendChild(o); }); citySel.appendChild(og); });
+  if (document.body.classList.contains('aq-live-sky-tabs')) {
+    window.AqeeqLiveSkyCities = Object.freeze({
+      list: function () { return CITIES.map(function (c, i) { return { name: c[0], lat: c[1], lon: c[2], zone: c[3], index: i }; }); },
+      choose: function (place) {
+        var name = String(place && place.name || '').replace(/[<>&]/g, '').trim().slice(0, 110);
+        var lat = place && place.lat, lon = place && place.lon, zone = place && place.zone;
+        if (!name || !Number.isFinite(lat) || Math.abs(lat) > 89 || !Number.isFinite(lon) || Math.abs(lon) > 180 || typeof zone !== 'string' || !zone) return false;
+        try { new Intl.DateTimeFormat('en', { timeZone: zone }); } catch (_) { return false; }
+        var found = CITIES.findIndex(function (c) { return c[0] === name && c[3] === zone && Math.abs(c[1] - lat) < .035 && Math.abs(c[2] - lon) < .035; });
+        if (found < 0) {
+          found = CITIES.push([name, lat, lon, zone]) - 1;
+          citySel.add(new Option(name, String(found)));
+        }
+        citySel.value = String(found);
+        citySel.dispatchEvent(new Event('change', { bubbles: true }));
+        return !errEl || errEl.hidden;
+      }
+    });
+  }
   function mod(x) { return ((x % 360) + 360) % 360; }
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function nowLocal(c) {
@@ -8793,10 +8814,12 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     if (!inp || inp.__aqds) return; inp.__aqds = true;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-date'; wrap.dir = 'rtl';
     var d = mkx('اليوم', 'aq-dsx-d', 'اليوم', inp.required), m = mkx('الشهر', 'aq-dsx-m', 'الشهر', inp.required), y = mkx('السنة', 'aq-dsx-y', 'السنة', inp.required);
-    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), ARN(String(i))));
+    var skyDate = inp.id === 'swc-date' && document.body.classList.contains('aq-live-sky-tabs');
+    var showN = skyDate ? String : ARN;
+    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), showN(String(i))));
     MONTHS.forEach(function (n, i) { m.appendChild(opt(String(i + 1), n)); });
     var now = new Date().getFullYear();
-    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), ARN(String(yy))));
+    for (var yy = skyDate ? 2100 : now; yy >= 1900; yy--) y.appendChild(opt(String(yy), showN(String(yy))));
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-dsx-src');
@@ -8817,7 +8840,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function enhanceTime(inp) {
     if (!inp || inp.__aqds) return; inp.__aqds = true;
-    var displayNumber = inp.id === 'f-time' ? String : ARN;
+    var displayNumber = inp.id === 'f-time' || (inp.id === 'swc-time' && document.body.classList.contains('aq-live-sky-tabs')) ? String : ARN;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-time' + (inp.closest && inp.closest('#chart,#matrix,#lifepath,#year2027,#karmic') ? ' aq-ds' : ''); wrap.dir = 'rtl';
     var h = mkx('ساعة', 'aq-dsx-h', 'الساعة', inp.required), mi = mkx('دقيقة', 'aq-dsx-mi', 'الدقيقة', false), ap = mkx('ص / م', 'aq-dsx-ap', 'صباحًا أو مساءً', inp.required);
     for (var i = 1; i <= 12; i++) h.appendChild(opt(String(i), displayNumber(String(i))));

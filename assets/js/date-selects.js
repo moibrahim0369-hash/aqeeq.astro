@@ -82,10 +82,12 @@
     if (!inp || inp.__aqds) return; inp.__aqds = true;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-date'; wrap.dir = 'rtl';
     var d = mkx('اليوم', 'aq-dsx-d', 'اليوم', inp.required), m = mkx('الشهر', 'aq-dsx-m', 'الشهر', inp.required), y = mkx('السنة', 'aq-dsx-y', 'السنة', inp.required);
-    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), ARN(String(i))));
+    var skyDate = inp.id === 'swc-date' && document.body.classList.contains('aq-live-sky-tabs');
+    var showN = skyDate ? String : ARN;
+    for (var i = 1; i <= 31; i++) d.appendChild(opt(String(i), showN(String(i))));
     MONTHS.forEach(function (n, i) { m.appendChild(opt(String(i + 1), n)); });
     var now = new Date().getFullYear();
-    for (var yy = now; yy >= 1900; yy--) y.appendChild(opt(String(yy), ARN(String(yy))));
+    for (var yy = skyDate ? 2100 : now; yy >= 1900; yy--) y.appendChild(opt(String(yy), showN(String(yy))));
     wrap.appendChild(d); wrap.appendChild(m); wrap.appendChild(y);
     inp.parentNode.insertBefore(wrap, inp.nextSibling);
     inp.classList.add('aq-dsx-src');
@@ -106,7 +108,7 @@
   }
   function enhanceTime(inp) {
     if (!inp || inp.__aqds) return; inp.__aqds = true;
-    var displayNumber = inp.id === 'f-time' ? String : ARN;
+    var displayNumber = inp.id === 'f-time' || (inp.id === 'swc-time' && document.body.classList.contains('aq-live-sky-tabs')) ? String : ARN;
     var wrap = document.createElement('div'); wrap.className = 'aq-dsx aq-dsx-time' + (inp.closest && inp.closest('#chart,#matrix,#lifepath,#year2027,#karmic') ? ' aq-ds' : ''); wrap.dir = 'rtl';
     var h = mkx('ساعة', 'aq-dsx-h', 'الساعة', inp.required), mi = mkx('دقيقة', 'aq-dsx-mi', 'الدقيقة', false), ap = mkx('ص / م', 'aq-dsx-ap', 'صباحًا أو مساءً', inp.required);
     for (var i = 1; i <= 12; i++) h.appendChild(opt(String(i), displayNumber(String(i))));

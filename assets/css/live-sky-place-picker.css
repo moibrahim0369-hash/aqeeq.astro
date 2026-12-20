@@ -1,0 +1,63 @@
+@layer aqSkyPlacePicker {
+  body.aq-live-sky-tabs #sky #swc .aq-sky-scene-status + .swc-quick {
+    margin-block-start: clamp(13px,3.4vw,20px) !important;
+  }
+  body.aq-live-sky-tabs #sky #swc .swc-quick + .swc-adv {
+    margin-block-start: clamp(14px,3.8vw,22px) !important;
+  }
+  body.aq-live-sky-tabs #swc .aq-sky-place {
+    grid-column: 1/-1;
+    min-inline-size: 0;
+    display: grid;
+    gap: 5px;
+    text-align: start;
+    color: #561e35;
+  }
+  body.aq-live-sky-tabs #swc .aq-sky-place label {
+    font: 800 .86rem/1.6 Cairo,sans-serif;
+  }
+  body.aq-live-sky-tabs #swc .aq-sky-place input {
+    box-sizing: border-box;
+    margin: 0;
+    inline-size: 100%;
+    min-block-size: 46px;
+    padding: 8px 12px;
+    border: 1px solid #c8ab73;
+    border-radius: 12px;
+    background: #fffefa;
+    color: #541b31;
+    font: 650 max(16px,.9rem)/1.4 Cairo,sans-serif;
+  }
+  body.aq-live-sky-tabs #swc .aq-sky-place input:focus-visible { outline: 2px solid #761e40; outline-offset: 1px; }
+  body.aq-live-sky-tabs #swc .aq-sky-place [role="listbox"] {
+    box-sizing: border-box;
+    list-style: none;
+    padding: 2px;
+    margin: 0;
+    max-block-size: min(15rem,35vh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #fffdfa;
+    border: 1px solid #e1cda5;
+    border-radius: 12px;
+  }
+  body.aq-live-sky-tabs #swc .aq-sky-place [role="listbox"][hidden] { display: none !important; }
+  body.aq-live-sky-tabs #swc .aq-sky-place [role="option"] {
+    padding: 6px 9px;
+    min-block-size: 44px;
+    display: grid;
+    gap: 1px;
+    color: #512036;
+    font-size: .86rem;
+    line-height: 1.5;
+    cursor: pointer;
+    border-bottom: 1px solid #efe6d5;
+    overflow-wrap: anywhere;
+  }
+  body.aq-live-sky-tabs #swc .aq-sky-place [role="option"] small { color: #644e40; font-size: .71rem; }
+  body.aq-live-sky-tabs #swc .aq-sky-place [role="option"][aria-selected="true"],
+  body.aq-live-sky-tabs #swc .aq-sky-place [role="option"]:hover { background: #f5ead5; }
+  body.aq-live-sky-tabs #swc .aq-sky-place-note,
+  body.aq-live-sky-tabs #swc .aq-sky-place-source { margin: 0; color: #655041; font-size: .68rem; line-height: 1.6; }
+  body.aq-live-sky-tabs #swc .aq-sky-place-note:empty { display: none; }
+}
