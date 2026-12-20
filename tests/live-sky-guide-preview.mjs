@@ -151,7 +151,7 @@ try {
     const activeSchool=()=>panel.locator('.nt-chips a[aria-current="page"]');
     assert.equal(await activeSchool().innerText(),'الغربي');
     const activeInk=await activeSchool().evaluate(e=>getComputedStyle(e).color);
-    assert.equal(activeInk,'rgb(92, 35, 64)');
+    assert.equal(activeInk,'rgb(35, 81, 60)');
     assert.equal(await panel.locator('.nt-chips a svg').count(),0);
     assert.ok(await western.locator('.nt-ed-art :is(svg,img)').count()>0);
     const height=async c=>Math.round((await c.boundingBox()).height);

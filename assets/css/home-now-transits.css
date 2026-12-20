@@ -45,9 +45,9 @@
     content:none!important;animation:none!important;
   }
   #sky #swc #swp-transits [data-sky-transits] .nt-chips a[aria-current="page"] {
-    color:#5c2340!important;border-color:#bb8da0!important;
-    background:linear-gradient(155deg,#fff9fc 0%,#f6e7ef 56%,#ead3df 100%)!important;
-    box-shadow:inset 0 1px 0 #fff,0 2px 5px #5c234016!important;
+    color:#23513c!important;border-color:#83a58c!important;
+    background:linear-gradient(155deg,#f8fcf5 0%,#e8f2e6 55%,#d5e7d8 100%)!important;
+    box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #7d9e801c,0 2px 5px #23513c17!important;
   }
   #sky #swc #swp-transits [data-sky-transits] .nt-chips a:focus-visible {
     outline:2px solid #805920!important;outline-offset:1px!important;
