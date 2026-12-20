@@ -2742,7 +2742,14 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       <p class="swp-tease">هذا ما يظهر على السطح فقط. أما السبب، وما يمكنك فعله به، فيخص برجك وحده.</p></article>`;
   }
   window.AqSky = { skyCard, PLANETS, SIGNS, HOUSES, gl, HQ, HEX, PF, PQ, PQH, getSign: () => skySign, setSign: v => { skySign = (v === null || v === undefined) ? null : +v; try { if (skySign === null) localStorage.removeItem("aq-sky-sign"); else localStorage.setItem("aq-sky-sign", skySign); } catch (e) { } } };
-  const skyMs = () => { const v = skyDateInput.value; if (!v) return Date.now(); const [y, m, d] = v.split("-").map(Number); return Date.UTC(y, m - 1, d, 12, 0); };
+  const skyMs = () => {
+    const moment = document.body.classList.contains('aq-live-sky-tabs') && window.AqeeqSkyMoonMoment?.();
+    if (Number.isFinite(moment?.utcMs)) return moment.utcMs;
+    const v = skyDateInput.value;
+    if (!v) return Date.now();
+    const [y, m, d] = v.split("-").map(Number);
+    return Date.UTC(y, m - 1, d, 12, 0);
+  };
 
   /* ---------- كارت منازل القمر: اسم الطور + شكل القمر الحقيقي ---------- */
   const MOON_NAMES = ["محاق", "هلال متزايد", "تربيع أول", "أحدب متزايد", "بدر", "أحدب متناقص", "تربيع أخير", "هلال متناقص"];
