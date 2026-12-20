@@ -773,6 +773,9 @@
     font-size:.84rem;font-weight:850;
   }
   #signs[data-aq-horoscope-page] #panel .horo-link-action svg {width:14px;height:14px;flex:none}
+  #signs[data-aq-horoscope-page] #panel .horo-link-card :is(.horo-link-copy,.horo-link-copy > *,svg) {
+    background:transparent!important;box-shadow:none!important;
+  }
   @media(max-width:520px) {
     #signs[data-aq-horoscope-page] #panel .horo-link-card {
       grid-template-columns:auto minmax(0,1fr);align-items:start;
