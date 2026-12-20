@@ -6,6 +6,17 @@ await fs.mkdir('horoscope-ui-preview',{recursive:true});
 try{
  for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:1000},deviceScaleFactor:1});
+  await page.clock.setFixedTime(new Date('2026-12-20T12:15:00Z'));
+  let homeCards;
+  const identities = selector => page.locator(selector).evaluateAll(cards=>cards.map(c=>[c.querySelector('strong').textContent.trim(),c.getAttribute('href')]));
+  if(width===390){
+   await page.addInitScript(()=>localStorage.setItem('aq-sky-sign','7'));
+   await page.goto('http://127.0.0.1:8765/#home',{waitUntil:'domcontentloaded'});
+   const cards=page.locator('#dfx .aq-home-sign-card[data-aq-slot]');
+   await cards.first().waitFor({timeout:90000});
+   homeCards=await identities('#dfx .aq-home-sign-card[data-aq-slot]');
+   assert(homeCards.length>=2);
+  }
   await page.goto('http://127.0.0.1:8765/daily-horoscope/#signs',{waitUntil:'domcontentloaded'});
   await page.locator('#sgf-day-tab').waitFor({state:'visible',timeout:90000});
   const consent=page.getByRole('button',{name:'رفض',exact:true});
@@ -29,6 +40,15 @@ try{
    await page.waitForFunction(name=>[...document.querySelectorAll('#panel .sgday-tab-row button')].some(x=>x.textContent.trim()===name&&x.getAttribute('aria-selected')==='true'),names[i]);
    const selectors=['#sg-day-cards .sgday-card','#panel .pv-card','#panel .sg-lrow','#panel .sg-lrow','#sg-editorial [data-sgf-copy]'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
+   if(i<2){
+    const rail=i===0?'#sg-day-cards > #sgday-home-rail':'#panel > #sgday-home-rail';
+    const featured=page.locator(rail+' .sgday-card').first();
+    await featured.waitFor({state:'visible',timeout:90000});
+    if(homeCards) assert.deepEqual(await identities(rail+' .sgday-card'),homeCards);
+    const finish=await featured.evaluate(e=>{const style=getComputedStyle(e);return [style.backgroundColor,style.backgroundImage,style.borderTopColor,style.boxShadow]});
+    assert.deepEqual(finish.slice(0,3),['rgb(248, 241, 230)','none','rgb(185, 147, 86)']);
+    assert.notEqual(finish[3],'none');
+   }
    const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
    assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));
    assert(metrics.tabMin>=44,JSON.stringify(metrics));
