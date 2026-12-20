@@ -4330,7 +4330,7 @@ go()})();
   }
   var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
   function homeCard(it, school) {
-    var href=pageURL(it.id,typeof school==='string'?school:undefined), isAspect=it.kind==='aspect', isRetro=it.kind==='retro', isPhase=it.kind==='phase';
+    var skyLink=typeof school==='string', href=pageURL(it.id,skyLink?school:undefined), isAspect=it.kind==='aspect', isRetro=it.kind==='retro', isPhase=it.kind==='phase';
     var isSkyRetro=typeof school==='string' && it.retro && !isAspect && !isPhase && !isRetro;
     var degree=isAspect?ASPA[it.asp]:null;
     var status=isAspect?ASPN[it.asp]:isRetro?'تراجع جارٍ':isSkyRetro?'متراجع ℞':isPhase?'طور القمر':it.p==='moon'?'عبور القمر':it.ecl?'حدث فلكي':it.vedic?'عبور نجمي':'عبور حالي';
@@ -4344,7 +4344,7 @@ go()})();
     var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
     var arrow=typeof school==='string' ?
       '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15.5 10h-11m4.5-4.5L4.5 10 9 14.5"/></svg>' : '←';
-    return '<a class="nt-card nt-editorial nt-ed-'+mode+'" href="'+esc(href)+'" data-id="'+esc(it.id)+'" data-kind="'+esc(it.kind)+'">'+
+    return '<a class="nt-card nt-editorial nt-ed-'+mode+'" href="'+esc(href)+'"'+(skyLink?' aria-haspopup="dialog"':'')+' data-id="'+esc(it.id)+'" data-kind="'+esc(it.kind)+'">'+
       '<span class="nt-ed-heading"><strong>'+esc(it.title)+'</strong><span class="nt-ed-tags"><b>'+esc(status)+'</b><i>'+esc(it.school)+'</i></span></span>'+
       '<span class="nt-ed-copy"><span class="nt-ed-facts">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>'+
       (preview?'<span class="nt-ed-preview">'+esc(preview)+'</span>':'')+'</span>'+
@@ -4616,9 +4616,10 @@ go()})();
       '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span></a>';
   }
-  function renderAll(root) {
+  function renderAll(root, skySchool) {
     var school = ''; try { school = (new URLSearchParams(location.search)).get('school') || ''; } catch (e) { }
     var embedded = root.hasAttribute('data-sky-transits');
+    if (embedded && skySchool) school = skySchool;
     if (school !== 'western' && school !== 'vedic') school = embedded ? 'western' : '';
     var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
     var slow = embedded?visible.filter(function(i){return i.kind==='slow'||(i.kind==='vedic'&&SLOW[i.p]);}):[];
@@ -4730,9 +4731,62 @@ go()})();
     var moment = pickedSkyMoment();
     return Number.isFinite(moment?.utcMs) ? moment.utcMs : Math.floor(Date.now()/SKY_REFRESH_MS)*SKY_REFRESH_MS;
   }
-  function renderSkyTransit(root) {
+  function transitSheetGlyph(key) {
+    var paths = window.AqeeqGL || {};
+    var shape = paths[key] || 'M12 2v20M2 12h20M5 5l14 14M5 19 19 5';
+    return '<span class="aq-tr-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + esc(shape) + '"/></svg></span>';
+  }
+  var nativeTransitAssets;
+  function prepareSkyTransitReading(it) {
+    nativeTransitAssets = nativeTransitAssets || ensure();
+    var jobs = [nativeTransitAssets];
+    if (it.kind === 'retro' && window.AqSkyTexts?.load) jobs.push(window.AqSkyTexts.load());
+    if (it.kind === 'aspect' && !it.vedic && window.AqAspLib?.prepareReading) {
+      var order = ['sun','moon'].concat(ORDER.slice(2));
+      var pair = [it.p,it.q].sort(function (a,b) { return order.indexOf(a)-order.indexOf(b); }).join('|') + '|' + (it.asp === 'sextile' ? 'sext' : it.asp);
+      window.AqAspLib.get(pair, true, true);
+      jobs.push(window.AqAspLib.prepareReading(pair));
+    }
+    return Promise.allSettled(jobs);
+  }
+  function renderNativeTransitSheet(dialog, it, school) {
+    var pool = ITEMS.filter(function (item) { return item.school === it.school; });
+    var next = pool.length > 1 ? pool[(pool.indexOf(it)+1)%pool.length] : null;
+    var phaseOrPlanet = it.ecl ? (/solar/.test(it.ecl.id) ? 'sun' : 'moon') : it.p;
+    var typeLabel = it.kind === 'aspect' ? 'زاوية' : it.kind === 'phase' ? 'طور القمر' : it.kind === 'retro' ? 'تراجع' : 'عبور';
+    var modeLabel = school === 'vedic' ? 'فيدي' : 'غربي';
+    var art = transitSheetGlyph(phaseOrPlanet) +
+      (it.kind === 'aspect' ? '<span class="aq-tr-angle">' + ({conj:'☌',sextile:'⚹',square:'□',trine:'△',opp:'☍'}[it.asp] || '') + '</span>' + transitSheetGlyph(it.q) : '');
+    dialog.querySelector('.aq-tr-sheet-body').innerHTML =
+      '<article class="nt-one"><header class="aq-tr-sheet-head"><div class="aq-tr-art" aria-hidden="true">' + art + '</div><div>' +
+      '<small class="aq-tr-kind">' + esc(modeLabel + ' · ' + typeLabel) + '</small>' +
+      '<h3 id="aq-tr-sheet-title" tabindex="-1">' + esc(it.title) + '</h3><p>' + esc(it.sub) + '</p></div></header>' +
+      '<div class="nt-mtr"></div><div class="aq-tr-reading" aria-busy="true"><p class="aq-tr-wait" role="status">جارٍ تحميل القراءة…</p></div></article>';
+    var footer = dialog.querySelector('.aqm-sheet-foot');
+    var nextButton = footer.querySelector('[data-aq-tr-next]');
+    nextButton.hidden = !next;
+    nextButton.dataset.href = next ? pageURL(next.id, school) : '';
+    nextButton.querySelector('b').textContent = next ? next.title : '';
+    var mb = dialog.querySelector('.nt-mtr');
+    try {
+      mb.innerHTML = meters(it).filter(function (m) { return m.w && m.w.e > m.w.s; }).map(meterHTML).join('');
+      if (!mb.children.length) mb.remove();
+    } catch (_) { mb.remove(); }
+    var reading = dialog.querySelector('.aq-tr-reading');
+    var showText = function () {
+      if (!dialog.open || !dialog.contains(reading)) return;
+      reading.innerHTML = text(it,true).map(function (line,i) {
+        return line.charAt(0) === '#' ? '<h4>' + esc(line.slice(2)) + '</h4>' :
+          '<p' + (i ? '' : ' class="aq-tr-lead"') + '>' + esc(line) + '</p>';
+      }).join('');
+      reading.setAttribute('aria-busy','false');
+    };
+    Promise.resolve().then(function () { return prepareSkyTransitReading(it); }).then(showText,showText);
+  }
+  function renderSkyTransit(root, overlay) {
     refreshSkyTransitText = null;
     var q = new URLSearchParams(location.search), want = q.get('t');
+    var school = q.get('school') === 'vedic' ? 'vedic' : 'western';
     var stamp = parsedDate(q);
     if (stamp == null) stamp = skyRefreshStamp();
     if (!ITEMS.length || pickedTransitMs !== stamp) {
@@ -4740,12 +4794,21 @@ go()})();
       ITEMS = build();
     }
     var it = want && ITEMS.find(function (item) { return item.id === want; });
-    if (it) renderOne(root,it);
+    if (it) school = it.school === 'فيدي' ? 'vedic' : 'western';
+    var key = school + '|' + stamp;
+    if (root.dataset.transitListKey !== key || (!it && (root.dataset.transitHistory || '') !== (q.get('at') || ''))) {
+      renderAll(root,school);
+      root.dataset.transitListKey = key;
+      root.dataset.transitHistory = q.get('at') || '';
+    }
+    var warning = root.querySelector('[data-transit-unavailable]');
+    if (warning) warning.remove();
+    if (it) overlay.open(it, school);
     else {
-      renderAll(root);
+      overlay.close();
       if (want) {
         var intro = root.querySelector('.nt-sky-glass');
-        (intro || root).insertAdjacentHTML(intro ? 'afterend' : 'afterbegin','<p class="nt-when" role="status">هذا العبور غير متاح في التاريخ المحدد. إليك العبورات المتاحة.</p>');
+        (intro || root).insertAdjacentHTML(intro ? 'afterend' : 'afterbegin','<p class="nt-when" role="status" data-transit-unavailable>هذا العبور غير متاح في التاريخ المحدد. إليك العبورات المتاحة.</p>');
       }
     }
   }
@@ -4765,14 +4828,65 @@ go()})();
     panel.innerHTML='<div id="nowtr-standalone" data-sky-transits></div>';
     prev.after(panel);
     var root=panel.querySelector('#nowtr-standalone');
+    var sheet = document.createElement('dialog');
+    sheet.className = 'aq-tr-sheet';
+    sheet.setAttribute('aria-labelledby','aq-tr-sheet-title');
+    sheet.innerHTML = '<div class="aq-tr-grip" aria-hidden="true"></div><div class="aq-tr-sheet-body"></div>' +
+      '<div class="aqm-sheet-foot"><button type="button" class="aqm-foot-next" data-aq-tr-next><span class="aqm-foot-l"><small>القراءة التالية</small><b></b></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="aqm-foot-close" data-aq-tr-close>إغلاق</button></div>';
+    panel.appendChild(sheet);
+    var openerId = '', closing = false, activeSheetKey = '', openFrame = 0;
+    var overlay = {
+      open: function (it, school) {
+        var k = it.id + '|' + school + '|' + nowMs();
+        if (sheet.open && k === activeSheetKey) return;
+        cancelAnimationFrame(openFrame);
+        var apply = function () {
+          if (panel.hidden || location.hash !== '#sky' || new URLSearchParams(location.search).get('t') !== it.id) return;
+          activeSheetKey = k;
+          renderNativeTransitSheet(sheet,it,school);
+          if (!sheet.open) sheet.showModal();
+          sheet.querySelector('.aq-tr-sheet-body').scrollTop = 0;
+          sheet.querySelector('#aq-tr-sheet-title').focus({preventScroll:true});
+        };
+        if (panel.hidden) openFrame = requestAnimationFrame(apply);
+        else apply();
+      },
+      close: function () {
+        cancelAnimationFrame(openFrame); activeSheetKey = ''; closing = false;
+        if (!sheet.open) return;
+        sheet.close();
+        var trigger = [].find.call(root.querySelectorAll('[data-id]'),function (card) { return card.dataset.id === openerId; });
+        if (!panel.hidden) (trigger || tab).focus({preventScroll:true});
+        openerId = '';
+      }
+    };
+    function closeReading() {
+      if (closing || !sheet.open) return;
+      if (history.state && history.state.aqSkyTransitDialog) { closing = true; history.back(); return; }
+      var q = new URLSearchParams(location.search);
+      q.delete('t');
+      history.replaceState(history.state,'',skyURL(q));
+      draw(false);
+    }
+    sheet.addEventListener('cancel',function (event) { event.preventDefault(); closeReading(); });
+    sheet.addEventListener('click',function (event) {
+      if (event.target.closest('[data-aq-tr-close]')) return closeReading();
+      if (event.target === sheet) {
+        var rect = sheet.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeReading();
+        return;
+      }
+      var next = event.target.closest('[data-aq-tr-next]');
+      if (next && next.dataset.href && !closing) {
+        history.replaceState(history.state,'',next.dataset.href);
+        draw(false);
+      }
+    });
     function draw(jump) {
-      try { renderSkyTransit(root); }
-      catch (_) { root.innerHTML='<p class="nt-empty" role="status">تعذّر تحميل العبورات الآن. حدّث الصفحة للمحاولة من جديد.</p>'; }
-      if (jump) requestAnimationFrame(function () {
-        if (panel.hidden) return;
-        panel.scrollIntoView({block:'start'});
-        var heading=root.querySelector('.nt-reading-title');
-        if (heading) heading.focus({preventScroll:true});
+      try { renderSkyTransit(root,overlay); }
+      catch (_) { overlay.close(); root.innerHTML='<p class="nt-empty" role="status">تعذّر تحميل العبورات الآن. حدّث الصفحة للمحاولة من جديد.</p>'; }
+      if (jump && !new URLSearchParams(location.search).has('t')) requestAnimationFrame(function () {
+        if (!panel.hidden && !sheet.open) panel.scrollIntoView({block:'start'});
       });
     }
     var jumpOnOpen=false;
@@ -4795,8 +4909,11 @@ go()})();
         var nowButton = document.querySelector('#swc .swc-quick [data-off="0"]');
         if (nowButton) { event.preventDefault(); nowButton.click(); return; }
       }
-      try { history.pushState(history.state,'',link.href); } catch (_) { return; }
-      event.preventDefault(); route(true);
+      var dest = new URL(link.href), nextState = Object.assign({},history.state);
+      delete nextState.aqSkyTransitDialog;
+      if (dest.searchParams.has('t')) { nextState.aqSkyTransitDialog = true; openerId = link.dataset.id || ''; }
+      try { history.pushState(nextState,'',link.href); } catch (_) { return; }
+      event.preventDefault(); route(!dest.searchParams.has('t'));
     });
     // Keep shared reading URLs pinned until the visitor explicitly changes the chart controls.
     document.addEventListener('aq:sky-controls-changed', function () {
@@ -4843,8 +4960,8 @@ go()})();
     window.addEventListener('focus',refreshSkyList);
     window.addEventListener('pageshow',refreshSkyList);
     window.addEventListener('popstate',function () {
-      if (new URLSearchParams(location.search).get('view') === 'transits') route(true);
-      else if (!panel.hidden) tabs.querySelector('#swt-planets').click();
+      if (new URLSearchParams(location.search).get('view') === 'transits') route(!sheet.open);
+      else { overlay.close(); if (!panel.hidden) tabs.querySelector('#swt-planets').click(); }
     });
     if (location.hash === '#sky') route(true);
     else window.addEventListener('hashchange',function startSkyTab() {
