@@ -17,11 +17,22 @@ const down=svg('m6 9 6 6 6-6');
 const nav=[['#personality','الشخصية',0],['#childhood','الطفولة',7],['#love','الحب',1],['#career','العمل',2],['#compatibility','التوافق',3],['#shadow','الظل',4],['#secrets','الأسرار',5],['/signs/gemini/today/','التوقعات',6]];
 paths.push('M12 2.8l2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z');
 const signs=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
+const foldPreviews = {
+  "strengths": "اكتشف متى تساعدك مرونتك على إيجاد حل، ومتى تجعل الاختيار أصعب.",
+  "first-impression": "الفرق بين سرعة الرد التي يلاحظها الناس، والتفاصيل التي تنتبه إليها قبل أن تتكلم.",
+  "decans": "تعرّف على العشريات الثلاث، وكيف تحدد درجة الشمس عشريتك.",
+  "body-presence": "كيف يظهر أسلوبك في نبرة صوتك وإيماءاتك وطريقتك في الحركة؟",
+  "compatibility-method": "ما الذي نعرفه من البرجين وحدهما، ومتى نحتاج إلى خريطتي الميلاد؟",
+  "choose-partner": "اختر أيًّا من الأبراج الاثني عشر واقرأ مقارنة تمهيدية مع الجوزاء.",
+  "anger": "ما الذي قد يدفعك إلى الابتعاد بدل إكمال الحديث؟"
+};
 const original=(index,title,intro,id='')=>fold(title,'',id,index,intro);
 function fold(title,body,id='',index=null,intro=''){
+ const preview=intro||foldPreviews[id];
+ if(!id||!preview)throw Error('Missing accordion preview: '+title);
  return `<details class="aq-e-fold"${id?` id="${id}"`:''}${index===null?'':` data-reading="${index}"`}>
-<summary><strong>${title}</strong><span class="aq-e-action"><span class="aq-e-show">عرض التفاصيل</span><span class="aq-e-hide">إخفاء التفاصيل</span>${down}</span></summary>
-<div class="aq-e-body">${intro?`<p>${intro}</p>`:''}${body}${index===null?'':'<div data-protected-reading></div><noscript><p>فعّل جافاسكريبت لطلب القراءة الأصلية بحسب صلاحيات حسابك.</p></noscript>'}</div></details>`;
+<summary aria-labelledby="${id}-label" aria-describedby="${id}-preview"><strong id="${id}-label">${title}</strong><span class="aq-e-action"><span class="aq-e-show">عرض التفاصيل</span><span class="aq-e-hide">إخفاء التفاصيل</span>${down}</span><span class="aq-e-fold-preview" id="${id}-preview">${preview}</span></summary>
+<div class="aq-e-body">${body}${index===null?'':'<div data-protected-reading></div><noscript><p>فعّل جافاسكريبت لطلب القراءة الأصلية بحسب صلاحيات حسابك.</p></noscript>'}</div></details>`;
 }
 const section=(id,title,intro,body)=>`<section class="aq-e-section" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2><p class="aq-e-lead">${intro}</p><div class="aq-e-stack">${body}</div></section>`;
 const personality=section('personality','الشخصية والصفات','كيف يفكّر الجوزاء، وكيف يتغيّر أسلوبه من طفولته إلى علاقاته اليوم؟',[
@@ -69,8 +80,8 @@ ${meta}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/fonts-local.css">
 <link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=2">
-<script defer src="/assets/js/aq-sign-encyclopedia.js?v=1"></script>
+<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=4">
+<script defer src="/assets/js/aq-sign-encyclopedia.js?v=2"></script>
 </head><body data-aq-public-reading="traits">
 ${sharedHeader(shell)}
 <main class="aq-e" id="signs">
@@ -83,7 +94,8 @@ ${sharedHeader(shell)}
 <a class="aq-e-jump" href="#personality">تعرّف على كل صفات برجك${svg('m6 6 6 6 6-6m-12 6 6 6 6-6')}</a>
 </div>
 </header>
-<nav class="aq-e-nav" aria-label="أقسام موسوعة الجوزاء">${nav.map(([url,n,icon],i)=>`<a href="${url}"${i?'':' aria-current="location"'}>${svg(paths[icon])}<span>${n}</span></a>`).join('')}</nav>
+<p class="aq-e-nav-hint" id="aq-e-nav-hint">اختر القسم الذي تريد قراءته، ثم اضغط على «عرض التفاصيل».</p>
+<nav class="aq-e-nav" aria-label="أقسام موسوعة الجوزاء" aria-describedby="aq-e-nav-hint">${nav.map(([url,n,icon],i)=>`<a href="${url}"${i?'':' aria-current="location"'}>${svg(paths[icon])}<span>${n}</span></a>`).join('')}</nav>
 ${personality+childhood+love+career+compatibility+shadow+secrets+related}
 </main>
 ${explicitFooter}
