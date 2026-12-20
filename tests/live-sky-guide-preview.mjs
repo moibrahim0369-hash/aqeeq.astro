@@ -17,9 +17,15 @@ try {
     await sun.locator('.aq-sky-house-chip').waitFor({state:'visible',timeout:15000});
     await sun.locator('.aq-sky-stay-chip[data-state="ready"]').waitFor({state:'visible',timeout:20000});
     assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
+    await page.waitForFunction(()=>{
+      const row=document.querySelector('#swc-pgrid [data-k="sun"]');
+      const a=row?.querySelector('.aq-sky-row-cta')?.getBoundingClientRect();
+      const b=row?.querySelector('.aq-sky-stay-chip')?.getBoundingClientRect();
+      return a?.width>0 && b?.width>0 && Math.abs(a.width-b.width)<=1 && Math.abs(a.left-b.left)<=1 && b.top>a.top && b.top>=a.bottom-1;
+    });
     assert.equal(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),'المدة غير متاحة');
     assert.match(await sun.innerText(),/عرض التفاصيل/);
-    assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
+    assert.match(await sun.innerText(),/متبقٍ نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
     assert.match(await sun.locator('.swc-pc-t small').textContent(),/^في .+ · الدرجة [0-9]+°/);
     assert.equal(await sun.locator('bdi.aq-sky-degree-value').getAttribute('dir'),'ltr');
@@ -147,6 +153,11 @@ try {
     const sign=mine.locator('.swm-pick .sky-sg[data-i="7"]');
     await sign.waitFor({state:'visible',timeout:20000});
     assert.equal(await mine.locator('.swm-pick .sky-sg').count(),12);
+    assert.equal(await mine.locator('.swm-pick .swm-sign-mark path').count(),12);
+    assert.equal(await sign.locator('.swm-sign-mark').getAttribute('stroke-width'),'2.35');
+    const signDisc=sign.locator('.swm-sign-symbol');
+    assert.deepEqual(await signDisc.evaluate(e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor];}),['rgb(20, 18, 19)','rgb(255, 255, 255)']);
+    assert.equal(await mine.locator('[data-i="3"] .swm-cancer-mark circle').count(),2);
     await sign.click();
     const title=mine.locator('.swm-ban-r>div>b');
     assert.equal(await title.innerText(),'برج العقرب');
@@ -154,12 +165,18 @@ try {
     assert.match(await banner.evaluate(e=>getComputedStyle(e).backgroundImage),/255, 254, 250/);
     assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء هذه اللحظة على');
     assert.equal(await mine.locator('.swm-nx').count(),0);
-    assert.match(await title.evaluate(e=>getComputedStyle(e).fontFamily),/El Messiri/);
-    assert.equal(await title.evaluate(e=>getComputedStyle(e).color),'rgb(74, 18, 36)');
-    assert.equal(await mine.locator('.swm-impact-note').innerText(),'تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره. افتح أي بطاقة لتعرف في أي بيت يقع الكوكب وما دلالة وجوده فيه.');
+    await page.waitForFunction(()=>{
+      const e=document.querySelector('#swp-mine .swm-ban-r>div>b');
+      if(!e||!e.isConnected) return false;
+      const s=getComputedStyle(e);
+      return s.fontFamily.includes('El Messiri') && s.color==='rgb(74, 18, 36)';
+    });
+    assert.equal(await mine.locator('.swm-impact-note').innerText(),'تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره.');
     assert.equal(await mine.locator('.swm-impact-note').count(),1);
     const cards=mine.locator('.swg-c');
     assert.equal(await cards.count(),10);
+    assert.equal(await mine.locator('.swm-tap-guide').innerText(),'اضغط على أي كوكب لتعرف أثره على البرج الذي اخترته.');
+    assert.equal(await mine.locator('.swg-tip').count(),0);
     assert.equal(await mine.locator('.swg-impact-row .swg-impact-cta').count(),10);
     assert.match(await cards.first().locator('.swg-h').innerText(),/^البيت [1-9][0-9]?$/);
     assert.ok(await cards.first().locator('.swg-impact-domain').innerText());
@@ -212,11 +229,14 @@ try {
     assert.equal(await panel.locator('.nt-chips').getAttribute('aria-describedby'),'nt-sky-school-hint');
     assert.equal(await panel.locator('.nt-sky-glass h2').innerText(),'العبورات الفلكية الغربية');
     assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج الاستوائية/);
+    assert.equal(await panel.locator('.nt-general-reading-note span').innerText(),'هذه قراءة عامة للعبورات الفلكية، وليست مخصّصة لبرج معيّن.');
     assert.equal(await panel.locator('.nt-sky-date-stamp b').innerText(),'تاريخ القراءة');
     assert.equal(await panel.locator('.nt-sky-date-stamp time').getAttribute('datetime'),'2026-12-20');
     assert.match(await panel.locator('.nt-sky-date-stamp time').innerText(),/20 ديسمبر 2026/);
     assert.equal(await panel.locator('.nt-sky-date-mode').count(),0);
-    await panel.getByRole('link',{name:'العودة إلى العرض الحي'}).waitFor({state:'visible'});
+    const returnLive=panel.getByRole('link',{name:'عرض عبورات الآن'});
+    await returnLive.waitFor({state:'visible'});
+    assert.equal(new URL(await returnLive.getAttribute('href'),route).searchParams.has('at'),false);
     const activeSchool=()=>panel.locator('.nt-chips a[aria-current="page"]');
     assert.equal(await activeSchool().innerText(),'الغربي');
     const activeInk=await activeSchool().evaluate(e=>getComputedStyle(e).color);

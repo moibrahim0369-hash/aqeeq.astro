@@ -122,7 +122,7 @@
       const count=Math.max(1,Math.round(delta/(inHours?hour:day)));
       const plural=count>=3&&count<=10;
       const unit=inHours?(plural?'ساعات':'ساعة'):(plural?'أيام':'يومًا');
-      label='باقٍ في البرج: نحو '+digits.format(count)+' '+unit;
+      label='متبقٍ نحو '+digits.format(count)+' '+unit;
     }
     if(chip.textContent!==label)chip.textContent=label;
     chip.dataset.state=state;

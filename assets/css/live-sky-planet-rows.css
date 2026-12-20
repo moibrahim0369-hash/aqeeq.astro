@@ -6,8 +6,8 @@ body.aq-live-sky-tabs #sky #swc-pgrid:has(.aq-sky-planet-row) {
 }
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row {
   box-sizing:border-box!important;width:100%!important;min-width:0!important;
-  display:grid!important;grid-template-columns:auto minmax(0,1fr) 14px max-content!important;
-  grid-template-areas:"glyph title title action" "meta meta duration duration"!important;
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) 14px clamp(105px,14vw,132px)!important;
+  grid-template-areas:"glyph title title action" "meta meta meta duration"!important;
   align-items:center!important;column-gap:clamp(11px,2.8vw,20px)!important;row-gap:clamp(10px,2.6vw,14px)!important;
   text-align:start!important;min-height:clamp(112px,20vw,132px)!important;
   padding:clamp(13px,3.4vw,20px)!important;border-radius:clamp(16px,5vw,24px)!important;
@@ -65,7 +65,7 @@ body.aq-live-sky-tabs #sky #swc-pgrid .is-retro .aq-sky-degree {color:#a13437}
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-retro-mark {font:700 .85em/1 Georgia,serif}
 @media (max-width:450px){
   body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row {
-    grid-template-areas:"glyph title title action" "meta meta duration duration"!important;
+    grid-template-areas:"glyph title title action" "meta meta meta duration"!important;
     grid-template-columns:42px minmax(0,1fr) 27px 96px!important;
     column-gap:10px!important;row-gap:7px!important;min-height:108px!important;
     padding:12px!important;
@@ -114,4 +114,15 @@ body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row .aq-sky-stay-chip[data-
   color:#5f5149;background:#fff;border-color:#dfd6ca;
 }
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row:focus-visible {outline:2px solid #8b5d2a!important;outline-offset:2px}
+/* Keep the two labels aligned in a compact, shared action column. */
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row :is(.aq-sky-row-cta,.aq-sky-stay-chip) {
+  box-sizing:border-box!important;justify-self:stretch!important;
+  display:flex!important;align-items:center;justify-content:center;
+  width:100%!important;min-height:31px!important;max-width:100%!important;
+  padding:3px 4px!important;text-align:center;
+}
+body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row > .aq-sky-stay-chip {
+  white-space:normal!important;overflow-wrap:normal;
+  font-size:clamp(.66rem,2.7vw,.77rem);line-height:1.25;
+}
 }
