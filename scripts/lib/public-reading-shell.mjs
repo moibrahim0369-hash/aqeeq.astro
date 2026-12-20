@@ -1,3 +1,4 @@
+import { withForecastWay } from './forecast-way.mjs';
 // Reuse the current site's own header brand, join action and shortcut links.
 // Keep the published reading HTML, scripts, canonical URLs and private-content gates.
 const ORIGIN = 'https://aqeeqastro.com';
@@ -29,7 +30,7 @@ export function renderPublicReading(html,shell,relative) {
   if(out.includes('id="aq-canonical-reading"')) throw Error('Recover original pilot content first: '+relative);
   if(out.includes(START)){
     out=out.replace(/<!-- aq-public-shell:start -->[\s\S]*?<!-- aq-public-shell:end -->/,()=>sharedHeader(shell));
-    return out;
+    return forecast?withForecastWay(out,relative):out;
   }
   const oldHeader=out.match(/<header class="t">[\s\S]*?<\/header>|<div class="sgt-bar">[\s\S]*?<\/div>/);
   if(!oldHeader)throw Error('Unexpected old header: '+relative);
@@ -64,5 +65,5 @@ export function renderPublicReading(html,shell,relative) {
     out=out.replace('</head>','<link rel="stylesheet" href="/assets/css/signs-native-forecasts.css?v=20261215-stable-daily">\n</head>');
   }
   if(canonicalOf(out)!==canonical)throw Error('Canonical changed: '+relative);
-  return out;
+  return forecast?withForecastWay(out,relative):out;
 }
