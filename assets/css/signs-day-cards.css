@@ -190,6 +190,13 @@
     display:grid!important;place-items:center!important;align-self:start!important; width:38px;height:38px;
     border:1px solid #c7a469;border-radius:50%;background:#fff;color:#601b34;box-shadow:0 3px 7px #50251219;
   }
+  /* Override shared gold SVG treatments on the white reader badge. */
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]:not([data-mode="traits"])) #sgs-sheet .horo-sheet-icon :is(svg,path) {
+    color:#601b34!important;stroke:#601b34!important;opacity:1!important;filter:none!important;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]:not([data-mode="traits"])) #sgs-sheet .horo-sheet-icon svg {
+    width:74%!important;height:74%!important;
+  }
   html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]:not([data-mode="traits"])) #sgs-sheet .sgs-time {
     grid-column:1/-1; color:#5a4338!important; font-weight:750!important;
   }
