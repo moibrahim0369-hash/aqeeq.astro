@@ -6,7 +6,7 @@
  }
  body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic,#swp-transits [data-sky-transits] .nt-top .nt-big) {
    box-sizing:border-box;background:linear-gradient(150deg,#fff,#fff9ed)!important;border:1px solid #ceb17b!important;
-   border-radius:50%!important;color:#63223a!important;box-shadow:0 3px 8px #7c4c2918!important;
+   border-radius:13px!important;color:#63223a!important;box-shadow:0 3px 8px #7c4c2918!important;
  }
  body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic) :is(svg,.sg,svg *) {
    color:#63223a!important;-webkit-text-fill-color:#63223a!important;
