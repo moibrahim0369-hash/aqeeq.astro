@@ -23,7 +23,7 @@ for(const sign of signs){
  const url='https://aqeeqastro.com/signs/'+sign+'/';
  const html=read(relative);
  if(canonicalOf(html)!==url||!html.includes('name="aq-traits-sign" content="'+sign+'"')||
-    !html.includes('class="aq-tp-title"')||!html.includes('/assets/js/zodiac-traits-page.js')||
+    !html.includes('class="aq-tp-title"')||!(html.includes('/assets/js/zodiac-traits-page.js')||(sign==='gemini'&&html.includes('/assets/js/aq-sign-encyclopedia.js'))) ||
     !directory.includes('class="aq-tp-tile" href="/signs/'+sign+'/"')||
     !sitemap.includes('<loc>'+url+'</loc>')||/<meta[^>]+(?:noindex|http-equiv="refresh")/.test(html)){
    throw Error('Incorrect standalone traits route: '+relative);
