@@ -75,3 +75,28 @@ body[data-aq-public-reading=traits] .foot .brand{display:flex;align-items:center
   .aq-e-identity{align-self:end}
   .aq-e-facts{justify-content:start;align-self:start}
 }
+
+/* Keep readable cards; enhanced details use the existing reader in a native sheet. */
+.aq-e .aq-e-fold summary{grid-template-areas:"title" "preview" "more";grid-template-columns:minmax(0,1fr);row-gap:8px;min-height:128px}
+.aq-e .aq-e-fold summary strong{grid-area:title}
+.aq-e .aq-e-fold-preview{grid-area:preview}
+.aq-e .aq-e-action{grid-area:more;justify-self:center;padding-inline:12px;min-height:33px}
+.aq-e.aq-e-has-modal .aq-e-fold[open] .aq-e-show{display:inline}
+.aq-e.aq-e-has-modal .aq-e-fold[open] .aq-e-hide{display:none}
+.aq-e.aq-e-has-modal .aq-e-action svg{transform:none}
+.aq-e-modal{position:fixed;inset:auto 0 0;width:min(100% - 16px,690px);max-width:none;max-height:89dvh;margin:0 auto;padding:0;border:1px solid #d9c497;border-top:4px solid #b18e46;border-radius:23px 23px 0 0;background:#fffdf8;color:var(--ink);box-shadow:0 -12px 38px #331a2780;overflow:hidden}
+.aq-e-modal:not([open]){display:none}
+.aq-e-modal[open]{display:flex;flex-direction:column}
+.aq-e-modal::backdrop{background:#30232b91}
+.aq-e-modal-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#faf1e1;border-bottom:1px solid #e6d3ad}
+.aq-e-modal-head h2{margin:2px 0 0;color:var(--wine);font-size:clamp(1.03rem,4.6vw,1.45rem);line-height:1.5}
+.aq-e-modal-head p{margin:0;color:#755b30;font-weight:800;font-size:.77rem}
+.aq-e-modal-x{flex:none;width:42px;height:42px;border:1px solid #d5c097;border-radius:12px;background:#fffdf6;color:var(--wine);font:800 1.2rem Cairo,sans-serif;cursor:pointer}
+.aq-e-modal-scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:12px 15px}
+.aq-e-modal-scroll .aq-e-body{padding:6px 0 12px;border:0}
+.aq-e-modal-intro{line-height:1.85;margin:0 0 6px;color:var(--ink);font-weight:700}
+.aq-e-modal-foot{padding:9px 14px max(9px,env(safe-area-inset-bottom));background:#f8ecd5;border-top:1px solid #dfcba4;display:flex;justify-content:center}
+.aq-e-modal-foot button{min-height:42px;padding:5px 26px;color:#fff8e9;background:#681b36;border:0;border-radius:12px;font:800 .93rem Cairo,sans-serif;cursor:pointer}
+@media(min-width:680px){html:has(.aq-e-has-modal){scrollbar-gutter:stable}}
+html:has(.aq-e-modal[open]){overflow:hidden}
+@media(min-width:680px){.aq-e-modal{inset:0;margin:auto;border-radius:24px}}

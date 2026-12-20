@@ -31,7 +31,7 @@ function fold(title,body,id='',index=null,intro=''){
  const preview=intro||foldPreviews[id];
  if(!id||!preview)throw Error('Missing accordion preview: '+title);
  return `<details class="aq-e-fold"${id?` id="${id}"`:''}${index===null?'':` data-reading="${index}"`}>
-<summary aria-labelledby="${id}-label" aria-describedby="${id}-preview"><strong id="${id}-label">${title}</strong><span class="aq-e-action"><span class="aq-e-show">عرض التفاصيل</span><span class="aq-e-hide">إخفاء التفاصيل</span>${down}</span><span class="aq-e-fold-preview" id="${id}-preview">${preview}</span></summary>
+<summary aria-labelledby="${id}-label" aria-describedby="${id}-preview"><strong id="${id}-label">${title}</strong><span class="aq-e-action"><span class="aq-e-show">عرض المزيد</span><span class="aq-e-hide">إخفاء التفاصيل</span>${down}</span><span class="aq-e-fold-preview" id="${id}-preview">${preview}</span></summary>
 <div class="aq-e-body">${body}${index===null?'':'<div data-protected-reading></div><noscript><p>فعّل جافاسكريبت لطلب القراءة الأصلية بحسب صلاحيات حسابك.</p></noscript>'}</div></details>`;
 }
 const section=(id,title,intro,body)=>`<section class="aq-e-section" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2><p class="aq-e-lead">${intro}</p><div class="aq-e-stack">${body}</div></section>`;
@@ -80,8 +80,8 @@ ${meta}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/fonts-local.css">
 <link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=5">
-<script defer src="/assets/js/aq-sign-encyclopedia.js?v=2"></script>
+<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=7">
+<script defer src="/assets/js/aq-sign-encyclopedia.js?v=4"></script>
 </head><body data-aq-public-reading="traits">
 ${sharedHeader(shell)}
 <main class="aq-e" id="signs">
@@ -94,7 +94,7 @@ ${sharedHeader(shell)}
 <a class="aq-e-jump" href="#personality">تعرّف على كل صفات برجك${svg('m6 6 6 6 6-6m-12 6 6 6 6-6')}</a>
 </div>
 </header>
-<p class="aq-e-nav-hint" id="aq-e-nav-hint">اختر القسم الذي تريد قراءته، ثم اضغط على «عرض التفاصيل».</p>
+<p class="aq-e-nav-hint" id="aq-e-nav-hint">اختر القسم الذي تريد قراءته، ثم اضغط على «عرض المزيد».</p>
 <nav class="aq-e-nav" aria-label="أقسام موسوعة الجوزاء" aria-describedby="aq-e-nav-hint">${nav.map(([url,n,icon],i)=>`<a href="${url}"${i?'':' aria-current="location"'}>${svg(paths[icon])}<span>${n}</span></a>`).join('')}</nav>
 ${personality+childhood+love+career+compatibility+shadow+secrets+related}
 </main>

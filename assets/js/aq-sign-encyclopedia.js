@@ -24,14 +24,16 @@
       else a.removeAttribute('aria-current');
     }
   }
+  let handleDetailAnchor;
   function syncAnchor({scroll=true}={}) {
     const hash=location.hash.slice(1);
     const legacy=new URL(location.href).searchParams.get('section');
     const id=(!hash||hash==='signs')&&Object.hasOwn(oldKeys,legacy)?oldKeys[legacy]:hash;
     const target=id?document.getElementById(id):null;
     activate(target?.closest('.aq-e-section')?.id);
-    if(target instanceof HTMLDetailsElement)target.open=true;
+    if(target instanceof HTMLDetailsElement&&!handleDetailAnchor)target.open=true;
     if(scroll&&target&&target.id!=='signs')requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    if(handleDetailAnchor)requestAnimationFrame(()=>handleDetailAnchor(target));
   }
 
   // Section links remain shareable; normal clicks only replace the visible panel.
@@ -125,4 +127,64 @@
     row.addEventListener('toggle',load);
     load();
   }
+  if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+  const drawer=document.createElement('dialog');
+  drawer.className='aq-e-modal';
+  drawer.setAttribute('aria-labelledby','aq-e-modal-heading');
+  // Fixed chrome only. Reading markup is moved from the already permission-aware card.
+  drawer.innerHTML='<header class="aq-e-modal-head"><div><p>موسوعة برج الجوزاء</p><h2 id="aq-e-modal-heading"></h2></div><button type="button" class="aq-e-modal-x" aria-label="إغلاق النافذة">×</button></header><div class="aq-e-modal-scroll"><p class="aq-e-modal-intro"></p><div class="aq-e-modal-content"></div></div><footer class="aq-e-modal-foot"><button type="button">إغلاق</button></footer>';
+  const title=drawer.querySelector('h2');
+  const intro=drawer.querySelector('.aq-e-modal-intro');
+  const scroll=drawer.querySelector('.aq-e-modal-scroll');
+  const host=drawer.querySelector('.aq-e-modal-content');
+  const close=drawer.querySelector('.aq-e-modal-x');
+  const rows=[...main.querySelectorAll('details.aq-e-fold')];
+  let active=null, next=null;
+  main.append(drawer);
+  main.classList.add('aq-e-has-modal');
+
+  function show(row) {
+    if(!rows.includes(row)||row.closest('.aq-e-section').hidden)return;
+    if(active?.row===row)return;
+    if(active){next=row;drawer.close();return;}
+    const summary=row.querySelector('summary');
+    const body=row.querySelector('.aq-e-body');
+    if(!summary||!body)return;
+    title.textContent=summary.querySelector('strong').textContent;
+    intro.textContent=summary.querySelector('.aq-e-fold-preview').textContent;
+    active={row,summary,body};
+    host.append(body);
+    row.open=true;
+    summary.setAttribute('aria-expanded','true');
+    drawer.showModal();
+    scroll.scrollTop=0;
+    close.focus({preventScroll:true});
+  }
+  rows.forEach(row=>{
+    const summary=row.querySelector('summary');
+    summary.setAttribute('aria-haspopup','dialog');
+    summary.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0)return;e.preventDefault();show(row);});
+  });
+  drawer.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>drawer.close()));
+  drawer.addEventListener('click',e=>{
+    if(e.target!==drawer)return;
+    const r=drawer.getBoundingClientRect();
+    if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)drawer.close();
+  });
+  drawer.addEventListener('close',()=>{
+    if(!active)return;
+    const {row,summary,body}=active;
+    row.open=false;
+    row.append(body);
+    summary.removeAttribute('aria-expanded');
+    active=null;
+    if(next){const queued=next;next=null;show(queued);}
+    else if(!row.closest('.aq-e-section').hidden)summary.focus({preventScroll:true});
+  });
+  handleDetailAnchor=row=>{
+    if(row&&rows.includes(row)){show(row);return;}
+    if(active){next=null;drawer.close();}
+  };
+  const first=rows.find(row=>row.open&&!row.closest('.aq-e-section').hidden);
+  if(first)requestAnimationFrame(()=>show(first));
 })();
