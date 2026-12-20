@@ -578,9 +578,13 @@
     var today = new Date(nowMs()).toDateString() === new Date().toDateString();
     var h = '<div class="nt-pg">';
     if (embedded) {
+      var heading=school==='vedic'?'العبورات الفلكية الفيدية':'العبورات الفلكية الغربية';
+      var intro=school==='vedic'
+        ? 'تابع مواقع الكواكب وانتقالاتها في الأبراج النجمية حسب الحساب الفيدي. قد يختلف موضع الكوكب عن القراءة الغربية لأن مرجع الحساب مختلف.'
+        : 'تعرّف إلى مواقع الكواكب في الأبراج الاستوائية، وتابع انتقالاتها والزوايا بينها والكواكب المتراجعة في التاريخ المختار.';
       h += '<header class="nt-sky-glass"><div class="nt-sky-date"><span>تاريخ القراءة: ' + esc(dateHeading) + '</span>' +
         (today ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة لليوم</a>') +
-        '</div><h2>العبورات الفلكية العامة</h2><p class="nt-sky-intro">قراءة للسماء من دون اختيار برجك.</p></header>';
+        '</div><h2>'+esc(heading)+'</h2><p class="nt-sky-intro">'+esc(intro)+'</p></header>';
     }
     h += '<nav class="nt-chips" aria-label="اختيار نظام العبور">' + schools.map(function (entry) {
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
