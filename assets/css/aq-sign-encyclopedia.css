@@ -75,3 +75,16 @@ body[data-aq-public-reading=traits] .foot .brand{display:flex;align-items:center
   .aq-e-identity{align-self:end}
   .aq-e-facts{justify-content:start;align-self:start}
 }
+
+/* Personality only: flowing open reading, with shareable chapter headings. */
+.aq-e-open-reading{padding:0 clamp(10px,3vw,28px);border-block:1px solid #e7d9c0}
+.aq-e-chapter{padding-block:clamp(18px,5vw,28px);scroll-margin-block-start:126px;line-height:1.9;overflow-wrap:anywhere}
+.aq-e-chapter+.aq-e-chapter{border-top:1px solid #e7d9c0}
+.aq-e-chapter>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.aq-e-chapter>header h3{margin:0;color:var(--wine);font-size:clamp(1.06rem,4.4vw,1.42rem);line-height:1.5}
+.aq-e-chapter>header a{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #dcc8a4;border-radius:50%;text-decoration:none;background:#fffaf3}
+.aq-e-chapter>p,.aq-e-chapter>ol{margin:.52rem 0 0}
+.aq-e-chapter [data-protected-reading]:empty{display:none}
+.aq-e-chapter [data-protected-reading] :is(table,img){max-width:100%}
+.aq-e-chapter [data-protected-reading] table{display:block;overflow:auto}
+.aq-e-reading-retry{padding:5px 12px;border:1px solid #dac398;border-radius:9px;color:var(--wine);background:#fffaf3;font:inherit;cursor:pointer}

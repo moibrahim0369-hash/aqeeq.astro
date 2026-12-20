@@ -35,13 +35,21 @@ function fold(title,body,id='',index=null,intro=''){
 <div class="aq-e-body">${body}${index===null?'':'<div data-protected-reading></div><noscript><p>فعّل جافاسكريبت لطلب القراءة الأصلية بحسب صلاحيات حسابك.</p></noscript>'}</div></details>`;
 }
 const section=(id,title,intro,body)=>`<section class="aq-e-section" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2><p class="aq-e-lead">${intro}</p><div class="aq-e-stack">${body}</div></section>`;
-const personality=section('personality','الشخصية والصفات','كيف يفكّر الجوزاء، وكيف يتغيّر أسلوبه من طفولته إلى علاقاته اليوم؟',[
- original(0,'جوهر الشخصية والهوية الفلكية','يستكشف هذا القسم فضول الجوزاء وطريقته في ملاحظة أكثر من وجه للموقف نفسه.','trait-personality'),
- fold('نقاط القوة والضعف','<p>قد تساعدك رؤية أكثر من احتمال على إيجاد حل، لكنها قد تؤخّر قرارًا يحتاج ببساطة إلى أن يُتخذ.</p>','strengths'),
- fold('كيف يراك الآخرون؟','<p>قد ينتبه الناس أولًا إلى سرعة ردّك، قبل أن يفهموا كم من التفاصيل لاحظتها في الموقف نفسه.</p>','first-impression'),
- original(4,'الرجل والمرأة','قراءة عن أنماط التعبير والتواصل، لا عن أدوار ثابتة يفرضها الجنس.','trait-man-woman'),
- fold('العشريات الثلاث','<p>كل عشرية تمتد عشر درجات من البرج. تُحدَّد العشرية بدرجة الشمس، لا بتاريخ تقريبي وحده.</p><ol><li>الأولى: من 0° إلى أقل من 10°.</li><li>الثانية: من 10° إلى أقل من 20°.</li><li>الثالثة: من 20° إلى أقل من 30°.</li></ol>','decans')
-].join(''));
+function readingChapter(title,id,{intro='',body='',index=null}={}){
+ const anchor=svg('M10 13a3 3 0 0 0 4.2 0l3.8-3.8a3 3 0 1 0-4.2-4.2L12 6.8m2 4.2a3 3 0 0 0-4.2 0L6 14.8a3 3 0 0 0 4.2 4.2l2-2');
+ return `<article class="aq-e-chapter" id="${id}" aria-labelledby="${id}-label"${index===null?'':` data-reading="${index}"`}>
+ <header><h3 id="${id}-label">${title}</h3><a href="#${id}" aria-label="رابط قسم ${title}" title="رابط القسم">${anchor}</a></header>
+ ${intro?`<p>${intro}</p>`:''}${body}${index===null?'':'<div data-protected-reading></div>'}
+ </article>`;
+}
+const personality=section('personality','الشخصية والصفات','كيف يفكّر الجوزاء، وكيف يتغيّر أسلوبه من طفولته إلى علاقاته اليوم؟',
+ `<div class="aq-e-open-reading">`+[
+ readingChapter('جوهر الشخصية والهوية الفلكية','trait-personality',{index:0,intro:'يستكشف هذا القسم فضول الجوزاء وطريقته في ملاحظة أكثر من وجه للموقف نفسه.'}),
+ readingChapter('نقاط القوة والضعف','strengths',{body:'<p>قد تساعدك رؤية أكثر من احتمال على إيجاد حل، لكنها قد تؤخّر قرارًا يحتاج ببساطة إلى أن يُتخذ.</p>'}),
+ readingChapter('كيف يراك الآخرون؟','first-impression',{body:'<p>قد ينتبه الناس أولًا إلى سرعة ردّك، قبل أن يفهموا كم من التفاصيل لاحظتها في الموقف نفسه.</p>'}),
+ readingChapter('الرجل والمرأة','trait-man-woman',{index:4,intro:'قراءة عن أنماط التعبير والتواصل، لا عن أدوار ثابتة يفرضها الجنس.'}),
+ readingChapter('العشريات الثلاث','decans',{body:'<p>كل عشرية تمتد عشر درجات من البرج. تُحدَّد العشرية بدرجة الشمس، لا بتاريخ تقريبي وحده.</p><ol><li>الأولى: من 0° إلى أقل من 10°.</li><li>الثانية: من 10° إلى أقل من 20°.</li><li>الثالثة: من 20° إلى أقل من 30°.</li></ol>'})
+ ].join('')+'</div>');
 const childhood=section('childhood','الطفولة ومراحل النضج','من أول الأسئلة في البيت إلى طريقة تكوين الصداقات واختبار الاستقلال.',[
  original(1,'الطفولة والتنشئة','كيف يتعامل الطفل الفضولي مع بيئة تشجّع أسئلته، أو تستعجل صمته؟','trait-childhood'),
  fold('الجسد وطريقة الحضور','<p>هذا القسم عن الإيماءات وإيقاع الكلام وطريقة الحضور، لا عن الصحة أو التشخيص.</p>','body-presence'),
@@ -80,8 +88,8 @@ ${meta}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/fonts-local.css">
 <link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=5">
-<script defer src="/assets/js/aq-sign-encyclopedia.js?v=2"></script>
+<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=6">
+<script defer src="/assets/js/aq-sign-encyclopedia.js?v=3"></script>
 </head><body data-aq-public-reading="traits">
 ${sharedHeader(shell)}
 <main class="aq-e" id="signs">
@@ -94,7 +102,7 @@ ${sharedHeader(shell)}
 <a class="aq-e-jump" href="#personality">تعرّف على كل صفات برجك${svg('m6 6 6 6 6-6m-12 6 6 6 6-6')}</a>
 </div>
 </header>
-<p class="aq-e-nav-hint" id="aq-e-nav-hint">اختر القسم الذي تريد قراءته، ثم اضغط على «عرض التفاصيل».</p>
+<p class="aq-e-nav-hint" id="aq-e-nav-hint">اختر القسم الذي تريد قراءته.</p>
 <nav class="aq-e-nav" aria-label="أقسام موسوعة الجوزاء" aria-describedby="aq-e-nav-hint">${nav.map(([url,n,icon],i)=>`<a href="${url}"${i?'':' aria-current="location"'}>${svg(paths[icon])}<span>${n}</span></a>`).join('')}</nav>
 ${personality+childhood+love+career+compatibility+shadow+secrets+related}
 </main>
