@@ -21,4 +21,9 @@
    body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-bar i {transition:width .26s ease-out}
    body.aq-live-sky-tabs .axs-sheet .aq-orb-marker {transition:left .26s ease-out}
  }
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter[hidden] {display:none!important}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-unavailable {
+   margin:10px 0;padding:8px 10px;border:1px solid #e1cfaa;border-radius:12px;
+   color:#49352b;background:#fff;font:750 .8rem/1.55 Cairo,sans-serif;
+ }
 }

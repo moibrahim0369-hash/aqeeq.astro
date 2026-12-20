@@ -8053,8 +8053,26 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   document.addEventListener('aq:sky-aspects-repaint', function () {
     if (!axPair || !axSheet || axSheet.hidden || axSheet.classList.contains('is-closing')) return;
     var list = axList(), i = list.findIndex(function (el) { return el.getAttribute('data-pair') === axPair; });
-    if (i < 0) { closeAx(); return; }
-    var el = list[i], old = axSheet.querySelector('.aq-orb-meter'), orb = parseFloat(el.getAttribute('data-orb'));
+    var old = axSheet.querySelector('.aq-orb-meter'), unavailable = axSheet.querySelector('.aq-orb-unavailable');
+    if (i < 0) {
+      if (old) {
+        old.hidden = true;
+        if (!unavailable) {
+          unavailable = document.createElement('p');
+          unavailable.className = 'aq-orb-unavailable';
+          unavailable.setAttribute('role','status');
+          unavailable.textContent = 'هذه الزاوية غير معروضة ضمن قائمة هذا الوقت.';
+          old.after(unavailable);
+        }
+      }
+      axI = -1;
+      var first = axSheet.querySelector('[data-axn]'); first.hidden = !list.length;
+      if (list.length) first.querySelector('b').textContent = list[0].querySelector('.ax-t b').textContent;
+      return;
+    }
+    if (unavailable) unavailable.remove();
+    if (old) old.hidden = false;
+    var el = list[i], orb = parseFloat(el.getAttribute('data-orb'));
     if (!old || !Number.isFinite(orb)) { renderAx(i, true); return; }
     var template = document.createElement('template');
     template.innerHTML = skyOrbMeter(orb, parseFloat(el.getAttribute('data-lim')) || 8, axPair, el.getAttribute('data-ph'));
