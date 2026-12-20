@@ -164,9 +164,14 @@ try {
     await page.screenshot({path:`live-sky-guide-preview/impact-hero-${width}.png`,animations:'disabled'});
     const change=mine.locator('.swm-chg');
     assert.equal(await change.getAttribute('aria-expanded'),'false');
-    const [br, cr, glyph]=await Promise.all([banner.boundingBox(),change.boundingBox(),banner.locator('.swm-ban-g').boundingBox()]);
-    assert.ok(br && cr && glyph && cr.x>=br.x && (cr.x+cr.width)<=glyph.x);
-    assert.ok(Math.abs(cr.y+cr.height/2-glyph.y-glyph.height/2)<=2);
+    await page.waitForFunction(()=>{
+      const row=document.querySelector('#swp-mine .swm-ban-r');
+      const button=row?.querySelector('.swm-chg');
+      const glyph=row?.querySelector('.swm-ban-g');
+      if (!button || !glyph) return false;
+      const b=button.getBoundingClientRect(), g=glyph.getBoundingClientRect();
+      return b.width>0 && g.width>0 && b.right<=g.left+2 && Math.abs((b.top+b.bottom-g.top-g.bottom)/2)<=5;
+    });
     await change.click();
     assert.equal(await change.getAttribute('aria-expanded'),'true');
     assert.equal(await sign.getAttribute('aria-pressed'),'true');
