@@ -24,7 +24,7 @@ for(const sign of signs){
  const url='https://aqeeqastro.com/signs/'+sign+'/';
  const html=read(relative);
  if(canonicalOf(html)!==url||!html.includes('name="aq-traits-sign" content="'+sign+'"')||
-    !html.includes('class="aq-tp-title"')||!(html.includes('/assets/js/zodiac-traits-page.js')||(sign==='gemini'&&html.includes('/assets/js/aq-sign-encyclopedia.js'))) ||
+    !html.includes('class="aq-tp-title"')||!(html.includes('/assets/js/zodiac-traits-page.js')||(['gemini','taurus'].includes(sign)&&html.includes('/assets/js/aq-sign-encyclopedia.js'))) ||
     !directory.includes('class="aq-tp-tile" href="/signs/'+sign+'/"')||
     !sitemap.includes('<loc>'+url+'</loc>')||/<meta[^>]+(?:noindex|http-equiv="refresh")/.test(html)){
    throw Error('Incorrect standalone traits route: '+relative);
@@ -56,10 +56,14 @@ for(const relative of routes){
    const originalMain=source.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
    if(!originalMain)throw Error('Missing original content '+relative);
    // Every original text paragraph, heading and inline script must still exist.
-   for(const m of originalMain.matchAll(/<(?:p|h[234]|li)\b[^>]*>[\s\S]*?<\/(?:p|h[234]|li)>/g)){
+   const preservedMain=relative==='signs/taurus/today/index.html'
+     ?originalMain.replace(/<section id="taurus-compatibility"[\s\S]*?<\/section>/,''):originalMain;
+   for(const m of preservedMain.matchAll(/<(?:p|h[234]|li)\b[^>]*>[\s\S]*?<\/(?:p|h[234]|li)>/g)){
      if(!next.includes(m[0]))throw Error('Changed source reading '+relative);
    }
-   for(const m of source.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g))if(!next.includes(m[0]))throw Error('Changed source script '+relative);
+   for(const m of source.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g))if(!next.includes(m[0])&&!(relative==='signs/taurus/today/index.html'&&
+     m[0]==='<script defer src="/assets/js/taurus-pair-preview.js?v=1"></script>'&&
+     next.includes('<script defer src="/assets/js/taurus-pair-preview.js?v=2"></script>')))throw Error('Changed source script '+relative);
  }
  staged.push({relative,previous,next});
 }

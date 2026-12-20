@@ -3,7 +3,7 @@
   const main = document.querySelector('.aq-e');
   if (!main) return;
   const slug = document.querySelector('meta[name="aq-traits-sign"]')?.content;
-  if (slug !== 'gemini') return;
+  if (!['gemini','taurus'].includes(slug)) return;
   const nav = [...main.querySelectorAll('.aq-e-nav a')];
   const oldKeys = {
     personality:'trait-personality', identity:'trait-personality', childhood:'trait-childhood',
@@ -63,7 +63,7 @@
   ];
   const pair=main.querySelector('#aq-e-pair');
   const pairResult=main.querySelector('#aq-e-pair-result');
-  pair.addEventListener('change',()=>{
+  pair?.addEventListener('change',()=>{
     const i=Number(pair.value);
     if(!Number.isInteger(i)||!names[i])return;
     pairResult.querySelector('h3').textContent='الجوزاء مع '+names[i];
@@ -132,7 +132,8 @@
   drawer.className='aq-e-modal';
   drawer.setAttribute('aria-labelledby','aq-e-modal-heading');
   // Fixed chrome only. Reading markup is moved from the already permission-aware card.
-  drawer.innerHTML='<header class="aq-e-modal-head"><div><p>موسوعة برج الجوزاء</p><h2 id="aq-e-modal-heading"></h2></div><button type="button" class="aq-e-modal-x" aria-label="إغلاق النافذة">×</button></header><div class="aq-e-modal-scroll"><p class="aq-e-modal-intro"></p><div class="aq-e-modal-content"></div></div><footer class="aq-e-modal-foot"><button type="button">إغلاق</button></footer>';
+  drawer.innerHTML='<header class="aq-e-modal-head"><div><p>موسوعة الأبراج</p><h2 id="aq-e-modal-heading"></h2></div><button type="button" class="aq-e-modal-x" aria-label="إغلاق النافذة">×</button></header><div class="aq-e-modal-scroll"><p class="aq-e-modal-intro"></p><div class="aq-e-modal-content"></div></div><footer class="aq-e-modal-foot"><button type="button">إغلاق</button></footer>';
+  drawer.querySelector('.aq-e-modal-head p').textContent='موسوعة برج '+(slug==='taurus'?'الثور':'الجوزاء');
   const title=drawer.querySelector('h2');
   const intro=drawer.querySelector('.aq-e-modal-intro');
   const scroll=drawer.querySelector('.aq-e-modal-scroll');
