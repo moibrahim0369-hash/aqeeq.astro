@@ -112,9 +112,9 @@ try{
     if(await pairs.count()){
      const all=await pairs.evaluateAll(els=>els.map(el=>({
       background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,
-      disks:[...el.querySelectorAll('.sg-bd')].map(b=>getComputedStyle(b).borderRadius)
+      disks:[...el.querySelectorAll('.sg-bd')].map(b=>[getComputedStyle(b).borderRadius,getComputedStyle(b).width,getComputedStyle(b).height])
      })));
-     assert(all.every(x=>x.background==='rgba(0, 0, 0, 0)'&&x.image==='none'&&x.disks.length===2&&x.disks.every(r=>r==='50%')));
+     assert(all.every(x=>x.background==='rgba(0, 0, 0, 0)'&&x.image==='none'&&x.disks.length===2&&x.disks.every(([radius,w,h])=>radius==='50%'&&w==='32px'&&h==='32px')));
      if(width===390&&i===3) await pairs.first().locator('xpath=..').screenshot({path:'horoscope-ui-preview/390-clean-pair.png'});
     }
     if(i===3) await page.locator('#panel [data-sgper="near"]').click();
