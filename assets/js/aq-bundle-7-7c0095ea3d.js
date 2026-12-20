@@ -7826,15 +7826,17 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var planetNotes = {sun:'الحضور وما يأخذ الأولوية',moon:'المشاعر والحاجة إلى الأمان',mercury:'التفكير وطريقة الكلام',venus:'الذوق وما تقدّره في العلاقات',mars:'المبادرة وطريقة التصرّف',jupiter:'التعلّم وتوسيع الفرص',saturn:'المسؤولية والحدود',uranus:'التجديد وكسر الروتين',neptune:'الخيال والحساسية',pluto:'النفوذ والتغيير العميق'};
     var h = native ? '<header class="aq-houses-intro"><span class="aq-houses-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M12 12l6-6"/></svg></span><h3>البيوت الفلكية</h3><p>كل بيت يخصّ جانبًا من الحياة. البطاقات تبيّن أين يبدأ البيت، وما الذي تقرأه فيه من الكواكب في الوقت والمدينة المختارين.</p></header><div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';
     h += '<div class="swt-angles">' + angs.map(function (a) { var s = Math.floor(mod(a[1]) / 30); return '<div class="swt-ang"><span class="swt-ang-i">' + sgIc(s) + '</span><div class="swt-ang-t"><small>' + a[0] + '</small><b>' + SIGNS_AR[s] + '</b><span>' + dmb(a[1]) + '</span></div></div>'; }).join('') + '</div>';
-    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الاثنا عشر</h3><p>البرج والدرجة يحددان بداية البيت على العجلة، ومجال البيت يوضح موضوع القراءة.</p></div>';
+    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الاثنا عشر</h3><p>تحت كل بيت ستجد مجاله، والبرج والدرجة عند بدايته، والكواكب الموجودة فيه.</p></div>';
     h += '<div class="swt-hs' + (native ? ' aq-house-pairs' : '') + '">' + ch.cusps.map(function (c, i) {
-      var s = Math.floor(mod(c) / 30), occupants = st.items.filter(function (it) { return it.house === i + 1; }), ps = occupants.map(function (it) { return '<span class="swt-hp"' + (native ? ' data-house-planet="' + it.k + '"' : '') + '><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>'; }).join('');
+      var s = Math.floor(mod(c) / 30), occupants = st.items.filter(function (it) { return it.house === i + 1; }), ps = occupants.map(function (it) {
+        var chip = '<span class="swt-hp"' + (native ? ' data-house-planet="' + it.k + '"' : '') + '><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>';
+        return native ? '<span class="aq-house-planet-fact">' + chip + '<span class="aq-house-planet-role">' + planetNotes[it.k] + '</span></span>' : chip;
+      }).join('');
       var cusp = sgIc(s) + SIGNS_AR[s] + ' ' + dmb(c);
       if (native) cusp = '<small>بداية البيت</small><span class="aq-house-cusp-value">' + cusp + '</span>';
       if (native) {
-        var notes = occupants.map(function (it) { return planetNotes[it.k] ? '<span><b>' + it.n + ':</b> ' + planetNotes[it.k] + '</span>' : ''; }).join('');
         return '<article class="swt-h aq-house-card" data-house="' + (i + 1) + '"><div class="aq-house-name"><span class="swt-hn" aria-hidden="true">' + (i + 1) + '</span><h4>البيت ' + HOUSE_AR[i] + '</h4></div><div class="swt-ht"><small>' + HOUSE_AREA[i] + '</small><p class="aq-house-meaning">' + houseNotes[i] + '</p></div><span class="swt-hc">' + cusp + '</span>' +
-          (ps ? '<div class="swt-hps"><small class="aq-house-planets-label">الكواكب في البيت</small>' + ps + '</div><div class="aq-house-planet-notes">' + notes + '</div>' : '<p class="aq-house-empty">لا كواكب معروضة فيه</p>') + '</article>';
+          (ps ? '<div class="swt-hps"><small class="aq-house-planets-label">الكواكب في البيت</small>' + ps + '</div>' : '<p class="aq-house-empty">لا كواكب معروضة فيه</p>') + '</article>';
       }
       return '<div class="swt-h"><span class="swt-hn">' + (i + 1) + '</span><div class="swt-ht"><b>البيت ' + HOUSE_AR[i] + '</b><small>' + HOUSE_AREA[i] + '</small></div><span class="swt-hc">' + cusp + '</span>' + (ps ? '<div class="swt-hps">' + (native ? '<small class="aq-house-planets-label">الكواكب في البيت</small>' : '') + ps + '</div>' : '') + '</div>';
     }).join('') + '</div>';
