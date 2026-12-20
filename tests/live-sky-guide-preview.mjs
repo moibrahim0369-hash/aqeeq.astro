@@ -152,6 +152,19 @@ try {
     assert.ok(await first.evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.aq-sky-guide-full').getBoundingClientRect().top));
     assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
+    if (width === 320) {
+      await page.locator('#swt-houses').click();
+      const houses=page.locator('#swp-houses .aq-house-card');
+      await houses.last().waitFor();
+      assert.equal(await houses.count(),12);
+      assert.equal(await page.locator('#swp-houses .swt-ang').count(),4);
+      assert.equal(await houses.locator('[data-house-planet]').count(),10);
+      const occupied=houses.filter({has:page.locator('[data-house-planet]')}).first();
+      await occupied.locator('.aq-house-cta').click();
+      assert.ok(await occupied.locator('[data-house-planet]').first().isVisible());
+      await occupied.locator('.aq-house-cta').click();
+      assert.equal(await occupied.locator('[data-house-planet]').first().isVisible(),false);
+    }
     await page.close();
   }
   for(const width of [320,390,1440]){

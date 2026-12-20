@@ -7809,13 +7809,16 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var ch = st.ch, key = ch.asc.toFixed(2) + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
     var angs = [['الطالع', ch.asc], ['الغارب', ch.asc + 180], ['وسط السماء', ch.mc], ['وتد الأرض', ch.mc + 180]];
     var native = document.body.classList.contains('aq-live-sky-tabs');
-    var h = native ? '<div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';
+    var expanded = native ? Array.from(host.querySelectorAll('.aq-house-card[open]'), function (row) { return row.dataset.house; }) : [];
+    var h = native ? '<header class="aq-houses-intro"><span class="aq-houses-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M12 12l6-6"/></svg></span><h3>البيوت الفلكية ومحاور الخريطة</h3><p>شاهد أين تبدأ البيوت وأين تقع الكواكب، بحسب الوقت والمدينة المختارين.</p></header><div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';
     h += '<div class="swt-angles">' + angs.map(function (a) { var s = Math.floor(mod(a[1]) / 30); return '<div class="swt-ang"><span class="swt-ang-i">' + sgIc(s) + '</span><div class="swt-ang-t"><small>' + a[0] + '</small><b>' + SIGNS_AR[s] + '</b><span>' + dmb(a[1]) + '</span></div></div>'; }).join('') + '</div>';
-    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الفلكية</h3><p>تعرّف على مجال كل بيت، وبرج بدايته، والكواكب الموجودة فيه.</p></div>';
+    if (native) h += '<div class="aq-houses-heading aq-houses-heading-list"><h3>البيوت الفلكية</h3><p>افتح أي بيت لتعرف الكواكب الموجودة فيه. البرج والدرجة يوضّحان أين يبدأ البيت.</p></div>';
     h += '<div class="swt-hs">' + ch.cusps.map(function (c, i) {
       var s = Math.floor(mod(c) / 30), ps = st.items.filter(function (it) { return it.house === i + 1; }).map(function (it) { return '<span class="swt-hp"' + (native ? ' data-house-planet="' + it.k + '"' : '') + '><i>' + path(it.k, 'swt-pg') + '</i>' + it.n + '</span>'; }).join('');
       var cusp = sgIc(s) + SIGNS_AR[s] + ' ' + dmb(c);
       if (native) cusp = '<small>بداية البيت</small><span class="aq-house-cusp-value">' + cusp + '</span>';
+      if (native) return '<details class="swt-h aq-house-card" data-house="' + (i + 1) + '"' + (expanded.includes(String(i+1)) ? ' open' : '') + '><summary class="aq-house-row"><span class="swt-hn" aria-hidden="true">' + (i + 1) + '</span><span class="swt-ht"><b>البيت ' + HOUSE_AR[i] + '</b><small>' + HOUSE_AREA[i] + '</small><span class="swt-hc">' + cusp + '</span></span><span class="aq-house-cta">عرض التفاصيل<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="aq-house-body">' +
+        (ps ? '<div class="swt-hps"><small class="aq-house-planets-label">الكواكب في البيت</small>' + ps + '</div>' : '<p>لا توجد كواكب معروضة داخل هذا البيت في الوقت المختار.</p>') + '</div></details>';
       return '<div class="swt-h"><span class="swt-hn">' + (i + 1) + '</span><div class="swt-ht"><b>البيت ' + HOUSE_AR[i] + '</b><small>' + HOUSE_AREA[i] + '</small></div><span class="swt-hc">' + cusp + '</span>' + (ps ? '<div class="swt-hps">' + (native ? '<small class="aq-house-planets-label">الكواكب في البيت</small>' : '') + ps + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     host.innerHTML = h; queueUp();
