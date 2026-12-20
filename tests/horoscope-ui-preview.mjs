@@ -68,6 +68,12 @@ try{
     await card.click();
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"visible",timeout:30000});
     assert.equal(await page.locator('#sgs-sheet .horo-sheet-icon').count(),1);
+    assert.equal(await page.locator('#sgs-sheet .aqm-sheet-x').isVisible(),false);
+    const dialog=page.locator('#sgs-sheet [role=dialog]');
+    assert.equal(await dialog.getAttribute('aria-labelledby'),'horo-active-reading');
+    assert(await dialog.locator('.aqm-foot-close').isVisible());
+    assert.equal(await dialog.locator('.aqm-sheet-foot').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(248, 239, 217)');
+
     const prose=page.locator('#sgs-sheet .swp-fold p').first();
     assert(Number(await prose.evaluate(el=>getComputedStyle(el).fontWeight))>=650);
     const fold=page.locator('#sgs-sheet details > summary').first();
@@ -77,7 +83,7 @@ try{
       assert(await fold.evaluate(x=>x.parentElement.open));
     }
     await page.screenshot({path:`horoscope-ui-preview/${width}-modal-${i}.png`});
-    const close=page.locator("#sgs-sheet .aqm-sheet-x:visible, #sgs-sheet .aqm-foot-close:visible").first();
+    const close=page.locator("#sgs-sheet .aqm-foot-close");
     await close.click();
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"hidden",timeout:30000});
    }
