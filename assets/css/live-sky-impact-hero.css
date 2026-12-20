@@ -83,8 +83,21 @@
     text-align:center!important;color:#54182e!important;
     font:800 clamp(.72rem,3.1vw,.87rem)/1.35 Cairo,sans-serif!important;
   }
-  body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-pick .swm-sign-art {
-    display:block!important;width:60px!important;height:60px!important;pointer-events:none;
+  body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-pick .swm-sign-symbol {
+    display:grid!important;place-items:center;
+    box-sizing:border-box;width:49px;height:49px;border:1px solid #d9bf8e;border-radius:50%;
+    background:#fff;color:#141213;
+    /* A recessed rim on the white disc, without touching the glyph geometry. */
+    box-shadow:inset 0 1.5px 2px #3e30251f,inset 0 -1px 0 #fff;
+  }
+  body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-pick .swm-sign-mark {
+    width:31px!important;height:31px!important;color:inherit!important;stroke:currentColor!important;
+    /* Solid black cut and a crisp lower edge, without a blurred halo. */
+    filter:drop-shadow(0 .8px 0 #aba198);
+    opacity:1!important;animation:none!important;transition:none!important;
+  }
+  body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-pick .sky-sg[aria-pressed="true"] .swm-sign-symbol {
+    background:#fff;border-color:#c78da4;color:#141213;
   }
   body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-tap-guide {
     color:#59223a!important;text-align:center;margin:0 0 12px!important;padding:0 8px;

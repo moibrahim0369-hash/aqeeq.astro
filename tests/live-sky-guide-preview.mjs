@@ -153,13 +153,11 @@ try {
     const sign=mine.locator('.swm-pick .sky-sg[data-i="7"]');
     await sign.waitFor({state:'visible',timeout:20000});
     assert.equal(await mine.locator('.swm-pick .sky-sg').count(),12);
-    const artwork=mine.locator('.swm-pick .swm-sign-art use');
-    assert.equal(await artwork.count(),12);
-    assert.deepEqual(await artwork.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),
-      Array.from({length:12},(_,i)=>'/assets/art/motifs/sky-zodiac-engraved.svg#sign-'+(i+1)));
-    const sprite=await page.request.get('/assets/art/motifs/sky-zodiac-engraved.svg');
-    assert.equal(sprite.status(),200);
-    assert.match(await sprite.text(),/id="sign-4"[\s\S]*?fill="#fff"[\s\S]*?stroke="#141213"/);
+    assert.equal(await mine.locator('.swm-pick .swm-sign-mark path').count(),12);
+    assert.equal(await sign.locator('.swm-sign-mark').getAttribute('stroke-width'),'2.35');
+    const signDisc=sign.locator('.swm-sign-symbol');
+    assert.deepEqual(await signDisc.evaluate(e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor];}),['rgb(20, 18, 19)','rgb(255, 255, 255)']);
+    assert.equal(await mine.locator('[data-i="3"] .swm-cancer-mark circle').count(),2);
     await sign.click();
     const title=mine.locator('.swm-ban-r>div>b');
     assert.equal(await title.innerText(),'برج العقرب');
