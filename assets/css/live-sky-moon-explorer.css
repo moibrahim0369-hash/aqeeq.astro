@@ -16,4 +16,54 @@ body.aq-live-sky-tabs .mn-sheet .mnx-sign{border-bottom:1px solid #dfcfad;paddin
 body.aq-live-sky-tabs .mn-sheet .mnx-sign h4{margin:0 0 3px;color:#61213a;font:850 .97rem/1.5 Cairo,sans-serif}
 body.aq-live-sky-tabs .mn-sheet .mnx-sign p{margin:4px 0;font:650 .85rem/1.7 Cairo,sans-serif}
 body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-halo,.mn-sheet .mnx-glass .mn-stage::before{display:none!important;content:none!important}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon{filter:drop-shadow(0 5px 12px #29232b38)!important}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon svg{filter:grayscale(1) brightness(1.10) contrast(1.035)}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-date {
+  gap:clamp(4px,1.6vw,8px)!important;padding:4px!important;
+  border:1px solid #decaa3!important;border-radius:16px!important;
+  background:#fffdf6d9!important;box-shadow:inset 0 1px 0 white,0 3px 10px #6740340e!important;
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-date button {
+  display:inline-flex!important;align-items:center;justify-content:center;gap:5px;
+  min-width:55px!important;padding-inline:6px!important;border:1px solid #dcc298!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#fff 10%,#f8efdc)!important;color:#642139!important;
+  box-shadow:0 2px 4px #5e263014,inset 0 1px 0 #fff!important;
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-date button::before {
+  content:"";inline-size:6px;block-size:6px;border:solid currentColor;border-width:1.35px 1.35px 0 0;transform:rotate(45deg);flex:none
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-date button[data-mn-step="1"]::before {display:none}
+body.aq-live-sky-tabs .mn-sheet .mnx-date button[data-mn-step="1"]::after {
+  content:"";inline-size:6px;block-size:6px;border:solid currentColor;border-width:1.35px 1.35px 0 0;transform:rotate(-135deg);flex:none
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-range {
+  appearance:none!important;-webkit-appearance:none!important;background:transparent!important;
+  height:44px!important;padding:0 4px!important;cursor:ew-resize;margin:3px 0 0!important
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-range::-webkit-slider-runnable-track {
+  height:6px;border:1px solid #e2d0ac;border-radius:99px;
+  background:linear-gradient(90deg,#f1e7d2,#dfc498,#f1e7d2)
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-range::-moz-range-track {
+  height:6px;border:1px solid #e2d0ac;border-radius:99px;
+  background:linear-gradient(90deg,#f1e7d2,#dfc498,#f1e7d2)
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-range::-webkit-slider-thumb {
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;width:19px;height:19px;margin-top:-7.5px;
+  border:2px solid #fffdf7;border-radius:50%;background:#6c2940;box-shadow:0 0 0 1px #b99559,0 2px 5px #4b202b38
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-range::-moz-range-thumb {
+  box-sizing:border-box;width:19px;height:19px;border:2px solid #fffdf7;border-radius:50%;
+  background:#6c2940;box-shadow:0 0 0 1px #b99559,0 2px 5px #4b202b38
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-hint {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:0 0 2px;color:#5b4538;font:750 clamp(.67rem,3vw,.81rem)/1.45 Cairo,sans-serif
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-hint::before {
+  content:"↔";color:#80562e;flex:none;font:800 .93rem/1 system-ui
+}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass :is(.mnx-date button,.mn-range):focus-visible {
+  outline:2px solid #78435a!important;outline-offset:2px!important
+}
 }
