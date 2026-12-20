@@ -5,6 +5,7 @@ on:
     paths:
       - 'assets/css/signs-day-cards.css'
       - 'assets/js/signs-native-forecasts.js'
+      - 'assets/js/horoscope-sign-art.js'
       - 'daily-horoscope/index.html'
       - 'tests/horoscope-ui-preview.mjs'
       - '.github/workflows/horoscope-ui-preview.yml'
