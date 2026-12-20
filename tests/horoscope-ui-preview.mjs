@@ -106,6 +106,17 @@ try{
    const selectors=['#sg-day-cards [data-kind=daily]','#sg-editorial .sgday-card','#panel .sg-lrow','#panel .sg-lrow'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
    assert.equal(await page.locator('.horo-tab-guide,.horo-guide-jump').count(),0);
+   if(i===2){
+    const grid=page.locator('#panel .sg-chips');
+    const tiles=await grid.locator('.sg-chip').evaluateAll(els=>els.map(el=>{
+     const r=el.getBoundingClientRect(), label=el.querySelector('b').textContent;
+     return {label,x:r.x,y:r.y,width:r.width,right:r.right,overflow:el.scrollWidth>el.clientWidth+1};
+    }));
+    assert.deepEqual(tiles.map(x=>x.label),['الشمس','القمر','التراجع']);
+    assert(tiles.every(x=>x.y===tiles[0].y && x.x>=0 && x.right<=width && !x.overflow));
+    assert(tiles[0].x>tiles[1].x && tiles[1].x>tiles[2].x);
+    if(width===390) await grid.screenshot({path:'horoscope-ui-preview/390-transit-summary.png'});
+   }
    if(i>=2){
     if(i===3) await page.locator('#panel [data-sgper="far"]').click();
     const pairs=page.locator('#panel .sg-lrow .sg-pair:visible');
