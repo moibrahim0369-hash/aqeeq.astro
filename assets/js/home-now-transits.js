@@ -574,16 +574,22 @@
       return embedded?'<div class="nt-track nt-sky-editorial-track nt-sky-complete-list" role="region" aria-label="'+esc(label)+'">':'<div class="nt-list">';
     };
     var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
-    var dateHeading = new Date(nowMs()).toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
-    var today = new Date(nowMs()).toDateString() === new Date().toDateString();
+    var readingMoment=new Date(nowMs());
+    var dateHeading = readingMoment.toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
+    var today = readingMoment.toDateString() === new Date().toDateString();
     var h = '<div class="nt-pg">';
     if (embedded) {
       var heading=school==='vedic'?'العبورات الفلكية الفيدية':'العبورات الفلكية الغربية';
       var intro=school==='vedic'
         ? 'تابع مواقع الكواكب وانتقالاتها في الأبراج النجمية حسب الحساب الفيدي. قد يختلف موضع الكوكب عن القراءة الغربية لأن مرجع الحساب مختلف.'
         : 'تعرّف إلى مواقع الكواكب في الأبراج الاستوائية، وتابع انتقالاتها والزوايا بينها والكواكب المتراجعة في التاريخ المختار.';
-      h += '<header class="nt-sky-glass"><div class="nt-sky-date"><span>تاريخ القراءة: ' + esc(dateHeading) + '</span>' +
-        (today ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة لليوم</a>') +
+      var isLive=parsedDate(new URLSearchParams(location.search))==null;
+      var iso=[readingMoment.getFullYear(),String(readingMoment.getMonth()+1).padStart(2,'0'),String(readingMoment.getDate()).padStart(2,'0')].join('-');
+      var dateLabel=readingMoment.toLocaleDateString('ar-EG-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      h += '<header class="nt-sky-glass"><div class="nt-sky-date">'+
+        (isLive ? '<span class="nt-sky-date-mode">تُحدَّث العبورات تلقائيًا</span>' : '')+
+        '<span class="nt-sky-date-stamp"><b>تاريخ القراءة</b><time datetime="'+esc(iso)+'">'+esc(dateLabel)+'</time></span>'+
+        (isLive ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة إلى العرض الحي</a>') +
         '</div><h2>'+esc(heading)+'</h2><p class="nt-sky-intro">'+esc(intro)+'</p></header>';
     }
     h += '<nav class="nt-chips" aria-label="اختيار نظام العبور">' + schools.map(function (entry) {

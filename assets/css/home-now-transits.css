@@ -261,3 +261,24 @@ html body #nowtr .nt-pc svg{width:15px;height:15px;stroke-width:2}
 }
 #swc #nowtr-standalone[data-sky-transits] .nt-card .nt-vis{justify-content:center;overflow:hidden}
 #swc #nowtr-standalone[data-sky-transits] .nt-card .nt-vis svg{max-width:100%}
+
+@layer aqSkyTransitHeader {
+  #sky #swc #swp-transits [data-sky-transits] .nt-sky-date {
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:5px;margin:0 auto 8px;
+  }
+  #sky #swc #swp-transits .nt-sky-date-stamp {
+    display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 7px;
+    max-width:100%;box-sizing:border-box;padding:4px 10px;border:1px solid #dbc69d;
+    border-radius:999px;background:#fffaf1;color:#58213a;
+    font:750 clamp(.76rem,3.4vw,.95rem)/1.5 Cairo,sans-serif;
+  }
+  #sky #swc #swp-transits .nt-sky-date-stamp time {color:#382820;font-weight:800}
+  #sky #swc #swp-transits .nt-sky-date-mode {
+    display:inline-flex;align-items:center;gap:5px;color:#38654c;
+    font:700 clamp(.66rem,2.8vw,.79rem)/1.4 Cairo,sans-serif;
+  }
+  #sky #swc #swp-transits .nt-sky-date-mode::before {
+    content:"";width:5px;height:5px;flex:none;border-radius:50%;background:#548567;
+  }
+}
