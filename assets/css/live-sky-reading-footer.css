@@ -27,16 +27,6 @@
     white-space: normal;
     min-inline-size: 0;
   }
-  body.aq-live-sky-tabs .mn-sheet .aqm-sheet-head :is(h3, .aqm-sheet-sub),
-  body.aq-live-sky-tabs .mn-sheet .mnx-glass :is(.mnx-kicker,.mnx-phase) {
-    color: #561e35 !important;
-    -webkit-text-fill-color: #561e35 !important;
-    opacity: 1 !important;
-    text-shadow: none !important;
-  }
-  body.aq-live-sky-tabs .mn-sheet .aqm-sheet-head .aqm-sheet-sub {
-    font-weight: 750 !important;
-  }
   body.aq-live-sky-tabs .mn-sheet .aqm-sheet-head .aqm-sheet-ic :is(svg, svg *) {
     color: #65213a !important;
     stroke: #65213a !important;
