@@ -154,6 +154,10 @@ try {
     assert.match(await banner.evaluate(e=>getComputedStyle(e).backgroundImage),/255, 254, 250/);
     assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء هذه اللحظة على');
     assert.equal(await mine.locator('.swm-nx').count(),0);
+    assert.match(await title.evaluate(e=>getComputedStyle(e).fontFamily),/El Messiri/);
+    assert.equal(await title.evaluate(e=>getComputedStyle(e).color),'rgb(74, 18, 36)');
+    assert.equal(await mine.locator('.swm-impact-note').innerText(),'تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره. افتح أي بطاقة لتعرف في أي بيت يقع الكوكب وما دلالة وجوده فيه.');
+    assert.equal(await mine.locator('.swm-impact-note').count(),1);
     const cards=mine.locator('.swg-c');
     assert.equal(await cards.count(),10);
     await banner.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
@@ -168,7 +172,10 @@ try {
     assert.equal(await sign.getAttribute('aria-pressed'),'true');
     await mine.locator('.swm-pick').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/impact-picker-${width}.png`,animations:'disabled'});
+    const beforeHouse=await cards.first().locator('.swg-h').innerText();
     await mine.locator('.swm-pick .sky-sg[data-i="8"]').click();
+    assert.notEqual(await cards.first().locator('.swg-h').innerText(),beforeHouse);
+    assert.equal(await mine.locator('.swm-impact-note').count(),1);
     assert.equal(await title.innerText(),'برج القوس');
     await cards.first().click();
     const sheet=page.locator('.mns-sheet:not([hidden])');
