@@ -1,6 +1,14 @@
 (() => {
  'use strict';
- const block=document.getElementById('taurus-compatibility');
+ const block=document.querySelector('[data-taurus-pairs]');
+ if(!block&&document.getElementById('taurus-compatibility')){
+  function redirectPair(){
+   if(/^#taurus-with-(?:aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/.test(location.hash)){
+    location.replace('/signs/taurus/'+location.hash);
+   }
+  }
+  addEventListener('hashchange',redirectPair);redirectPair();
+ }
  if(!block||typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
  const dialog=document.createElement('dialog');
  dialog.className='aq-fw-sheet aq-tcp-dialog';

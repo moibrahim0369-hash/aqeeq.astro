@@ -16,9 +16,8 @@ const pairs=[
  ['الخيال وما يمكن تنفيذه','قد يأتي الحوت بفكرة فيها إحساس، ويساعد الثور في تحويلها إلى خطوة محسوسة.','ابدآ بسؤال: هل تحتاج أن أسمعك الآن أم تريد مني مساعدة في تنفيذ الفكرة؟','قد يقفز أحدكما إلى الحل قبل أن ينتهي الآخر من وصف شعوره، فيبدو الحل كأنه تجاهل.']
 ];
 
-export function addTaurusPairPreview(html,relative) {
- if(relative!=='signs/taurus/today/index.html')return html;
- const section=`<section id="taurus-compatibility" class="aq-tcp" aria-labelledby="aq-tcp-title">
+export function renderTaurusCompatibility() {
+ return `<section id="compatibility" class="aq-e-section aq-tcp" data-taurus-pairs aria-labelledby="aq-tcp-title">
 <p class="aq-tcp-kicker">عقيق أسترو · دليل العلاقات</p><h2 id="aq-tcp-title">توافق الثور مع الأبراج</h2>
 <p class="aq-tcp-intro">اختر برجًا واقرأ كيف قد يظهر التقارب والاختلاف في موقف يومي. هذه قراءة عامة للبرج الشمسي، وليست حكمًا على العلاقة.</p>
 <div class="aq-tcp-grid">${SIGNS.map(([slug,name],i)=>{
@@ -27,10 +26,13 @@ export function addTaurusPairPreview(html,relative) {
  }).join('')}</div>
 <nav class="aq-tcp-links" aria-label="اعرف أكثر عن التوافق"><a href="/articles/zodiac-compatibility-guide/">كيف نقارن بين الأبراج؟</a><a href="/synastry/">قارن خريطتي الميلاد</a></nav>
 </section>`;
+}
+
+export function addTaurusPairPreview(html,relative) {
+ if(relative!=='signs/taurus/today/index.html')return html;
+ const link='<section id="taurus-compatibility" class="aq-fw-related" aria-label="توافق الثور"><a href="/signs/taurus/#compatibility">اقرأ توافق الثور مع الأبراج في صفحة الصفات</a></section>';
  const current=/<section id="taurus-compatibility"[\s\S]*?<\/section>/;
- if(current.test(html))return html.replace(current,()=>section)
-  .replace('taurus-pair-preview.css?v=1','taurus-pair-preview.css?v=2');
- if(!html.includes('<section class="aq-fw-related"'))throw new Error('Missing Taurus related section');
- return html.replace('</head>','<link rel="stylesheet" href="/assets/css/taurus-pair-preview.css?v=2">\n<script defer src="/assets/js/taurus-pair-preview.js?v=1"></script>\n</head>')
-  .replace('<section class="aq-fw-related"',section+'\n<section class="aq-fw-related"');
+ const clean=html.replace('taurus-pair-preview.js?v=1','taurus-pair-preview.js?v=2').replace(/^<link rel="stylesheet" href="\/assets\/css\/taurus-pair-preview\.css[^"]*">\n?/m,'');
+ if(current.test(clean))return clean.replace(current,()=>link);
+ return (clean.includes('/assets/js/taurus-pair-preview.js?v=2')?clean:clean.replace('</head>','<script defer src="/assets/js/taurus-pair-preview.js?v=2"></script>\n</head>')).replace('<section class="aq-fw-related"',link+'\n<section class="aq-fw-related"');
 }
