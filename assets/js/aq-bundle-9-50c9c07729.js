@@ -3163,6 +3163,23 @@ go()})();
   function forecastClock() {
     return forecastCardAt == null ? window.AqDay.get() : forecastCardAt;
   }
+  function standaloneAspect(kind, key, card) {
+    var order=['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
+    var shapes={0:'conj',60:'sext',90:'square',120:'trine',180:'opp'};
+    var a,b,degree,H=window.AqDayHighlights;
+    if(kind==='highlight' && card.source && card.source.kind==='aspect' && H) {
+      a=H.bodyKey(card.source.i); b=H.bodyKey(card.source.j); degree=card.source.degree;
+    } else if(kind==='context' && H) {
+      var m=key.match(/^(?:quick|long-angle):(\d+):(\d+):(\d+)$/);
+      if(!m)return '';
+      a=H.bodyKey(+m[1]); b=H.bodyKey(+m[2]); degree=+m[3];
+    } else if(kind==='angle') {
+      var pair=key.split(':'); a='moon'; b=pair[0]; degree=Number(pair[1]);
+    }
+    var shape=shapes[homeAspectDegree(degree)], i=order.indexOf(a), j=order.indexOf(b);
+    if(!shape || i<0 || j<0 || i===j)return '';
+    return [order[Math.min(i,j)],order[Math.max(i,j)],shape].join('|');
+  }
   function forecastCardMarkup() {
     return dailyBtn() + moonAngles().map(angleBtn).join('') + PK.map(function (k, i) { return planetBtn(k, i); }).join('');
   }
@@ -3198,6 +3215,17 @@ go()})();
               dsign = oldSign;
               forecastCardAt = oldAt;
             }
+          },
+          // The featured rail uses the same original reading as the linked page.
+          featuredReading: function (kind, event, selectedAt) {
+            var c = kind === 'context' ? contextReading(selectedAt,sign,event) :
+              kind === 'highlight' ? highlightItems(selectedAt,sign,event).find(function (item) { return item.event === event; }) : null;
+            if (!c) return null;
+            return {
+              subtitle: c.tag,
+              html: '<p class="trm-lead">' + esc(c.lead) + '</p>' + paras(c.more || []),
+              aspect: standaloneAspect(kind,event,c)
+            };
           },
           eventReading: function (source,includeBase,includeLibrary) {
             var parts=eventReadingParts(source,sign,includeLibrary,includeBase);

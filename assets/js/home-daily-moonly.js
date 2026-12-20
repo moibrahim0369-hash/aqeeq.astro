@@ -867,6 +867,17 @@
               forecastCardAt = oldAt;
             }
           },
+          // The featured rail uses the same original reading as the linked page.
+          featuredReading: function (kind, event, selectedAt) {
+            var c = kind === 'context' ? contextReading(selectedAt,sign,event) :
+              kind === 'highlight' ? highlightItems(selectedAt,sign,event).find(function (item) { return item.event === event; }) : null;
+            if (!c) return null;
+            return {
+              subtitle: c.tag,
+              html: '<p class="trm-lead">' + esc(c.lead) + '</p>' + paras(c.more || []),
+              aspect: standaloneAspect(kind,event,c)
+            };
+          },
           eventReading: function (source,includeBase,includeLibrary) {
             var parts=eventReadingParts(source,sign,includeLibrary,includeBase);
             if(includeBase && source.kind==='aspect' && source.i!==0) {
