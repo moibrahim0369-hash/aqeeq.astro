@@ -29,6 +29,13 @@
     color: #4d392e !important;
     box-shadow: 0 9px 20px -12px #51213861, 0 2px 5px #74502818 !important;
   }
+  body.aq-live-sky-tabs .swp-sheet #sky-panel .swp-hero .swp-pills {
+    flex-wrap: wrap !important; gap: 5px !important;
+  }
+  body.aq-live-sky-tabs .swp-sheet #sky-panel .swp-hero .swp-pill {
+    flex: 0 0 auto !important; height: auto !important; min-height: 30px;
+    padding: 3px 8px !important; font-size: .76rem !important;
+  }
   body.aq-live-sky-tabs .swp-sheet #sky-panel .swp-hero .swp-pill.is-sign {
     color: #561e35 !important; -webkit-text-fill-color: #561e35 !important;
     background: #eee1ce !important; border-color: #ceb280 !important; box-shadow: none !important;
