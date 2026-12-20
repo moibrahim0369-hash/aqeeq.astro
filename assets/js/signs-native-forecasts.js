@@ -223,7 +223,7 @@
     };
     let trigger = null;
     page.addEventListener('click',e=>{
-      const card = e.target.closest('button.sgday-card,[data-sgrow].pv-card,[data-sgrow].sg-lrow');
+      const card = e.target.closest('.sgday-card[aria-haspopup="dialog"],[data-sgrow].pv-card,[data-sgrow].sg-lrow');
       if (scope() && card) trigger = card;
     },true);
     const readerMark = title => {
@@ -245,6 +245,8 @@
         mark.append(first,type,last);
       } else if (bodies.length === 1) {
         mark.append(draw(window.AqeeqGL[bodies[0][1]]));
+      } else if (/محاق|بدر/.test(title) && window.AqeeqGL?.moon) {
+        mark.append(draw(window.AqeeqGL.moon));
       } else if (!forecastMark(mark,title)) {
         const selected = Array.from(picker.querySelectorAll('.sg-pick')).findIndex(b=>b.getAttribute('aria-pressed')==='true');
         const d = window.AqeeqGL?.['s'+selected] || 'M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v13';
@@ -529,9 +531,9 @@
     return a;
   }
 
-  // Match the Home rail's event, Moon, and extended influence. Its original
-  // reader URL preserves the exact event, sign and calculation time.
-  function makeHomeRail(ms,index,events) {
+  // Keep the original link for indexing, sharing and open-in-new-tab;
+  // an ordinary tap uses the same reading sheet as the other forecast cards.
+  function makeHomeRail(ms,index,events,shared) {
     const ctx = window.AqHomeForecastContext;
     const highlights = window.AqDayHighlights;
     if (!ctx || !highlights) return null;
@@ -555,6 +557,9 @@
     const cards = make('div','','sgday-stack sgday-events');
     section.append(title,cards);
     const isToday = new Date(ms).toDateString() === new Date().toDateString();
+    const date = new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(ms);
+    const sequence = [];
+    const textHTML = value => make('span',value).innerHTML;
     for (const item of result) {
       const card = make('a','','sgday-card');
       card.dataset.kind = 'home-event';
@@ -569,6 +574,46 @@
       const meta = [badge,item.meta].filter(Boolean).join(' · ');
       copy.append(make('span',meta,'sgday-meta'),make('strong',item.title,'sgday-title'),make('span',item.lead,'sgday-preview'));
       card.append(symbol,copy,readingAction('عرض التفاصيل'));
+      const pos = sequence.length;
+      let reading, render;
+      const read = () => reading ??= shared.featuredReading(item.kind,item.id,ms);
+      if (typeof shared.featuredReading === 'function') {
+        card.setAttribute('aria-haspopup','dialog');
+        sequence.push({
+          t:item.title, title:textHTML(item.title),
+          get sub() { return textHTML(read()?.subtitle || meta); },
+          span:textHTML(date),
+          get html() {
+            if (!render) {
+              const data = read();
+              if (!data) return nativeDayHtml({html:make('p','تعذّر تحميل القراءة الآن.').outerHTML});
+              const template = make('template');
+              template.innerHTML = nativeDayHtml(data);
+              if (data.aspect) {
+                const extra = make('section');
+                extra.hidden = true;
+                extra.dataset.aqEventAspect = data.aspect;
+                extra.dataset.aqReadingStyle = 'horoscope';
+                extra.dataset.sgdayFeatured = String(pos);
+                template.content.firstElementChild.append(extra);
+              }
+              render = template.innerHTML;
+            }
+            if (read().aspect) queueMicrotask(() => {
+              const sheet = document.getElementById('sgs-sheet');
+              const extra = sheet && !sheet.hidden && sheet.querySelector('[data-sgday-featured]');
+              if (extra?.dataset.sgdayFeatured === String(pos)) window.AqForecastEventEditorial?.load(extra);
+            });
+            return render;
+          }
+        });
+        card.addEventListener('click',e => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          if (!window.AqSignDetails?.show || !read()) return;
+          e.preventDefault();
+          window.AqSignDetails.show(sequence,pos,card);
+        });
+      }
       cards.append(card);
     }
     return section;
@@ -650,7 +695,7 @@
         if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');
         let events = [];
         try { events = window.AqDayHighlights?.events(ms,index) || []; } catch (_) {}
-        try { homeRail = makeHomeRail(ms,index,events); } catch (_) {}
+        try { homeRail = makeHomeRail(ms,index,events,shared); } catch (_) {}
         const highlight = make('div','','sgday-stack sgday-events');
         const remaining = make('div','','sgday-stack');
         const overflow = [];

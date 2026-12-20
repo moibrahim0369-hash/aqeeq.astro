@@ -79,6 +79,26 @@ try{
     const finish=await featured.evaluate(e=>{const style=getComputedStyle(e);return [style.backgroundColor,style.backgroundImage,style.borderTopColor,style.boxShadow]});
     assert.deepEqual(finish.slice(0,3),['rgb(248, 241, 230)','none','rgb(185, 147, 86)']);
     assert.notEqual(finish[3],'none');
+    const featuredCards=await identities(rail+' .sgday-card');
+    const samePage=page.url();
+    await featured.click();
+    const sheet=page.locator('#sgs-sheet');
+    const heading=sheet.locator('.sgs-hero h3');
+    const next=sheet.locator('[data-sgn]');
+    for(const [pos,[title,href]] of featuredCards.entries()){
+      assert.match(href,/^\/(?:signs\/[^/]+\/events\/|forecast-reading\/\?)/);
+      assert.equal(page.url(),samePage);
+      await heading.waitFor({state:'visible'});
+      assert.equal(await heading.textContent(),title);
+      assert(await sheet.locator('.horo-sheet-icon').isVisible());
+      assert((await sheet.locator('.swp-fold p').count())>=2);
+      assert.equal(await next.locator('b').textContent(),featuredCards[(pos+1)%featuredCards.length][0]);
+      if(pos+1<featuredCards.length) await next.click();
+    }
+    if(width===390 && i===0) await sheet.locator('[role=dialog]').screenshot({path:'horoscope-ui-preview/390-featured-reading.png'});
+    await sheet.locator('.aqm-foot-close').click();
+    await sheet.waitFor({state:'hidden'});
+    assert(await featured.evaluate(el=>el===document.activeElement));
    }
    const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
    assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));
