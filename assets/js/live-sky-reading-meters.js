@@ -56,7 +56,29 @@
     return scale;
   }
 
+  function updateImpactCountdown(hero) {
+    var body = hero.closest('.mns-body');
+    var slot = body && body.querySelector('.mns-txt .trm-slot[data-k]');
+    if (!slot) return;
+    var key = slot.dataset.k, slotMs = Number(slot.dataset.ms);
+    var moment = window.AqeeqSkyMoonMoment?.();
+    var ms = Number.isFinite(moment?.utcMs) ? moment.utcMs : slotMs;
+    // This reader uses one text line instead of the shared elapsed-time ring.
+    slot.remove();
+    var stay = window.AqReadingBlock?.stay, sky = window.AqSky;
+    if (!stay || !Number.isFinite(ms) || !sky?.PLANETS?.[key]) return;
+    var period = stay(key, ms);
+    var next = period && sky.SIGNS[period.next];
+    if (!next || !(period.end > ms)) return;
+    var hours = (period.end - ms) / 36e5, days = hours / 24;
+    var duration = hours < 1 ? 'أقل من ساعة' : hours < 48 ? 'نحو ' + Math.round(hours) + ' ساعة' :
+      days < 60 ? 'نحو ' + Math.round(days) + ' يومًا' : days < 730 ? 'نحو ' + Math.round(days / 30.44) + ' شهرًا' :
+        'نحو ' + Math.round(days / 36.525) / 10 + ' سنة';
+    hero.querySelector('.mns-meta')?.after(node('p', 'aq-impact-countdown', 'متبقٍّ ' + duration + ' حتى الانتقال إلى برج ' + next.n));
+  }
+
   function updateImpact(hero) {
+    updateImpactCountdown(hero);
     var source = hero.querySelector('.mns-meta bdi');
     var position = degree(source && source.textContent);
     if (!position) return;

@@ -145,3 +145,11 @@
   body.aq-live-sky-tabs #swp-transits .nt-one .aq-sky-transit-meter .nt-me { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 12px; }
   body.aq-live-sky-tabs #swp-transits .nt-one .aq-sky-transit-meter .nt-mc { grid-row: 2; grid-column: 1/-1; text-align: start; }
 }
+
+/* Keep the countdown in the existing header, never in a second card. */
+body.aq-live-sky-tabs .mns-sheet .mns-hero .aq-impact-countdown {
+  margin: 7px 0 0;
+  color: #63223a;
+  font: 750 .9rem/1.65 Cairo,sans-serif;
+  overflow-wrap: anywhere;
+}
