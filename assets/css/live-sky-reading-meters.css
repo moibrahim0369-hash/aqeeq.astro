@@ -73,6 +73,9 @@
     margin: -6.5px -6.5px 0 0 !important; border: 2px solid #fff !important;
     background: #641e38 !important; box-shadow: 0 0 0 1px #641e38 !important;
   }
+  body.aq-live-sky-tabs #swp-transits .nt-one .aq-sky-transit-meter .nt-bar b {
+    position: absolute !important; top: 50% !important; left: auto !important;
+  }
   body.aq-live-sky-tabs :is(.aq-sky-planet-meter,.aq-sky-impact-meter) .swp-scale {
     display: flex; justify-content: space-between; direction: rtl;
   }
@@ -91,7 +94,13 @@
   body.aq-live-sky-tabs #swp-transits .nt-one .nt-top .nt-cons {
     filter: none !important;
   }
-  body.aq-live-sky-tabs #swp-transits .nt-one .nt-foot a { color: #542034 !important; }
+  body.aq-live-sky-tabs #swp-transits .nt-one .nt-top .nt-cons .dfx-cn svg { max-height: 96px !important; }
+  body.aq-live-sky-tabs #swp-transits .nt-one .nt-top .nt-cons .dfx-cn .l {
+    stroke: #87536a !important; stroke-opacity: 1 !important; filter: none !important;
+  }
+  body.aq-live-sky-tabs #swp-transits .nt-one .nt-top .nt-cons .dfx-cn .c { fill: #7a3b53 !important; }
+  body.aq-live-sky-tabs #swp-transits .nt-one .nt-top .nt-cons .dfx-cn .h { fill: #c9a15985 !important; }
+  body.aq-live-sky-tabs #swp-transits .nt-one .nt-top .nt-cons .dfx-cn .x { stroke: #986c35 !important; }
   body.aq-live-sky-tabs .aq-sky-meter-note { margin: 8px 0 0; color: #49352b; font: 700 .73rem/1.65 Cairo,sans-serif; }
   body.aq-live-sky-tabs #swp-transits .nt-one .aq-sky-transit-meter :is(.nt-ml,.nt-me small,.nt-me strong,.nt-mx small) {
     color: #594438 !important; text-shadow: none !important;
