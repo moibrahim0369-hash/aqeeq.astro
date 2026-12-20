@@ -8011,6 +8011,20 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     return axSheet;
   }
   var axPair = null;
+  function skyOrbMeter(orb, lim, pair, phase) {
+    var angles = {conj:0,sext:60,square:90,trine:120,opp:180};
+    var ideal = angles[String(pair || '').split('|').pop()];
+    var closeness = Math.max(0, Math.min(100, (1 - orb / lim) * 100));
+    var percent = orb === 0 ? '100' : (closeness > 99.9 ? '99.9' : closeness.toFixed(1).replace(/\.0$/, ''));
+    var degree = function (n) { return '<bdi dir="ltr">' + String(Number(Number(n).toFixed(2))) + '°</bdi>'; };
+    var trend = phase === 'a' ? 'تقترب من التطابق' : phase === 's' ? 'تبتعد عن التطابق' : phase === 'p' ? 'قريبة جدًا من التطابق' : '';
+    return '<div class="axs-orb aq-orb-meter"><div class="axs-orb-h"><b>دقّة الزاوية</b><strong><bdi dir="ltr">' + percent + '%</bdi><small>قرب من التطابق</small></strong></div>' +
+      '<div class="aq-orb-facts"><span>الفرق عن التطابق ' + degree(orb) + '</span>' + (ideal === undefined ? '' : '<span>الزاوية الدقيقة ' + degree(ideal) + '</span>') + '</div>' +
+      '<div class="axs-orb-bar" aria-hidden="true"><i style="width:' + percent + '%"></i><span class="aq-orb-marker" style="left:' + closeness.toFixed(2) + '%"></span></div>' +
+      '<div class="axs-orb-s"><span>حدّ الزاوية ' + degree(lim) + '</span><span>تطابق تام ' + degree(0) + '</span></div>' +
+      (trend ? '<p class="aq-orb-trend">' + trend + '</p>' : '') +
+      '<p class="aq-orb-note">كلّما قلّ الفرق بالدرجات، زاد القرب من التطابق. النسبة لا تقيس شدّة التأثير.</p></div>';
+  }
   function renderAx(i, refresh) {
     var L = axList(); if (!L.length) return; axI = ((i % L.length) + L.length) % L.length;
     var el = L[axI], s = ensureAx(), body = s.querySelector('.axs-body'), tone = (el.className.match(/axt-(\w)/) || [])[1] || 'n';
@@ -8019,7 +8033,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var bx = el.querySelector('.ax-b'), qs = [].slice.call(bx.querySelectorAll('.ax-q')), orb = parseFloat(el.getAttribute('data-orb')), lim = parseFloat(el.getAttribute('data-lim')) || 8, pct = isNaN(orb) ? 0 : Math.max(2, Math.min(100, (1 - orb / lim) * 100)), tight = !isNaN(orb) && orb <= lim / 3;
     var txt = [].filter.call(bx.children, function (c) { return !c.classList.contains('ax-q'); }).map(function (c) { return c.outerHTML; }).join('');
     body.innerHTML = '<div class="axs-hero axt-' + tone + '">' + el.querySelector('.ax-pair').outerHTML + '<div class="axs-t"><b>' + el.querySelector('.ax-t b').innerHTML + '</b><small>' + el.querySelector('.ax-t small').innerHTML + '</small></div></div>' +
-      (isNaN(orb) ? '' : '<div class="axs-orb"><div class="axs-orb-h"><b>دقة الزاوية</b><span>' + (tight ? 'زاوية قوية' : orb <= lim * .66 ? 'زاوية متوسطة' : 'زاوية خفيفة') + ' · <bdi dir="ltr">' + orb.toFixed(1).replace(/\.0$/, '') + '°</bdi></span></div><div class="axs-orb-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="axs-orb-s"><span><bdi dir="ltr">0°</bdi></span><span><bdi dir="ltr">' + lim + '°</bdi></span></div></div>') +
+      (document.body.classList.contains('aq-live-sky-tabs') && !isNaN(orb) ? skyOrbMeter(orb, lim, axPair, el.getAttribute('data-ph')) : isNaN(orb) ? '' : '<div class="axs-orb"><div class="axs-orb-h"><b>دقة الزاوية</b><span>' + (tight ? 'زاوية قوية' : orb <= lim * .66 ? 'زاوية متوسطة' : 'زاوية خفيفة') + ' · <bdi dir="ltr">' + orb.toFixed(1).replace(/\.0$/, '') + '°</bdi></span></div><div class="axs-orb-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="axs-orb-s"><span><bdi dir="ltr">0°</bdi></span><span><bdi dir="ltr">' + lim + '°</bdi></span></div></div>') +
       '<div class="axs-txt">' + txt + '</div>' + (qs.length ? '<div class="swm-q"><ul>' + qs.map(function (z) { return '<li>' + z.innerHTML + '</li>'; }).join('') + '</ul></div>' : '');
     var nx = L[(axI + 1) % L.length], nb = s.querySelector('[data-axn]'); nb.hidden = L.length < 2; nb.querySelector('b').textContent = nx.querySelector('.ax-t b').textContent;
     if (!refresh) openSh(s);

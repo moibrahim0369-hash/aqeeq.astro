@@ -1,0 +1,12 @@
+@layer aqSkyOrbMeter {
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter {padding:12px 13px;background:#fff;border-color:#e1cfaa}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-h strong {display:grid;justify-items:center;line-height:1.2;color:#63223a}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-h strong bdi {font:850 1.26rem/1.15 Cairo,sans-serif}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-h small {font:750 .61rem/1.3 Cairo,sans-serif;color:#594438}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-facts {display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:6px;color:#49352b;font:750 .76rem/1.55 Cairo,sans-serif}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-bar {position:relative;overflow:visible;margin:11px 2px 6px;height:7px}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-marker {position:absolute;top:50%;width:11px;height:11px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);background:#641e38;box-shadow:0 0 0 1px #641e38}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-s span {direction:rtl;color:#60493a}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter :is(.aq-orb-trend,.aq-orb-note) {margin:6px 0 0;color:#49352b;font:700 .73rem/1.5 Cairo,sans-serif}
+ body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .aq-orb-trend {color:#63223a;font-weight:850}
+}
