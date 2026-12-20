@@ -80,7 +80,7 @@ ${meta}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/fonts-local.css">
 <link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=4">
+<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=5">
 <script defer src="/assets/js/aq-sign-encyclopedia.js?v=2"></script>
 </head><body data-aq-public-reading="traits">
 ${sharedHeader(shell)}
@@ -89,8 +89,8 @@ ${sharedHeader(shell)}
 <p class="aq-e-kicker">عقيق أسترو · موسوعة الأبراج</p>
 <div class="aq-e-banner">
 <img src="/assets/images/report-2027/zodiac/3.svg" width="120" height="120" alt="" fetchpriority="high">
-<div><h1 class="aq-tp-title"><span>برج</span> الجوزاء</h1><p class="aq-e-caption">مواليد برج الجوزاء من 21 مايو إلى 20 يونيو</p>
-<div class="aq-e-facts"><span>الطابع: هوائي</span><span>الحاكم: عطارد</span><span>النمط: متحوّل</span></div></div>
+<div class="aq-e-identity"><h1 class="aq-tp-title"><span>برج</span> الجوزاء</h1><p class="aq-e-caption">مواليد برج الجوزاء من 21 مايو إلى 20 يونيو</p></div>
+<div class="aq-e-facts"><span>الطابع: هوائي</span><span>الحاكم: عطارد</span><span>النمط: متحوّل</span></div>
 <a class="aq-e-jump" href="#personality">تعرّف على كل صفات برجك${svg('m6 6 6 6 6-6m-12 6 6 6 6-6')}</a>
 </div>
 </header>

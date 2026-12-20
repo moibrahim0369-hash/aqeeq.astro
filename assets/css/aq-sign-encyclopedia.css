@@ -61,3 +61,17 @@ body[data-aq-public-reading=traits] .foot .brand{display:flex;align-items:center
 
 /* Keep inactive panels out of the reading flow without removing their public HTML. */
 .aq-e > .aq-e-section[hidden]{display:none!important}
+
+/* Make all three identity facts readable on one line even on a narrow phone. */
+.aq-e-banner{grid-template-areas:"art identity" "facts facts" "jump jump";row-gap:8px}
+.aq-e-banner>img{grid-area:art}
+.aq-e-identity{grid-area:identity;min-width:0}
+.aq-e-identity .aq-e-caption{margin-block-end:0}
+.aq-e-facts{grid-area:facts;display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:clamp(3px,1.3vw,7px)}
+.aq-e-facts span{white-space:nowrap}
+.aq-e-jump{grid-area:jump}
+@media(min-width:680px){
+  .aq-e-banner{grid-template-areas:"art identity jump" "art facts jump";row-gap:8px}
+  .aq-e-identity{align-self:end}
+  .aq-e-facts{justify-content:start;align-self:start}
+}
