@@ -77,7 +77,8 @@
         q.length >= 3 && place.terms.some(function (s) { return s.includes(q); }) ? 4 : 99;
       var namedCountry = countries.has(c.code) && !suffix;
       var cap = place.capital || (c.capital && place.terms.includes(c.capital));
-      var rankValue = dial ? (namedCountry ? (cap ? 0 : 3) : 99) :
+      var countryOnly = Boolean(dial || (exactCountries.size && !suffix));
+      var rankValue = countryOnly ? (namedCountry ? (cap ? 0 : 3) : 99) :
         Math.min(cityRank, namedCountry ? (cap ? 1 : 5) : 99);
       if (rankValue === 99) continue;
       found.push({place:place, rank:rankValue, cap:cap});
