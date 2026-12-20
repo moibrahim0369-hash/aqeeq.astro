@@ -73,6 +73,31 @@
     hero.after(card);
   }
 
+  function updateMoon(facts) {
+    var glass = facts.closest('.mnx-glass');
+    var source = facts.firstElementChild;
+    var value = source && source.querySelector('b');
+    var match = value && value.textContent.match(/^(\d{1,3})%$/);
+    if (!glass || !match || +match[1] > 100) return;
+    var card = glass.nextElementSibling;
+    if (!card || !card.classList.contains('aq-sky-moon-meter')) {
+      card = node('div', 'aq-sky-moon-meter');
+      var track = node('div', 'swp-track');
+      track.setAttribute('aria-hidden', 'true');
+      track.append(node('span', 'swp-dot'));
+      var scale = node('div', 'aq-sky-degree-scale');
+      ['0%', '25%', '50%', '75%', '100%'].forEach(function (label) { scale.append(node('span', '', label)); });
+      card.append(heading('إضاءة القمر', value.textContent, 'من قرص القمر'), track, scale,
+        node('p', 'aq-sky-meter-note', 'النسبة توضّح الجزء المضاء من قرص القمر في اليوم المختار.'));
+      glass.after(card);
+    }
+    var number = card.querySelector('.aq-sky-meter-value bdi');
+    if (number.textContent !== value.textContent) number.textContent = value.textContent;
+    card.querySelector('.swp-track').style.setProperty('--aq-sky-progress', value.textContent);
+    card.querySelector('.swp-dot').style.setProperty('--p', value.textContent);
+    source.hidden = true;
+  }
+
   function updateTransit(card) {
     var title = card.querySelector('.nt-ml');
     var fill = card.querySelector('.nt-bar i');
@@ -98,12 +123,17 @@
 
   function scan(root) {
     if (root.matches(candidates)) enhance(root);
+    if (root.matches('.mn-sheet .mnx-facts')) updateMoon(root);
+    root.querySelectorAll('.mnx-facts').forEach(function (facts) {
+      if (facts.closest('.mn-sheet')) updateMoon(facts);
+    });
     root.querySelectorAll('.swp-deg,.mns-hero,.nt-m').forEach(function (el) {
       if (el.matches(candidates)) enhance(el);
     });
   }
   var surfaces = new MutationObserver(function (records) {
     records.forEach(function (record) {
+      if (record.target.nodeType === 1 && record.target.matches('.mn-sheet .mnx-facts')) updateMoon(record.target);
       record.addedNodes.forEach(function (el) { if (el.nodeType === 1) scan(el); });
     });
   });
@@ -111,11 +141,11 @@
     surfaces.observe(root, { childList: true, subtree: true });
     scan(root);
   }
-  document.querySelectorAll('#swc,.swp-sheet').forEach(watch);
+  document.querySelectorAll('#swc,.swp-sheet,.mn-sheet').forEach(watch);
   new MutationObserver(function (records) {
     records.forEach(function (record) {
       record.addedNodes.forEach(function (el) {
-        if (el.nodeType === 1 && el.matches('.swp-sheet')) watch(el);
+        if (el.nodeType === 1 && el.matches('.swp-sheet,.mn-sheet')) watch(el);
       });
     });
   }).observe(document.body, { childList: true });
