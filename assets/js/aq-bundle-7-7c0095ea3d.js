@@ -7746,10 +7746,10 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function renderMine(st) {
     var host = $('swc-mine'), A = window.AqSky, R = window.AqReadings; if (!host) return;
     if (!A || !R) { host.innerHTML = '<p class="swt-empty">القراءات قيد التحميل…</p>'; sigs.mine = ''; return; }
-    var sg = A.getSign();
+    var sg = A.getSign(), skyImpact = document.body.classList.contains('aq-live-sky-tabs');
     if (!host.querySelector('.swm-pk')) {
       host.innerHTML = '<div class="swm-top"></div><div class="swm-pk"><div class="swm-pk-in"><section class="swm-pick"><b>اختر برجك الشمسي أو طالعك</b><small>مرة واحدة فقط، ونعرض لك كيف تلمس سماء هذه اللحظة بيوتك</small><div class="sky-signs" role="group" aria-label="اختر برجك أو طالعك">' +
-        A.SIGNS.map(function (x, i) { return '<button type="button" class="sky-sg" data-i="' + i + '" aria-pressed="false"><span class="sg" aria-hidden="true">' + A.gl(x.g) + '</span><span>' + x.n + '</span></button>'; }).join('') + '</div></section></div></div><div class="swm-body"></div>';
+        A.SIGNS.map(function (x, i) { return '<button type="button" class="sky-sg" data-i="' + i + '" aria-pressed="false">' + (skyImpact ? '<img class="swm-sign-art" src="/assets/images/report-2027/zodiac/' + (i + 1) + '.svg" width="54" height="54" loading="lazy" decoding="async" alt="" aria-hidden="true">' : '<span class="sg" aria-hidden="true">' + A.gl(x.g) + '</span>') + '<span>' + x.n + '</span></button>'; }).join('') + '</div></section></div></div><div class="swm-body"></div>';
     }
     if (sg === null) mineOpen = true;
     var key = (sg === null ? 'x' : sg) + '|' + st.items.map(function (i) { return i.k + i.sign + (i.retro ? 'r' : ''); }).join('');
@@ -7761,11 +7761,11 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var nx = (sg + 1) % 12;
     top.innerHTML = '<div class="swm-ban"><div class="swm-ban-r"><span class="swm-ban-g"><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[sg].g) + '</span></span><div><small>تأثير سماء هذه اللحظة على</small><b>برج ' + A.SIGNS[sg].n + '</b></div>' +
       '<button type="button" class="swm-chg" data-chg aria-expanded="' + mineOpen + '">' + (mineOpen ? 'إخفاء' : 'تغيير البرج') + '</button></div>' +
-      (document.body.classList.contains('aq-live-sky-tabs') ? '' : '<button type="button" class="swm-nx" data-nxs><span>البرج التالي: <b>' + A.SIGNS[nx].n + '</b></span><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[nx].g) + '</span></button>') + '</div>' +
-      (document.body.classList.contains('aq-live-sky-tabs') ? '<p class="swm-impact-note">تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره. افتح أي بطاقة لتعرف في أي بيت يقع الكوكب وما دلالة وجوده فيه.</p>' : '');
+      (skyImpact ? '' : '<button type="button" class="swm-nx" data-nxs><span>البرج التالي: <b>' + A.SIGNS[nx].n + '</b></span><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[nx].g) + '</span></button>') + '</div>' +
+      (skyImpact ? '<p class="swm-impact-note">تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره.</p>' : '');
     if (sigs.mine === key) return; sigs.mine = key;
-    var impactRows = document.body.classList.contains('aq-live-sky-tabs');
-    body.innerHTML = '<div class="swg' + (impactRows ? ' swg-impact-list' : '') + '">' + st.items.map(function (bd) {
+    var impactRows = skyImpact;
+    body.innerHTML = (skyImpact ? '<p class="swm-tap-guide">اضغط على أي كوكب لتعرف أثره على البرج الذي اخترته.</p>' : '') + '<div class="swg' + (impactRows ? ' swg-impact-list' : '') + '">' + st.items.map(function (bd) {
       var d = mineData(st, bd.k);
       if (impactRows) {
         return '<button type="button" class="swg-c swg-impact-row' + (bd.retro ? ' is-retro' : '') + '" data-mk="' + bd.k + '" aria-haspopup="dialog">' +
@@ -7776,7 +7776,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
           (bd.retro ? '<span class="swg-impact-status is-retro"><span aria-hidden="true">℞</span> متراجع</span>' : bd.k === 'sun' || bd.k === 'moon' ? '' : '<span class="swg-impact-status">مباشر</span>') + '</span></button>';
       }
       return '<button type="button" class="swg-c' + (bd.retro ? ' is-retro' : '') + '" data-mk="' + bd.k + '"><span class="swg-g">' + path(bd.k, 'swg-gi') + '</span><b>' + bd.n + '</b><i class="swg-h">البيت ' + numAr(d.hh) + '</i>' + (bd.retro ? '<em class="rx-b" title="متراجع">' + RX + '</em>' : '') + '</button>';
-    }).join('') + '</div><p class="swg-tip">اضغط أي كوكب لتقرأ أثره في بيتك</p>';
+    }).join('') + '</div>' + (skyImpact ? '' : '<p class="swg-tip">اضغط أي كوكب لتقرأ أثره في بيتك</p>');
     queueUp();
   }
   /* ورقة سفلية موحدة لقراءة كوكب في بيت البرج المختار */

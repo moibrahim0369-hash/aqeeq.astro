@@ -147,6 +147,9 @@ try {
     const sign=mine.locator('.swm-pick .sky-sg[data-i="7"]');
     await sign.waitFor({state:'visible',timeout:20000});
     assert.equal(await mine.locator('.swm-pick .sky-sg').count(),12);
+    assert.equal(await mine.locator('.swm-pick .swm-sign-art').count(),12);
+    assert.match(await sign.locator('img').getAttribute('src'),/zodiac\/8\.svg$/);
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('#swc-mine .swm-sign-art')).every(img=>img.complete && img.naturalWidth>0));
     await sign.click();
     const title=mine.locator('.swm-ban-r>div>b');
     assert.equal(await title.innerText(),'برج العقرب');
@@ -156,10 +159,12 @@ try {
     assert.equal(await mine.locator('.swm-nx').count(),0);
     assert.match(await title.evaluate(e=>getComputedStyle(e).fontFamily),/El Messiri/);
     assert.equal(await title.evaluate(e=>getComputedStyle(e).color),'rgb(74, 18, 36)');
-    assert.equal(await mine.locator('.swm-impact-note').innerText(),'تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره. افتح أي بطاقة لتعرف في أي بيت يقع الكوكب وما دلالة وجوده فيه.');
+    assert.equal(await mine.locator('.swm-impact-note').innerText(),'تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره.');
     assert.equal(await mine.locator('.swm-impact-note').count(),1);
     const cards=mine.locator('.swg-c');
     assert.equal(await cards.count(),10);
+    assert.equal(await mine.locator('.swm-tap-guide').innerText(),'اضغط على أي كوكب لتعرف أثره على البرج الذي اخترته.');
+    assert.equal(await mine.locator('.swg-tip').count(),0);
     assert.equal(await mine.locator('.swg-impact-row .swg-impact-cta').count(),10);
     assert.match(await cards.first().locator('.swg-h').innerText(),/^البيت [1-9][0-9]?$/);
     assert.ok(await cards.first().locator('.swg-impact-domain').innerText());
