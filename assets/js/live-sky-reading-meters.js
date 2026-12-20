@@ -2,7 +2,7 @@
   'use strict';
   if (!document.body.classList.contains('aq-live-sky-tabs')) return;
 
-  var planet = '.swp-sheet #sky-panel .swp-deg';
+  var planet = '.swp-sheet #sky-panel .swp-deg:not(.swp-pdeg)';
   var impact = '.mns-sheet .mns-hero';
   var transit = '#swp-transits .nt-one .nt-m';
   var candidates = planet + ',' + impact + ',' + transit;
@@ -43,9 +43,17 @@
     track.setAttribute('aria-hidden', 'true');
     card.removeAttribute('role');
     card.removeAttribute('aria-label');
-    card.querySelectorAll('.swp-scale span').forEach(function (mark, i) { mark.textContent = (i * 10) + '°'; });
+    var previousScale = card.querySelector('.swp-scale');
+    if (previousScale) previousScale.replaceWith(degreeScale());
+    else track.after(degreeScale());
     card.prepend(heading('موضعه داخل البرج', position.text, 'من 30°'));
     card.classList.add('aq-sky-planet-meter');
+  }
+
+  function degreeScale() {
+    var scale = node('div', 'aq-sky-degree-scale');
+    ['0°', '10°', '20°', '30°'].forEach(function (label) { scale.append(node('span', '', label)); });
+    return scale;
   }
 
   function updateImpact(hero) {
@@ -60,9 +68,7 @@
     track.setAttribute('aria-hidden', 'true');
     dot.style.setProperty('--p', pct);
     track.append(dot);
-    var scale = node('div', 'swp-scale');
-    ['0°', '10°', '20°', '30°'].forEach(function (label) { scale.append(node('span', '', label)); });
-    card.append(heading('موضع الكوكب داخل البرج', position.text, 'من 30°'), track, scale,
+    card.append(heading('موضع الكوكب داخل البرج', position.text, 'من 30°'), track, degreeScale(),
       node('p', 'aq-sky-meter-note', 'الشريط يوضّح درجة الكوكب داخل البرج، وليس شدّة تأثيره على بيتك.'));
     hero.after(card);
   }

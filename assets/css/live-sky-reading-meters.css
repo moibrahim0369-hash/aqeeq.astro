@@ -76,10 +76,10 @@
   body.aq-live-sky-tabs #swp-transits .nt-one .aq-sky-transit-meter .nt-bar b {
     position: absolute !important; top: 50% !important; left: auto !important;
   }
-  body.aq-live-sky-tabs :is(.aq-sky-planet-meter,.aq-sky-impact-meter) .swp-scale {
+  body.aq-live-sky-tabs :is(.aq-sky-planet-meter,.aq-sky-impact-meter) .aq-sky-degree-scale {
     display: flex; justify-content: space-between; direction: rtl;
   }
-  body.aq-live-sky-tabs :is(.aq-sky-planet-meter,.aq-sky-impact-meter) .swp-scale span { display: inline !important; color: #60493a !important; font: 700 .69rem/1.5 Cairo,sans-serif !important; }
+  body.aq-live-sky-tabs :is(.aq-sky-planet-meter,.aq-sky-impact-meter) .aq-sky-degree-scale span { display: inline !important; color: #60493a !important; font: 700 .69rem/1.5 Cairo,sans-serif !important; }
   body.aq-live-sky-tabs :is(.aq-sky-planet-meter,.aq-sky-impact-meter) .swp-track::after {
     background: repeating-linear-gradient(90deg,transparent 0 calc(100% / 3 - 1px),#fff9 calc(100% / 3 - 1px) calc(100% / 3));
   }
