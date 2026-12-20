@@ -104,12 +104,18 @@ try{
    const selectors=['#sg-day-cards [data-kind=daily]','#sg-editorial .sgday-card','#panel .sg-lrow','#panel .sg-lrow'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
    const guide=page.locator('#panel .horo-tab-guide');
-   assert.equal(await guide.count(),i===0?0:1);
-   if(i>0){
-    assert(await guide.isVisible());
-    assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
-    assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
-    assert.equal(await guide.locator('p,button').count(),0);
+   assert.equal(await guide.count(),1);
+   assert(await guide.isVisible());
+   assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
+   assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
+   assert((await guide.locator('p').textContent()).length>25);
+   const down=guide.locator('.horo-guide-jump');
+   assert(await down.isVisible());
+   assert.equal(await down.locator('svg path').count(),1);
+   if(width===390){
+    await down.click();
+    const flag=await page.evaluate(()=>document.activeElement.matches('.sgday-card,.sg-lrow,.sg-tabs-per button'));
+    assert(flag,'guide must focus the relevant reading or period control');
    }
    assert.equal(await page.locator('#panel .pv-list').count(),0);
    const foot=page.locator('#panel .horo-link-cards');

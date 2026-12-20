@@ -45,6 +45,18 @@
   const introStore = hasDay && document.getElementById('horo-intro-store');
   const intros = introStore ? new Map(Array.from(introStore.children,n=>[n.dataset.horoIntro,n])) : new Map();
   const linkTemplate = hasDay && document.getElementById('horo-link-template');
+  const introTargets = {
+    daily:'#sg-day-cards .sgday-card[data-kind="daily"]',
+    forecast:'#sg-editorial .sgday-period-list .sgday-card',
+    transits:'.sg-trbox .sg-lrow',
+    periods:'.sg-tabs-per button[aria-selected="true"]'
+  };
+  for (const [key,intro] of intros) intro.querySelector('.horo-guide-jump')?.addEventListener('click',()=>{
+    const target = pane.querySelector(introTargets[key]);
+    if (!target?.getClientRects().length) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
   function placeTabGuide(row,key) {
     const wanted = row && intros.get(key);
     for (const intro of intros.values()) if (intro!==wanted && intro.parentElement!==introStore) introStore.append(intro);
