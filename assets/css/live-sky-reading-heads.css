@@ -21,4 +21,13 @@
    margin-block-start:clamp(7px,2.2vw,10px)!important;
    gap:6px!important;
  }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic) {
+   inline-size:clamp(40px,12vw,48px)!important;block-size:clamp(40px,12vw,48px)!important;
+   min-inline-size:0!important;flex:0 0 auto!important;display:grid!important;place-items:center!important;
+   border-radius:13px!important;border-color:#dfcaaa!important;background:linear-gradient(150deg,#fff,#fbf2dd)!important;
+   box-shadow:inset 0 1px 0 #fff,0 2px 5px #6b3b3012!important;
+ }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic) svg {
+   inline-size:clamp(23px,7vw,28px)!important;block-size:clamp(23px,7vw,28px)!important;
+ }
 }

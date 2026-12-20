@@ -8025,11 +8025,11 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var degree = function (n) { return '<bdi dir="ltr">' + String(Number(Number(n).toFixed(2))) + '°</bdi>'; };
     var trend = phase === 'a' ? 'تقترب من التطابق' : phase === 's' ? 'تبتعد عن التطابق' : phase === 'p' ? 'قريبة جدًا من التطابق' : '';
     return '<div class="axs-orb aq-orb-meter"><div class="axs-orb-h"><b>دقّة الزاوية</b><strong><bdi dir="ltr">' + percent + '%</bdi><small>قرب من التطابق</small></strong></div>' +
-      '<div class="aq-orb-facts"><span>الفرق عن التطابق ' + degree(orb) + '</span>' + (ideal === undefined ? '' : '<span>الزاوية الدقيقة ' + degree(ideal) + '</span>') + '</div>' +
+      '<div class="aq-orb-facts"><span>الفرق عن الدرجة الدقيقة ' + degree(orb) + '</span>' + (ideal === undefined ? '' : '<span>الزاوية الدقيقة ' + degree(ideal) + '</span>') + '</div>' +
       '<div class="axs-orb-bar" aria-hidden="true"><i style="width:' + percent + '%"></i><span class="aq-orb-marker" style="left:' + closeness.toFixed(2) + '%"></span></div>' +
       '<div class="axs-orb-s"><span>حدّ الزاوية ' + degree(lim) + '</span><span>تطابق تام ' + degree(0) + '</span></div>' +
       (trend ? '<p class="aq-orb-trend">' + trend + '</p>' : '') +
-      '<p class="aq-orb-note">كلّما قلّ الفرق بالدرجات، زاد القرب من التطابق. النسبة لا تقيس شدّة التأثير.</p></div>';
+      '<p class="aq-orb-note">التطابق يعني أن الفرق عن الدرجة الدقيقة يساوي صفرًا. النسبة لا تقيس شدّة التأثير.</p></div>';
   }
   function renderAx(i, refresh) {
     var L = axList(); if (!L.length) return; axI = ((i % L.length) + L.length) % L.length;
