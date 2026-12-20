@@ -47,7 +47,7 @@
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-card[open] .aq-house-cta svg {transform:rotate(180deg)}
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-body {
-   border-top:1px solid #eadcc1;margin:0 9px;padding:8px 1px 10px;color:#594438;font:650 .82rem/1.6 Cairo,sans-serif;
+   margin:0 9px;padding:0 1px 10px;color:#594438;font:650 .82rem/1.6 Cairo,sans-serif;
  }
- body.aq-live-sky-tabs #sky #swp-houses .aq-house-body p {margin:0}
+ body.aq-live-sky-tabs #sky #swp-houses .aq-house-body p {margin:0;border-top:1px solid #eadcc1;padding-block-start:7px}
 }
