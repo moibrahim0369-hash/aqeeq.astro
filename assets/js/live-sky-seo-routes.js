@@ -39,6 +39,16 @@
     document.querySelectorAll('.aqm-sheet:not([hidden]) [data-swpc],.aqm-sheet:not([hidden]) [data-mnc],.aqm-sheet:not([hidden]) [data-axc]').forEach((el,i,arr)=>{if(!arr.slice(0,i).some(e=>e.closest('.aqm-sheet')===el.closest('.aqm-sheet')))el.click();});
     const impact=signs.findIndex(s=>path===base+'impact/'+s+'/'), planet=keys.find(k=>path===pathFor(k));
     const tab=impact>=0?'mine':Object.keys(tabs).find(k=>path===base+tabs[k])||'planets';
+    // The old transit reader expects view=transits and #sky. Seed that state
+    // on the dedicated landing route, so its tab handler cannot rewrite it to
+    // the generic /live-sky/ URL. Retain historic date/event/school parameters.
+    if(tab==='transits' && path===base+tabs.transits){
+      const query=new URLSearchParams(location.search);
+      if(query.get('view')!=='transits'||location.hash!=='#sky'){
+        query.set('view','transits');
+        history.replaceState(history.state,'',path+'?'+query.toString()+'#sky');
+      }
+    }
     waitFor(()=>document.querySelector('#swt-'+tab),b=>{b.click();
       if(impact>=0){waitFor(()=>document.querySelector('#swc-mine .sky-sg[data-i="'+impact+'"]'),el=>{el.click();initializing=false;},id);}
       else if(planet){waitFor(()=>document.querySelector('#swc-pgrid [data-k="'+planet+'"]'),el=>{el.click();initializing=false;},id);}
