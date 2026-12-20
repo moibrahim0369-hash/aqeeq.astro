@@ -296,6 +296,34 @@ try {
     await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
     await page.close();
   }
+  const chartAudit=await browser.newPage({viewport:{width:390,height:900}});
+  await chartAudit.goto('http://127.0.0.1:8765/live-sky/#sky',{waitUntil:'domcontentloaded'});
+  await chartAudit.locator('#swc-pgrid [data-k="moon"]').waitFor({state:'visible'});
+  await chartAudit.locator('#swt-asp').click();
+  const setChartTime=(date,time)=>chartAudit.evaluate(({date,time})=>{
+    document.querySelector('#swc-date').value=date;
+    const input=document.querySelector('#swc-time'); input.value=time; input.dispatchEvent(new Event('change',{bubbles:true}));
+  },{date,time});
+  const snapChart=()=>chartAudit.evaluate(()=>{
+    const state=window.__swc.state(), input=document.querySelector('#sky-date');
+    return { chartTime:state.utcMs, linkedTime:Number(input.dataset.aqSkyChartMs),
+      degrees:[...document.querySelectorAll('#sky-asp .ax')].map(x=>[x.dataset.pair,x.dataset.orb]),
+      houses:[...document.querySelectorAll('#swc-houses .aq-house-cusp-value')].map(x=>x.textContent),
+      elements:[...document.querySelectorAll('#swc-elem .aq-elem-row bdi')].map(x=>x.textContent) };
+  });
+  await setChartTime('2026-12-19','08:00'); const early=await snapChart();
+  await setChartTime('2026-12-19','20:00'); const late=await snapChart();
+  assert.equal(early.chartTime,early.linkedTime);
+  assert.equal(late.chartTime,late.linkedTime);
+  assert.notDeepEqual(early.degrees,late.degrees);
+  assert.notDeepEqual(early.houses,late.houses);
+  assert.deepEqual(early.elements,late.elements);
+  await setChartTime('2026-12-23','20:00'); const changedDate=await snapChart();
+  assert.notDeepEqual(late.elements,changedDate.elements);
+  const angle=chartAudit.locator('#sky-asp .ax-s').first();
+  await angle.getByText('عرض التفاصيل').click();
+  await chartAudit.locator('.axs-sheet:not([hidden]) .axs-txt').waitFor({state:'visible'});
+  await chartAudit.close();
   const liveTransits=await browser.newPage({viewport:{width:390,height:900}});
   const transitURL='http://127.0.0.1:8765/live-sky/?view=transits';
   const april=new Date('2026-04-15T12:00:00Z');
