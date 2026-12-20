@@ -104,10 +104,19 @@
       copy(n,node);to.append(node);
     }
   }
-  for(const row of main.querySelectorAll('details[data-reading]')) {
+  const articleLoads=new Map();
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if(!entry.isIntersecting)continue;
+      observer.unobserve(entry.target);
+      articleLoads.get(entry.target)?.();
+    }
+  },{rootMargin:'90px 0px'}) : null;
+  for(const row of main.querySelectorAll('details[data-reading], article.aq-e-chapter[data-reading]')) {
+    const isChapter=row.classList.contains('aq-e-chapter');
     const target=row.querySelector('[data-protected-reading]');
     const load=async()=>{
-      if(!row.open||row.dataset.loaded||target.getAttribute('aria-busy')==='true')return;
+      if((!isChapter&&!row.open)||row.dataset.loaded||target.getAttribute('aria-busy')==='true')return;
       target.setAttribute('aria-busy','true');
       const status=document.createElement('p'); status.setAttribute('role','status');
       status.textContent='جارٍ تحميل القراءة…';target.replaceChildren(status);
@@ -119,10 +128,22 @@
         copy(new DOMParser().parseFromString(raw,'text/html').body,out);
         target.replaceChildren(out); row.dataset.loaded='true';
       }catch(_) {
-        status.textContent='القراءة الأصلية غير متاحة الآن. يمكنك إعادة فتح هذا القسم للمحاولة مرة أخرى.';
+        status.textContent=isChapter?'القراءة الكاملة غير متاحة الآن.':'القراءة الأصلية غير متاحة الآن. يمكنك إعادة فتح هذا القسم للمحاولة مرة أخرى.';
+        if(isChapter){
+          const retry=document.createElement('button');
+          retry.type='button'; retry.className='aq-e-reading-retry';
+          retry.textContent='حاول مرة أخرى';
+          retry.addEventListener('click',load);
+          target.append(retry);
+        }
       } finally {target.removeAttribute('aria-busy');}
     };
-    row.addEventListener('toggle',load);
-    load();
+    if(isChapter){
+      if(observer){articleLoads.set(row,load);observer.observe(row);}
+      else load();
+    }else{
+      row.addEventListener('toggle',load);
+      load();
+    }
   }
 })();
