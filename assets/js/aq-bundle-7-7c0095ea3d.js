@@ -7707,7 +7707,25 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     idleCap(st);
     renderTabs(st);
   }
-  function idleCap(st) { capEl.className = 'swc-cap'; capEl.textContent = wd(st) + ' ' + st.d + '/' + st.m + '/' + st.y + ' · ' + p2(st.hh) + ':' + p2(st.mm) + ' · ' + st.city[0] + (live ? ' · الآن' : ''); }
+  function idleCap(st) {
+    capEl.className = 'swc-cap';
+    var date = st.d + '/' + st.m + '/' + st.y;
+    var day = wd(st) + ' ' + date, locationTime = p2(st.hh) + ':' + p2(st.mm) + ' · ' + st.city[0];
+    var scene = capEl.closest('.aq-sky-scene-status'), label = scene && scene.querySelector('.aq-sky-scene-label');
+    if (label) {
+      scene.dataset.aqLive = String(live);
+      label.textContent = live ? 'مشهد السماء الآن' : 'مشهد السماء بتاريخ ' + date;
+    }
+    if (label && !live) {
+      // Preserve the full timestamp in textContent for the existing planet-duration parser.
+      var dateToken = document.createElement('span');
+      dateToken.hidden = true;
+      dateToken.textContent = day + ' · ';
+      capEl.replaceChildren(dateToken, document.createTextNode(locationTime));
+    } else {
+      capEl.textContent = day + ' · ' + locationTime + (live ? ' · الآن' : '');
+    }
+  }
 
   /* ---------- التبويبات الخمسة ---------- */
   var sigs = {};
@@ -8015,16 +8033,25 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   var axHost = document.getElementById('sky-asp');
   if (axHost) axHost.addEventListener('click', function (e) { var b = e.target.closest('.ax-s'); if (!b) return; var L = axList(), i = L.indexOf(b.parentNode); if (i > -1) renderAx(i); });
 
-  function setQuick(btn) { [].forEach.call(form.querySelectorAll('.swc-quick button'), function (b) { b.classList.toggle('is-on', b === btn); }); }
+  // The Sky layout moves these controls out of the form; keep the selection tied to the chart.
+  var chartRoot = $('swc'), quickBar = chartRoot.querySelector('.swc-quick');
+  function setQuick(btn) {
+    if (!quickBar) return;
+    [].forEach.call(quickBar.querySelectorAll('button[data-off]'), function (b) {
+      var selected = b === btn;
+      b.classList.toggle('is-on', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+  }
   form.addEventListener('submit', function (e) { e.preventDefault(); live = false; setQuick(null); render(); });
-  form.querySelector('.swc-quick').addEventListener('click', function (e) {
+  if (quickBar) quickBar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var off = +b.getAttribute('data-off'), c = CITIES[+citySel.value], t = addDays(nowLocal(c), off);
     setInputs(t); live = off === 0; setQuick(b); render();
   });
   [dateI, timeI, citySel].forEach(function (el) { el.addEventListener('change', function () { if (el === citySel && live) { setInputs(nowLocal(CITIES[+citySel.value])); } else { live = false; setQuick(null); } render(); }); });
   /* أسهم زيادة/نقص يوم بجانب التاريخ: تُحدّث الخريطة والقمر وقسم الكوكب مباشرة */
-  [].forEach.call(form.querySelectorAll('.swc-step'), function (b) {
+  [].forEach.call(chartRoot.querySelectorAll('.swc-step'), function (b) {
     b.addEventListener('click', function () {
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateI.value); if (!m) return;
       var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + (+b.getAttribute('data-step'))));
