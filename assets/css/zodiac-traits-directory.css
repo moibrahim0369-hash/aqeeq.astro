@@ -39,10 +39,9 @@
 #signs .tp-preview-row:focus-visible{outline-offset:-3px!important}
 .tp-preview-state,.tp-preview-fallback{color:#5b4535;margin:0;padding:12px}
 @media(min-width:710px){#signs .tp-preview-ready .aq-tp-board,.tp-preview-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-preview-panel .tp-preview-row{padding-inline:16px}.tp-preview-profile{grid-template-columns:auto minmax(0,1fr) auto}.tp-preview-profile .tp-preview-jump{grid-column:auto!important}.tp-preview-traits{scroll-margin-top:125px}}
-/* Protect interactive contrast against the shared horoscope styles. */
+/* Match the forecast rail palette and icon-over-label layout. */
 @layer aqHoroscopeSkyParity {
-  html.aq-tp-index #signs .tp-preview-ready .aq-tp-board a.aq-tp-tile[aria-current="true"],
-  html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs .tp-preview-tab[aria-selected="true"] {
+  html.aq-tp-index #signs .tp-preview-ready .aq-tp-board a.aq-tp-tile[aria-current="true"] {
     background:#681b37 linear-gradient(150deg,#842447,#531129)!important;color:#fff7ea!important;
     -webkit-text-fill-color:currentColor!important;box-shadow:0 3px 8px #4a102937!important;
   }
@@ -53,10 +52,29 @@
 @layer aqHoroscopeSkyParity {
   html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs {
     display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    overflow:visible!important;gap:4px!important;
+    overflow:visible!important;gap:clamp(3px,1vw,7px)!important;
+    padding:clamp(3px,1vw,7px)!important;border:1px solid #e4d6bd!important;
+    background:#f4ebdc!important;border-radius:18px!important;
+    box-shadow:inset 0 1px 0 #fffcf5!important;margin:0 0 18px!important;
   }
   html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs .tp-preview-tab {
-    min-width:0!important;width:100%!important;white-space:normal!important;text-align:center!important;
+    display:grid!important;grid-template-rows:18px auto!important;justify-items:center!important;align-content:center!important;gap:4px!important;
+    min-width:0!important;width:100%!important;min-height:54px!important;
+    padding:5px 2px!important;white-space:normal!important;text-align:center!important;
+    border-radius:13px!important;border:1px solid transparent!important;background:transparent!important;
+    box-shadow:none!important;color:#60493d!important;-webkit-text-fill-color:currentColor!important;
+    font:750 clamp(.72rem,2.8vw,.88rem)/1.3 Cairo,sans-serif!important;
+  }
+  html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs .tp-preview-tab[aria-selected="true"] {
+    background:linear-gradient(155deg,#842245 0%,#63142f 54%,#420d21 100%)!important;
+    color:#fff8ed!important;border-color:#955268!important;font-weight:850!important;
+    box-shadow:inset 0 1px 0 #ffc9dc52,0 2px 5px #420d213d!important;
+  }
+  html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs .tp-preview-tab :is(span,svg) {
+    color:inherit!important;-webkit-text-fill-color:currentColor!important;background:transparent!important;
+  }
+  html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs .tp-preview-tab svg {
+    width:17px!important;height:17px!important;stroke-width:1.6!important;
   }
   html.aq-tp-index #signs .tp-preview-ready .aq-tp-board a.aq-tp-tile img {
     border-radius:50%!important;background:transparent!important;

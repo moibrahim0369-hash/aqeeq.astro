@@ -22,15 +22,24 @@
     if (text) n.textContent = text;
     return n;
   };
-  const arrows = (double = false) => {
+  const outlineIcon = d => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     const p = document.createElementNS(svg.namespaceURI,'path');
     svg.setAttribute('viewBox','0 0 24 24');
     svg.setAttribute('aria-hidden','true');
-    p.setAttribute('d', double ? 'm6 6 6 6 6-6m-12 6 6 6 6-6' : 'm6 9 6 6 6-6');
+    p.setAttribute('d',d);
     svg.append(p);
     return svg;
   };
+  const arrows = (double = false) => outlineIcon(double ? 'm6 6 6 6 6-6m-12 6 6 6 6-6' : 'm6 9 6 6 6-6');
+  const tabIcons = [
+    'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    'M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.2 5.9-.9Z',
+    'M12 20S4 15 4 10a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 20 10c0 5-8 10-8 10Z',
+    'M4 7h16v13H4zM8 7V4h8v3M4 13h16m-9 0v2h2v-2',
+    'M20 15a8 8 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z',
+    'M12 6v14M12 6C9.5 4.5 6.4 4.2 3 5v13c3.4-.8 6.5-.5 9 1 2.5-1.5 5.6-1.8 9-1V5c-3.4-.8-6.5-.5-9 1Z'
+  ];
   const profile = el('section','tp-preview-profile');
   profile.setAttribute('aria-labelledby','tp-preview-title');
   const artwork = el('div','tp-preview-art');
@@ -57,7 +66,8 @@
   const panel = el('section','tp-preview-panel'); panel.id = 'tp-preview-panel';
   panel.setAttribute('role','tabpanel'); panel.tabIndex = 0;
   const buttons = groups.map(([label],i) => {
-    const b = el('button','tp-preview-tab',label);
+    const b = el('button','tp-preview-tab');
+    b.append(outlineIcon(tabIcons[i]),el('span','',label));
     b.type = 'button'; b.id = 'tp-preview-tab-'+i;
     b.setAttribute('role','tab'); b.setAttribute('aria-controls',panel.id);
     b.addEventListener('click', () => chooseGroup(i));
