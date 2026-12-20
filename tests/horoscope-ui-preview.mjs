@@ -221,9 +221,20 @@ try{
     assert(Number(await prose.evaluate(el=>getComputedStyle(el).fontWeight))>=650);
     const fold=page.locator('#sgs-sheet details > summary').first();
     if(await fold.isVisible()){
-      assert.equal(await fold.evaluate(x=>getComputedStyle(x,'::after').inlineSize),'30px');
+      const isScore = await fold.evaluate(x=>x.classList.contains('horo-extra-summary'));
+      if(isScore){
+        assert(await fold.getByText('عرض التفاصيل',{exact:true}).isVisible());
+        assert(await fold.locator('.horo-extra-preview').isVisible());
+        assert.equal(await fold.evaluate(x=>getComputedStyle(x,'::after').display),'none');
+      }else{
+        assert.equal(await fold.evaluate(x=>getComputedStyle(x,'::after').inlineSize),'30px');
+      }
       await fold.click();
       assert(await fold.evaluate(x=>x.parentElement.open));
+      if(isScore){
+        assert(await fold.getByText('إخفاء التفاصيل',{exact:true}).isVisible());
+        assert(await fold.locator('xpath=..').locator('p').first().isVisible());
+      }
     }
     await page.screenshot({path:`horoscope-ui-preview/${width}-modal-${i}.png`});
     const close=page.locator("#sgs-sheet .aqm-foot-close");

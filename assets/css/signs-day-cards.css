@@ -834,10 +834,40 @@
   html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score="gold"] {
     --hs-ring:#c49c54;--hs-number:#6b461a;--hs-track:#f2ead9;--hs-center:#fffaf0;
   }
-  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score] > summary {
-    display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center!important;
-    gap:7px 12px!important;padding:9px 11px!important;border:0!important;
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra > .horo-extra-summary {
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;
+    gap:8px 12px!important;padding:11px!important;border:0!important;
     background:transparent!important;box-shadow:none!important;min-height:62px!important;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score] .horo-extra-summary {
+    grid-template-columns:auto minmax(0,1fr) auto;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .horo-extra-summary::after {
+    display:none!important;content:none!important;
+  }
+  #sgs-sheet .horo-extra-summary .horo-extra-copy {
+    display:grid;gap:3px;min-width:0;background:transparent!important;
+  }
+  #sgs-sheet .horo-extra-summary .horo-extra-preview {
+    color:#594642!important;font:700 .82rem/1.65 Cairo,sans-serif!important;background:transparent!important;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+  #sgs-sheet .horo-extra-summary .horo-extra-action {
+    display:inline-flex!important;justify-self:end;align-items:center;gap:5px;
+    color:#60213b!important;background:#f4e6ec!important;
+    border:1px solid #d2aebe;border-radius:9px;padding:5px 8px;
+    font:850 .76rem/1.5 Cairo,sans-serif!important;white-space:nowrap;
+  }
+  #sgs-sheet .horo-extra-action > * {background:transparent!important;color:inherit!important}
+  #sgs-sheet .horo-extra-action .horo-extra-chevron {width:13px!important;height:13px!important}
+  #sgs-sheet .sgday-extra:not([open]) .horo-extra-close,
+  #sgs-sheet .sgday-extra[open] .horo-extra-open {display:none!important}
+  #sgs-sheet .sgday-extra[open] .horo-extra-chevron {transform:rotate(180deg)}
+  @media(max-width:540px) {
+    html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score] .horo-extra-summary {
+      grid-template-columns:auto minmax(0,1fr);
+    }
+    #sgs-sheet .horo-extra-summary .horo-extra-action {grid-column:2}
   }
   html[data-aqr="signs"] #sgs-sheet .sgday-extra[data-horo-score] > :not(summary) {
     padding-inline:12px!important;
