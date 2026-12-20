@@ -59,9 +59,10 @@
     var q = norm(items[0]), suffix = norm(items[1]);
     var dial = /^\s*(?:\+|00)?\s*([\d\s-]+)\s*$/.test(digits(raw))
       ? digits(raw).replace(/[^0-9]/g,'').replace(/^00/,'') : '';
-    var countries = new Set();
+    var countries = new Set(), exactCountries = new Set();
     data.countries.forEach(function (c) {
       var lookup = suffix || q;
+      if (!dial && (c.code.toLowerCase() === lookup || c.names.includes(lookup))) exactCountries.add(c.code);
       if (dial ? c.dial.some(function (n) { return n === dial || (dial === '1' && n.startsWith('1')); })
         : c.code.toLowerCase() === lookup || c.names.some(function (n) {
             return n && (n === lookup || (lookup.length >= 3 && n.includes(lookup)));
@@ -70,7 +71,7 @@
     var found = [], seen = new Set();
     for (var i=0;i<data.cities.length;i++) {
       var place = data.cities[i], c = place.country;
-      if (!c || (suffix && !countries.has(c.code))) continue;
+      if (!c || (exactCountries.size && !exactCountries.has(c.code)) || (suffix && !countries.has(c.code))) continue;
       var cityRank = place.terms.some(function (s) { return s === q; }) ? 0 :
         place.terms.some(function (s) { return s.startsWith(q); }) ? 2 :
         q.length >= 3 && place.terms.some(function (s) { return s.includes(q); }) ? 4 : 99;
@@ -104,8 +105,11 @@
       li.setAttribute('role','option');
       li.setAttribute('aria-selected','false');
       b.textContent = item.place.name;
-      small.textContent = item.place.country.title + (item.cap ? ' · العاصمة' : '') +
-        (item.place.country.dial.length ? ' · +' + item.place.country.dial[0] : '');
+      small.textContent = item.place.country.title + (item.cap ? ' · العاصمة' : '');
+      if (item.place.country.dial.length) {
+        var phone = document.createElement('bdi'); phone.dir = 'ltr'; phone.textContent = '+' + item.place.country.dial[0];
+        small.append(document.createTextNode(' · '), phone);
+      }
       if (item.place.en && item.place.en !== item.place.name) {
         var roman = document.createElement('bdi'); roman.dir = 'ltr'; roman.textContent = item.place.en;
         b.append(document.createTextNode(' · '), roman);
