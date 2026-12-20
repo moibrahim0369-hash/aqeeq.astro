@@ -7761,7 +7761,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var nx = (sg + 1) % 12;
     top.innerHTML = '<div class="swm-ban"><div class="swm-ban-r"><span class="swm-ban-g"><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[sg].g) + '</span></span><div><small>تأثير سماء هذه اللحظة على</small><b>برج ' + A.SIGNS[sg].n + '</b></div>' +
       '<button type="button" class="swm-chg" data-chg aria-expanded="' + mineOpen + '">' + (mineOpen ? 'إخفاء' : 'تغيير البرج') + '</button></div>' +
-      '<button type="button" class="swm-nx" data-nxs><span>البرج التالي: <b>' + A.SIGNS[nx].n + '</b></span><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[nx].g) + '</span></button></div>';
+      (document.body.classList.contains('aq-live-sky-tabs') ? '' : '<button type="button" class="swm-nx" data-nxs><span>البرج التالي: <b>' + A.SIGNS[nx].n + '</b></span><span class="sg" aria-hidden="true">' + A.gl(A.SIGNS[nx].g) + '</span></button>') + '</div>' +
+      (document.body.classList.contains('aq-live-sky-tabs') ? '<p class="swm-impact-note">تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره. افتح أي بطاقة لتعرف في أي بيت يقع الكوكب وما دلالة وجوده فيه.</p>' : '');
     if (sigs.mine === key) return; sigs.mine = key;
     body.innerHTML = '<div class="swg">' + st.items.map(function (bd) {
       var d = mineData(st, bd.k);

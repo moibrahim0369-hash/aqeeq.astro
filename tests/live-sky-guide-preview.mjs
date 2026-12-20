@@ -139,6 +139,56 @@ try {
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
   }
+  for(const width of [320,390,1440]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    await page.goto('http://127.0.0.1:8765/live-sky/#sky',{waitUntil:'domcontentloaded'});
+    await page.locator('#swt-mine').click();
+    const mine=page.locator('#swp-mine');
+    const sign=mine.locator('.swm-pick .sky-sg[data-i="7"]');
+    await sign.waitFor({state:'visible',timeout:20000});
+    assert.equal(await mine.locator('.swm-pick .sky-sg').count(),12);
+    await sign.click();
+    const title=mine.locator('.swm-ban-r>div>b');
+    assert.equal(await title.innerText(),'برج العقرب');
+    const banner=mine.locator('.swm-ban');
+    assert.match(await banner.evaluate(e=>getComputedStyle(e).backgroundImage),/255, 254, 250/);
+    assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء هذه اللحظة على');
+    assert.equal(await mine.locator('.swm-nx').count(),0);
+    assert.match(await title.evaluate(e=>getComputedStyle(e).fontFamily),/El Messiri/);
+    assert.equal(await title.evaluate(e=>getComputedStyle(e).color),'rgb(74, 18, 36)');
+    assert.equal(await mine.locator('.swm-impact-note').innerText(),'تتغيّر قراءة الشمس والقمر والكواكب بحسب البرج الذي تختاره. افتح أي بطاقة لتعرف في أي بيت يقع الكوكب وما دلالة وجوده فيه.');
+    assert.equal(await mine.locator('.swm-impact-note').count(),1);
+    const cards=mine.locator('.swg-c');
+    assert.equal(await cards.count(),10);
+    await banner.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/impact-hero-${width}.png`,animations:'disabled'});
+    const change=mine.locator('.swm-chg');
+    assert.equal(await change.getAttribute('aria-expanded'),'false');
+    await page.waitForFunction(()=>{
+      const row=document.querySelector('#swp-mine .swm-ban-r');
+      const button=row?.querySelector('.swm-chg');
+      const glyph=row?.querySelector('.swm-ban-g');
+      if (!button || !glyph) return false;
+      const b=button.getBoundingClientRect(), g=glyph.getBoundingClientRect();
+      return b.width>0 && g.width>0 && b.right<=g.left+2 && Math.abs((b.top+b.bottom-g.top-g.bottom)/2)<=5;
+    });
+    await change.click();
+    assert.equal(await change.getAttribute('aria-expanded'),'true');
+    assert.equal(await sign.getAttribute('aria-pressed'),'true');
+    await mine.locator('.swm-pick').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/impact-picker-${width}.png`,animations:'disabled'});
+    const beforeHouse=await cards.first().locator('.swg-h').innerText();
+    await mine.locator('.swm-pick .sky-sg[data-i="8"]').click();
+    assert.notEqual(await cards.first().locator('.swg-h').innerText(),beforeHouse);
+    assert.equal(await mine.locator('.swm-impact-note').count(),1);
+    assert.equal(await title.innerText(),'برج القوس');
+    await cards.first().click();
+    const sheet=page.locator('.mns-sheet:not([hidden])');
+    await sheet.locator('.mns-body h3').waitFor({state:'visible',timeout:10000});
+    await sheet.locator('.aqm-foot-close').click();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.close();
+  }
   for(const width of [390,1440]){
     const page=await browser.newPage({viewport:{width,height:900}});
     const route='http://127.0.0.1:8765/live-sky/?view=transits&at=1797739200000';
