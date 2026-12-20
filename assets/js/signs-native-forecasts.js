@@ -26,12 +26,15 @@
     fullPanel.id = 'sgday-full';
     fullPanel.setAttribute('aria-labelledby','sgday-full-title');
   }
-  let dayKey = '', dayRequest = 0;
+  let dayKey = '', dayRequest = 0, homeRail = null;
   const periods = { today:'اليوم', week:'الأسبوع', month:'الشهر', year:'السنة' };
   const signs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
   const names = ['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
   const args = new URLSearchParams(location.search);
   const requestedSign = signs.indexOf(args.get('sign'));
+  const requestedAt = args.get('at') || '';
+  // The Home «توقعات الأبراج» link already passes its selected instant.
+  if (hasDay && /^\d{13}$/.test(requestedAt)) window.AqDay?.set(Number(requestedAt));
   const buttons = Array.from(base.querySelectorAll('[data-sgf-period]'));
   const title = base.querySelector('[data-sgf-title]');
   const content = base.querySelector('[data-sgf-copy]');
@@ -50,6 +53,7 @@
       pane.classList.remove('sgf-open','sgday-open');
       base.hidden = true;
       if (dayPanel) dayPanel.hidden = true;
+      homeRail?.remove();
       return null;
     }
     const original = Array.from(row.querySelectorAll('button[data-sgsub]'));
@@ -105,6 +109,7 @@
       if (showFull && transits && fullPanel.parentElement !== pane) transits.after(fullPanel);
       if ((!showFull || !transits) && fullPanel.parentElement === pane) fullPanel.remove();
     }
+    placeHomeRail(dayOpen, !open && !dayOpen && onPage && nativeSelection === 'pulse');
     return row;
   }
 
@@ -198,7 +203,7 @@
       }
       const pulse = pane.querySelector('.pv-list');
       if (pulse && !pane.querySelector('.horo-tab-intro')) {
-        pulse.before(make('p','اضغط على أي بطاقة لقراءة تأثيرها على برجك.','horo-tab-intro'));
+        pulse.before(make('h3','قراءات مكمّلة لبرجك','horo-tab-intro'));
       }
     };
     const markDialog = sheet => {
@@ -442,17 +447,72 @@
     return a;
   }
 
+  // Match the Home rail's event, Moon, and extended influence. Its original
+  // reader URL preserves the exact event, sign and calculation time.
+  function makeHomeRail(ms,index,events) {
+    const ctx = window.AqHomeForecastContext;
+    const highlights = window.AqDayHighlights;
+    if (!ctx || !highlights) return null;
+    const event = events.find(e => e.kind !== 'ingress' || e.i !== 0);
+    const data = ctx.cards(ms,index,event);
+    const result = [];
+    if (event) {
+      const desc = highlights.describe(event,index);
+      const lunation = event.kind === 'aspect' && event.i === 0 && event.j === 1 && [0,180].includes(event.degree);
+      const title = lunation ? (event.degree === 0 ? 'لحظة محاق القمر' : 'اكتمال البدر') : desc.title;
+      const badge = lunation ? 'طور القمر' : desc.label === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : desc.label;
+      result.push({kind:'highlight',id:desc.key,title,meta:badge+' · '+desc.stamp,lead:desc.preview});
+    } else if (data.quick) result.push({...data.quick,kind:'context'});
+    result.push({...data.moon,kind:'context'});
+    if (data.long) result.push({...data.long,kind:'context'});
+    const section = make('section','','sgday-home-rail');
+    section.id = 'sgday-home-rail';
+    section.setAttribute('aria-labelledby','sgday-home-title');
+    const title = make('h3','أهم عبورات اليوم','sgday-group-title');
+    title.id='sgday-home-title';
+    const cards = make('div','','sgday-stack sgday-events');
+    section.append(title,cards);
+    const isToday = new Date(ms).toDateString() === new Date().toDateString();
+    for (const item of result) {
+      const card = make('a','','sgday-card');
+      card.dataset.kind = 'home-event';
+      card.dataset.event = item.id;
+      card.href = window.AqForecastEventURL?.(item.kind,item.id,signs[index],ms,item.sky) ||
+        '/forecast-reading/?'+new URLSearchParams({kind:item.kind,sign:signs[index],at:String(ms),event:item.id});
+      const symbol = make('span',zodiacGlyphs[index]+'︎','sgday-symbol');
+      symbol.setAttribute('aria-hidden','true');
+      forecastMark(symbol,item.title,item.kind);
+      const copy = make('span','','sgday-copy');
+      const badge = item.id==='moon' && !isToday ? 'موضع القمر' : item.badge;
+      const meta = [badge,item.meta].filter(Boolean).join(' · ');
+      copy.append(make('span',meta,'sgday-meta'),make('strong',item.title,'sgday-title'),make('span',item.lead,'sgday-preview'));
+      card.append(symbol,copy,readingAction('عرض التفاصيل'));
+      cards.append(card);
+    }
+    return section;
+  }
+  function placeHomeRail(showDay,showPulse) {
+    if (!homeRail) return;
+    const next = showDay ? dayPanel?.querySelector(':scope > .sgday-more') :
+      showPulse ? pane.querySelector(':scope > .horo-tab-intro,:scope > .pv-list') : null;
+    if (!next) homeRail.remove();
+    else if (next.previousElementSibling !== homeRail) next.before(homeRail);
+  }
+
   function paintDay(index) {
-    const slot = Math.floor((window.AqDay?.get() ?? Date.now()) / 300000);
+    const ms = Math.round(window.AqDay?.get() ?? Date.now());
+    const slot = Math.floor(ms / 300000);
     const current = index + ':' + slot;
     if (dayKey === current) return;
     dayKey = current;
     const ticket = ++dayRequest;
+    homeRail?.remove();
+    homeRail = null;
     dayPanel.setAttribute('aria-busy','true');
     dayPanel.replaceChildren(make('p','جارٍ تجهيز توقعات يومك…','sgday-status'));
     requestAnimationFrame(() => setTimeout(() => {
       if (ticket !== dayRequest) return;
-      if ((dayPanel.hidden && fullPanel.parentElement !== pane) || location.hash !== '#signs') {
+      if ((dayPanel.hidden && fullPanel.parentElement !== pane && !pane.querySelector(':scope > .pv-list')) || location.hash !== '#signs') {
         dayKey = '';
         dayPanel.removeAttribute('aria-busy');
         return;
@@ -507,16 +567,17 @@
         }
         if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');
         let events = [];
-        try { events = window.AqDayHighlights?.events(window.AqDay?.get() ?? Date.now(),index) || []; } catch (_) {}
+        try { events = window.AqDayHighlights?.events(ms,index) || []; } catch (_) {}
+        try { homeRail = makeHomeRail(ms,index,events); } catch (_) {}
         const highlight = make('div','','sgday-stack sgday-events');
         const remaining = make('div','','sgday-stack');
         const overflow = [];
         for (const [i,event] of events.entries()) {
-          const top = i < 2;
+          const top = !homeRail && i < 2;
           (top ? highlight : remaining).append(eventCard(event,index,top ? readings : overflow,shared));
         }
         dayPanel.replaceChildren(list);
-        if (events.length) dayPanel.append(make('h3','أهم تأثيرات اليوم','sgday-group-title'),highlight);
+        if (highlight.childElementCount) dayPanel.append(make('h3','أهم تأثيرات اليوم','sgday-group-title'),highlight);
         const seeMore = make('button','','sgday-more');
         seeMore.append(readingAction('استكشف العبورات والزوايا'));
         seeMore.type = 'button';
@@ -528,7 +589,8 @@
         const h = make('h3','قراءات العبورات والزوايا لبرجك','sgday-group-title');
         h.id = 'sgday-full-title';
         fullPanel.replaceChildren(h,details);
-        if (overflow.length) fullPanel.append(make('h3','باقي تأثيرات اليوم','sgday-group-title'),remaining);
+        if (overflow.length) fullPanel.append(make('h3',homeRail ? 'أحداث اليوم بالتوقيت' : 'باقي تأثيرات اليوم','sgday-group-title'),remaining);
+        placeHomeRail(!dayPanel.hidden,dayPanel.hidden && nativeSelection==='pulse' && !active);
       } catch (err) {
         dayKey = '';
         const retry = make('button','إعادة المحاولة','sgday-retry');
@@ -557,7 +619,7 @@
     }
     const index = choices.findIndex(el => el.getAttribute('aria-pressed') === 'true');
     if (!row || mode?.dataset.sgtab === 'traits' || index < 0) return;
-    if (hasDay && !active && (dayActive || nativeSelection === 'transits')) { paintDay(index); return; }
+    if (hasDay && !active && (dayActive || nativeSelection === 'transits' || nativeSelection === 'pulse')) { paintDay(index); return; }
     if (!active) return;
     const key = period;
     const sig = index + ':' + key + (key === 'today' ? ':' + new Date().toDateString() : '');

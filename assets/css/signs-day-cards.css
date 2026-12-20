@@ -1,13 +1,13 @@
 /* Native horoscope only. The Live Sky page and shared readings remain unchanged. */
 @layer aqHoroscopeSkyParity {
   #signs[data-aq-horoscope-page] {
-    --h-wine:#601b34;
-    --h-ink:#392b28;
-    --h-muted:#664e40;
-    --h-edge:#dbc79d;
-    --h-paper:linear-gradient(155deg,#fff 65%,#fbf7ee);
-    --h-shadow:0 3px 5px #4b193410,0 10px 21px -7px #59223825;
-    --h-action:linear-gradient(155deg,#fffafb,#f2e1e7);
+    --h-wine:#551829;
+    --h-ink:#312520;
+    --h-muted:#5c4336;
+    --h-edge:#b99356;
+    --h-paper:#f8f1e6;
+    --h-shadow:0 2px 4px #43281b13,0 10px 20px -7px #50332338;
+    --h-action:#f1dfe6;
     --h-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m12 5-5 5 5 5' stroke='%23601b34' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
   /* Always-visible forecast picker. Keep the existing pressed state and native click handlers. */
@@ -65,12 +65,13 @@
     background:var(--h-paper)!important; border:1px solid var(--h-edge)!important; border-radius:17px!important;
     box-shadow:var(--h-shadow)!important; color:var(--h-ink)!important; padding:12px clamp(11px,3vw,18px)!important;
     text-align:start!important; transform:none!important; text-shadow:none!important; filter:none!important;
+    background-image:none!important; text-decoration:none!important; backdrop-filter:none!important;
   }
   #signs[data-aq-horoscope-page] #panel :is(.sgday-card,.pv-card,.sg-lrow)::before,
   #signs[data-aq-horoscope-page] #panel :is(.sgday-card,.pv-card,.sg-lrow)::after {content:none!important}
   #signs[data-aq-horoscope-page] #panel :is(.sgday-card,.pv-card,.sg-lrow):hover {border-color:#ac8348!important}
   #signs[data-aq-horoscope-page] #panel :is(.sgday-card[data-kind=daily],.pv-hero) {
-    background:linear-gradient(155deg,#fff 45%,#f9efda)!important;border-color:#c7a76a!important;
+    background:#f4ead8!important;border-color:#ac8348!important;
   }
   #signs[data-aq-horoscope-page] #panel .sgday-card {
     grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"symbol copy" ". action"!important;
@@ -112,12 +113,18 @@
   #signs[data-aq-horoscope-page] #panel :is(.sgday-symbol,.pv-ic .sg-bd,.sg-lrow .sg-bd) {
     box-sizing:border-box!important; display:grid!important;place-items:center!important;
     width:clamp(32px,9vw,44px)!important; height:clamp(32px,9vw,44px)!important;
-    flex:none!important; background:#fff!important; border:1px solid #cbaa71!important; border-radius:50%!important;
+    flex:none!important; background:#fcf7ec!important; border:1px solid #c4a16b!important; border-radius:50%!important;
     color:var(--h-wine)!important; box-shadow:0 3px 7px #50251219,inset 0 1px 0 #fff!important;
   }
   #signs[data-aq-horoscope-page] #panel :is(.pv-ic,.sg-lrow .sg-bd) svg {
     width:72%!important;height:72%!important;max-width:none!important;max-height:none!important;
     stroke:currentColor!important;opacity:1!important;filter:none!important;
+  }
+  #signs[data-aq-horoscope-page] #panel :is(.sgday-symbol,.pv-ic) svg {
+    background:transparent!important;box-shadow:none!important;filter:none!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .pv-ic :is(svg,svg *) {
+    color:var(--h-wine)!important;stroke:currentColor!important;opacity:1!important;filter:none!important;
   }
   #signs[data-aq-horoscope-page] .sgday-symbol .horo-reading-mark {
     width:74%!important;height:74%!important;stroke:currentColor!important;opacity:1!important;
@@ -142,9 +149,16 @@
     padding:4px 8px!important; border:1px solid #d8b2c1!important; border-radius:10px!important;
     background:var(--h-action)!important; color:var(--h-wine)!important;
     font:850 .77rem/1.45 Cairo,sans-serif!important; text-decoration:none!important; white-space:nowrap!important;
-    box-shadow:inset 0 1px 0 #fff!important; transform:none!important; opacity:1!important;
+    box-shadow:0 1px 2px #53243a12!important; transform:none!important; opacity:1!important;
   }
   #signs[data-aq-horoscope-page] #panel .sgday-action {grid-area:action}
+  #signs[data-aq-horoscope-page] #panel .sgday-home-rail {
+    min-inline-size:0; margin-block:10px 23px; padding:0; border:0!important; background:transparent!important; box-shadow:none!important;
+  }
+  #signs[data-aq-horoscope-page] #panel .sgday-home-rail .sgday-card {text-decoration:none!important}
+  #signs[data-aq-horoscope-page] #panel .sgday-home-rail .sgday-card :is(.sgday-title,.sgday-preview,.sgday-meta) {
+    background:transparent!important; opacity:1!important; -webkit-text-fill-color:currentColor!important;
+  }
   #signs[data-aq-horoscope-page] #panel :is(.sgday-action-arrow,.sg-lmore>i) {display:none!important}
   #signs[data-aq-horoscope-page] #panel :is(.sgday-action,.sg-lmore,.sg-lgo,.sg-lchev)::before {content:none!important}
   #signs[data-aq-horoscope-page] #panel :is(.sgday-action,.sg-lmore,.sg-lgo,.sg-lchev)::after {
@@ -173,7 +187,7 @@
   }
   #signs[data-aq-horoscope-page] #panel .sg-lrow.is-rx .rxb {display:none!important}
   #signs[data-aq-horoscope-page] #panel .sg-fc, #signs[data-aq-horoscope-page] #panel #sg-editorial [data-sgf-copy] {
-    border-color:var(--h-edge)!important; background:#fff!important; box-shadow:var(--h-shadow)!important;
+    border-color:var(--h-edge)!important; background:var(--h-paper)!important; box-shadow:var(--h-shadow)!important;
   }
   @media(min-width:720px){
     #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker {grid-template-columns:repeat(6,minmax(0,1fr))!important}
@@ -197,9 +211,9 @@
   }
   html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]:not([data-mode="traits"])) #sgs-sheet .sgs-hero {
     display:grid!important; grid-template-columns:auto minmax(0,1fr)!important; align-items:start!important;
-    gap:6px 10px!important; background:linear-gradient(150deg,#fff 55%,#fbf2df)!important;
-    border:1px solid #dac39b!important;border-radius:16px!important;padding:13px!important;margin:0 0 16px!important;
-    box-shadow:0 4px 12px #42182d1c!important;text-align:start!important;
+    gap:6px 10px!important; background:#f6ecdc!important;
+    border:1px solid #ba9457!important;border-radius:16px!important;padding:13px!important;margin:0 0 16px!important;
+    box-shadow:0 7px 16px -5px #4d2f2640!important;text-align:start!important;
   }
   html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]:not([data-mode="traits"])) #sgs-sheet .sgs-hero .horo-sheet-icon {
     display:grid!important;place-items:center!important;align-self:start!important; width:38px;height:38px;
@@ -306,8 +320,8 @@
   #signs[data-aq-horoscope-page] #panel .sgday-tab-row .sg-sti svg {width:20px!important;height:20px!important}
   #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button > span {max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
   #signs[data-aq-horoscope-page] #panel #sg-day-cards {margin:0 0 20px!important}
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-stack {gap:12px!important}
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-card {
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-stack {gap:12px!important}
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card {
     align-content:start!important; align-items:start!important;
     grid-template-columns:auto minmax(0,1fr)!important;
     grid-template-areas:"symbol copy" ". action"!important;
@@ -316,23 +330,23 @@
     box-shadow:inset 0 1px 0 #fff,0 2px 4px #6a20380f,0 10px 24px #6a20381a!important; gap:10px 13px!important;
     min-inline-size:0!important;
   }
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-copy {gap:5px!important}
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-title {
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-copy {gap:5px!important}
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-title {
     color:var(--hp-wine)!important; font-size:clamp(1.06rem,3.9vw,1.28rem)!important;
     font-weight:800!important; line-height:1.5!important;
   }
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-preview {
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-preview {
     color:var(--hp-ink)!important; font-size:clamp(.95rem,3.5vw,1.06rem)!important;
     font-weight:500!important; line-height:1.85!important; overflow-wrap:anywhere!important;
   }
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-meta {
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-meta {
     color:#765d3b!important; font-size:.79rem!important; font-weight:700!important; line-height:1.65!important;
   }
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-symbol {
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-symbol {
     background:#f5ebd9!important; border-color:#e0caa1!important;
     width:clamp(36px,9vw,46px)!important; box-shadow:none!important;
   }
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-action {
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-action {
     border:0!important; border-radius:8px!important; background:transparent!important;
     color:var(--hp-wine)!important; box-shadow:none!important;
     padding:4px 0!important; font-size:.86rem!important; min-height:44px!important;
@@ -345,7 +359,7 @@
     background:#fff8e8!important; color:#632239!important; border:1px solid #c9a85c!important;
     border-radius:999px!important; padding-inline:14px!important; text-decoration:none!important;
   }
-  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-group-title {
+  #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-group-title {
     font-size:1.25rem!important; border-block-end:1px solid var(--hp-line)!important;
     padding-block-end:10px!important; margin:23px 0 12px!important;
   }
@@ -496,7 +510,7 @@
     #signs[data-aq-horoscope-page] #panel .sgday-tab-row > button {grid-column:auto!important;min-height:62px!important}
     #signs[data-aq-horoscope-page] #sg-cur .aq-zodiac-facts {justify-content:start!important}
     #signs[data-aq-horoscope-page] #sg-cur .sg-bar-l2 {justify-content:start!important}
-    #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full) .sgday-card {grid-template-areas:"symbol copy" "action action"!important}
+    #signs[data-aq-horoscope-page] :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card {grid-template-areas:"symbol copy" "action action"!important}
   }
   @media(prefers-reduced-motion:reduce) {
     #signs[data-aq-horoscope-page] :is(.sgday-card,.pv-card,.sg-lrow,summary,.sgday-tab-row > button) {animation:none!important; transition:none!important}
@@ -527,8 +541,8 @@
   #signs #panel.sgday-open > :not(.sgq-sp,.sg-tabs-sub,#sg-day-cards,.sgq-foot) {display:none!important}
   #signs #panel #sg-day-cards[hidden] {display:none!important}
   #signs #panel #sg-day-cards {display:block!important;margin:clamp(24px,6vw,34px) 0 18px!important;min-width:0}
-  :is(#sg-day-cards,#sgday-full) .sgday-stack {display:grid!important;gap:clamp(10px,3vw,16px)!important;background:transparent!important}
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card {
+  :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-stack {display:grid!important;gap:clamp(10px,3vw,16px)!important;background:transparent!important}
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card {
     display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
     grid-template-areas:"symbol copy" ". action"!important;
     align-items:center!important;gap:clamp(8px,2.8vw,18px)!important;
@@ -541,25 +555,25 @@
     font-family:Cairo,Tajawal,Arial,sans-serif!important;
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card::before,
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card::after {content:none!important;display:none!important}
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card:focus-visible {outline:3px solid #985d36!important;outline-offset:3px!important}
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card:active {border-color:#a77d39!important}
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card :is(.sgday-copy,.sgday-title,.sgday-preview,.sgday-meta) {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card::before,
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card::after {content:none!important;display:none!important}
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card:focus-visible {outline:3px solid #985d36!important;outline-offset:3px!important}
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card:active {border-color:#a77d39!important}
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card :is(.sgday-copy,.sgday-title,.sgday-preview,.sgday-meta) {
     min-width:0!important;background:none!important;box-shadow:none!important;text-shadow:none!important;
     color:inherit;-webkit-text-fill-color:currentColor!important;white-space:normal!important;
   }
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-copy {grid-area:copy;display:grid!important;gap:3px!important}
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-title {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card .sgday-copy {grid-area:copy;display:grid!important;gap:3px!important}
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card .sgday-title {
     color:#842b42!important;font:900 clamp(1.03rem,4.45vw,1.44rem)/1.35 Cairo,Tajawal,sans-serif!important;
   }
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-preview {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card .sgday-preview {
     color:#493631!important;font:600 clamp(.82rem,3.3vw,1rem)/1.6 Cairo,Tajawal,sans-serif!important;
   }
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-meta {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card .sgday-meta {
     color:#69492c!important;font:800 clamp(.69rem,2.9vw,.85rem)/1.55 Cairo,Tajawal,sans-serif!important;
   }
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-card .sgday-symbol {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-card .sgday-symbol {
     grid-area:symbol;align-self:start;
     display:grid!important;place-items:center!important;flex:none!important;
     width:clamp(29px,9vw,44px)!important;aspect-ratio:1!important;border-radius:50%!important;
@@ -589,7 +603,7 @@
 #sgs-sheet [data-aqrich] .sgday-bullets {padding-inline-start:1.4em}
 
 @layer aq-sign-day {
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-group-title {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-group-title {
     color:#642638!important;
     font:850 clamp(1.02rem,4.6vw,1.25rem)/1.45 Cairo,sans-serif!important;
     margin:clamp(18px,5vw,26px) 0 10px!important;
@@ -598,7 +612,7 @@
   }
   #signs #sgday-full {margin:18px 0;min-width:0}
   #signs #sg-day-cards > .sgday-retry {margin-top:14px}
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-action {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-action {
     box-sizing:border-box!important;grid-area:action;justify-self:end;
     display:inline-flex!important;align-items:center!important;justify-content:center!important;
     gap:8px!important;min-height:44px!important;max-inline-size:100%!important;
@@ -608,11 +622,11 @@
     font:800 clamp(.75rem,3.4vw,.93rem)/1.45 Cairo,sans-serif!important;
     box-shadow:inset 0 1px 0 #fff,0 2px 5px #58302114!important;
   }
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-action > span {
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-action > span {
     color:inherit!important;-webkit-text-fill-color:currentColor!important;
     background:none!important;box-shadow:none!important;
   }
-  #signs :is(#sg-day-cards,#sgday-full) .sgday-action-arrow {flex:none!important}
+  #signs :is(#sg-day-cards,#sgday-full,#sgday-home-rail) .sgday-action-arrow {flex:none!important}
   #signs #sg-day-cards > .sgday-more {
     display:flex!important;justify-content:center!important;margin:clamp(18px,5vw,26px) auto 0!important;
     width:fit-content!important;max-width:100%!important;padding:0!important;
