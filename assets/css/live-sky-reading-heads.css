@@ -1,0 +1,33 @@
+@layer aqSkyReadingHeads {
+ body.aq-live-sky-tabs :is(.swp-sheet #sky-panel .aqr-block > .swp-hero,.swp-sheet .swp-node-card > .swp-hero,.mns-sheet .mns-hero,.mn-sheet .aqm-sheet-head,#swp-transits [data-sky-transits] .nt-top) {
+   box-sizing:border-box;padding:12px!important;gap:10px!important;border:1px solid #ddc9a0!important;border-radius:17px!important;
+   background:linear-gradient(145deg,#fff 12%,#fffefa 52%,#f8f0dc 100%)!important;
+   box-shadow:inset 0 1px 0 #fff,0 5px 12px -9px #56203766!important;
+ }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic,#swp-transits [data-sky-transits] .nt-top .nt-big) {
+   box-sizing:border-box;background:linear-gradient(150deg,#fff,#fff9ed)!important;border:1px solid #ceb17b!important;
+   border-radius:13px!important;color:#63223a!important;box-shadow:0 3px 8px #7c4c2918!important;
+ }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic) :is(svg,.sg,svg *) {
+   color:#63223a!important;-webkit-text-fill-color:#63223a!important;
+ }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero h3,.mns-sheet .mns-hero h3,.mn-sheet .aqm-sheet-head h3,#swp-transits [data-sky-transits] .nt-top .nt-reading-title) {
+   color:#542034!important;-webkit-text-fill-color:#542034!important;text-shadow:none!important;
+ }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-ht small,.swp-sheet .swp-hero .swp-ht p,.mns-sheet .mns-meta,.mn-sheet .aqm-sheet-sub,#swp-transits [data-sky-transits] .nt-top .nt-ss) {
+   color:#534034!important;-webkit-text-fill-color:#534034!important;text-shadow:none!important;
+ }
+ body.aq-live-sky-tabs .swp-sheet #sky-panel .aqr-block .swp-hero .swp-pills {
+   margin-block-start:clamp(7px,2.2vw,10px)!important;
+   gap:6px!important;
+ }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic) {
+   inline-size:clamp(40px,12vw,48px)!important;block-size:clamp(40px,12vw,48px)!important;
+   min-inline-size:0!important;flex:0 0 auto!important;display:grid!important;place-items:center!important;
+   border-radius:13px!important;border-color:#dfcaaa!important;background:linear-gradient(150deg,#fff,#fbf2dd)!important;
+   box-shadow:inset 0 1px 0 #fff,0 2px 5px #6b3b3012!important;
+ }
+ body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-med,.mns-sheet .mns-hero .swm-g,.mn-sheet .aqm-sheet-head .aqm-sheet-ic) svg {
+   inline-size:clamp(23px,7vw,28px)!important;block-size:clamp(23px,7vw,28px)!important;
+ }
+}

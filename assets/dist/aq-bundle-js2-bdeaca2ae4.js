@@ -2780,6 +2780,13 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   }
   setInterval(() => { if (!skyDateInput.value && !document.hidden) { const ms = Date.now(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false }); moonCard(ms, ch.bodies.find(x => x.key === "moon"), ch.bodies.find(x => x.key === "sun")); } }, 60000);
 
+  let liveSkyAspectChart = null;
+  document.addEventListener("aq:sky-chart-aspects", event => {
+    if (!document.body.classList.contains('aq-live-sky-tabs') || !event.detail?.bodies) return;
+    liveSkyAspectChart = event.detail;
+    renderSkyAspects(liveSkyAspectChart);
+    document.dispatchEvent(new Event('aq:sky-aspects-repaint'));
+  });
   function renderSky() {
     const ms = skyMs(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false });
     const b = k => ch.bodies.find(x => x.key === k);
@@ -2787,7 +2794,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     $("#sky-chips").innerHTML = PLANET_KEYS.map(k => { const p = b(k), f = fmt(p.lon); return `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === skyKey}"><span class="sg" aria-hidden="true">${gl(PLANETS[k].g)}</span><span class="cn">${PLANETS[k].n}${p.retro ? ' <i class="rxb">راجع</i>' : ""}</span><span class="cs">${SIGNS[f.s].n}</span>${num(f.txt)}</button>`; }).join("");
     $$("#sky-chips .chip").forEach(c => c.addEventListener("click", () => { skyKey = c.dataset.k; renderSky(); }));
     renderSkyPanel(ch, ms);
-    renderSkyAspects(ch);
+    renderSkyAspects(liveSkyAspectChart || ch);
   }
   function renderSkyAspects(ch) {
     const ASP = [["conj", 0, "اقتران"], ["sext", 60, "تسديس"], ["square", 90, "تربيع"], ["trine", 120, "تثليث"], ["opp", 180, "مقابلة"]];

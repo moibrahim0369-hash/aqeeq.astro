@@ -7589,7 +7589,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       for (var a = 0; a < ASP.length; a++) { var o = Math.abs(d - ASP[a][1]), lim = ASP[a][3] + (lum ? 1 : 0) - (ASP[a][0] === 'conj' || lum ? 0 : 0); if (o <= lim) { asp.push({ A: items[i], B: items[j2], t: ASP[a], o: o }); break; } }
     }
     asp.sort(function (x, y) { return x.o - y.o; });
-    return { ch: ch, city: c, y: dp[0], m: dp[1], d: dp[2], hh: tp[0], mm: tp[1], items: items, node: node, asp: asp };
+    return { ch: ch, utcMs: utc, city: c, y: dp[0], m: dp[1], d: dp[2], hh: tp[0], mm: tp[1], items: items, node: node, asp: asp };
   }
 
   /* ---------- العجلة بمعيار Astro.com: درجات ودقائق، تدريج 1°/5°/10°، تباعد ذكي وخطوط توصيل، وتركيز على كوكب ---------- */
@@ -7890,7 +7890,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
             '</span><i aria-hidden="true"><u class="' + cls + i + '" style="width:' + percent + '%"></u></i><b><bdi dir="ltr">' + percent + '%</bdi></b></div>';
         }).join('');
       }
-      host.innerHTML = '<section class="aq-elem-overview" aria-label="ملخّص توزيع السماء"><h3>ملخّص التوزيع</h3><p>حسب وقت الخريطة المختار</p><div class="aq-elem-stats">' +
+      host.innerHTML = '<header class="aq-elem-intro-head" aria-labelledby="aq-sky-elements-title"><span class="aq-elem-intro-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 3-6 0 3 1 4 2 4 2-2 3-5 1-9Z"/></svg></span><h3 id="aq-sky-elements-title">لوحة العناصر والأنماط</h3><p>تبيّن لك النسب كيف تتوزّع الكواكب على عناصر الأبراج وأنماطها في الوقت الذي اخترته.</p></header><section class="aq-elem-overview" aria-label="ملخّص التوزيع"><div class="aq-elem-stats">' +
         lead('العنصر الأبرز', elements, elc, ['fire','earth','air','water']) + lead('النمط الأبرز', modes, mdc, ['cardinal','fixed','mutable']) + '</div></section>' +
         '<section class="swt-card aq-elem-card"><h4>توزيع العناصر</h4><p class="aq-elem-note">النسب توضّح توزيع الكواكب بحسب عناصر الأبراج التي تقع فيها.</p>' + rows(elements, elc, 'e') + '</section>' +
         '<section class="swt-card aq-elem-card"><h4>توزيع الأنماط</h4><p class="aq-elem-note">المبادر يبدأ، والثابت يحافظ، والمتغيّر يتكيّف.</p>' + rows(modeLabels, mdc, 'm') + '</section>' +
@@ -7933,9 +7933,15 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     cur = st; renderCard(st); syncSky(); var pc = document.querySelector('#sky-chips .chip[aria-pressed="true"]'); if (pc) sel = pc.getAttribute('data-k'); if (sel) highlight(sel);
     return true;
   }
+  var skyAspectMinute;
   function syncSky() {
     var s = document.getElementById('sky-date'); if (!s) return;
-    var v = live ? '' : dateI.value; if (s.value === v) return; s.value = v; s.dispatchEvent(new Event('change', { bubbles: true }));
+    var v = live ? '' : dateI.value;
+    if (s.value !== v) { s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (document.body.classList.contains('aq-live-sky-tabs') && cur && cur.utcMs !== skyAspectMinute) {
+      skyAspectMinute = cur.utcMs;
+      document.dispatchEvent(new CustomEvent('aq:sky-chart-aspects', {detail:cur.ch}));
+    }
   }
   function highlight(k) {
     sel = k;
@@ -8011,6 +8017,20 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     return axSheet;
   }
   var axPair = null;
+  function skyOrbMeter(orb, lim, pair, phase) {
+    var angles = {conj:0,sext:60,square:90,trine:120,opp:180};
+    var ideal = angles[String(pair || '').split('|').pop()];
+    var closeness = Math.max(0, Math.min(100, (1 - orb / lim) * 100));
+    var percent = orb === 0 ? '100' : (closeness > 99.9 ? '99.9' : closeness.toFixed(1).replace(/\.0$/, ''));
+    var degree = function (n) { return '<bdi dir="ltr">' + String(Number(Number(n).toFixed(2))) + '°</bdi>'; };
+    var trend = phase === 'a' ? 'تقترب من التطابق' : phase === 's' ? 'تبتعد عن التطابق' : phase === 'p' ? 'قريبة جدًا من التطابق' : '';
+    return '<div class="axs-orb aq-orb-meter"><div class="axs-orb-h"><b>دقّة الزاوية</b><strong><bdi dir="ltr">' + percent + '%</bdi><small>قرب من التطابق</small></strong></div>' +
+      '<div class="aq-orb-facts"><span>الفرق عن الدرجة الدقيقة ' + degree(orb) + '</span>' + (ideal === undefined ? '' : '<span>الزاوية الدقيقة ' + degree(ideal) + '</span>') + '</div>' +
+      '<div class="axs-orb-bar" aria-hidden="true"><i style="width:' + percent + '%"></i><span class="aq-orb-marker" style="left:' + closeness.toFixed(2) + '%"></span></div>' +
+      '<div class="axs-orb-s"><span>حدّ الزاوية ' + degree(lim) + '</span><span>تطابق تام ' + degree(0) + '</span></div>' +
+      (trend ? '<p class="aq-orb-trend">' + trend + '</p>' : '') +
+      '<p class="aq-orb-note">التطابق يعني أن الفرق عن الدرجة الدقيقة يساوي صفرًا. النسبة لا تقيس شدّة التأثير.</p></div>';
+  }
   function renderAx(i, refresh) {
     var L = axList(); if (!L.length) return; axI = ((i % L.length) + L.length) % L.length;
     var el = L[axI], s = ensureAx(), body = s.querySelector('.axs-body'), tone = (el.className.match(/axt-(\w)/) || [])[1] || 'n';
@@ -8019,7 +8039,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var bx = el.querySelector('.ax-b'), qs = [].slice.call(bx.querySelectorAll('.ax-q')), orb = parseFloat(el.getAttribute('data-orb')), lim = parseFloat(el.getAttribute('data-lim')) || 8, pct = isNaN(orb) ? 0 : Math.max(2, Math.min(100, (1 - orb / lim) * 100)), tight = !isNaN(orb) && orb <= lim / 3;
     var txt = [].filter.call(bx.children, function (c) { return !c.classList.contains('ax-q'); }).map(function (c) { return c.outerHTML; }).join('');
     body.innerHTML = '<div class="axs-hero axt-' + tone + '">' + el.querySelector('.ax-pair').outerHTML + '<div class="axs-t"><b>' + el.querySelector('.ax-t b').innerHTML + '</b><small>' + el.querySelector('.ax-t small').innerHTML + '</small></div></div>' +
-      (isNaN(orb) ? '' : '<div class="axs-orb"><div class="axs-orb-h"><b>دقة الزاوية</b><span>' + (tight ? 'زاوية قوية' : orb <= lim * .66 ? 'زاوية متوسطة' : 'زاوية خفيفة') + ' · <bdi dir="ltr">' + orb.toFixed(1).replace(/\.0$/, '') + '°</bdi></span></div><div class="axs-orb-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="axs-orb-s"><span><bdi dir="ltr">0°</bdi></span><span><bdi dir="ltr">' + lim + '°</bdi></span></div></div>') +
+      (document.body.classList.contains('aq-live-sky-tabs') && !isNaN(orb) ? skyOrbMeter(orb, lim, axPair, el.getAttribute('data-ph')) : isNaN(orb) ? '' : '<div class="axs-orb"><div class="axs-orb-h"><b>دقة الزاوية</b><span>' + (tight ? 'زاوية قوية' : orb <= lim * .66 ? 'زاوية متوسطة' : 'زاوية خفيفة') + ' · <bdi dir="ltr">' + orb.toFixed(1).replace(/\.0$/, '') + '°</bdi></span></div><div class="axs-orb-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="axs-orb-s"><span><bdi dir="ltr">0°</bdi></span><span><bdi dir="ltr">' + lim + '°</bdi></span></div></div>') +
       '<div class="axs-txt">' + txt + '</div>' + (qs.length ? '<div class="swm-q"><ul>' + qs.map(function (z) { return '<li>' + z.innerHTML + '</li>'; }).join('') + '</ul></div>' : '');
     var nx = L[(axI + 1) % L.length], nb = s.querySelector('[data-axn]'); nb.hidden = L.length < 2; nb.querySelector('b').textContent = nx.querySelector('.ax-t b').textContent;
     if (!refresh) openSh(s);
@@ -8029,6 +8049,47 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     if (!axPair || !axSheet || axSheet.hidden || axSheet.classList.contains('is-closing')) return;
     var i = axList().findIndex(function (el) { return el.getAttribute('data-pair') === axPair && el.getAttribute('data-lib') === '1'; });
     if (i !== -1) renderAx(i, true);
+  });
+  document.addEventListener('aq:sky-aspects-repaint', function () {
+    if (!axPair || !axSheet || axSheet.hidden || axSheet.classList.contains('is-closing')) return;
+    var list = axList(), i = list.findIndex(function (el) { return el.getAttribute('data-pair') === axPair; });
+    var old = axSheet.querySelector('.aq-orb-meter'), unavailable = axSheet.querySelector('.aq-orb-unavailable');
+    if (i < 0) {
+      if (old) {
+        old.hidden = true;
+        if (!unavailable) {
+          unavailable = document.createElement('p');
+          unavailable.className = 'aq-orb-unavailable';
+          unavailable.setAttribute('role','status');
+          unavailable.textContent = 'هذه الزاوية غير معروضة ضمن قائمة هذا الوقت.';
+          old.after(unavailable);
+        }
+      }
+      axI = -1;
+      var first = axSheet.querySelector('[data-axn]'); first.hidden = !list.length;
+      if (list.length) first.querySelector('b').textContent = list[0].querySelector('.ax-t b').textContent;
+      return;
+    }
+    if (unavailable) unavailable.remove();
+    if (old) old.hidden = false;
+    var el = list[i], orb = parseFloat(el.getAttribute('data-orb'));
+    if (!old || !Number.isFinite(orb)) { renderAx(i, true); return; }
+    var template = document.createElement('template');
+    template.innerHTML = skyOrbMeter(orb, parseFloat(el.getAttribute('data-lim')) || 8, axPair, el.getAttribute('data-ph'));
+    var fresh = template.content.firstElementChild;
+    ['.axs-orb-h','.aq-orb-facts','.axs-orb-s','.aq-orb-trend'].forEach(function (sel) {
+      var prev = old.querySelector(sel), next = fresh.querySelector(sel);
+      if (prev && next && prev.innerHTML !== next.innerHTML) prev.innerHTML = next.innerHTML;
+      else if (prev && !next) prev.remove();
+      else if (!prev && next) old.insertBefore(next, old.querySelector('.aq-orb-note'));
+    });
+    old.querySelector('.axs-orb-bar i').style.width = fresh.querySelector('.axs-orb-bar i').style.width;
+    old.querySelector('.aq-orb-marker').style.left = fresh.querySelector('.aq-orb-marker').style.left;
+    axSheet.querySelector('.axs-t small').innerHTML = el.querySelector('.ax-t small').innerHTML;
+    axI = i;
+    var next = axSheet.querySelector('[data-axn]');
+    next.hidden = list.length < 2;
+    next.querySelector('b').textContent = list[(i + 1) % list.length].querySelector('.ax-t b').textContent;
   });
   function closeAx() { closeSh(axSheet); }
   var axHost = document.getElementById('sky-asp');

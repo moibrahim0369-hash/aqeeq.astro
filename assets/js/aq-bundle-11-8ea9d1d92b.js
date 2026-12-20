@@ -1329,13 +1329,14 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
   }
   function harden() {
     var p = document.getElementById('sky-panel'); if (!p) return;
+    var glass = document.body.classList.contains('aq-live-sky-tabs');
     var t = p.querySelector('.swp-ht h3'); if (t) {
-      t.style.setProperty('color', '#ffffff', 'important');
-      t.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+      t.style.setProperty('color', glass ? '#542034' : '#ffffff', 'important');
+      t.style.setProperty('-webkit-text-fill-color', glass ? '#542034' : '#ffffff', 'important');
       t.style.setProperty('font-size', '22px', 'important');
       t.style.setProperty('line-height', '1.35', 'important');
-      t.style.setProperty('white-space', 'nowrap', 'important');
-      if (t.scrollWidth > t.clientWidth + 1) {
+      t.style.setProperty('white-space', glass ? 'normal' : 'nowrap', 'important');
+      if (!glass && t.scrollWidth > t.clientWidth + 1) {
         var fs = 22;
         while (fs > 16 && t.scrollWidth > t.clientWidth + 1) { fs -= 1; t.style.setProperty('font-size', fs + 'px', 'important'); }
       }
@@ -1356,8 +1357,8 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
       for (var k = 0; k < kids.length; k++) { kids[k].style.setProperty('color', fgc, 'important'); kids[k].style.setProperty('-webkit-text-fill-color', fgc, 'important'); kids[k].style.setProperty('opacity', '1', 'important'); }
     }
     var sm = p.querySelector('.swp-ht small'); if (sm) {
-      sm.style.setProperty('color', '#F7E4C4', 'important');
-      sm.style.setProperty('-webkit-text-fill-color', '#F7E4C4', 'important');
+      sm.style.setProperty('color', glass ? '#534034' : '#F7E4C4', 'important');
+      sm.style.setProperty('-webkit-text-fill-color', glass ? '#534034' : '#F7E4C4', 'important');
       sm.style.setProperty('font-size', '12.5px', 'important');
     }
   }
