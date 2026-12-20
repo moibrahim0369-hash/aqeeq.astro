@@ -1,0 +1,23 @@
+.aq-tcp{margin:25px 0 18px;padding:clamp(12px,4vw,22px);border:1px solid #ddc9a3;border-radius:22px;background:#fffaf0;box-shadow:0 5px 16px #51241d0e;color:#51392c;font-family:Cairo,system-ui,sans-serif;scroll-margin-block-start:118px}
+.aq-tcp *{box-sizing:border-box}
+.aq-tcp-kicker{margin:0;color:#795b29;font-weight:800;text-align:center;font-size:.76rem}
+.aq-tcp h2{margin:1px 0 5px;color:#671f36;font-size:clamp(1.22rem,5vw,1.63rem);text-align:center}
+.aq-tcp-intro{margin:0 auto 12px;color:#573f31;max-width:35rem;text-align:center;font-size:clamp(.84rem,3.6vw,.96rem);line-height:1.8}
+.aq-tcp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
+.aq-tcp-pair{border:1px solid #dfcfad;border-radius:12px;background:#fffdfa;min-width:0;scroll-margin-block-start:125px}
+.aq-tcp-pair>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center;min-height:69px;height:100%;padding:6px;list-style:none;cursor:pointer}
+.aq-tcp-pair>summary::-webkit-details-marker{display:none}
+.aq-tcp-pair img{width:clamp(21px,7.8vw,36px);height:auto;aspect-ratio:1}
+.aq-tcp-pair strong,.aq-tcp-pair small{display:block;line-height:1.5}
+.aq-tcp-pair strong{color:#681f39;font-size:clamp(.71rem,3.2vw,.93rem)}
+.aq-tcp-pair small{color:#5b4435;margin-top:2px;font-size:clamp(.63rem,2.7vw,.78rem)}
+.aq-tcp-arrow{color:#865f2c;font-size:1.15rem}
+.aq-tcp-pair summary:hover{background:#f8eedb;border-radius:12px}
+.aq-tcp-copy{padding:7px 9px;border-top:1px solid #e7d6b4;line-height:1.8}
+.aq-tcp-copy p,.aq-tcp-dialog .aq-fw-sheet-content p{margin:.5em 0}
+.aq-tcp-links{display:flex;gap:7px 13px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.aq-tcp-links a{min-height:40px;display:grid;align-items:center;text-decoration:underline;text-underline-offset:.24em;color:#641b36;font-size:.83rem;font-weight:800}
+.aq-tcp :is(a,summary):focus-visible{outline:2px solid #8d6545;outline-offset:2px}
+
+.aq-tcp-pair[open]>summary{height:auto}
+.aq-tcp-dialog .aq-tcp-tension{border-inline-start:2px solid #d2b477;padding-inline-start:10px}
