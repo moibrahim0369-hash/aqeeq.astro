@@ -34,7 +34,10 @@
 
   function updatePlanet(card) {
     var track = card.querySelector('.swp-track'), dot = card.querySelector('.swp-dot');
-    var pill = card.closest('#sky-panel').querySelector('.swp-pill.is-sign');
+    var panel = card.closest('#sky-panel');
+    var hero = panel.querySelector('.swp-hero');
+    if (hero) updateResidence(hero, panel, '.trm-slot,.trm-ring', ' في ');
+    var pill = panel.querySelector('.swp-pill.is-sign');
     var position = degree(pill && pill.textContent);
     if (!track || !dot || !position) return;
     var pct = parseFloat(dot.style.getPropertyValue('--p'));
@@ -56,20 +59,19 @@
     return scale;
   }
 
-  function updateImpactCountdown(hero) {
-    var body = hero.closest('.mns-body');
+  function updateResidence(hero, body, legacySelector, nameSuffix) {
     var sky = window.AqSky, stay = window.AqReadingBlock?.stay;
     if (!body) return;
     var slot = body.querySelector('.mns-txt .trm-slot[data-k]');
     var title = hero.querySelector('h3')?.textContent || '';
     var planets = sky?.PLANETS || {};
     var key = slot?.dataset.k || Object.keys(planets).find(function (k) {
-      return title.startsWith(planets[k].n + ' في بيتك ');
+      return title.startsWith(planets[k].n + nameSuffix);
     });
     var moment = window.AqeeqSkyMoonMoment?.();
     var ms = Number.isFinite(moment?.utcMs) ? moment.utcMs : Number(slot?.dataset.ms || Date.now());
     // This reader uses one text line instead of the shared elapsed-time ring.
-    body.querySelectorAll('.mns-txt .trm-slot,.mns-txt .trm-ring').forEach(function (el) { el.remove(); });
+    body.querySelectorAll(legacySelector).forEach(function (el) { el.remove(); });
     if (!stay || !Number.isFinite(ms) || !planets[key]) return;
     var period = stay(key, ms);
     var next = period && sky.SIGNS[period.next];
@@ -78,11 +80,17 @@
     var duration = hours < 1 ? 'أقل من ساعة' : hours < 48 ? 'نحو ' + Math.round(hours) + ' ساعة' :
       days < 60 ? 'نحو ' + Math.round(days) + ' يومًا' : days < 730 ? 'نحو ' + Math.round(days / 30.44) + ' شهرًا' :
         'نحو ' + Math.round(days / 36.525) / 10 + ' سنة';
-    hero.querySelector('.mns-meta')?.after(node('p', 'aq-impact-countdown', 'متبقٍّ ' + duration + ' حتى الانتقال إلى برج ' + next.n));
+    var host = hero.querySelector('.swp-ht,.mns-meta');
+    if (!host) return;
+    var row = hero.querySelector('.aq-impact-countdown');
+    var message = 'متبقٍّ ' + duration + ' حتى الانتقال إلى برج ' + next.n;
+    if (row) row.textContent = message;
+    else if (host.matches('.swp-ht')) host.append(node('p', 'aq-impact-countdown', message));
+    else host.after(node('p', 'aq-impact-countdown', message));
   }
 
   function updateImpact(hero) {
-    updateImpactCountdown(hero);
+    updateResidence(hero, hero.closest('.mns-body'), '.mns-txt .trm-slot,.mns-txt .trm-ring', ' في بيتك ');
     var source = hero.querySelector('.mns-meta bdi');
     var position = degree(source && source.textContent);
     if (!position) return;
@@ -131,6 +139,23 @@
     if (!title || !fill || !elapsed) return;
     var pct = parseFloat(fill.style.width);
     if (!Number.isFinite(pct)) return;
+    var sheet = card.closest('.aq-tr-sheet');
+    if (sheet) {
+      var mid = card.querySelector('.nt-mc strong');
+      var left = mid && mid.textContent.match(/(?:^| · )باقي (.+)$/);
+      var header = sheet.querySelector('.aq-tr-sheet-head > div:last-child');
+      var finish = card.querySelector('.nt-me > div:last-child small')?.textContent.trim();
+      var end = card.querySelector('.nt-me > div:last-child strong')?.textContent.trim() || '';
+      if (left && header && finish) {
+        var when = end.startsWith('بعد أكثر من ') ? 'أكثر من ' + left[1] : 'نحو ' + left[1];
+        when = when.replace(/[٠-٩۰-۹]/g, function (d) { return String(d.charCodeAt(0) & 15); });
+        header.append(node('p', 'aq-transit-countdown', finish + ' بعد ' + when));
+      }
+      card.querySelector('.nt-bar')?.remove();
+      card.querySelector('.nt-mc')?.remove();
+      card.classList.add('aq-sky-transit-meter', 'aq-transit-dates');
+      return;
+    }
     if (/^\s*المدة الكلية/.test(elapsed.textContent)) {
       var headingEl = heading(title.textContent, Math.min(100, Math.max(0, pct)).toFixed(1).replace(/\.0$/, '') + '%', 'مضى من المدة');
       title.replaceWith(headingEl);
