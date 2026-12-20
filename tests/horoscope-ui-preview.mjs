@@ -45,13 +45,15 @@ try{
   assert.match(await birth.textContent(),/مواليد برج الجوزاء من .+ إلى .+/);
   assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
   const hero=page.locator('#signs .horo-overview');
-  assert.equal(await hero.getByRole('heading').textContent(),'توقعات برجك اليوم');
+  assert.equal(await hero.getByRole('heading').textContent(),'توقعات برجك');
+  assert.match(await hero.locator('p').textContent(),/لليوم والأسبوع والشهر والسنة.*العبورات والزوايا/);
   assert(await hero.evaluate(el=>el.getBoundingClientRect().bottom <= document.querySelector('#sg-cur > .sg-bar').getBoundingClientRect().top+1));
   const signTitle=page.locator('#sg-cur .horo-sign-line');
   assert.equal(await signTitle.textContent(),'نبض السماء على برجك');
   assert(await signTitle.isVisible());
   assert.equal(await signTitle.evaluate(x=>getComputedStyle(x,'::before').backgroundColor),'rgb(217, 58, 58)');
-  assert.equal(await hero.evaluate(x=>getComputedStyle(x).backgroundColor),'rgb(255, 255, 255)');
+  assert.equal(await hero.evaluate(x=>getComputedStyle(x).backgroundColor),'rgba(0, 0, 0, 0)');
+  assert.equal(await hero.evaluate(x=>getComputedStyle(x).borderTopWidth),'0px');
   assert.equal(await hero.getByRole('heading').evaluate(x=>getComputedStyle(x,'::before').display),'none');
 
   assert.equal(await page.locator('#signs .center > .aq-sky-pulse-title').isVisible(),false);
@@ -103,19 +105,19 @@ try{
    await page.waitForFunction(name=>[...document.querySelectorAll('#panel .sgday-tab-row button')].some(x=>x.textContent.trim()===name&&x.getAttribute('aria-selected')==='true'),names[i]);
    const selectors=['#sg-day-cards [data-kind=daily]','#sg-editorial .sgday-card','#panel .sg-lrow','#panel .sg-lrow'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
-   const guide=page.locator('#panel .horo-tab-guide');
-   assert.equal(await guide.count(),1);
-   assert(await guide.isVisible());
-   assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
-   assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
-   assert((await guide.locator('p').textContent()).length>25);
-   const down=guide.locator('.horo-guide-jump');
-   assert(await down.isVisible());
-   assert.equal(await down.locator('svg path').count(),1);
-   if(width===390){
-    await down.click();
-    const flag=await page.evaluate(()=>document.activeElement.matches('.sgday-card,.sg-lrow,.sg-tabs-per button'));
-    assert(flag,'guide must focus the relevant reading or period control');
+   assert.equal(await page.locator('.horo-tab-guide,.horo-guide-jump').count(),0);
+   if(i>=2){
+    if(i===3) await page.locator('#panel [data-sgper="far"]').click();
+    const pairs=page.locator('#panel .sg-lrow .sg-pair:visible');
+    if(await pairs.count()){
+     const all=await pairs.evaluateAll(els=>els.map(el=>({
+      background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,
+      disks:[...el.querySelectorAll('.sg-bd')].map(b=>[getComputedStyle(b).borderRadius,getComputedStyle(b).width,getComputedStyle(b).height])
+     })));
+     assert(all.every(x=>x.background==='rgba(0, 0, 0, 0)'&&x.image==='none'&&x.disks.length===2&&x.disks.every(([radius,w,h])=>radius==='50%'&&w==='32px'&&h==='32px')));
+     if(width===390&&i===3) await pairs.first().locator('xpath=..').screenshot({path:'horoscope-ui-preview/390-clean-pair.png'});
+    }
+    if(i===3) await page.locator('#panel [data-sgper="near"]').click();
    }
    assert.equal(await page.locator('#panel .pv-list').count(),0);
    const foot=page.locator('#panel .horo-link-cards');

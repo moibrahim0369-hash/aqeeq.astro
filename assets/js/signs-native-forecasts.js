@@ -42,27 +42,7 @@
   let prior = -1, applied = false;
   let active = Object.hasOwn(periods,requestedPeriod), nativeSelection = 'pulse';
   let dayActive = hasDay && !active;
-  const introStore = hasDay && document.getElementById('horo-intro-store');
-  const intros = introStore ? new Map(Array.from(introStore.children,n=>[n.dataset.horoIntro,n])) : new Map();
   const linkTemplate = hasDay && document.getElementById('horo-link-template');
-  const introTargets = {
-    daily:'#sg-day-cards .sgday-card[data-kind="daily"]',
-    forecast:'#sg-editorial .sgday-period-list .sgday-card',
-    transits:'.sg-trbox .sg-lrow',
-    periods:'.sg-tabs-per button[aria-selected="true"]'
-  };
-  for (const [key,intro] of intros) intro.querySelector('.horo-guide-jump')?.addEventListener('click',()=>{
-    const target = pane.querySelector(introTargets[key]);
-    if (!target?.getClientRects().length) return;
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  });
-  function placeTabGuide(row,key) {
-    const wanted = row && intros.get(key);
-    for (const intro of intros.values()) if (intro!==wanted && intro.parentElement!==introStore) introStore.append(intro);
-    if (wanted && row.nextElementSibling!==wanted) row.after(wanted);
-  }
-
 
   // The host re-creates its native tab row on every sign/tab selection. Reattach
   // our existing panel and tab after each native render; don't replace its engine.
@@ -74,7 +54,6 @@
       base.hidden = true;
       if (dayPanel) dayPanel.hidden = true;
       homeRail?.remove();
-      placeTabGuide(null);
       return null;
     }
     const original = Array.from(row.querySelectorAll('button[data-sgsub]'));
@@ -155,7 +134,6 @@
       }
       const previousFoot = pane.querySelector(':scope > .sgq-foot:not(.horo-link-cards)');
       if (linkTemplate && previousFoot) previousFoot.replaceWith(linkTemplate.content.cloneNode(true));
-      placeTabGuide(onPage ? row : null,open?'forecast':dayOpen?'daily':nativeSelection);
     }
     placeHomeRail(dayOpen);
     return row;
