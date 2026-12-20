@@ -139,8 +139,15 @@ try {
     await page.locator('#aq-aspects-guide').waitFor({state:'visible'});
     assert.equal(await general.isVisible(),true);
     assert.equal(await first.isVisible(),false);
+    await page.waitForFunction(() => {
+      const reference=document.querySelector('.aq-sky-guide-full');
+      const divider=document.querySelector('.aq-sky-guide-break');
+      return document.querySelector('.aq-sky-contexts')?.nextElementSibling===divider
+        && divider?.nextElementSibling===reference;
+    });
     await page.locator('#swt-planets').click();
     await first.waitFor({state:'visible'});
+    assert.ok(await first.evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.aq-sky-guide-full').getBoundingClientRect().top));
     assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
     assert.equal(await sun.locator('.aq-sky-stay-chip').innerText(),timing);
     await page.close();
@@ -162,7 +169,10 @@ try {
     const title=mine.locator('.swm-ban-r>div>b');
     assert.equal(await title.innerText(),'برج العقرب');
     const banner=mine.locator('.swm-ban');
-    assert.match(await banner.evaluate(e=>getComputedStyle(e).backgroundImage),/255, 254, 250/);
+    await page.waitForFunction(()=>{
+      const banner=document.querySelector('#swp-mine .swm-ban');
+      return banner?.isConnected && /255, 254, 250/.test(getComputedStyle(banner).backgroundImage);
+    });
     assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء هذه اللحظة على');
     assert.equal(await mine.locator('.swm-nx').count(),0);
     await page.waitForFunction(()=>{

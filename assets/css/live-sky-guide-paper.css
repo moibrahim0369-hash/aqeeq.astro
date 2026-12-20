@@ -5,6 +5,7 @@ body.aq-live-sky-tabs #sky hr.aq-sky-guide-break {
   margin:clamp(58px,9vw,86px) auto clamp(40px,6vw,58px);
   background:linear-gradient(90deg,transparent,#bd9a5a 20%,#bd9a5a 80%,transparent);
 }
+body.aq-live-sky-tabs #sky hr.aq-sky-guide-break[hidden] {display:none}
 /* Guides are on-page reading, not cards; the chart and tabs are untouched. */
 html body.aq-live-sky-tabs #sky :is(article.aq-editorial-guide.aq-sky-guide-full,article.aq-elements-guide.aq-context-guide,article.aq-elements-guide.aq-houses-guide,article#aq-elements-guide):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) {
   width:min(100%,76ch)!important;max-width:76ch!important;min-width:0!important;
