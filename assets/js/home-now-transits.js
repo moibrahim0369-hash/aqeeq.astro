@@ -259,7 +259,7 @@
   }
   function skyURL(q) {
     q.set('view','transits');
-    return '/live-sky/?' + q.toString() + '#sky';
+    return '/live-sky/transits/?' + q.toString() + '#sky';
   }
   function pageURL(id, school) {
     var q=new URLSearchParams({at:String(Math.round(nowMs()))});
@@ -753,7 +753,7 @@
   }
 
   function mountSkyTransit() {
-    if (!/^\/live-sky(?:\/index\.html|\/)?$/.test(location.pathname) || !window.Astro || !T()) return false;
+    if (!/^\/live-sky(?:\/|$)/.test(location.pathname) || !window.Astro || !T()) return false;
     var tabs = document.querySelector('#swc .swt-bar'), prev = document.getElementById('swp-planets');
     if (!tabs || !prev || !tabs.querySelector('#swt-planets')) return false;
     var tab = document.createElement('button');
@@ -842,7 +842,7 @@
       else draw(jump);
     }
     panel.addEventListener('click',function (event) {
-      var link=event.target.closest('a[href^="/live-sky/?"]');
+      var link=event.target.closest('a[href^="/live-sky/?"],a[href^="/live-sky/transits/?"]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       if (link.classList.contains('nt-transits-now') && pickedSkyMoment()?.live === false) {
         var nowButton = document.querySelector('#swc .swc-quick [data-off="0"]');
