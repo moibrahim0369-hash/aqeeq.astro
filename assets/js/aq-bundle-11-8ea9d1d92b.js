@@ -1343,12 +1343,12 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     }
     var pills = p.querySelectorAll('.swp-pill');
     for (var i = 0; i < pills.length; i++) {
-      var el = pills[i], cl = String(el.className || ''), bgc, fgc;
-      if (cl.indexOf('is-direct') > -1) { bgc = '#24512F'; fgc = '#FFFFFF'; }
+      var el = pills[i], cl = String(el.className || ''), bgc, fgc, edge = '';
+      if (cl.indexOf('is-direct') > -1) { bgc = glass ? '#dfeadd' : '#24512F'; fgc = glass ? '#244831' : '#FFFFFF'; edge = glass ? '#aec4aa' : bgc; }
       else if (cl.indexOf('is-retro') > -1) { bgc = '#8E2620'; fgc = '#FFFFFF'; }
-      else { bgc = '#FFFFFF'; fgc = '#3F0A1B'; }
+      else { bgc = glass ? '#eee1ce' : '#FFFFFF'; fgc = glass ? '#561e35' : '#3F0A1B'; edge = glass ? '#ceb280' : bgc; }
       el.style.setProperty('background', bgc, 'important');
-      el.style.setProperty('border-color', bgc, 'important');
+      el.style.setProperty('border-color', edge || bgc, 'important');
       el.style.setProperty('color', fgc, 'important');
       el.style.setProperty('-webkit-text-fill-color', fgc, 'important');
       el.style.setProperty('opacity', '1', 'important');
