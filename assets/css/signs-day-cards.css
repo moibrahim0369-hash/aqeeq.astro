@@ -754,11 +754,11 @@
   #signs[data-aq-horoscope-page] #panel .horo-link-card {
     display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr) auto;
     gap:10px 13px; padding:15px; min-width:0; border:1px solid var(--h-edge); border-radius:18px;
-    background:linear-gradient(145deg,#fcf7f0,#f4ebde);
-    box-shadow:inset 0 1px 0 #fff8ed,var(--h-shadow);
+    background:linear-gradient(145deg,#fcf9f4,#f3eade)!important;
+    box-shadow:inset 0 1px 0 #fff8ed,var(--h-shadow)!important;
     text-decoration:none; color:var(--h-ink);
   }
-  #signs[data-aq-horoscope-page] #panel .horo-link-card:hover {border-color:#8f683d;background:#f7ede0}
+  #signs[data-aq-horoscope-page] #panel .horo-link-card:hover {border-color:#8f683d;background:#f7ede0!important}
   #signs[data-aq-horoscope-page] #panel :is(.horo-link-card,.horo-guide-jump):focus-visible {outline:2px solid var(--h-wine);outline-offset:3px}
   #signs[data-aq-horoscope-page] #panel .horo-link-icon {
     display:grid; place-items:center; width:44px;height:44px; border:1px solid #c1a16c; border-radius:50%;
@@ -769,7 +769,7 @@
   #signs[data-aq-horoscope-page] #panel .horo-link-copy strong {font-size:clamp(1.02rem,4vw,1.22rem);font-weight:850;color:var(--h-wine)}
   #signs[data-aq-horoscope-page] #panel .horo-link-action {
     display:inline-flex;align-items:center;justify-self:end;gap:6px;white-space:nowrap;
-    background:var(--h-action);border:1px solid #cda5b5;border-radius:9px;padding:5px 9px;color:var(--h-wine);
+    background:var(--h-action)!important;border:1px solid #cda5b5;border-radius:9px;padding:5px 9px;color:var(--h-wine);
     font-size:.84rem;font-weight:850;
   }
   #signs[data-aq-horoscope-page] #panel .horo-link-action svg {width:14px;height:14px;flex:none}
