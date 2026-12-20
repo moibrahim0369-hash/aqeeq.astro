@@ -87,6 +87,27 @@ try{
    await page.waitForFunction(name=>[...document.querySelectorAll('#panel .sgday-tab-row button')].some(x=>x.textContent.trim()===name&&x.getAttribute('aria-selected')==='true'),names[i]);
    const selectors=['#sg-day-cards [data-kind=daily]','#sg-editorial .sgday-card','#panel .sg-lrow','#panel .sg-lrow'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
+   const guide=page.locator('#panel .horo-tab-guide');
+   assert.equal(await guide.count(),1);
+   assert(await guide.isVisible());
+   assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
+   assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
+   assert.equal(await page.locator('#panel .pv-list').count(),0);
+   const foot=page.locator('#panel .horo-link-cards');
+   assert(await foot.isVisible());
+   assert.deepEqual(await foot.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/zodiac-traits/','/live-sky/','/natal-chart/']);
+   assert.equal(await foot.locator('.horo-link-action').count(),3);
+   assert(await foot.locator('a').evaluateAll(links=>links.every((el,k)=>!k || el.getBoundingClientRect().top > links[k-1].getBoundingClientRect().bottom)));
+   if(i===1){
+    assert.equal(await page.locator('#sg-editorial .sgday-card').count(),3);
+    assert.equal(await page.locator('#panel .sgday-events:visible,#panel .sg-trbox:visible,#panel .sg-lper:visible').count(),0);
+    if(width===390) await page.locator('#panel').screenshot({path:'horoscope-ui-preview/390-periods-guide.png'});
+   }
+   if(i===3){
+    assert.match(await page.locator(selectors[i]).first().textContent(),/القمر/);
+    if(width===390) await foot.screenshot({path:'horoscope-ui-preview/390-related-glass.png'});
+   }
+
    if(i===0){
     const rail='#sg-day-cards > #sgday-home-rail';
     assert.equal(await page.locator('#sgday-home-rail').count(),1);

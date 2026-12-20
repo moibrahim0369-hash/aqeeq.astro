@@ -42,6 +42,27 @@
   let prior = -1, applied = false;
   let active = Object.hasOwn(periods,requestedPeriod), nativeSelection = 'pulse';
   let dayActive = hasDay && !active;
+  const introStore = hasDay && document.getElementById('horo-intro-store');
+  const intros = introStore ? new Map(Array.from(introStore.children,n=>[n.dataset.horoIntro,n])) : new Map();
+  const linkTemplate = hasDay && document.getElementById('horo-link-template');
+  const introTargets = {
+    daily: '#sg-day-cards .sgday-card',
+    forecast:'#sg-editorial .sgday-card',
+    transits:'.sg-trbox .sg-lrow',
+    periods:'.sg-tabs-per button[aria-selected="true"]'
+  };
+  for (const [key,intro] of intros) intro.querySelector('.horo-guide-jump')?.addEventListener('click',()=>{
+    const target = pane.querySelector(introTargets[key]);
+    if (!target || !target.getClientRects().length) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+  function placeTabGuide(row,key) {
+    const wanted = row && intros.get(key);
+    for (const intro of intros.values()) if (intro!==wanted && intro.parentElement!==introStore) introStore.append(intro);
+    if (wanted && row.nextElementSibling!==wanted) row.after(wanted);
+  }
+
 
   // The host re-creates its native tab row on every sign/tab selection. Reattach
   // our existing panel and tab after each native render; don't replace its engine.
@@ -53,6 +74,7 @@
       base.hidden = true;
       if (dayPanel) dayPanel.hidden = true;
       homeRail?.remove();
+      placeTabGuide(null);
       return null;
     }
     const original = Array.from(row.querySelectorAll('button[data-sgsub]'));
@@ -117,6 +139,23 @@
       const transits = pane.querySelector('.sg-trbox');
       if (showFull && transits && fullPanel.parentElement !== pane) transits.after(fullPanel);
       if ((!showFull || !transits) && fullPanel.parentElement === pane) fullPanel.remove();
+    }
+    if (hasDay) {
+      // Pulse is now inside Today's reader. Do not leave the host's old
+      // pulse cards below the weekly/monthly/yearly reading list.
+      pane.querySelector(':scope > .pv-list')?.remove();
+      for (const node of pane.querySelectorAll(':scope > :is(.sg-trbox,.sg-chips,.sg-sec)')) {
+        if (open || dayOpen) {
+          node.dataset.horoInactive = '';
+          node.style.setProperty('display','none','important');
+        } else if (node.hasAttribute('data-horo-inactive')) {
+          node.style.removeProperty('display');
+          node.removeAttribute('data-horo-inactive');
+        }
+      }
+      const previousFoot = pane.querySelector(':scope > .sgq-foot:not(.horo-link-cards)');
+      if (linkTemplate && previousFoot) previousFoot.replaceWith(linkTemplate.content.cloneNode(true));
+      placeTabGuide(onPage ? row : null,open?'forecast':dayOpen?'daily':nativeSelection);
     }
     placeHomeRail(dayOpen);
     return row;
@@ -224,10 +263,6 @@
             title.append(make('span','℞ متراجع','horo-rx'));
           }
         }
-      }
-      const pulse = pane.querySelector('.pv-list');
-      if (pulse && !pane.querySelector('.horo-tab-intro')) {
-        pulse.before(make('h3','قراءات مكمّلة لبرجك','horo-tab-intro'));
       }
     };
     let trigger = null;
@@ -725,7 +760,7 @@
     dayPanel.replaceChildren(make('p','جارٍ تجهيز توقعات يومك…','sgday-status'));
     requestAnimationFrame(() => setTimeout(() => {
       if (ticket !== dayRequest) return;
-      if ((dayPanel.hidden && fullPanel.parentElement !== pane && !pane.querySelector(':scope > .pv-list')) || location.hash !== '#signs') {
+      if ((dayPanel.hidden && fullPanel.parentElement !== pane) || location.hash !== '#signs') {
         dayKey = '';
         dayPanel.removeAttribute('aria-busy');
         return;
