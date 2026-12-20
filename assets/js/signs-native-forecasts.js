@@ -206,19 +206,86 @@
         pulse.before(make('h3','قراءات مكمّلة لبرجك','horo-tab-intro'));
       }
     };
+    let trigger = null;
+    page.addEventListener('click',e=>{
+      const card = e.target.closest('button.sgday-card,[data-sgrow].pv-card,[data-sgrow].sg-lrow');
+      if (scope() && card) trigger = card;
+    },true);
+    const readerMark = title => {
+      const mark = make('span','','horo-sheet-icon');
+      mark.setAttribute('aria-hidden','true');
+      const cut = angleMarks.find(([match])=>match.test(title));
+      const bodies = planetLabels.filter(([name,key])=>title.includes(name)&&window.AqeeqGL?.[key])
+        .sort(([a],[b])=>title.indexOf(a)-title.indexOf(b));
+      const draw = (d,cls='horo-reading-mark')=>svg([['path',{d}]],cls,'1.9');
+      if (cut && bodies.length === 2) {
+        mark.classList.add('horo-sheet-pair');
+        mark.dataset.horoTone = cut[2];
+        const first = make('span','','horo-sheet-disc');
+        const type = make('span','','horo-sheet-disc horo-sheet-aspect');
+        const last = make('span','','horo-sheet-disc');
+        first.append(draw(window.AqeeqGL[bodies[0][1]]));
+        type.append(draw(cut[1]));
+        last.append(draw(window.AqeeqGL[bodies[1][1]]));
+        mark.append(first,type,last);
+      } else if (bodies.length === 1) {
+        mark.append(draw(window.AqeeqGL[bodies[0][1]]));
+      } else if (!forecastMark(mark,title)) {
+        const selected = Array.from(picker.querySelectorAll('.sg-pick')).findIndex(b=>b.getAttribute('aria-pressed')==='true');
+        const d = window.AqeeqGL?.['s'+selected] || 'M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v13';
+        mark.append(draw(d));
+      }
+      return mark;
+    };
     const markDialog = sheet => {
       const hero = sheet.querySelector('.sgs-body > .sgs-hero');
       if (!scope() || !hero || hero.querySelector('.horo-sheet-icon')) return;
-      const title = hero.querySelector('h3')?.textContent.trim() || '';
-      const mark = make('span','','horo-sheet-icon');
-      mark.setAttribute('aria-hidden','true');
-      if (!forecastMark(mark,title)) mark.append(svg([['path',{d:'M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v13'}]],'horo-reading-mark','1.85'));
-      hero.prepend(mark);
+      const heading = hero.querySelector('h3');
+      if (!heading) return;
+      heading.id = 'horo-active-reading';
+      heading.before(make('span','توقعات الأبراج','horo-sheet-kicker'));
+      hero.prepend(readerMark(heading.textContent.trim()));
     };
     const watchDialog = sheet => {
-      markDialog(sheet);
+      const dialog = sheet.querySelector('[role="dialog"]');
       const body = sheet.querySelector('.sgs-body');
-      if (body) new MutationObserver(()=>markDialog(sheet)).observe(body,{childList:true});
+      const close = sheet.querySelector('.aqm-foot-close');
+      const next = sheet.querySelector('[data-sgn]');
+      if (!dialog || !body || !close || !next) return;
+      // Match Live Sky: no X above the reading; keep the footer close, Escape
+      // and backdrop, and return keyboard focus to the opened forecast card.
+      dialog.setAttribute('aria-labelledby','horo-active-reading');
+      const arrow = next.querySelector(':scope > [aria-hidden="true"]');
+      if (arrow) arrow.replaceChildren(svg([['path',{d:'M15 6l-6 6 6 6'}]],'horo-next-arrow','2'));
+      const nextLabel = next.querySelector('small');
+      if (nextLabel) nextLabel.textContent='القسم التالي';
+      let wasOpen = false;
+      const visibility = () => {
+        if (sheet.hidden) {
+          if (wasOpen && trigger?.isConnected && scope()) trigger.focus({preventScroll:true});
+          wasOpen=false;
+          trigger=null;
+          return;
+        }
+        if (!scope()) return;
+        markDialog(sheet);
+        if (!wasOpen) close.focus({preventScroll:true});
+        wasOpen=true;
+      };
+      new MutationObserver(visibility).observe(sheet,{attributes:true,attributeFilter:['hidden']});
+      new MutationObserver(()=>markDialog(sheet)).observe(body,{childList:true});
+      sheet.addEventListener('keydown',e=>{
+        if (e.key!=='Tab' || sheet.hidden || !scope()) return;
+        const controls = [...dialog.querySelectorAll('a[href],button:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')]
+          .filter(el=>el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+        if (!controls.length) return;
+        const first = controls[0], last=controls.at(-1), active=document.activeElement;
+        if ((e.shiftKey && active===first) || (!e.shiftKey && active===last) || !dialog.contains(active)) {
+          e.preventDefault();
+          (e.shiftKey?last:first).focus();
+        }
+      });
+      visibility();
     };
     const presentDialog = document.getElementById('sgs-sheet');
     if (presentDialog) watchDialog(presentDialog);
