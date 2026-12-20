@@ -22,7 +22,7 @@
 /* A satin reading surface inside a narrow, raised glass rim. No glaze over the text. */
 #home #dfx[data-home-sign-rail] .aq-hr-banner{width:calc(100% - 24px)}
 #home #dfx[data-home-sign-rail] .aq-hr-periods{margin-inline:12px}
-@layer aq-ivory-first{
+@layer aqHomeSignCard{
  html[data-aqr="home"] body #home #dfx[data-home-sign-rail] .dfx-track > .aq-home-sign-card.aq-home-sign-expanded{
   border:6px solid transparent!important;
   background:linear-gradient(#fbf7ef,#fbf7ef) padding-box,
