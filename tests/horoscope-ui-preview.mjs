@@ -180,6 +180,22 @@ try{
      assert.equal(await dialog.locator('h3').textContent(),'توقعات برجك ونبض يومك');
      assert(await dialog.getByRole('heading',{name:'نبض يومك',exact:true}).isVisible());
      assert.equal(await dialog.getByRole('heading',{name:'سؤال اليوم',exact:true}).count(),1);
+     const expected=await page.evaluate(()=>{
+      const raw=window.AqHomeForecastCards(7).read('daily').extra;
+      const doc=new DOMParser().parseFromString(raw,'text/html');
+      return [...doc.querySelectorAll('.dfx-ac-p,.dfx-rgc b')].map(el=>el.textContent.trim());
+     });
+     const actual=await dialog.locator('.horo-score-value').allTextContents();
+     assert(expected.length>=10);
+     assert.deepEqual(actual,expected);
+     const colors=await dialog.locator('.horo-score-ring').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).getPropertyValue('--hs-ring').trim()));
+     assert(new Set(colors).size>=3);
+     assert.equal(await dialog.locator('.sgday-extra[data-horo-score]').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+     if(width===390){
+      await dialog.locator('.horo-score-ring').first().evaluate(el=>el.closest('details').scrollIntoView({block:'start',behavior:'instant'}));
+      await dialog.screenshot({path:'horoscope-ui-preview/390-score-glass.png'});
+     }
+
     }
     if(i===1){
      const links=page.locator('#sg-editorial .sgday-card');

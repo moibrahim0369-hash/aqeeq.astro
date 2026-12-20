@@ -527,8 +527,29 @@
           for (const item of node.querySelectorAll('.dfx-ac')) {
             const toggle = make('details','','sgday-extra');
             const name = item.querySelector('.dfx-ac-t');
+            const label = name.querySelector('b').textContent;
             const score = item.querySelector('.dfx-ac-p,.dfx-rgc b')?.textContent.trim();
-            toggle.append(make('summary',name.querySelector('b').textContent + (score ? ' · ' + score : '')));
+            const normalized = score?.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+              .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+            const match = normalized?.match(/^(\d{1,3}(?:[.٫]\d+)?)\s*[%٪]$/);
+            const value = match ? Number(match[1].replace('٫','.')) : NaN;
+            if (value >= 0 && value <= 100) {
+              const theme = /حب|عاطف|جمال|جاذب/.test(label) ? 'rose' :
+                /صح|جسم|صحة|طاق|راحة/.test(label.replace(/^طاقتك في\s*/,'')) ? 'sage' :
+                /مال|عائل|بيت/.test(label) ? 'gold' :
+                /مهن|عمل|طموح/.test(label) ? 'wine' : 'plum';
+              toggle.dataset.horoScore = theme;
+              const summary = make('summary');
+              const ring = make('span','','horo-score-ring');
+              const number = make('bdi',score,'horo-score-value');
+              number.dir = 'ltr';
+              ring.style.setProperty('--horo-score', value + '%');
+              ring.append(number);
+              summary.append(ring,make('span',label,'horo-score-label'));
+              toggle.append(summary);
+            } else {
+              toggle.append(make('summary',label + (score ? ' · ' + score : '')));
+            }
             const preview = name.querySelector('i')?.textContent;
             if (preview) toggle.append(make('p',preview,'swp-read'));
             for (const part of item.querySelectorAll('.dfx-ac-b p')) {

@@ -813,3 +813,49 @@
     #signs[data-aq-horoscope-page] #panel .horo-link-action {grid-column:2}
   }
 }
+
+/* Only original score-bearing rows in the daily reading. */
+@layer aqHoroscopeSkyParity {
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score] {
+    --hs-ring:#9972aa;--hs-number:#4c295d;--hs-track:#ede4f1;--hs-center:#fbf6fd;
+    border:1px solid #e1cfab!important; border-radius:15px!important;
+    background:#fff!important; box-shadow:0 4px 12px #4d2c1d11!important;
+    margin:9px 0!important; padding:0!important;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score="wine"] {
+    --hs-ring:#b5758d;--hs-number:#601b34;--hs-track:#f1e5ea;--hs-center:#fff8fa;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score="rose"] {
+    --hs-ring:#c9868c;--hs-number:#783542;--hs-track:#f4e6e7;--hs-center:#fff8f9;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score="sage"] {
+    --hs-ring:#6e9e89;--hs-number:#245643;--hs-track:#e3eee7;--hs-center:#f6fbf7;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score="gold"] {
+    --hs-ring:#c49c54;--hs-number:#6b461a;--hs-track:#f2ead9;--hs-center:#fffaf0;
+  }
+  html[data-aqr="signs"]:has(#signs[data-aq-horoscope-page]) #sgs-sheet .sgday-extra[data-horo-score] > summary {
+    display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center!important;
+    gap:7px 12px!important;padding:9px 11px!important;border:0!important;
+    background:transparent!important;box-shadow:none!important;min-height:62px!important;
+  }
+  html[data-aqr="signs"] #sgs-sheet .sgday-extra[data-horo-score] > :not(summary) {
+    padding-inline:12px!important;
+  }
+  html[data-aqr="signs"] #sgs-sheet .horo-score-ring {
+    box-sizing:border-box;display:grid!important;place-items:center;width:47px;height:47px;
+    border-radius:50%;padding:4px!important;flex:none;
+    background:conic-gradient(var(--hs-ring) var(--horo-score),var(--hs-track) 0)!important;
+    box-shadow:0 2px 6px #3f172519,inset 0 0 0 1px #8d5b5b22!important;
+  }
+  html[data-aqr="signs"] #sgs-sheet .horo-score-value {
+    display:grid!important;place-items:center;width:100%;height:100%;border-radius:50%;
+    font:900 .82rem/1 Cairo,sans-serif!important;color:var(--hs-number)!important;
+    -webkit-text-fill-color:currentColor!important;background:var(--hs-center)!important;
+    font-variant-numeric:tabular-nums;
+  }
+  html[data-aqr="signs"] #sgs-sheet .horo-score-label {
+    min-width:0;white-space:normal;overflow-wrap:anywhere;color:#552436!important;
+    background:none!important;font-weight:850!important;
+  }
+}
