@@ -147,6 +147,8 @@ try {
     const western=panel.locator('.nt-editorial').first();
     await western.waitFor({state:'visible',timeout:25000});
     assert.equal(await western.locator('.nt-ed-tags i').innerText(),'غربي');
+    assert.equal(await panel.locator('#nt-sky-school-hint').innerText(),'اختر كيف تقرأ السماء: بالنظام الغربي أو الفيدي.');
+    assert.equal(await panel.locator('.nt-chips').getAttribute('aria-describedby'),'nt-sky-school-hint');
     assert.equal(await panel.locator('.nt-sky-glass h2').innerText(),'العبورات الفلكية الغربية');
     assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج الاستوائية/);
     assert.equal(await panel.locator('.nt-sky-date-stamp b').innerText(),'تاريخ القراءة');

@@ -282,3 +282,11 @@ html body #nowtr .nt-pc svg{width:15px;height:15px;stroke-width:2}
     content:"";width:5px;height:5px;flex:none;border-radius:50%;background:#548567;
   }
 }
+
+@layer aqSkyTransitHeader {
+  #sky #swc #swp-transits [data-sky-transits] .nt-sky-school-hint {
+    margin:4px auto 7px!important;padding-inline:10px;
+    color:#64483c!important;font:700 clamp(.75rem,3.1vw,.92rem)/1.6 Cairo,sans-serif!important;
+    text-align:center;text-wrap:balance;
+  }
+}

@@ -592,7 +592,8 @@
         (isLive ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة إلى العرض الحي</a>') +
         '</div><h2>'+esc(heading)+'</h2><p class="nt-sky-intro">'+esc(intro)+'</p></header>';
     }
-    h += '<nav class="nt-chips" aria-label="اختيار نظام العبور">' + schools.map(function (entry) {
+    if(embedded)h += '<p class="nt-sky-school-hint" id="nt-sky-school-hint">اختر كيف تقرأ السماء: بالنظام الغربي أو الفيدي.</p>';
+    h += '<nav class="nt-chips" aria-label="اختيار نظام العبور"'+(embedded?' aria-describedby="nt-sky-school-hint"':'')+'>' + schools.map(function (entry) {
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
     var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
