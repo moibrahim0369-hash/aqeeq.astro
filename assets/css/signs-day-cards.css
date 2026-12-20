@@ -13,15 +13,16 @@
   /* Always-visible forecast picker. Keep the existing pressed state and native click handlers. */
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur [data-sgchg] {display:none!important}
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur > .sg-bar[data-aq-element] {
-    grid-template-columns:minmax(0,1fr) minmax(0,max-content) minmax(0,1fr)!important;
-    grid-template-areas:"icon name ." "facts facts facts" "jump jump jump"!important;
+    /* Equal flexible side tracks center the illustrated title as a single unit. */
+    grid-template-columns:minmax(0,1fr) auto minmax(0,max-content) minmax(0,1fr)!important;
+    grid-template-areas:". icon name ." "facts facts facts facts" "jump jump jump jump"!important;
     gap:8px clamp(6px,2vw,11px)!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .sg-bar-l1 {
     text-align:center!important;justify-self:center!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .sg-bar-l1 b[data-horo-illustrated] {
-    display:block!important;margin:0!important;padding:0!important;font:900 clamp(1.54rem,7.4vw,3.25rem)/1.28 Cairo,sans-serif!important;
+    display:block!important;margin:0!important;padding:0!important;font:900 clamp(1.54rem,8.55vw,3.4rem)/1.28 Cairo,sans-serif!important;
     color:#641e37!important;text-shadow:none!important;white-space:normal!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .horo-sign-prefix {

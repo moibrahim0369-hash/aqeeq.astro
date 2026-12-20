@@ -37,10 +37,12 @@ try{
   const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
   const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
-   const title=el.getBoundingClientRect(), banner=el.closest('.sg-bar').getBoundingClientRect();
-   return Math.abs(title.left+title.width/2-banner.left-banner.width/2);
+   const title=el.getBoundingClientRect(), group=el.closest('.sg-bar'), banner=group.getBoundingClientRect();
+   const art=group.querySelector('.horo-sign-sketch').getBoundingClientRect();
+   const left=Math.min(title.left,art.left), right=Math.max(title.right,art.right);
+   return Math.abs((left+right)/2-(banner.left+banner.right)/2);
   });
-  assert(aligned<2,'banner title must be centered');
+  assert(aligned<2,'banner title and illustration must be centered together');
   await jump.click();
   assert.equal(await page.evaluate(()=>location.hash),'#signs');
   assert(await page.locator('#picker .sg-pick[aria-pressed="true"]').evaluate(el=>el===document.activeElement));
