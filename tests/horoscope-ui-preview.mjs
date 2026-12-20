@@ -17,6 +17,7 @@ try{
    homeCards=await identities('#dfx .aq-home-sign-card[data-aq-slot]');
    assert(homeCards.length>=2);
   }
+  await page.route('**/assets/images/report-2027/zodiac/*.svg',route=>route.abort());
   await page.goto('http://127.0.0.1:8765/daily-horoscope/#signs',{waitUntil:'domcontentloaded'});
   await page.locator('#sgf-day-tab').waitFor({state:'visible',timeout:90000});
   const consent=page.getByRole('button',{name:'رفض',exact:true});
@@ -26,11 +27,20 @@ try{
   assert.equal(await picker.count(),12);
   assert.equal(await page.locator('#picker .horo-sky-mark').count(),12);
   assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
-  await picker.nth(2).click();
+  // No image fetch is allowed; the correct drawing must already be present at the next paint.
+  const switchOnFirstFrame = index => page.evaluate(index=>new Promise(resolve=>{
+   document.querySelectorAll('#picker .sg-pick')[index].click();
+   requestAnimationFrame(()=>{
+    const badge=document.querySelector('#sg-cur .sg-bar-id > .sg-bd');
+    const art=badge?.querySelector('svg.horo-sign-sketch');
+    resolve({id:art?.dataset.horoSign,width:art?.getBoundingClientRect().width,legacy:badge?.querySelectorAll(':scope > :not(.horo-sign-sketch)').length});
+   });
+  }),index);
+  const gemini=await switchOnFirstFrame(2);
+  assert.equal(gemini.id,'3');
+  assert(gemini.width>0);
+  assert.equal(gemini.legacy,0);
   await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'الجوزاء'}).waitFor();
-  const sketch=page.locator('#sg-cur .sg-bar .horo-sign-sketch');
-  await page.waitForFunction(()=>document.querySelector('#sg-cur .horo-sketch-ready img')?.src.endsWith('/3.svg'));
-  assert(await sketch.evaluate(el=>el.naturalWidth>0));
   const birth=page.locator('#sg-cur .aq-zodiac-facts > small');
   assert.match(await birth.textContent(),/مواليد برج الجوزاء من .+ إلى .+/);
   assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
@@ -49,7 +59,9 @@ try{
 
   assert.equal(await picker.nth(2).getAttribute('aria-pressed'),'true');
   assert(await picker.last().isVisible());
-  await picker.nth(7).click();
+  const scorpio=await switchOnFirstFrame(7);
+  assert.equal(scorpio.id,'8');
+  assert.equal(scorpio.legacy,0);
   await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'العقرب'}).waitFor();
   if(width===390) await page.locator('#picker').screenshot({path:'horoscope-ui-preview/390-picker.png'});
   const names=['توقعات يومك','نبض اليوم','العبورات والزوايا','خريطة الفترات','التوقعات'];
