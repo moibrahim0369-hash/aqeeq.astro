@@ -169,7 +169,10 @@ try {
     const title=mine.locator('.swm-ban-r>div>b');
     assert.equal(await title.innerText(),'برج العقرب');
     const banner=mine.locator('.swm-ban');
-    assert.match(await banner.evaluate(e=>getComputedStyle(e).backgroundImage),/255, 254, 250/);
+    await page.waitForFunction(()=>{
+      const banner=document.querySelector('#swp-mine .swm-ban');
+      return banner?.isConnected && /255, 254, 250/.test(getComputedStyle(banner).backgroundImage);
+    });
     assert.equal(await mine.locator('.swm-ban-r small').innerText(),'تأثير سماء هذه اللحظة على');
     assert.equal(await mine.locator('.swm-nx').count(),0);
     await page.waitForFunction(()=>{
