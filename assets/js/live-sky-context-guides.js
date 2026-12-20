@@ -140,26 +140,14 @@
     });
     paint('planets','',rows,'ستظهر المواضع هنا بعد تحميل الخريطة.');
   }
-  // Keep the reference first on the general landing. A tab choice promotes its own
-  // guide in DOM order too, so keyboard and reading order match the screen.
-  const sky = one('#sky');
-  const reference = one('.aq-sky-guide-full', sky);
-  const divider = one('.aq-sky-guide-break', sky);
-  const contexts = one('.aq-sky-contexts', sky);
-  let choseTab = false;
-  function orderGuides() {
-    if (!reference || !divider || !contexts) return;
-    const tab = one('.swt-t[aria-selected="true"]', sky)?.dataset.tab;
-    const contextFirst = Boolean(tab && (tab !== 'planets' || choseTab));
-    if (contextFirst && reference.nextElementSibling === divider) reference.before(contexts, divider);
-    if (!contextFirst && contexts.nextElementSibling === divider) contexts.before(reference, divider);
-    divider.hidden = tab === 'transits' && Boolean(one('#aq-transits-guide')?.hidden);
+  // The reference stays last in the HTML, regardless of navigation or cache.
+  // Suppress the divider on a standalone transit reader with no context guide.
+  function syncDivider() {
+    const divider = one('#sky .aq-sky-guide-break');
+    if (!divider) return;
+    const transitSelected = Boolean(one('#swt-transits[aria-selected="true"]'));
+    divider.hidden = transitSelected && Boolean(one('#aq-transits-guide')?.hidden);
   }
-  sky?.addEventListener('click', event => {
-    if (!event.target.closest?.('.swt-t')) return;
-    choseTab = true;
-    schedule();
-  });
 
   let queued = false;
   function sync() {
@@ -169,7 +157,7 @@
       if (panel && !panel.hidden) fn();
     }
     transits();
-    orderGuides();
+    syncDivider();
   }
   function schedule() {
     if (queued) return;

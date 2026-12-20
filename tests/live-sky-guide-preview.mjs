@@ -110,6 +110,8 @@ try {
     await page.locator('.mn-sheet').waitFor({state:'hidden'});
     await first.waitFor({state:'visible'});
     await general.waitFor({state:'visible'});
+    assert.equal(await general.count(),1);
+    assert.equal(await page.getByRole('heading',{name:'السماء الآن: كيف تفهم مواضع الكواكب والقمر والزوايا اليوم؟',exact:true}).count(),1);
     assert.equal(await general.locator('h2').count(),1);
     assert.ok(await general.locator('p').count()>25);
     assert.equal(await page.locator('#sky .aq-elements-guide-head .aq-sky-guide-badge').count(),6);
@@ -117,7 +119,7 @@ try {
     assert.equal(await divider.evaluate(e=>e.tagName),'HR');
     assert.equal(await divider.evaluate(e=>Math.round(e.getBoundingClientRect().height)),1);
     const readingOrder=await page.evaluate(()=>['.aq-sky-guide-full','.aq-sky-guide-break','#aq-planets-guide'].map(x=>document.querySelector(x).getBoundingClientRect().top));
-    assert.ok(readingOrder[0]<readingOrder[1] && readingOrder[1]<readingOrder[2]);
+    assert.ok(readingOrder[2]<readingOrder[1] && readingOrder[1]<readingOrder[0]);
     assert.equal(await first.evaluate(el=>el.closest('[role=tabpanel]')),null);
     assert.ok(await divider.evaluate(e=>parseFloat(getComputedStyle(e).marginTop)>=58));
     for(const guide of [first,general]) assert.deepEqual(await guide.evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopWidth,s.boxShadow,s.backgroundImage];}),['0px','none','none']);
