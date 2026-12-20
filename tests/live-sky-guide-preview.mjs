@@ -224,6 +224,8 @@ try {
   const liveDate=liveTransits.locator('#swp-transits .nt-sky-date-stamp time');
   assert.equal(await liveDate.getAttribute('datetime'),'2026-04-15');
   assert.equal(await liveTransits.locator('#swp-transits .nt-sky-date-mode').innerText(),'يتحدّث تلقائيًا');
+  await liveTransits.locator('#swp-transits .nt-sky-glass').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+  await liveTransits.screenshot({path:'live-sky-guide-preview/transits-date-live-390.png',animations:'disabled'});
   assert.equal(await liveTransits.locator('#swp-transits [data-id="r-jupiter"]').count(),0);
   const vedicSwitch=liveTransits.locator('#swp-transits .nt-chips a').filter({hasText:'الفيدي'});
   assert.equal(new URL(await vedicSwitch.getAttribute('href'),transitURL).searchParams.has('at'),false);
