@@ -821,9 +821,90 @@
   }
   window.AqOpenHomeCalendar = openCal;
   function closeCal() { var pg = document.getElementById('dfx-calpage'); if (pg) pg.remove(); document.documentElement.classList.remove('dfx-lock'); }
+  var homePeriod = 'today', homeStopped = false;
+  var homePeriods = [['yesterday','أمس'],['today','اليوم'],['tomorrow','غدًا'],['week','الأسبوع القادم'],['month','الشهر القادم'],['year','السنة']];
+  function homeRailEnabled() {
+    return shortHome && document.documentElement.hasAttribute('data-aq-home-stable');
+  }
+  function homeDate(offset) {
+    var now=new Date();
+    return new Date(now.getFullYear(),now.getMonth(),now.getDate()+offset,12);
+  }
+  function homeRelativeDate(at) {
+    var day=new Date(at).toDateString();
+    return day===homeDate(-1).toDateString()?'أمس':day===homeDate(0).toDateString()?'اليوم':
+      day===homeDate(1).toDateString()?'غدًا':'قراءة يومية';
+  }
+  function homePeriodLabel() {
+    return homePeriods.find(function(p){return p[0]===homePeriod;})[1];
+  }
+  function homeRailMarkup() {
+    return '<div class="aq-hr-banner"><div class="aq-hr-title"><span class="aq-hr-emblem" aria-hidden="true"></span><div><p>عقيق أسترو · توقعات الأبراج</p><h2>توقّعات <b></b> <span class="aq-hr-when"></span></h2></div></div>'+
+      '<div class="aq-hr-tools"><span>اختر برجك</span><button class="aq-hr-motion" type="button">إيقاف التبديل</button></div>'+
+      '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر">'+DS.map(function(name,i){
+        return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
+      }).join('')+'</div></div>'+
+      '<div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
+        return pair[0]==='year'?'<a class="aq-hr-period" data-hr-year href="/signs/'+readerSlugs[dsign]+'/year/">السنة</a>':
+          '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
+      }).join('')+'</div><div class="dfx-trk"></div>';
+  }
+  function revealHomeSign(rail, choice) {
+    if(!rail||!choice)return;
+    var r=rail.getBoundingClientRect(), c=choice.getBoundingClientRect();
+    var offset=c.left<r.left?c.left-r.left-4:c.right>r.right?c.right-r.right+4:0;
+    if(offset)rail.scrollBy({left:offset,behavior:'instant'});
+  }
+  function updateHomeRail(sec) {
+    var name='برج '+DS[dsign], sign=sec.querySelector('[data-hr-sign="'+dsign+'"]');
+    var title=sec.querySelector('.aq-hr-title b'), emblem=sec.querySelector('.aq-hr-emblem');
+    if(title.textContent!==name){title.textContent=name;emblem.innerHTML=glyph(dsign,28);}
+    sec.querySelector('.aq-hr-when').textContent=homePeriod==='week'||homePeriod==='month'?homePeriodLabel():homeRelativeDate(forecastClock());
+    sec.querySelector('[data-hr-year]').href='/signs/'+readerSlugs[dsign]+'/year/';
+    sec.querySelectorAll('[data-hr-sign]').forEach(function(b){b.setAttribute('aria-pressed',String(b===sign));});
+    sec.querySelectorAll('[data-hr-period]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hrPeriod===homePeriod));});
+  }
+  function installHomeSignRotation(sec) {
+    if(!sec.hasAttribute('data-home-sign-rail'))return;
+    var rail=sec.querySelector('.aq-hr-signs'), toggle=sec.querySelector('.aq-hr-motion');
+    var m=matchMedia('(prefers-reduced-motion: reduce)'), inView=false, timer=0, hovered=false;
+    homeStopped=m.matches;
+    function apply(){
+      toggle.textContent=homeStopped?'تشغيل التبديل':'إيقاف التبديل';
+      clearInterval(timer);timer=0;
+      if(homeStopped||!inView||document.hidden||hovered)return;
+      timer=setInterval(function(){
+        if(!sec.isConnected||document.hidden)return;
+        dsign=(dsign+1)%DS.length;
+        fillTrack(sec);
+        revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'));
+      },3000);
+    }
+    function stop(){if(!homeStopped){homeStopped=true;apply();}}
+    sec.addEventListener('focusin',function(e){if(e.target!==toggle)stop();});
+    sec.addEventListener('pointerdown',function(e){if(!toggle.contains(e.target))stop();},{passive:true});
+    toggle.addEventListener('click',function(){homeStopped=!homeStopped;apply();});
+    sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hovered=true;apply();}});
+    sec.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hovered=false;apply();}});
+    m.addEventListener('change',function(e){if(e.matches)stop();});
+    document.addEventListener('visibilitychange',apply);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(entries){
+      inView=entries[0].isIntersecting;apply();
+    },{threshold:0.35}).observe(sec.querySelector('.aq-hr-banner'));
+    apply();
+    requestAnimationFrame(function(){revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'));});
+  }
+  function homeUpcomingCard() {
+    var week=homePeriod==='week', tab=week?3:4, c=periodCard(dsign,tab);
+    var first=c.more[1];
+    return homeForecastCard({variant:'aq-home-sign-expanded aq-hr-upcoming',href:readingURL('daily','',tab),cover:c.cover,
+      daily:true,badge:homePeriodLabel(),title:'برج '+DS[dsign],art:homeZodiacSky(dsign)+homeZodiacArt(dsign),
+      lead:'<span class="aq-z-intro">'+esc(c.lead)+'</span><span class="aq-z-extra">'+esc(cutTx(first,125,'…'))+'</span>'});
+  }
   function section() {
     var sec = document.createElement('section'); sec.id = 'dfx'; sec.setAttribute('aria-label', 'توقعات الأبراج');
     sec.innerHTML = '<div class="dfx-head"><div class="dfx-sgb" data-pick="1" role="button" tabindex="0" aria-label="توقعات الأبراج، اضغط لتغيير البرج"><span class="dfx-sgi"></span><span class="dfx-sgt"><h2>توقعات</h2><b></b></span><span class="dfx-sgc">تغيير البرج<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div></div><div class="dfx-days"><div class="dfx-chips"></div><button type="button" class="dfx-calbtn" aria-label="فتح تقويم الشهر"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><small class="dfx-mon"></small></button></div><div class="dfx-trk"></div>';
+    if(homeRailEnabled()){sec.setAttribute('data-home-sign-rail','');sec.innerHTML=homeRailMarkup();}
     return sec;
   }
   var shortHome = /^\/(?:index\.html)?$/.test(location.pathname);
@@ -976,6 +1057,10 @@
   }
   function homeForecastBadge(ms) {
     var selected = new Date(ms), now = new Date();
+    if(homeRailEnabled()){
+      var rel=homeRelativeDate(ms);
+      return rel==='اليوم'?'برجك اليوم':rel;
+    }
     return selected.toDateString() === now.toDateString() ? 'برجك اليوم' :
       new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(selected);
   }
@@ -1160,7 +1245,7 @@
     ['touchend','touchcancel'].forEach(function(name){sec.addEventListener(name,function(){touching=false;lastMotion=Date.now();},{passive:true});});
     function tick(){
       queued=0;
-      if(document.hidden||window.AqDay.isSet()||!sec.isConnected)return;
+      if(document.hidden||window.AqDay.isSet()||homePeriod!=='today'||!sec.isConnected)return;
       if(touching||Date.now()-lastMotion<650){queued=setTimeout(tick,900);return;}
       var track=sec.querySelector('.aq-home-forecast-track'), at=Date.now();
       if(!track)return;
@@ -1196,15 +1281,16 @@
     document.addEventListener('visibilitychange',function(){if(!document.hidden&&!queued)tick();});
   }
   function fillTrack(sec) {
-    updBanner();
-    sec.querySelector('.dfx-chips').innerHTML = chips(); sec.querySelector('.dfx-mon').textContent = MON[new Date(forecastClock()).getMonth()];
+    if(sec.hasAttribute('data-home-sign-rail'))updateHomeRail(sec);
+    else {updBanner();sec.querySelector('.dfx-chips').innerHTML=chips();sec.querySelector('.dfx-mon').textContent=MON[new Date(forecastClock()).getMonth()];}
     if (shortHome) {
       var at=forecastClock(), originalAt=forecastCardAt;
       forecastCardAt=at;
       try {
-        var items=homeRailCards(at);
-        sec.querySelector('.dfx-trk').innerHTML='<div class="dfx-track aq-home-forecast-track" tabindex="0">'+dailyBtn()+items.map(homeForecastCard).join('')+'</div>'+
-          "<nav class=\"aq-home-zodiac-nav\" aria-label=\"روابط الأبراج\"><a class=\"aq-home-zodiac-primary\" href=\"" + esc(signForecastURL(dsign,at)) + "\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L5 10l5.2-1.8L12 3Z\"/><path d=\"M18 15v6m-3-3h6\"/></svg></i><span><strong>توقعات الأبراج</strong><small>قراءة اليوم وأبرز التأثيرات على برجك</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a><a href=\"/signs.html\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13\"/></svg></i><span><strong>صفات الأبراج</strong><small>تعرّف على الأبراج الاثني عشر</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a></nav>";
+        var upcoming=homePeriod==='week'||homePeriod==='month';
+        var items=upcoming?[]:homeRailCards(at);
+        sec.querySelector('.dfx-trk').innerHTML='<div class="dfx-track aq-home-forecast-track" tabindex="0">'+(upcoming?homeUpcomingCard():dailyBtn())+items.map(homeForecastCard).join('')+'</div>'+
+          "<nav class=\"aq-home-zodiac-nav\" aria-label=\"روابط الأبراج\"><a class=\"aq-home-zodiac-primary\" href=\"" + esc(upcoming?readingURL('daily','',homePeriod==='week'?3:4):signForecastURL(dsign,at)) + "\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L5 10l5.2-1.8L12 3Z\"/><path d=\"M18 15v6m-3-3h6\"/></svg></i><span><strong>توقعات الأبراج</strong><small>" + (upcoming ? 'القراءة الكاملة للفترة المختارة' : 'القراءة الكاملة وأبرز التأثيرات على برجك') + "</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a><a href=\"/signs.html\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13\"/></svg></i><span><strong>صفات الأبراج</strong><small>تعرّف على الأبراج الاثني عشر</small></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 6-6 6 6 6\"/></svg></a></nav>";
       } finally { forecastCardAt=originalAt; }
     } else sec.querySelector('.dfx-trk').innerHTML = '<div class="dfx-track" tabindex="0">' + forecastCardMarkup() + '</div>';
     var bd = null; if (bd) bd.innerHTML = '<div class="dfx-head"><h2>مقالات جريئة</h2></div><div class="dfx-trk"><div class="dfx-track" tabindex="0">' + cards.slice(0, mainN).map(function (c, i) {
@@ -1435,7 +1521,7 @@
     if (!first) { el.classList.remove('dfx-sgb-sw'); void el.offsetWidth; el.classList.add('dfx-sgb-sw'); }
   }
   function refreshDaily() { updBanner(); var el = document.querySelector('#dfx .dfx-daily'); if (!el || !window.AqTransit) return; var t = document.createElement('div'); t.innerHTML = dailyBtn(); el.replaceWith(t.firstChild); }
-  /* لا دوران تلقائي: البرج ثابت حتى يغيّره المستخدم بنفسه */
+  /* Reader selection remains stable; only the homepage rail can rotate. */
   var WD = [['الشمس', 'الحضور والهوية والاتصال بالذات. لونه الذهبي والعنابي.'], ['القمر', 'المشاعر والبيت وما يحتاجه القلب. يوم يميل إلى الداخل.'], ['المريخ', 'الفعل والحدّة والشجاعة. يوم يطلب حركة واعية.'], ['عطارد', 'الكلام والتجارة والتنقل. يوم للرسائل والتفاصيل.'], ['المشتري', 'التوسع والكرم والثقة. يوم يفتح الأفق.'], ['الزهرة', 'الحب والجمال والذوق. يوم للقرب والمتعة الهادئة.'], ['زحل', 'الحدود والصبر والمسؤولية. يوم للبناء البطيء.']];
   var PHN = ['محاق', 'تزايد', 'اكتمال', 'تناقص'];
   var EL = ['طاقة القمر اليوم نارية، تدفع إلى المبادرة.', 'طاقة القمر اليوم أرضية، تفضّل الثابت والملموس.', 'طاقة القمر اليوم هوائية، تحب الكلام والأفكار.', 'طاقة القمر اليوم مائية، تتبع الإحساس.'];
@@ -1700,8 +1786,21 @@
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
     done = true;
     installHomeForecastClock(s);
+    installHomeSignRotation(s);
     window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
     function onClick(e) {
+      var sign=e.target.closest('[data-hr-sign]'), period=e.target.closest('[data-hr-period]');
+      if(sign){
+        dsign=Number(sign.dataset.hrSign);dpinned=true;
+        try{localStorage.setItem('dfx-sign-last',dsign);}catch(_){}
+        fillTrack(s);return;
+      }
+      if(period){
+        homePeriod=period.dataset.hrPeriod;
+        var offset=homePeriod==='yesterday'?-1:homePeriod==='tomorrow'?1:0;
+        window.AqDay.set(homePeriod==='today'?null:homePeriod==='week'||homePeriod==='month'?homeDate(0).getTime():homeDate(offset).getTime());
+        return;
+      }
       if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
       if (e.target.closest('a.dfx-highlight, a.aq-home-sign-card')) return;
       var an = e.target.closest('.dfx-an'); if (an) return location.assign(readingURL('angle',an.dataset.asp,1));
