@@ -40,25 +40,27 @@
     align-items:center!important;
   }
   body.aq-live-sky-tabs #sky #sky-asp .aq-aspect-cta {
-    display:inline-flex;align-items:center;justify-content:center;gap:5px;
-    min-height:29px;padding:2px 8px;border:1px solid #dfc1cb;border-radius:999px;
+    display:grid;grid-template-columns:minmax(0,1fr) 11px;align-items:center;gap:2px;
+    box-sizing:border-box;width:clamp(58px,17vw,68px);min-height:44px;padding:4px 5px;
+    border:1px solid #dfc1cb;border-radius:10px;
     background:linear-gradient(160deg,#fff,#f4e7ec);color:#62223a;
-    font:800 .74rem/1.45 Cairo,sans-serif;white-space:nowrap;
+    font:850 .71rem/1.28 Cairo,sans-serif;white-space:normal;text-align:center;
   }
   body.aq-live-sky-tabs #sky #sky-asp .aq-aspect-cta svg {
-    width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;
+    width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;
     stroke-linecap:round;stroke-linejoin:round;flex:none;
   }
   body.aq-live-sky-tabs #sky #sky-asp .ax-s:focus-visible {outline:2px solid #875c37!important;outline-offset:-2px}
   @media (max-width:550px) {
     body.aq-live-sky-tabs #sky #sky-asp .ax .ax-s {
-      grid-template-columns:max-content minmax(0,1fr)!important;grid-template-rows:auto auto!important;
-      gap:3px 12px!important;padding:8px 11px!important;
+      grid-template-columns:auto minmax(0,1fr) max-content!important;gap:5px 7px!important;
+      min-height:84px!important;padding:8px 10px!important;
     }
-    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-pair {grid-area:1/1;justify-self:center}
-    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-t {grid-area:1/2/span 2;align-self:center}
-    body.aq-live-sky-tabs #sky #sky-asp .aq-aspect-cta {
-      grid-area:2/1;justify-self:center;min-height:25px;padding:1px 7px;
-    }
+    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-pair {justify-self:start}
+    body.aq-live-sky-tabs #sky #sky-asp .aq-aspect-cta {justify-self:end}
+  }
+  @media (max-width:350px) {
+    body.aq-live-sky-tabs #sky #sky-asp .ax .ax-s {gap:4px 6px!important;padding-inline:8px!important}
+    body.aq-live-sky-tabs #sky #sky-asp .ax-t b {font-size:.96rem!important}
   }
 }
