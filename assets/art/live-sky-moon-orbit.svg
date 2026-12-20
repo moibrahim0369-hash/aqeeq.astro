@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 215" fill="none" aria-hidden="true">
-  <defs><linearGradient id="orbit" x1="70" y1="158" x2="285" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#b58748" stop-opacity=".16"/><stop offset=".53" stop-color="#a8793f" stop-opacity=".68"/><stop offset="1" stop-color="#9b713e" stop-opacity=".13"/></linearGradient></defs>
-  <circle cx="180" cy="107.5" r="79" stroke="url(#orbit)" stroke-width=".8"/>
-  <ellipse cx="180" cy="107.5" rx="122" ry="63" transform="rotate(-16 180 107.5)" stroke="url(#orbit)" stroke-width="1"/>
-  <g fill="#a47740"><circle cx="66" cy="137" r="2.1"/><circle cx="275" cy="66" r="2.1"/><circle cx="87" cy="61" r="1.4" opacity=".65"/><circle cx="296" cy="143" r="1.6" opacity=".72"/><circle cx="240" cy="181" r="1.2" opacity=".58"/><circle cx="117" cy="157" r="1.2" opacity=".53"/></g>
-  <g stroke="#b5894c" stroke-width="1.1" stroke-linecap="round" opacity=".74"><path d="M58 82v8m-4-4h8M285 112v8m-4-4h8M258 44v6m-3-3h6"/></g>
-</svg>

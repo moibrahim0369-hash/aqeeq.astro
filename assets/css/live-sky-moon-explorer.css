@@ -1,8 +1,8 @@
 @layer aqSkyMoonExplorer {
-body.aq-live-sky-tabs .mn-sheet .mnx-glass{box-sizing:border-box;max-width:580px;margin:0 auto 13px;padding:12px 10px;background:linear-gradient(151deg,#fff 3%,#fffefa 44%,#f8edd5);border:1px solid #decaa4;border-radius:19px;box-shadow:inset 0 1px 0 #fff,0 7px 20px -12px #5e22334d;text-align:center;color:#492531}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass{box-sizing:border-box;max-width:580px;margin:0 auto 13px;padding:12px 10px;background:radial-gradient(circle,#9e7b4a42 1px,transparent 1.24px) 0 0/23px 24px,radial-gradient(circle,#9e7b4a42 1px,transparent 1.24px) 11.5px 12px/23px 24px,linear-gradient(151deg,#fffdf8 3%,#fffefa 44%,#f8edd5);border:1px solid #decaa4;border-radius:19px;box-shadow:inset 0 1px 0 #fff,0 7px 20px -12px #5e22334d;text-align:center;color:#492531}
 body.aq-live-sky-tabs .mn-sheet .mnx-kicker{color:#78582e;font:750 .72rem/1.6 Cairo,sans-serif}
 body.aq-live-sky-tabs .mn-sheet .mnx-phase{color:#561e35;font:850 clamp(1.05rem,5vw,1.45rem)/1.35 Cairo,sans-serif;margin:1px 0 3px}
-body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-stage{background:url('/assets/art/live-sky-moon-orbit.svg') center / min(100%,380px) auto no-repeat,radial-gradient(ellipse at center,#efdfb270,transparent 70%)!important;margin:0!important;min-height:0!important;box-shadow:none!important;padding:0!important}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-stage{background:transparent!important;margin:0!important;min-height:0!important;box-shadow:none!important;padding:0!important}
 body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon{touch-action:pan-y!important;cursor:grab;margin:0 auto!important;transform:translateX(var(--mnx-shift,0px))!important;width:clamp(124px,44vw,180px)!important;height:auto!important}
 body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon svg{width:100%!important;height:auto!important;display:block}
 body.aq-live-sky-tabs .mn-sheet .mnx-facts{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;font:750 .75rem/1.65 Cairo,sans-serif;color:#523b31;margin:0 0 8px}
