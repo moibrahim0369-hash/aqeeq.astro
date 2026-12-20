@@ -373,6 +373,21 @@
     }
     return cache.get(url);
   }
+  function endedPublishedWeek(heading) {
+    // Compare the last day printed by the editorial page, inclusive, in Cairo.
+    const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const latin = heading.replace(/[٠-٩۰-۹]/g,d=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10)).trim();
+    const last = latin.match(/(?:إلى|حتى|[–—-])\s*(\d{1,2})\s+(\S+)\s+(\d{4})\s*$/u);
+    if (!last) return false;
+    const [,day,month,year] = last;
+    const idx = months.indexOf(month);
+    if (idx < 0) return false;
+    const date = new Date(Date.UTC(+year,idx,+day));
+    if (date.getUTCDate() !== +day || date.getUTCMonth() !== idx) return false;
+    const parts = new Intl.DateTimeFormat('en-CA-u-nu-latn',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();
+    const ymd = Object.fromEntries(parts.map(({type,value})=>[type,value]));
+    return date.toISOString().slice(0,10) < [ymd.year,ymd.month,ymd.day].join('-');
+  }
   function paintPeriods(index) {
     if (prior === index) return;
     prior = index;
@@ -412,6 +427,10 @@
         }
         const data = record.value;
         model.meta.textContent = data.heading;
+        if (dayRoute && model.key === 'week' && endedPublishedWeek(data.heading)) {
+          model.heading = 'آخر قراءة أسبوعية منشورة';
+          model.card.querySelector('.sgday-title').textContent = model.heading;
+        }
         const teaser = data.parts.find(p=>p.tagName === 'P' && p.textContent.trim())?.textContent.trim();
         if (teaser) model.description.textContent = teaser.split(/(?<=[.!؟])\s+/)[0];
         const copyBody = make('div','','swp-fold');
