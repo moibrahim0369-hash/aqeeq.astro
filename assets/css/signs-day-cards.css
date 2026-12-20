@@ -60,8 +60,8 @@
   #signs[data-aq-horoscope-page] .center > .horo-overview {
     margin:9px 0 17px!important;padding:clamp(14px,4vw,24px)!important;
     border:1px solid #dac299!important;border-radius:20px!important;
-    background:linear-gradient(145deg,#faf6ef,#f4ebde)!important;
-    box-shadow:inset 0 1px 0 #fff7e9,var(--h-shadow)!important; text-align:center;
+    background:#fff!important;
+    box-shadow:var(--h-shadow)!important; text-align:center;
   }
   #signs[data-aq-horoscope-page] .center .horo-overview > :is(h2,p) {
     border:0!important;box-shadow:none!important;background:transparent!important;
@@ -71,6 +71,8 @@
     font-size:clamp(1.58rem,6.1vw,2.34rem)!important;line-height:1.4!important;
     color:var(--h-wine)!important;margin-block:0 7px!important;
   }
+  #signs[data-aq-horoscope-page] .center .horo-overview h2::before,
+  #signs[data-aq-horoscope-page] .center .horo-overview h2::after {content:none!important;display:none!important}
   #signs[data-aq-horoscope-page] .center .horo-overview p {
     max-width:51ch!important;font:700 clamp(.87rem,3.25vw,1.03rem)/1.75 Cairo,sans-serif!important;margin-block:0 6px!important;
   }
@@ -85,9 +87,19 @@
   #signs[data-aq-horoscope-page] .horo-overview .horo-picker-jump:focus-visible {outline:2px solid var(--h-wine);outline-offset:3px}
   #signs[data-aq-horoscope-page] .horo-overview .horo-picker-jump svg {width:17px;height:17px}
   #signs[data-aq-horoscope-page] #sg-cur .horo-sign-line {
-    grid-area:caption; width:100%; text-align:center; align-self:center;
-    margin:0!important;padding:0!important; border:0!important; background:transparent!important;
-    color:#795727!important;font:850 clamp(.82rem,3.6vw,1.02rem)/1.55 Cairo,sans-serif!important;
+    grid-area:caption;width:100%;text-align:center;align-self:center;
+    display:flex!important;align-items:center;justify-content:center;gap:10px;
+    margin:0!important;padding:0 0 4px!important;border:0!important;box-shadow:none!important;background:transparent!important;
+    color:#622236!important;-webkit-text-fill-color:currentColor!important;
+    font:850 clamp(1.28rem,5.45vw,1.8rem)/1.4 Cairo,"El Messiri",sans-serif!important;
+  }
+  #signs[data-aq-horoscope-page] #sg-cur .horo-sign-line::before {
+    content:""!important;display:inline-block!important;flex:none;
+    width:10px;height:10px;border-radius:50%;background:#d93a3a;
+    animation:sgLive 1.6s ease-out infinite;
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #signs[data-aq-horoscope-page] #sg-cur .horo-sign-line::before {animation:none!important}
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker {scroll-margin-block-start:84px}
 

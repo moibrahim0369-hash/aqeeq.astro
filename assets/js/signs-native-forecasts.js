@@ -192,7 +192,13 @@
     const scope = () => page.dataset.mode !== 'traits' && location.hash === '#signs';
     const signBanner = page.querySelector('#sg-cur > .sg-bar');
     if (signBanner && !signBanner.querySelector('.horo-sign-line')) {
-      signBanner.prepend(make('p','نبض السماء على برجك','horo-sign-line'));
+      const original = page.querySelector('.center > .aq-sky-pulse-title');
+      const pulseTitle = original?.cloneNode(true) || make('h2','نبض السماء على برجك','aq-sky-pulse-title');
+      // Reuse the original heading without carrying the legacy host's inline
+      // positioning resets into the selected sign card.
+      pulseTitle.removeAttribute('style');
+      pulseTitle.classList.add('horo-sign-line');
+      signBanner.prepend(pulseTitle);
     }
     const jump = page.querySelector('.horo-overview .horo-picker-jump');
     jump?.addEventListener('click',()=>{

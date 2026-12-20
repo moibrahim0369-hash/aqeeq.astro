@@ -50,6 +50,10 @@ try{
   const signTitle=page.locator('#sg-cur .horo-sign-line');
   assert.equal(await signTitle.textContent(),'نبض السماء على برجك');
   assert(await signTitle.isVisible());
+  assert.equal(await signTitle.evaluate(x=>getComputedStyle(x,'::before').backgroundColor),'rgb(217, 58, 58)');
+  assert.equal(await hero.evaluate(x=>getComputedStyle(x).backgroundColor),'rgb(255, 255, 255)');
+  assert.equal(await hero.getByRole('heading').evaluate(x=>getComputedStyle(x,'::before').display),'none');
+
   assert.equal(await page.locator('#signs .center > .aq-sky-pulse-title').isVisible(),false);
   const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
