@@ -4651,10 +4651,9 @@ go()})();
         (isLive ? '<span class="nt-sky-date-mode">تُحدَّث العبورات تلقائيًا</span>' : '')+
         '<span class="nt-sky-date-stamp"><b>تاريخ القراءة</b><time datetime="'+esc(iso)+'">'+esc(dateLabel)+'</time></span>'+
         (isLive ? '' : '<a class="nt-transits-now" href="' + esc(skyURL(new URLSearchParams({school:school}))) + '"><span>عرض عبورات الآن</span></a>') +
-        '</div><h2>'+esc(heading)+'</h2><p class="nt-sky-intro">'+esc(intro)+'</p><p class="nt-general-reading-note"><strong>التأثير العام</strong><span>هذه قراءة عامة للعبورات الفلكية، وليست مخصّصة لبرج معيّن.</span></p></header>';
+        '</div><h2>'+esc(heading)+'</h2><p class="nt-sky-intro">'+esc(intro)+'</p><p class="nt-general-reading-note"><strong>التأثير العام</strong><span>هذه قراءة عامة للعبورات الفلكية، وليست مخصّصة لبرج معيّن.</span></p><p class="nt-sky-school-hint" id="nt-sky-school-hint">اختر كيف تقرأ السماء: بالنظام الغربي أو الفيدي.</p><button type="button" class="nt-sky-school-jump" aria-controls="nt-sky-school-options" aria-label="الانتقال إلى اختيار النظام"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 6 6 6-6m-12 6 6 6 6-6"/></svg></button></header>';
     }
-    if(embedded)h += '<p class="nt-sky-school-hint" id="nt-sky-school-hint">اختر كيف تقرأ السماء: بالنظام الغربي أو الفيدي.</p>';
-    h += '<nav class="nt-chips" aria-label="اختيار نظام العبور"'+(embedded?' aria-describedby="nt-sky-school-hint"':'')+'>' + schools.map(function (entry) {
+    h += '<nav class="nt-chips" aria-label="اختيار نظام العبور"'+(embedded?' id="nt-sky-school-options" aria-describedby="nt-sky-school-hint"':'')+'>' + schools.map(function (entry) {
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
     var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
@@ -4664,6 +4663,15 @@ go()})();
     if (!visible.length) h += '<p class="nt-empty">لا توجد عبورات لهذا الاختيار.</p>';
     h += '</div></div>';
     root.innerHTML = h;
+    if (embedded) {
+      var jump = root.querySelector('.nt-sky-school-jump');
+      var options = root.querySelector('#nt-sky-school-options');
+      if (jump && options) jump.addEventListener('click', function () {
+        var active = options.querySelector('[aria-current="page"]') || options.querySelector('a');
+        if (active) active.focus({preventScroll:true});
+        options.scrollIntoView({block:'center', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      });
+    }
     if (window.AqUpGlyphs) window.AqUpGlyphs();
   }
   var refreshSkyTransitText = null;
