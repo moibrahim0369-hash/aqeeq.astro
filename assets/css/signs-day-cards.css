@@ -32,16 +32,16 @@
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .horo-sign-name {
     color:#641e37!important;-webkit-text-fill-color:#641e37!important;font:inherit!important;background:none!important;
   }
-  #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .sg-bar-id > .sg-bd:has(img.horo-sign-sketch) {
+  #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .sg-bar-id > .sg-bd {
     width:clamp(44px,15vw,75px)!important;height:clamp(44px,15vw,75px)!important;
     border:0!important;background:none!important;box-shadow:none!important;position:relative!important;isolation:isolate;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .horo-sign-sketch {
-    width:100%!important;height:100%!important;position:absolute;inset:0;object-fit:contain;
-    opacity:0;filter:drop-shadow(0 2px 4px #62422720)!important;pointer-events:none;
+    width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;position:absolute;inset:0;
+    opacity:1!important;filter:drop-shadow(0 2px 4px #62422720)!important;pointer-events:none;
   }
-  #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .horo-sketch-ready > :not(.horo-sign-sketch) {visibility:hidden!important}
-  #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .horo-sketch-ready > .horo-sign-sketch {opacity:1!important}
+  /* Never paint the native glyph in the illustrated banner, even before JS runs. */
+  #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .sg-bar-id > .sg-bd > :not(.horo-sign-sketch) {visibility:hidden!important}
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #sg-cur .aq-zodiac-facts > small {
     flex:1 0 100%!important;color:#443028!important;font-size:clamp(.82rem,3.52vw,1.03rem)!important;font-weight:800!important;
   }
