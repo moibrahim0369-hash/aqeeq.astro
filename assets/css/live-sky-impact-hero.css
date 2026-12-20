@@ -86,13 +86,13 @@
   body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-pick .swm-sign-symbol {
     display:grid!important;place-items:center;
     box-sizing:border-box;width:49px;height:49px;border:1px solid #d9bf8e;border-radius:50%;
-    background:#f8edda;color:#681e37;
+    background:#fff;color:#141213;
   }
   body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-pick .swm-sign-mark {
     width:31px!important;height:31px!important;color:inherit!important;stroke:currentColor!important;
   }
   body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-pick .sky-sg[aria-pressed="true"] .swm-sign-symbol {
-    background:#f8eaf0;border-color:#c78da4;color:#55152f;
+    background:#fff;border-color:#c78da4;color:#141213;
   }
   body.aq-live-sky-tabs #sky #swp-mine #swc-mine .swm-tap-guide {
     color:#59223a!important;text-align:center;margin:0 0 12px!important;padding:0 8px;

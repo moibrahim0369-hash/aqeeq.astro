@@ -155,6 +155,9 @@ try {
     assert.equal(await mine.locator('.swm-pick .sky-sg').count(),12);
     assert.equal(await mine.locator('.swm-pick .swm-sign-mark path').count(),12);
     assert.equal(await sign.locator('.swm-sign-mark').getAttribute('stroke-width'),'2.35');
+    const signDisc=sign.locator('.swm-sign-symbol');
+    assert.deepEqual(await signDisc.evaluate(e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor];}),['rgb(20, 18, 19)','rgb(255, 255, 255)']);
+    assert.equal(await mine.locator('[data-i="3"] .swm-cancer-mark circle').count(),2);
     await sign.click();
     const title=mine.locator('.swm-ban-r>div>b');
     assert.equal(await title.innerText(),'برج العقرب');
