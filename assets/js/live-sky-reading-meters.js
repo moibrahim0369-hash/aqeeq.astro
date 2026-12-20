@@ -58,15 +58,19 @@
 
   function updateImpactCountdown(hero) {
     var body = hero.closest('.mns-body');
-    var slot = body && body.querySelector('.mns-txt .trm-slot[data-k]');
-    if (!slot) return;
-    var key = slot.dataset.k, slotMs = Number(slot.dataset.ms);
+    var sky = window.AqSky, stay = window.AqReadingBlock?.stay;
+    if (!body) return;
+    var slot = body.querySelector('.mns-txt .trm-slot[data-k]');
+    var title = hero.querySelector('h3')?.textContent || '';
+    var planets = sky?.PLANETS || {};
+    var key = slot?.dataset.k || Object.keys(planets).find(function (k) {
+      return title.startsWith(planets[k].n + ' في بيتك ');
+    });
     var moment = window.AqeeqSkyMoonMoment?.();
-    var ms = Number.isFinite(moment?.utcMs) ? moment.utcMs : slotMs;
+    var ms = Number.isFinite(moment?.utcMs) ? moment.utcMs : Number(slot?.dataset.ms || Date.now());
     // This reader uses one text line instead of the shared elapsed-time ring.
-    slot.remove();
-    var stay = window.AqReadingBlock?.stay, sky = window.AqSky;
-    if (!stay || !Number.isFinite(ms) || !sky?.PLANETS?.[key]) return;
+    body.querySelectorAll('.mns-txt .trm-slot,.mns-txt .trm-ring').forEach(function (el) { el.remove(); });
+    if (!stay || !Number.isFinite(ms) || !planets[key]) return;
     var period = stay(key, ms);
     var next = period && sky.SIGNS[period.next];
     if (!next || !(period.end > ms)) return;
