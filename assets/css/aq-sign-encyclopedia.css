@@ -56,3 +56,6 @@ body[data-aq-public-reading=traits] .foot>.wrap{width:min(100%,860px);margin:aut
 body[data-aq-public-reading=traits] .foot a{color:#641e34;display:inline-block;margin-inline-end:.4rem}
 body[data-aq-public-reading=traits] .foot .brand{display:flex;align-items:center;gap:9px;font-weight:800}
 @media(min-width:680px){.aq-e-nav{grid-template-columns:repeat(8,minmax(0,1fr))}.aq-e-banner{grid-template-columns:auto minmax(0,1fr) auto}.aq-e-jump{grid-column:auto}.aq-e-fold summary{padding-inline:17px}}
+
+/* Keep inactive panels out of the reading flow without removing their public HTML. */
+.aq-e > .aq-e-section[hidden]{display:none!important}

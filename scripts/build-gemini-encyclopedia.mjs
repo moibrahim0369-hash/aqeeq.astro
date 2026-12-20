@@ -69,8 +69,8 @@ ${meta}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/fonts-local.css">
 <link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=2">
-<script defer src="/assets/js/aq-sign-encyclopedia.js?v=1"></script>
+<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=3">
+<script defer src="/assets/js/aq-sign-encyclopedia.js?v=2"></script>
 </head><body data-aq-public-reading="traits">
 ${sharedHeader(shell)}
 <main class="aq-e" id="signs">

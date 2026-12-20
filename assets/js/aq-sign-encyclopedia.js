@@ -12,20 +12,43 @@
     shadow:'trait-shadow', growth:'trait-growth', mythology:'trait-myths', myths:'trait-myths',
     esoteric:'trait-traditions', traditions:'trait-traditions'
   };
-  function syncAnchor() {
+  const panels = new Map(nav.filter(a=>a.getAttribute('href')?.startsWith('#'))
+    .map(a=>[a.hash.slice(1),document.getElementById(a.hash.slice(1))])
+    .filter(([,section])=>section?.classList.contains('aq-e-section')));
+
+  function activate(id) {
+    const active=panels.has(id)?id:'personality';
+    for(const [key,section] of panels) section.hidden=key!==active;
+    for(const a of nav) {
+      if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  function syncAnchor({scroll=true}={}) {
     const hash=location.hash.slice(1);
     const legacy=new URL(location.href).searchParams.get('section');
     const id=(!hash||hash==='signs')&&Object.hasOwn(oldKeys,legacy)?oldKeys[legacy]:hash;
     const target=id?document.getElementById(id):null;
-    if (target instanceof HTMLDetailsElement) target.open=true;
-    const active=target?.closest('.aq-e-section')?.id||'personality';
-    for(const a of nav) {
-      if(a.hash==='#'+active)a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    }
-    if(target&&target.id!=='signs')requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    activate(target?.closest('.aq-e-section')?.id);
+    if(target instanceof HTMLDetailsElement)target.open=true;
+    if(scroll&&target&&target.id!=='signs')requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
   }
-  addEventListener('hashchange',syncAnchor);
+
+  // Section links remain shareable; normal clicks only replace the visible panel.
+  for(const a of nav) {
+    const href=a.getAttribute('href');
+    if(!href?.startsWith('#')||!panels.has(href.slice(1)))continue;
+    a.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      const url=new URL(location.href);
+      url.hash=href;
+      url.searchParams.delete('section');
+      if(url.href!==location.href)history.pushState(history.state,'',url);
+      syncAnchor({scroll:false});
+    });
+  }
+  addEventListener('hashchange',()=>syncAnchor());
   syncAnchor();
 
   const names=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
