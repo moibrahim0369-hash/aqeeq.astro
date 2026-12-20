@@ -232,7 +232,8 @@
   }
   #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair::before,
   #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair::after {content:none!important;display:none!important}
-  #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair .sg-bd {width:28px!important;height:28px!important;border-radius:50%!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair .sg-bd {width:32px!important;height:32px!important;flex:none!important;border-radius:50%!important}
+  #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair .sg-bd .sg {font-size:1.36rem!important}
   #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-pair .sg-bd + .sg-bd {margin-inline-start:-3px!important}
   #signs[data-aq-horoscope-page] #panel .sg-lrow .sg-bd :is(svg,path) {
     background:transparent!important;box-shadow:none!important;
