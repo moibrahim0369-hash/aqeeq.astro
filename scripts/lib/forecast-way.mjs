@@ -1,3 +1,4 @@
+import {addTaurusPairPreview} from './taurus-pair-preview.mjs';
 import {SIGNS,PERIODS,forecastNav} from './forecast-navigation.mjs';
 
 const css='<link rel="stylesheet" href="/assets/css/forecast-way.css?v=1">';
@@ -14,7 +15,8 @@ function routeLink(url,title,desc,icon){
 }
 export function withForecastWay(html,relative) {
   const match=/^signs\/([a-z]+)\/(today|week|month|year)\/index\.html$/.exec(relative);
-  if(!match||html.includes('data-aq-forecast-way'))return html;
+  if(!match)return html;
+  if(html.includes('data-aq-forecast-way'))return addTaurusPairPreview(html,relative);
   const [,slug,period]=match;
   const i=SIGNS.findIndex(s=>s[0]===slug);
   if(i<0)throw new Error('Unknown forecast sign: '+slug);
@@ -27,9 +29,10 @@ export function withForecastWay(html,relative) {
 ${forecastNav(slug,period)}</div>`;
   const ends=`<section class="aq-fw-related" aria-labelledby="aq-fw-related-title"><h2 id="aq-fw-related-title">كمّل قراءة برج ${name}</h2><nav class="aq-fw-siblings" aria-label="فترات أخرى لبرج ${name}">${PERIODS.filter(([key])=>key!==period).map(([key,label])=>`<a href="/signs/${slug}/${key}/">توقعات ${label}</a>`).join('')}</nav><div class="aq-fw-related-grid">${routeLink('/signs/'+slug+'/','صفات برج '+name,'تعرّف على شخصية البرج وطريقته في الحب والعمل.','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 8v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2')}${routeLink('/live-sky/','السماء الآن','شاهد الخريطة ومواقع الكواكب في هذه اللحظة.','M4 12a8 4 0 1 0 16 0 8 4 0 1 0-16 0Zm8-8v16m-8-8h16')}${routeLink('/natal-chart/','خريطة ميلادك','اكتشف الطالع ومواقع الكواكب وقت ميلادك.','M12 3v3m0 12v3M3 12h3m12 0h3m-2 0a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z')}</div></section>`;
   if(!html.includes('<!-- aq-public-shell:end -->')||!html.includes('<p class="sgt-foot">'))throw Error('Missing forecast navigation slot: '+relative);
-  return html.replace('</head>',css+'\n'+script+'\n</head>')
+  const withWay=html.replace('</head>',css+'\n'+script+'\n</head>')
     .replace('<!-- aq-public-shell:end -->',m=>m+'\n'+navigation)
     .replace('<p class="sgt-foot">',ends+'\n<p class="sgt-foot">');
+  return addTaurusPairPreview(withWay,relative);
 }
 export function withForecastHubWay(html) {
   if(html.includes('data-aq-forecast-hub-way'))return html;
