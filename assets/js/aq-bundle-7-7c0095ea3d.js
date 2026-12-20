@@ -7589,7 +7589,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       for (var a = 0; a < ASP.length; a++) { var o = Math.abs(d - ASP[a][1]), lim = ASP[a][3] + (lum ? 1 : 0) - (ASP[a][0] === 'conj' || lum ? 0 : 0); if (o <= lim) { asp.push({ A: items[i], B: items[j2], t: ASP[a], o: o }); break; } }
     }
     asp.sort(function (x, y) { return x.o - y.o; });
-    return { ch: ch, city: c, y: dp[0], m: dp[1], d: dp[2], hh: tp[0], mm: tp[1], items: items, node: node, asp: asp };
+    return { ch: ch, utcMs: utc, city: c, y: dp[0], m: dp[1], d: dp[2], hh: tp[0], mm: tp[1], items: items, node: node, asp: asp };
   }
 
   /* ---------- العجلة بمعيار Astro.com: درجات ودقائق، تدريج 1°/5°/10°، تباعد ذكي وخطوط توصيل، وتركيز على كوكب ---------- */
@@ -7933,9 +7933,15 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     cur = st; renderCard(st); syncSky(); var pc = document.querySelector('#sky-chips .chip[aria-pressed="true"]'); if (pc) sel = pc.getAttribute('data-k'); if (sel) highlight(sel);
     return true;
   }
+  var skyAspectMinute;
   function syncSky() {
     var s = document.getElementById('sky-date'); if (!s) return;
-    var v = live ? '' : dateI.value; if (s.value === v) return; s.value = v; s.dispatchEvent(new Event('change', { bubbles: true }));
+    var v = live ? '' : dateI.value;
+    if (s.value !== v) { s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (document.body.classList.contains('aq-live-sky-tabs') && cur && cur.utcMs !== skyAspectMinute) {
+      skyAspectMinute = cur.utcMs;
+      document.dispatchEvent(new CustomEvent('aq:sky-chart-aspects', {detail:cur.ch}));
+    }
   }
   function highlight(k) {
     sel = k;
@@ -8043,6 +8049,29 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     if (!axPair || !axSheet || axSheet.hidden || axSheet.classList.contains('is-closing')) return;
     var i = axList().findIndex(function (el) { return el.getAttribute('data-pair') === axPair && el.getAttribute('data-lib') === '1'; });
     if (i !== -1) renderAx(i, true);
+  });
+  document.addEventListener('aq:sky-aspects-repaint', function () {
+    if (!axPair || !axSheet || axSheet.hidden || axSheet.classList.contains('is-closing')) return;
+    var list = axList(), i = list.findIndex(function (el) { return el.getAttribute('data-pair') === axPair; });
+    if (i < 0) { closeAx(); return; }
+    var el = list[i], old = axSheet.querySelector('.aq-orb-meter'), orb = parseFloat(el.getAttribute('data-orb'));
+    if (!old || !Number.isFinite(orb)) { renderAx(i, true); return; }
+    var template = document.createElement('template');
+    template.innerHTML = skyOrbMeter(orb, parseFloat(el.getAttribute('data-lim')) || 8, axPair, el.getAttribute('data-ph'));
+    var fresh = template.content.firstElementChild;
+    ['.axs-orb-h','.aq-orb-facts','.axs-orb-s','.aq-orb-trend'].forEach(function (sel) {
+      var prev = old.querySelector(sel), next = fresh.querySelector(sel);
+      if (prev && next && prev.innerHTML !== next.innerHTML) prev.innerHTML = next.innerHTML;
+      else if (prev && !next) prev.remove();
+      else if (!prev && next) old.insertBefore(next, old.querySelector('.aq-orb-note'));
+    });
+    old.querySelector('.axs-orb-bar i').style.width = fresh.querySelector('.axs-orb-bar i').style.width;
+    old.querySelector('.aq-orb-marker').style.left = fresh.querySelector('.aq-orb-marker').style.left;
+    axSheet.querySelector('.axs-t small').innerHTML = el.querySelector('.ax-t small').innerHTML;
+    axI = i;
+    var next = axSheet.querySelector('[data-axn]');
+    next.hidden = list.length < 2;
+    next.querySelector('b').textContent = list[(i + 1) % list.length].querySelector('.ax-t b').textContent;
   });
   function closeAx() { closeSh(axSheet); }
   var axHost = document.getElementById('sky-asp');

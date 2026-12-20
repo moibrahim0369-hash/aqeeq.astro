@@ -17,4 +17,8 @@
  body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-s span {direction:rtl;color:#60493a}
  body.aq-live-sky-tabs .axs-sheet .aq-orb-meter :is(.aq-orb-trend,.aq-orb-note) {margin:6px 0 0;color:#49352b;font:700 .73rem/1.5 Cairo,sans-serif}
  body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .aq-orb-trend {color:#63223a;font-weight:850}
+ @media(prefers-reduced-motion:no-preference) {
+   body.aq-live-sky-tabs .axs-sheet .aq-orb-meter .axs-orb-bar i {transition:width .26s ease-out}
+   body.aq-live-sky-tabs .axs-sheet .aq-orb-marker {transition:left .26s ease-out}
+ }
 }
