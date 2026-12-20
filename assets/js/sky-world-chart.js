@@ -271,7 +271,7 @@
 
   function renderHouses(st) {
     var host = $('swc-houses'); if (!host) return;
-    var ch = st.ch, key = ch.asc.toFixed(2) + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
+    var ch = st.ch, key = [ch.asc,ch.mc].concat(ch.cusps).map(dmb).join('|') + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
     var angs = [['الطالع', ch.asc], ['الغارب', ch.asc + 180], ['وسط السماء', ch.mc], ['وتد الأرض', ch.mc + 180]];
     var native = document.body.classList.contains('aq-live-sky-tabs');
     var h = native ? '<div class="aq-houses-heading"><h3>محاور الخريطة الأربعة</h3><p>الطالع والغارب ووسط السماء ووتد الأرض، مع البرج والدرجة لكل نقطة.</p></div>' : '';

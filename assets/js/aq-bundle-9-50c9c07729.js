@@ -4536,8 +4536,8 @@ go()})();
     return plu(y, 'y') + (r ? ' و' + plu(r, 'm') : '');
   }
   function fwhen(ms, tm) {
-    var d = new Date(ms), o = { day: 'numeric', month: 'long' }; if (Math.abs(ms - nowMs()) > 270 * 864e5 || d.getFullYear() !== new Date(nowMs()).getFullYear()) o.year = 'numeric';
-    var s = d.toLocaleDateString('ar-EG', o); if (tm) s += '، ' + d.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+    var d = new Date(ms), zone = pickedSkyMoment()?.zone, o = {timeZone:zone, day: 'numeric', month: 'long' }; if (Math.abs(ms - nowMs()) > 270 * 864e5 || d.getFullYear() !== new Date(nowMs()).getFullYear()) o.year = 'numeric';
+    var s = d.toLocaleDateString('ar-EG', o); if (tm) s += '، ' + d.toLocaleTimeString('ar-EG', {timeZone:zone, hour: 'numeric', minute: '2-digit' });
     return s;
   }
   function meterHTML(l) {
@@ -4644,9 +4644,12 @@ go()})();
       var intro=school==='vedic'
         ? 'تابع مواقع الكواكب وانتقالاتها في الأبراج النجمية حسب الحساب الفيدي. قد يختلف موضع الكوكب عن القراءة الغربية لأن مرجع الحساب مختلف.'
         : 'تعرّف إلى مواقع الكواكب في الأبراج الاستوائية، وتابع انتقالاتها والزوايا بينها والكواكب المتراجعة في التاريخ المختار.';
-      var isLive=parsedDate(new URLSearchParams(location.search))==null;
-      var iso=[readingMoment.getFullYear(),String(readingMoment.getMonth()+1).padStart(2,'0'),String(readingMoment.getDate()).padStart(2,'0')].join('-');
-      var dateLabel=readingMoment.toLocaleDateString('ar-EG-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      var moment = pickedSkyMoment(), zone = moment?.zone;
+      var isLive=parsedDate(new URLSearchParams(location.search))==null && (!moment || moment.live);
+      var dayParts = new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(readingMoment);
+      var dateValues = Object.fromEntries(dayParts.map(function (x) { return [x.type,x.value]; }));
+      var iso=[dateValues.year,dateValues.month,dateValues.day].join('-');
+      var dateLabel=readingMoment.toLocaleDateString('ar-EG-u-ca-gregory-nu-latn',{timeZone:zone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
       h += '<header class="nt-sky-glass"><div class="nt-sky-date">'+
         (isLive ? '<span class="nt-sky-date-mode">تُحدَّث العبورات تلقائيًا</span>' : '')+
         '<span class="nt-sky-date-stamp"><b>تاريخ القراءة</b><time datetime="'+esc(iso)+'">'+esc(dateLabel)+'</time></span>'+
@@ -4720,7 +4723,13 @@ go()})();
   }
 
   var SKY_REFRESH_MS=5*60*1000;
-  function skyRefreshStamp() { return Math.floor(Date.now()/SKY_REFRESH_MS)*SKY_REFRESH_MS; }
+  function pickedSkyMoment() {
+    return document.body.classList.contains('aq-live-sky-tabs') && window.AqeeqSkyMoonMoment?.();
+  }
+  function skyRefreshStamp() {
+    var moment = pickedSkyMoment();
+    return Number.isFinite(moment?.utcMs) ? moment.utcMs : Math.floor(Date.now()/SKY_REFRESH_MS)*SKY_REFRESH_MS;
+  }
   function renderSkyTransit(root) {
     refreshSkyTransitText = null;
     var q = new URLSearchParams(location.search), want = q.get('t');
@@ -4782,15 +4791,29 @@ go()})();
     panel.addEventListener('click',function (event) {
       var link=event.target.closest('a[href^="/live-sky/?"]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.classList.contains('nt-transits-now') && pickedSkyMoment()?.live === false) {
+        var nowButton = document.querySelector('#swc .swc-quick [data-off="0"]');
+        if (nowButton) { event.preventDefault(); nowButton.click(); return; }
+      }
       try { history.pushState(history.state,'',link.href); } catch (_) { return; }
       event.preventDefault(); route(true);
+    });
+    // Keep shared reading URLs pinned until the visitor explicitly changes the chart controls.
+    document.addEventListener('aq:sky-controls-changed', function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get('view') !== 'transits') return;
+      if (q.has('t') || q.has('at')) {
+        q.delete('t'); q.delete('at');
+        try { history.replaceState(history.state,'',skyURL(q)); } catch (_) { return; }
+      }
+      if (!panel.hidden) draw(false);
     });
     // Only the visible, live list refreshes. A selected event/date keeps its exact timestamp.
     var refreshQueued=false;
     function canRefreshSkyList() {
       var q=new URLSearchParams(location.search);
       return !document.hidden&&!panel.hidden&&location.hash==='#sky'&&q.get('view')==='transits'&&!q.has('t')&&
-        parsedDate(q)==null&&pickedTransitMs!==skyRefreshStamp();
+        parsedDate(q)==null&&pickedSkyMoment()?.live!==false&&pickedTransitMs!==skyRefreshStamp();
     }
     function refreshSkyList() {
       if(refreshQueued||!canRefreshSkyList())return;

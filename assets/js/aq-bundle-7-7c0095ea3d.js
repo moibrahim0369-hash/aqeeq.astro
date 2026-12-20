@@ -7881,7 +7881,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
 
   function renderHouses(st) {
     var host = $('swc-houses'); if (!host) return;
-    var ch = st.ch, key = ch.asc.toFixed(2) + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
+    var ch = st.ch, key = [ch.asc,ch.mc].concat(ch.cusps).map(dmb).join('|') + '|' + st.items.map(function (i) { return i.k + (i.house || ''); }).join(''); if (skipSame('houses', key)) return;
     var angs = [['الطالع', ch.asc], ['الغارب', ch.asc + 180], ['وسط السماء', ch.mc], ['وتد الأرض', ch.mc + 180]];
     var native = document.body.classList.contains('aq-live-sky-tabs');
     var houseTopics = HOUSE_AREA.slice();
@@ -7980,7 +7980,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var mc = e.target.closest && e.target.closest('#swc-mine [data-mk]'); if (mc) showMine(mc.getAttribute('data-mk'));
   });
 
-  function render() {
+  function render(userChange) {
     errEl.hidden = true;
     var st;
     try { st = compute(); } catch (e) {
@@ -7988,6 +7988,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       errEl.hidden = false; return false;
     }
     cur = st; renderCard(st); syncSky(); var pc = document.querySelector('#sky-chips .chip[aria-pressed="true"]'); if (pc) sel = pc.getAttribute('data-k'); if (sel) highlight(sel);
+    if (userChange === true && document.body.classList.contains('aq-live-sky-tabs')) document.dispatchEvent(new Event('aq:sky-controls-changed'));
     return true;
   }
   if(document.body.classList.contains('aq-live-sky-tabs'))window.AqeeqSkyMoonMoment=function(){return cur?{utcMs:cur.utcMs,live:live,zone:cur.city[3]}:null;};
@@ -8056,7 +8057,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var n = 0;
     (function go() {
       var chip = document.querySelector('#sky-chips .chip[data-k="' + k + '"]');
-      if (chip) { if (chip.getAttribute('aria-pressed') !== 'true') chip.click(); showSheet(); }
+      if (chip) { if (document.body.classList.contains('aq-live-sky-tabs') || chip.getAttribute('aria-pressed') !== 'true') chip.click(); showSheet(); }
       else if (n++ < 20) setTimeout(go, 120);
     })();
   }
@@ -8186,13 +8187,13 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       b.setAttribute('aria-pressed', String(selected));
     });
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); live = false; setQuick(null); render(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); live = false; setQuick(null); render(true); });
   if (quickBar) quickBar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var off = +b.getAttribute('data-off'), c = CITIES[+citySel.value], t = addDays(nowLocal(c), off);
-    setInputs(t); live = off === 0; setQuick(b); render();
+    setInputs(t); live = off === 0; setQuick(b); render(true);
   });
-  [dateI, timeI, citySel].forEach(function (el) { el.addEventListener('change', function () { if (el === citySel && live) { setInputs(nowLocal(CITIES[+citySel.value])); } else { live = false; setQuick(null); } render(); }); });
+  [dateI, timeI, citySel].forEach(function (el) { el.addEventListener('change', function () { if (el === citySel && live) { setInputs(nowLocal(CITIES[+citySel.value])); } else { live = false; setQuick(null); } render(true); }); });
   /* أسهم زيادة/نقص يوم بجانب التاريخ: تُحدّث الخريطة والقمر وقسم الكوكب مباشرة */
   [].forEach.call(chartRoot.querySelectorAll('.swc-step'), function (b) {
     b.addEventListener('click', function () {
@@ -8200,7 +8201,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + (+b.getAttribute('data-step'))));
       if (d.getUTCFullYear() < 1900 || d.getUTCFullYear() > 2100) return;
       dateI.value = d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
-      live = false; setQuick(null); render();
+      live = false; setQuick(null); render(true);
     });
   });
   function pickEv(e) { var n = e.target.closest('[data-k]'); if (n) openPlanet(n.getAttribute('data-k')); }
