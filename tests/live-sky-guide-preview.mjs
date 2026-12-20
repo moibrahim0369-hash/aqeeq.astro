@@ -153,9 +153,8 @@ try {
     const sign=mine.locator('.swm-pick .sky-sg[data-i="7"]');
     await sign.waitFor({state:'visible',timeout:20000});
     assert.equal(await mine.locator('.swm-pick .sky-sg').count(),12);
-    assert.equal(await mine.locator('.swm-pick .swm-sign-art').count(),12);
-    assert.match(await sign.locator('img').getAttribute('src'),/zodiac\/8\.svg$/);
-    await page.waitForFunction(()=>Array.from(document.querySelectorAll('#swc-mine .swm-sign-art')).every(img=>img.complete && img.naturalWidth>0));
+    assert.equal(await mine.locator('.swm-pick .swm-sign-mark path').count(),12);
+    assert.equal(await sign.locator('.swm-sign-mark').getAttribute('stroke-width'),'2.35');
     await sign.click();
     const title=mine.locator('.swm-ban-r>div>b');
     assert.equal(await title.innerText(),'برج العقرب');
@@ -228,7 +227,9 @@ try {
     assert.equal(await panel.locator('.nt-sky-date-stamp time').getAttribute('datetime'),'2026-12-20');
     assert.match(await panel.locator('.nt-sky-date-stamp time').innerText(),/20 ديسمبر 2026/);
     assert.equal(await panel.locator('.nt-sky-date-mode').count(),0);
-    await panel.getByRole('link',{name:'العودة إلى العرض الحي'}).waitFor({state:'visible'});
+    const returnLive=panel.getByRole('link',{name:'عرض عبورات الآن'});
+    await returnLive.waitFor({state:'visible'});
+    assert.equal(new URL(await returnLive.getAttribute('href'),route).searchParams.has('at'),false);
     const activeSchool=()=>panel.locator('.nt-chips a[aria-current="page"]');
     assert.equal(await activeSchool().innerText(),'الغربي');
     const activeInk=await activeSchool().evaluate(e=>getComputedStyle(e).color);

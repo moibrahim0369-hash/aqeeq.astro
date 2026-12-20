@@ -122,6 +122,7 @@ body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row :is(.aq-sky-row-cta,.aq
   padding:3px 4px!important;text-align:center;
 }
 body.aq-live-sky-tabs #sky #swc-pgrid .aq-sky-planet-row > .aq-sky-stay-chip {
-  white-space:normal!important;overflow-wrap:normal;font-size:clamp(.69rem,2.75vw,.79rem);
+  white-space:normal!important;overflow-wrap:normal;
+  font-size:clamp(.66rem,2.7vw,.77rem);line-height:1.25;
 }
 }

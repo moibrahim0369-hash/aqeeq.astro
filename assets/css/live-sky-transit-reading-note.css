@@ -7,3 +7,12 @@ body.aq-live-sky-tabs #sky #swp-transits .nt-general-reading-note {
 body.aq-live-sky-tabs #sky #swp-transits .nt-general-reading-note strong {
   color:#63223a;font-weight:800;
 }
+body.aq-live-sky-tabs #sky #swp-transits .nt-sky-date .nt-transits-now {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:36px;padding:3px 14px;border:1px solid #a45e75;border-radius:999px;
+  background:#f8e8ee;color:#53172e;text-decoration:none;
+  font:800 clamp(.76rem,3.3vw,.9rem)/1.45 Cairo,sans-serif;
+}
+body.aq-live-sky-tabs #sky #swp-transits .nt-transits-now:focus-visible {
+  outline:2px solid #875c37;outline-offset:2px;
+}

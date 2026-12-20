@@ -7749,7 +7749,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var sg = A.getSign(), skyImpact = document.body.classList.contains('aq-live-sky-tabs');
     if (!host.querySelector('.swm-pk')) {
       host.innerHTML = '<div class="swm-top"></div><div class="swm-pk"><div class="swm-pk-in"><section class="swm-pick"><b>اختر برجك الشمسي أو طالعك</b><small>مرة واحدة فقط، ونعرض لك كيف تلمس سماء هذه اللحظة بيوتك</small><div class="sky-signs" role="group" aria-label="اختر برجك أو طالعك">' +
-        A.SIGNS.map(function (x, i) { return '<button type="button" class="sky-sg" data-i="' + i + '" aria-pressed="false">' + (skyImpact ? '<img class="swm-sign-art" src="/assets/images/report-2027/zodiac/' + (i + 1) + '.svg" width="54" height="54" loading="lazy" decoding="async" alt="" aria-hidden="true">' : '<span class="sg" aria-hidden="true">' + A.gl(x.g) + '</span>') + '<span>' + x.n + '</span></button>'; }).join('') + '</div></section></div></div><div class="swm-body"></div>';
+        A.SIGNS.map(function (x, i) { return '<button type="button" class="sky-sg" data-i="' + i + '" aria-pressed="false">' + (skyImpact ? '<span class="swm-sign-symbol" aria-hidden="true">' + path('s' + i, 'swm-sign-mark', 2.35) + '</span>' : '<span class="sg" aria-hidden="true">' + A.gl(x.g) + '</span>') + '<span>' + x.n + '</span></button>'; }).join('') + '</div></section></div></div><div class="swm-body"></div>';
     }
     if (sg === null) mineOpen = true;
     var key = (sg === null ? 'x' : sg) + '|' + st.items.map(function (i) { return i.k + i.sign + (i.retro ? 'r' : ''); }).join('');

@@ -4650,7 +4650,7 @@ go()})();
       h += '<header class="nt-sky-glass"><div class="nt-sky-date">'+
         (isLive ? '<span class="nt-sky-date-mode">تُحدَّث العبورات تلقائيًا</span>' : '')+
         '<span class="nt-sky-date-stamp"><b>تاريخ القراءة</b><time datetime="'+esc(iso)+'">'+esc(dateLabel)+'</time></span>'+
-        (isLive ? '' : '<a href="' + esc(skyURL(new URLSearchParams({school:school}))) + '">العودة إلى العرض الحي</a>') +
+        (isLive ? '' : '<a class="nt-transits-now" href="' + esc(skyURL(new URLSearchParams({school:school}))) + '"><span>عرض عبورات الآن</span></a>') +
         '</div><h2>'+esc(heading)+'</h2><p class="nt-sky-intro">'+esc(intro)+'</p><p class="nt-general-reading-note"><strong>التأثير العام</strong><span>هذه قراءة عامة للعبورات الفلكية، وليست مخصّصة لبرج معيّن.</span></p></header>';
     }
     if(embedded)h += '<p class="nt-sky-school-hint" id="nt-sky-school-hint">اختر كيف تقرأ السماء: بالنظام الغربي أو الفيدي.</p>';
