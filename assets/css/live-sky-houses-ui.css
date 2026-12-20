@@ -81,7 +81,7 @@
    border:1px solid #dcc6a0;border-radius:7px;background:#f8edda;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-planet-fact {
-   display:flex;min-width:0;padding:2px 4px;gap:7px;border:1px solid #eee1ca;border-radius:9px;background:#fffdfa;
+   display:flex;min-width:0;padding:2px 4px;gap:7px;border:1px solid transparent;background:transparent;
  }
  body.aq-live-sky-tabs #sky #swp-houses .aq-house-planet-role {flex:1;overflow-wrap:anywhere}
  @media(max-width:360px){
