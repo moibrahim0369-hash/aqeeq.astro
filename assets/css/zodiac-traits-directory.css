@@ -37,3 +37,16 @@
 .tp-preview-foot .tp-preview-close{padding:7px 22px;border:1px solid #b79a5c;border-radius:10px;background:#fffcf7;color:#651c35;font:800 1rem Cairo,sans-serif;cursor:pointer}
 @media(min-width:710px){#signs .tp-preview-ready .aq-tp-board{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-preview-panel .tp-preview-row{padding-inline:15px}}
 @media(max-width:370px){.tp-preview-panel .tp-preview-row{gap:5px}.tp-preview-row-icon{width:28px;height:28px}}
+/* Keep active states legible against the shared shell's button resets. */
+@layer aqHoroscopeSkyParity {
+  html.aq-tp-index #signs .tp-preview-ready .aq-tp-board a.aq-tp-tile[aria-current="true"],
+  html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs .tp-preview-tab[aria-selected="true"] {
+    background:#681b37 linear-gradient(150deg,#842447,#531129)!important;
+    color:#fff7ea!important;box-shadow:0 3px 8px #4a102937!important;
+  }
+  html.aq-tp-index #signs .tp-preview-ready .aq-tp-board a.aq-tp-tile[aria-current="true"] > span:not(.tp-preview-sign-icon),
+  html.aq-tp-index #signs .tp-preview-ready .tp-preview-tabs .tp-preview-tab[aria-selected="true"] :is(span,svg) {
+    color:#fff7ea!important;-webkit-text-fill-color:currentColor!important;
+    background:transparent!important;
+  }
+}
