@@ -1,0 +1,9 @@
+body.aq-live-sky-tabs #sky #swp-transits .nt-general-reading-note {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 8px;
+  max-width:44rem;box-sizing:border-box;margin:10px auto 0;padding:6px 10px;
+  color:#594437;background:#fffaf0;border:1px solid #dfccaa;border-radius:12px;
+  font:600 clamp(.72rem,3.2vw,.87rem)/1.6 Cairo,sans-serif;text-align:center;
+}
+body.aq-live-sky-tabs #sky #swp-transits .nt-general-reading-note strong {
+  color:#63223a;font-weight:800;
+}

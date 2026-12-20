@@ -17,9 +17,15 @@ try {
     await sun.locator('.aq-sky-house-chip').waitFor({state:'visible',timeout:15000});
     await sun.locator('.aq-sky-stay-chip[data-state="ready"]').waitFor({state:'visible',timeout:20000});
     assert.equal(await rows.locator('.aq-sky-stay-chip').count(),10);
+    await page.waitForFunction(()=>{
+      const row=document.querySelector('#swc-pgrid [data-k="sun"]');
+      const a=row?.querySelector('.aq-sky-row-cta')?.getBoundingClientRect();
+      const b=row?.querySelector('.aq-sky-stay-chip')?.getBoundingClientRect();
+      return a?.width>0 && b?.width>0 && Math.abs(a.width-b.width)<=1 && Math.abs(a.left-b.left)<=1 && b.top>a.top && b.top>=a.bottom-1;
+    });
     assert.equal(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),'المدة غير متاحة');
     assert.match(await sun.innerText(),/عرض التفاصيل/);
-    assert.match(await sun.innerText(),/باقٍ في البرج: نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
+    assert.match(await sun.innerText(),/متبقٍ نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
     assert.match(await sun.locator('.swc-pc-t small').textContent(),/^في .+ · الدرجة [0-9]+°/);
     assert.equal(await sun.locator('bdi.aq-sky-degree-value').getAttribute('dir'),'ltr');
@@ -217,6 +223,7 @@ try {
     assert.equal(await panel.locator('.nt-chips').getAttribute('aria-describedby'),'nt-sky-school-hint');
     assert.equal(await panel.locator('.nt-sky-glass h2').innerText(),'العبورات الفلكية الغربية');
     assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج الاستوائية/);
+    assert.equal(await panel.locator('.nt-general-reading-note span').innerText(),'هذه قراءة عامة للعبورات الفلكية، وليست مخصّصة لبرج معيّن.');
     assert.equal(await panel.locator('.nt-sky-date-stamp b').innerText(),'تاريخ القراءة');
     assert.equal(await panel.locator('.nt-sky-date-stamp time').getAttribute('datetime'),'2026-12-20');
     assert.match(await panel.locator('.nt-sky-date-stamp time').innerText(),/20 ديسمبر 2026/);
