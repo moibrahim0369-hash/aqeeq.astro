@@ -28,6 +28,12 @@ try{
   assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
   await picker.nth(2).click();
   await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'الجوزاء'}).waitFor();
+  const sketch=page.locator('#sg-cur .sg-bar .horo-sign-sketch');
+  await page.waitForFunction(()=>document.querySelector('#sg-cur .horo-sketch-ready img')?.src.endsWith('/3.svg'));
+  assert(await sketch.evaluate(el=>el.naturalWidth>0));
+  const birth=page.locator('#sg-cur .aq-zodiac-facts > small');
+  assert.match(await birth.textContent(),/مواليد برج الجوزاء من .+ إلى .+/);
+  assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
   const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
   const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
