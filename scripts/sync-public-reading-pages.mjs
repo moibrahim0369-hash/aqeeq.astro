@@ -4,6 +4,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { renderPublicReading, canonicalOf } from './lib/public-reading-shell.mjs';
+import {withForecastHubWay} from './lib/forecast-way.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const shell=read('index.html');
@@ -62,6 +63,8 @@ for(const relative of routes){
  }
  staged.push({relative,previous,next});
 }
+const hub=read('daily-horoscope/index.html'), nextHub=withForecastHubWay(hub);
+staged.push({relative:'daily-horoscope/index.html',previous:hub,next:nextHub});
 if(check && staged.some(x=>x.previous!==x.next))throw Error('Run node scripts/sync-public-reading-pages.mjs; public reading shell is stale');
 if(!check)for(const x of staged)if(x.previous!==x.next)fs.writeFileSync(path.join(root,x.relative),x.next);
 console.log('Verified '+routes.length+' public reading URLs; canonical and original content preserved.');
