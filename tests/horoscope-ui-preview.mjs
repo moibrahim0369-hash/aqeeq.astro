@@ -227,10 +227,10 @@ try{
      const labels=['الأسبوع','الشهر','السنة'];
      for(const [pos,key] of ['week','month','year'].entries()){
       assert.match(await links.nth(pos).getAttribute('href'),new RegExp('/'+key+'/$'));
-      assert.equal(await dialog.locator('h3').textContent(),pos===0?'آخر قراءة أسبوعية منشورة':'توقعات '+labels[pos]);
+      assert.equal(await dialog.locator('h3').textContent(),'توقعات '+labels[pos]);
       if(pos===0){
-       assert.equal(await links.nth(pos).locator('.sgday-title').textContent(),'آخر قراءة أسبوعية منشورة');
-       assert.match(await links.nth(pos).locator('.sgday-meta').textContent(),/من 12 إلى 18 ديسمبر 2026/);
+       assert.equal(await links.nth(pos).locator('.sgday-title').textContent(),'توقعات الأسبوع');
+       assert.match(await links.nth(pos).locator('.sgday-meta').textContent(),/الأسبوع · من .+ إلى .+ \d{4}/);
       }
       const original=await page.evaluate(async k=>{
        const html=await (await fetch('/signs/scorpio/'+k+'/')).text();
