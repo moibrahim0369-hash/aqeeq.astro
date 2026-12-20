@@ -135,7 +135,10 @@ try{
    assert(await foot.isVisible());
    assert.deepEqual(await foot.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/zodiac-traits/','/live-sky/','/natal-chart/']);
    assert.equal(await foot.locator('.horo-link-action').count(),3);
-   assert(await foot.locator('a').evaluateAll(links=>links.every((el,k)=>!k || el.getBoundingClientRect().top > links[k-1].getBoundingClientRect().bottom)));
+   await page.waitForFunction(()=>{
+    const links=[...document.querySelectorAll('#panel .horo-link-cards a')];
+    return links.length===3 && links.every((el,k)=>el.getBoundingClientRect().height>0 && (!k || el.getBoundingClientRect().top > links[k-1].getBoundingClientRect().bottom));
+   },null,{timeout:10000});
    if(i===1){
     assert.equal(await page.locator('#sg-editorial .sgday-card').count(),3);
     assert.equal(await page.locator('#panel .sgday-events:visible,#panel .sg-trbox:visible,#panel .sg-lper:visible').count(),0);
@@ -224,7 +227,11 @@ try{
      const labels=['الأسبوع','الشهر','السنة'];
      for(const [pos,key] of ['week','month','year'].entries()){
       assert.match(await links.nth(pos).getAttribute('href'),new RegExp('/'+key+'/$'));
-      assert.equal(await dialog.locator('h3').textContent(),'توقعات '+labels[pos]);
+      assert.equal(await dialog.locator('h3').textContent(),pos===0?'آخر قراءة أسبوعية منشورة':'توقعات '+labels[pos]);
+      if(pos===0){
+       assert.equal(await links.nth(pos).locator('.sgday-title').textContent(),'آخر قراءة أسبوعية منشورة');
+       assert.match(await links.nth(pos).locator('.sgday-meta').textContent(),/من 12 إلى 18 ديسمبر 2026/);
+      }
       const original=await page.evaluate(async k=>{
        const html=await (await fetch('/signs/scorpio/'+k+'/')).text();
        return [...new DOMParser().parseFromString(html,'text/html').querySelectorAll('#np-card .np-flow p')].map(x=>x.textContent);
