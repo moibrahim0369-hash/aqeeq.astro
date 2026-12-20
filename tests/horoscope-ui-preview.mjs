@@ -44,6 +44,13 @@ try{
   const birth=page.locator('#sg-cur .aq-zodiac-facts > small');
   assert.match(await birth.textContent(),/مواليد برج الجوزاء من .+ إلى .+/);
   assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
+  const hero=page.locator('#signs .horo-overview');
+  assert.equal(await hero.getByRole('heading').textContent(),'توقعات برجك اليوم');
+  assert(await hero.evaluate(el=>el.getBoundingClientRect().bottom <= document.querySelector('#sg-cur > .sg-bar').getBoundingClientRect().top+1));
+  const signTitle=page.locator('#sg-cur .horo-sign-line');
+  assert.equal(await signTitle.textContent(),'نبض السماء على برجك');
+  assert(await signTitle.isVisible());
+  assert.equal(await page.locator('#signs .center > .aq-sky-pulse-title').isVisible(),false);
   const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
   const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
@@ -63,7 +70,12 @@ try{
   assert.equal(scorpio.id,'8');
   assert.equal(scorpio.legacy,0);
   await page.locator('#sg-cur .sg-bar-l1 b').filter({hasText:'العقرب'}).waitFor();
-  if(width===390) await page.locator('#picker').screenshot({path:'horoscope-ui-preview/390-picker.png'});
+  if(width===390) {
+   await page.locator('#signs').evaluate(el=>el.scrollTo({top:0,behavior:'instant'}));
+   await hero.waitFor({state:'visible'});
+   await page.screenshot({path:'horoscope-ui-preview/390-top-overview.png'});
+   await page.locator('#picker').screenshot({path:'horoscope-ui-preview/390-picker.png'});
+  }
   const names=['توقعات يومك','توقعات الفترات','العبورات والزوايا','دورات الكواكب'];
   assert.equal(await page.locator('.sgday-tab-row [role=tab]:not([hidden])').count(),4);
   assert.equal(await page.locator('.sgday-tab-row').getByRole('tab',{name:'نبض اليوم',exact:true}).count(),0);
@@ -88,10 +100,13 @@ try{
    const selectors=['#sg-day-cards [data-kind=daily]','#sg-editorial .sgday-card','#panel .sg-lrow','#panel .sg-lrow'];
    await page.locator(selectors[i]).first().waitFor({state:'visible',timeout:90000});
    const guide=page.locator('#panel .horo-tab-guide');
-   assert.equal(await guide.count(),1);
-   assert(await guide.isVisible());
-   assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
-   assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
+   assert.equal(await guide.count(),i===0?0:1);
+   if(i>0){
+    assert(await guide.isVisible());
+    assert.equal(await guide.getAttribute('data-horo-intro'),['daily','forecast','transits','periods'][i]);
+    assert.equal(await guide.evaluate(el=>el.previousElementSibling?.classList.contains('sgday-tab-row')),true);
+    assert.equal(await guide.locator('p,button').count(),0);
+   }
    assert.equal(await page.locator('#panel .pv-list').count(),0);
    const foot=page.locator('#panel .horo-link-cards');
    assert(await foot.isVisible());

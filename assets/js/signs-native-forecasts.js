@@ -45,18 +45,6 @@
   const introStore = hasDay && document.getElementById('horo-intro-store');
   const intros = introStore ? new Map(Array.from(introStore.children,n=>[n.dataset.horoIntro,n])) : new Map();
   const linkTemplate = hasDay && document.getElementById('horo-link-template');
-  const introTargets = {
-    daily: '#sg-day-cards .sgday-card',
-    forecast:'#sg-editorial .sgday-card',
-    transits:'.sg-trbox .sg-lrow',
-    periods:'.sg-tabs-per button[aria-selected="true"]'
-  };
-  for (const [key,intro] of intros) intro.querySelector('.horo-guide-jump')?.addEventListener('click',()=>{
-    const target = pane.querySelector(introTargets[key]);
-    if (!target || !target.getClientRects().length) return;
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  });
   function placeTabGuide(row,key) {
     const wanted = row && intros.get(key);
     for (const intro of intros.values()) if (intro!==wanted && intro.parentElement!==introStore) introStore.append(intro);
@@ -203,20 +191,16 @@
   function polishForecastCards() {
     const scope = () => page.dataset.mode !== 'traits' && location.hash === '#signs';
     const signBanner = page.querySelector('#sg-cur > .sg-bar');
-    if (signBanner && !signBanner.querySelector('.horo-picker-jump')) {
-      const jump = make('button','','horo-picker-jump');
-      jump.type='button';
-      jump.setAttribute('aria-controls',picker.id);
-      jump.append(make('span','اختر برجك لعرض توقعاتك'),
-        svg([['path',{d:'m5 6 7 7 7-7m-14 6 7 7 7-7'}]],'horo-picker-arrow','2'));
-      jump.addEventListener('click',()=>{
-        if (!scope()) return;
-        const selected = picker.querySelector('.sg-pick[aria-pressed="true"]') || picker.querySelector('.sg-pick');
-        selected?.focus({preventScroll:true});
-        picker.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      });
-      signBanner.append(jump);
+    if (signBanner && !signBanner.querySelector('.horo-sign-line')) {
+      signBanner.prepend(make('p','نبض السماء على برجك','horo-sign-line'));
     }
+    const jump = page.querySelector('.horo-overview .horo-picker-jump');
+    jump?.addEventListener('click',()=>{
+      if (!scope()) return;
+      const selected = picker.querySelector('.sg-pick[aria-pressed="true"]') || picker.querySelector('.sg-pick');
+      selected?.focus({preventScroll:true});
+      picker.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
     const zodiacArt = () => {
       if (!scope()) return;
       picker.querySelectorAll('.sg-pick>.sg-bd').forEach((badge,i) => {
