@@ -160,6 +160,15 @@ try {
     assert.equal(await mine.locator('.swm-impact-note').count(),1);
     const cards=mine.locator('.swg-c');
     assert.equal(await cards.count(),10);
+    assert.equal(await mine.locator('.swg-impact-row .swg-impact-cta').count(),10);
+    assert.match(await cards.first().locator('.swg-h').innerText(),/^البيت [1-9][0-9]?$/);
+    assert.ok(await cards.first().locator('.swg-impact-domain').innerText());
+    await page.waitForFunction(()=>{
+      const [a,b]=document.querySelectorAll('#swp-mine .swg-impact-row');
+      if (!a || !b) return false;
+      const first=a.getBoundingClientRect(), second=b.getBoundingClientRect();
+      return first.width>0 && Math.abs(first.left-second.left)<=2 && first.bottom<second.top;
+    });
     await banner.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/impact-hero-${width}.png`,animations:'disabled'});
     const change=mine.locator('.swm-chg');
@@ -182,7 +191,9 @@ try {
     assert.notEqual(await cards.first().locator('.swg-h').innerText(),beforeHouse);
     assert.equal(await mine.locator('.swm-impact-note').count(),1);
     assert.equal(await title.innerText(),'برج القوس');
-    await cards.first().click();
+    await cards.first().evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.screenshot({path:`live-sky-guide-preview/impact-rows-${width}.png`,animations:'disabled'});
+    await cards.first().getByText('عرض التفاصيل').click();
     const sheet=page.locator('.mns-sheet:not([hidden])');
     await sheet.locator('.mns-body h3').waitFor({state:'visible',timeout:10000});
     await sheet.locator('.aqm-foot-close').click();
