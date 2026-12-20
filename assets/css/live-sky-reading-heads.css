@@ -17,4 +17,8 @@
  body.aq-live-sky-tabs :is(.swp-sheet .swp-hero .swp-ht small,.swp-sheet .swp-hero .swp-ht p,.mns-sheet .mns-meta,.mn-sheet .aqm-sheet-sub,#swp-transits [data-sky-transits] .nt-top .nt-ss) {
    color:#534034!important;-webkit-text-fill-color:#534034!important;text-shadow:none!important;
  }
+ body.aq-live-sky-tabs .swp-sheet #sky-panel .aqr-block .swp-hero .swp-pills {
+   margin-block-start:clamp(7px,2.2vw,10px)!important;
+   gap:6px!important;
+ }
 }
