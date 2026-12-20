@@ -26,12 +26,33 @@ const foldPreviews = {
   "choose-partner": "اختر أيًّا من الأبراج الاثني عشر واقرأ مقارنة تمهيدية مع الجوزاء.",
   "anger": "ما الذي قد يدفعك إلى الابتعاد بدل إكمال الحديث؟"
 };
+const cardDetails = {
+  "trait-personality": "قد تبدأ بسؤال بسيط وتخرج بثلاث طرق لفهم الموقف نفسه.",
+  "strengths": "أحيانًا يفيدك فتح باب جديد، وأحيانًا يفيدك إنهاء ما بدأت.",
+  "first-impression": "قد يظنّ الآخرون أنك ارتجلت جوابك، مع أنك التقطت ما فاتهم.",
+  "trait-man-woman": "نفس الحاجة للمساحة قد تظهر عند شخص في الكلام، وعند آخر في الصمت.",
+  "decans": "الجوزاء عند 8° في العشرية الأولى، وعند 14° في الثانية.",
+  "trait-childhood": "حين يُقابل السؤال بالسخرية، قد يتعلّم الطفل أن يخفي فضوله بدل أن يطفئه.",
+  "body-presence": "قد تُلاحظ حركة اليدين في الشرح، أو تغيّر نبرة الصوت حين يتحمّس.",
+  "trait-life-stages": "من طلب القبول بين الأصدقاء إلى اختيار ما يناسبه ولو خالفهم.",
+  "trait-love": "القرب لا يعني الرد طوال الوقت؛ المهم أن يكون طلب المساحة واضحًا.",
+  "trait-career": "أصعب خطوة أحيانًا ليست إيجاد فكرة، بل تسليم نسخة صالحة منها.",
+  "trait-growth": "جرّب سؤالًا بسيطًا: هل غيّرت الطريق لأنك تعلّمت، أم لأن الإكمال أصبح أصعب؟",
+  "compatibility-method": "ننظر إلى القمر لفهم الاحتياج العاطفي، وإلى عطارد لفهم طريقة الحوار.",
+  "choose-partner": "سترى عنصر كل برج وسؤالًا يفتح المقارنة، من غير نسب جاهزة.",
+  "trait-shadow": "أحيانًا يغيّر اتجاه الكلام حين يقترب السؤال من شيء يصعب قوله.",
+  "trait-wounds": "قد تبدو النكتة خفيفة، بينما كانت محاولة لطلب الفهم من غير إحراج.",
+  "anger": "الابتعاد قد يهدّئ اللحظة، لكن الرجوع للموضوع هو ما يحلّ الخلاف.",
+  "trait-myths": "الفكرة تبدأ من التوأمين: شخصيتان مختلفتان في صورة واحدة.",
+  "trait-traditions": "تجد هنا كيف قرأت بعض التقاليد فكرة الاختيار والازدواج عند الجوزاء."
+};
 const original=(index,title,intro,id='')=>fold(title,'',id,index,intro);
 function fold(title,body,id='',index=null,intro=''){
  const preview=intro||foldPreviews[id];
- if(!id||!preview)throw Error('Missing accordion preview: '+title);
+ const detail=cardDetails[id];
+ if(!id||!preview||!detail)throw Error('Missing card copy: '+title);
  return `<details class="aq-e-fold"${id?` id="${id}"`:''}${index===null?'':` data-reading="${index}"`}>
-<summary aria-labelledby="${id}-label" aria-describedby="${id}-preview"><strong id="${id}-label">${title}</strong><span class="aq-e-action"><span class="aq-e-show">عرض المزيد</span><span class="aq-e-hide">إخفاء التفاصيل</span>${down}</span><span class="aq-e-fold-preview" id="${id}-preview">${preview}</span></summary>
+<summary aria-labelledby="${id}-label" aria-describedby="${id}-preview ${id}-detail"><strong id="${id}-label">${title}</strong><span class="aq-e-action"><span class="aq-e-show">عرض المزيد</span><span class="aq-e-hide">إخفاء التفاصيل</span>${down}</span><span class="aq-e-fold-preview" id="${id}-preview">${preview}</span><span class="aq-e-fold-detail" id="${id}-detail">${detail}</span></summary>
 <div class="aq-e-body">${body}${index===null?'':'<div data-protected-reading></div><noscript><p>فعّل جافاسكريبت لطلب القراءة الأصلية بحسب صلاحيات حسابك.</p></noscript>'}</div></details>`;
 }
 const section=(id,title,intro,body)=>`<section class="aq-e-section" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2><p class="aq-e-lead">${intro}</p><div class="aq-e-stack">${body}</div></section>`;
@@ -80,7 +101,7 @@ ${meta}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/fonts-local.css">
 <link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=7">
+<link rel="stylesheet" href="/assets/css/aq-sign-encyclopedia.css?v=8">
 <script defer src="/assets/js/aq-sign-encyclopedia.js?v=4"></script>
 </head><body data-aq-public-reading="traits">
 ${sharedHeader(shell)}

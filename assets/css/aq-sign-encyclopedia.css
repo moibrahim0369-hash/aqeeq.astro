@@ -77,9 +77,10 @@ body[data-aq-public-reading=traits] .foot .brand{display:flex;align-items:center
 }
 
 /* Keep readable cards; enhanced details use the existing reader in a native sheet. */
-.aq-e .aq-e-fold summary{grid-template-areas:"title" "preview" "more";grid-template-columns:minmax(0,1fr);row-gap:8px;min-height:128px}
+.aq-e .aq-e-fold summary{grid-template-areas:"title" "preview" "detail" "more";grid-template-columns:minmax(0,1fr);row-gap:8px;min-height:128px}
 .aq-e .aq-e-fold summary strong{grid-area:title}
 .aq-e .aq-e-fold-preview{grid-area:preview}
+.aq-e-fold-detail{grid-area:detail;min-width:0;margin:0 0 3px;padding-inline-start:9px;border-inline-start:2px solid #d8bc87;color:#604438;font-size:clamp(.77rem,3.25vw,.92rem);line-height:1.65;overflow-wrap:anywhere}
 .aq-e .aq-e-action{grid-area:more;justify-self:center;padding-inline:12px;min-height:33px}
 .aq-e.aq-e-has-modal .aq-e-fold[open] .aq-e-show{display:inline}
 .aq-e.aq-e-has-modal .aq-e-fold[open] .aq-e-hide{display:none}
