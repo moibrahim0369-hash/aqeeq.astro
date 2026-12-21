@@ -60,6 +60,10 @@ body.aq-live-sky-tabs #sky .aq-sky-hero-jump {display:none!important}
   html body.aq-live-sky-tabs #sky #swc > .aq-sky-chart-panel {
     padding-inline:8px; border-inline:0; border-radius:0;
   }
+  /* Leave the map edge-to-edge; inset only the tabs and reading cards. */
+  html body.aq-live-sky-tabs #sky #swc > .swt {
+    box-sizing:border-box;width:auto!important;margin-inline:10px!important;
+  }
 }
 @layer aqSkyChartSizing {
   body.aq-live-sky-tabs #sky #aq-sky-map :is(.swc-adv,.swc-quick) {
