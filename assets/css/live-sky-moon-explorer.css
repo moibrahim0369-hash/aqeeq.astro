@@ -67,3 +67,13 @@ body.aq-live-sky-tabs .mn-sheet .mnx-glass :is(.mnx-date button,.mn-range):focus
   outline:2px solid #78435a!important;outline-offset:2px!important
 }
 }
+
+/* Lunar photograph is isolated to the Live Sky explorer's visual stage. */
+@layer aqSkyMoonExplorer{
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-stage{background:#050505!important;margin:8px 0 5px!important;height:auto!important;min-height:0!important;aspect-ratio:1.18;max-height:348px;border-radius:18px;display:grid!important;place-items:center!important;overflow:hidden}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon{width:min(79%,294px)!important;filter:none!important}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon svg.mn-gold-disk{filter:none}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-gold-shadow{opacity:.12}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-photo-credit{display:block;text-align:center;color:#615a54;font:500 .68rem/1.55 system-ui;margin:4px 0 8px}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:.13em}
+}
