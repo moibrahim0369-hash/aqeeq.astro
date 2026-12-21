@@ -36,8 +36,14 @@
     const name=node('span','aq-hrs-area-name');
     name.append(node('strong','',title));
     if(/^[0-9٠-٩]{1,3}[٪%]$/.test(score||'')){
-      const badge=node('span','aq-hrs-score',score);
-      badge.setAttribute('aria-label','مؤشر القراءة: '+score);name.append(badge);
+      const amount=Number(score.slice(0,-1).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+      if(amount>=0&&amount<=100){
+        const badge=node('span','aq-hrs-score');
+        badge.style.setProperty('--aq-score',amount+'%');
+        badge.setAttribute('aria-label','مؤشر القراءة: '+score);
+        badge.append(node('span','aq-hrs-score-caption',score));
+        name.append(badge);
+      }
     }
     about.append(name,node('span','aq-hrs-area-summary',summary));
     if(preview&&preview!==summary)about.append(node('span','aq-hrs-area-preview',preview));
