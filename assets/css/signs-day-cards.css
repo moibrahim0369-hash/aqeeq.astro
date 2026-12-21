@@ -109,7 +109,7 @@
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker {
     display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
-    gap:clamp(7px,2vw,12px)!important; margin:14px 0 10px!important; padding:2px 2px 9px!important;
+    gap:clamp(7px,2vw,12px)!important; margin:9px 0 10px!important; padding:2px 2px 9px!important;
     width:100%!important; background:none!important; border:0!important; box-shadow:none!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick {

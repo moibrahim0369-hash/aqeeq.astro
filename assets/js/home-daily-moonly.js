@@ -912,6 +912,29 @@
   function forecastClock() {
     return forecastCardAt == null ? window.AqDay.get() : forecastCardAt;
   }
+  function forecastSheetModel(at,week,sign) {
+    var label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
+    var cairoParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
+    var cairo={};cairoParts.forEach(function(p){if(p.type!=='literal')cairo[p.type]=Number(p.value);});
+    var questionDay=Math.floor(Date.UTC(cairo.year,cairo.month-1,cairo.day)/864e5);
+    function makeHomeReading(sign){
+      var priorAt=forecastCardAt,model,nextSign=(sign+1)%DS.length;
+      forecastCardAt=at;
+      try{
+        model=week?periodCard(sign,3):dailyCard(sign,1);
+        var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-sign+12)%12;
+        if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
+        var questions=window.AqSky&&window.AqSky.HQ&&window.AqSky.HQ[moonHouse];
+        if(questions&&questions.length)model.question=questions[((questionDay+sign)%questions.length+questions.length)%questions.length];
+      }finally{forecastCardAt=priorAt;}
+      model.title='توقعات برج '+DS[sign];
+      model.label=label;model.week=week;
+      model.nextTitle='برج '+DS[nextSign];
+      model.next=function(){return makeHomeReading(nextSign);};
+      return model;
+    }
+    return makeHomeReading(sign);
+  }
   function forecastCardMarkup() {
     return dailyBtn() + moonAngles().map(angleBtn).join('') + PK.map(function (k, i) { return planetBtn(k, i); }).join('');
   }
@@ -925,6 +948,7 @@
         var bodies = window.AqTransit.bodies(at);
         return {
           markup: forecastCardMarkup(),
+          readingModel: function (signIndex) { return forecastSheetModel(at,false,signIndex); },
           read: function (kind, event) {
             // The original reader's data and wording, computed only when a card opens.
             var oldSign = dsign, oldAt = forecastCardAt;
@@ -1806,28 +1830,8 @@
       var homeReading=e.target.closest('a.aq-home-sign-expanded[data-daily]');
       if(homeReading&&s.hasAttribute('data-home-sign-rail')&&e.button===0&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&window.AqOpenHomeForecastSheet){
         try{
-          var at=forecastClock(),week=homePeriod==='week';
-          var label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
-          var cairoParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
-          var cairo={};cairoParts.forEach(function(p){if(p.type!=='literal')cairo[p.type]=Number(p.value);});
-          var questionDay=Math.floor(Date.UTC(cairo.year,cairo.month-1,cairo.day)/864e5);
-          function makeHomeReading(sign){
-            var priorAt=forecastCardAt,model,nextSign=(sign+1)%DS.length;
-            forecastCardAt=at;
-            try{
-              model=week?periodCard(sign,3):dailyCard(sign,1);
-              var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-sign+12)%12;
-              if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
-              var questions=window.AqSky&&window.AqSky.HQ&&window.AqSky.HQ[moonHouse];
-              if(questions&&questions.length)model.question=questions[((questionDay+sign)%questions.length+questions.length)%questions.length];
-            }finally{forecastCardAt=priorAt;}
-            model.title='توقعات برج '+DS[sign];
-            model.label=label;model.week=week;
-            model.nextTitle='برج '+DS[nextSign];
-            model.next=function(){return makeHomeReading(nextSign);};
-            return model;
-          }
-          if(window.AqOpenHomeForecastSheet(homeReading,makeHomeReading(dsign))){e.preventDefault();return;}
+          var model=forecastSheetModel(forecastClock(),homePeriod==='week',dsign);
+          if(window.AqOpenHomeForecastSheet(homeReading,model)){e.preventDefault();return;}
         }catch(_){ /* Keep the original forecast URL available if the sheet cannot open. */ }
       }
       var eventLink=e.target.closest('a.aq-home-sign-card.dfx-highlight[data-aq-reading]');
