@@ -1,6 +1,7 @@
 import { withForecastWay } from './forecast-way.mjs';
 // Reuse the current site's own header brand, join action and shortcut links.
 // Keep the published reading HTML, scripts, canonical URLs and private-content gates.
+const FOOTER_HOOK = '<script defer src="/assets/js/public-guide-footer.js?v=1" data-aq-footer-static></script>';
 const ORIGIN = 'https://aqeeqastro.com';
 const START = '<!-- aq-public-shell:start -->', END = '<!-- aq-public-shell:end -->';
 const CSS = '<link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">';
@@ -26,6 +27,7 @@ export function renderPublicReading(html,shell,relative) {
   const forecast=/^signs\/[a-z]+\/(?:today|week|month|year)\/index\.html$/.test(relative);
   const kind=isTransit?'transit':forecast?'forecast':relative==='transits/index.html'?'hub':'traits';
   let out=html;
+  if ((isTransit || kind==='hub') && !out.includes(FOOTER_HOOK)) out=out.replace('</head>',FOOTER_HOOK+'</head>');
   // The old full-app pilot must be recovered from the original static source first.
   if(out.includes('id="aq-canonical-reading"')) throw Error('Recover original pilot content first: '+relative);
   if(out.includes(START)){
