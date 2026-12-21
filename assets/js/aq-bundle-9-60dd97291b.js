@@ -3190,20 +3190,21 @@ go()})();
     var choice=homePeriods.find(function(p){return p[0]===homePeriod;}); return choice ? choice[1] : 'تاريخ مختار';
   }
   function homeRailMarkup() {
-    var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="عرض تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">عرض تقويم الشهر</span><time class="aq-hr-date-value"></time></button>';
+    var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="عرض تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">التقويم</span><time class="aq-hr-date-value"></time></button>';
     var controls='<div class="aq-hr-controls" role="group" aria-label="الفترة والتاريخ"><div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
         return '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
-      }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'<small class="aq-hr-calendar-hint">تصفّح أيام الجمال والسفر وأنشطة أخرى.</small></div></div>';
-    return controls+'<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك، وقراءتك جاهزة بالأسفل.</p>'+
+      }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'<button type="button" class="aq-hr-rotate" data-hr-rotate aria-label="إيقاف التبديل التلقائي"><svg class="aq-rotate-pause" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg><svg class="aq-rotate-play" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg></button></div></div>';
+    return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header>'+controls+'<p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك أو اسحب لتصفّح الأبراج.</p>'+
       '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
       }).join('')+'</div></div><div class="aq-hread-slot"></div><div class="dfx-trk"></div>';
   }
-  function revealHomeSign(rail, choice) {
-    if(!rail||!choice)return;
+  function revealHomeSign(rail, choice, smooth, center) {
+    if(!rail||!choice||rail.scrollWidth<=rail.clientWidth+1)return;
     var r=rail.getBoundingClientRect(), c=choice.getBoundingClientRect();
-    var offset=c.left<r.left?c.left-r.left-4:c.right>r.right?c.right-r.right+4:0;
-    if(offset)rail.scrollBy({left:offset,behavior:'instant'});
+    var offset=center?(c.left+c.width/2)-(r.left+r.width/2):
+      c.left<r.left?c.left-r.left-5:c.right>r.right?c.right-r.right+5:0;
+    if(Math.abs(offset)>2)rail.scrollBy({left:offset,behavior:smooth?'smooth':'instant'});
   }
   function updateHomeRail(sec) {
     var name='برج '+DS[dsign], sign=sec.querySelector('[data-hr-sign="'+dsign+'"]');
@@ -3222,31 +3223,70 @@ go()})();
   }
   function installHomeSignRotation(sec) {
     if(!sec.hasAttribute('data-home-sign-rail'))return;
-    var rail=sec.querySelector('.aq-hr-signs');
-    var m=matchMedia('(prefers-reduced-motion: reduce)'), inView=false, timer=0, hovered=false;
+    var rail=sec.querySelector('.aq-hr-signs'), banner=sec.querySelector('.aq-hr-banner');
+    var control=sec.querySelector('[data-hr-rotate]'), m=matchMedia('(prefers-reduced-motion: reduce)');
+    var inView=false, timer=0, hovered=false, pointerHeld=false, restUntil=0;
     homeStopped=m.matches;
+    function reflect(){
+      var label=homeStopped?'تشغيل التبديل التلقائي':'إيقاف التبديل التلقائي';
+      control.setAttribute('aria-label',label);
+      control.title=label;
+      control.classList.toggle('is-paused',homeStopped);
+    }
+    function canMove(){
+      return inView&&!document.hidden&&!homeStopped&&!hovered&&!pointerHeld&&Date.now()>=restUntil&&
+        !(sec.contains(document.activeElement)&&document.activeElement!==control&&document.activeElement.matches(':focus-visible'))&&
+        !document.querySelector('#dfx-calpage,dialog[open]');
+    }
+    function tween(){
+      if(m.matches)return;
+      var area=sec.querySelector('.aq-hread'), events=sec.querySelector('.aq-home-forecast-track');
+      [area,events].forEach(function(el,i){
+        if(el&&typeof el.animate==='function')el.animate([{opacity:.77,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:220,delay:i*22,easing:'ease-out'});
+      });
+    }
     function apply(){
-      clearInterval(timer);timer=0;
-      if(homeStopped||!inView||document.hidden||hovered)return;
+      if(timer){clearInterval(timer);timer=0;}
+      if(homeStopped||!inView||document.hidden)return;
       timer=setInterval(function(){
-        if(!sec.isConnected||document.hidden)return;
+        if(!sec.isConnected){clearInterval(timer);return;}
+        if(!canMove())return;
+        var wrapped=dsign===DS.length-1;
         dsign=(dsign+1)%DS.length;
         fillTrack(sec);
-        revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'));
+        revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'),!m.matches&&!wrapped,true);
+        tween();
       },3000);
     }
-    function stop(){if(!homeStopped){homeStopped=true;apply();}}
-    sec.addEventListener('focusin',stop);
-    sec.addEventListener('pointerdown',stop,{passive:true});
-    sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hovered=true;apply();}});
-    sec.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hovered=false;apply();}});
-    m.addEventListener('change',function(e){if(e.matches)stop();});
+    function rest(){restUntil=Date.now()+12000;}
+    sec.addEventListener('pointerdown',function(e){
+      if(!e.target.closest('[data-hr-rotate]')){pointerHeld=true;rest();}
+    },{passive:true});
+    function release(){if(pointerHeld){pointerHeld=false;rest();}}
+    window.addEventListener('pointerup',release,{passive:true});
+    window.addEventListener('pointercancel',release,{passive:true});
+    rail.addEventListener('wheel',rest,{passive:true});
+    rail.addEventListener('keydown',rest);
+    sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hovered=true;});
+    sec.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hovered=false;});
+    control.addEventListener('click',function(){
+      homeStopped=!homeStopped;
+      if(!homeStopped){restUntil=0;hovered=false;}
+      reflect();apply();
+    });
+    m.addEventListener('change',function(e){if(e.matches){homeStopped=true;reflect();apply();}});
     document.addEventListener('visibilitychange',apply);
-    if('IntersectionObserver' in window)new IntersectionObserver(function(entries){
-      inView=entries[0].isIntersecting;apply();
-    },{threshold:0.35}).observe(sec.querySelector('.aq-hr-banner'));
-    apply();
-    requestAnimationFrame(function(){revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'));});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        var next=entries[0].isIntersecting && entries[0].intersectionRatio>=.3;
+        if(next!==inView){inView=next;apply();}
+      },{threshold:.3}).observe(banner);
+    } else inView=true;
+    reflect();apply();
+    var first=function(){revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'),false,true);};
+    requestAnimationFrame(first);
+    window.addEventListener('resize',first,{passive:true});
   }
   // Presentation only: reuse the published readings and existing daily scores.
   var homeBirthRanges=['21 مارس – 19 أبريل','20 أبريل – 20 مايو','21 مايو – 20 يونيو','21 يونيو – 22 يوليو','23 يوليو – 22 أغسطس','23 أغسطس – 22 سبتمبر','23 سبتمبر – 22 أكتوبر','23 أكتوبر – 21 نوفمبر','22 نوفمبر – 21 ديسمبر','22 ديسمبر – 19 يناير','20 يناير – 18 فبراير','19 فبراير – 20 مارس'];
@@ -3288,15 +3328,33 @@ go()})();
     ['ذهبي','#c5963e'],['فضي','#a2aab4'],['نحاسي','#a95438'],['زيتوني','#596843'],
     ['أزرق ملكي','#324d85'],['وردي ترابي','#ab6778'],['رمادي أردوازي','#5b6370']
   ];
+  // Internal line-art icons, one for each mood expressed by the daily reading.
+  var homeMoodSketches=[
+    'M12 2v5m0 10v5M2 12h5m10 0h5M8 8l2 2m4 4 2 2m0-8-2 2m-4 4-2 2',
+    'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 4v14m-5-1c-2-1-4-3-4-6l3 1m11 5c2-1 4-3 4-6l-3 1M8 10h8',
+    'M4 4h16v12H10l-6 4V4zm4 5h8m-8 3h5',
+    'M19 16A8 8 0 1 1 9 5a7 7 0 0 0 10 11zm-1-11v4m-2-2h4',
+    'M4 19l1-4L16 4l4 4L9 19l-5 1zm10-13 4 4M4 22h16',
+    'M4 6h16M4 12h16M4 18h16M8 4v4m7 2v4m-5 2v4',
+    'M8 16c-2-2-3-4-3-7a6 6 0 0 1 12 0c0 4-5 4-5 7a2 2 0 1 1-4 0m0-6a3 3 0 0 1 6-1',
+    'M3 12h4l3-6 3 12 3-6h5m-9-10v2m0 16v2',
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3 5-2 5-5 2 2-5 5-2z',
+    'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5m-5 0 8-8m-3 0h3v3',
+    'M5 15l6-9 8 9m-14 0h14M5 13v4m14-4v4m-8-13v4',
+    'M8 18a7 7 0 1 1 8-11c-6 0-7 6-4 9m4 0h5m-2-2v4m-5-9h4'
+  ];
+  function homeMoodSketch(house){
+    return '<svg class="aq-mood-sketch" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path pathLength="1" d="'+homeMoodSketches[house]+'"/></svg>';
+  }
   function homeDailyNotes(day,date,fmt) {
     var house=day.h;
     if(!Number.isInteger(house)||house<0||house>=homeMoods.length)return '';
     var weekday=fmt(date,{weekday:'short'});
     var color=homeDayPalette[date.getDay()];
     return '<dl class="aq-hread-daily-notes" aria-label="لمحات '+esc(weekday)+'">'+
-      '<div><dt>مزاج اليوم</dt><dd>'+esc(homeMoods[house])+'</dd></div>'+
+      '<div><dt>مزاج اليوم</dt><dd>'+homeMoodSketch(house)+'<span>'+esc(homeMoods[house])+'</span></dd></div>'+
       '<div><dt>لون اليوم</dt><dd><span class="aq-daily-swatch" style="--swatch:'+color[1]+'" aria-hidden="true"></span><span>'+esc(color[0])+'</span></dd></div>'+
-      '<div><dt>رقم اليوم</dt><dd><bdi title="رقم بيت القمر في القراءة">'+(house+1)+'</bdi></dd></div></dl>';
+      '<div><dt>رقم اليوم</dt><dd><bdi class="aq-daily-number" title="رقم بيت القمر في القراءة">'+(house+1)+'</bdi></dd></div></dl>';
   }
   function homeMainReading(at, upcoming) {
     var fmt=function(date,options){return new Intl.DateTimeFormat('ar-EG-u-nu-latn',options).format(date);};
@@ -4227,7 +4285,9 @@ go()})();
       if(sign){
         dsign=Number(sign.dataset.hrSign);dpinned=true;
         try{localStorage.setItem('dfx-sign-last',dsign);}catch(_){}
-        fillTrack(s);return;
+        fillTrack(s);
+        revealHomeSign(s.querySelector('.aq-hr-signs'),sign,!matchMedia('(prefers-reduced-motion: reduce)').matches,false);
+        return;
       }
       if(period){
         homePeriod=period.dataset.hrPeriod;
