@@ -1325,7 +1325,7 @@
       facts:homeCardFacts(info.sky,angle,phase,/^retro:/.test(info.id)?'حركة متراجعة':''),
       href:readingURL('context',info.id,1),cover:homeContextCover(info),
       badge:slot==='moon' && new Date(ms).toDateString()!==new Date().toDateString() ? 'موضع القمر' : info.badge,
-      title:info.title,art:homeSkyArt(info.sky,angle,mode,phase),meta:homeReadingMeta(info.meta),lead:homeReadingLead(info.lead)
+      title:info.title,art:homeSkyArt(info.sky,angle,mode,phase),meta:homeReadingMeta(info.meta),lead:homeReadingLead(info.lines.find(function(line){return /^في قراءة برجك،/.test(line);})||info.lead)
     };
   }
   function homeEventCard(item) {
