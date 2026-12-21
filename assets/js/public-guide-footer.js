@@ -82,7 +82,7 @@
   const pageStyles = '/assets/css/public-guide-footer.css?v=1';
   const footerStyles = '/assets/css/home-footer-directory.css?v=6';
 
-  function stylesheet(href) {
+  function stylesheet(href, first=false) {
     return new Promise((resolve,reject) => {
       const previous = get('link[rel="stylesheet"][href="'+href+'"]');
       if (previous?.sheet) { resolve(); return; }
@@ -90,7 +90,7 @@
       link.rel = 'stylesheet'; link.href = href;
       link.addEventListener('load',resolve,{once:true});
       link.addEventListener('error',reject,{once:true});
-      if (!previous) document.head.append(link);
+      if (!previous) (first ? document.head.prepend(link) : document.head.append(link));
     });
   }
 
@@ -134,6 +134,10 @@
     if (get('#site-footer')) return;
     const target = findTarget();
     if (!target) return;
+    if (nativeId) {
+      target.setAttribute('data-aq-sf-native-guide','');
+      stylesheet('/assets/css/native-guide-footer.css?v=1',true).catch(() => {});
+    }
     const copyrightOnly = explicitStatic && get('body > footer:not([class]):not([id])');
     const old = get('body > footer.foot') || (copyrightOnly && /^©/.test(copyrightOnly.textContent.trim()) && !get('a,button,form',copyrightOnly) ? copyrightOnly : null);
     try {
@@ -167,7 +171,16 @@
         setTimeout(tryGuide,650);
       }
       if (article) { slot.classList.add('aq-sf-article-slot'); target.append(slot); }
-      else if (nativeId || (signTraits && target.matches('section.sec'))) target.append(slot);
+      else if (nativeId || (signTraits && target.matches('section.sec'))) {
+        target.append(slot);
+        if (nativeId) {
+          // The older short guide and shell footer can arrive after this mount.
+          const keepFooterLast = () => {
+            if (slot.parentElement === target && target.lastElementChild !== slot) target.append(slot);
+          };
+          new MutationObserver(keepFooterLast).observe(target,{childList:true});
+        }
+      }
       else target.after(slot);
       if (old) {
         const allow = () => !nativeId || !location.hash || location.hash.split('/')[0].slice(1) === target.id;
