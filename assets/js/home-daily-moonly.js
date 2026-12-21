@@ -1049,7 +1049,7 @@
     if(facts&&facts.length) art='<span class="aq-z-event-stage">'+art+
       '<span class="aq-z-facts">'+facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span></span>';
     return '<a class="dfx-card aq-home-sign-card ' + card.variant + '" href="' + esc(card.href) +
-      '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1"' : '') +
+      '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1" aria-haspopup="dialog"' : '') +
       (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '" data-aq-art-key="' + esc(card.artKey) + '"' : '') + '>' +
       '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' +
       '<span class="dfx-cc aq-z-art"'+(facts&&facts.length?'':' aria-hidden="true"')+'><span class="aq-z-orb" aria-hidden="true"></span>' + art + '</span>' +
@@ -1802,6 +1802,18 @@
         return;
       }
       if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
+      var homeReading=e.target.closest('a.aq-home-sign-expanded[data-daily]');
+      if(homeReading&&s.hasAttribute('data-home-sign-rail')&&e.button===0&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&window.AqOpenHomeForecastSheet){
+        try{
+          var at=forecastClock(),week=homePeriod==='week',model=week?periodCard(dsign,3):dailyCard(dsign,1);
+          var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-dsign+12)%12;
+          model.title='توقعات برج '+DS[dsign];
+          model.label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
+          model.week=week;
+          if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
+          if(window.AqOpenHomeForecastSheet(homeReading,model)){e.preventDefault();return;}
+        }catch(_){ /* Keep the original forecast URL available if the sheet cannot open. */ }
+      }
       if (e.target.closest('a.dfx-highlight, a.aq-home-sign-card')) return;
       var an = e.target.closest('.dfx-an'); if (an) return location.assign(readingURL('angle',an.dataset.asp,1));
       var pl = e.target.closest('.dfx-pl'); if (pl) return location.assign(readingURL('planet',pl.dataset.pl,1));
