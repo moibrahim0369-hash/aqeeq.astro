@@ -46,3 +46,31 @@ html body footer#site-footer.aq-home-footer :is(h2,p,li,a,label,small,input,butt
 #site-footer .aq-ftr-bottom .btn{border-color:var(--f-rule);color:var(--f-deep);background:#fff}
 @media(max-width:1050px){.aq-ftr-directory{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.aq-ftr-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 27px}.aq-ftr-directory a{min-height:32px}.aq-ftr-guide{padding-block:34px 35px}.aq-ftr-bottom{flex-wrap:wrap;padding-bottom:calc(31px + env(safe-area-inset-bottom,0px))}}
+
+/* Links to the existing public library shelves, separate from paid reports. */
+#site-footer .aq-ftr-library {
+  border-top: 1px solid var(--f-rule);
+  padding: 26px 0 30px;
+}
+#site-footer .aq-ftr-library > h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+#site-footer .aq-ftr-library ul {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 5px clamp(18px,2.6vw,37px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#site-footer .aq-ftr-library a {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+@media(max-width:1050px){#site-footer .aq-ftr-library ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#site-footer .aq-ftr-library ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:27px}#site-footer .aq-ftr-library a{min-height:43px}}
