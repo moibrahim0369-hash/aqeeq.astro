@@ -1,23 +1,23 @@
-/* Aqeeq Astro · reference-inspired footer, scoped to the homepage */
-html body footer#site-footer.aq-home-footer{--f-bg:#fff;--f-green:#3e5945;--f-deep:#23382b;--f-text:#626c77;--f-muted:#637069;--f-rule:#dce1db;--f-wash:#f5f7f4;display:block;background:var(--f-bg)!important;color:var(--f-text);border:0!important;border-top:1px solid var(--f-rule)!important;text-align:start;box-shadow:none!important;padding:0;margin-block-start:56px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+/* Aqeeq Astro · white and gold footer, scoped to the homepage */
+html body footer#site-footer.aq-home-footer{--f-bg:#fff;--f-gold:#795718;--f-deep:#463015;--f-button:#d9b66d;--f-button-hover:#c6a05b;--f-button-ink:#2b1b08;--f-text:#626c77;--f-muted:#637069;--f-rule:#e4ded0;--f-wash:#faf6eb;display:block;background:var(--f-bg)!important;color:var(--f-text);border:0!important;border-top:1px solid var(--f-rule)!important;text-align:start;box-shadow:none!important;padding:0;margin-block-start:56px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
 html body footer#site-footer.aq-home-footer :is(h2,p,li,a,label,small,input,button,strong,span){font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif!important}
 #site-footer.aq-home-footer a{color:var(--f-text);text-decoration:none}
 #site-footer.aq-home-footer a:hover{color:var(--f-deep);text-decoration:underline;text-underline-offset:4px}
-#site-footer.aq-home-footer :is(a,button,input):focus-visible{outline:2px solid var(--f-green);outline-offset:3px}
+#site-footer.aq-home-footer :is(a,button,input):focus-visible{outline:2px solid var(--f-gold);outline-offset:3px}
 .aq-ftr-wrap{max-width:1240px;padding-inline:clamp(20px,5.2vw,64px);margin-inline:auto;box-sizing:border-box}
 .aq-ftr-intro{padding:clamp(43px,5.4vw,67px) 0 0}
 .aq-ftr-brand{display:inline-flex;gap:13px;align-items:center}
 .aq-ftr-brand img{display:block;object-fit:contain;width:clamp(48px,6vw,64px);height:auto}
 .aq-ftr-brand strong,.aq-ftr-brand span span{display:block}
 .aq-ftr-brand strong{font-size:clamp(28px,4vw,40px);line-height:1.24;color:var(--f-deep);font-weight:700}
-.aq-ftr-brand span span{font-size:13px;text-align:start;letter-spacing:.055em;font-weight:600;color:var(--f-green)}
+.aq-ftr-brand span span{font-size:13px;text-align:start;letter-spacing:.055em;font-weight:600;color:var(--f-gold)}
 #site-footer.aq-home-footer p{line-height:1.72;font-size:16px;margin:9px 0;color:var(--f-text)}
 #site-footer .aq-ftr-identity p{max-width:51ch;margin-block:23px 24px}
-#site-footer .aq-ftr-start{display:inline-flex;align-items:center;min-height:48px;background:var(--f-green);color:#fff!important;border-radius:12px;padding:0 19px;font-size:15px;font-weight:700}
-#site-footer .aq-ftr-start:hover,#site-footer .aq-ftr-field button:hover{background:var(--f-deep);text-decoration:none}
+#site-footer .aq-ftr-start{display:inline-flex;align-items:center;min-height:48px;background:var(--f-button);color:var(--f-button-ink)!important;border-radius:12px;padding:0 19px;font-size:15px;font-weight:700}
+#site-footer .aq-ftr-start:hover,#site-footer .aq-ftr-field button:hover{background:var(--f-button-hover);text-decoration:none}
 #site-footer .aq-ftr-whatsapp{display:flex;width:44px;height:44px;box-sizing:border-box;align-items:center;justify-content:center;margin-block-start:23px;border:1px solid var(--f-rule);border-radius:50%;background:var(--f-wash);color:var(--f-deep)}
-#site-footer .aq-ftr-whatsapp:hover{background:#e8eee8}
-#site-footer.aq-home-footer h2{font-size:16px;line-height:1.5;color:var(--f-green)!important;margin:0;font-weight:700}
+#site-footer .aq-ftr-whatsapp:hover{background:#f1e7d0}
+#site-footer.aq-home-footer h2{font-size:16px;line-height:1.5;color:var(--f-gold)!important;margin:0;font-weight:700}
 #site-footer .aq-ftr-news h2{font-size:22px}
 #site-footer .aq-ftr-guide>h2{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .aq-ftr-guide{padding-block:35px 38px}
@@ -33,8 +33,8 @@ html body footer#site-footer.aq-home-footer :is(h2,p,li,a,label,small,input,butt
 .aq-ftr-news form{max-width:34rem}
 .aq-ftr-news label{display:block;color:var(--f-deep);font-size:15px;font-weight:700;margin:13px 0 6px}
 .aq-ftr-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.aq-ftr-field input,.aq-ftr-field button{min-height:46px;border:1px solid #839187;border-radius:9px;background:#fff;padding:8px 12px;font:inherit;color:var(--f-deep);min-width:0;width:100%;box-sizing:border-box}
-.aq-ftr-field button{background:var(--f-green);border-color:var(--f-green);color:#fff;min-width:76px;font-weight:700;cursor:pointer}
+.aq-ftr-field input,.aq-ftr-field button{min-height:46px;border:1px solid #908477;border-radius:9px;background:#fff;padding:8px 12px;font:inherit;color:var(--f-deep);min-width:0;width:100%;box-sizing:border-box}
+.aq-ftr-field button{background:var(--f-button);border-color:#aa803d;color:var(--f-button-ink)!important;min-width:76px;font-weight:700;cursor:pointer}
 .aq-ftr-field button:disabled{opacity:.68;cursor:wait}
 .aq-ftr-news small{display:block;margin-top:9px;font-size:13px;line-height:1.7;color:var(--f-muted)}
 .aq-ftr-news small a{text-decoration:underline}
