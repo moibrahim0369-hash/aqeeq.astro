@@ -61,3 +61,10 @@
 }
 #home #dfx[data-home-sign-rail] .aq-hr-emblem svg{width:17px;height:17px}
 #home #dfx[data-home-sign-rail] .aq-hr-period:is([data-hr-period="yesterday"],[data-hr-period="today"],[data-hr-period="tomorrow"]){font-size:clamp(.75rem,3.25vw,.91rem)}
+
+/* Three full zodiac tiles and a visible part of the fourth on phones. */
+@media(max-width:600px){
+  #home #dfx[data-home-sign-rail] .aq-hr-choice{
+    flex:0 0 calc((100% - 46px)/3)
+  }
+}

@@ -16,12 +16,11 @@ dialog.aq-hrs-sheet{
 .aq-hrs-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px max(8px,env(safe-area-inset-bottom));border-top:1px solid #e9dbc5;background:#faf4e8}
 .aq-hrs-footer button,.aq-hrs-footer a{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;text-decoration:none}
 .aq-hrs-section-title{margin:13px 0 5px;color:#5c2035;font-size:clamp(1rem,4.55vw,1.25rem)}
-.aq-hrs-lead,.aq-hrs-advice,.aq-hrs-deeper p{margin:4px 0 9px}
+.aq-hrs-sheet .aq-hrs-scroll :is(.aq-hrs-lead,.aq-hrs-advice,.aq-hrs-deeper p){
+  margin:0 0 .8em;font-size:clamp(1.08rem,4.5vw,1.22rem);line-height:1.95;font-weight:650
+}
+.aq-hrs-sheet .aq-hrs-scroll>.aq-hrs-lead:first-child{margin-top:3px}
 .aq-hrs-advice{padding:8px 10px;background:#f8f1e5;border-inline-start:2px solid #c3a371;border-radius:8px}
-.aq-hrs-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
-.aq-hrs-facts div{padding:5px 8px;border:1px solid #eee3d1;border-radius:10px;background:#fdf8ef}
-.aq-hrs-facts dt{font-size:.76rem;color:#6d513c}
-.aq-hrs-facts dd{margin:0;font-weight:800;color:#582035}
 .aq-hrs-areas{display:grid;gap:clamp(16px,4.4vw,22px)}
 .aq-hrs-area{--glass:#fbf5ef;--line:#e8d9ca;--icon:#71523e;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#fffdf8,var(--glass));box-shadow:inset 0 1px 0 #fff,0 3px 10px #532b2a10}
 .aq-hrs-area[data-area="love"]{--glass:#faf0f2;--line:#e8d0d6;--icon:#8c3652}
@@ -33,7 +32,7 @@ dialog.aq-hrs-sheet{
 .aq-hrs-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .aq-hrs-area-copy{display:grid}
 .aq-hrs-area-copy strong{color:#582335;font-size:1rem}
-.aq-hrs-area-copy>span,.aq-hrs-area-detail{font-size:.9rem}
+.aq-hrs-area-copy>span,.aq-hrs-area-detail{font-size:.98rem;line-height:1.78}
 .aq-hrs-sheet .aq-hrs-expand{
   display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:40px;max-width:100%;
   margin-top:6px;padding:4px 11px;cursor:pointer;overflow-anchor:none;border:1px solid var(--line);border-radius:999px;background:#fffdf9;
@@ -51,7 +50,7 @@ dialog.aq-hrs-sheet{
 .aq-hrs-deeper h4{margin:10px 0 2px;color:#602238}
 .aq-hrs-deeper ul{padding-inline-start:20px}
 .aq-hrs-sheet :is(button,summary,a):focus-visible{outline:2px solid #7a3d50;outline-offset:2px}
-@media(min-width:680px){dialog.aq-hrs-sheet{inset:0;margin:auto;border-radius:24px}.aq-hrs-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:680px){dialog.aq-hrs-sheet{inset:0;margin:auto;border-radius:24px}}
 
 /* Same curved action band and button pairing as the Sky reading sheets. */
 .aq-hrs-sheet .aq-hrs-header{display:grid;justify-items:center;text-align:center;gap:5px;padding-top:8px}
@@ -86,7 +85,7 @@ dialog.aq-hrs-sheet{
   border:1px solid var(--line);background:#fffdf8;color:var(--icon);font-size:.76rem;font-weight:850
 }
 .aq-hrs-area-copy .aq-hrs-area-summary{font-weight:800}
-.aq-hrs-area-copy :is(.aq-hrs-area-preview,.aq-hrs-area-detail){font-size:.83rem;line-height:1.62;color:#59433c}
+.aq-hrs-area-copy :is(.aq-hrs-area-preview,.aq-hrs-area-detail){font-size:.98rem;line-height:1.82;color:#59433c}
 .aq-hrs-area-copy .aq-hrs-area-preview{margin-top:2px}
 
 /* Color the glass layers, not the copy. Each ring shows the existing score. */
