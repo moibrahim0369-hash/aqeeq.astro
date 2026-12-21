@@ -60,3 +60,4 @@
   border-radius:50%;border:1px solid #ddc6a2;color:#721e3a
 }
 #home #dfx[data-home-sign-rail] .aq-hr-emblem svg{width:17px;height:17px}
+#home #dfx[data-home-sign-rail] .aq-hr-period:is([data-hr-period="yesterday"],[data-hr-period="today"],[data-hr-period="tomorrow"]){font-size:clamp(.75rem,3.25vw,.91rem)}
