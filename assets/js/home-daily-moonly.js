@@ -848,7 +848,7 @@
     return controls+'<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك، وقراءتك جاهزة بالأسفل.</p>'+
       '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
-      }).join('')+'</div></div><div class="dfx-trk"></div>';
+      }).join('')+'</div></div><div class="aq-hread-slot"></div><div class="dfx-trk"></div>';
   }
   function revealHomeSign(rail, choice) {
     if(!rail||!choice)return;
@@ -1374,8 +1374,9 @@
         var upcoming=homePeriod==='week'||homePeriod==='month';
         var items=upcoming?[]:homeRailCards(at);
         var shaped=sec.hasAttribute('data-home-sign-rail');
-        var rail=items.length?'<div class="aq-hread-events-title">العبورات والزوايا</div><div class="dfx-track aq-home-forecast-track" tabindex="0" aria-label="العبورات والزوايا">'+items.map(homeForecastCard).join('')+'</div>':'';
-        sec.querySelector('.dfx-trk').innerHTML=(shaped?homeMainReading(at,upcoming)+rail:'<div class="dfx-track aq-home-forecast-track" tabindex="0">'+(upcoming?homeUpcomingCard():dailyBtn())+items.map(homeForecastCard).join('')+'</div>')+
+        var rail=items.length?'<div class="dfx-track aq-home-forecast-track" tabindex="0" aria-label="العبورات والزوايا">'+items.map(homeForecastCard).join('')+'</div>':'';
+        if(shaped)sec.querySelector('.aq-hread-slot').innerHTML=homeMainReading(at,upcoming)+(items.length?'<div class="aq-hread-events-title">العبورات والزوايا</div>':'');
+        sec.querySelector('.dfx-trk').innerHTML=(shaped?rail:'<div class="dfx-track aq-home-forecast-track" tabindex="0">'+(upcoming?homeUpcomingCard():dailyBtn())+items.map(homeForecastCard).join('')+'</div>')+
           "<nav class=\"aq-home-zodiac-nav\" aria-label=\"الأبراج والسماء\"><a href=\"" + esc(homePeriod==='month'?'/signs/'+readerSlugs[dsign]+'/month/':upcoming?readingURL('daily','',3):signForecastURL(dsign,at)) + "\" data-aq-zodiac-door=\"forecast\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"6\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M8 4v4m8-4v4M4 10h16m-12 5h2m4 0h2\"/></svg></i><span><strong>توقعات الأبراج</strong><small>" + (homePeriod==='month'?'قراءة الشهر':upcoming?'قراءة الأسبوع':'قراءة برجك') + "</small></span></a><a href=\"/zodiac-traits/\" data-aq-zodiac-door=\"traits\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13\"/></svg></i><span><strong>صفات الأبراج</strong><small>دليل الأبراج</small></span></a><a href=\"/live-sky/\" data-aq-zodiac-door=\"sky\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"5\" transform=\"rotate(-38 12 12)\"/><path d=\"M5 5h.01m14 14h.01\"/></svg></i><span><strong>السماء الآن</strong><small>المشهد الفلكي</small></span></a></nav>";
         if(shaped&&homePeriod==='month')setHomeMonthExcerpt(sec,dsign);
       } finally { forecastCardAt=originalAt; }
