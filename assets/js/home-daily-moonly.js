@@ -954,7 +954,7 @@
         var card=new DOMParser().parseFromString(html,'text/html').getElementById('np-card');
         var paragraphs=card&&card.dataset.signIndex===String(sign)&&Array.from(card.querySelectorAll('.np-flow p')).map(function(p){return p.textContent.trim();}).filter(Boolean);
         if(!paragraphs||!paragraphs.length)throw Error('Monthly excerpt unavailable');
-        return paragraphs.slice(0,2).map(function(p){return homeExcerpt(p,270);});
+        return [homeExcerpt(paragraphs[0],220)];
       }).catch(function(){delete homeMonthExcerpts[url];return [];});
     }
     homeMonthExcerpts[url].then(function(paragraphs){
@@ -1020,12 +1020,12 @@
       var end=new Date(date);end.setDate(end.getDate()+6);
       stamp=fmt(date,{day:'numeric',month:'short'})+' – '+fmt(end,{day:'numeric',month:'short',year:'numeric'});
       var week=periodCard(dsign,3);
-      lead=[week.lead,homeExcerpt(week.more[1],250)];
+      lead=[homeExcerpt(week.more[1]||week.lead,200)];
       href=readingURL('daily','',3);
     } else {
       stamp=fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
       var daily=dailyData(dsign), draft=dailySynth(dsign);
-      lead=[draft[0],draft[1]];
+      lead=[draft[0]];
       notes=homeDailyNotes(daily,date,fmt);
       var lanes=['الحب','المهنة','الصحة','العائلة'], tones=['#a33758','#99691d','#397454','#525c88'];
       stats='<section class="aq-hread-stats" aria-label="جوانب التوقع اليومي"><h4>جوانب يومك</h4>'+lanes.map(function(name,i){
