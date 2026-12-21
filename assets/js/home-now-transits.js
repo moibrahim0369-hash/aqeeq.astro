@@ -530,10 +530,8 @@
     var at=Date.now(), items;
     try { items = build(at); } catch (e) { return false; }
     HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label','العبورات الفلكية العامة');
-    if(forecast){
-      var timingShortcuts=document.getElementById('aq-home-shortcuts-timing');
-      (forecast.nextElementSibling===timingShortcuts&&timingShortcuts?timingShortcuts:forecast).after(HOME);
-    } else ts.parentNode.insertBefore(HOME,ts);
+    if(forecast)forecast.after(HOME);
+    else ts.parentNode.insertBefore(HOME,ts);
     renderHome(items,at);
     HOME.addEventListener('click', function (e) {
       var link=e.target.closest('a.nt-card[data-id]');
