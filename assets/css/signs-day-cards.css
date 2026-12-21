@@ -135,8 +135,8 @@
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick::before,
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick::after {content:none!important}
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick[aria-pressed="true"] {
-    background:#f7edf0!important;border-color:#925970!important;color:#571e32!important;
-    box-shadow:none!important;
+    background:#3e5945!important;border-color:#2c4634!important;color:#fff!important;
+    box-shadow:inset 0 0 0 2px #ffffff45!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick:focus-visible {
     outline:2px solid #6a2740;outline-offset:1px;
@@ -931,5 +931,12 @@
   html[data-aqr="signs"] #sgs-sheet .horo-score-label {
     min-width:0;white-space:normal;overflow-wrap:anywhere;color:#552436!important;
     background:none!important;font-weight:850!important;
+  }
+}
+
+@layer aqHoroscopeSkyParity {
+  #signs[data-aq-horoscope-page] #panel .aq-zodiac-impact-title > .aq-impact-sign {
+    font:800 1.08em/1.5 "El Messiri",Cairo,sans-serif!important;
+    color:#5d2037!important; white-space:nowrap;
   }
 }
