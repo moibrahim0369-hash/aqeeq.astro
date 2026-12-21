@@ -109,8 +109,10 @@
     const pathGuide = get('.aq-editorial-guide[aria-labelledby="aq-editorial-'+slug+'"]',target);
     let guide;
     if (nativeId) {
-      guide = get('.aq-native-context > .aq-editorial-guide',target) ||
-        pathGuide || get('article.nr-guide, #aq-vedic-specialized-slot > .aq-vedic-specialized, .aq-vedic-ed-wrap > article',target);
+      guide = pathGuide ||
+        (slug === 'natal-chart' && get('article.nr-guide',target)) ||
+        (slug.startsWith('vedic-') && get('#aq-vedic-specialized-slot > .aq-vedic-specialized, .aq-vedic-ed-wrap > article',target)) ||
+        get('.aq-native-context > .aq-editorial-guide',target);
       // Avoid the hidden SEO copies from other tools in the native multi-panel shell.
       if (guide && guide.closest('section.sec') !== target && target.matches('section.sec')) return;
     } else if (forecast) guide = get('.sgt-guide',target);
