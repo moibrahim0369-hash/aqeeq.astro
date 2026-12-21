@@ -4903,15 +4903,49 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   window.AqeeqMoonImg = moonImg;
   function mInner(el) { try { return '<image href="' + moonImg(el) + '" x="10" y="10" width="100" height="100"/>'; } catch (e) { return window.AqeeqMoon ? window.AqeeqMoon(el) : ''; } }
   /* The explorer uses a real lunar surface and the same elongation as its phase/illumination labels. */
+  var moonShadeCache = new Map(), moonShadeCanvas;
+  /* Project sunlight onto a sphere; blend the textured daylight layer into the
+     opaque night side instead of cutting it out along a single hard curve. */
+  function moonShadeMap(angle) {
+    var key = Math.round(angle * 4) % 1440;
+    if (moonShadeCache.has(key)) return moonShadeCache.get(key);
+    try {
+      var n = 144;
+      if (!moonShadeCanvas) {
+        var cv = document.createElement('canvas'); cv.width = cv.height = n;
+        var ctx = cv.getContext('2d');
+        moonShadeCanvas = {cv:cv,ctx:ctx,data:ctx.createImageData(n,n),terrain:new Float32Array(n*n)};
+        for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
+          moonShadeCanvas.terrain[j*n+i] = .017*Math.sin(i*.53+j*.31)*Math.cos(j*.67-i*.29) + .009*Math.sin(i*1.21+j*.64);
+        }
+      }
+      var work = moonShadeCanvas, data = work.data.data;
+      var radians = key * Math.PI / 720, sunX = Math.sin(radians), sunZ = -Math.cos(radians);
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+        var u = (x+.5)*2/n-1, v = (y+.5)*2/n-1, k = y*n+x, p = k*4;
+        var light = u*sunX + Math.sqrt(Math.max(0,1-u*u-v*v))*sunZ;
+        var t = Math.max(0,Math.min(1,(light + .032 + work.terrain[k])/.185));
+        var lit = t*t*(3-2*t)*(.67+.33*Math.sqrt(Math.max(0,light)));
+        data[p] = data[p+1] = data[p+2] = 255; data[p+3] = Math.round(255*lit);
+      }
+      work.ctx.putImageData(work.data,0,0);
+      var url = work.cv.toDataURL('image/png');
+      if (moonShadeCache.size >= 64) moonShadeCache.delete(moonShadeCache.keys().next().value);
+      moonShadeCache.set(key,url);
+      return url;
+    } catch (err) { return ''; }
+  }
   function goldenMoonSvg(c, size) {
     var angle = ((c.el % 360) + 360) % 360;
     var cos = Math.cos(angle * Math.PI / 180), limb = angle <= 180 ? 1 : 0;
     var rx = (Math.abs(cos) * 50).toFixed(3), sweep = cos < 0 ? limb : 1 - limb;
     var edge = 'M60 10 A50 50 0 0 ' + limb + ' 60 110 ' + (+rx < .01 ? 'L60 10' : 'A' + rx + ' 50 0 0 ' + sweep + ' 60 10') + ' Z';
     var texture = '<image href="/assets/images/live-sky/golden-lunar-surface.webp" x="10" y="10" width="100" height="100"/>';
+    var shade = moonShadeMap(angle);
+    var phaseMask = shade ? '<mask id="mnGoldShade" maskUnits="userSpaceOnUse" x="10" y="10" width="100" height="100" style="mask-type:alpha"><image href="' + shade + '" x="10" y="10" width="100" height="100"/></mask>' : '';
     return '<svg class="mn-gold-disk" viewBox="5 5 110 110" width="' + size + '" height="' + size + '" role="img" aria-label="القمر: ' + PH[c.ph][0] + '، إضاءة ' + Math.round(c.il * 100) + '%">' +
-      '<defs><clipPath id="mnGoldDisk"><circle cx="60" cy="60" r="50"/></clipPath><clipPath id="mnGoldLight"><path d="' + edge + '"/></clipPath></defs>' +
-      '<g clip-path="url(#mnGoldDisk)"><g class="mn-gold-shadow">' + texture + '</g><g clip-path="url(#mnGoldLight)">' + texture + '</g></g></svg>';
+      '<defs><radialGradient id="mnGoldRimFade"><stop offset=".983" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="mnGoldDisk" maskUnits="userSpaceOnUse" x="10" y="10" width="100" height="100" style="mask-type:alpha"><circle cx="60" cy="60" r="50" fill="url(#mnGoldRimFade)"/></mask><clipPath id="mnGoldLight"><path d="' + edge + '"/></clipPath>' + phaseMask + '</defs>' +
+      '<g mask="url(#mnGoldDisk)"><g class="mn-gold-shadow">' + texture + '</g><g ' + (shade ? 'mask="url(#mnGoldShade)"' : 'clip-path="url(#mnGoldLight)"') + '>' + texture + '</g></g></svg>';
   }
   function moonSvg(c, size, gold) {
     if (gold && !c.lunar && !c.solar && Number.isFinite(c.el)) return goldenMoonSvg(c, size);
