@@ -91,3 +91,12 @@ html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-s
 body.aq-sky-footer-ready #sky > footer.aqf,
 body.aq-sky-footer-ready > footer.foot {display:none!important}
 html body.aq-sky-footer-ready #sky .aq-sky-site-footer-slot #site-footer {margin-block-start:0!important}
+
+/* The planet guide needs one descriptive title, not an icon and a repeated label. */
+body.aq-live-sky-tabs #sky #aq-planets-guide .aq-sky-guide-heading {grid-template-columns:minmax(0,1fr)}
+html body.aq-live-sky-tabs #sky .aq-sky-guide-stack #aq-planets-guide:not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-sky-guide-heading :is(.aq-sky-guide-badge,.aq-sky-guide-symbol) {
+  display:none!important;
+}
+html body.aq-live-sky-tabs #sky .aq-sky-guide-stack #aq-planets-guide:not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-sky-guide-heading h2 {
+  font-size:clamp(31px,8.3vw,53px)!important;
+}
