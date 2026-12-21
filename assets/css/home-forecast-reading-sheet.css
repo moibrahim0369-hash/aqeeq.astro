@@ -139,53 +139,43 @@ html body dialog.aq-hrs-sheet>.aq-hrs-header>.aq-hrs-grip{justify-self:center!im
 .aq-hrs-question{padding:1px 12px 10px;border:1px solid #e9dcc3;border-radius:13px;background:#faf4e8}
 .aq-hrs-question p{margin:4px 0}
 
-/* The original home transit heading, with a larger title and two distinct school badges. */
-html body #home #nowtr .nt-pill{
-  width:min(100%,650px);min-height:96px;padding-block:11px;row-gap:7px
+/* The Home transit banner: headline, schemes, scope, then its action. */
+@layer aqHomeSectionTitles{
+  #home #nowtr .nt-head>.nt-pill{
+    inline-size:min(100%,500px)!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr);justify-content:stretch!important;
+    row-gap:9px!important;padding:13px 12px!important
+  }
+  #home #nowtr .nt-head>.nt-pill .nt-pt{
+    display:grid!important;grid-template-columns:minmax(0,1fr);
+    justify-items:center;align-items:center!important;gap:8px!important
+  }
+  #home #nowtr .aq-nt-heading{
+    display:flex;align-items:center;justify-content:center;gap:7px;max-inline-size:100%
+  }
+  #home #nowtr .nt-head>.nt-pill .nt-pt h2{
+    font-size:clamp(1.22rem,5.5vw,1.68rem)!important;line-height:1.35!important;
+    text-align:center!important;white-space:normal
+  }
+  #home #nowtr .nt-head>.nt-pill .nt-pi{
+    flex:none;inline-size:30px!important;block-size:30px!important
+  }
+  #home #nowtr .nt-head>.nt-pill .aq-nt-schools{
+    display:flex;justify-content:center;gap:7px;background:none;border:0;padding:0;margin:0
+  }
+  #home #nowtr .aq-nt-schools b{
+    min-inline-size:66px;padding:4px 11px;border:1px solid;border-radius:999px;
+    font:850 clamp(.94rem,4vw,1.08rem)/1.4 Cairo,sans-serif
+  }
+  #home #nowtr .aq-nt-schools .aq-nt-western{background:#f7e8df;color:#633421;border-color:#ddbc9c}
+  #home #nowtr .aq-nt-schools .aq-nt-vedic{background:#eee7f4;color:#56376b;border-color:#d2c0df}
+  #home #nowtr .nt-head>.nt-pill .nt-pc{grid-row:3!important}
 }
-html body #home #nowtr .nt-head .nt-pt h2{
-  font-size:clamp(1.17rem,5.1vw,1.6rem)!important;white-space:normal;line-height:1.34
-}
-html body #home #nowtr .nt-head .nt-period{
-  display:inline;color:#785036;font-size:.75em;font-weight:750
-}
-html body #home #nowtr .aq-nt-schools{
-  display:flex;flex-wrap:wrap;gap:5px;margin-top:5px
-}
-html body #home #nowtr .aq-nt-schools b{
-  padding:2px 9px;border:1px solid;border-radius:999px;font:800 .76rem/1.4 Cairo,sans-serif
-}
-html body #home #nowtr .aq-nt-schools .aq-nt-western{background:#f7e8df;color:#633421;border-color:#ddbc9c}
-html body #home #nowtr .aq-nt-schools .aq-nt-vedic{background:#eee7f4;color:#56376b;border-color:#d2c0df}
-html body #home #nowtr .aq-nt-scope{
-  grid-column:1/-1;display:block;padding:5px 4px 0;border-top:1px solid #e9decc;
-  color:#654d3c;font:700 clamp(.75rem,3.2vw,.86rem)/1.55 Cairo,sans-serif;text-align:center
-}
-@media(max-width:520px){
-  html body #home #nowtr .nt-pill{grid-template-columns:38px minmax(0,1fr) 32px;column-gap:7px}
-  html body #home #nowtr .nt-pi{width:36px;height:36px}
-  html body #home #nowtr .nt-pc{width:32px;height:32px;padding:0;justify-content:center}
-  html body #home #nowtr .nt-pc>span{display:none}
+#home #nowtr .aq-nt-scope{
+  display:block;grid-row:2;max-inline-size:35ch;justify-self:center;
+  color:#624836;font:700 clamp(.83rem,3.55vw,.94rem)/1.6 Cairo,sans-serif;text-align:center
 }
 html body #home #nowtr .nt-days{margin-block-start:5px}
 .aq-hrs-sheet .aq-hrs-scroll :is(.aq-hrs-loading,.aq-hrs-deeper h4){
   font-size:clamp(1rem,4.2vw,1.16rem);line-height:1.65
-}
-
-/* The live Home theme sets these banner dimensions in an important named layer. */
-@layer aqHomeSectionTitles{
-  #home #nowtr .nt-head>.nt-pill{
-    inline-size:min(100%,510px)!important;
-    grid-template-columns:38px minmax(0,1fr);
-    justify-content:stretch!important;padding:10px 14px!important
-  }
-  #home #nowtr .nt-head>.nt-pill .nt-pt{
-    grid-template-columns:minmax(0,1fr);justify-items:start;gap:4px!important
-  }
-  #home #nowtr .nt-head>.nt-pill .nt-pt h2{
-    font-size:clamp(1.22rem,5.5vw,1.65rem)!important
-  }
-  #home #nowtr .nt-head>.nt-pill .aq-nt-schools{
-    background:none;border:0;padding:0;margin:0
-  }
 }
