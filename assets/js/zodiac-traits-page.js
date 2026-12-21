@@ -32,6 +32,50 @@
     event.stopImmediatePropagation();
     location.assign(next);
   }, true);
+  if (/^\/zodiac-traits(?:\/(?:index\.html)?)?$/.test(pathname)) {
+    const mountDirectoryFooter = async () => {
+      const guide = document.querySelector('#signs > .aq-tp-guide');
+      const old = document.querySelector('body > footer.foot');
+      if (!guide || !old || document.getElementById('site-footer')) return;
+      try {
+        const response = await fetch('/assets/partials/live-sky-site-footer.html',{credentials:'same-origin'});
+        if (!response.ok) return;
+        const template = document.createElement('template');
+        template.innerHTML = await response.text();
+        const footer = template.content.querySelector('footer#site-footer.aq-home-footer');
+        if (!footer) return;
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '/assets/css/home-footer-directory.css?v=6';
+        css.addEventListener('load', () => {
+          if (document.getElementById('site-footer')) return;
+          for (const id of ['share-site','install-app']) {
+            const previous = old.querySelector('#'+id), next = footer.querySelector('#'+id);
+            if (!next) continue;
+            if (!previous) { next.remove(); continue; }
+            next.id = 'traits-'+id;
+            const sync = () => { next.hidden = previous.hidden; };
+            sync();
+            next.addEventListener('click',() => previous.click());
+            new MutationObserver(sync).observe(previous,{attributes:true,attributeFilter:['hidden']});
+          }
+          const slot = document.createElement('div');
+          slot.className = 'aq-tp-footer-slot';
+          footer.style.setProperty('display','block','important');
+          slot.append(footer);
+          guide.after(slot);
+          document.body.classList.add('aq-tp-footer-ready');
+          const news = document.createElement('script');
+          news.src = '/assets/js/home-footer-newsletter.js?v=1';
+          document.head.append(news);
+        },{once:true});
+        document.head.append(css);
+      } catch { /* Keep the legacy footer if the shared footer is unavailable. */ }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',mountDirectoryFooter,{once:true});
+    else mountDirectoryFooter();
+    return;
+  }
   const args = new URLSearchParams(location.search);
   if (pathname !== daily && !signs.includes(standalone)) return;
   if (args.get('view') !== view && !signs.includes(standalone)) {

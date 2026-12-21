@@ -29,3 +29,35 @@ html.aq-tp-index #signs>.wrap{max-width:62rem;padding-block:0}
 html.aq-tp-index #signs .wrap .aq-tp-inert.aq-tp-inert{display:none!important}
 
 #signs .aq-tp-fold{scroll-margin-block-start:8rem}
+
+/* Educational guide and shared site footer, on the directory only. */
+@layer aqTraitsGuide {
+  html.aq-tp-index #signs > .wrap > .aq-tp-directory {padding-block-end:24px!important}
+  html.aq-tp-index #signs > .aq-tp-guide-divider {
+    display:block!important;box-sizing:content-box;inline-size:min(54%,280px);block-size:2px;
+    margin:0 auto 24px!important;padding:0!important;border:0!important;border-radius:999px!important;background:#b58947!important;
+  }
+  html.aq-tp-index #signs > .aq-tp-guide {
+    display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;
+    margin:0!important;padding:clamp(23px,5vw,55px) clamp(16px,4vw,56px) 32px!important;
+    text-align:start!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;
+  }
+  html.aq-tp-index #signs .aq-tp-guide-inner {max-width:62rem;margin-inline:auto}
+  html.aq-tp-index #signs .aq-tp-guide h2 {
+    margin:0 0 12px!important;padding:0 0 10px!important;border-block-end:1px solid #e7e9e2;
+    font:800 clamp(30px,7.5vw,49px)/1.37 Cairo,Tahoma,sans-serif!important;color:#293d30!important;
+    text-align:start!important;
+  }
+  html.aq-tp-index #signs .aq-tp-guide h3 {
+    margin:20px 0 5px!important;font:700 clamp(20px,4.9vw,27px)/1.45 Cairo,Tahoma,sans-serif!important;
+    color:#334d38!important;text-align:start!important;
+  }
+  html.aq-tp-index #signs .aq-tp-guide p {
+    margin:0!important;font:500 clamp(17px,4.5vw,21px)/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif!important;
+    color:#40372f!important;text-align:start!important;
+  }
+  html.aq-tp-index #signs .aq-tp-guide a {color:#3e5945!important;text-decoration:underline;text-underline-offset:.2em}
+  html.aq-tp-index body.aq-tp-footer-ready > footer.foot,
+  html.aq-tp-index body.aq-tp-footer-ready #signs > footer.aqf {display:none!important}
+}
+html.aq-tp-index #signs .aq-tp-footer-slot #site-footer {margin-block-start:0!important}
