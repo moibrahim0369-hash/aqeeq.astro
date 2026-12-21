@@ -1,11 +1,12 @@
 /* عقيق أسترو — Service Worker: إشعارات الويب + تحديث فوري للصفحات.
    سياسة التخزين: شبكة-أولًا للصفحات (HTML). مفيش خدمة نسخة قديمة أبدًا.
-   الأصول الثابتة بأسماء فيها بصمة بتتخدم من الشبكة عادي، والكاش بيتشال عند كل تفعيل. */
+   الأصول الثابتة ذات الإصدار والخطوط المحلية تُخدَم من الكاش وتُحدَّث في الخلفية. */
 
 /* كاش الصور: GitHub Pages بيفرض max-age=600 على كل حاجة، فالصور كانت بتتنزّل كل 10 دقايق.
    الصور هنا بتتخدم من الكاش فورًا وبتتحدّث في الخلفية (stale-while-revalidate) — نفس الصورة لو اتغيّر
    محتواها بنفس الاسم بتوصل في الزيارة اللي بعدها. */
 var IMG = 'aq-sw-img-1', IMG_MAX = 400;
+var STATIC = 'aq-sw-static-1', STATIC_MAX = 160;
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) {
@@ -44,6 +45,27 @@ function unavailable() {
     status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}
   });
 }
+/* Only same-origin versioned static JS/CSS and fonts, never user data or HTML.
+   Return a cached file immediately; revalidate in the background for same-URL edits. */
+function staticServe(event, req) {
+  var work = caches.open(STATIC).then(function(c) {
+    return c.match(req).then(function(hit) {
+      var write = Promise.resolve();
+      var net = fetch(req, {cache: 'no-cache'}).then(function(res) {
+        if(res.ok && res.type !== 'opaque' && !/\b(?:private|no-store)\b/i.test(res.headers.get('Cache-Control')||'')){
+          var copy=res.clone();
+          write = c.put(req,copy).then(function(){return c.keys()}).then(function(keys){
+            if(keys.length>STATIC_MAX)return Promise.all(keys.slice(0,keys.length-STATIC_MAX).map(function(key){return c.delete(key)}));
+          }).catch(function(){});
+        }
+        return res;
+      });
+      return {response:hit||net, background:net.then(function(){return write},function(){})};
+    });
+  }).catch(function(){return {response:fetch(req),background:Promise.resolve()}});
+  event.respondWith(work.then(function(x){return x.response}));
+  event.waitUntil(work.then(function(x){return x.background}));
+}
 self.addEventListener('fetch', function (event) {
   var req=event.request;
   if(req.method!=='GET')return;
@@ -55,7 +77,8 @@ self.addEventListener('fetch', function (event) {
     }).catch(unavailable));
     return;
   }
-  if(/^\/assets\/(images|art)\//.test(u.pathname))event.respondWith(imgServe(req));
+  if(/^\/assets\/(images|art)\//.test(u.pathname)){event.respondWith(imgServe(req));return;}
+  if((req.destination==='script'||req.destination==='style')&&u.searchParams.has('v')&&/\.(?:js|css)$/.test(u.pathname)||req.destination==='font'&&/^\/assets\/fonts\/[^/]+\.woff2?$/.test(u.pathname))staticServe(event,req);
 });
 
 self.addEventListener('push', function (event) {
