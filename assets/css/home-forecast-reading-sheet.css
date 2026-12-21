@@ -171,3 +171,21 @@ html body #home #nowtr .nt-days{margin-block-start:5px}
 .aq-hrs-sheet .aq-hrs-scroll :is(.aq-hrs-loading,.aq-hrs-deeper h4){
   font-size:clamp(1rem,4.2vw,1.16rem);line-height:1.65
 }
+
+/* The live Home theme sets these banner dimensions in an important named layer. */
+@layer aqHomeSectionTitles{
+  #home #nowtr .nt-head>.nt-pill{
+    inline-size:min(100%,510px)!important;
+    grid-template-columns:38px minmax(0,1fr);
+    justify-content:stretch!important;padding:10px 14px!important
+  }
+  #home #nowtr .nt-head>.nt-pill .nt-pt{
+    grid-template-columns:minmax(0,1fr);justify-items:start;gap:4px!important
+  }
+  #home #nowtr .nt-head>.nt-pill .nt-pt h2{
+    font-size:clamp(1.22rem,5.5vw,1.65rem)!important
+  }
+  #home #nowtr .nt-head>.nt-pill .aq-nt-schools{
+    background:none;border:0;padding:0;margin:0
+  }
+}
