@@ -80,10 +80,9 @@
     }
     const advice=data.querySelector('.dfx-adv p');
     if(advice)scroll.append(node('p','aq-hrs-advice',advice.textContent));
-    if(model.week&&model.more?.length){
+    if(model.more?.length){
       const deeper=node('section','aq-hrs-deeper');
-      // Keep the weekly forecast itself, without the lunar timetable or method note.
-      for(const line of model.more.slice(2,-2)){
+      for(const line of model.more){
         if(line.startsWith('# '))deeper.append(node('h4','',line.slice(2)));
         else deeper.append(node('p','',line));
       }
