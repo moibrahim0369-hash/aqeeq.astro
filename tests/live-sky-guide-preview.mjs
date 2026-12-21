@@ -124,7 +124,7 @@ try {
     await general.waitFor({state:'visible'});
     assert.equal(await general.count(),1);
     assert.equal(await general.locator('#aq-editorial-live-sky').count(),1);
-    await page.locator('#sky > footer#site-footer').waitFor({state:'attached'});
+    await page.locator('#sky > .aq-sky-site-footer-slot > footer#site-footer').waitFor({state:'visible'});
     assert.equal(await page.locator('#sky .aq-sky-guide-stack').count(),1);
     assert.equal(await page.locator('#share-site').count(),1);
     assert.equal(await general.locator('h2').count(),1);

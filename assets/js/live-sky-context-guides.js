@@ -213,7 +213,10 @@
           if (original && newSlot) newSlot.replaceWith(original);
         }
         // Live Sky scrolls inside its own scene; keep the footer in that scrollport.
-        sky.append(footer);
+        const slot = document.createElement('div');
+        slot.className = 'aq-sky-site-footer-slot';
+        slot.append(footer);
+        sky.append(slot);
         document.body.classList.add('aq-sky-footer-ready');
         const news = document.createElement('script');
         news.src = '/assets/js/home-footer-newsletter.js?v=1';
