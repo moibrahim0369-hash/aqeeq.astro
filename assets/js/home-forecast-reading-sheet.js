@@ -28,13 +28,14 @@
     }
     return box;
   }
+  let nextAreaDetailId=0;
   function area(title,kind,summary,paras,original,score,inlinePreview=true){
     const distinct=paras.filter(p=>p.trim()&&p.trim()!==summary?.trim());
     const preview=inlinePreview?(distinct[0]||''):'';
     const rest=distinct.slice(preview?1:0);
-    const card=node(rest.length?'details':'article','aq-hrs-area');card.dataset.area=kind;
-    const top=node(rest.length?'summary':'div','aq-hrs-area-head');
-    const about=node('span','aq-hrs-area-copy');
+    const card=node('article','aq-hrs-area');card.dataset.area=kind;
+    const top=node('div','aq-hrs-area-head');
+    const about=node('div','aq-hrs-area-copy');
     const name=node('span','aq-hrs-area-name');
     name.append(node('strong','',title));
     if(/^[0-9٠-٩]{1,3}[٪%]$/.test(score||'')){
@@ -51,9 +52,22 @@
     if(preview&&preview!==summary)about.append(node('span','aq-hrs-area-preview',preview));
     top.append(icon(kind,original),about);card.append(top);
     if(rest.length){
-      top.append(node('span','aq-hrs-expand','عرض المزيد من القراءة'));
       const body=node('div','aq-hrs-area-detail');
-      rest.forEach(p=>body.append(node('p','',p)));card.append(body);
+      body.id='aq-hrs-area-detail-'+(++nextAreaDetailId);
+      body.hidden=true;
+      rest.forEach(p=>body.append(node('p','',p)));
+      const more='عرض المزيد من القراءة';
+      const button=node('button','aq-hrs-expand',more);
+      button.type='button';
+      button.setAttribute('aria-expanded','false');
+      button.setAttribute('aria-controls',body.id);
+      button.addEventListener('click',()=>{
+        const open=body.hidden;
+        body.hidden=!open;
+        button.setAttribute('aria-expanded',String(open));
+        button.textContent=open?'عرض أقل':more;
+      });
+      about.append(body,button);
     }
     return card;
   }

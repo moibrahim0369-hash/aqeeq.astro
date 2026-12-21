@@ -28,8 +28,7 @@ dialog.aq-hrs-sheet{
 .aq-hrs-area[data-area="career"]{--glass:#f5f0fa;--line:#dfd3ea;--icon:#61427b}
 .aq-hrs-area[data-area="money"]{--glass:#eff5ee;--line:#d4e3d1;--icon:#3d694a}
 .aq-hrs-area[data-area="social"]{--glass:#edf4f8;--line:#d3e1ea;--icon:#365f78}
-.aq-hrs-area-head{display:grid;grid-template-columns:41px minmax(0,1fr);gap:5px 9px;align-items:center;min-height:82px;padding:10px;list-style:none;cursor:pointer}
-.aq-hrs-area-head::-webkit-details-marker{display:none}
+.aq-hrs-area-head{display:grid;grid-template-columns:41px minmax(0,1fr);gap:5px 9px;align-items:center;min-height:82px;padding:10px}
 .aq-hrs-icon{display:grid;place-items:center;width:41px;height:41px;border:1px solid var(--line);border-radius:50%;background:#fffdf9;color:var(--icon);grid-row:span 2}
 .aq-hrs-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .aq-hrs-area-copy{display:grid}
@@ -37,7 +36,7 @@ dialog.aq-hrs-sheet{
 .aq-hrs-area-copy>span,.aq-hrs-area-detail{font-size:.9rem}
 .aq-hrs-sheet .aq-hrs-expand{
   display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:40px;max-width:100%;
-  margin-top:4px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fffdf9;
+  margin-top:6px;padding:4px 11px;cursor:pointer;overflow-anchor:none;border:1px solid var(--line);border-radius:999px;background:#fffdf9;
   color:var(--icon);font:850 clamp(.82rem,3.5vw,.94rem)/1.35 Cairo,sans-serif;
   box-shadow:inset 0 1px 0 #fff,0 2px 5px #532b2a13
 }
@@ -45,10 +44,10 @@ dialog.aq-hrs-sheet{
   content:'';display:block;flex:none;width:9px;height:9px;margin:0 3px 4px;
   border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)
 }
-.aq-hrs-sheet .aq-hrs-area[open] .aq-hrs-expand::after{transform:rotate(225deg);margin-block:4px 0}
-.aq-hrs-sheet summary:is(:hover,:focus-visible) .aq-hrs-expand{background:var(--glass-top);border-color:var(--icon)}
-.aq-hrs-area-detail{padding:0 12px 8px}
-.aq-hrs-area-detail p{margin:5px 0}
+.aq-hrs-sheet .aq-hrs-expand[aria-expanded="true"]::after{transform:rotate(225deg);margin-block:4px 0}
+.aq-hrs-sheet .aq-hrs-expand:is(:hover,:focus-visible){background:var(--glass-top);border-color:var(--icon)}
+.aq-hrs-area-detail[hidden]{display:none}
+.aq-hrs-area-detail p{margin:5px 0 0}
 .aq-hrs-deeper h4{margin:10px 0 2px;color:#602238}
 .aq-hrs-deeper ul{padding-inline-start:20px}
 .aq-hrs-sheet :is(button,summary,a):focus-visible{outline:2px solid #7a3d50;outline-offset:2px}
@@ -87,8 +86,8 @@ dialog.aq-hrs-sheet{
   border:1px solid var(--line);background:#fffdf8;color:var(--icon);font-size:.76rem;font-weight:850
 }
 .aq-hrs-area-copy .aq-hrs-area-summary{font-weight:800}
-.aq-hrs-area-copy .aq-hrs-area-preview{margin-top:2px;font-size:.83rem;line-height:1.62;color:#59433c}
-.aq-hrs-area>div.aq-hrs-area-head{cursor:default}
+.aq-hrs-area-copy :is(.aq-hrs-area-preview,.aq-hrs-area-detail){font-size:.83rem;line-height:1.62;color:#59433c}
+.aq-hrs-area-copy .aq-hrs-area-preview{margin-top:2px}
 
 /* Color the glass layers, not the copy. Each ring shows the existing score. */
 .aq-hrs-area{
