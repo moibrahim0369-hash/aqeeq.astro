@@ -12,13 +12,13 @@
  html body #home #dfx[data-home-sign-rail] .aq-hr-period{background:linear-gradient(150deg,#fff,#f9f6ee)!important;color:#512237!important;-webkit-text-fill-color:#512237!important}
  html body #home #dfx[data-home-sign-rail] .aq-hr-period:is([aria-pressed="true"],:active),
  html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] .aq-hr-period[data-hr-date]{
-   border-color:#621c37!important;background:#621c37!important;color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important;
-   box-shadow:inset 0 1px 0 #ffffff30,0 2px 5px #4c332029!important
+   border-color:#ab987c!important;background:#efe8dc!important;color:#512237!important;-webkit-text-fill-color:#512237!important;
+   box-shadow:inset 0 1px 2px #60482a1c,0 2px 4px #4c332019!important
  }
  html body #home #dfx[data-home-sign-rail] [data-hr-date][aria-pressed="true"] .aq-date-label,
- html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] [data-hr-date] .aq-date-label{color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+ html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] [data-hr-date] .aq-date-label{color:#512237!important;-webkit-text-fill-color:#512237!important}
  html body #home #dfx[data-home-sign-rail] [data-hr-date][aria-pressed="true"] svg,
- html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] [data-hr-date] svg{stroke:#fffaf4!important}
+ html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] [data-hr-date] svg{stroke:#512237!important}
 }
 #home #dfx :is(.aq-hr-period,.aq-hr-choice):focus-visible{outline:2px solid #6a2740;outline-offset:2px}
 #home #dfx[data-home-sign-rail] .aq-home-forecast-track{overflow-anchor:none}
