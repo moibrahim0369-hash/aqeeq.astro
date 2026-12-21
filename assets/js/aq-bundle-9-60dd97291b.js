@@ -3194,10 +3194,10 @@ go()})();
     var controls='<div class="aq-hr-controls" role="group" aria-label="الفترة والتاريخ"><div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
         return '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
       }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'<button type="button" class="aq-hr-rotate" data-hr-rotate aria-label="إيقاف التبديل التلقائي"><svg class="aq-rotate-pause" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg><svg class="aq-rotate-play" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg></button></div></div>';
-    return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header>'+controls+'<p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك أو اسحب لتصفّح الأبراج.</p>'+
+    return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك أو اسحب لتصفّح الأبراج.</p>'+
       '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
-      }).join('')+'</div></div><div class="aq-hread-slot"></div><div class="dfx-trk"></div>';
+      }).join('')+'</div>'+controls+'</div><div class="aq-hread-slot"></div><div class="dfx-trk"></div>';
   }
   function revealHomeSign(rail, choice, smooth, center) {
     if(!rail||!choice||rail.scrollWidth<=rail.clientWidth+1)return;
