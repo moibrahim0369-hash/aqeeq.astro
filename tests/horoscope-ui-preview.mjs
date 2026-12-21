@@ -34,7 +34,21 @@ try{
   await picker.first().waitFor({state:'visible',timeout:30000});
   assert.equal(await picker.count(),12);
   assert.equal(await page.locator('[data-aq-forecast-hub-way]').count(),0);
-  assert.equal(await page.locator('#picker .horo-sky-mark').count(),12);
+  const rail=page.locator('#picker');
+  assert.deepEqual(await rail.locator('.horo-rail-sketch').evaluateAll(nodes=>nodes.map(x=>x.dataset.horoSign)),Array.from({length:12},(_,i)=>String(i+1)));
+  const railLayout=await rail.evaluate(el=>{
+   el.scrollLeft=0;
+   const bounds=el.getBoundingClientRect();
+   const tiles=[...el.querySelectorAll('.sg-pick')].map(x=>x.getBoundingClientRect());
+   return {rows:new Set(tiles.map(x=>Math.round(x.top))).size,overflow:el.scrollWidth>el.clientWidth,
+     peek:tiles[3].left<bounds.left && tiles[3].right>bounds.left};
+  });
+  assert.equal(railLayout.rows,1);
+  assert(railLayout.overflow);
+  if(width<=600) assert(railLayout.peek);
+  await rail.evaluate(el=>el.scrollLeft=-el.scrollWidth);
+  await picker.last().click();
+  assert.equal(await picker.last().getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
   // No image fetch is allowed; the correct drawing must already be present at the next paint.
   const switchOnFirstFrame = index => page.evaluate(index=>new Promise(resolve=>{
@@ -55,6 +69,7 @@ try{
   assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
   const hero=page.locator('#signs .horo-overview');
   assert.equal(await hero.getByRole('heading').textContent(),'توقعات برجك');
+  assert.equal(await hero.locator('.horo-picker-jump').count(),0);
   assert.match(await hero.locator('p').textContent(),/لليوم والأسبوع والشهر والسنة.*العبورات والزوايا/);
   assert(await hero.evaluate(el=>el.getBoundingClientRect().bottom <= document.querySelector('#sg-cur > .sg-bar').getBoundingClientRect().top+1));
   const signTitle=page.locator('#sg-cur .horo-sign-line');
@@ -66,7 +81,7 @@ try{
   assert.equal(await hero.getByRole('heading').evaluate(x=>getComputedStyle(x,'::before').display),'none');
 
   assert.equal(await page.locator('#signs .center > .aq-sky-pulse-title').isVisible(),false);
-  const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
+  const jump=page.locator('#sg-cur > .sg-bar').getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
   const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
    const title=el.getBoundingClientRect(), group=el.closest('.sg-bar'), banner=group.getBoundingClientRect();
