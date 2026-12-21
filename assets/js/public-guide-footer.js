@@ -118,7 +118,7 @@
     else if (explicitStatic) guide = get('[data-aq-existing-guide]',target);
     else if (standalone) guide = get('article.aq-editorial-guide,.aq-native-context section',target);
     if (!guide || guide.closest('dialog')) return false;
-    guide.classList.add('aq-sf-page-guide');
+    if (!guide.classList.contains('aq-sf-page-guide')) guide.classList.add('aq-sf-page-guide');
     return true;
   }
 
@@ -155,12 +155,14 @@
       slot.className = 'aq-sf-footer-slot';
       if (nativeId && target.matches('section.sec')) slot.classList.add('aq-sf-native-slot');
       slot.append(footer);
-      markGuide(target);
       // Some period and Vedic guides render after the route is initialized.
-      if (nativeId || forecast) {
-        const watch = new MutationObserver(() => markGuide(target));
-        watch.observe(target,{childList:true,subtree:true});
-        setTimeout(() => watch.disconnect(),12000);
+      // Bounded retries avoid coupling the footer to the chart's render cycle.
+      if (!markGuide(target) && (nativeId || forecast)) {
+        let remaining = 8;
+        const tryGuide = () => {
+          if (target.isConnected && !markGuide(target) && --remaining) setTimeout(tryGuide,650);
+        };
+        setTimeout(tryGuide,650);
       }
       if (article) { slot.classList.add('aq-sf-article-slot'); target.append(slot); }
       else if (nativeId || (signTraits && target.matches('section.sec'))) target.append(slot);
