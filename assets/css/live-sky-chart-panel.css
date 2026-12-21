@@ -38,6 +38,7 @@ body.aq-live-sky-tabs #sky .aq-sky-hero {
   max-width:40rem;margin:0 auto clamp(12px,2.7vw,18px);padding:0 12px;text-align:center;
 }
 body.aq-live-sky-tabs #sky .aq-sky-hero-kicker {
+  visibility:hidden; /* Preserve the hero spacing without showing the redundant kicker. */
   margin:0 0 5px;color:#795b2f;font:800 .8rem/1.5 Cairo,sans-serif;
 }
 body.aq-live-sky-tabs #sky .aq-sky-hero h1 {
