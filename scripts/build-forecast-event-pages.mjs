@@ -102,7 +102,7 @@ function html({heading,description,href,content}){
 <meta property="og:site_name" content="عقيق أسترو"><meta property="og:title" content="${esc(title)}">
 ${social(title,desc,absolute,href===baseIndex)}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">
-<link rel="stylesheet" href="/assets/css/forecast-event-page.css?v=1"></head>
+<link rel="stylesheet" href="/assets/css/forecast-event-page.css?v=1"><script defer src="/assets/js/public-guide-footer.js?v=1" data-aq-footer-static></script></head>
 <body data-aq-public-reading="forecast-event">${shell}${content}</body></html>\n`;
 }
 for(let dt=new Date(from);dt<=through;dt.setDate(dt.getDate()+1)){
