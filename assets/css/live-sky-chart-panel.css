@@ -89,3 +89,14 @@ body.aq-live-sky-tabs #sky .aq-sky-scene-label {
   }
   body.aq-live-sky-tabs #sky .aq-sky-scene-status #swc-cap::after {display:none!important}
 }
+
+/* Restore the existing horizontal shortcuts on Sky routes without covering the scene. */
+html[data-aqr="sky"] body.aq-live-sky-tabs > header.aqh-header .aq-strip {
+  display:flex!important;
+}
+html[data-aqr="sky"] body.aq-live-sky-tabs section#sky {
+  scroll-padding-block-start:var(--aq-sky-header-clearance,116px);
+}
+html[data-aqr="sky"] body.aq-live-sky-tabs #sky #aq-sky-map {
+  scroll-margin-block-start:0;
+}
