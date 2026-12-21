@@ -3691,7 +3691,7 @@ go()})();
       facts:homeCardFacts(info.sky,angle,phase,/^retro:/.test(info.id)?'حركة متراجعة':''),
       href:readingURL('context',info.id,1),cover:homeContextCover(info),
       badge:slot==='moon' && new Date(ms).toDateString()!==new Date().toDateString() ? 'موضع القمر' : info.badge,
-      title:info.title,art:homeSkyArt(info.sky,angle,mode,phase),meta:homeReadingMeta(info.meta),lead:homeReadingLead(info.lead)
+      title:info.title,art:homeSkyArt(info.sky,angle,mode,phase),meta:homeReadingMeta(info.meta),lead:homeReadingLead(info.lines.find(function(line){return /^في قراءة برجك،/.test(line);})||info.lead)
     };
   }
   function homeEventCard(item) {
@@ -4670,7 +4670,7 @@ go()})();
     var points=isAspect?[[it.sA,it.p],[it.sB,it.q]]:[[it.s,it.p]];
     var art=typeof window.AqHomeTransitArt==='function' && window.AqHomeTransitArt(points,degree,it.p==='moon'&&it.e!=null?phaseName(it.e):'');
     var compact=skyLink&&Number.isFinite(at);
-    if(compact)preview=compactTransitPreview(preview,116);
+    if(compact)preview=compactTransitPreview(isRetro&&RETRO[it.p]?RETRO[it.p].replace(/^و/,''):preview,116);
     var cta=compact?'تعمّق في القراءة':isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
     var arrow=skyLink && !Number.isFinite(at) ?
       '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15.5 10h-11m4.5-4.5L4.5 10 9 14.5"/></svg>' : '←';
