@@ -8,8 +8,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(x) { return ((x % 360) + 360) % 360; }
   function ayanOf(ch) {
-    try { if (window.AqEam && window.AqEam.ayanamsa && ch && ch.jde != null) return window.AqEam.ayanamsa(ch.jde); } catch (e) {}
-    return 24;
+    if (!window.Astro || !Number.isFinite(ch && ch.jde)) return null;
+    return window.Astro.lahiriAyanamsa(ch.jde);
   }
   function lonOf(ch, key) {
     var l = (ch && ch.bodies) || [], i;
@@ -20,7 +20,7 @@
   function side(P) {
     var ch = P.ch || {}, off = ayanOf(ch);
     var moon = lonOf(ch, 'moon'), mars = lonOf(ch, 'mars'), jup = lonOf(ch, 'jupiter');
-    if (moon == null) return null;
+    if (moon == null || off == null) return null;
     var asc = (ch.known && ch.asc != null) ? norm(ch.asc - off) : null;
     return {
       name: P.name || '', gender: P.gender || '', known: !!ch.known,
@@ -71,6 +71,7 @@
   function card(d) {
     var A = side(d.first), B = side(d.second);
     if (!A || !B) return '';
+    if (!A.known || !B.known) return '<section class="vc-card"><p class="vc-note">لتحديد توافق فيدي دقيق من ٣٦، أضف وقت الميلاد للطرفين. لا نعرض رقمًا مبنيًا على وقت افتراضي.</p></section>';
     var r = C.compute(A, B, { groomIsA: (d.first.gender || '') !== 'female' });
     var band = r.ashtakoot.band, bt = T.bands[band.key];
     var h = '<section class="vc-card">' +

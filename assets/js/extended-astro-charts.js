@@ -421,11 +421,7 @@
     return (lo+hi)/2;
   }
   function ayanamsa(jde){
-    const T=(jde-2415020)/36525;
-    const mean=(22*3600+27*60+37.65+5025.75*T+1.11*T*T)/3600;
-    // المواقع الاستوائية ظاهرية (فيها ترنّح خط الطول)، فيُضاف الترنّح للأيانامشا ليطابق الموضع النجمي مرجع Swiss Ephemeris.
-    let dpsi=0;try{const n=Astro._nut((jde-2451545)/36525);if(n&&Number.isFinite(n.dpsi))dpsi=n.dpsi;}catch(_){}
-    return mean+dpsi;
+    return Astro.lahiriAyanamsa(jde);
   }
   function siderealChart(natal){
     const offset=ayanamsa(natal.ch.jde),ch={...natal.ch,ayanamsa:offset,sidereal:true};
@@ -557,6 +553,6 @@
       }catch(x){say(err,x.message||'تعذر حساب الخريطة.');}
     });
   })();
-  window.AqEam={engineChart,siderealChart,ayanamsa,norm};
+  window.AqEam={engineChart,siderealChart,ayanamsa,norm,vedicSky:Astro.vedicSky,siderealLongitudeAt:Astro.siderealLongitudeAt};
   (function(){const m0=modeFromHash();setMode(m0&&PAGE[m0]?m0:'hub');})();
 })();

@@ -13,39 +13,63 @@
     if(!natal||!natal.ch)throw new Error('بيانات الميلاد غير مكتملة.');
     var ch=E.siderealChart(natal),moon=body(ch,'moon');if(!moon)throw new Error('تعذر حساب قمر الميلاد.');
     var known=!!ch.known,lagna=known?Math.floor(ch.asc/30):null;
-    var hOf=sg=>known?(sg-lagna+12)%12+1:null,cache=new Map();
-    function sky(t){if(cache.has(t))return cache.get(t);var c=E.engineChart(t,natal),ay=E.ayanamsa(c.jde),r={};KEYS.forEach(k=>r[k]=norm(point(c,k)-ay));cache.set(t,r);return r;}
-    var samples=[];for(var t=START;t<=END;t+=DAY)samples.push({t:t,p:sky(t)});
-    var segs={},stations=[],hits=[];
-    KEYS.forEach(k=>{
-      var list=[],a=samples[0],sg=Math.floor(a.p[k]/30),s=START;
-      for(var i=1;i<samples.length;i++){
-        var b=samples[i],next=Math.floor(b.p[k]/30);
-        if(next!==sg){var lo=a.t,hi=b.t;while(hi-lo>3600000){var mid=Math.floor((lo+hi)/2);if(Math.floor(sky(mid)[k]/30)===sg)lo=mid;else hi=mid;}
-          list.push({planet:k,sign:sg,house:hOf(sg),s:s,e:hi});s=hi;sg=next;}
-        if(i>1&&!['rahu','ketu','sun','moon'].includes(k)){
-          var v0=delta(a.p[k],samples[i-2].p[k]),v1=delta(b.p[k],a.p[k]);
-          if(v0*v1<0){var st=a.t+DAY*(-v0)/(v1-v0)-DAY/2;stations.push({planet:k,t:st,lon:sky(st)[k],direct:v1>0});}
+    var hOf=sg=>known?(sg-lagna+12)%12+1:null,cache=new Map(),fallbackCache=new Map();
+    function at(k,t){
+      var source=k==='rahu'||k==='ketu'?'node':k, m=cache.get(source);
+      if(!m){m=new Map();cache.set(source,m);}
+      if(!m.has(t)){
+        if(E.siderealLongitudeAt)m.set(t,E.siderealLongitudeAt(source,t));
+        else {
+          if(!fallbackCache.has(t))fallbackCache.set(t,E.vedicSky?E.vedicSky(t):E.engineChart(t,natal));
+          var c=fallbackCache.get(t);m.set(t,norm(point(c,source)-E.ayanamsa(c.jde)));
         }
-        // An actual conjunction to a natal longitude. A wrap at opposition is never a crossing.
-        (ch.bodies||[]).filter(n=>['sun','moon','mercury','venus','mars','jupiter','saturn','node'].includes(n.key)).forEach(n=>{
-          var d0=delta(a.p[k],n.lon),d1=delta(b.p[k],n.lon);
+      }
+      return norm(m.get(t)+(k==='ketu'?180:0));
+    }
+    function zero(lo,hi,f) {
+      var fl=f(lo),fh=f(hi);if(fl===0)return lo;if(fh===0)return hi;
+      while(hi-lo>1000){var mid=Math.floor((lo+hi)/2);if((f(mid)<0)===(fl<0))lo=mid;else hi=mid;}return hi;
+    }
+    var STEP=12*3600000,times=[];for(var t=START;t<=END;t+=STEP)times.push(t);
+    var segs={},stations=[],hits=[],natals=(ch.bodies||[]).filter(n=>['sun','moon','mercury','venus','mars','jupiter','saturn','node'].includes(n.key));
+    KEYS.forEach(k=>{
+      var series=times.map(t=>({t,lon:at(k,t)})),stationary=!['rahu','ketu','sun','moon'].includes(k);
+      var speeds=new Map(),list=[],s=START,sg=Math.floor(series[0].lon/30);
+      function speed(t){if(!speeds.has(t))speeds.set(t,delta(at(k,t+3600000),at(k,t-3600000)));return speeds.get(t);}
+      function visit(a,b){
+        if(b.t<=a.t)return;
+        var next=Math.floor(b.lon/30);
+        if(next!==sg){var lo=a.t,hi=b.t;while(hi-lo>1000){var mid=Math.floor((lo+hi)/2);if(Math.floor(at(k,mid)/30)===sg)lo=mid;else hi=mid;}
+          list.push({planet:k,sign:sg,house:hOf(sg),s:s,e:hi});s=hi;sg=next;}
+        natals.forEach(n=>{
+          var d0=delta(a.lon,n.lon),d1=delta(b.lon,n.lon);
           if(d0*d1<=0&&Math.abs(d1-d0)<90&&d0!==d1){
-            var at=a.t+(b.t-a.t)*(-d0)/(d1-d0);
-            // Two secant corrections, always checked against real angular separation.
-            for(var r=0;r<2;r++){var er=delta(sky(at)[k],n.lon),speed=delta(b.p[k],a.p[k])/DAY;if(Math.abs(speed)>1e-10)at=Math.max(a.t,Math.min(b.t,at-er/speed));}
-            var orb=Math.abs(delta(sky(at)[k],n.lon));
-            if(orb<0.05&&!hits.some(h=>h.planet===k&&h.natal===n.key&&Math.abs(h.t-at)<DAY))hits.push({planet:k,natal:n.key,t:at,lon:sky(at)[k],orb:orb});
+            var when=zero(a.t,b.t,t=>delta(at(k,t),n.lon)),orb=Math.abs(delta(at(k,when),n.lon));
+            if(orb<0.0002&&!hits.some(h=>h.planet===k&&h.natal===n.key&&Math.abs(h.t-when)<2000))hits.push({planet:k,natal:n.key,t:when,lon:at(k,when),orb});
           }
         });
-        a=b;
+      }
+      for(var i=1;i<series.length;i++){
+        var a=series[i-1],b=series[i],v=delta(b.lon,a.lon);
+        // Only slow-motion brackets can contain a station. Check the actual
+        // derivative there, split at the station, then resolve both halves.
+        // The 0.2-degree threshold is conservative for a 12-hour bracket.
+        if(stationary&&Math.abs(v)<0.2){
+          var v0=speed(a.t),v1=speed(b.t);
+          if(v0*v1<0){
+            var st=zero(a.t,b.t,speed),mid={t:st,lon:at(k,st)};
+            stations.push({planet:k,t:st,lon:mid.lon,direct:v1>0});
+            visit(a,mid);visit(mid,b);continue;
+          }
+        }
+        visit(a,b);
       }
       list.push({planet:k,sign:sg,house:hOf(sg),s:s,e:END});segs[k]=list;
     });
     var birth=Number.isFinite(natal.utcMs)?natal.utcMs:(ch.jde-2440587.5)*DAY,periods=[];
     V.dashas(moon.lon,birth).forEach(m=>V.antars(m).forEach(a=>{if(a.e>Y0&&a.s<END)periods.push({maha:m.lord,lord:a.lord,s:Math.max(a.s,Y0),e:Math.min(a.e,END),actualStart:a.s,actualEnd:a.e});}));
     if(!periods.length)throw new Error('لا توجد فترات محسوبة لهذه السنة.');
-    return {known:known,lagna:lagna,moon:moon.lon,periods:periods,segs:segs,stations:stations.sort((a,b)=>a.t-b.t),hits:hits.sort((a,b)=>a.t-b.t),revision:'lahiri-mean-v1',computedAt:Date.now()};
+    return {known:known,lagna:lagna,moon:moon.lon,periods:periods,segs:segs,stations:stations.sort((a,b)=>a.t-b.t),hits:hits.sort((a,b)=>a.t-b.t),revision:'lahiri-mean-v2',computedAt:Date.now()};
   }
   function periodsAt(R,now){return R.periods.find(p=>p.s<=now&&p.e>now)||R.periods.find(p=>p.s>now)||R.periods[R.periods.length-1];}
   function timeline(R){var out=[];KEYS.forEach(k=>R.segs[k].forEach(s=>{if(s.e>Y0)out.push(Object.assign({},s,{s:Math.max(s.s,Y0),family:'annual'}));}));return out.sort((a,b)=>a.s-b.s||KEYS.indexOf(a.planet)-KEYS.indexOf(b.planet));}

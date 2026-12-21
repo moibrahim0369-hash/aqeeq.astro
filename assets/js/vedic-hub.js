@@ -314,34 +314,38 @@
       'كيف تستفيد منها: سدّد الالتزامات القديمة، وابنِ مدخراتك بتؤدة، وانتبه لكلامك مع أهلك لأن الحدة تعود بسهولة في هذه المرحلة.']]
   ];
   function sadeCycles(L) {
-    var E = window.AqEam, natal = L.natal, ch = L.ch, norm = E.norm;
-    var moonB = (ch.bodies || []).filter(function (b) { return String(b.key).toLowerCase() === 'moon'; })[0];
-    var ms0 = Math.floor(moonB.lon / 30), targets = [(ms0 + 11) % 12, ms0, (ms0 + 1) % 12];
-    function sign(ms) {
-      var tch = E.engineChart(ms, natal), off = E.ayanamsa(tch.jde), l = tch.bodies || [], i;
-      for (i = 0; i < l.length; i++) if (String(l[i].key).toLowerCase() === 'saturn') return Math.floor(norm(l[i].lon - off) / 30);
-      return -1;
+    var E=window.AqEam, moonB=L.ch.bodies.find(b=>String(b.key).toLowerCase()==='moon');
+    var ms0=Math.floor(E.norm(moonB.lon)/30),targets=[(ms0+11)%12,ms0,(ms0+1)%12];
+    var DAY=864e5,now=Date.now(),start=now-34*365.25*DAY,end=now+34*365.25*DAY,step=10*DAY;
+    var cache=new Map(), lon=t=>{if(!cache.has(t))cache.set(t,E.siderealLongitudeAt('saturn',t));return cache.get(t);};
+    var sign=t=>Math.floor(lon(t)/30), speed=t=>((lon(t+3600000)-lon(t-3600000)+540)%360)-180;
+    function root(a,b,f){var fa=f(a);while(b-a>1000){var m=Math.floor((a+b)/2),fm=f(m);if((fa<0)===(fm<0))a=m;else b=m;}return b;}
+    var segs=[{sign:sign(start),s:start}],a=start;
+    function split(lo,hi){
+      var sg=sign(hi),last=segs[segs.length-1];if(sg===last.sign)return;
+      var from=last.sign;
+      while(hi-lo>1000){var m=Math.floor((lo+hi)/2);if(sign(m)===from)lo=m;else hi=m;}
+      last.e=hi;segs.push({sign:sg,s:hi});
     }
-    var DAY = 864e5, now = Date.now(), start = now - 34 * 365.25 * DAY, end = now + 34 * 365.25 * DAY, step = 20 * DAY;
-    var prev = sign(start), segs = [{ sign: prev, s: start }], t;
-    for (t = start + step; t <= end; t += step) {
-      var sg = sign(t);
-      if (sg !== prev) {
-        var lo = t - step, hi = t;
-        while (hi - lo > DAY) { var mid = (lo + hi) / 2; if (sign(mid) === prev) lo = mid; else hi = mid; }
-        segs[segs.length - 1].e = hi; segs.push({ sign: sg, s: hi }); prev = sg;
-      }
+    while(a<end){
+      var b=Math.min(a+step,end),la=lon(a)%30,lb=lon(b)%30;
+      // Saturn cannot cross and recross a sign boundary within ten days
+      // unless it starts close to that boundary. Check the station in that case.
+      if(Math.min(la,30-la,lb,30-lb)<3){
+        var va=speed(a),vb=speed(b);
+        if(va*vb<0){var st=root(a,b,speed);split(a,st);split(st,b);}else split(a,b);
+      }else split(a,b);
+      a=b;
     }
-    segs[segs.length - 1].e = end;
-    var cl = [], cur = null;
-    segs.forEach(function (g) {
-      var k = targets.indexOf(g.sign); if (k < 0) return;
-      if (!cur || g.s - cur.e > 2 * 365.25 * DAY) { cur = { s: g.s, e: g.e, ph: [null, null, null] }; cl.push(cur); }
-      cur.e = g.e; cur.s = Math.min(cur.s, g.s);
-      var p = cur.ph[k]; cur.ph[k] = p ? { s: Math.min(p.s, g.s), e: Math.max(p.e, g.e) } : { s: g.s, e: g.e };
+    segs[segs.length-1].e=end;
+    var cl=[],cur=null;
+    segs.forEach(function(g){
+      var k=targets.indexOf(g.sign);if(k<0)return;
+      if(!cur||g.s-cur.e>2*365.25*DAY){cur={s:g.s,e:g.e,ph:[[],[],[]]};cl.push(cur);}
+      cur.e=g.e;cur.ph[k].push(g);
     });
-    cl = cl.filter(function (c) { return c.s > start + 40 * DAY && c.e < end - 40 * DAY && c.ph.every(Boolean); });
-    return { cl: cl, targets: targets, now: now };
+    cl=cl.filter(c=>c.s>start+40*DAY&&c.e<end-40*DAY&&c.ph.every(p=>p.length));
+    return {cl:cl,targets:targets,now:now,active:targets.indexOf(sign(now))};
   }
   function fillSade(result) {
     var V = window.AqVedic, L = V && V.last, SG = V.T.SG, host = result;
@@ -353,19 +357,23 @@
       var rng = function (p) { return 'من ' + fdt(p.s) + ' إلى ' + fdt(p.e); };
       var now1 = '', k = -1;
       if (c) {
-        for (i = 0; i < 3; i++) if (now >= c.ph[i].s && now < c.ph[i].e) k = i;
-        if (k < 0) k = now < c.ph[1].s ? 0 : (now < c.ph[2].s ? 1 : 2);
-        var p = c.ph[k];
+        k = D.active;
+        var p = k >= 0 ? c.ph[k].find(q=>now>=q.s&&now<q.e) : null;
+        if (!p) {
+          var nextSegment=c.ph.flat().filter(q=>q.s>now).sort((a,b)=>a.s-b.s)[0];
+          now1='<p class="vh-sade-now">أنت الآن خارج ساتي ساتي مؤقتًا بسبب خروج زحل من الأبراج الثلاثة.'+(nextSegment?' تستأنف الدورة في '+fdt(nextSegment.s)+'.':'')+'</p>';
+        } else {
         now1 = '<p class="vh-sade-now">أنت الآن داخل ساتي ساتي، في المرحلة ' + ['الأولى', 'الثانية', 'الثالثة'][k] + ' (' + PH[k][0] + '): ' + PH[k][1] + ' (' + SG[D.targets[k]] + ').</p>' +
           '<ul class="vh-sade-facts"><li><span>بدأت المرحلة</span><b>' + fdt(p.s) + '</b></li><li><span>تنتهي</span><b>' + fdt(p.e) + '</b></li><li><span>مضى منها</span><b>' + span(now - p.s) + '</b></li><li><span>المتبقي</span><b>' + span(p.e - now) + '</b></li></ul>' +
           '<p class="vh-sade-cyc">الدورة كلها ' + rng(c) + '، أي نحو ' + span(c.e - c.s) + '.</p><div class="vh-ex-slot" data-sade="' + (k + 1) + '" hidden></div>';
+        }
       } else {
         now1 = '<p class="vh-sade-now">أنت الآن خارج ساتي ساتي.' + (nxt ? ' تبدأ الدورة القادمة في ' + fdt(nxt.s) + '، بعد ' + span(nxt.s - now) + '.' : '') + (prv ? ' وانتهت آخر دورة في ' + fdt(prv.e) + '.' : '') + '</p>';
       }
       out.push(accEl('أين زحل منك الآن', 'sade', now1, true, 'sade'));
       var show3 = c || nxt || prv;
       if (show3) {
-        out.push(accEl('مراحل ساتي ساتي بتواريخها', 'dasha', '<p class="vh-sade-cyc">' + (c ? 'الدورة الحالية' : nxt ? 'الدورة القادمة' : 'آخر دورة') + '</p><ol class="vh-steps">' + show3.ph.map(function (p, j) { return '<li' + (c && j === k ? ' class="on"' : '') + '><b>' + ['المرحلة الأولى: ', 'المرحلة الثانية: ', 'المرحلة الثالثة: '][j] + PH[j][0] + ' · ' + SG[D.targets[j]] + '</b><br>' + rng(p) + '<br><small>المدة: ' + span(p.e - p.s) + '</small></li>'; }).join('') + '</ol>', false, 'sade'));
+        out.push(accEl('مراحل ساتي ساتي بتواريخها', 'dasha', '<p class="vh-sade-cyc">' + (c ? 'الدورة الحالية' : nxt ? 'الدورة القادمة' : 'آخر دورة') + '</p><ol class="vh-steps">' + show3.ph.map(function (p, j) { return '<li' + (c && j === k ? ' class="on"' : '') + '><b>' + ['المرحلة الأولى: ', 'المرحلة الثانية: ', 'المرحلة الثالثة: '][j] + PH[j][0] + ' · ' + SG[D.targets[j]] + '</b><br>'  + p.map(q=>rng(q)+'<br><small>المدة: '+span(q.e-q.s)+'</small>').join('<br>') + '</li>'; }).join('') + '</ol>', false, 'sade'));
       }
       out.push(accEl('ماذا تعني فترة زحل عليك', 'star', PH.map(function (x, j) { return '<h6>' + ['الأولى', 'الثانية', 'الثالثة'][j] + ': ' + x[0] + '</h6>' + x[2].map(function (t) { return '<p>' + t + '</p>'; }).join(''); }).join(''), false, 'sade'));
       var cyc = D.cl.map(function (z) { return '<li' + (z === c ? ' class="on"' : '') + '>' + rng(z) + (z === c ? ' (الحالية)' : z.s > now ? ' (قادمة)' : ' (سابقة)') + '</li>'; }).join('');

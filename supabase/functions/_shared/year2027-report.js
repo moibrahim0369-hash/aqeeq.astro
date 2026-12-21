@@ -21,10 +21,7 @@ export function previewFor(input,lib,now=Date.now()){
 }
 export function reportFor(input,lib,ephem){
  const natal=natalFor(input);if(input.unknown)throw Error('birth_time_required');
- const E={siderealChart:sidereal,ayanamsa,engineChart(t){
-  const offset=(t-ephem.start)/ephem.step,i=Math.max(0,Math.min(ephem.rows.length-2,Math.floor(offset))),f=offset-i,a=ephem.rows[i],b=ephem.rows[i+1];const jd=Astro.jdFromMs(t);
-  return {jde:jd+Astro.deltaT(Astro.yearOf(jd))/86400,bodies:ephem.keys.filter(k=>k!=='ketu').map(k=>{const j=ephem.keys.indexOf(k);return {key:k==='rahu'?'node':k,lon:norm(a[j]+delta(b[j],a[j])*f)};})};
- }};
+ const E={siderealChart:sidereal,ayanamsa,vedicSky:Astro.vedicSky,siderealLongitudeAt:Astro.siderealLongitudeAt};
  const R=C.compute(natal,E,{dashas,antars}),events=C.timeline(R),keys=['saturn','jupiter','rahu','mars','mercury'];
  const cm=lib.closingMeta?.[R.lagna];
  const texts=lib.closing[R.lagna],compact=texts.length===4;
@@ -35,5 +32,5 @@ export function reportFor(input,lib,ephem){
  })}));
  const periods=R.periods.map(p=>({...p,text:lib.dasha[p.lord]}));
  const focused=lib.focused?globalThis.AqYear2027Focused.assemble({groups,periods},sidereal(natal),lib.focused):null;
- return {model:{known:R.known,periods:R.periods},closing,groups,periods,...(focused?{focused}:{}),revision:lib.revision,calculation:{system:'Lahiri',node:'mean',transitResolution:'hourly engine samples, interpolated and angular-verified'},created:Date.now()};
+ return {model:{known:R.known,periods:R.periods},closing,groups,periods,...(focused?{focused}:{}),revision:lib.revision,calculation:{system:'Lahiri',node:'mean',revision:R.revision,transitResolution:'12-hour brackets split at stations, direct ephemeris and 1-second numerical root tolerance'},created:Date.now()};
 }

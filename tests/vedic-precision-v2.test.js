@@ -1,0 +1,109 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const sb={module:{exports:{}},window:{},console,Date,Math,Intl};
+vm.createContext(sb);
+vm.runInContext(read('astronomy.min.js'),sb);sb.Astronomy=sb.window.Astronomy;
+vm.runInContext(read('assets/js/astro-engine.js')+'\nwindow.Astro = Astro;',sb);
+const A=sb.window.Astro;
+vm.runInContext(read('assets/js/vedic-extras.js'),sb);
+vm.runInContext(read('assets/js/vedic-compat-core.js'),sb);
+const V=sb.window.AqVedic,C=sb.window.AqVedicCompat;
+test('Cairo spring-forward rejects nonexistent local midnight; NY rejects gap and fold',()=>{
+ assert.throws(()=>A.localToUtcMs(2026,4,24,0,30,'Africa/Cairo'),e=>e.code==='NONEXISTENT_LOCAL_TIME');
+ assert.throws(()=>A.localToUtcMs(2026,3,8,2,30,'America/New_York'),e=>e.code==='NONEXISTENT_LOCAL_TIME');
+ assert.throws(()=>A.localToUtcMs(2026,11,1,1,30,'America/New_York'),e=>e.code==='AMBIGUOUS_LOCAL_TIME');
+ assert.equal(A.localToUtcMs(2026,11,1,1,30,'America/New_York','later')-A.localToUtcMs(2026,11,1,1,30,'America/New_York','earlier'),3600000);
+ assert.equal(A.localToUtcMs(2026,4,24,1,30,'Africa/Cairo'),Date.parse('2026-04-23T22:30:00Z'));
+ assert.equal(A.localToUtcMs(2026,1,15,12,0,'Asia/Kathmandu'),Date.parse('2026-01-15T06:15:00Z'));
+ assert.throws(()=>A.localToUtcMs(2026,2,30,12,0,'UTC'));
+});
+test('one geocentric Lahiri engine: chart and direct ephemeris agree at four dates',()=>{
+ for(const date of ['1962-07-04T03:20:00Z','1985-02-28T23:55:00Z','1999-09-25T09:00:00Z','2012-02-29T05:05:00Z']){
+ const utcMs=Date.parse(date),ch=A.chart({utcMs,lat:0,lon:0,known:false}),sky=A.vedicSky(utcMs);
+ for(const b of sky.bodies){const x=ch.bodies.find(x=>x.key===b.key);assert.ok(Math.abs(A.d180(x.lon-b.lon))<1e-7,b.key);}
+ assert.equal(A.lahiriAyanamsa(ch.jde),A.lahiriAyanamsa(sky.jde));
+ }
+});
+test('compatibility: 27 Yoni placements, missing Lagna, Vashya splits, directional Gana, Dasha Dina',()=>{
+ const expected=[0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1];
+ for(let i=0;i<27;i++)assert.equal(C.person({moon:(i+0.5)*360/27}).yoni,expected[i]);
+ const p=(moon,extra={})=>({moon,known:true,asc:moon,mars:moon,jupiter:moon,...extra});
+ const row=(a,b,id,opt)=>C.compute(a,b,opt).ashtakoot.rows.find(r=>r.id===id).pts;
+ assert.equal(C.person(p(254.999)).vashya,1);assert.equal(C.person(p(255)).vashya,0);
+ assert.equal(C.person(p(284.999)).vashya,0);assert.equal(C.person(p(285)).vashya,2);
+ assert.equal(C.person(p(30,{known:false,asc:null})).manglik.present,true);
+ assert.equal(C.person(p(30,{known:false,asc:null})).manglik.complete,false);
+ const a=p(1),b=p(15);assert.equal(row(a,b,'gana',{groomIsA:true}),5);assert.equal(row(a,b,'gana',{groomIsA:false}),6);
+ assert.equal(typeof C.compute(a,b).dashakoot.rows.find(r=>r.id==='dina').ok,'string');
+ for(let i=0;i<108;i++)for(let j=0;j<108;j++){
+ const x=p((i+0.5)*360/108),y=p((j+0.5)*360/108),r=C.compute(x,y);
+ assert.equal(r.ashtakoot.rows.length,8);assert.ok(r.ashtakoot.total>=0&&r.ashtakoot.total<=36);
+ assert.equal(r.ashtakoot.total,r.ashtakoot.rows.reduce((s,k)=>s+k.pts,0));
+ for(const k of r.ashtakoot.rows)assert.ok(k.pts>=0&&k.pts<=k.max);
+ }
+});
+test('Vimshottari wraps longitude and each subperiod ends exactly at parent boundary',()=>{
+ const birth=Date.parse('2000-01-01T00:00:00Z'),m=V.dashas(360,birth);
+ assert.equal(m[0].lord,0);assert.equal(m[0].s,birth);
+ for(const d of m){const subs=V.antars(d);assert.equal(subs[0].s,d.s);assert.equal(subs[8].e,d.e);for(let i=1;i<9;i++)assert.equal(subs[i].s,subs[i-1].e);}
+});
+test('Sade Sati interruption: Aquarius Moon July 2027 is outside, intervals are not merged',()=>{
+ const src=read('assets/js/vedic-hub.js').match(/function sadeCycles\(L\) \{[\s\S]*?\n  \}/)[0];
+ const now=Date.parse('2027-07-26T12:00:00Z');
+ const context={window:{AqEam:{norm:A.norm,siderealLongitudeAt:A.siderealLongitudeAt}},Date:{now:()=>now},Math,Map};
+ const r=vm.runInNewContext('('+src+')({ch:{bodies:[{key:"moon",lon:315}]}})',context);
+ assert.equal(r.active,-1);
+ const cycle=r.cl.find(c=>c.s<=now&&now<c.e);
+ assert.ok(cycle,'cycle spans retrograde interruption');
+ assert.ok(!cycle.ph.flat().some(p=>p.s<=now&&now<p.e));
+ assert.ok(cycle.ph.some(p=>p.length>1));
+});
+test('actual browser bundle contains calculation changes, paid core byte-identical',()=>{
+ const outer=read('assets/js/aq-bundle-7-7c0095ea3d.js'),dist=read('assets/dist/aq-bundle-js2-bdeaca2ae4.js');
+ const source=read('assets/js/astro-engine.js').match(/const Astro = \(\(\) => \{[\s\S]*?\n\}\)\(\);/)[0];
+ assert.ok(dist.includes(source));assert.ok(outer.includes('revision:\'lahiri-mean-v2\''));
+ assert.equal(read('assets/js/year2027-core.js'),read('supabase/functions/_shared/year2027-core.js'));
+ assert.ok(read('supabase/functions/_shared/astro-engine.js').includes(source));
+});
+test('published 16-varga worked reference + every supported division on both sides of boundaries',()=>{
+ // Independent public worked example: Astrolguru 14°25' Cancer (Parashara).
+ const worked={1:3,2:3,3:7,4:6,7:0,9:7,10:3,12:8,16:7,20:9,24:2,27:9,30:11,40:1,45:9,60:7};
+ for(const [n,sg] of Object.entries(worked))assert.equal(V.div(90+14+25/60,+n),sg,'D'+n);
+ const sizes=[1,2,3,4,5,6,7,8,9,10,11,12,16,20,24,27,30,40,45,60];
+ for(const n of sizes)for(let s=0;s<12;s++){
+   const thresholds=n===30?(s%2?[0,5,12,20,25,30]:[0,5,10,18,25,30]):Array.from({length:n+1},(_,j)=>30*j/n);
+   for(let j=1;j<thresholds.length;j++){
+     const t=30*s+thresholds[j],a=V.div(t-1e-5,n),b=V.div(t+1e-5,n);
+     assert.ok(Number.isInteger(a)&&a>=0&&a<12);assert.ok(Number.isInteger(b)&&b>=0&&b<12);
+     if(j<thresholds.length-1)assert.notEqual(a,b,'D'+n+' boundary '+t);
+   }
+ }
+});
+test('same server and browser ephemeris, shared annual model, station and ingress checks',async()=>{
+ const {default:S}=await import('../supabase/functions/_shared/astro-engine.js');
+ const {ayanamsa,dashas,antars}=await import('../supabase/functions/_shared/vedic-engine.js');
+ const utcMs=Date.parse('1985-02-28T23:55:00Z'),opts={utcMs,lat:51.5,lon:-0.1,known:true,hs:'whole'};
+ const ch=A.chart(opts),serverChart=S.chart(opts);
+ assert.equal(serverChart.asc,ch.asc);
+ for(const k of ['sun','moon','mars','mercury','jupiter','venus','saturn','node'])assert.equal(S.siderealLongitudeAt(k,utcMs),A.siderealLongitudeAt(k,utcMs));
+ assert.equal(ayanamsa(ch.jde),A.lahiriAyanamsa(ch.jde));
+ const moon=A.siderealLongitudeAt('moon',utcMs);
+ assert.equal(JSON.stringify(dashas(moon,utcMs)),JSON.stringify(V.dashas(moon,utcMs)));
+ assert.equal(JSON.stringify(antars(dashas(moon,utcMs)[0])),JSON.stringify(V.antars(V.dashas(moon,utcMs)[0])));
+ vm.runInContext(read('assets/js/year2027-core.js'),sb);
+ const R=sb.window.AqYear2027Core;
+ const E={ayanamsa:A.lahiriAyanamsa,siderealLongitudeAt:A.siderealLongitudeAt,siderealChart:({ch})=>({...ch,asc:A.norm(ch.asc-A.lahiriAyanamsa(ch.jde)),bodies:ch.bodies.map(b=>({...b,lon:A.norm(b.lon-A.lahiriAyanamsa(ch.jde))}))})};
+ const out=R.compute({utcMs,ch},E,V);
+ assert.equal(out.revision,'lahiri-mean-v2');assert.ok(out.stations.length>=10);assert.ok(out.hits.length>100);
+ for(const k of R.KEYS)for(const seg of out.segs[k].slice(1)){
+   const key=k==='rahu'||k==='ketu'?'node':k;
+   const at=t=>Math.floor(A.norm(A.siderealLongitudeAt(key,t)+(k==='ketu'?180:0))/30);
+   assert.equal(at(seg.s+2000),seg.sign);assert.notEqual(at(seg.s-2000),seg.sign);
+ }
+ for(const st of out.stations){
+   const v=t=>A.d180(A.siderealLongitudeAt(st.planet,t+3600000)-A.siderealLongitudeAt(st.planet,t-3600000));
+   assert.equal(v(st.t+3600000)>0,st.direct);assert.notEqual(v(st.t-3600000)>0,st.direct);
+ }
+ for(const hit of out.hits)assert.ok(hit.orb<0.0002);
+});

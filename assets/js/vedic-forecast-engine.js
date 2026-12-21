@@ -54,7 +54,7 @@
     return p.year+'-'+p.month+'-'+p.day;
   }
   function local(d,city,h=0){
-    return Astro.localToUtcMs(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),h,0,city.tz);
+    return Astro.localToUtcMs(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),h,0,city.tz,'compatible');
   }
   function anchor(d,city){
     const from=local(d,city),to=local(addDays(d,1),city);
@@ -62,7 +62,7 @@
     return rise>=from&&rise<to?{ms:rise,sunrise:true}:{ms:local(d,city,12),sunrise:false};
   }
   function jde(ms){const jd=Astro.jdFromMs(ms);return jd+Astro.deltaT(Astro.yearOf(jd))/86400;}
-  function ayan(j){const t=(j-2415020)/36525;return (22*3600+27*60+37.65+5025.75*t+1.11*t*t)/3600+(Astro._nut?.((j-2451545)/36525)?.dpsi||0);}
+  function ayan(j){return Astro.lahiriAyanamsa(j);}
   function transit(key,ms){const j=jde(ms);return norm(Astro.lonOf(key==='ketu'?'node':key,j)-ayan(j)+(key==='ketu'?180:0));}
   function snapshot(ms,keys=KEYS){
     const j=jde(ms),a=ayan(j),sun=norm(Astro.lonOf('sun',j)-a);

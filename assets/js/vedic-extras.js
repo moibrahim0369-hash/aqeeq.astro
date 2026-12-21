@@ -115,6 +115,8 @@
     catch (e) { return new Date(ms).toLocaleString('ar-EG', options); }
   }
   function dashas(moonLon, birthMs) {
+    if (!Number.isFinite(moonLon) || !Number.isFinite(birthMs)) throw new RangeError("Invalid birth data");
+    moonLon=((moonLon%360)+360)%360;
     var seg = 360 / 27, n = Math.floor(moonLon / seg), frac = 1 - (moonLon % seg) / seg, i = n % 9;
     var list = [], t = birthMs - YRS[i] * (1 - frac) * DAY;
     for (var k = 0; k < 9; k++) { var j = (i + k) % 9, len = YRS[j] * DAY; list.push({ lord: j, s: t, e: t + len }); t += len; }
@@ -122,7 +124,7 @@
   }
   function antars(m) {
     var out = [], t = m.s, total = m.e - m.s;
-    for (var k = 0; k < 9; k++) { var j = (m.lord + k) % 9, len = total * YRS[j] / 120; out.push({ lord: j, s: t, e: t + len }); t += len; }
+    for (var k = 0; k < 9; k++) { var j = (m.lord + k) % 9, len = total * YRS[j] / 120, e=k===8?m.e:t+len; out.push({ lord: j, s: t, e: e }); t=e; }
     return out;
   }
   function cur(list, now) { for (var i = 0; i < list.length; i++) if (now >= list[i].s && now < list[i].e) return list[i]; return list[list.length - 1]; }

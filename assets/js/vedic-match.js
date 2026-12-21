@@ -51,8 +51,8 @@
     })();
   }
   function ayanOf(ch) {
-    try { if (window.AqEam && window.AqEam.ayanamsa && ch && ch.jde != null) return window.AqEam.ayanamsa(ch.jde); } catch (e) {}
-    return 24;
+    if (!window.Astro || !Number.isFinite(ch && ch.jde)) throw new Error('محرك الحساب غير متاح.');
+    return window.Astro.lahiriAyanamsa(ch.jde);
   }
   function bodyOf(ch, k) {
     var l = (ch && ch.bodies) || [], i;
@@ -82,7 +82,12 @@
       if (!c) throw 'اختر مدينة ميلاد ' + label + '.';
       lat = c.lat; lon = c.lon; placeName = c.n;
       try { utcMs = window.Astro.localToUtcMs(y, m, d, hh, mm, c.tz); }
-      catch (e) { throw 'المتصفح مش قادر يحسب توقيت المكان ده. جرّب الإدخال اليدوي.'; }
+      catch (e) { throw e.code ? e : 'المتصفح مش قادر يحسب توقيت المكان ده. جرّب الإدخال اليدوي.'; }
+    }
+    if (!known) {
+      // No exact score from a guessed birth time. A whole civil day spans
+      // about one nakshatra and can cross several scoring boundaries.
+      throw new Error('لإصدار نتيجة توافق دقيقة لـ'+label+'، نحتاج وقت الميلاد. لا نعتمد الساعة 12 ظهرًا كوقت مفترض.');
     }
     var ch = window.Astro.chart({ utcMs: utcMs, lat: lat, lon: lon, hs: 'placidus', known: known });
     var off2 = ayanOf(ch), moon = bodyOf(ch, 'moon'), mars = bodyOf(ch, 'mars'), jup = bodyOf(ch, 'jupiter');
@@ -135,7 +140,7 @@
     }).join('') + '</ul>';
   }
   function marsBody(r, A, B) {
-    var where = function (m) { return m.present ? T.mars.where.replace('{h}', ar(m.house)).replace('{s}', m.signName || '') : 'مفيش موضع ارتباط للمريخ.'; };
+    var where = function (m) { return m.present ? m.from.join('، ') + ' · ' + (m.signName || '') : m.complete ? 'مفيش موضع ارتباط للمريخ.' : 'النتيجة من القمر فقط، والطالع غير محسوب.'; };
     var h = '<p class="aqm-slot-p"><b>' + esc(A.name) + ':</b> ' + esc(where(r.manglik.a)) + '</p>' +
       '<p class="aqm-slot-p"><b>' + esc(B.name) + ':</b> ' + esc(where(r.manglik.b)) + '</p>' +
       '<p class="aqm-slot-p">' + esc(T.mars[r.manglik.pair]) + '</p>';
