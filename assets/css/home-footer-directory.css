@@ -1,33 +1,44 @@
-html body footer.aq-home-footer{display:block;background:#fff;color:#231e1e;border:0;border-top:2px solid #201b1c;text-align:start;box-shadow:none;padding:0;margin-block-start:44px}
-.aq-home-footer a{color:inherit;text-decoration:none}
+/* Aqeeq Astro · homepage directory only */
+html body footer#site-footer.aq-home-footer{display:block;background:#fff!important;color:#111;border:0!important;border-top:2px solid #161616!important;text-align:start;box-shadow:none!important;padding:0;margin-block-start:56px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+html body footer#site-footer.aq-home-footer :is(h2,p,li,a,label,small,input,button,strong,span){font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif!important}
+.aq-home-footer a{color:#111;text-decoration:none}
 .aq-home-footer a:hover{text-decoration:underline;text-underline-offset:4px}
-.aq-home-footer :is(a,button,input):focus-visible{outline:2px solid #782840;outline-offset:4px}
-.aq-ftr-wrap{max-width:1136px;padding:0 clamp(18px,4vw,46px);margin-inline:auto;box-sizing:border-box}
-.aq-ftr-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,86px);padding:38px 0 32px}
-.aq-ftr-brand{display:inline-flex;gap:13px;align-items:center;color:#601f36!important}
+.aq-home-footer :is(a,button,input):focus-visible{outline:2px solid #67223a;outline-offset:3px}
+.aq-ftr-wrap{max-width:1240px;padding-inline:clamp(19px,5vw,64px);margin-inline:auto;box-sizing:border-box}
+.aq-ftr-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(38px,8vw,112px);align-items:start;padding:clamp(38px,6vw,78px) 0}
+.aq-ftr-brand{display:inline-flex;gap:15px;align-items:center}
 .aq-ftr-brand img{display:block;object-fit:contain}
 .aq-ftr-brand strong,.aq-ftr-brand span span{display:block}
-.aq-ftr-brand strong{font-size:26px;line-height:1.4}
-.aq-ftr-brand span span{font-size:13px;text-align:start;letter-spacing:.07em;font-weight:600;color:#5b5154}
-.aq-home-footer p{line-height:1.8;font-size:15px;margin:9px 0;color:#50464a}
-.aq-ftr-identity p{max-width:34ch}
-.aq-ftr-support{display:inline-block;margin-top:4px;color:#671f38!important;font-weight:700;font-size:14px;min-height:32px}
-.aq-home-footer h2{font-size:18px;line-height:1.5;color:#331c25;margin:0 0 8px}
-.aq-ftr-news h2{font-size:24px}
-.aq-ftr-news label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+.aq-ftr-brand strong{font-size:clamp(27px,4vw,36px);line-height:1.33;color:#111;font-weight:700}
+.aq-ftr-brand span span{font-size:14px;text-align:start;letter-spacing:.07em;font-weight:600;color:#282828}
+.aq-home-footer p{line-height:1.8;font-size:16px;margin:9px 0;color:#252525}
+.aq-ftr-identity p{max-width:40ch;margin-block:14px 18px}
+.aq-ftr-start{display:inline-flex;align-items:center;min-height:45px;background:#67223a;color:#fff!important;border-radius:7px;padding:0 17px;font-size:15px;font-weight:700}
+.aq-ftr-social{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.aq-ftr-social a,.aq-ftr-signs a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding-inline:12px;border:1px solid #d7d7d7;border-radius:999px;font-size:14px;background:#fff}
+.aq-home-footer h2{font-size:19px;line-height:1.48;color:#111;margin:0;font-weight:700}
+.aq-ftr-news h2,.aq-ftr-guide>h2{font-size:clamp(25px,3.2vw,32px)}
+.aq-ftr-news label{display:block;font-size:15px;font-weight:700;margin:14px 0 7px}
 .aq-ftr-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.aq-ftr-field input,.aq-ftr-field button{min-height:46px;border:1px solid #9c8c92;border-radius:8px;background:#fff;padding:8px 12px;font:inherit;color:#231e1e;min-width:0;width:100%;box-sizing:border-box}
+.aq-ftr-field input,.aq-ftr-field button{min-height:48px;border:1px solid #767676;border-radius:7px;background:#fff;padding:8px 12px;font:inherit;color:#111;min-width:0;width:100%;box-sizing:border-box}
 .aq-ftr-field button{background:#67223a;border-color:#67223a;color:#fff;min-width:76px;font-weight:700;cursor:pointer}
 .aq-ftr-field button:disabled{opacity:.68;cursor:wait}
-.aq-ftr-news small{display:block;margin-top:8px;font-size:12px;line-height:1.7;color:#52474b}
+.aq-ftr-news small{display:block;margin-top:11px;font-size:13px;line-height:1.75;color:#272727}
 .aq-ftr-news small a{text-decoration:underline}
 .aq-ftr-status:empty{display:none}
 .aq-ftr-status[data-result=error]{color:#972343}
 .aq-ftr-status[data-result=ok]{color:#285943}
-.aq-ftr-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;border-block:1px solid #d9d2d4;padding:27px 0}
-.aq-ftr-directory ul{list-style:none;margin:0;padding:0}
-.aq-ftr-directory a{display:inline-flex;align-items:center;min-height:39px;font-size:14.5px;line-height:1.55;word-break:normal}
-.aq-ftr-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0}
+.aq-ftr-guide,.aq-ftr-signs,.aq-ftr-bottom{border-top:1px solid #dedede}
+.aq-ftr-guide{padding-block:33px 41px}
+.aq-ftr-guide>p{margin-block:7px 24px}
+.aq-ftr-directory{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px clamp(18px,2.5vw,36px);align-items:start}
+.aq-ftr-directory section{min-width:0}
+.aq-ftr-directory p{font-size:13px;line-height:1.55;margin:5px 0 7px;color:#393939}
+.aq-ftr-directory ul,.aq-ftr-signs ul{list-style:none;margin:0;padding:0}
+.aq-ftr-directory a{display:flex;align-items:center;min-height:38px;padding-block:4px;box-sizing:border-box;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.aq-ftr-signs{padding:24px 0 28px}
+.aq-ftr-signs ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.aq-ftr-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0 25px}
 .aq-ftr-bottom p{font-size:13px}
-@media(max-width:680px){.aq-ftr-intro{grid-template-columns:1fr;padding:24px 0;gap:19px}.aq-ftr-news{padding-top:18px;border-top:1px solid #ded8da}.aq-ftr-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 13px;padding:21px 0}.aq-home-footer h2:not(#aq-ftr-news-title){font-size:16px}.aq-ftr-bottom{flex-wrap:wrap;padding-bottom:23px}.aq-ftr-directory a{min-height:43px}}
-html body footer#site-footer.aq-home-footer{background:#fff!important;border:0!important;border-top:2px solid #201b1c!important;box-shadow:none!important}
+@media(max-width:1050px){.aq-ftr-directory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.aq-ftr-intro{grid-template-columns:minmax(0,1fr);padding:34px 0;gap:29px}.aq-ftr-news{border-top:1px solid #dedede;padding-top:27px}.aq-ftr-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.aq-ftr-directory h2{font-size:17px}.aq-ftr-directory a{min-height:44px}.aq-ftr-guide{padding-block:27px 32px}.aq-ftr-bottom{flex-wrap:wrap;padding-bottom:calc(31px + env(safe-area-inset-bottom,0px))}}
