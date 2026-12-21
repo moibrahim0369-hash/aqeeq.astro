@@ -51,10 +51,13 @@ body.aq-live-sky-tabs #sky .aq-sky-hero-summary {
 body.aq-live-sky-tabs #sky .aq-sky-hero-jump {display:none!important}
 @media(max-width:700px) {
   html body.aq-live-sky-tabs #sky section#swc.swc {
-    --aq-sky-mobile-width:min(calc(100% + 44px),calc(100vw - 16px));
+    --aq-sky-mobile-width:100vw;
     width:var(--aq-sky-mobile-width)!important; max-width:none!important;
     margin-inline:calc((100% - var(--aq-sky-mobile-width)) / 2)!important;
     margin-block-end:16px!important;
+  }
+  html body.aq-live-sky-tabs #sky #swc > .aq-sky-chart-panel {
+    padding-inline:8px; border-inline:0; border-radius:0;
   }
 }
 @layer aqSkyChartSizing {

@@ -90,7 +90,7 @@ try {
     await card.waitFor({state:'visible'});
     if (width<=450) {
       const box=await card.boundingBox();
-      assert.ok(box.x>=0 && box.x<=8 && box.x+box.width>=width-8);
+      assert.ok(Math.abs(box.x)<=1 && Math.abs(box.x+box.width-width)<=1);
     }
     assert.equal(await card.locator('#swc-form, #swc-svg').count(),2);
     assert.equal(await card.locator('.swt-bar').count(),0);
