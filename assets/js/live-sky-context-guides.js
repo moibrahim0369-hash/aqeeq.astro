@@ -149,6 +149,103 @@
     divider.hidden = transitSelected && Boolean(one('#aq-transits-guide')?.hidden);
   }
 
+  function buildGuideFrame() {
+    const context = one('#sky .aq-sky-contexts');
+    const divider = one('#sky .aq-sky-guide-break');
+    const reference = one('#sky .aq-sky-guide-full');
+    if (!context || !divider || !reference || context.parentNode !== reference.parentNode) return;
+    let frame = context.closest('.aq-sky-guide-stack');
+    if (!frame) {
+      frame = document.createElement('section');
+      frame.className = 'aq-sky-guide-stack';
+      frame.setAttribute('aria-label','أدلة السماء الآن');
+      context.before(frame);
+      frame.append(context,divider,reference);
+      // The route router may replace the public reference article; keep its new heading styled.
+      new MutationObserver(buildGuideFrame).observe(frame,{childList:true});
+    }
+    const topics = {
+      'aq-planets-guide':'دليل مواقع الكواكب',
+      'aq-transits-guide':'دليل عبور الكواكب',
+      'aq-sign-impact-guide':'دليل تأثير السماء على برجك',
+      'aq-aspects-guide':'دليل الزوايا الفلكية',
+      'aq-houses-guide':'دليل البيوت الفلكية',
+      'aq-elements-guide':'دليل العناصر والأنماط'
+    };
+    const route = location.pathname;
+    const referenceLabel = /^\/live-sky\/moon-today\/?$/.test(route)
+      ? 'دليل القمر وأطواره'
+      : /^\/live-sky\/retrogrades\/?$/.test(route)
+        ? 'دليل تراجع الكواكب'
+        : 'دليل قراءة السماء الآن';
+    const shapes = {
+      'aq-planets-guide':'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-27 12 12)"/>',
+      'aq-transits-guide':'<path d="M4 8h15m-4-4 4 4-4 4m5 4H5m4-4-4 4 4 4"/>',
+      'aq-sign-impact-guide':'<path d="M12 2.8 14.2 9.8 21.2 12 14.2 14.2 12 21.2 9.8 14.2 2.8 12 9.8 9.8Z"/>',
+      'aq-aspects-guide':'<path d="m12 3 9 17H3Z"/><circle cx="12" cy="3" r="1"/><circle cx="3" cy="20" r="1"/><circle cx="21" cy="20" r="1"/>',
+      'aq-houses-guide':'<path d="m3 11 9-8 9 8M5 10v10h14V10m-9 10v-7h4v7"/>',
+      'aq-elements-guide':'<path d="M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/>',
+      reference:'<path d="M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"/>'
+    };
+    for (const article of [...context.children, reference]) {
+      const title = article.querySelector('h2');
+      const badge = article.querySelector('.aq-sky-guide-badge');
+      if (!title || !badge || title.closest('.aq-sky-guide-heading')) continue;
+      const heading = document.createElement('div');
+      const icon = document.createElement('span');
+      const copy = document.createElement('div');
+      heading.className = 'aq-sky-guide-heading';
+      icon.className = 'aq-sky-guide-symbol';
+      icon.setAttribute('aria-hidden','true');
+      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + (shapes[article.id] || shapes.reference) + '</svg>';
+      badge.textContent = article === reference ? referenceLabel : topics[article.id] || 'دليل التبويب';
+      badge.before(heading);
+      copy.append(badge,title);
+      heading.append(icon,copy);
+    }
+  }
+
+  async function useSiteFooter() {
+    const legacy = one('body > footer.foot');
+    const sky = one('#sky');
+    if (!sky || !legacy || one('#site-footer')) return;
+    try {
+      const res = await fetch('/assets/partials/live-sky-site-footer.html', {credentials:'same-origin'});
+      if (!res.ok) return;
+      const template = document.createElement('template');
+      template.innerHTML = await res.text();
+      const footer = template.content.querySelector('footer#site-footer.aq-home-footer');
+      if (!footer || !legacy.isConnected || one('#site-footer')) return;
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/assets/css/home-footer-directory.css?v=6';
+      css.addEventListener('load', () => {
+        if (!legacy.isConnected || one('#site-footer')) return;
+        for (const id of ['share-site','install-app']) {
+          const original = legacy.querySelector('#'+id);
+          const newSlot = footer.querySelector('#'+id);
+          // Retain the original bound button and its method of activation.
+          if (original && newSlot) newSlot.replaceWith(original);
+        }
+        // Live Sky scrolls inside its own scene; keep the footer in that scrollport.
+        const slot = document.createElement('div');
+        slot.className = 'aq-sky-site-footer-slot';
+        // Legacy rules aggressively hide footers in this route. Only opt in the new footer.
+        slot.style.setProperty('display','block','important');
+        footer.style.setProperty('display','block','important');
+        slot.append(footer);
+        sky.append(slot);
+        document.body.classList.add('aq-sky-footer-ready');
+        const news = document.createElement('script');
+        news.src = '/assets/js/home-footer-newsletter.js?v=1';
+        document.head.append(news);
+      }, {once:true});
+      document.head.append(css);
+    } catch { /* Keep the original footer if its shared replacement cannot load. */ }
+  }
+  buildGuideFrame();
+  useSiteFooter();
+
   let queued = false;
   function sync() {
     queued = false;
