@@ -158,3 +158,28 @@ test('strict Tamil Porutham: independent worked example, gender order, all 11664
  assert.equal(+((grades['ضعيف']+grades['مراجعة راجو أو فيدها'])/11664*100).toFixed(1),26.7);
  console.log('Tamil 10 Porutham benchmark: 11664 pairs, all ten independent proportions match:',percentages);
 });
+
+test('birth time: 102 independent Python zoneinfo fixtures; reject ambiguous/nonexistent birth time',()=>{
+ const cases=JSON.parse(read('tests/fixtures/vedic-birth-time-iana.json'));
+ assert.equal(cases.length,102);
+ for(const [tz,y,m,d,h,min,expected] of cases){
+   const msg=[tz,y,m,d,h,min].join(' ');
+   if(expected.length===0) assert.throws(()=>A.localToUtcMs(y,m,d,h,min,tz),e=>e.code==='NONEXISTENT_LOCAL_TIME',msg);
+   else if(expected.length===2){
+     assert.throws(()=>A.localToUtcMs(y,m,d,h,min,tz),e=>e.code==='AMBIGUOUS_LOCAL_TIME',msg);
+     assert.equal(A.localToUtcMs(y,m,d,h,min,tz,'earlier'),expected[0],msg);
+     assert.equal(A.localToUtcMs(y,m,d,h,min,tz,'later'),expected[1],msg);
+   }else assert.equal(A.localToUtcMs(y,m,d,h,min,tz),expected[0],msg);
+ }
+});
+test('manual birth inputs share the civil calendar validator and bound the offset',()=>{
+ for(const f of ['assets/js/inline/page-06.js','assets/dist/aq-bundle-js2-bdeaca2ae4.js','assets/js/vedic-match.js']){
+   const s=read(f),n=f.endsWith('vedic-match.js')?1:2;
+   assert.equal((s.match(/Math\.abs\(off\) > 14/g)||[]).length,n,f);
+   assert.equal((s.match(/(?:window\.)?Astro\.localToUtcMs\(y, m, d, hh, mm, ['"]UTC['"]\) - off \* 3600000/g)||[]).length,n,f);
+   assert.ok(!s.includes('utcMs = Date.UTC(y, m - 1, d, hh, mm) - off * 3600000;'),f);
+ }
+ assert.equal(A.localToUtcMs(1999,9,25,7,16,'UTC')-3*3600000,Date.parse('1999-09-25T04:16:00Z'));
+ assert.throws(()=>A.localToUtcMs(2001,2,29,7,16,'UTC'));
+ assert.throws(()=>A.localToUtcMs(2000,2,29,24,0,'UTC'));
+});
