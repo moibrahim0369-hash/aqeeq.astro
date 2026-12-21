@@ -950,7 +950,12 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
 @layer aqHomeSignCard {
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track > .aq-rich-event,
   html[data-aqr="home"] body #home.aqh #nowtr .nt-home-school .nt-track > .nt-card.nt-editorial{
-    height:auto!important;min-height:208px!important;max-height:none!important;contain:none!important;
+    --aq-transit-card-width:min(460px,calc(100% - 38px));
+    flex:0 0 var(--aq-transit-card-width)!important;
+    inline-size:var(--aq-transit-card-width)!important;max-inline-size:100%!important;
+    height:auto!important;min-height:232px!important;max-height:none!important;contain:none!important;
+    border:1px solid #e5ded8!important;border-radius:17px!important;background:#fff!important;
+    box-shadow:none!important;transform:none!important;
     grid-template-rows:auto auto minmax(min-content,1fr) auto!important;
     gap:6px 10px!important;padding:12px clamp(10px,3vw,16px)!important;
     grid-template-columns:minmax(0,1fr) clamp(65px,26%,118px)!important;
@@ -1001,6 +1006,26 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
     color:inherit!important;-webkit-text-fill-color:currentColor!important;
   }
 }
+/* Home transit previews: the same quiet surface, including when focused or swiped. */
+@layer aqHomeRailDepth {
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx .aq-home-forecast-track > .aq-rich-event,
+  html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr .nt-home-school .nt-track > .nt-editorial{
+    box-shadow:none!important;transform:none!important;
+  }
+}
+@layer aqHomeSignCard {
+  html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-label,
+  html[data-aqr="home"] #home #nowtr .nt-home-school .nt-ed-tags b{
+    background:#f8f4ed!important;border:1px solid #e2d8ca!important;
+    color:#634638!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;
+    min-height:21px;padding:2px 6px;
+  }
+  html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-art,
+  html[data-aqr="home"] #home #nowtr .nt-home-school .nt-editorial .nt-ed-art{
+    background:none!important;box-shadow:none!important;filter:none!important;
+  }
+}
+
 #home #dfx a.aq-hread-more:hover{background:#faf3f5}
 #home #dfx a.aq-hread-more:focus-visible{outline:2px solid #64263e;outline-offset:3px}
 
