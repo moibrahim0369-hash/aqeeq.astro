@@ -1029,6 +1029,28 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
   }
 }
 
+/* Let each homepage reading section start clearly without loosening the cards. */
+html[data-aqr="home"] #home.aqh #dfx[data-home-sign-rail] .aq-hread-events-title{
+  margin-block-start:clamp(38px,10vw,64px);
+  margin-block-end:clamp(12px,3.25vw,18px);
+}
+html[data-aqr="home"] #home.aqh #dfx[data-home-sign-rail] .aq-impact-note{
+  margin-block-start:-6px;
+  margin-block-end:clamp(12px,3.25vw,18px);
+}
+html[data-aqr="home"][data-aq-home-stable] #home.aqh #dfx[data-home-sign-rail] .aq-home-zodiac-nav{
+  margin-block-start:clamp(29px,8vw,44px);
+}
+html[data-aqr="home"] #home.aqh #nowtr .aq-general-impact-head{
+  padding-block-start:clamp(10px,3vw,22px);
+  margin-block-end:clamp(19px,5vw,30px);
+}
+html[data-aqr="home"] #home.aqh #nowtr .nt-home-school + .nt-home-school{
+  margin-block-start:clamp(28px,7.5vw,47px);
+}
+html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr::after{
+  margin-block-start:clamp(25px,6vw,42px);
+}
 #home #dfx a.aq-hread-more:hover{background:#faf3f5}
 #home #dfx a.aq-hread-more:focus-visible{outline:2px solid #64263e;outline-offset:3px}
 
