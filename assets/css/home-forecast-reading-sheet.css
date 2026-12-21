@@ -22,7 +22,7 @@ dialog.aq-hrs-sheet{
 .aq-hrs-facts div{padding:5px 8px;border:1px solid #eee3d1;border-radius:10px;background:#fdf8ef}
 .aq-hrs-facts dt{font-size:.76rem;color:#6d513c}
 .aq-hrs-facts dd{margin:0;font-weight:800;color:#582035}
-.aq-hrs-areas{display:grid;gap:9px}
+.aq-hrs-areas{display:grid;gap:clamp(16px,4.4vw,22px)}
 .aq-hrs-area{--glass:#fbf5ef;--line:#e8d9ca;--icon:#71523e;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#fffdf8,var(--glass));box-shadow:inset 0 1px 0 #fff,0 3px 10px #532b2a10}
 .aq-hrs-area[data-area="love"]{--glass:#faf0f2;--line:#e8d0d6;--icon:#8c3652}
 .aq-hrs-area[data-area="career"]{--glass:#f5f0fa;--line:#dfd3ea;--icon:#61427b}
@@ -106,3 +106,5 @@ dialog.aq-hrs-sheet{
   display:grid;place-items:center;inline-size:100%;block-size:100%;border-radius:50%;
   background:#fffdf9;color:var(--icon);font:900 .71rem/1 Cairo,sans-serif
 }
+
+.aq-hrs-area[data-area="family"]{--glass-top:#fff5eb;--glass:#f4dcc5;--line:#deb88f;--icon:#855029;--ring-track:#eed4b9}
