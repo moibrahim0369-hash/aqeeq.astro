@@ -1,0 +1,60 @@
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.AqStudioProvider=api;})(globalThis,function(){
+"use strict";
+const revision="lahiri-mean-v2";
+const signs=["الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"];
+const names={sun:"الشمس",moon:"القمر",mars:"المريخ",mercury:"عطارد",jupiter:"المشتري",venus:"الزهرة",saturn:"زحل",node:"راهو",ketu:"كيتو"};
+const ruler=["mars","venus","mercury","moon","sun","mercury","venus","mars","jupiter","saturn","saturn","jupiter"];
+const date=(ms,tz="UTC")=>new Intl.DateTimeFormat("ar-EG",{dateStyle:"medium",timeStyle:"short",timeZone:tz}).format(ms);
+const degrees=v=>Number.isFinite(v)?v.toFixed(3)+"°":"غير متاح";
+function required(x,name){if(!x)throw Error("المحرك المطلوب غير متاح: "+name);return x}
+function build(engine,input){
+ const A=required(engine.Astro,"Astro"), S=required(engine.AqJyotishStudio,"studio");
+ const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(input.date||""), t=/^(\d{2}):(\d{2})$/.exec(input.time||"");
+ if(!d||!t)throw Error("أدخل تاريخ ووقت الميلاد الفعليين؛ لا نفترض وقتًا من عندنا.");
+ if(!input.city?.trim()||input.lat===""||input.lon===""||!input.tz?.trim())throw Error("اختر مكان الميلاد والمنطقة الزمنية.");
+ const lat=Number(input.lat),lon=Number(input.lon);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>89||Math.abs(lon)>180)throw Error("الإحداثيات غير صحيحة.");
+ const [y,m,day]=d.slice(1).map(Number),[hh,mm]=t.slice(1).map(Number);
+ if(y<1900||y>2100)throw Error("نطاق هذه المعاينة من 1900 إلى 2100.");
+ const tz=input.tz.trim();new Intl.DateTimeFormat("ar-EG",{timeZone:tz});
+ // No Date.UTC normalization: delegate strict timezone validation to the existing engine.
+ let utcMs;if(input.offset!==""&&input.offset!=null){const offset=Number(input.offset);if(!Number.isFinite(offset)||Math.abs(offset)>14)throw Error("فرق UTC خارج النطاق.");utcMs=A.localToUtcMs(y,m,day,hh,mm,"UTC")-offset*3600000;}else utcMs=A.localToUtcMs(y,m,day,hh,mm,tz);
+ if(utcMs>Date.now())throw Error("تاريخ الميلاد في المستقبل.");
+ const sky=A.vedicSky(utcMs);if(sky.revision!==revision)throw Error("إصدار المحرك غير مطابق.");
+ const ch=A.chart({utcMs,lat,lon,hs:"whole",known:true});
+ const natal={ch,utcMs,y,placeName:input.city,zone:tz,birthMargin:Number(input.margin)||0};
+ const adapter=S.fromNatal(engine,natal);const sid=engine.AqEam.siderealChart(natal);
+ return {natal,adapter,sid,input:{...input,lat,lon},key:JSON.stringify(input)};
+}
+function pair(engine,a,b,groomIsA){
+ const make=x=>{const p=k=>x.sid.bodies.find(y=>y.key===k)?.lon;return {known:true,asc:x.sid.asc,moon:p("moon"),mars:p("mars"),jupiter:p("jupiter")}};
+ return required(engine.AqVedicCompat,"AqVedicCompat").compute(make(a),make(b),{groomIsA});
+}
+function period(engine,ctx,year,month,loc){
+ const y=Number(year),m=Number(month||1),tz=ctx.input.tz;
+ if(!Number.isInteger(y)||y<1900||y>2100||!Number.isInteger(m)||m<1||m>12)throw Error("حدد فترة صحيحة.");
+ const A=engine.Astro,start=A.localToUtcMs(y,m,1,0,0,tz,"compatible"),end=month?A.localToUtcMs(m===12?y+1:y,m===12?1:m+1,1,0,0,tz,"compatible"):A.localToUtcMs(y+1,1,1,0,0,tz,"compatible");
+ if(end<=ctx.natal.utcMs)throw Error("الفترة قبل الميلاد.");
+ const anchor=Math.max(start,ctx.natal.utcMs);
+ const keys=["sun","moon","mars","mercury","jupiter","venus","saturn","node"];
+ const at=ms=>keys.map(k=>{const l=A.siderealLongitudeAt(k,ms),s=Math.floor(l/30);return {key:k,lon:l,sign:s,house:(s-Math.floor(ctx.sid.asc/30)+12)%12+1}});
+ let v=null;const annual=()=>v??(v=ctx.adapter.annual(y,loc||{lat:ctx.input.lat,lon:ctx.input.lon}));
+ const intervals=[];for(const d of ctx.adapter.dashas())if(d.s<end&&d.e>anchor)for(const a of engine.AqVedic.antars(d))if(a.s<end&&a.e>anchor)for(const p of engine.AqVedic.pratyantars(a))if(p.s<end&&p.e>anchor)intervals.push({maha:d.lord,antar:a.lord,prat:p.lord,s:Math.max(p.s,anchor),e:Math.min(p.e,end)});
+ return {year:y,month:month?m:null,start:anchor,end,first:at(anchor),last:at(end-1),intervals,annual,tz};
+}
+function facts(engine,ctx){
+ const map=ctx.adapter.chart(1),planet=k=>map.items.find(x=>x.key===k);
+ const placement=p=>p?signs[p.sign]+" · البيت "+(p.house+1)+" · "+degrees(p.lon%30)+(p.retro?" ℞":""):"غير متاح";
+ const pl=(...keys)=>keys.map(k=>[names[k]||k,placement(planet(k))]);
+ const house=(...hs)=>hs.map(h=>{const s=(map.lagna+h-1)%12,k=ruler[s],p=planet(k);return ["البيت "+h,signs[s]+" · الحاكم: "+names[k]+" — "+placement(p)+" · الموجودون: "+(map.items.filter(q=>q.house===h-1).map(q=>q.name).join("، ")||"لا كواكب")];});
+ const varga=n=>{const m=ctx.adapter.chart(n);return [["الخريطة D"+n,"الطالع "+signs[m.lagna]],...m.items.map(p=>[p.name,signs[p.sign]+" · البيت "+(p.house+1)])];};
+ const nk=()=>{const p=planet("moon");const part=360/27,i=Math.floor(p.lon/part),pada=Math.floor((p.lon%part)/(part/4))+1;const n=engine.AqVedic.T.NK[i];return [["Janma Nakshatra",Array.isArray(n)?n[0]:n],["Pada",pada],["حاكم الناكشاترا",engine.AqVedic.T.LORDS[i%9]]];};
+ const dosha=k=>{const x=ctx.adapter.doshas().doshas[k];return [["الحالة",x.present===true?"منطبقة وفق القاعدة":x.present==="partial"?"جزئية / مخففة":"لا تنطبق وفق القاعدة"],...(x.lines||[]).map((v,i)=>["الدلالة "+(i+1),v]),...(x.cancel||[]).map(v=>["عامل تخفيف",v])];};
+ const yoga=()=>ctx.adapter.doshas().yogas.map(x=>[x.id,x.line]);
+ const dasha=()=>ctx.adapter.dashas().map(d=>[engine.AqVedic.T.LORDS[d.lord],date(d.s,ctx.input.tz)+" — "+date(d.e,ctx.input.tz)]);
+ const active=ms=>{const r=ctx.adapter.active(ms);return Object.entries(r).filter(([,v])=>v).map(([k,v])=>[{maha:"Mahadasha",antar:"Antardasha",prat:"Pratyantardasha"}[k],engine.AqVedic.T.LORDS[v.lord]+" · "+date(v.s,ctx.input.tz)+" — "+date(v.e,ctx.input.tz)]);};
+ let sadeCache;const sade=()=>{const x=sadeCache??(sadeCache=engine.AqStudioNative.sadeCycles({ch:ctx.sid}));return [["الحالة الآن",x.active<0?"خارج المراحل النشطة":"المرحلة "+(x.active+1)],...x.cl.flatMap((c,i)=>c.ph.flatMap((l,j)=>l.map(p=>["دورة "+(i+1)+" · المرحلة "+(j+1),date(p.s,ctx.input.tz)+" — "+date(p.e,ctx.input.tz)])))];};
+ return {map,pl,house,varga,nk,dosha,yoga,dasha,active,sade,placement,planet};
+}
+return {revision,signs,names,date,degrees,build,pair,period,facts};
+});

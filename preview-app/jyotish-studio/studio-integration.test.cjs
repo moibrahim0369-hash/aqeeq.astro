@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const repo=process.env.AQ_STUDIO_SOURCE_ROOT||path.resolve(__dirname,'../..');
+const read=p=>fs.readFileSync(path.join(repo,p),'utf8');
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(repo,'astronomy.min.js'))).digest('hex'),'d1b3ab4b86aa409f78c0f0d95162a847496cba7e938eb6f4712cf9c1c45f4a2e');
+const local=p=>fs.readFileSync(path.join(__dirname,p),'utf8');
+const stub={readyState:'loading',addEventListener(){},querySelectorAll(){return []},getElementById(){return null},body:{}};
+const sb={console,Date,Math,Intl,Map,Set,document:stub,MutationObserver:class{observe(){}},addEventListener(){}};sb.window=sb;sb.globalThis=sb;vm.createContext(sb);
+const run=(s,p)=>vm.runInContext(s,sb,{filename:p});
+for(const p of ['astronomy.min.js','assets/js/astro-engine.js'])run(read(p),p);
+run(local('studio-native.js'),'studio-native.js');
+for(const p of ['vedic-extras','vedic-chart','vedic-doshas-core','vedic-pratyantar','vedic-shadbala','vedic-ashtakavarga','vedic-varshaphala','vedic-compat-core','vedic-narratives'])run(read('assets/js/'+p+'.js'),p);
+for(const p of ['studio-core.js','studio-provider.js','studio-evidence.js'])run(local(p),p);
+const P=sb.AqStudioProvider,S=sb.AqJyotishStudio,E=sb.AqStudioEvidence;
+const a=P.build(sb,{name:'Test A',date:'1999-09-25',time:'07:16',city:'Cairo',lat:'30.0444',lon:'31.2357',tz:'Africa/Cairo',offset:'',margin:''});
+const b=P.build(sb,{name:'Test B',date:'1995-06-15',time:'08:30',city:'Cairo',lat:'30.0444',lon:'31.2357',tz:'Africa/Cairo',offset:'',margin:''});
+assert.equal(a.natal.utcMs,Date.parse('1999-09-25T04:16:00Z'));
+assert.equal(a.adapter.chart(1).items.length,9);
+assert.equal(a.adapter.chart(9).n,9);
+assert.throws(()=>a.adapter.chart(60),/هامش/);
+assert.throws(()=>P.build(sb,{...a.input,date:'2026-04-24',time:'00:30'}));
+assert.throws(()=>P.build(sb,{...a.input,time:''}));
+assert.notEqual(a.natal.utcMs,b.natal.utcMs);
+const m=P.pair(sb,a,b,true),F=P.facts(sb,a),G=P.facts(sb,b);
+assert.equal(m.ashtakoot.rows.length,8);assert.equal(m.dashakoot.rows.length,10);
+const period=P.period(sb,a,2027,1);assert.ok(period.intervals.length);assert.equal(period.first.length,8);assert.equal(period.start,sb.Astro.localToUtcMs(2027,1,1,0,0,'Africa/Cairo','compatible'));const annual=P.period(sb,a,2027,'');assert.ok(annual.end>period.end);assert.ok(E.forecast(sb,a,null,'monthly',0,F)[0][1].includes('شهر'));
+const exceptions=[];
+for(const [mode,groups] of Object.entries(S.catalog))for(const g of groups)for(let i=0;i<g.topics.length;i++){try{
+ const rows=mode==='individual'?E.individual(sb,a,g.id,i,F):mode==='pair'?E.matching(sb,a,b,m,g.id,i,F,G):E.forecast(sb,a,period,g.id,i,F);
+ assert.ok(Array.isArray(rows));assert.ok(rows.every(r=>Array.isArray(r)&&r.length===2));assert.ok(rows.every(r=>r[1]!==undefined));
+}catch(e){if(!/استقرار|هامش/.test(e.message))exceptions.push([mode,g.id,i,e.message]);}}
+console.log('Evidence exceptions:',exceptions);assert.deepEqual(exceptions,[]);
+const sade=sb.AqStudioNative.sadeCycles({ch:a.sid});assert.ok(sade.cl.length>0);assert.ok(sade.cl.every(c=>c.ph.every(p=>p.length)));
+assert.equal(sb.AqStudioNative.revision,'lahiri-mean-v2');console.log('PASS: real engine, civil time, charts, pair, forecasts, evidence, Sade Sati.');
