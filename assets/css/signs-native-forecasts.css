@@ -34,10 +34,10 @@
 #signs #panel #sg-editorial .sgf-periods button:focus-visible{outline:2px solid #845223!important;outline-offset:2px!important}
 
 /* Year shortcut and the native date picker belong to the selected sign banner. */
-#signs[data-aq-horoscope-page] #sg-cur > .sg-bar .horo-banner-period-meta {
+#signs[data-aq-horoscope-page] #sg-cur > .horo-banner-period-meta {
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px 10px;
-  grid-column:1 / -1 !important; grid-row:5 !important; justify-self:center;
-  width:100%; min-width:0; box-sizing:border-box; margin-block:6px 0; color:#573e32; background:transparent!important;
+  grid-column:1 / -1 !important; justify-self:stretch;
+  width:100%; min-width:0; box-sizing:border-box; margin-block:0 14px; color:#573e32; background:transparent!important;
 }
 #signs[data-aq-horoscope-page][data-mode="traits"] .horo-banner-period-meta {display:none}
 #signs[data-aq-horoscope-page] .horo-banner-date, #signs[data-aq-horoscope-page] .horo-banner-year:not([hidden]) {
@@ -65,8 +65,8 @@
 #signs[data-aq-horoscope-page] .horo-banner-year:is(:hover,:focus-visible){text-decoration:underline}
 
 @layer aqHoroscopeSkyParity {
-  #signs[data-aq-horoscope-page] #sg-cur > .sg-bar .horo-banner-period-meta,
-  #signs[data-aq-horoscope-page] #sg-cur > .sg-bar .horo-banner-calendar-hint {
+  #signs[data-aq-horoscope-page] #sg-cur > .horo-banner-period-meta,
+  #signs[data-aq-horoscope-page] #sg-cur > .horo-banner-period-meta .horo-banner-calendar-hint {
     background:none!important; border:0!important; border-radius:0!important;
     box-shadow:none!important; padding:0!important;
   }
