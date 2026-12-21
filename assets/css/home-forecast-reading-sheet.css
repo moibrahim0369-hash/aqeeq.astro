@@ -172,7 +172,7 @@ html body dialog.aq-hrs-sheet>.aq-hrs-header>.aq-hrs-grip{justify-self:center!im
   #home #nowtr .nt-head>.nt-pill .nt-pc{grid-row:3!important}
 }
 #home #nowtr .aq-nt-scope{
-  display:block;grid-row:2;max-inline-size:35ch;justify-self:center;
+  display:block;grid-row:2;max-inline-size:min(100%,42ch);justify-self:center;text-wrap:balance;
   color:#624836;font:700 clamp(.83rem,3.55vw,.94rem)/1.6 Cairo,sans-serif;text-align:center
 }
 html body #home #nowtr .nt-days{margin-block-start:5px}
