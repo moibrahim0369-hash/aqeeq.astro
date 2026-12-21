@@ -219,6 +219,16 @@
   }
   buildGuideFrame();
   useSiteFooter();
+  const siteHeader = one('body > header.aqh-header');
+  const skyScroller = one('#sky');
+  if (siteHeader && skyScroller && 'ResizeObserver' in window) {
+    const headerClearance = () => skyScroller.style.setProperty(
+      '--aq-sky-header-clearance', Math.ceil(siteHeader.getBoundingClientRect().bottom + 8) + 'px'
+    );
+    const headerObserver = new ResizeObserver(headerClearance);
+    headerObserver.observe(siteHeader);
+    headerClearance();
+  }
 
   let queued = false;
   function sync() {

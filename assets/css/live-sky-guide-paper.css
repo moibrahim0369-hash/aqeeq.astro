@@ -80,3 +80,12 @@ html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-s
 body.aq-sky-footer-ready #sky > footer.aqf,
 body.aq-sky-footer-ready > footer.foot {display:none!important}
 html body.aq-sky-footer-ready #sky .aq-sky-site-footer-slot #site-footer {margin-block-start:0!important}
+
+/* Move the visual transition closer to the last accordion. */
+html body.aq-live-sky-tabs #sky > .wrap:has(> #swc) {
+  padding-block-end:14px!important;
+}
+body.aq-live-sky-tabs #sky > .aq-sky-guide-stack::before {
+  content:""; display:block; inline-size:min(54%,280px); block-size:2px; margin-inline:auto;
+  border-radius:999px; background:linear-gradient(90deg,#b58947 0%,#b58947 100%);
+}
