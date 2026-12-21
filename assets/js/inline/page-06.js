@@ -862,16 +862,43 @@ const Astro = (() => {
     const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
     return (asUtc - Math.floor(utcMs / 1000) * 1000) / 60000;
   }
-  function localToUtcMs(y, m, d, hh, mm, tz) {
+  function localToUtcMs(y, m, d, hh, mm, tz, disambiguation = 'reject') {
     const guess = Date.UTC(y, m - 1, d, hh, mm);
-    const o1 = tzOffsetMin(tz, guess);
-    let utc = guess - o1 * 60000;
-    const o2 = tzOffsetMin(tz, utc);
-    if (o2 !== o1) utc = guess - o2 * 60000;
-    return utc;
+    const date = new Date(guess);
+    if (![y,m,d,hh,mm].every(Number.isInteger) || !Number.isFinite(guess) ||
+        date.getUTCFullYear() !== y || date.getUTCMonth() !== m-1 || date.getUTCDate() !== d ||
+        date.getUTCHours() !== hh || date.getUTCMinutes() !== mm) throw new RangeError('تاريخ أو وقت الميلاد غير صالح.');
+    if (!['reject','earlier','later','compatible'].includes(disambiguation)) throw new RangeError('Invalid time disambiguation');
+    const offsets = new Set([-48,-24,-12,0,12,24,48].map(h=>tzOffsetMin(tz,guess+h*3600000)));
+    const candidates = [...offsets].map(o=>guess-o*60000).sort((a,b)=>a-b);
+    const valid = candidates.filter(t=>Math.abs(t+tzOffsetMin(tz,t)*60000-guess)<1);
+    if (valid.length === 1) return valid[0];
+    if (valid.length > 1 && disambiguation !== 'reject') return disambiguation === 'later' ? valid[valid.length-1] : valid[0];
+    if (!valid.length && disambiguation !== 'reject') return disambiguation === 'earlier' ? candidates[0] : candidates[candidates.length-1];
+    const err = new RangeError(valid.length ? 'وقت الميلاد تكرر بسبب تغيير الساعة؛ أدخل فرق التوقيت الفعلي عند الميلاد يدويًا.' : 'وقت الميلاد غير موجود على الساعة المحلية في هذا اليوم بسبب تغيير التوقيت؛ راجع سجل الميلاد.');
+    err.code = valid.length ? 'AMBIGUOUS_LOCAL_TIME' : 'NONEXISTENT_LOCAL_TIME';
+    throw err;
+  }
+  // Vedic calculation contract: apparent geocentric longitudes, Lahiri, mean node.
+  function lahiriAyanamsa(jde) {
+    const T=(jde-2415020)/36525;
+    return (22*3600+27*60+37.65+5025.75*T+1.11*T*T)/3600 + nutation((jde-2451545)/36525).dpsi;
+  }
+  function vedicSky(utcMs, keys=['sun','moon','mercury','venus','mars','jupiter','saturn','node']) {
+    if (!Number.isFinite(utcMs)) throw new RangeError('Invalid UTC instant');
+    const jd=jdFromMs(utcMs), jde=jd+deltaT(yearOf(jd))/86400;
+    const bodies=keys.map(key=>{
+      const lon=key==='node' ? legacyLonOf(key,jde) : aeLonOf(key,jde);
+      if (!Number.isFinite(lon)) throw new Error('تعذر حساب موضع فلكي دقيق؛ أعد المحاولة بعد تحميل المحرك.');
+      return {key,lon};
+    });
+    return {jde,bodies,revision:'lahiri-mean-v2'};
+  }
+  function siderealLongitudeAt(key, utcMs) {
+    const ch=vedicSky(utcMs,[key]); return norm(ch.bodies[0].lon-lahiriAyanamsa(ch.jde));
   }
 
-  return { chart, vertexWest, lonOf, houseOf, norm, d180, jdFromMs, msFromJd, deltaT, yearOf, localToUtcMs, tzOffsetMin,
+  return { chart, vertexWest, lonOf, houseOf, norm, d180, jdFromMs, msFromJd, deltaT, yearOf, localToUtcMs, tzOffsetMin, lahiriAyanamsa, vedicSky, siderealLongitudeAt,
     PLANET_KEYS, BODY_KEYS, _moonLonMean: moonLonMean, _stdGeoLon: stdGeoLon, _helio: helioSchlyter, _sunTrue: sunTrue, _ascMc: ascMc, _plac: placidusCusps, _whole: wholeSignCusps, _equal: equalCusps, _porphyry: porphyryCusps, _nut: nutation, _obl: meanObliq };
 })();
 if (typeof module !== 'undefined') module.exports = Astro;
@@ -1402,7 +1429,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       if (!c) return fail("اختر مدينة ميلادك من القائمة أو أدخل الإحداثيات يدويًا.");
       lat = c.lat; lon = c.lon; placeName = c.n;
       try { utcMs = Astro.localToUtcMs(y, m, d, hh, mm, c.tz); }
-      catch (err) { return fail("المتصفح مش قادر يحسب التوقيت المحلي للمكان ده. جرّب الإدخال اليدوي."); }
+      catch (err) { return fail(err && err.code ? err.message : "المتصفح مش قادر يحسب التوقيت المحلي للمكان ده. جرّب الإدخال اليدوي."); }
     }
     const ch = Astro.chart({ utcMs, lat, lon, hs: $("#f-hs").value, known });
     const chosenCity = citySel.value === "manual" ? null : CITIES[+citySel.value];
@@ -1513,7 +1540,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
         const c = CITIES[+sel.value];
         lat = c.lat; lon = c.lon; placeName = c.n;
         try { utcMs = Astro.localToUtcMs(y, m, d, hh, mm, c.tz); }
-        catch (e) { throw "المتصفح مش قادر يحسب التوقيت المحلي للمكان ده. جرّب الإدخال اليدوي."; }
+        catch (e) { throw e && e.code ? e : "المتصفح مش قادر يحسب التوقيت المحلي للمكان ده. جرّب الإدخال اليدوي."; }
       }
       const ch = Astro.chart({ utcMs, lat, lon, hs: "placidus", known });
       return { name: $("#" + p + "-name").value.trim() || label, placeName, known, ch, date: `${d}/${m}/${y}`, gender };
