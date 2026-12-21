@@ -95,8 +95,8 @@
   }
 
   function findTarget() {
-    if (article) return get('#featured-reader .fc-back-cta')?.parentElement ||
-      get('#featured-reader .fc-body')?.closest('article')?.parentElement;
+    // The reader replaces #fc-reader-body after loading richer article data.
+    if (article) return get('#featured-reader > .fc-wrap');
     if (library) return get('main#libRoot');
     if (nativeId) return document.getElementById(nativeId) || (slug === 'life-path-compatibility' && get('#lpcompat'));
     if (signTraits) return get('main#signs') || get('section#signs');
