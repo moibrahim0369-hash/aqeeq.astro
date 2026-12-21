@@ -1,35 +1,20 @@
-#home #dfx[data-home-sign-rail]{--hr-burgundy:#621c37;--hr-gold:#d6be88;min-width:0}
-#home #dfx .aq-hr-banner{box-sizing:border-box;width:100%;min-width:0;margin:0 auto 12px;padding:clamp(10px,3.2vw,21px);border:1px solid var(--hr-gold);border-radius:24px;background:#faf3e5;box-shadow:0 7px 20px #561f2b14}
-#home #dfx .aq-hr-title{display:flex;gap:12px;align-items:center;justify-content:center;margin:0 0 8px}
-#home #dfx .aq-hr-title p{margin:0;color:#74552e;font:800 .75rem/1.65 Cairo,sans-serif}
-#home #dfx .aq-hr-title h2{margin:0;color:#3e2928;font:900 clamp(1.12rem,4.75vw,1.9rem)/1.5 Cairo,sans-serif}
-#home #dfx .aq-hr-title h2 b{color:var(--hr-burgundy);white-space:nowrap}
-#home #dfx .aq-hr-when{white-space:nowrap}
-#home #dfx .aq-hr-emblem{display:grid;place-items:center;width:43px;height:43px;flex:none;border:1px solid var(--hr-gold);border-radius:50%;background:#fff9eb;color:var(--hr-burgundy)}
-#home #dfx .aq-hr-tools{display:flex;justify-content:space-between;align-items:center;margin:0 4px;gap:6px;color:#66492c;font:800 .76rem/1.5 Cairo,sans-serif}
-#home #dfx .aq-hr-motion{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:6px;min-height:36px;color:var(--hr-burgundy);font:700 .73rem/1.5 Cairo,sans-serif;cursor:pointer}
-#home #dfx .aq-hr-signs,#home #dfx .aq-hr-periods{display:flex;flex-wrap:nowrap;gap:7px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#bd9b63 transparent;padding:4px 3px 8px;direction:rtl}
-#home #dfx .aq-hr-choice{display:grid;place-items:center;gap:1px;flex:1 0 clamp(63px,19vw,79px);box-sizing:border-box;min-height:77px;min-width:0;padding:4px;border:1px solid #decaa7;border-radius:13px;background:#fffaf0;color:#571e32;font:850 .85rem/1.45 Cairo,sans-serif;cursor:pointer}
-#home #dfx .aq-hr-choice img{display:block;width:41px;height:41px;object-fit:contain;background:#fffbef;border-radius:50%}
-#home #dfx .aq-hr-periods{margin:0 0 12px;padding:6px;border:1px solid #e0d0b3;border-radius:18px;background:#f6eddf}
-#home #dfx .aq-hr-period{display:inline-flex;align-items:center;justify-content:center;flex:1 0 auto;min-height:43px;padding:2px 10px;box-sizing:border-box;white-space:nowrap;border:1px solid #e2d1b0;border-radius:12px;background:#fffaf0;color:#571e32;font:850 .82rem/1.45 Cairo,sans-serif;text-decoration:none;cursor:pointer}
+#home #dfx[data-home-sign-rail]{--hr-burgundy:#621c37;--hr-edge:#ded0ba;min-width:0}
+#home #dfx .aq-hr-banner{box-sizing:border-box;width:calc(100% - 24px);min-width:0;margin:0 auto 12px;padding:clamp(8px,2.7vw,16px);border:1px solid var(--hr-edge);border-radius:23px;background:#fffdf9;box-shadow:0 6px 15px #561f2b0e}
+#home #dfx[data-home-sign-rail] .aq-hr-heading{display:flex!important;justify-content:center;margin:0 0 8px!important;padding:0!important}
+#home #dfx[data-home-sign-rail] .aq-hr-title{cursor:default!important;justify-content:center;box-shadow:none!important;background:transparent!important;border:0!important;margin:0!important;padding:3px!important}
+#home #dfx[data-home-sign-rail] .aq-hr-title::before,#home #dfx[data-home-sign-rail] .aq-hr-title::after{content:none!important}
+#home #dfx[data-home-sign-rail] .aq-hr-title .dfx-sgt{gap:clamp(3px,1.25vw,7px)}
+#home #dfx .aq-hr-signs,#home #dfx .aq-hr-periods{display:flex;flex-wrap:nowrap;gap:7px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#b9a58c transparent;padding:4px 3px 8px;direction:rtl}
+#home #dfx .aq-hr-choice{display:grid;place-items:center;gap:1px;flex:1 0 clamp(63px,19vw,79px);box-sizing:border-box;min-height:77px;min-width:0;padding:4px;border:1px solid var(--hr-edge);border-radius:13px;background:linear-gradient(150deg,#fff,#faf7f0);color:#571e32;font:850 .85rem/1.45 Cairo,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 #fff}
+#home #dfx .aq-hr-choice img{display:block;width:41px;height:41px;object-fit:contain;background:#fffcf5;border-radius:50%}
+#home #dfx .aq-hr-periods{margin:0 12px 12px;padding:6px;border:1px solid var(--hr-edge);border-radius:17px;background:#fffdf9;box-shadow:inset 0 1px 0 #fff}
+#home #dfx .aq-hr-period{display:inline-flex;align-items:center;justify-content:center;flex:1 0 auto;min-height:45px;padding:2px 10px;box-sizing:border-box;white-space:nowrap;border:1px solid #ded1be;border-radius:10px;background:linear-gradient(150deg,#fff,#f9f6ee);color:#512237;font:850 .79rem/1.45 Cairo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 1px 3px #4c332012}
+#home #dfx .aq-hr-period[data-hr-year]{min-width:62px}
 @layer aq-ivory-first{
- html body #home #dfx[data-home-sign-rail] :is(.aq-hr-choice,.aq-hr-period)[aria-pressed="true"]{background:#621c37!important;border-color:#9a6d47!important;color:#fff7eb!important;-webkit-text-fill-color:#fff7eb!important}
+ html body #home #dfx[data-home-sign-rail] .aq-hr-choice[aria-pressed="true"]{background:#621c37!important;border-color:#744752!important;color:#fff7eb!important;-webkit-text-fill-color:#fff7eb!important;box-shadow:inset 0 1px 0 #ffffff30}
  html body #home #dfx[data-home-sign-rail] .aq-hr-choice[aria-pressed="true"] span{background:transparent!important;color:#fff7eb!important;-webkit-text-fill-color:#fff7eb!important}
+ html body #home #dfx[data-home-sign-rail] .aq-hr-period{background:linear-gradient(150deg,#fff,#f9f6ee)!important;color:#512237!important;-webkit-text-fill-color:#512237!important}
+ html body #home #dfx[data-home-sign-rail] .aq-hr-period[aria-pressed="true"]{border-color:#9b7c86!important;background:linear-gradient(150deg,#fff,#f5eff1)!important;box-shadow:inset 0 0 0 1px #6f324317,0 2px 5px #4c332019}
 }
-#home #dfx :is(.aq-hr-period,.aq-hr-choice,.aq-hr-motion):focus-visible{outline:2px solid #6a2740;outline-offset:2px}
+#home #dfx :is(.aq-hr-period,.aq-hr-choice):focus-visible{outline:2px solid #6a2740;outline-offset:2px}
 #home #dfx[data-home-sign-rail] .aq-home-forecast-track{overflow-anchor:none}
-/* A satin reading surface inside a narrow, raised glass rim. No glaze over the text. */
-#home #dfx[data-home-sign-rail] .aq-hr-banner{width:calc(100% - 24px)}
-#home #dfx[data-home-sign-rail] .aq-hr-periods{margin-inline:12px}
-@layer aqHomeSignCard{
- html[data-aqr="home"] body #home #dfx[data-home-sign-rail] .dfx-track > .aq-home-sign-card.aq-home-sign-expanded{
-  border:6px solid transparent!important;
-  background:linear-gradient(#fbf7ef,#fbf7ef) padding-box,
-    linear-gradient(151deg,#f2e1c4 0%,#fffcf1 24%,#d7bc8b 62%,#f7e9cd 83%,#c5a573 100%) border-box!important;
-  box-shadow:0 1px 0 #bd9d6570,0 9px 22px #4f293024,inset 0 1px 2px #5a301a22!important;
- }
- html[data-aqr="home"] body #home #dfx[data-home-sign-rail] .aq-home-sign-expanded .aq-z-read{
-  background:#fff9ef!important;backdrop-filter:none!important;
- }
-}
