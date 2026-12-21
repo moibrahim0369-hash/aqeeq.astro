@@ -119,7 +119,6 @@ def project(shell, slug, item, guide_html=""):
             raise ValueError("Missing Vedic directory or shared entry reader")
         shell = substitute(r'<div class="aq-vedic-ed-wrap">.*?</article></div>',
                            '<div class="aq-vedic-ed-wrap">' + guide_html.strip() + '</div>', shell)
-        shell = shell.replace("assets/js/vedic-direct-route.js?v=202612120210", "assets/js/vedic-direct-route.js?v=20261218-varga-directory", 1)
     elif slug == "vedic-year-2027":
         # Keep the samples and comparison first, and keep the guide inside the
         # public reader so the existing result-view controls also hide it.
