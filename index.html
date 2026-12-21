@@ -940,7 +940,7 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
 #home #dfx .aq-hread-id small{color:#40362f;font:700 .84rem/1.55 Cairo,sans-serif}
 #home #dfx .aq-hread-date{display:inline-flex;flex-wrap:wrap;gap:4px;border:1px solid #e7e0d9;border-radius:999px;padding:4px 10px;color:#373129;background:#fbf9f6;font:750 .83rem/1.55 Cairo,sans-serif}
 #home #dfx .aq-hread-copy{margin:12px 0 12px;max-width:70ch;color:#241d20}
-#home #dfx .aq-hread-copy > p{margin:0;color:inherit!important;font:650 clamp(1.06rem,4.7vw,1.23rem)/1.9 Cairo,sans-serif!important;letter-spacing:normal}
+#home #dfx .aq-hread-copy > p{margin:0;color:inherit!important;font:650 clamp(1.06rem,4.7vw,1.23rem)/1.96 Cairo,sans-serif!important;letter-spacing:normal}
 #home #dfx .aq-hread-copy > p + p{margin-block-start:.65em}
 #home #dfx .aq-hread-stats{display:grid;gap:8px;border:1px solid #e3dcd7;border-radius:13px;padding:9px 14px;margin-bottom:11px;background:#fff}
 #home #dfx .aq-hread-stats h4{margin:0;color:#331d28;font:850 1rem/1.5 Cairo,sans-serif}
@@ -972,7 +972,7 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
 }
 html[data-aqr="home"] #home.aqh #dfx[data-home-sign-rail] .aq-hread-events-title,
 html[data-aqr="home"] #home.aqh #nowtr .aq-general-school-head h2 {
-  font:700 clamp(1.16rem,5.25vw,1.6rem)/1.45 "IBM Plex Sans Arabic",Cairo,Tahoma,sans-serif!important;
+  font:700 clamp(1.16rem,5.25vw,1.6rem)/1.54 "IBM Plex Sans Arabic",Cairo,Tahoma,sans-serif!important;
   color:#241d20!important;
   letter-spacing:normal!important;
   text-wrap:pretty;
@@ -1047,8 +1047,8 @@ html[data-aqr="home"] #home.aqh #dfx[data-home-sign-rail] .aq-impact-sign{
     display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:4!important;line-clamp:4;
     mask-image:none!important;-webkit-mask-image:none!important;clip-path:none!important;
     color:#281f23!important;-webkit-text-fill-color:currentColor!important;
-    font:650 clamp(.87rem,3.55vw,1.01rem)/1.66 Cairo,sans-serif!important;
-    min-height:0!important;max-height:6.64em!important;flex:0 0 auto!important;overflow:hidden!important;margin:0;
+    font:650 clamp(.87rem,3.55vw,1.01rem)/1.82 Cairo,sans-serif!important;
+    min-height:0!important;max-height:7.28em!important;flex:0 0 auto!important;overflow:hidden!important;margin:0;
   }
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track .aq-z-read,
   html[data-aqr="home"] #home #nowtr .nt-home-school .nt-ed-cta{
@@ -1098,6 +1098,28 @@ html[data-aqr="home"] #home.aqh #nowtr .nt-home-school:first-child .aq-general-s
 }
 html[data-aqr="home"] #home.aqh #nowtr .nt-home-school + .nt-home-school{
   margin-block-start:clamp(28px,7.5vw,47px);
+}
+/* Repeat the same gold rule at the principal boundaries below the horoscope. */
+html[data-aqr="home"][data-aq-home-stable] #home.aqh :is(
+  #nowtr .nt-home-school + .nt-home-school,
+  #aqh-articles .aqh-topic-shelf + .aqh-topic-shelf,
+  #aq-home-tool-shortcuts
+)::before{
+  content:"";
+  display:block;
+  box-sizing:border-box;
+  width:min(1100px,calc(100vw - 26px),100%);
+  height:1px;
+  margin:0 auto clamp(19px,5.6vw,33px);
+  background:var(--aq-home-rule);
+  pointer-events:none;
+}
+html[data-aqr="home"] #home.aqh #aq-home-tool-shortcuts .aq-tool-shelf-foot small,
+html[data-aqr="home"] #home.aqh #aq-home-tool-shortcuts .aq-tool-shelf-tree-note{
+  line-height:1.62;
+}
+html[data-aqr="home"] #home.aqh #aq-home-tool-shortcuts .aq-tool-shelf-mini ul{
+  row-gap:9px;
 }
 html[data-aqr="home"][data-aq-home-stable] #home.aqh #nowtr::after{
   margin-block-start:clamp(25px,6vw,42px);
