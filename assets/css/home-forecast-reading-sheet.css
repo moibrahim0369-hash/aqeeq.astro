@@ -161,7 +161,8 @@ html body dialog.aq-hrs-sheet>.aq-hrs-header>.aq-hrs-grip{justify-self:center!im
     flex:none;inline-size:30px!important;block-size:30px!important
   }
   #home #nowtr .nt-head>.nt-pill .aq-nt-schools{
-    display:flex;justify-content:center;gap:7px;background:none;border:0;padding:0;margin:0
+    display:flex!important;justify-content:center;column-gap:12px!important;
+    background:none;border:0;padding:0;margin:0
   }
   #home #nowtr .aq-nt-schools b{
     min-inline-size:66px;padding:4px 11px;border:1px solid;border-radius:999px;
@@ -169,7 +170,15 @@ html body dialog.aq-hrs-sheet>.aq-hrs-header>.aq-hrs-grip{justify-self:center!im
   }
   #home #nowtr .aq-nt-schools .aq-nt-western{background:#f7e8df;color:#633421;border-color:#ddbc9c}
   #home #nowtr .aq-nt-schools .aq-nt-vedic{background:#eee7f4;color:#56376b;border-color:#d2c0df}
-  #home #nowtr .nt-head>.nt-pill .nt-pc{grid-row:3!important}
+  #home #nowtr .nt-head>.nt-pill .nt-pc{
+    grid-row:3!important;gap:8px!important;height:38px!important;padding-inline:10px 7px!important
+  }
+  #home #nowtr .nt-head>.nt-pill .nt-pc svg{display:none!important}
+  #home #nowtr .nt-head>.nt-pill .nt-pc::after{
+    content:"";box-sizing:border-box;flex:none;inline-size:23px;block-size:23px;
+    border:1px solid #dfcbb0;border-radius:50%;
+    background:#fff9ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6.5 4 4 4-4' stroke='%23632539' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px 15px no-repeat
+  }
 }
 #home #nowtr .aq-nt-scope{
   display:block;grid-row:2;max-inline-size:min(100%,42ch);justify-self:center;text-wrap:balance;
