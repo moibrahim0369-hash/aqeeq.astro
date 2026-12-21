@@ -73,7 +73,7 @@ body.aq-live-sky-tabs .mn-sheet .mnx-glass :is(.mnx-date button,.mn-range):focus
 body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-stage{background:transparent!important;margin:8px 0 5px!important;height:auto!important;min-height:0!important;aspect-ratio:1.18;max-height:348px;display:grid!important;place-items:center!important;overflow:hidden}
 body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon{width:min(79%,294px)!important;filter:none!important}
 body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon svg.mn-gold-disk{filter:none}
-body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-gold-shadow{opacity:.12}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-gold-shadow{filter:saturate(.32) brightness(.155)}
 }
 
 @layer aqSkyMoonExplorer{
