@@ -130,6 +130,8 @@ try {
     assert.equal(await general.locator('#aq-editorial-live-sky').count(),1);
     await page.locator('#sky > .aq-sky-site-footer-slot > footer#site-footer').waitFor({state:'visible'});
     const guideStack = page.locator('#sky > .aq-sky-guide-stack');
+    await page.locator('header.aqh-header .aq-strip').waitFor({state:'visible'});
+    assert.equal(await guideStack.evaluate(el=>getComputedStyle(el,'::before').height),'2px');
     assert.equal(await guideStack.count(),1);
     assert.ok(await guideStack.evaluate(el => Math.abs(el.getBoundingClientRect().width-el.parentElement.clientWidth) <= 1));
     assert.equal(await guideStack.evaluate(el => getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
