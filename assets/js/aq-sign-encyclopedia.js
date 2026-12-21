@@ -189,3 +189,13 @@
   const first=rows.find(row=>row.open&&!row.closest('.aq-e-section').hidden);
   if(first)requestAnimationFrame(()=>show(first));
 })();
+
+
+/* Shared public footer; leave unrelated app routes untouched. */
+(() => {
+  if (!/^\/signs\/[a-z]+\/(?:index\.html)?$/.test(location.pathname) || document.querySelector('script[data-aq-site-footer-rollout]')) return;
+  const script = document.createElement('script');
+  script.defer = true; script.dataset.aqSiteFooterRollout = '';
+  script.src = '/assets/js/public-guide-footer.js?v=1';
+  document.head.append(script);
+})();
