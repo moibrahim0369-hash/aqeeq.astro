@@ -59,7 +59,7 @@ html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-s
 }
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-sky-guide-heading .aq-sky-guide-badge {
   font:700 .88rem/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif!important; color:#52674e!important;
-  margin:0 0 4px!important; text-align:start!important;
+  display:block!important; margin:0 0 4px!important; text-align:start!important;
 }
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-sky-guide-heading .aq-sky-guide-badge::before,
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-sky-guide-heading .aq-sky-guide-badge::after {content:none!important;display:none!important}
