@@ -45,8 +45,9 @@
   body.aq-forecast-sky-layout #signs:not([data-mode="traits"]) > .aq-forecast-guide-divider {
     display:block!important;box-sizing:content-box;
     inline-size:min(54%,280px);block-size:2px;
-    margin:0 auto 24px;padding:0;border:0;border-radius:999px;background:#b58947;
+    margin:0 auto 24px!important;padding:0!important;border:0!important;border-radius:999px!important;background:#b58947!important;
   }
+  body.aq-forecast-sky-layout #signs:not([data-mode="traits"]) > .aq-forecast-guide::before {content:none!important;display:none!important}
   body.aq-forecast-sky-layout #signs:not([data-mode="traits"]) > .aq-forecast-guide .aq-elements-guide-head > span {
     display:none!important;
   }
