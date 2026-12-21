@@ -68,6 +68,12 @@
     scroll.append(node('h3','aq-hrs-section-title',model.week?'خلاصة الأسبوع':'خلاصة القراءة'),node('p','aq-hrs-lead',model.lead));
     const advice=data.querySelector('.dfx-adv p');
     if(advice)scroll.append(node('p','aq-hrs-advice',advice.textContent));
+    if(model.more?.length){
+      const deeper=node('section','aq-hrs-deeper');
+      deeper.append(node('h3','aq-hrs-section-title','التفاصيل الفلكية'));
+      for(const line of model.more){if(line.startsWith('# '))deeper.append(node('h4','',line.slice(2)));else deeper.append(node('p','',line));}
+      scroll.append(deeper);
+    }
     const areas=node('div','aq-hrs-areas'), extras=[], leading=new Map();
     for(const entry of data.querySelectorAll('.dfx-acc:not(.dfx-en) .dfx-ac')){
       const name=entry.querySelector('.dfx-ac-t b')?.textContent;
@@ -96,12 +102,20 @@
     for(const key of ['love','career','money','social','family'])if(leading.has(key))areas.append(leading.get(key));
     areas.append(...extras);
     if(areas.childElementCount)scroll.append(node('h3','aq-hrs-section-title','جوانب القراءة'),areas);
-    const deeper=node('section','aq-hrs-deeper');
-    deeper.append(node('h3','aq-hrs-section-title','التفاصيل الفلكية'));
-    for(const line of model.more||[]){if(line.startsWith('# '))deeper.append(node('h4','',line.slice(2)));else deeper.append(node('p','',line));}
     const tips=data.querySelector('.dfx-yes');
-    if(tips){const list=node('ul');for(const tip of tips.children)list.append(node('li','',tip.textContent));deeper.append(node('h4','',model.week?'نعم للأسبوع':'نعم لليوم'),list);}
-    scroll.append(deeper);
+    if(tips){
+      const checks=node('section','aq-hrs-checks'), list=node('ul');
+      for(const tip of tips.children){
+        const row=node('li'), tick=node('span','aq-hrs-checkmark','✓');tick.setAttribute('aria-hidden','true');
+        row.append(tick,node('span','',tip.textContent));list.append(row);
+      }
+      checks.append(node('h3','aq-hrs-section-title',model.week?'نعم للأسبوع':'نعم لليوم'),list);
+      scroll.append(checks);
+    }
+    if(model.question){
+      const question=node('section','aq-hrs-question');
+      question.append(node('h3','aq-hrs-section-title',model.week?'سؤال للتأمل':'سؤال اليوم'),node('p','',model.question));scroll.append(question);
+    }
   }
   function showForecast(origin, model){
     if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal||!model?.lead)return false;
