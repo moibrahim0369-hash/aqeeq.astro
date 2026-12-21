@@ -1,0 +1,33 @@
+/* Standalone version of the native planet reader; only the Neptune pilot. */
+body.aq-guide-native .aq-planet-archive{max-width:744px;margin:16px auto 28px;padding:0 12px;box-sizing:border-box}
+body.aq-guide-native .aq-planet-archive .aqm-sheet-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:none;max-height:none;overflow:visible;box-sizing:border-box;direction:rtl;background:#fffdf9;border:0;border-top:3px solid #bd9852;border-radius:24px;box-shadow:0 16px 52px #43192b28;padding:0 16px}
+body.aq-guide-native .aq-planet-archive .aqm-sheet-grip{display:block;width:44px;height:3px;margin:9px auto 5px;background:#d8bb82;border-radius:9px}
+body.aq-guide-native .aq-planet-archive .aqm-sheet-body{min-width:0;overflow:visible;padding:13px 4px 16px;box-sizing:border-box}
+body.aq-guide-native .aq-planet-archive .sky-panel{font-family:Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#422f28;text-align:start;overflow-wrap:anywhere}
+body.aq-guide-native .aq-planet-archive .swp-hero{display:flex;align-items:center;gap:10px;padding:12px;border-radius:17px;box-sizing:border-box}
+body.aq-guide-native .aq-planet-archive .swp-med{display:grid;place-items:center;flex:none}
+body.aq-guide-native .aq-planet-archive .swp-ht{flex:1;min-width:0}
+body.aq-guide-native .aq-planet-archive .swp-ht small{font-size:12.5px;font-weight:700}
+body.aq-guide-native .aq-planet-archive .swp-ht h1{color:#542034;font:700 clamp(1.25rem,4.8vw,1.5rem)/1.35 "El Messiri",Cairo,serif;margin:2px 0;text-align:start}
+body.aq-guide-native .aq-planet-archive .swp-pills{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:7px 0 0}
+body.aq-guide-native .aq-planet-archive .swp-pill{display:inline-flex;align-items:center;border:1px solid #ceb280;border-radius:999px;font-style:normal;font-weight:750;background:#eee1ce;color:#561e35}
+body.aq-guide-native .aq-planet-archive .swp-pill.is-retro{background:#f5e2e2;color:#a13437;border-color:#ddb0b0}
+body.aq-guide-native .aq-planet-archive .swp-deg .swp-dot{position:absolute;right:var(--p);top:50%}
+body.aq-guide-native .aq-planet-archive .swp-deg .swp-dot[hidden],body.aq-guide-native .aq-planet-archive [hidden]{display:none!important}
+body.aq-guide-native .aq-planet-archive .swp-deg p{margin:10px 0 0}
+body.aq-guide-native .aq-planet-archive .swp-deg p>b{display:block;color:#63223a;font-size:1.1rem}
+body.aq-guide-native .aq-planet-archive .swp-deg .swp-nrg{display:block;font-size:.91rem;color:#422f28}
+body.aq-guide-native .aq-planet-archive .swp-ing{font-weight:750;font-size:1rem;margin:16px 0;line-height:1.8}
+body.aq-guide-native .aq-planet-archive .swp-fold :is(h2,h3){color:#632539;font-weight:800;margin:20px 0 8px;line-height:1.55}
+body.aq-guide-native .aq-planet-archive .swp-fold h2{font-size:1.25rem}
+body.aq-guide-native .aq-planet-archive .swp-fold h3{font-size:1.05rem}
+body.aq-guide-native .aq-planet-archive .swp-fold p{margin:0 0 12px}
+body.aq-guide-native .aq-planet-archive .swp-fold li{margin:8px 0;line-height:1.7}
+body.aq-guide-native .aq-planet-archive .swp-fold section{margin:12px 0}
+body.aq-guide-native .aq-planet-archive .swp-fold nav a{display:inline-block;padding:4px 7px}
+body.aq-guide-native .aq-planet-archive a{color:#632539;text-decoration:underline;text-underline-offset:3px}
+body.aq-guide-native .aq-planet-archive .aqm-sheet-foot{display:flex;gap:9px;align-items:stretch;position:sticky;bottom:0;z-index:1}
+body.aq-guide-native .aq-planet-archive .aqm-sheet-foot a{display:grid;place-content:center;min-height:48px;padding:5px 10px;border:2px solid #c29d53;border-radius:15px;text-align:center;text-decoration:none;font:800 .95rem/1.5 Cairo,sans-serif;box-sizing:border-box}
+body.aq-guide-native .aq-planet-archive .aqm-foot-next{flex:1;background:linear-gradient(155deg,#792d47,#52162b);color:#fff3d9!important;box-shadow:0 0 0 2px #f4e4bc,0 4px 9px #5a22334d}
+body.aq-guide-native .aq-planet-archive .aqm-foot-close{flex:0 1 34%;background:linear-gradient(155deg,#fffdfa,#f6ecd0);color:#61223a!important;box-shadow:0 0 0 2px #f4e4bc,0 4px 8px #7852282c}
+@media(max-width:480px){body.aq-guide-native .aq-planet-archive{padding:0 7px;margin:8px auto 18px}body.aq-guide-native .aq-planet-archive .aqm-sheet-panel{border-radius:20px}body.aq-guide-native .aq-planet-archive .aqm-sheet-body{padding-inline:0}}
