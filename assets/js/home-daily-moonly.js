@@ -840,13 +840,13 @@
     return homePeriods.find(function(p){return p[0]===homePeriod;})[1];
   }
   function homeRailMarkup() {
-    return '<div class="aq-hr-banner"><div class="dfx-head aq-hr-heading"><div class="dfx-sgb aq-hr-title"><span class="dfx-sgi aq-hr-emblem" aria-hidden="true"></span><span class="dfx-sgt"><h2>توقعات</h2><b></b><time class="aq-dfx-title-day aq-hr-when"></time></span></div></div>'+
-      '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر">'+DS.map(function(name,i){
+    return '<div class="aq-hr-banner"><div class="dfx-head aq-hr-heading"><div class="dfx-sgb aq-hr-title"><span class="dfx-sgi aq-hr-emblem" aria-hidden="true"></span><span class="dfx-sgt"><h2>توقعات</h2><b></b><time class="aq-dfx-title-day aq-hr-when"></time></span></div></div><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك لتعرف توقعاته</p>'+
+      '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
       }).join('')+'</div></div>'+
       '<div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
         return pair[0]==='year'?'<a class="aq-hr-period" data-hr-year href="/signs/'+readerSlugs[dsign]+'/year/">السنة</a>':
-          pair[0]==='date'?'<button type="button" class="aq-hr-period dfx-calbtn" data-hr-date aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">تغيير التاريخ</span></button>':
+          pair[0]==='date'?'<button type="button" class="aq-hr-period dfx-calbtn" data-hr-date aria-label="تغيير التاريخ" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">تغيير<br>التاريخ</span></button>':
           '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
       }).join('')+'</div><div class="dfx-trk"></div>';
   }
