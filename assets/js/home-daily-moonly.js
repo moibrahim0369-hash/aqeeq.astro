@@ -1463,6 +1463,8 @@
   /* برج المستخدم من المصدر الموحّد (AqSky.getSign) وليس برجًا عشوائيًا */
   function userSign() { try { if (window.AqSky && window.AqSky.getSign) { var g = window.AqSky.getSign(); if (g !== null && g !== undefined && g >= 0 && g < 12) return g; } } catch (e) {} return null; }
   var dsign = (function () {
+    // Only a freshly reloaded public Home has this preview override; personal chart selection is unchanged.
+    if (Number.isInteger(window.__aqHomeRotationSign) && window.__aqHomeRotationSign >= 0 && window.__aqHomeRotationSign < 12) return window.__aqHomeRotationSign;
     var u = userSign(); if (u !== null) { try { localStorage.setItem('dfx-sign-last', u); } catch (e) {} return u; }
     var l = -1; try { l = +localStorage.getItem('dfx-sign-last'); if (isNaN(l)) l = -1; } catch (e) {}
     return l >= 0 && l < 12 ? l : 0;
