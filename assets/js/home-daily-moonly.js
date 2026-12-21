@@ -945,7 +945,7 @@
       }).join('')+'</div>';
       href=readingURL('daily','',1);
     }
-    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header><p class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+esc(lead)+'</p>'+stats+'<a class="aq-hread-more aq-home-sign-expanded'+(!upcoming?' dfx-daily':'')+'" data-daily="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
+    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header><p class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+esc(lead)+'</p>'+stats+'<a class="aq-hread-more" data-home-main-cta="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
   }
   function homeUpcomingCard() {
     if(homePeriod==='month'){
@@ -1337,7 +1337,7 @@
       try {
         var cards=homeRailCards(at);
         if(cards.length<2)return;
-        var currentDaily=sec.querySelector('.dfx-daily');
+        var currentDaily=sec.querySelector('[data-home-main-cta],.dfx-daily');
         if(currentDaily)currentDaily.href=readingURL('daily','',1);
         cards.forEach(function(model){
           var old=track.querySelector('[data-aq-slot="'+model.slot+'"]');
@@ -1892,7 +1892,7 @@
         return;
       }
       if (e.target.closest('[data-pick]')) { e.preventDefault(); e.stopPropagation(); return pickSheet(); }
-      var homeReading=e.target.closest('a.aq-home-sign-expanded[data-daily]');
+      var homeReading=e.target.closest('a[data-home-main-cta],a.aq-home-sign-expanded[data-daily]');
       if(homeReading&&homePeriod!=='month'&&s.hasAttribute('data-home-sign-rail')&&e.button===0&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&window.AqOpenHomeForecastSheet){
         try{
           var model=forecastSheetModel(forecastClock(),homePeriod==='week',dsign);
