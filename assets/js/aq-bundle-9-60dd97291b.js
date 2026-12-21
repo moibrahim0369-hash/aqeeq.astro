@@ -3172,7 +3172,7 @@ go()})();
   }
   window.AqOpenHomeCalendar = openCal;
   function closeCal() { var pg = document.getElementById('dfx-calpage'); if (pg) pg.remove(); document.documentElement.classList.remove('dfx-lock'); }
-  var homePeriod = 'today', homeStopped = false;
+  var homePeriod = 'today';
   var homePeriods = [['today','اليوم'],['tomorrow','غدًا'],['week','الأسبوع'],['month','الشهر']];
   function homeRailEnabled() {
     return shortHome && document.documentElement.hasAttribute('data-aq-home-stable');
@@ -3193,7 +3193,7 @@ go()})();
     var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="عرض أيام الجمال والسفر في تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">أيام الجمال والسفر</span><time class="aq-hr-date-value"></time></button>';
     var controls='<div class="aq-hr-controls" role="group" aria-label="الفترة والتاريخ"><div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
         return '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
-      }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'<button type="button" class="aq-hr-rotate" data-hr-rotate aria-label="إيقاف التبديل التلقائي"><svg class="aq-rotate-pause" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg><svg class="aq-rotate-play" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg></button></div></div>';
+      }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'</div></div>';
     return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك أو اسحب لتصفّح الأبراج.</p>'+
       '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
@@ -3221,72 +3221,20 @@ go()})();
     sec.querySelectorAll('[data-hr-sign]').forEach(function(b){b.setAttribute('aria-pressed',String(b===sign));});
     sec.querySelectorAll('[data-hr-period]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hrPeriod===homePeriod));});
   }
-  function installHomeSignRotation(sec) {
+  function centerInitialHomeSign(sec) {
     if(!sec.hasAttribute('data-home-sign-rail'))return;
-    var rail=sec.querySelector('.aq-hr-signs'), banner=sec.querySelector('.aq-hr-banner');
-    var control=sec.querySelector('[data-hr-rotate]'), m=matchMedia('(prefers-reduced-motion: reduce)');
-    var inView=false, timer=0, hovered=false, pointerHeld=false, restUntil=0;
-    homeStopped=m.matches;
-    function reflect(){
-      var label=homeStopped?'تشغيل التبديل التلقائي':'إيقاف التبديل التلقائي';
-      control.setAttribute('aria-label',label);
-      control.title=label;
-      control.classList.toggle('is-paused',homeStopped);
-    }
-    function canMove(){
-      return inView&&!document.hidden&&!homeStopped&&!hovered&&!pointerHeld&&Date.now()>=restUntil&&
-        !(sec.contains(document.activeElement)&&document.activeElement!==control&&document.activeElement.matches(':focus-visible'))&&
-        !document.querySelector('#dfx-calpage,dialog[open]');
-    }
-    function tween(){
-      if(m.matches)return;
-      var area=sec.querySelector('.aq-hread'), events=sec.querySelector('.aq-home-forecast-track');
-      [area,events].forEach(function(el,i){
-        if(el&&typeof el.animate==='function')el.animate([{opacity:.77,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],
-          {duration:220,delay:i*22,easing:'ease-out'});
-      });
-    }
-    function apply(){
-      if(timer){clearInterval(timer);timer=0;}
-      if(homeStopped||!inView||document.hidden)return;
-      timer=setInterval(function(){
-        if(!sec.isConnected){clearInterval(timer);return;}
-        if(!canMove())return;
-        var wrapped=dsign===DS.length-1;
-        dsign=(dsign+1)%DS.length;
-        fillTrack(sec);
-        revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'),!m.matches&&!wrapped,true);
-        tween();
-      },3000);
-    }
-    function rest(){restUntil=Date.now()+12000;}
-    sec.addEventListener('pointerdown',function(e){
-      if(!e.target.closest('[data-hr-rotate]')){pointerHeld=true;rest();}
-    },{passive:true});
-    function release(){if(pointerHeld){pointerHeld=false;rest();}}
-    window.addEventListener('pointerup',release,{passive:true});
-    window.addEventListener('pointercancel',release,{passive:true});
-    rail.addEventListener('wheel',rest,{passive:true});
-    rail.addEventListener('keydown',rest);
-    sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hovered=true;});
-    sec.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hovered=false;});
-    control.addEventListener('click',function(){
-      homeStopped=!homeStopped;
-      if(!homeStopped){restUntil=0;hovered=false;}
-      reflect();apply();
+    var rail=sec.querySelector('.aq-hr-signs');
+    var center=function(){revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'),false,true);};
+    requestAnimationFrame(center);
+    window.addEventListener('resize',center,{passive:true});
+  }
+  function animateHomeSignChange(sec) {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var area=sec.querySelector('.aq-hread'), events=sec.querySelector('.aq-home-forecast-track');
+    [area,events].forEach(function(el,i){
+      if(el&&typeof el.animate==='function')el.animate([{opacity:.77,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:220,delay:i*22,easing:'ease-out'});
     });
-    m.addEventListener('change',function(e){if(e.matches){homeStopped=true;reflect();apply();}});
-    document.addEventListener('visibilitychange',apply);
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(entries){
-        var next=entries[0].isIntersecting && entries[0].intersectionRatio>=.3;
-        if(next!==inView){inView=next;apply();}
-      },{threshold:.3}).observe(banner);
-    } else inView=true;
-    reflect();apply();
-    var first=function(){revealHomeSign(rail,rail.querySelector('[aria-pressed="true"]'),false,true);};
-    requestAnimationFrame(first);
-    window.addEventListener('resize',first,{passive:true});
   }
   // Presentation only: reuse the published readings and existing daily scores.
   var homeBirthRanges=['21 مارس – 19 أبريل','20 أبريل – 20 مايو','21 مايو – 20 يونيو','21 يونيو – 22 يوليو','23 يوليو – 22 أغسطس','23 أغسطس – 22 سبتمبر','23 سبتمبر – 22 أكتوبر','23 أكتوبر – 21 نوفمبر','22 نوفمبر – 21 ديسمبر','22 ديسمبر – 19 يناير','20 يناير – 18 فبراير','19 فبراير – 20 مارس'];
@@ -3352,9 +3300,9 @@ go()})();
     var weekday=fmt(date,{weekday:'short'});
     var color=homeDayPalette[date.getDay()];
     return '<dl class="aq-hread-daily-notes" aria-label="لمحات '+esc(weekday)+'">'+
-      '<div><dt>مزاج اليوم</dt><dd>'+homeMoodSketch(house)+'<span>'+esc(homeMoods[house])+'</span></dd></div>'+
-      '<div><dt>لون اليوم</dt><dd><span class="aq-daily-swatch" style="--swatch:'+color[1]+'" aria-hidden="true"></span><span>'+esc(color[0])+'</span></dd></div>'+
-      '<div><dt>رقم اليوم</dt><dd><bdi class="aq-daily-number" title="رقم بيت القمر في القراءة">'+(house+1)+'</bdi></dd></div></dl>';
+      '<div><dt>المزاج:</dt><dd>'+homeMoodSketch(house)+'<span>'+esc(homeMoods[house])+'</span></dd></div>'+
+      '<div><dt>اللون:</dt><dd><span class="aq-daily-swatch" style="--swatch:'+color[1]+'" aria-hidden="true"></span><span>'+esc(color[0])+'</span></dd></div>'+
+      '<div><dt>الرقم:</dt><dd><bdi class="aq-daily-number" title="رقم بيت القمر في القراءة">'+(house+1)+'</bdi></dd></div></dl>';
   }
   function homeMainReading(at, upcoming) {
     var fmt=function(date,options){return new Intl.DateTimeFormat('ar-EG-u-nu-latn',options).format(date);};
@@ -3384,7 +3332,7 @@ go()})();
       }).join('')+'</section>';
       href=readingURL('daily','',1);
     }
-    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header><div class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+lead.filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+notes+stats+'<a class="aq-hread-more" data-home-main-cta="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
+    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header>'+notes+'<div class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+lead.filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+stats+'<a class="aq-hread-more" data-home-main-cta="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
   }
   function homeUpcomingCard() {
     if(homePeriod==='month'){
@@ -4278,15 +4226,17 @@ go()})();
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
     done = true;
     installHomeForecastClock(s);
-    installHomeSignRotation(s);
+    centerInitialHomeSign(s);
     window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
     function onClick(e) {
       var sign=e.target.closest('[data-hr-sign]'), period=e.target.closest('[data-hr-period]');
       if(sign){
-        dsign=Number(sign.dataset.hrSign);dpinned=true;
+        var next=Number(sign.dataset.hrSign), changed=next!==dsign;
+        dsign=next;dpinned=true;
         try{localStorage.setItem('dfx-sign-last',dsign);}catch(_){}
         fillTrack(s);
         revealHomeSign(s.querySelector('.aq-hr-signs'),sign,!matchMedia('(prefers-reduced-motion: reduce)').matches,false);
+        if(changed)animateHomeSignChange(s);
         return;
       }
       if(period){
