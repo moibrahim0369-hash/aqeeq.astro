@@ -63,3 +63,11 @@
   border-radius:999px; text-decoration:none;
 }
 #signs[data-aq-horoscope-page] .horo-banner-year:is(:hover,:focus-visible){text-decoration:underline}
+
+@layer aqHoroscopeSkyParity {
+  #signs[data-aq-horoscope-page] #sg-cur > .sg-bar .horo-banner-period-meta,
+  #signs[data-aq-horoscope-page] #sg-cur > .sg-bar .horo-banner-calendar-hint {
+    background:none!important; border:0!important; border-radius:0!important;
+    box-shadow:none!important; padding:0!important;
+  }
+}
