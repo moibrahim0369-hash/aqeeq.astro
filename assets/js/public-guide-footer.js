@@ -11,6 +11,8 @@
   const event = new RegExp('^/signs/'+sign+'/events/(?:[0-9]{4}-[0-9]{2}-[0-9]{2}/[a-z0-9-]+/)?$');
   const native = {
     'natal-chart':'chart',
+    'karmic-tail':'karmic',
+    'vedic-year-2027':'year2027',
     'life-path':'lifepath',
     'destiny-matrix':'matrix',
     'vedic-chart':'astro-maps',
@@ -110,6 +112,7 @@
     let guide;
     if (nativeId) {
       guide = pathGuide ||
+        (slug === 'vedic-year-2027' && get('article#aq-editorial-vedic-year-2027',target)) ||
         (slug === 'natal-chart' && get('article.nr-guide',target)) ||
         (slug.startsWith('vedic-') && get('#aq-vedic-specialized-slot > .aq-vedic-specialized, .aq-vedic-ed-wrap > article',target)) ||
         get('.aq-native-context > .aq-editorial-guide',target);
