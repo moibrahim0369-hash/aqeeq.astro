@@ -115,6 +115,7 @@
       if (guide && guide.closest('section.sec') !== target && target.matches('section.sec')) return;
     } else if (forecast) guide = get('.sgt-guide',target);
     else if (staticReading) guide = get('#aq-transit-search-guide',target);
+    else if (explicitStatic) guide = get('[data-aq-existing-guide]',target);
     else if (standalone) guide = get('article.aq-editorial-guide,.aq-native-context section',target);
     if (!guide || guide.closest('dialog')) return false;
     guide.classList.add('aq-sf-page-guide');
@@ -131,7 +132,8 @@
     if (get('#site-footer')) return;
     const target = findTarget();
     if (!target) return;
-    const old = get('body > footer.foot');
+    const copyrightOnly = explicitStatic && get('body > footer:not([class]):not([id])');
+    const old = get('body > footer.foot') || (copyrightOnly && /^©/.test(copyrightOnly.textContent.trim()) && !get('a,button,form',copyrightOnly) ? copyrightOnly : null);
     try {
       const [response] = await Promise.all([fetch('/assets/partials/live-sky-site-footer.html',{credentials:'same-origin'}),stylesheet(pageStyles),stylesheet(footerStyles)]);
       if (!response.ok) return;
