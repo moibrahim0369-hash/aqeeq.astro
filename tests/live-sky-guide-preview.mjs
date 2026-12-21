@@ -88,6 +88,10 @@ try {
     const card=page.locator('#swc > .aq-sky-chart-panel');
     const reading=page.locator('#swc > .swt');
     await card.waitFor({state:'visible'});
+    if (width<=450) {
+      const box=await card.boundingBox();
+      assert.ok(Math.abs(box.x)<=1 && Math.abs(box.x+box.width-width)<=1);
+    }
     assert.equal(await card.locator('#swc-form, #swc-svg').count(),2);
     assert.equal(await card.locator('.swt-bar').count(),0);
     assert.equal(await reading.locator('.swt-bar, #swc-pgrid').count(),2);
@@ -114,7 +118,7 @@ try {
     assert.equal(await quick.locator('[data-off="0"]').getAttribute('aria-pressed'),'true');
     assert.equal(await scene.innerText(),'مشهد السماء الآن');
     assert.match(await cap.innerText(),/الآن/);
-    assert.equal(await page.getByRole('link',{name:'الانتقال إلى الخريطة'}).count(),1);
+    assert.equal(await page.getByRole('link',{name:'الانتقال إلى الخريطة'}).count(),0);
     const moon=card.getByRole('button',{name:'عرض تفاصيل القمر',exact:true});
     await moon.click();
     await page.locator('.mn-sheet:not([hidden])').waitFor({state:'visible'});
@@ -133,7 +137,7 @@ try {
     assert.equal(await page.locator('#share-site').count(),1);
     assert.equal(await general.locator('h2').count(),1);
     assert.ok(await general.locator('p').count()>25);
-    assert.equal(await page.locator('#sky .aq-elements-guide-head .aq-sky-guide-badge').count(),6);
+    assert.equal(await page.locator('#sky .aq-sky-guide-stack :is(.aq-sky-guide-badge,.aq-sky-guide-symbol)').count(),0);
     assert.equal(await tabs.count(),6);
     assert.equal(await divider.evaluate(e=>e.tagName),'HR');
     assert.equal(await divider.evaluate(e=>Math.round(e.getBoundingClientRect().height)),1);
