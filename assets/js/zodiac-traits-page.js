@@ -63,7 +63,11 @@
           slot.className = 'aq-tp-footer-slot';
           footer.style.setProperty('display','block','important');
           slot.append(footer);
-          guide.after(slot);
+          const panel = guide.parentElement;
+          panel.append(slot);
+          new MutationObserver(() => {
+            if (slot.parentElement === panel && panel.lastElementChild !== slot) panel.append(slot);
+          }).observe(panel,{childList:true});
           document.body.classList.add('aq-tp-footer-ready');
           const news = document.createElement('script');
           news.src = '/assets/js/home-footer-newsletter.js?v=1';

@@ -1,0 +1,34 @@
+/* Keep the educational layouts consistent even under older calculator styles. */
+@layer aqPublicNativeGuide {
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) {
+    box-sizing:border-box!important;background:#fff!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    text-align:start!important;max-inline-size:none!important;inline-size:100%!important;
+    padding:clamp(16px,4vw,42px) clamp(16px,4vw,44px) clamp(26px,4vw,52px)!important;
+  }
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide)::before {
+    content:""!important;display:block!important;inline-size:min(54%,280px)!important;block-size:2px!important;
+    margin:0 auto clamp(22px,4vw,34px)!important;border:0!important;border-radius:999px!important;background:#b58947!important;
+  }
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) :is(h1,h2,h3,h4,dt) {
+    font-family:Cairo,Tahoma,sans-serif!important;font-weight:800!important;line-height:1.45!important;letter-spacing:normal!important;
+    text-align:start!important;color:#293d30!important;-webkit-text-fill-color:#293d30!important;
+  }
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(h1,h2) {font-size:clamp(27px,5.5vw,45px)!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(h3,h4,dt) {font-size:clamp(19px,3.4vw,25px)!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(p,li,dd) {color:#40372f!important;line-height:1.75!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) a {color:#3e5945!important;text-decoration:underline!important;text-underline-offset:.2em}
+  html body :is(#karmic:has(#kt-result:not([hidden])),#year2027:has(#y27-result:not([hidden]))) > .aq-sf-footer-slot {display:none!important}
+  html body [data-aq-sf-native-guide]:has(> .aq-sf-footer-slot) > footer.aqf {display:none!important}
+/* Match the editorial hierarchy of Live Sky's planet guide. */
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) :is(h1,h2):first-of-type {
+    color:#293d30!important;font:800 clamp(30px,8vw,51px)/1.38 Cairo,Tahoma,sans-serif!important;
+    margin:0 0 13px!important;padding:0 0 13px!important;border:0!important;border-block-end:1px solid #e7e9e2!important;
+  }
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) > section {margin:13px 0 0!important;padding:12px 0 0!important;border-block-start:1px solid #e8ebe5!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) h3 {color:#334d38!important;-webkit-text-fill-color:#334d38!important;font:700 clamp(20px,4.8vw,26px)/1.45 Cairo,Tahoma,sans-serif!important;margin:14px 0 6px!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) :is(h4,dt) {color:#762d47!important;-webkit-text-fill-color:#762d47!important;font:700 clamp(19px,4.9vw,24px)/1.4 Cairo,Tahoma,sans-serif!important;margin:12px 0 4px!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) :is(p,li,dd) {color:#40372f!important;font:500 clamp(17px,4.55vw,21px)/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) p {margin:0 0 12px!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) dl > div + div {margin-block-start:9px;padding-block-start:9px;border-block-start:1px solid #ebebe5}
+}
