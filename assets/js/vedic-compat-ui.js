@@ -72,7 +72,7 @@
     var A = side(d.first), B = side(d.second);
     if (!A || !B) return '';
     if (!A.known || !B.known) return '<section class="vc-card"><p class="vc-note">لتحديد توافق فيدي دقيق من ٣٦، أضف وقت الميلاد للطرفين. لا نعرض رقمًا مبنيًا على وقت افتراضي.</p></section>';
-    var r = C.compute(A, B, { groomIsA: (d.first.gender || '') !== 'female' });
+    var r = C.compute(A, B);
     var band = r.ashtakoot.band, bt = T.bands[band.key];
     var h = '<section class="vc-card">' +
       '<header class="vc-head"><span class="vc-kick">توافق فيدي · ٣٦ غونا</span>' +
@@ -83,7 +83,7 @@
       '<h5 class="vc-gh">الأشتاكوتا · ثمانية كوتات</h5>' +
       r.ashtakoot.rows.map(kootaRow).join('') +
       '<h5 class="vc-gh">الداشاكوتا · عشرة اختبارات</h5>' +
-      '<p class="vc-note">' + esc(T.notes.dashIntro) + '</p><ul class="vc-dash">' + r.dashakoot.rows.map(dashRow).join('') + '</ul>' +
+      '<p class="vc-note">' + esc(T.notes.dashIntro) + ' اتجاه العدّ: ' + esc((r.ashtakoot.groom==='a'?B:A).name || (r.ashtakoot.groom==='a'?'الثاني':'الأول')) + ' ← ' + esc((r.ashtakoot.groom==='a'?A:B).name || (r.ashtakoot.groom==='a'?'الأول':'الثاني')) + ' (من مرجع العروس إلى مرجع العريس).</p><ul class="vc-dash">' + r.dashakoot.rows.map(dashRow).join('') + '</ul>' +
       '<p class="vc-note">النتيجة: ' + r.dashakoot.yes + ' من ١٠ — ' + esc(r.dashakoot.grade) + '.</p>' +
       '<h5 class="vc-gh">' + esc(T.manglik.title) + '</h5>' + manglikBlock(r.manglik, r.a, r.b) +
       '<p class="vc-note">' + esc(T.notes.school) + ' ' + esc(T.notes.moonOnly) + '</p></section>';

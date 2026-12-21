@@ -31,10 +31,14 @@
   var LIDX = { sun:0, moon:1, mars:2, mercury:3, jupiter:4, venus:5, saturn:6 };
   var LNAME = { sun:'الشمس', moon:'القمر', mars:'المريخ', mercury:'عطارد', jupiter:'المشتري', venus:'الزهرة', saturn:'زحل' };
   var GMATRI = [[5,5,5,4,5,0,0],[5,5,4,0.5,4,1,1],[5,4,5,1,5,3,1],[4,0.5,1,5,1,5,4],[5,4,5,1,5,1,3],[0,1,3,5,1,5,5],[0,1,1,4,3,5,5]];
-  var VASYA = { 0:[4,7],1:[3,6],2:[5],3:[7,8],4:[6],5:[2,11],6:[5,9],7:[3],8:[11],9:[0,10],10:[0],11:[9] };
+  var VASYA = { 0:[4,7],1:[3,6],2:[5],3:[7,8],4:[6],5:[1,11],6:[5,9],7:[3],8:[11],9:[0,10],10:[0],11:[9] };
   var RAJJU = ['الرأس','الرقبة','البطن','الوسط','القدم'];
+  // Strict Tamil sign/star method: no automatic regional exceptions.
   var RAJJU_OF = [4,3,2,1,0,1,2,3,4,4,3,2,1,0,1,2,3,4,4,3,2,1,0,1,2,3,4];
-  var VEDHA = [[0,17],[1,15],[2,14],[3,13],[4,12],[4,21],[12,21],[5,20],[6,19],[7,18],[8,17],[9,25],[10,24],[11,23],[13,22]];
+  var VEDHA = [[0,17],[1,16],[2,15],[3,14],[5,21],[6,20],[7,19],[8,18],[9,26],[10,25],[11,24],[12,23],[4,13],[4,22],[13,22]];
+  var YONI_ENEMIES = [[0,8],[1,13],[2,11],[3,12],[4,10],[5,6],[7,9]];
+  var LORD_ENEMIES = [['sun','venus'],['sun','saturn'],['moon','mercury'],['moon','venus'],['moon','saturn'],['mars','mercury'],['mars','saturn'],['jupiter','mercury'],['jupiter','venus']];
+  function unorderedPair(pairs,a,b){return pairs.some(function(p){return (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a);});}
   var MANGLIK_H = [1,2,4,7,8,12];
   var MARS_OWN = [0,7];
   function norm(x){ return ((x % 360) + 360) % 360; }
@@ -53,10 +57,10 @@
     p.lord = LORD[p.sign]; p.varna = VRANK[p.sign]; p.vashya = vashyaOf(p.moon);
     p.yoni = YONI_OF[p.nak]; p.gana = GANA_OF[p.nak]; p.nadi = NADI_OF[p.nak]; p.rajju = RAJJU_OF[p.nak];
     p.ascSign = (!p.known || !Number.isFinite(o.asc) ? null : sgn(o.asc));
-    p.marsSign = (o.mars == null ? null : sgn(o.mars));
+    p.marsSign = (Number.isFinite(o.mars) ? sgn(o.mars) : null);
     p.marsHouse = (p.ascSign == null || p.marsSign == null) ? null : ((p.marsSign - p.ascSign + 12) % 12 + 1);
     p.marsFromMoon = (p.marsSign == null ? null : ((p.marsSign - p.sign + 12) % 12 + 1));
-    p.jupiterSign = (o.jupiter == null ? null : sgn(o.jupiter));
+    p.jupiterSign = (Number.isFinite(o.jupiter) ? sgn(o.jupiter) : null);
     p.manglik = manglik(p);
     return p;
   }
@@ -105,33 +109,36 @@
     if (t >= 18) return { key:'ok', label:'توافق مقبول' };
     return { key:'low', label:'توافق ضعيف' };
   }
+  // A = bride, B = groom; this is the documented strict Tamil variant.
+  // Do not reuse the North Indian weighted matrices for these ten checks.
   function dashakoot(A, B) {
-    var g = B, br = A, rows = []; /* الطرف الأول عروس والثاني عريس، كالعرف الجنوبي */
-    var c = count(br.nak, g.nak), rem = c % 9;
-    rows.push({ id:'dina', ok: has([2,4,6,8,0], rem) ? 'yes' : 'no', c: c, rem: rem });
-    rows.push({ id:'gana', ok: (A.gana === B.gana ? 'yes' : ((A.gana === 0 && B.gana === 1) || (A.gana === 1 && B.gana === 0) ? 'mid' : 'no')) });
-    rows.push({ id:'mahendra', ok: has([4,7,10,13,16,19,22,25], c), c: c });
-    rows.push({ id:'deergha', ok: (c > 13 ? 'yes' : (c > 9 ? 'mid' : 'no')), c: c });
-    var great = false;
-    rows.forEach(function(){});
-    var yi = A.yoni, yj = B.yoni;
-    rows.push({ id:'yoni', ok: (YMAT[yi][yj] === 0 ? 'no' : 'yes') });
-    var d = dist(A.sign, B.sign);
-    rows.push({ id:'rasi', ok: (has([1,7,9,10,11], d) ? 'yes' : (d === 12 ? 'mid' : 'no')), d: d });
-    var gm = GMATRI[LIDX[A.lord]][LIDX[B.lord]];
-    rows.push({ id:'adhipati', ok: (A.lord === B.lord || gm >= 4 ? 'yes' : (gm === 0 ? 'no' : 'mid')) });
-    rows.push({ id:'vasya', ok: (A.vashya === B.vashya || has(VASYA[A.sign], B.sign) ? 'yes' : 'no') });
-    rows.push({ id:'rajju', ok: (A.rajju === B.rajju ? 'no' : 'yes'), r: RAJJU[A.rajju] });
-    var vp = VEDHA.some(function (p) { return (p[0] === A.nak && p[1] === B.nak) || (p[1] === A.nak && p[0] === B.nak); });
-    rows.push({ id:'vedha', ok: (vp ? 'no' : 'yes') });
-    var yes = rows.filter(function (r) { return r.ok === 'yes'; }).length;
-    return { rows: rows, yes: yes, grade: (yes >= 8 ? 'قوي' : (yes >= 6 ? 'متوسط' : 'ضعيف')) };
+    var rows = [], c = count(A.nak, B.nak), rem = c % 9, d = dist(A.sign, B.sign);
+    function add(id,pass,details){ rows.push(Object.assign({id:id,ok:pass?'yes':'no'},details||{})); }
+    add('dina',has([2,4,6,8,0],rem),{c:c,rem:rem});
+    add('gana',A.gana===B.gana || (A.gana<2 && B.gana<2));
+    add('mahendra',has([4,7,10,13,16,19,22,25],c),{c:c});
+    add('deergha',c>13,{c:c});
+    add('yoni',!unorderedPair(YONI_ENEMIES,A.yoni,B.yoni));
+    add('rasi',!has([2,6,8,12],d) && !(A.sign===B.sign&&A.nak===B.nak),{d:d});
+    add('adhipati',!unorderedPair(LORD_ENEMIES,A.lord,B.lord));
+    add('vasya',has(VASYA[A.sign],B.sign)||has(VASYA[B.sign],A.sign));
+    add('rajju',A.rajju!==B.rajju,{r:RAJJU[A.rajju],bride:RAJJU[A.rajju],groom:RAJJU[B.rajju]});
+    add('vedha',!unorderedPair(VEDHA,A.nak,B.nak));
+    var yes=rows.filter(function(r){return r.ok==='yes';}).length;
+    var gates=rows.filter(function(r){return (r.id==='rajju'||r.id==='vedha')&&r.ok!=='yes';}).map(function(r){return r.id;});
+    return {rows:rows,yes:yes,method:'tamil-strict-v1',gates:gates,grade:gates.length?'مراجعة راجو أو فيدها':(yes>=7?'قوي':(yes>=5?'متوسط':'ضعيف'))};
+  }
+  function resolveGroomIsA(a,b){
+    if(a.gender==='male'&&b.gender!=='male'||b.gender==='female'&&a.gender!=='female')return true;
+    if(a.gender==='female'&&b.gender!=='female'||b.gender==='male'&&a.gender!=='male')return false;
+    return true; // explicitly shown as reference order in UI
   }
   function compute(a, b, opt) {
     opt = opt || {};
     var A = person(a), B = person(b);
-    var ash = ashtakoot(A, B, opt.groomIsA !== false);
-    var dash = opt.groomIsA === false ? dashakoot(A,B) : dashakoot(B,A);
+    var groomIsA=typeof opt.groomIsA==='boolean'?opt.groomIsA:resolveGroomIsA(A,B);
+    var ash = ashtakoot(A, B, groomIsA);
+    var dash = groomIsA ? dashakoot(B,A) : dashakoot(A,B);
     var pair;
     if (!A.manglik.present && !B.manglik.present) pair = 'none';
     else if (A.manglik.present && B.manglik.present) pair = 'both';

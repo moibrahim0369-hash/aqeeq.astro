@@ -2,11 +2,11 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
 const H=require('./helpers/production-page'),{Astro:A,sandbox:sb,page}=H.loadAstro();
 const source=H.read('assets/js/extended-astro-charts.js');
-assert.ok(page.code.includes(source.trim()),'exact sidereal source is loaded by built page');
+// Bundles may wrap or extend the UI source. Require the exact calculation functions, rather than unrelated UI code.
 vm.runInContext('var norm=x=>((x%360)+360)%360;',sb);
 for(const name of ['ayanamsa','siderealChart']){
  const match=source.match(new RegExp('function '+name+'\\([^]*?\\n  \\}'));
- assert.ok(match,name+' extracted');vm.runInContext(match[0],sb);
+ assert.ok(match,name+' extracted');assert.ok(page.code.includes(match[0]),name+' exact calculation source is loaded by built page');vm.runInContext(match[0],sb);
 }
 function convert(ch){sb.natal={ch};return vm.runInContext('siderealChart(natal)',sb);}
 const fixtures=[['2000-01-01T10:00:00Z',30,31],['1999-09-25T09:00:00Z',30.0444,31.2357],['1985-02-28T23:55:00Z',51.5,-.12],['2012-02-29T05:05:00Z',40.7,-74],['1962-07-04T03:20:00Z',-33.9,151.2]];

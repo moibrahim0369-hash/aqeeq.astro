@@ -150,7 +150,7 @@
     return h;
   }
   function render(A, B) {
-    var r = C.compute(A, B, { groomIsA: (A.gender || '') !== 'female' });
+    var r = C.compute(A, B);
     var bt = T.bands[r.ashtakoot.band.key], rows = r.ashtakoot.rows;
     var best = rows.slice().sort(function (x, y) { return (y.pts / y.max) - (x.pts / x.max); })[0];
     var worst = rows.slice().sort(function (x, y) { return (x.pts / x.max) - (y.pts / y.max); })[0];
@@ -158,7 +158,7 @@
     var sum = T.summary[lvl].replace('{best}', T.koota[best.id].name).replace('{worst}', T.koota[worst.id].name);
     var moonA = T.labels.moonLine.replace('{s}', SG[r.a.sign]).replace('{n}', ar(r.a.nak + 1));
     var moonB = T.labels.moonLine.replace('{s}', SG[r.b.sign]).replace('{n}', ar(r.b.nak + 1));
-    var passed = r.dashakoot.rows.filter(function (x) { return x.ok === 'yes'; }).length;
+    var passed = r.dashakoot.yes;
 
     var h = '<div class="aq-reading-action-bar"><div class="aq-reading-meta">' +
       '<span class="aq-reading-badge">توافق الزواج الفيدي</span>' +
@@ -195,7 +195,7 @@
     }).join('') + '</section>';
 
     h += '<div class="aqm-accordion-container">' +
-      accItem(T.labels.tenTitle, T.labels.tenLead, badge(ar(passed), 'من عشرة', 0), dashList(r), true) +
+      accItem(T.labels.tenTitle, T.labels.tenLead, badge(ar(passed), 'من عشرة', 0), '<p class="aqm-slot-p">اتجاه العدّ: ' + esc((r.ashtakoot.groom==='a'?B:A).name || (r.ashtakoot.groom==='a'?'الثاني':'الأول')) + ' ← ' + esc((r.ashtakoot.groom==='a'?A:B).name || (r.ashtakoot.groom==='a'?'الأول':'الثاني')) + ' (من مرجع العروس إلى مرجع العريس). النتيجة: ' + esc(r.dashakoot.grade) + '.</p>' + dashList(r), true) +
       accItem(T.labels.marsTitle, T.labels.marsLead, badge('♂', 'المريخ', 1), marsBody(r, A, B), false) +
       '</div>';
 

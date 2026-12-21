@@ -108,16 +108,53 @@ test('same server and browser ephemeris, shared annual model, station and ingres
  for(const hit of out.hits)assert.ok(hit.orb<0.0002);
 });
 
-test('native and direct Vedic routes always load the shared released engine',()=>{
- const fs=require('node:fs'), path=require('node:path');
- const re=/(?:assets\/(?:dist\/aq-bundle-js2-bdeaca2ae4\.js|js\/(?:aq-bundle-7-7c0095ea3d\.js|vedic-compat-core\.js|vedic-compat-ui\.js|vedic-match\.js|vedic-direct-route\.js|astro-engine\.js|vedic-forecast-engine\.js|year2027-core\.js)))(?:\?v=([^"'\s<>]+))?/g;
- const root=read('index.html'), release=root.match(/assets\/dist\/aq-bundle-js2-bdeaca2ae4\.js\?v=([^"'\s<>]+)/)?.[1];
- assert.ok(release);
- const dirs=fs.readdirSync('.', {withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&fs.existsSync(p));
+test('native and direct Vedic routes use the current release of each shared script',()=>{
+ const re=/(assets\/(?:dist\/aq-bundle-js2-bdeaca2ae4\.js|js\/(?:aq-bundle-7-7c0095ea3d\.js|vedic-compat-(?:core|data|ui)\.js|vedic-match(?:-texts)?\.js|vedic-direct-route\.js|astro-engine\.js|vedic-forecast-engine\.js|year2027-core\.js)))(?:\?v=([^"'\s<>]+))?/g;
+ const root=read('index.html'), expected=new Map();
+ for(const m of root.matchAll(re)){assert.ok(m[2],m[1]+' has no release');if(expected.has(m[1]))assert.equal(m[2],expected.get(m[1]));expected.set(m[1],m[2]);}
+ for(const f of ['vedic-compat-core','vedic-compat-data','vedic-compat-ui','vedic-match','vedic-match-texts'])assert.ok(expected.has('assets/js/'+f+'.js'));
+ assert.ok(expected.has('assets/dist/aq-bundle-js2-bdeaca2ae4.js'));
+ const dirs=fs.readdirSync(path.join(__dirname,'..'),{withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&fs.existsSync(path.join(__dirname,'..',p)));
  assert.ok(dirs.length>=30);
  for(const p of ['index.html','assets/js/vedic-direct-route.js',...dirs]){
    const matches=[...read(p).matchAll(re)];
    assert.ok(matches.length>0,p+' missing runtime');
-   for(const m of matches)assert.equal(m[1],release,p+' stale '+m[0]);
+   for(const m of matches)assert.equal(m[2],(expected.get(m[1])||expected.get('assets/dist/aq-bundle-js2-bdeaca2ae4.js')),p+' stale '+m[0]);
  }
+});
+test('strict Tamil Porutham: independent worked example, gender order, all 11664 pada pairs',()=>{
+ // Navatara published worked example Pushya bride, Ashwini groom, and exhaustive published proportions.
+ // https://navatara.in/learn/10-porutham-explained
+ const p=(n,g)=>({moon:n,gender:g,known:true,asc:n,mars:n,jupiter:n});
+ const worked=C.compute(p(1,'male'),p(100,'female')).dashakoot;
+ const statuses=Object.fromEntries(worked.rows.map(r=>[r.id,r.ok]));
+ assert.equal(JSON.stringify(statuses),JSON.stringify({dina:'no',gana:'yes',mahendra:'no',deergha:'yes',yoni:'yes',rasi:'yes',adhipati:'yes',vasya:'no',rajju:'yes',vedha:'yes'}));
+ assert.equal(worked.yes,7);assert.equal(worked.method,'tamil-strict-v1');
+ const reversed=C.compute(p(100,'female'),p(1,'male')).dashakoot;
+ assert.equal(JSON.stringify(reversed),JSON.stringify(worked));
+ assert.equal(C.compute(p(100,''),p(1,'male')).ashtakoot.groom,'b');
+ assert.equal(C.compute(p(100,'female'),p(1,'')).ashtakoot.groom,'b');
+ const partial=C.compute(p(100,'female'),p(260,'male')).dashakoot;
+ assert.equal(partial.rows.find(r=>r.id==='rajju').ok,'no');assert.equal(partial.rows.find(r=>r.id==='vedha').ok,'no');assert.equal(partial.gates.length,2);
+ const at=(nak)=>(nak+.5)*360/27;
+ const incompatible=[[0,17],[1,16],[2,15],[3,14],[5,21],[6,20],[7,19],[8,18],[9,26],[10,25],[11,24],[12,23],[4,13],[4,22],[13,22]];
+ for(const [a,b] of incompatible)for(const order of [[a,b],[b,a]]){
+   const r=C.compute(p(at(order[0]),'female'),p(at(order[1]),'male')).dashakoot;
+   assert.equal(r.rows.find(x=>x.id==='vedha').ok,'no');assert.equal(r.rows.find(x=>x.id==='rajju').ok,'no');
+ }
+ const counts={},grades={};let both=0,perfect=0;
+ for(let i=0;i<108;i++)for(let j=0;j<108;j++){
+   const r=C.compute(p((i+.5)*360/108,'female'),p((j+.5)*360/108,'male')).dashakoot;
+   assert.equal(r.rows.length,10);assert.equal(r.yes,r.rows.filter(x=>x.ok==='yes').length);
+   for(const row of r.rows){assert.ok(row.ok==='yes'||row.ok==='no',row.id);counts[row.id]=(counts[row.id]||0)+(row.ok==='yes'?1:0);}
+   const m=r.rows.find(x=>x.id==='mahendra');assert.equal(m.ok,[4,7,10,13,16,19,22,25].includes(m.c)?'yes':'no');
+   if(!r.gates.length)both++;if(r.yes===10)perfect++;
+   grades[r.grade]=(grades[r.grade]||0)+1;
+ }
+ const percentages=Object.fromEntries(Object.entries(counts).map(([k,n])=>[k,+((n/11664)*100).toFixed(1)]));
+ assert.deepEqual(percentages,{dina:55.6,gana:55.6,mahendra:29.6,deergha:51.9,yoni:92.9,rasi:63.5,adhipati:63.9,vasya:23.6,rajju:79,vedha:95.9});
+ assert.equal(both,9216);assert.equal(+(perfect/11664*100).toFixed(1),0.4);
+ assert.equal(+(grades['قوي']/11664*100).toFixed(1),35.2);assert.equal(+(grades['متوسط']/11664*100).toFixed(1),38.2);
+ assert.equal(+((grades['ضعيف']+grades['مراجعة راجو أو فيدها'])/11664*100).toFixed(1),26.7);
+ console.log('Tamil 10 Porutham benchmark: 11664 pairs, all ten independent proportions match:',percentages);
 });

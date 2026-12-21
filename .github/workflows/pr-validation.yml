@@ -25,7 +25,7 @@ jobs:
       - name: Actual engine versus Swiss Ephemeris
         run: node tests/swiss-house-engine-comparison.test.js
       - name: Vedic precision regression
-        run: node --test tests/vedic-precision-v2.test.js
+        run: node --test tests/vedic-precision-v2.test.js tests/vedic-reference.test.js tests/vedic-ashtakavarga.test.js tests/vedic-shadbala.test.js tests/vedic-forecast.test.js tests/vedic-varshaphala.test.js tests/vedic-pratyantar.test.js tests/vedic-d11.test.js tests/vedic-combustion.test.js tests/vedic-house-contract.test.js
       - name: Paymob and report-delivery contract
         run: node tests/paymob-delivery-contract.test.js
       - name: Original forecast event readings
