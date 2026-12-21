@@ -27,25 +27,30 @@
     }
     return box;
   }
-  function area(title,kind,summary,paras,original){
-    const card=node('details','aq-hrs-area');card.dataset.area=kind;
-    const top=node('summary','aq-hrs-area-head');
+  function area(title,kind,summary,paras,original,score){
+    const preview=paras[0]||'';
+    const rest=paras.slice(preview&&preview!==summary?1:0);
+    const card=node(rest.length?'details':'article','aq-hrs-area');card.dataset.area=kind;
+    const top=node(rest.length?'summary':'div','aq-hrs-area-head');
     const about=node('span','aq-hrs-area-copy');
-    about.append(node('strong','',title),node('span','',summary));
-    top.append(icon(kind,original),about,node('span','aq-hrs-expand','عرض التفاصيل'));
-    const body=node('div','aq-hrs-area-detail');
-    paras.forEach(p=>body.append(node('p','',p)));
-    card.append(top,body);return card;
+    const name=node('span','aq-hrs-area-name');
+    name.append(node('strong','',title));
+    if(/^[0-9٠-٩]{1,3}[٪%]$/.test(score||'')){
+      const badge=node('span','aq-hrs-score',score);
+      badge.setAttribute('aria-label','مؤشر القراءة: '+score);name.append(badge);
+    }
+    about.append(name,node('span','aq-hrs-area-summary',summary));
+    if(preview&&preview!==summary)about.append(node('span','aq-hrs-area-preview',preview));
+    top.append(icon(kind,original),about);card.append(top);
+    if(rest.length){
+      top.append(node('span','aq-hrs-expand','عرض التفاصيل'));
+      const body=node('div','aq-hrs-area-detail');
+      rest.forEach(p=>body.append(node('p','',p)));card.append(body);
+    }
+    return card;
   }
-  function showForecast(origin, model){
-    if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal||!model?.lead)return false;
-    const sheet=node('dialog','aq-hrs-sheet');sheet.setAttribute('aria-labelledby','aq-hrs-heading');
-    const header=node('header','aq-hrs-header'), title=node('div');
-    const h=node('h2','',model.title);h.id='aq-hrs-heading';
-    title.append(node('p','aq-hrs-kicker','عقيق أسترو · توقعات برجك'),h,node('p','aq-hrs-date',model.label));
-    const x=node('button','aq-hrs-close','×');x.type='button';x.setAttribute('aria-label','إغلاق القراءة');
-    header.append(title,x);
-    const scroll=node('div','aq-hrs-scroll');scroll.tabIndex=0;
+  function paintReading(scroll, model){
+    scroll.replaceChildren();
     const data=fromHTML(model.html), facts=fromHTML(model.pre).querySelector('.dfx-facts');
     if(facts){
       const list=node('dl','aq-hrs-facts');
@@ -62,13 +67,13 @@
       const [label,kind]=featured.get(name)||[name,'other'];
       const preview=entry.querySelector('.dfx-ac-t i')?.textContent;
       const paras=Array.from(entry.querySelectorAll('.dfx-ac-b p'),p=>p.textContent);
-      const card=area(label,kind,preview,paras,entry.querySelector('.dfx-ac-i svg'));
+      const card=area(label,kind,preview,paras,entry.querySelector('.dfx-ac-i svg'),entry.querySelector('.dfx-ac-p')?.textContent.trim());
       if(kind==='other')extras.push(card);else leading.set(kind,card);
     }
     if(!model.week){
       const note=model.money||'لا تتضمن قراءة هذا اليوم توقعًا ماليًا منفصلًا.';
       leading.set('money',area('المال','money',model.money?'الموارد والالتزامات في خريطة اليوم.':note,
-        model.money?[note]:['ترتبط هذه البطاقة فقط بما تتناوله القراءة الحالية عن المال أو الالتزامات المشتركة.']));
+        model.money?[note]:[]));
     }
     for(const key of ['love','career','money','social'])if(leading.has(key))areas.append(leading.get(key));
     areas.append(...extras);
@@ -79,16 +84,40 @@
     const tips=data.querySelector('.dfx-yes');
     if(tips){const list=node('ul');for(const tip of tips.children)list.append(node('li','',tip.textContent));deeper.append(node('h4','',model.week?'نعم للأسبوع':'نعم لليوم'),list);}
     scroll.append(deeper);
-    const footer=node('footer','aq-hrs-footer'), close=node('button','','إغلاق'), page=node('a','','افتح صفحة التوقع');
-    close.type='button'; page.href=origin.href;footer.append(close,page);sheet.append(header,scroll,footer);
-    document.body.append(sheet);
-    for(const button of [x,close])button.addEventListener('click',()=>sheet.close());
+  }
+  function showForecast(origin, model){
+    if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal||!model?.lead)return false;
+    const sheet=node('dialog','aq-hrs-sheet');sheet.setAttribute('aria-labelledby','aq-hrs-heading');
+    const header=node('header','aq-hrs-header'), title=node('div');
+    const h=node('h2');h.id='aq-hrs-heading';h.tabIndex=-1;
+    const date=node('p','aq-hrs-date');
+    title.append(node('p','aq-hrs-kicker','عقيق أسترو · توقعات برجك'),h,date);
+    header.append(node('span','aq-hrs-grip'),title);
+    const scroll=node('div','aq-hrs-scroll');scroll.tabIndex=0;
+    const footer=node('footer','aq-hrs-footer'), close=node('button','aq-hrs-foot-close','إغلاق'), next=node('button','aq-hrs-next');
+    close.type=next.type='button';
+    const nextCopy=node('span','aq-hrs-next-label'), nextTitle=node('strong');
+    nextCopy.append(node('small','','القراءة التالية'),nextTitle);
+    const chevron=node('span','aq-hrs-next-arrow','‹');chevron.setAttribute('aria-hidden','true');
+    next.append(nextCopy,chevron);footer.append(next,close);
+    sheet.append(header,scroll,footer);
+    function paint(){
+      h.textContent=model.title;date.textContent=model.label;nextTitle.textContent=model.nextTitle;
+      next.hidden=typeof model.next!=='function';
+      paintReading(scroll,model);scroll.scrollTop=0;
+    }
+    paint();document.body.append(sheet);
+    close.addEventListener('click',()=>sheet.close());
+    next.addEventListener('click',()=>{
+      if(!model.next)return;
+      model=model.next();paint();h.focus({preventScroll:true});
+    });
     sheet.addEventListener('close',()=>{sheet.remove();if(origin.isConnected)origin.focus({preventScroll:true});},{once:true});
     sheet.addEventListener('click',e=>{
       if(e.target!==sheet)return;const b=sheet.getBoundingClientRect();
       if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)sheet.close();
     });
-    sheet.showModal();x.focus({preventScroll:true});return true;
+    sheet.showModal();h.focus({preventScroll:true});return true;
   }
   window.AqOpenHomeForecastSheet=showForecast;
 })();

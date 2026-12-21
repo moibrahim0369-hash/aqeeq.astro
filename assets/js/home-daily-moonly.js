@@ -1805,13 +1805,23 @@
       var homeReading=e.target.closest('a.aq-home-sign-expanded[data-daily]');
       if(homeReading&&s.hasAttribute('data-home-sign-rail')&&e.button===0&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&window.AqOpenHomeForecastSheet){
         try{
-          var at=forecastClock(),week=homePeriod==='week',model=week?periodCard(dsign,3):dailyCard(dsign,1);
-          var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-dsign+12)%12;
-          model.title='توقعات برج '+DS[dsign];
-          model.label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
-          model.week=week;
-          if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
-          if(window.AqOpenHomeForecastSheet(homeReading,model)){e.preventDefault();return;}
+          var at=forecastClock(),week=homePeriod==='week';
+          var label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
+          function makeHomeReading(sign){
+            var priorAt=forecastCardAt,model,nextSign=(sign+1)%DS.length;
+            forecastCardAt=at;
+            try{
+              model=week?periodCard(sign,3):dailyCard(sign,1);
+              var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-sign+12)%12;
+              if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
+            }finally{forecastCardAt=priorAt;}
+            model.title='توقعات برج '+DS[sign];
+            model.label=label;model.week=week;
+            model.nextTitle='برج '+DS[nextSign];
+            model.next=function(){return makeHomeReading(nextSign);};
+            return model;
+          }
+          if(window.AqOpenHomeForecastSheet(homeReading,makeHomeReading(dsign))){e.preventDefault();return;}
         }catch(_){ /* Keep the original forecast URL available if the sheet cannot open. */ }
       }
       if (e.target.closest('a.dfx-highlight, a.aq-home-sign-card')) return;
