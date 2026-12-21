@@ -34,7 +34,21 @@ try{
   await picker.first().waitFor({state:'visible',timeout:30000});
   assert.equal(await picker.count(),12);
   assert.equal(await page.locator('[data-aq-forecast-hub-way]').count(),0);
-  assert.equal(await page.locator('#picker .horo-sky-mark').count(),12);
+  const rail=page.locator('#picker');
+  assert.deepEqual(await rail.locator('.horo-rail-sketch').evaluateAll(nodes=>nodes.map(x=>x.dataset.horoSign)),Array.from({length:12},(_,i)=>String(i+1)));
+  const railLayout=await rail.evaluate(el=>{
+   el.scrollLeft=0;
+   const bounds=el.getBoundingClientRect();
+   const tiles=[...el.querySelectorAll('.sg-pick')].map(x=>x.getBoundingClientRect());
+   return {rows:new Set(tiles.map(x=>Math.round(x.top))).size,overflow:el.scrollWidth>el.clientWidth,
+     peek:tiles[3].left<bounds.left && tiles[3].right>bounds.left};
+  });
+  assert.equal(railLayout.rows,1);
+  assert(railLayout.overflow);
+  if(width<=600) assert(railLayout.peek);
+  await rail.evaluate(el=>el.scrollLeft=-el.scrollWidth);
+  await picker.last().click();
+  assert.equal(await picker.last().getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
   // No image fetch is allowed; the correct drawing must already be present at the next paint.
   const switchOnFirstFrame = index => page.evaluate(index=>new Promise(resolve=>{
@@ -55,6 +69,7 @@ try{
   assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
   const hero=page.locator('#signs .horo-overview');
   assert.equal(await hero.getByRole('heading').textContent(),'توقعات برجك');
+  assert.equal(await hero.locator('.horo-picker-jump').count(),0);
   assert.match(await hero.locator('p').textContent(),/لليوم والأسبوع والشهر والسنة.*العبورات والزوايا/);
   assert(await hero.evaluate(el=>el.getBoundingClientRect().bottom <= document.querySelector('#sg-cur > .sg-bar').getBoundingClientRect().top+1));
   const signTitle=page.locator('#sg-cur .horo-sign-line');
@@ -66,7 +81,7 @@ try{
   assert.equal(await hero.getByRole('heading').evaluate(x=>getComputedStyle(x,'::before').display),'none');
 
   assert.equal(await page.locator('#signs .center > .aq-sky-pulse-title').isVisible(),false);
-  const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
+  const jump=page.locator('#sg-cur > .sg-bar').getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
   const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
    const title=el.getBoundingClientRect(), group=el.closest('.sg-bar'), banner=group.getBoundingClientRect();
@@ -186,7 +201,7 @@ try{
     if(width===390 && i===0) await sheet.locator('[role=dialog]').screenshot({path:'horoscope-ui-preview/390-featured-reading.png'});
     await sheet.locator('.aqm-foot-close').click();
     await sheet.waitFor({state:'hidden'});
-    assert(await featured.evaluate(el=>el===document.activeElement));
+    await featured.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
    }
    const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button:not([hidden])')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
    assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));
@@ -227,7 +242,7 @@ try{
      assert.equal(await dialog.locator('.aq-hrs-date').textContent(),date);
      await dialog.locator('.aq-hrs-foot-close').click();
      await dialog.waitFor({state:'hidden'});
-     assert(await card.evaluate(el=>el===document.activeElement));
+     await card.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
      continue;
     }
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"visible",timeout:30000});

@@ -1,4 +1,4 @@
-/* Use the existing illustrated Home sign badges on the forecast banner only. */
+/* Use the same illustrated Home sign badges on the forecast banner and rail. */
 (() => {
   'use strict';
   const root = document.querySelector('#signs[data-aq-horoscope-page]');
@@ -54,6 +54,34 @@
     const dates = date.textContent.trim().replace(/^المواليد:\s*/,'').split(/\s*[-–—−]\s*/);
     if (dates.length === 2 && dates.every(Boolean)) date.textContent = 'مواليد برج '+name+' من '+dates[0]+' إلى '+dates[1];
     badge.replaceChildren(illustration(index));
+  }
+  const picker = root.querySelector('#picker');
+  let lastSelected = null;
+  function updateRail(){
+    const tiles = [...picker.querySelectorAll('.sg-pick')];
+    if (tiles.length !== signs.length || root.dataset.mode === 'traits') return;
+    tiles.forEach((tile,index)=>{
+      const badge = tile.querySelector(':scope > .sg-bd');
+      if (!badge || badge.querySelector('.horo-rail-sketch')) return;
+      const art = illustration(index);
+      art.classList.replace('horo-sign-sketch','horo-rail-sketch');
+      badge.prepend(art);
+    });
+    const selected = tiles.find(tile=>tile.getAttribute('aria-pressed') === 'true');
+    if (!selected || selected === lastSelected) return;
+    lastSelected = selected;
+    // Scroll just the horizontal rail: changing signs must not move the page.
+    requestAnimationFrame(()=>{
+      if (!selected.isConnected || selected !== lastSelected) return;
+      const outer = picker.getBoundingClientRect(), inner = selected.getBoundingClientRect();
+      if (inner.left < outer.left || inner.right > outer.right) {
+        picker.scrollBy({left:(inner.left+inner.right-outer.left-outer.right)/2,behavior:'instant'});
+      }
+    });
+  }
+  if (picker) {
+    new MutationObserver(updateRail).observe(picker,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+    updateRail();
   }
   new MutationObserver(update).observe(identity,{subtree:true,childList:true});
   update();
