@@ -11,6 +11,9 @@
   const hour=3600000, day=24*hour;
   // Limit sampling to the same fast/common bodies and horizons used by Live Sky's transit reader.
   const bounds={moon:[3,5],sun:[12,40],mercury:[12,60],venus:[18,75],mars:[24,95],jupiter:[72,455],saturn:[168,1120]};
+  // Slow bodies intentionally avoid thousands of synchronous ephemeris calls on the main thread.
+  // The reader provides the dated next ingress; these are typical whole-sign stays, not countdowns.
+  const slowStay={uranus:'نحو 7 سنوات',neptune:'نحو 14 سنة',pluto:'12–31 سنة'};
   const digits=new Intl.NumberFormat('ar-EG-u-nu-latn',{useGrouping:false});
   const western=value=>value.replace(/[٠-٩۰-۹]/g,n=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(n)%10));
   let snapshot=null, queued=false;
@@ -98,6 +101,13 @@
     }
     let chip=button.querySelector('.aq-sky-stay-chip');
     if(!chip){chip=node('span','aq-sky-stay-chip');button.append(chip);}
+    if(slowStay[k]){
+      const label='متوسط البقاء: '+slowStay[k];
+      if(chip.textContent!==label)chip.textContent=label;
+      chip.dataset.state='ready';chip.classList.remove('is-near-exit');
+      chip.title='متوسط مدة العبور في البرج، وليس الوقت المتبقي. افتح التفاصيل لموعد الانتقال.';
+      return;
+    }
     if(!time||!bounds[k]||idx<0||typeof window.AqTransit?.bodies!=='function'){
       showDuration(chip,time?.ms,null);
       return;
