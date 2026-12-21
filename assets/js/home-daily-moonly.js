@@ -1807,6 +1807,9 @@
         try{
           var at=forecastClock(),week=homePeriod==='week';
           var label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
+          var cairoParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
+          var cairo={};cairoParts.forEach(function(p){if(p.type!=='literal')cairo[p.type]=Number(p.value);});
+          var questionDay=Math.floor(Date.UTC(cairo.year,cairo.month-1,cairo.day)/864e5);
           function makeHomeReading(sign){
             var priorAt=forecastCardAt,model,nextSign=(sign+1)%DS.length;
             forecastCardAt=at;
@@ -1814,6 +1817,8 @@
               model=week?periodCard(sign,3):dailyCard(sign,1);
               var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-sign+12)%12;
               if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
+              var questions=window.AqSky&&window.AqSky.HQ&&window.AqSky.HQ[moonHouse];
+              if(questions&&questions.length)model.question=questions[((questionDay+sign)%questions.length+questions.length)%questions.length];
             }finally{forecastCardAt=priorAt;}
             model.title='توقعات برج '+DS[sign];
             model.label=label;model.week=week;
