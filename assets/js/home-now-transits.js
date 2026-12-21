@@ -330,7 +330,8 @@
       if(!group.length)return '';
       var headingId='aq-general-school-'+school;
       return '<section class="nt-home-school" data-nt-home-school="'+school+'" aria-labelledby="'+headingId+'">'+
-        '<header class="aq-general-school-head"><h2 id="'+headingId+'">'+HOME_SCHOOLS[school]+'</h2></header>'+
+        '<header class="aq-general-school-head"><h2 id="'+headingId+'">'+HOME_SCHOOLS[school]+'</h2>'+
+        '<a class="aq-general-school-all" href="'+esc(skyURL(new URLSearchParams({school:school})))+'" aria-label="عرض كل '+HOME_SCHOOLS[school]+' في صفحة السماء">عرض الكل</a></header>'+
         '<div class="nt-track" tabindex="0" role="group" aria-label="بطاقات العبورات">'+
         group.map(function(it){return homeCard(it,school,at);}).join('')+'</div></section>';
     }).join('');
