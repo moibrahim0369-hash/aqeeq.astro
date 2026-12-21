@@ -76,4 +76,5 @@ html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-s
     display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;
   }
 }
-body.aq-sky-footer-ready #sky > footer.aqf {display:none!important}
+body.aq-sky-footer-ready #sky > footer.aqf,
+body.aq-sky-footer-ready > footer.foot {display:none!important}

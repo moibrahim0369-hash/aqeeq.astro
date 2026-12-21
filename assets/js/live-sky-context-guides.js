@@ -192,7 +192,8 @@
 
   async function useSiteFooter() {
     const legacy = one('body > footer.foot');
-    if (!legacy || one('#site-footer')) return;
+    const sky = one('#sky');
+    if (!sky || !legacy || one('#site-footer')) return;
     try {
       const res = await fetch('/assets/partials/live-sky-site-footer.html', {credentials:'same-origin'});
       if (!res.ok) return;
@@ -211,7 +212,8 @@
           // Retain the original bound button and its method of activation.
           if (original && newSlot) newSlot.replaceWith(original);
         }
-        legacy.replaceWith(footer);
+        // Live Sky scrolls inside its own scene; keep the footer in that scrollport.
+        sky.append(footer);
         document.body.classList.add('aq-sky-footer-ready');
         const news = document.createElement('script');
         news.src = '/assets/js/home-footer-newsletter.js?v=1';
