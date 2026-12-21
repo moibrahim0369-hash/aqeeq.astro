@@ -102,6 +102,7 @@
     display:block!important; grid-template-rows:1fr!important; visibility:visible!important; opacity:1!important;
     max-height:none!important; height:auto!important; overflow:visible!important; transform:none!important;
     pointer-events:auto!important; transition:none!important;
+    grid-column:1 / -1!important; justify-self:stretch!important; width:100%!important; max-width:none!important; min-width:0!important;
   }
   /* Match the Home zodiac tiles, including the visible next card on phones. */
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker {
@@ -112,14 +113,19 @@
     scrollbar-width:thin;scrollbar-color:#b9a58c transparent;
     background:none!important;border:0!important;box-shadow:none!important;
   }
+  @media(min-width:760px){
+    #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker{
+      display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;overflow:visible!important;
+    }
+  }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick {
     display:grid!important;place-items:center!important;gap:1px!important;
     flex:1 0 clamp(63px,19vw,79px)!important;box-sizing:border-box!important;
     min-height:77px!important;min-width:0!important;width:auto!important;padding:4px!important;
     border:1px solid #ded0ba!important;border-radius:13px!important;
-    background:linear-gradient(150deg,#fff,#faf7f0)!important;color:#571e32!important;
+    background:#fffdf8!important;color:#571e32!important;
     font:850 .85rem/1.45 Cairo,sans-serif!important;text-align:center!important;cursor:pointer;
-    box-shadow:inset 0 1px 0 #fff!important;transform:none!important;transition:none!important;
+    box-shadow:none!important;transform:none!important;transition:none!important;
   }
   @media(max-width:600px){
     #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick {
@@ -129,8 +135,8 @@
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick::before,
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick::after {content:none!important}
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick[aria-pressed="true"] {
-    background:#621c37!important;border-color:#744752!important;color:#fff7eb!important;
-    box-shadow:inset 0 1px 0 #ffffff30!important;
+    background:#f7edf0!important;border-color:#925970!important;color:#571e32!important;
+    box-shadow:none!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick:focus-visible {
     outline:2px solid #6a2740;outline-offset:1px;
@@ -140,7 +146,7 @@
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-pick > .sg-bd {
     display:grid!important;place-items:center!important;width:41px!important;height:41px!important;
-    border:0!important;border-radius:50%!important;background:#fffcf5!important;box-shadow:none!important;
+    border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;
   }
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .sg-bd:has(.horo-rail-sketch) > :not(.horo-rail-sketch) {display:none!important}
   #signs[data-aq-horoscope-page]:not([data-mode="traits"]) #picker .horo-rail-sketch {

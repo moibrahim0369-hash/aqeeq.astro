@@ -41,7 +41,7 @@
   const requestedPeriod = args.get('forecast');
   let prior = -1, applied = false;
   let active = Object.hasOwn(periods,requestedPeriod), nativeSelection = 'pulse';
-  let bannerDate, bannerYear;
+  let bannerDate, bannerDay, bannerYear;
   let dayActive = hasDay && !active;
   const linkTemplate = hasDay && document.getElementById('horo-link-template');
 
@@ -901,29 +901,59 @@
     const signBanner=page.querySelector('#sg-cur > .sg-bar');
     if (signBanner && !signBanner.contains(bannerDate)) {
       const meta = make('div','','horo-banner-period-meta');
-      const dateLabel = make('label','','horo-banner-date');
-      dateLabel.append(make('span','التاريخ'));
-      bannerDate = make('input');
-      bannerDate.type = 'date';
-      // Forecast dates stay one native control, not the global birth-date fields.
-      bannerDate.__aqAr = true;
-      bannerDate.__aqds = true;
-      bannerDate.min = '1900-01-01';
-      bannerDate.max = '2100-12-31';
-      bannerDate.setAttribute('aria-label','تاريخ التوقعات');
-      dateLabel.append(bannerDate);
+      bannerDate = make('button','','horo-banner-date');
+      bannerDate.type = 'button';
+      bannerDate.setAttribute('aria-haspopup','dialog');
+      const icon = make('span','','horo-calendar-icon');
+      icon.setAttribute('aria-hidden','true');
+      icon.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
+      bannerDay = make('time','','horo-banner-day');
+      bannerDate.append(icon,make('span','عرض تقويم الشهر'),bannerDay);
       bannerYear = make('a','السنة','horo-banner-year');
       bannerYear.hidden = true;
-      meta.append(dateLabel,bannerYear);
+      meta.append(bannerDate,bannerYear,make('small','تصفّح أيام الجمال والسفر وأنشطة أخرى.','horo-banner-calendar-hint'));
       signBanner.append(meta);
-      bannerDate.addEventListener('change',()=>{
-        if (location.hash !== '#signs' || page.dataset.mode === 'traits' || !bannerDate.value || !bannerDate.checkValidity() || !window.AqDay?.set) return;
-        const [y,m,d] = bannerDate.value.split('-').map(Number);
-        const localNoon = new Date(y,m-1,d,12);
-        if (localNoon.getFullYear()!==y || localNoon.getMonth()!==m-1 || localNoon.getDate()!==d) return;
-        window.AqDay.set(localNoon.getTime());
-        pane.querySelector('#sgf-day-tab')?.click();
-        refresh();
+      bannerDate.addEventListener('click',()=>{
+        if (location.hash !== '#signs' || page.dataset.mode === 'traits' || !window.AqDay?.set) return;
+        if (typeof window.AqOpenHomeCalendar !== 'function') {
+          location.assign('/#dfx');
+          return;
+        }
+        window.AqOpenHomeCalendar({
+          get:()=>window.AqDay.get(),
+          set:ms=>{
+            window.AqDay.set(ms);
+            pane.querySelector('#sgf-day-tab')?.click();
+            refresh();
+          }
+        });
+        const dialog=document.getElementById('dfx-calpage');
+        if (dialog) {
+          dialog.setAttribute('aria-label','تقويم الشهر');
+          const close=dialog.querySelector('.dfx-cp-x');
+          close?.focus({preventScroll:true});
+          dialog.addEventListener('keydown',e=>{
+            if(e.key==='Escape'){
+              e.preventDefault();
+              dialog.querySelector('.dfx-cp-x')?.click();
+            } else if(e.key==='Tab'){
+              const controls=[...dialog.querySelectorAll('button:not(:disabled)')];
+              const next=e.shiftKey?controls.at(-1):controls[0];
+              if(document.activeElement===(e.shiftKey?controls[0]:controls.at(-1))){
+                e.preventDefault();
+                next?.focus();
+              }
+            }
+          });
+          const restore = new MutationObserver(()=>{
+            if(!dialog.isConnected){
+              restore.disconnect();
+              bannerDate?.focus({preventScroll:true});
+            }
+          });
+          // The parent only changes when a page-level overlay is mounted or removed.
+          restore.observe(document.body,{childList:true});
+        }
       });
     }
   }
@@ -946,7 +976,10 @@
     if (bannerDate && bannerYear) {
       const selected = new Date(window.AqDay?.get() ?? Date.now());
       const iso = [selected.getFullYear(),selected.getMonth()+1,selected.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
-      if (bannerDate.value !== iso) bannerDate.value = iso;
+      if (bannerDay.dateTime !== iso) {
+        bannerDay.dateTime=iso;
+        bannerDay.textContent=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'short'}).format(selected);
+      }
       const year = '/signs/'+signs[index]+'/year/';
       if (bannerYear.getAttribute('href') !== year) bannerYear.href = year;
       if (bannerYear.hidden) bannerYear.hidden = false;

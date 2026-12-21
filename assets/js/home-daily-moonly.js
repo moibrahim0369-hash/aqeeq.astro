@@ -841,14 +841,14 @@
     var choice=homePeriods.find(function(p){return p[0]===homePeriod;}); return choice ? choice[1] : 'تاريخ مختار';
   }
   function homeRailMarkup() {
-    var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="تغيير تاريخ التوقعات" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">التاريخ</span><time class="aq-hr-date-value"></time></button>';
+    var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="عرض تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">عرض تقويم الشهر</span><time class="aq-hr-date-value"></time></button>';
     return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك، وقراءتك جاهزة بالأسفل.</p>'+
       '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
       }).join('')+'</div>'+
       '<div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
         return '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
-      }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'</div></div><div class="dfx-trk"></div>';
+      }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'<small class="aq-hr-calendar-hint">تصفّح أيام الجمال والسفر وأنشطة أخرى.</small></div></div><div class="dfx-trk"></div>';
   }
   function revealHomeSign(rail, choice) {
     if(!rail||!choice)return;
