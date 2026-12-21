@@ -1,0 +1,22 @@
+/* Keep the educational layouts consistent even under older calculator styles. */
+@layer aqPublicNativeGuide {
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) {
+    box-sizing:border-box!important;background:#fff!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    text-align:start!important;max-inline-size:none!important;inline-size:100%!important;
+    padding:clamp(16px,4vw,42px) clamp(16px,4vw,44px) clamp(26px,4vw,52px)!important;
+  }
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide)::before {
+    content:""!important;display:block!important;inline-size:min(54%,280px)!important;block-size:2px!important;
+    margin:0 auto clamp(22px,4vw,34px)!important;border:0!important;border-radius:999px!important;background:#b58947!important;
+  }
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) :is(h1,h2,h3,h4,dt) {
+    font-family:Cairo,Tahoma,sans-serif!important;font-weight:800!important;line-height:1.45!important;letter-spacing:normal!important;
+    text-align:start!important;color:#293d30!important;-webkit-text-fill-color:#293d30!important;
+  }
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(h1,h2) {font-size:clamp(27px,5.5vw,45px)!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(h3,h4,dt) {font-size:clamp(19px,3.4vw,25px)!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(p,li,dd) {color:#40372f!important;line-height:1.75!important}
+  html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) a {color:#3e5945!important;text-decoration:underline!important;text-underline-offset:.2em}
+  html body [data-aq-sf-native-guide]:has(> .aq-sf-footer-slot) > footer.aqf {display:none!important}
+}
