@@ -43,7 +43,7 @@
     window.__aqVedicStandaloneRuntime = true;
     repairSharedStubs();
     loadScript('/assets/dist/aq-bundle-js2-bdeaca2ae4.js?v=20261221-birth-validation', () => {
-      loadScript('/assets/js/aq-bundle-7-7c0095ea3d.js?v=20261221-vedic-precision', () => {
+      loadScript('/assets/js/aq-bundle-7-7c0095ea3d.js?v=20261221-vedic-source-guard', () => {
         document.dispatchEvent(new Event('aqeeq:vedic-runtime-ready'));
       });
     });
