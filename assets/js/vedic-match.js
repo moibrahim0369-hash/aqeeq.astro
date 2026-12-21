@@ -89,6 +89,7 @@
       // about one nakshatra and can cross several scoring boundaries.
       throw new Error('لإصدار نتيجة توافق دقيقة لـ'+label+'، نحتاج وقت الميلاد. لا نعتمد الساعة 12 ظهرًا كوقت مفترض.');
     }
+    window.Astro.vedicSky(utcMs); // Do not generate a Vedic match from a fallback ephemeris.
     var ch = window.Astro.chart({ utcMs: utcMs, lat: lat, lon: lon, hs: 'placidus', known: known });
     var off2 = ayanOf(ch), moon = bodyOf(ch, 'moon'), mars = bodyOf(ch, 'mars'), jup = bodyOf(ch, 'jupiter');
     return {

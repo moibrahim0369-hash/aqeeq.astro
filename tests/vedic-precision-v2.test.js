@@ -183,3 +183,26 @@ test('manual birth inputs share the civil calendar validator and bound the offse
  assert.throws(()=>A.localToUtcMs(2001,2,29,7,16,'UTC'));
  assert.throws(()=>A.localToUtcMs(2000,2,29,24,0,'UTC'));
 });
+
+
+test('pinned Astronomy Engine binary is identical in browser and server',()=>{
+ const crypto=require('node:crypto'),browser=read('astronomy.min.js'),server=read('supabase/functions/_shared/astronomy-engine.js');
+ assert.equal(crypto.createHash('sha256').update(browser).digest('hex'),'d1b3ab4b86aa409f78c0f0d95162a847496cba7e938eb6f4712cf9c1c45f4a2e');
+ assert.ok(server.includes(browser),'Server astronomy engine must include the pinned browser library unchanged');
+});
+test('Vedic sidereal chart refuses fallback and verifies original unrounded longitudes',()=>{
+ const f='assets/js/extended-astro-charts.js';
+ const extract=s=>s.match(/function siderealChart\(natal\)\{[\s\S]*?\n  \}/)[0];
+ const src=extract(read(f));assert.equal(extract(read('assets/js/aq-bundle-7-7c0095ea3d.js')),src);
+ const sidereal=vm.runInNewContext('('+src+')',{Astro:A,ayanamsa:A.lahiriAyanamsa,norm:A.norm,Math,Number,Array});
+ for(const d of ['1900-01-01T12:00:00Z','1950-07-01T01:00:00Z','1999-09-25T04:16:00Z','2026-12-21T00:00:00Z','2100-12-31T23:59:00Z']){
+   const utcMs=Date.parse(d),ch=A.chart({utcMs,lat:30,lon:31,known:true,hs:'whole'});
+   assert.ok(Number.isFinite(sidereal({utcMs,ch}).asc));
+   assert.ok(Number.isFinite(sidereal({ch}).asc));
+   const wrong={...ch,bodies:ch.bodies.map(b=>b.key==='moon'?{...b,lon:b.lon+0.01}:b)};
+   assert.throws(()=>sidereal({utcMs,ch:wrong}),/تعذر التحقق/);
+ }
+ const utcMs=Date.parse('1999-09-25T04:16:00Z'),ch=A.chart({utcMs,lat:30,lon:31,known:true,hs:'whole'});
+ const previous=sb.Astronomy;try{sb.Astronomy=undefined;assert.throws(()=>sidereal({utcMs,ch}),/تعذر حساب/);}finally{sb.Astronomy=previous;}
+ assert.ok(read('assets/js/vedic-match.js').includes('window.Astro.vedicSky(utcMs);'));
+});

@@ -424,6 +424,17 @@
     return Astro.lahiriAyanamsa(jde);
   }
   function siderealChart(natal){
+    // Check the original geocentric positions before deriving any Vedic chart.
+    // Chart-only callers carry the same TT instant; recover its UTC instant.
+    const jde=natal.ch.jde;
+    let jd=jde;
+    for(let i=0;i<3;i++)jd=jde-Astro.deltaT(Astro.yearOf(jd))/86400;
+    const ms=Number.isFinite(natal.utcMs)?natal.utcMs:Astro.msFromJd(jd);
+    const verified=Astro.vedicSky(ms);
+    if(Math.abs(verified.jde-jde)>1e-7||verified.bodies.some(b=>{
+      const prior=natal.ch.bodies.find(p=>p.key===b.key);
+      return !prior||!Number.isFinite(prior.lon)||Math.abs(Astro.d180(prior.lon-b.lon))>1e-5;
+    }))throw new Error('تعذر التحقق من دقة مواضع الميلاد. أعد حساب الخريطة بعد تحميل المحرك الفلكي.');
     const offset=ayanamsa(natal.ch.jde),ch={...natal.ch,ayanamsa:offset,sidereal:true};
     ch.bodies=natal.ch.bodies.map(b=>({...b,lon:norm(b.lon-offset),sign:Math.floor(norm(b.lon-offset)/30)}));
     if(ch.known){
