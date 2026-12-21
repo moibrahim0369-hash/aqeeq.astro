@@ -317,12 +317,11 @@
     });
   }
   function homeTransitBanner(school) {
-    var info=HOME_SCHOOLS[school], href=skyURL(new URLSearchParams({school:school}));
-    return '<header class="aq-general-school-head"><div><h3>'+info.label+'</h3><p>'+info.note+'</p></div>'+
-      '<a class="aq-general-school-link" href="'+esc(href)+'" aria-label="'+esc(info.action)+' في صفحة السماء الآن">عرض الكل <span aria-hidden="true">←</span></a></header>';
+    var info=HOME_SCHOOLS[school];
+    return '<header class="aq-general-school-head"><h3>'+info.label+'</h3><p>'+info.note+'</p></header>';
   }
   function renderHome(items, at) {
-    HOME.innerHTML = '<header class="aq-general-impact-head"><h2 id="aq-general-impact-title">التأثير الفلكي العام</h2><p>العبورات والزوايا الجارية في السماء، لا تخص برجًا بعينه.</p></header>'+Object.keys(HOME_SCHOOLS).map(function(school){
+    HOME.innerHTML = '<header class="aq-general-impact-head"><h2 id="aq-general-impact-title">العبورات الفلكية العامة وتأثيرها</h2><p>العبورات والزوايا الجارية في السماء، لا تخص برجًا بعينه.</p><a class="aq-general-school-link" href="/live-sky/" aria-label="عرض العبورات الفلكية العامة في صفحة السماء الآن">عرض العبورات الفلكية العامة <span aria-hidden="true">←</span></a></header>'+Object.keys(HOME_SCHOOLS).map(function(school){
       var group=homeSchoolItems(items,school);
       if(!group.length)return '';
       var info=HOME_SCHOOLS[school];
