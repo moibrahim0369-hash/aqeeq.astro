@@ -950,15 +950,16 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
 @layer aqHomeSignCard {
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track > .aq-rich-event,
   html[data-aqr="home"] body #home.aqh #nowtr .nt-home-school .nt-track > .nt-card.nt-editorial{
-    height:auto!important;min-height:clamp(322px,86vw,370px)!important;max-height:none!important;
+    height:auto!important;min-height:clamp(334px,90vw,380px)!important;max-height:none!important;
+    grid-template-rows:auto minmax(min-content,1fr) auto!important;
   }
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track .aq-z-prose,
   html[data-aqr="home"] #home #nowtr .nt-home-school .nt-ed-preview{
-    display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:5!important;line-clamp:5;
     mask-image:none!important;-webkit-mask-image:none!important;clip-path:none!important;
     color:#281f23!important;-webkit-text-fill-color:currentColor!important;
-    font:650 clamp(.94rem,4.15vw,1.07rem)/1.75 Cairo,sans-serif!important;
-    flex:0 1 auto;min-height:0;overflow:hidden;
+    font:620 clamp(.94rem,4.15vw,1.07rem)/1.75 Cairo,sans-serif!important;
+    min-height:0!important;max-height:8.75em!important;flex:0 0 auto!important;overflow:hidden!important;
   }
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track .aq-z-read,
   html[data-aqr="home"] #home #nowtr .nt-home-school .nt-ed-cta{
