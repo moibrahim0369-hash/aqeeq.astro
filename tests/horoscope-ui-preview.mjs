@@ -201,7 +201,7 @@ try{
     if(width===390 && i===0) await sheet.locator('[role=dialog]').screenshot({path:'horoscope-ui-preview/390-featured-reading.png'});
     await sheet.locator('.aqm-foot-close').click();
     await sheet.waitFor({state:'hidden'});
-    assert(await featured.evaluate(el=>el===document.activeElement));
+    await featured.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
    }
    const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button:not([hidden])')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
    assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));
@@ -242,7 +242,7 @@ try{
      assert.equal(await dialog.locator('.aq-hrs-date').textContent(),date);
      await dialog.locator('.aq-hrs-foot-close').click();
      await dialog.waitFor({state:'hidden'});
-     assert(await card.evaluate(el=>el===document.activeElement));
+     await card.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
      continue;
     }
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"visible",timeout:30000});
