@@ -5,6 +5,7 @@
     career:'M3 8h18v12H3zM8 8V5h8v3M3 13h18m-11 0v2h4v-2',
     money:'M3 6h18v12H3zM7 9H6v2m11 4h1v-2m-3-1a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
     social:'M4 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm6 13v-2a4 4 0 0 0-3-4m0-11a4 4 0 0 1 0 8',
+    family:'M3 11l9-7 9 7M5 10v10h14V10m-7 8s-3-1.9-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.1-3 4-3 4Z',
     other:'M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z'
   };
   const featured=new Map([
@@ -27,9 +28,10 @@
     }
     return box;
   }
-  function area(title,kind,summary,paras,original,score){
-    const preview=paras[0]||'';
-    const rest=paras.slice(preview&&preview!==summary?1:0);
+  function area(title,kind,summary,paras,original,score,inlinePreview=true){
+    const distinct=paras.filter(p=>p.trim()&&p.trim()!==summary?.trim());
+    const preview=inlinePreview?(distinct[0]||''):'';
+    const rest=distinct.slice(preview?1:0);
     const card=node(rest.length?'details':'article','aq-hrs-area');card.dataset.area=kind;
     const top=node(rest.length?'summary':'div','aq-hrs-area-head');
     const about=node('span','aq-hrs-area-copy');
@@ -49,7 +51,7 @@
     if(preview&&preview!==summary)about.append(node('span','aq-hrs-area-preview',preview));
     top.append(icon(kind,original),about);card.append(top);
     if(rest.length){
-      top.append(node('span','aq-hrs-expand','عرض التفاصيل'));
+      top.append(node('span','aq-hrs-expand','عرض المزيد من القراءة'));
       const body=node('div','aq-hrs-area-detail');
       rest.forEach(p=>body.append(node('p','',p)));card.append(body);
     }
@@ -81,7 +83,17 @@
       leading.set('money',area('المال','money',model.money?'الموارد والالتزامات في خريطة اليوم.':note,
         model.money?[note]:[]));
     }
-    for(const key of ['love','career','money','social'])if(leading.has(key))areas.append(leading.get(key));
+    // Work, love and health already have their detailed cards. Family is the
+    // only distinct domain in the older energy summary; bring just that one in.
+    const family=Array.from(data.querySelectorAll('.dfx-en .dfx-ac')).find(
+      entry=>entry.querySelector('.dfx-ac-t b')?.textContent.trim()==='طاقتك في العائلة');
+    if(family){
+      const summary=family.querySelector('.dfx-ac-t i')?.textContent;
+      const paras=Array.from(family.querySelectorAll('.dfx-ac-b p'),p=>p.textContent);
+      const score=family.querySelector('.dfx-rgc b')?.textContent.trim();
+      leading.set('family',area('العائلة','family',summary,paras,null,score,false));
+    }
+    for(const key of ['love','career','money','social','family'])if(leading.has(key))areas.append(leading.get(key));
     areas.append(...extras);
     if(areas.childElementCount)scroll.append(node('h3','aq-hrs-section-title','جوانب القراءة'),areas);
     const deeper=node('section','aq-hrs-deeper');
