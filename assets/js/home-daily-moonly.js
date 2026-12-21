@@ -810,20 +810,20 @@
   function openCal(day, onPick) {
     day = day || window.AqDay;
     calMonth = null; var pg = document.getElementById('dfx-calpage'); if (pg) pg.remove();
-    pg = document.createElement('div'); pg.id = 'dfx-calpage'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.innerHTML = calendar(day); document.body.appendChild(pg); document.documentElement.classList.add('dfx-lock');
+    pg = document.createElement('div'); pg.id = 'dfx-calpage'; if(onPick)pg.setAttribute('data-home-forecast-calendar',''); pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.innerHTML = calendar(day); document.body.appendChild(pg); document.documentElement.classList.add('dfx-lock');
     pg.addEventListener('click', function (e) {
       var fc = e.target.closest('.dfx-fc'); if (fc) { calF = calF === +fc.dataset.f ? -1 : +fc.dataset.f; pg.innerHTML = calendar(day); return; }
       var nv = e.target.closest('.dfx-nav'), dy = e.target.closest('.dfx-day'), x = e.target.closest('.dfx-cp-x');
       if (nv) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + (+nv.dataset.nav), 1); pg.innerHTML = calendar(day); return; }
       if (dy && !dy.disabled) { if(onPick)onPick(+dy.dataset.ms); closeCal(); return day.set(+dy.dataset.ms); }
-      if (onPick && e.target.closest('.aq-cal-today')) onPick(Date.now());
+      if (onPick && e.target.closest('.aq-cal-today')) onPick(Date.now(),true);
       if (x) closeCal();
     });
   }
   window.AqOpenHomeCalendar = openCal;
   function closeCal() { var pg = document.getElementById('dfx-calpage'); if (pg) pg.remove(); document.documentElement.classList.remove('dfx-lock'); }
   var homePeriod = 'today', homeStopped = false;
-  var homePeriods = [['yesterday','أمس'],['today','اليوم'],['tomorrow','غدًا'],['week','الأسبوع القادم'],['date','تغيير التاريخ'],['year','السنة']];
+  var homePeriods = [['yesterday','أمس'],['today','اليوم'],['tomorrow','غدًا'],['week','الأسبوع القادم'],['year','السنة'],['date','تغيير التاريخ']];
   function homeRailEnabled() {
     return shortHome && document.documentElement.hasAttribute('data-aq-home-stable');
   }
@@ -840,7 +840,7 @@
     return homePeriods.find(function(p){return p[0]===homePeriod;})[1];
   }
   function homeRailMarkup() {
-    return '<div class="aq-hr-banner"><div class="dfx-head aq-hr-heading"><div class="dfx-sgb aq-hr-title"><span class="dfx-sgi aq-hr-emblem" aria-hidden="true"></span><span class="dfx-sgt"><h2>توقعات</h2><b></b><time class="aq-dfx-title-day aq-hr-when"></time></span></div></div><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك لتعرف توقعاته</p>'+
+    return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك، وقراءتك جاهزة بالأسفل.</p>'+
       '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
       }).join('')+'</div></div>'+
@@ -1808,10 +1808,7 @@
       var dd = e.target.closest('.dfx-daily'); if (dd) return location.assign(readingURL('daily','',1));
       var b = e.target.closest('.dfx-card[data-i]'); if (b && cards[+b.dataset.i]?.slug) return location.assign('/articles/'+encodeURIComponent(cards[+b.dataset.i].slug)+'/');
       var c = e.target.closest('.dfx-chip'); if (c && !c.disabled) return window.AqDay.set(+c.dataset.ms);
-      if(e.target.closest('[data-hr-date]')) return openCal(window.AqDay,function(at){
-        var rel=homeRelativeDate(at);
-        homePeriod=rel==='اليوم'?'today':rel==='أمس'?'yesterday':rel==='غدًا'?'tomorrow':'date';
-      });
+      if(e.target.closest('[data-hr-date]')) return openCal(window.AqDay,function(_at, reset){homePeriod=reset?'today':'date';});
       if (e.target.closest('.dfx-calbtn')) openCal();
     }
     s.addEventListener('click', onClick); ts.addEventListener('click', onClick);
