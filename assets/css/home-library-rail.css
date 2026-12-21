@@ -235,6 +235,9 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   html body #home.aqh .aqh-band-arts #aqh-articles #aqh-row2 {
     margin-block-start: 10px !important;
   }
+  html body #home.aqh .aqh-band-arts #aqh-articles #aqh-row2:not([hidden]) {
+    display: block !important;
+  }
   /* A legacy bundle may create the old above-rail heading after startup. */
   #home.aqh #aqh-articles :is(.aqh-row-h,.aqh-all-up,.aqh-all-wrap) {
     display: none !important;
