@@ -24,5 +24,6 @@ html body .aq-sf-footer-slot {
 html body .aq-sf-footer-slot > #site-footer {display:block!important;margin-block-start:0!important}
 html body .aq-sf-native-slot {margin-block-start:24px}
 html body .aq-sf-article-slot {margin-block-start:32px}
+html body #astro-maps.eam-view-result > .aq-sf-native-slot {display:none!important}
 html body > footer.aq-sf-legacy {display:none!important}
 @media print {html body .aq-sf-footer-slot {display:none!important}}
