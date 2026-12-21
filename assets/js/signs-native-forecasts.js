@@ -41,6 +41,7 @@
   const requestedPeriod = args.get('forecast');
   let prior = -1, applied = false;
   let active = Object.hasOwn(periods,requestedPeriod), nativeSelection = 'pulse';
+  let bannerDate, bannerYear;
   let dayActive = hasDay && !active;
   const linkTemplate = hasDay && document.getElementById('horo-link-template');
 
@@ -194,6 +195,30 @@
     jump.type = 'button';
     jump.setAttribute('aria-controls',picker.id);
     signBanner?.append(jump);
+    if (signBanner) {
+      const meta = make('div','','horo-banner-period-meta');
+      const dateLabel = make('label','','horo-banner-date');
+      dateLabel.append(make('span','التاريخ'));
+      bannerDate = make('input');
+      bannerDate.type = 'date';
+      bannerDate.min = '1900-01-01';
+      bannerDate.max = '2100-12-31';
+      bannerDate.setAttribute('aria-label','تاريخ التوقعات');
+      dateLabel.append(bannerDate);
+      bannerYear = make('a','السنة','horo-banner-year');
+      bannerYear.hidden = true;
+      meta.append(dateLabel,bannerYear);
+      signBanner.append(meta);
+      bannerDate.addEventListener('change',()=>{
+        if (!scope() || !bannerDate.value || !bannerDate.checkValidity() || !window.AqDay?.set) return;
+        const [y,m,d] = bannerDate.value.split('-').map(Number);
+        const localNoon = new Date(y,m-1,d,12);
+        if (localNoon.getFullYear()!==y || localNoon.getMonth()!==m-1 || localNoon.getDate()!==d) return;
+        window.AqDay.set(localNoon.getTime());
+        pane.querySelector('#sgf-day-tab')?.click();
+        refresh();
+      });
+    }
     jump.addEventListener('click',()=>{
       if (!scope()) return;
       const selected = picker.querySelector('.sg-pick[aria-pressed="true"]') || picker.querySelector('.sg-pick');
@@ -911,6 +936,14 @@
     }
     const index = choices.findIndex(el => el.getAttribute('aria-pressed') === 'true');
     if (!row || mode?.dataset.sgtab === 'traits' || index < 0) return;
+    if (bannerDate && bannerYear) {
+      const selected = new Date(window.AqDay?.get() ?? Date.now());
+      const iso = [selected.getFullYear(),selected.getMonth()+1,selected.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+      if (bannerDate.value !== iso) bannerDate.value = iso;
+      const year = '/signs/'+signs[index]+'/year/';
+      if (bannerYear.getAttribute('href') !== year) bannerYear.href = year;
+      bannerYear.hidden = false;
+    }
     if (hasDay && !active && (!dayPanel.hidden || nativeSelection === 'transits')) { paintDay(index); return; }
     if (active) paintPeriods(index);
   }
