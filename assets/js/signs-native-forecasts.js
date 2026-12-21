@@ -899,8 +899,10 @@
   }
   function mountForecastBannerControls() {
     const signBanner=page.querySelector('#sg-cur > .sg-bar');
-    if (signBanner && !signBanner.contains(bannerDate)) {
+    if (signBanner && !bannerDate?.isConnected) {
       const meta = make('div','','horo-banner-period-meta');
+      meta.setAttribute('role','group');
+      meta.setAttribute('aria-label','تاريخ التوقعات');
       bannerDate = make('button','','horo-banner-date');
       bannerDate.type = 'button';
       bannerDate.setAttribute('aria-haspopup','dialog');
@@ -912,7 +914,7 @@
       bannerYear = make('a','السنة','horo-banner-year');
       bannerYear.hidden = true;
       meta.append(bannerDate,bannerYear,make('small','تصفّح أيام الجمال والسفر وأنشطة أخرى.','horo-banner-calendar-hint'));
-      signBanner.append(meta);
+      signBanner.before(meta);
       bannerDate.addEventListener('click',()=>{
         if (location.hash !== '#signs' || page.dataset.mode === 'traits' || !window.AqDay?.set) return;
         if (typeof window.AqOpenHomeCalendar !== 'function') {
