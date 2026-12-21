@@ -210,3 +210,61 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
 }
 html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > .aqh-hook:empty { display: none !important; }
 }
+
+
+/* Lower the homepage article block and give both rails one RTL starting edge. */
+@layer aqeeq-home-library-rail {
+  html body #home.aqh .aqh-band-arts #aqh-articles {
+    padding-block-start: clamp(17px, 3vw, 29px) !important;
+  }
+  html body #home.aqh .aqh-band-arts #aqh-articles :is(.aqh-carousel,#aqh-row2) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body #home.aqh .aqh-band-arts #aqh-articles :is(#aqh-track,#aqh-track2) {
+    direction: rtl !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+  }
+  html body #home.aqh .aqh-band-arts #aqh-articles #aqh-row2 {
+    margin-block-start: 10px !important;
+  }
+  /* A legacy bundle may create the old above-rail heading after startup. */
+  #home.aqh #aqh-articles :is(.aqh-row-h,.aqh-all-up,.aqh-all-wrap) {
+    display: none !important;
+  }
+}
+#home.aqh #aqh-articles .aqh-article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0 4px;
+}
+#home.aqh #aqh-articles .aqh-article-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+  width: auto;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: #663245;
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.55;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+#home.aqh #aqh-articles .aqh-article-actions a:is(:hover,:focus-visible) {
+  text-decoration: underline;
+}
