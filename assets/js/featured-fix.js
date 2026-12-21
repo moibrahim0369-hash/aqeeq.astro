@@ -44,6 +44,7 @@ function group(g){
   var w=document.createElement('div');w.className='fc-sec-grid'+(b.c.length>1&&shortRow(b.c.length)?' fc-fit':'');b.c.forEach(function(c){w.appendChild(c)});frag.appendChild(w)});
  g.appendChild(frag);g.setAttribute('data-sec','1');g.__sig=sig(g)}
 function run(){var g=document.getElementById('fc-latest-grid');if(g)group(g)}
-new MutationObserver(function(){setTimeout(run,0)}).observe(document.documentElement,{childList:true,subtree:true});
-setInterval(run,1500);document.addEventListener('DOMContentLoaded',run);
+var host=document.getElementById('fc-list-body'), queued=false;
+if(host){new MutationObserver(function(){if(queued)return;queued=true;setTimeout(function(){queued=false;run()},0)}).observe(host,{childList:true,subtree:true});run()}
+
 })();
