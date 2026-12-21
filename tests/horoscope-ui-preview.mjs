@@ -7,7 +7,8 @@ try{
  for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:1000},deviceScaleFactor:1});
   await page.clock.setFixedTime(new Date('2026-12-20T12:15:00Z'));
-  let homeCards;
+  let homeCards, homeDaily;
+  const domainText=()=>page.locator('.aq-hrs-sheet .aq-hrs-area').allTextContents();
   const identities = selector => page.locator(selector).evaluateAll(cards=>cards.map(c=>[c.querySelector('strong').textContent.trim(),c.getAttribute('href')]));
   if(width===390){
    await page.addInitScript(()=>localStorage.setItem('aq-sky-sign','7'));
@@ -16,6 +17,13 @@ try{
    await cards.first().waitFor({timeout:90000});
    homeCards=await identities('#dfx .aq-home-sign-card[data-aq-slot]');
    assert(homeCards.length>=2);
+   const consent=page.getByRole('button',{name:'رفض',exact:true});
+   if(await consent.isVisible()) await consent.click();
+   await page.locator('#dfx [data-hr-sign="7"]').click();
+   await page.locator('#dfx a.aq-home-sign-expanded[data-daily]').click();
+   await page.locator('.aq-hrs-sheet[open]').waitFor();
+   homeDaily=await domainText();
+   await page.locator('.aq-hrs-foot-close').click();
   }
   await page.route('**/assets/images/report-2027/zodiac/*.svg',route=>route.abort());
   await page.goto('http://127.0.0.1:8765/daily-horoscope/#signs',{waitUntil:'domcontentloaded'});
@@ -25,7 +33,22 @@ try{
   const picker=page.locator('#picker .sg-pick');
   await picker.first().waitFor({state:'visible',timeout:30000});
   assert.equal(await picker.count(),12);
-  assert.equal(await page.locator('#picker .horo-sky-mark').count(),12);
+  assert.equal(await page.locator('[data-aq-forecast-hub-way]').count(),0);
+  const rail=page.locator('#picker');
+  assert.deepEqual(await rail.locator('.horo-rail-sketch').evaluateAll(nodes=>nodes.map(x=>x.dataset.horoSign)),Array.from({length:12},(_,i)=>String(i+1)));
+  const railLayout=await rail.evaluate(el=>{
+   el.scrollLeft=0;
+   const bounds=el.getBoundingClientRect();
+   const tiles=[...el.querySelectorAll('.sg-pick')].map(x=>x.getBoundingClientRect());
+   return {rows:new Set(tiles.map(x=>Math.round(x.top))).size,overflow:el.scrollWidth>el.clientWidth,
+     peek:tiles[3].left<bounds.left && tiles[3].right>bounds.left};
+  });
+  assert.equal(railLayout.rows,1);
+  assert(railLayout.overflow);
+  if(width<=600) assert(railLayout.peek);
+  await rail.evaluate(el=>el.scrollLeft=-el.scrollWidth);
+  await picker.last().click();
+  assert.equal(await picker.last().getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
   // No image fetch is allowed; the correct drawing must already be present at the next paint.
   const switchOnFirstFrame = index => page.evaluate(index=>new Promise(resolve=>{
@@ -46,6 +69,7 @@ try{
   assert(await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>getComputedStyle(el.querySelector('.horo-sign-prefix')).color!==getComputedStyle(el.querySelector('.horo-sign-name')).color));
   const hero=page.locator('#signs .horo-overview');
   assert.equal(await hero.getByRole('heading').textContent(),'توقعات برجك');
+  assert.equal(await hero.locator('.horo-picker-jump').count(),0);
   assert.match(await hero.locator('p').textContent(),/لليوم والأسبوع والشهر والسنة.*العبورات والزوايا/);
   assert(await hero.evaluate(el=>el.getBoundingClientRect().bottom <= document.querySelector('#sg-cur > .sg-bar').getBoundingClientRect().top+1));
   const signTitle=page.locator('#sg-cur .horo-sign-line');
@@ -57,7 +81,7 @@ try{
   assert.equal(await hero.getByRole('heading').evaluate(x=>getComputedStyle(x,'::before').display),'none');
 
   assert.equal(await page.locator('#signs .center > .aq-sky-pulse-title').isVisible(),false);
-  const jump=page.getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
+  const jump=page.locator('#sg-cur > .sg-bar').getByRole('button',{name:'اختر برجك لعرض توقعاتك',exact:true});
   await jump.waitFor({state:'visible',timeout:30000});
   const aligned=await page.locator('#sg-cur .sg-bar-l1 b').evaluate(el=>{
    const title=el.getBoundingClientRect(), group=el.closest('.sg-bar'), banner=group.getBoundingClientRect();
@@ -177,7 +201,7 @@ try{
     if(width===390 && i===0) await sheet.locator('[role=dialog]').screenshot({path:'horoscope-ui-preview/390-featured-reading.png'});
     await sheet.locator('.aqm-foot-close').click();
     await sheet.waitFor({state:'hidden'});
-    assert(await featured.evaluate(el=>el===document.activeElement));
+    await featured.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
    }
    const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button:not([hidden])')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
    assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));
@@ -192,33 +216,41 @@ try{
     const card=page.locator(selectors[i]).first();
     assert.match(await card.textContent(),i===0?/عرض تفاصيل يومك/:/عرض التفاصيل/);
     await card.click();
+    if(i===0){
+     const dialog=page.locator('.aq-hrs-sheet[open]');
+     await dialog.waitFor({timeout:30000});
+     assert.equal(await dialog.locator('#aq-hrs-heading').textContent(),'توقعات برج العقرب');
+     assert(await dialog.getByRole('heading',{name:'نبض يومك',exact:true}).isVisible());
+     assert.equal(await dialog.getByRole('heading',{name:'سؤال اليوم',exact:true}).count(),1);
+     assert.equal(await dialog.locator('.dfx-facts').count(),0);
+     const cards=await domainText();
+     assert(cards.length>=10);
+     if(homeDaily) assert.deepEqual(cards,homeDaily);
+     const colors=await dialog.locator('.aq-hrs-area').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).getPropertyValue('--glass').trim()));
+     assert(new Set(colors).size>=3);
+     assert(await dialog.locator('.aq-hrs-area[data-area="career"] .aq-hrs-score').isVisible());
+     assert.deepEqual(await dialog.locator('.aq-hrs-scroll > :first-child').evaluate(el=>[el.tagName,el.className]),['P','aq-hrs-lead']);
+     assert(await dialog.locator('.aq-hrs-deeper').evaluate(el=>el.nextElementSibling.classList.contains('aq-hrs-section-title')));
+     const more=dialog.locator('.aq-hrs-area[data-area="career"] .aq-hrs-expand');
+     await more.click();
+     assert.equal(await more.getAttribute('aria-expanded'),'true');
+     assert(await more.evaluate(el=>!el.previousElementSibling.hidden && el.previousElementSibling.getBoundingClientRect().bottom<=el.getBoundingClientRect().top));
+     if(width===390) await dialog.screenshot({path:'horoscope-ui-preview/390-score-glass.png'});
+     const date=await dialog.locator('.aq-hrs-date').textContent();
+     await dialog.locator('.aq-hrs-next').click();
+     assert.equal(await dialog.locator('#aq-hrs-heading').textContent(),'توقعات برج القوس');
+     assert.equal(await dialog.locator('.aq-hrs-date').textContent(),date);
+     await dialog.locator('.aq-hrs-foot-close').click();
+     await dialog.waitFor({state:'hidden'});
+     await card.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
+     continue;
+    }
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"visible",timeout:30000});
     assert.equal(await page.locator('#sgs-sheet .horo-sheet-icon').count(),1);
     assert.equal(await page.locator('#sgs-sheet .aqm-sheet-x').isVisible(),false);
     const dialog=page.locator('#sgs-sheet [role=dialog]');
     assert.equal(await dialog.getAttribute('aria-labelledby'),'horo-active-reading');
     assert(await dialog.locator('.aqm-foot-close').isVisible());
-    if(i===0){
-     assert.equal(await dialog.locator('h3').textContent(),'توقعات برجك ونبض يومك');
-     assert(await dialog.getByRole('heading',{name:'نبض يومك',exact:true}).isVisible());
-     assert.equal(await dialog.getByRole('heading',{name:'سؤال اليوم',exact:true}).count(),1);
-     const expected=await page.evaluate(()=>{
-      const raw=window.AqHomeForecastCards(7).read('daily').extra;
-      const doc=new DOMParser().parseFromString(raw,'text/html');
-      return [...doc.querySelectorAll('.dfx-ac-p,.dfx-rgc b')].map(el=>el.textContent.trim());
-     });
-     const actual=await dialog.locator('.horo-score-value').allTextContents();
-     assert(expected.length>=10);
-     assert.deepEqual(actual,expected);
-     const colors=await dialog.locator('.horo-score-ring').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).getPropertyValue('--hs-ring').trim()));
-     assert(new Set(colors).size>=3);
-     assert.equal(await dialog.locator('.sgday-extra[data-horo-score]').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
-     if(width===390){
-      await dialog.locator('.horo-score-ring').first().evaluate(el=>el.closest('details').scrollIntoView({block:'start',behavior:'instant'}));
-      await dialog.screenshot({path:'horoscope-ui-preview/390-score-glass.png'});
-     }
-
-    }
     if(i===1){
      const links=page.locator('#sg-editorial .sgday-card');
      assert.equal(await links.count(),3);

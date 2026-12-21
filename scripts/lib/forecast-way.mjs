@@ -34,10 +34,3 @@ ${forecastNav(slug,period)}</div>`;
     .replace('<p class="sgt-foot">',ends+'\n<p class="sgt-foot">');
   return addTaurusPairPreview(withWay,relative);
 }
-export function withForecastHubWay(html) {
-  if(html.includes('data-aq-forecast-hub-way'))return html;
-  const tag='<section class="sec" id="signs" data-aq-horoscope-page><div class="wrap">';
-  if(!html.includes(tag))throw Error('Missing horoscope hub section');
-  return html.replace('</head>',css+'\n'+script+'\n</head>')
-    .replace(tag,m=>m+`<div data-aq-forecast-hub-way><nav class="aq-fw-crumb" aria-label="أنت هنا"><a href="/">الرئيسية</a>${arrow}<span aria-current="page">توقعات الأبراج</span><span data-aq-fw-crumb-sign hidden></span></nav><a class="aq-fw-hub-direct" data-aq-fw-direct hidden></a></div>`);
-}

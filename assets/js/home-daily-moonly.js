@@ -792,7 +792,7 @@
   }
   function trCards() { return window.AqTransit ? window.AqTransit.active().slice(0, 8) : []; }
   function trSection(list, base) {
-    return '<div class="dfx-head"><a class="dfx-sgb dfx-trb" href="bold.html" aria-label="قراءات بلا قناع، افتح كل المقالات"><span class="dfx-sgi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="dfx-sgt"><h2>قراءات بلا قناع</h2></span><span class="dfx-sgc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>' + (list.length ? '<div class="dfx-track" tabindex="0">' + list.map(function (c, i) {
+    return '<div class="dfx-head"><a class="dfx-sgb dfx-trb" href="/library/?topic=bold" aria-label="عرض مقالات لا يقولها أحد في المكتبة"><span class="dfx-sgi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="dfx-sgt"><h2>مقالات لا يقولها أحد</h2></span><span class="dfx-sgc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>' + (list.length ? '<div class="dfx-track" tabindex="0">' + list.map(function (c, i) {
       return '<a href="' + (c.slug && /^[a-z0-9-]+$/.test(c.slug) ? '/articles/' + c.slug + '/' : esc(readingURL('editorial',c._id,1))) + '" class="dfx-card" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>' + esc(c.tag) + '</b></span><span class="dfx-mid"><strong>' + esc(c.title) + '</strong><span class="dfx-lead">' + esc(c.lead || '') + '</span></span><span class="dfx-more">عرض المزيد<i aria-hidden="true">←</i></span></a>';
     }).join('') + '</div>' : '<p class="dfx-empty">لا عبور بارز في هذا اليوم.</p>');
   }
@@ -912,6 +912,29 @@
   function forecastClock() {
     return forecastCardAt == null ? window.AqDay.get() : forecastCardAt;
   }
+  function forecastSheetModel(at,week,sign) {
+    var label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
+    var cairoParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
+    var cairo={};cairoParts.forEach(function(p){if(p.type!=='literal')cairo[p.type]=Number(p.value);});
+    var questionDay=Math.floor(Date.UTC(cairo.year,cairo.month-1,cairo.day)/864e5);
+    function makeHomeReading(sign){
+      var priorAt=forecastCardAt,model,nextSign=(sign+1)%DS.length;
+      forecastCardAt=at;
+      try{
+        model=week?periodCard(sign,3):dailyCard(sign,1);
+        var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-sign+12)%12;
+        if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
+        var questions=window.AqSky&&window.AqSky.HQ&&window.AqSky.HQ[moonHouse];
+        if(questions&&questions.length)model.question=questions[((questionDay+sign)%questions.length+questions.length)%questions.length];
+      }finally{forecastCardAt=priorAt;}
+      model.title='توقعات برج '+DS[sign];
+      model.label=label;model.week=week;
+      model.nextTitle='برج '+DS[nextSign];
+      model.next=function(){return makeHomeReading(nextSign);};
+      return model;
+    }
+    return makeHomeReading(sign);
+  }
   function forecastCardMarkup() {
     return dailyBtn() + moonAngles().map(angleBtn).join('') + PK.map(function (k, i) { return planetBtn(k, i); }).join('');
   }
@@ -925,6 +948,7 @@
         var bodies = window.AqTransit.bodies(at);
         return {
           markup: forecastCardMarkup(),
+          readingModel: function (signIndex) { return forecastSheetModel(at,false,signIndex); },
           read: function (kind, event) {
             // The original reader's data and wording, computed only when a card opens.
             var oldSign = dsign, oldAt = forecastCardAt;
@@ -1781,7 +1805,7 @@
     var anchor = firstPaint || document.getElementById('hsx-pair');
     if (!anchor || !window.Astro || !window.AqDay || !window.AqTransit || typeof window.AqTransit.bodies !== 'function') return;
     var s = section(), ts = document.createElement('section');
-    ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'قراءات بلا قناع');
+    ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'مقالات لا يقولها أحد');
     if (firstPaint) firstPaint.replaceWith(s); else anchor.after(s);
     s.after(ts); chipsRow(ts);
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
@@ -1806,28 +1830,8 @@
       var homeReading=e.target.closest('a.aq-home-sign-expanded[data-daily]');
       if(homeReading&&s.hasAttribute('data-home-sign-rail')&&e.button===0&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&window.AqOpenHomeForecastSheet){
         try{
-          var at=forecastClock(),week=homePeriod==='week';
-          var label=(week?'الأسبوع القادم':homeRelativeDate(at))+' · '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at));
-          var cairoParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
-          var cairo={};cairoParts.forEach(function(p){if(p.type!=='literal')cairo[p.type]=Number(p.value);});
-          var questionDay=Math.floor(Date.UTC(cairo.year,cairo.month-1,cairo.day)/864e5);
-          function makeHomeReading(sign){
-            var priorAt=forecastCardAt,model,nextSign=(sign+1)%DS.length;
-            forecastCardAt=at;
-            try{
-              model=week?periodCard(sign,3):dailyCard(sign,1);
-              var moonHouse=(Math.floor(window.AqTransit.bodies(at).moon.lon/30)-sign+12)%12;
-              if(!week&&(moonHouse===1||moonHouse===7))model.money=HS[moonHouse];
-              var questions=window.AqSky&&window.AqSky.HQ&&window.AqSky.HQ[moonHouse];
-              if(questions&&questions.length)model.question=questions[((questionDay+sign)%questions.length+questions.length)%questions.length];
-            }finally{forecastCardAt=priorAt;}
-            model.title='توقعات برج '+DS[sign];
-            model.label=label;model.week=week;
-            model.nextTitle='برج '+DS[nextSign];
-            model.next=function(){return makeHomeReading(nextSign);};
-            return model;
-          }
-          if(window.AqOpenHomeForecastSheet(homeReading,makeHomeReading(dsign))){e.preventDefault();return;}
+          var model=forecastSheetModel(forecastClock(),homePeriod==='week',dsign);
+          if(window.AqOpenHomeForecastSheet(homeReading,model)){e.preventDefault();return;}
         }catch(_){ /* Keep the original forecast URL available if the sheet cannot open. */ }
       }
       var eventLink=e.target.closest('a.aq-home-sign-card.dfx-highlight[data-aq-reading]');

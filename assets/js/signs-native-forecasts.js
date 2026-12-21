@@ -190,31 +190,18 @@
       pulseTitle.classList.add('horo-sign-line');
       signBanner.prepend(pulseTitle);
     }
-    const jump = page.querySelector('.horo-overview .horo-picker-jump');
-    jump?.addEventListener('click',()=>{
+    const jump = make('button','اختر برجك لعرض توقعاتك','horo-picker-jump');
+    jump.type = 'button';
+    jump.setAttribute('aria-controls',picker.id);
+    signBanner?.append(jump);
+    jump.addEventListener('click',()=>{
       if (!scope()) return;
       const selected = picker.querySelector('.sg-pick[aria-pressed="true"]') || picker.querySelector('.sg-pick');
       selected?.focus({preventScroll:true});
-      picker.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      selected?.scrollIntoView({block:'nearest',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     });
-    const zodiacArt = () => {
-      if (!scope()) return;
-      picker.querySelectorAll('.sg-pick>.sg-bd').forEach((badge,i) => {
-        if (badge.querySelector('.horo-sky-mark')) return;
-        const d = window.AqeeqGL?.['s'+i];
-        if (!d) return;
-        // Same engraved SVG and Cancer geometry as “تأثيرها على برجك”.
-        const paths = i === 3 ? [
-          ['circle',{cx:'6.6',cy:'8.5',r:'2.5'}],['circle',{cx:'17.4',cy:'15.5',r:'2.5'}],
-          ['path',{d:'M6.6 6C10.9 3.8 16.6 3.8 20.4 6M17.4 18C13.1 20.2 7.4 20.2 3.6 18'}]
-        ] : [['path',{d}]];
-        badge.prepend(svg(paths,'horo-sky-mark'));
-        badge.classList.add('horo-picker-engraved');
-      });
-    };
     const cards = () => {
       if (!scope()) return;
-      zodiacArt();
       const selectedIndex = Array.from(picker.querySelectorAll('.sg-pick')).findIndex(n=>n.getAttribute('aria-pressed')==='true');
       for(const row of pane.querySelectorAll('.pv-card[data-sgrow],.sg-lrow[data-sgrow]')){
         if (row.dataset.horoCard) continue;
@@ -507,6 +494,24 @@
       body.insertBefore(intro,body.querySelector('h4'));
     }
     return template.innerHTML;
+  }
+  // Keep the hub's existing sky context without restoring the old score rows.
+  function hubDailyReading(shared,index,ms) {
+    const model=shared.readingModel(index);
+    model.next=()=>hubDailyReading(shared,(index+1)%names.length,ms);
+    if (Math.abs(ms-Date.now()) >= 300000) return model;
+    const source=make('div');
+    for (const line of [model.lead,...model.more]) source.append(make(line.startsWith('# ') ? 'h4' : 'p',line.replace(/^# /,'')));
+    const template=make('template');
+    template.innerHTML=mergeDailyPulse(source.outerHTML,index,ms);
+    const details=template.content.firstElementChild;
+    const fill=part=>[...part.children].map(el=>(el.tagName==='H4'?'# ':'')+el.textContent);
+    for(const part of details.querySelectorAll(':scope > div,:scope > .sgday-pulse-digest')) {
+      model.more.push(...fill(part));
+    }
+    const question=[...details.children].find(el=>el.tagName==='H4'&&el.textContent==='سؤال اليوم');
+    if(question?.nextElementSibling) model.question=question.nextElementSibling.textContent;
+    return model;
   }
   const zodiacGlyphs = Array.from('♈♉♊♋♌♍♎♏♐♑♒♓');
   // Adapt the existing text structure to the native details sheet without
@@ -842,7 +847,14 @@
               return rendered = kind === 'daily' ? mergeDailyPulse(output,index,ms) : output;
             }
           });
-          a.addEventListener('click',() => window.AqSignDetails?.show(sequence,pos,a));
+          a.addEventListener('click',() => {
+            if (kind === 'daily' && shared.readingModel && window.AqOpenHomeForecastSheet) {
+              try {
+                if (window.AqOpenHomeForecastSheet(a,hubDailyReading(shared,index,ms))) return;
+              } catch (_) { /* Keep the native reader if the shared view cannot load. */ }
+            }
+            window.AqSignDetails?.show(sequence,pos,a);
+          });
           (kind === 'daily' ? list : details).append(a);
         }
         if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');
