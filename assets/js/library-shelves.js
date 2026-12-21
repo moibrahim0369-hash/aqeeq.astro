@@ -197,3 +197,13 @@
     view.replaceChildren(node('p','lb-status','تعذّر تحميل فهرس المقالات. حدّث الصفحة وحاول مرة أخرى.'));
   });
 })();
+
+
+/* Shared public footer; leave unrelated app routes untouched. */
+(() => {
+  if (!/^\/library\/(?:[a-z0-9-]+\/)?(?:index\.html)?$/.test(location.pathname) || document.querySelector('script[data-aq-site-footer-rollout]')) return;
+  const script = document.createElement('script');
+  script.defer = true; script.dataset.aqSiteFooterRollout = '';
+  script.src = '/assets/js/public-guide-footer.js?v=1';
+  document.head.append(script);
+})();
