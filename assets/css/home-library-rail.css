@@ -1,6 +1,6 @@
 /* Lower homepage library rail only. Layer priority overrides its legacy !important layout. */
 @layer aqeeq-home-library-rail {
-  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) {
+  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) {
     --aq-library-card-width: 158px;
     display: flex !important;
     align-items: flex-start !important;
@@ -8,7 +8,7 @@
     padding: 4px 4px 18px !important;
     scroll-padding-inline: 4px !important;
   }
-  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article {
+  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article {
     display: flex !important;
     box-sizing: border-box !important;
     flex: 0 0 var(--aq-library-card-width) !important;
@@ -22,7 +22,7 @@
     padding: 0 !important;
     overflow: hidden !important;
   }
-  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article > img {
+  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article > img {
     display: block !important;
     position: static !important;
     inset: auto !important;
@@ -40,7 +40,7 @@
     object-position: center !important;
     background: #f3eadb;
   }
-  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article > .aqh-article-txt {
+  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article > .aqh-article-txt {
     flex: 0 0 auto !important;
     align-self: stretch !important;
     justify-content: flex-start !important;
@@ -49,7 +49,7 @@
     padding: 10px 9px 12px !important;
     gap: 6px !important;
   }
-  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article h3 {
+  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article h3 {
     font-size: .94rem !important;
     line-height: 1.52 !important;
     overflow-wrap: anywhere;
@@ -58,7 +58,7 @@
     -webkit-line-clamp: 2 !important;
     overflow: hidden !important;
   }
-  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article .aqh-intro {
+  #home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article .aqh-intro {
     display: -webkit-box !important;
     -webkit-box-orient: vertical !important;
     -webkit-line-clamp: 2 !important;
@@ -68,13 +68,13 @@
 
 /* Unlayered: the card's inner text block. Kills the empty hook gap and keeps
    every card's title to two lines so the rail has one clean bottom edge. */
-#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article > .aqh-article-txt > * {
+#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article > .aqh-article-txt > * {
   margin: 0 !important;
 }
-#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article > .aqh-article-txt > .aqh-hook:empty {
+#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article > .aqh-article-txt > .aqh-hook:empty {
   display: none !important;
 }
-#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) > .aqh-article > .aqh-article-txt > h3 {
+#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article > .aqh-article-txt > h3 {
   display: -webkit-box !important;
   -webkit-box-orient: vertical !important;
   -webkit-line-clamp: 2 !important;
@@ -96,7 +96,7 @@ html[data-aqr="home"] body #home.aqh #aqh-articles .aqh-track .aqh-article h3:no
 }
 
 /* Keep a clear gap between the rail title pill and the first card. */
-#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2) {
+#home.aqh #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) {
   margin-top: 6px !important;
 }
 
@@ -117,7 +117,7 @@ html body #home .aqh-row-h::after {
 @layer aqeeq-home-library-rail {
 /* Library rail cards mirror the readings rail (#dfx-tr): image on top with the
    category chip on it, dark title and muted lead on the page background, no box. */
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) {
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) {
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
@@ -135,7 +135,7 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   padding: 0 !important;
   gap: 0 !important;
 }
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > img {
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > img {
   position: absolute !important;
   top: 0 !important;
   right: 0 !important;
@@ -153,7 +153,7 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   box-shadow: none !important;
   z-index: 0 !important;
 }
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt {
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt {
   position: relative !important;
   z-index: 1 !important;
   margin: 159px 0 0 0 !important;
@@ -163,8 +163,8 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   display: flex !important;
   flex-direction: column !important;
 }
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > * { margin: 0 !important; }
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > time {
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > * { margin: 0 !important; }
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > time {
   position: absolute !important;
   top: -150px !important;
   right: 9px !important;
@@ -184,7 +184,7 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   line-height: 1 !important;
   box-shadow: 0 2px 6px rgba(40,20,30,.16) !important;
 }
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > h3, html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > h3 a {
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > h3, html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > h3 a {
   color: #241820 !important;
   font-size: 13.5px !important;
   font-weight: 700 !important;
@@ -198,7 +198,7 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   -webkit-line-clamp: 2 !important;
   overflow: hidden !important;
 }
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > .aqh-intro, html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > .aqh-hook {
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > .aqh-intro, html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > .aqh-hook {
   color: #8a7a82 !important;
   font-size: 11px !important;
   line-height: 17.6px !important;
@@ -208,7 +208,7 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   -webkit-line-clamp: 2 !important;
   overflow: hidden !important;
 }
-html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-track2) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > .aqh-hook:empty { display: none !important; }
+html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) > .aqh-article:not(#_n01):not(#_n02):not(#_n03):not(#_n04):not(#_n05):not(#_n06):not(#_n07):not(#_n08):not(#_n09):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24) > .aqh-article-txt > .aqh-hook:empty { display: none !important; }
 }
 
 
@@ -224,7 +224,7 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
     padding-inline: 0 !important;
     box-sizing: border-box !important;
   }
-  html body #home.aqh .aqh-band-arts #aqh-articles :is(#aqh-track,#aqh-track2) {
+  html body #home.aqh .aqh-band-arts #aqh-articles :is(#aqh-track, #aqh-track2, #aq-home-bold-track, #aq-home-energy-track, #aq-home-zodiac-track) {
     direction: rtl !important;
     width: 100% !important;
     max-width: none !important;
@@ -356,5 +356,28 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
   html body #home.aqh #dfx-tr .dfx-bold-action > a.dfx-trb:is(:hover,:focus-visible) {
     text-decoration: underline !important;
     text-underline-offset: 3px;
+  }
+}
+
+/* Stable, hand-picked previews that match the public library tabs. */
+@layer aqeeq-home-library-rail {
+  html body #home.aqh #aqh-articles .aqh-topic-shelf {
+    margin-block: 21px 0 !important;
+    min-width: 0 !important;
+  }
+  html body #home.aqh #aqh-articles .aqh-topic-shelf > h2 {
+    display: block !important;
+    font: 700 clamp(17px, 3vw, 21px)/1.5 "IBM Plex Sans Arabic", Tahoma, sans-serif !important;
+    color: #532838 !important;
+    margin: 0 4px 4px !important;
+    text-align: start !important;
+  }
+  html body #home.aqh #aqh-articles .aqh-topic-track {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x proximity !important;
+  }
+  html body #home.aqh #aqh-articles .aqh-topic-track > .aqh-article {
+    scroll-snap-align: start;
   }
 }

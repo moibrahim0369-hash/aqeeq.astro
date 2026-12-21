@@ -1808,7 +1808,7 @@
     var s = section(), ts = document.createElement('section');
     ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'مقالات لا يقولها أحد');
     if (firstPaint) firstPaint.replaceWith(s); else anchor.after(s);
-    s.after(ts); chipsRow(ts);
+    if (!document.getElementById('aq-home-topic-bold')) { s.after(ts); chipsRow(ts); }
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
     done = true;
     installHomeForecastClock(s);
