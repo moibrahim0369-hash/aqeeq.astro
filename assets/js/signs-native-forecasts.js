@@ -905,7 +905,8 @@
       dateLabel.append(make('span','التاريخ'));
       bannerDate = make('input');
       bannerDate.type = 'date';
-      // Keep this compact forecast control native; the global birth-date enhancer uses this flag.
+      // Forecast dates stay one native control, not the global birth-date fields.
+      bannerDate.__aqAr = true;
       bannerDate.__aqds = true;
       bannerDate.min = '1900-01-01';
       bannerDate.max = '2100-12-31';
