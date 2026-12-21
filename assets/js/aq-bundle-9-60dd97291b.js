@@ -3190,11 +3190,11 @@ go()})();
     var choice=homePeriods.find(function(p){return p[0]===homePeriod;}); return choice ? choice[1] : 'تاريخ مختار';
   }
   function homeRailMarkup() {
-    var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="عرض أيام الجمال والسفر في تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">أيام الجمال والسفر</span><time class="aq-hr-date-value"></time></button>';
-    var controls='<div class="aq-hr-controls" role="group" aria-label="الفترة والتاريخ"><div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
+    var dateButton='<button type="button" class="aq-hr-banner-date" data-hr-date aria-label="عرض أيام الجمال والسفر في تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">أيام الجمال والسفر</span></button>';
+    var controls='<div class="aq-hr-controls"><div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
         return '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
-      }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'</div></div>';
-    return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك أو اسحب لتصفّح الأبراج.</p>'+
+      }).join('')+'</div></div>';
+    return '<div class="aq-hr-banner"><header class="aq-hr-title"><h2>توقعات <b></b></h2><div class="aq-hr-status"><span class="aq-hr-emblem" aria-hidden="true"></span><span class="aq-hr-when"></span></div></header><p class="aq-hr-sign-hint" id="aq-hr-sign-hint">اختر برجك أو اسحب لتصفّح الأبراج.</p><div class="aq-hr-banner-date-row">'+dateButton+'</div>'+
       '<div class="aq-hr-signs" role="group" aria-label="الأبراج الاثنا عشر" aria-describedby="aq-hr-sign-hint">'+DS.map(function(name,i){
         return '<button type="button" class="aq-hr-choice" data-hr-sign="'+i+'" aria-pressed="false"><img src="/assets/images/report-2027/zodiac/'+(i+1)+'.svg" width="40" height="40" alt="" decoding="async"><span>'+name+'</span></button>';
       }).join('')+'</div>'+controls+'</div><div class="aq-hread-slot"></div><div class="dfx-trk"></div>';
@@ -3210,13 +3210,8 @@ go()})();
     var name='برج '+DS[dsign], sign=sec.querySelector('[data-hr-sign="'+dsign+'"]');
     var title=sec.querySelector('.aq-hr-title b'), emblem=sec.querySelector('.aq-hr-emblem');
     if(title.textContent!==name){title.textContent=name;emblem.innerHTML=glyph(dsign,28);}
-    var at=forecastClock(), date=new Date(at);
-    var visualDate=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(date);
     sec.querySelector('.aq-hr-when').textContent=homePeriodLabel();
-    var dateButton=sec.querySelector('[data-hr-date]'), time=dateButton.querySelector('time');
-    time.textContent=visualDate;
-    time.dateTime=[date.getFullYear(),date.getMonth()+1,date.getDate()].map(function(n){return String(n).padStart(2,'0');}).join('-');
-    dateButton.setAttribute('aria-label','عرض أيام الجمال والسفر في تقويم الشهر، التاريخ المختار '+visualDate);
+    var dateButton=sec.querySelector('[data-hr-date]');
     dateButton.setAttribute('aria-pressed',String(homePeriod==='date'));
     sec.querySelectorAll('[data-hr-sign]').forEach(function(b){b.setAttribute('aria-pressed',String(b===sign));});
     sec.querySelectorAll('[data-hr-period]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hrPeriod===homePeriod));});
