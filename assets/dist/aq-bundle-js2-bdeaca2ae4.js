@@ -2109,8 +2109,9 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     if (citySel.value === "manual") {
       lat = parseFloat($("#f-lat").value); lon = parseFloat($("#f-lon").value);
       const off = parseFloat($("#f-off").value);
-      if (![lat, lon, off].every(Number.isFinite) || Math.abs(lat) > 89 || Math.abs(lon) > 180) return fail("اكتب خط العرض والطول وفرق التوقيت بشكل صحيح.");
-      utcMs = Date.UTC(y, m - 1, d, hh, mm) - off * 3600000;
+      if (![lat, lon, off].every(Number.isFinite) || Math.abs(lat) > 89 || Math.abs(lon) > 180 || Math.abs(off) > 14) return fail("اكتب خط العرض والطول وفرق التوقيت بشكل صحيح.");
+      try { utcMs = Astro.localToUtcMs(y, m, d, hh, mm, "UTC") - off * 3600000; }
+      catch (err) { return fail(err.message); }
       placeName = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
     } else {
       const c = citySel.value === "" ? null : CITIES[+citySel.value];
@@ -2212,8 +2213,8 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       if (sel.value === "manual") {
         lat = parseFloat($("#" + p + "-lat").value); lon = parseFloat($("#" + p + "-lon").value);
         const off = parseFloat($("#" + p + "-off").value);
-        if (![lat, lon, off].every(Number.isFinite) || Math.abs(lat) > 89 || Math.abs(lon) > 180) throw "اكتب خط العرض والطول وفرق التوقيت لـ" + label + " بشكل صحيح.";
-        utcMs = Date.UTC(y, m - 1, d, hh, mm) - off * 3600000;
+        if (![lat, lon, off].every(Number.isFinite) || Math.abs(lat) > 89 || Math.abs(lon) > 180 || Math.abs(off) > 14) throw "اكتب خط العرض والطول وفرق التوقيت لـ" + label + " بشكل صحيح.";
+        utcMs = Astro.localToUtcMs(y, m, d, hh, mm, "UTC") - off * 3600000;
         placeName = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
       } else {
         const c = CITIES[+sel.value];

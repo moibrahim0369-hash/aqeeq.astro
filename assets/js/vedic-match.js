@@ -74,8 +74,8 @@
     if (sel.value === 'manual') {
       lat = parseFloat($('#' + p + '-lat').value); lon = parseFloat($('#' + p + '-lon').value);
       var off = parseFloat($('#' + p + '-off').value);
-      if (![lat, lon, off].every(Number.isFinite) || Math.abs(lat) > 89 || Math.abs(lon) > 180) throw 'اكتب خط العرض والطول وفرق التوقيت لـ' + label + ' صح.';
-      utcMs = Date.UTC(y, m - 1, d, hh, mm) - off * 3600000;
+      if (![lat, lon, off].every(Number.isFinite) || Math.abs(lat) > 89 || Math.abs(lon) > 180 || Math.abs(off) > 14) throw 'اكتب خط العرض والطول وفرق التوقيت لـ' + label + ' صح.';
+      utcMs = window.Astro.localToUtcMs(y, m, d, hh, mm, 'UTC') - off * 3600000;
       placeName = lat.toFixed(2) + '°, ' + lon.toFixed(2) + '°';
     } else {
       var c = (window.__aqCITIES())[+sel.value];
