@@ -100,7 +100,9 @@
     if (library) return get('main#libRoot');
     if (nativeId) return document.getElementById(nativeId) || (slug === 'life-path-compatibility' && get('#lpcompat'));
     if (signTraits) return get('main#signs') || get('section#signs');
-    return get('main');
+    if (forecast) return get('main#signs.sgt-main');
+    if (staticReading) return get('main.aq-public-transit, main.aq-event-main') || get('main');
+    return get('body > main') || get('main');
   }
 
   function markGuide(target) {
@@ -114,7 +116,9 @@
     } else if (forecast) guide = get('.sgt-guide',target);
     else if (staticReading) guide = get('#aq-transit-search-guide',target);
     else if (standalone) guide = get('article.aq-editorial-guide,.aq-native-context section',target);
-    if (guide && !guide.closest('[hidden],[inert],[aria-hidden="true"],dialog')) guide.classList.add('aq-sf-page-guide');
+    if (!guide || guide.closest('dialog')) return false;
+    guide.classList.add('aq-sf-page-guide');
+    return true;
   }
 
   async function start() {
@@ -150,6 +154,12 @@
       if (nativeId && target.matches('section.sec')) slot.classList.add('aq-sf-native-slot');
       slot.append(footer);
       markGuide(target);
+      // Some period and Vedic guides render after the route is initialized.
+      if (nativeId || forecast) {
+        const watch = new MutationObserver(() => markGuide(target));
+        watch.observe(target,{childList:true,subtree:true});
+        setTimeout(() => watch.disconnect(),12000);
+      }
       if (article) { slot.classList.add('aq-sf-article-slot'); target.append(slot); }
       else if (nativeId || (signTraits && target.matches('section.sec'))) target.append(slot);
       else target.after(slot);
