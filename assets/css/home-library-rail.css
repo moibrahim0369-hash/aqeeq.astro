@@ -286,6 +286,19 @@ html body #home.aqh .aqh-band-arts #aqh-articles .aqh-track:is(#aqh-track,#aqh-t
 
 /* The separate “مقالات لا يقولها أحد” rail above the home library. */
 @layer aqeeq-home-library-rail {
+  html body #home.aqh #dfx-tr {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: var(--aqh-wrap, 1360px) !important;
+    margin-inline: auto !important;
+    padding-inline: clamp(16px, 3vw, 44px) !important;
+  }
+  html body #home.aqh #dfx-tr .dfx-track {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding-inline: 4px !important;
+    margin-inline: 0 !important;
+  }
   html body #home.aqh #dfx-tr .dfx-bold-heading {
     display: flex !important;
     justify-content: flex-start !important;
