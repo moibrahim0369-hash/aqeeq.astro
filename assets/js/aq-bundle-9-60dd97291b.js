@@ -3533,13 +3533,13 @@ go()})();
   }
   function homeForecastCard(card) {
     var art=card.art, facts=card.facts;
-    if(facts&&facts.length) art='<span class="aq-z-event-stage">'+art+
-      '<span class="aq-z-facts">'+facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span></span>';
+    var meta=card.meta?'<span class="aq-z-meta">'+card.meta+(facts&&facts.length?
+      '<span class="aq-z-facts">'+facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>':'')+'</span>':'';
     return '<a class="dfx-card aq-home-sign-card ' + card.variant + '" href="' + esc(card.href) +
       '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1" aria-haspopup="dialog"' : '') +
       (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '" data-aq-art-key="' + esc(card.artKey) + '" data-aq-reading="' + esc(card.href) + '" aria-haspopup="dialog"' : '') + '>' +
-      '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' +
-      '<span class="dfx-cc aq-z-art"'+(facts&&facts.length?'':' aria-hidden="true"')+'><span class="aq-z-orb" aria-hidden="true"></span>' + art + '</span>' +
+      '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' + meta +
+      '<span class="dfx-cc aq-z-art" aria-hidden="true"><span class="aq-z-orb" aria-hidden="true"></span>' + art + '</span>' +
       '<span class="aq-z-lead">' + card.lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
   }
   function homeForecastBadge(ms) {
@@ -3663,10 +3663,19 @@ go()})();
     if(/^retro:/.test(info.id))return 'التراجع هو تغيّر في اتجاه حركة الكوكب كما تبدو من الأرض. في القراءة، يلفت الانتباه إلى ما بدأته ويحتاج إلى ضبط قبل التوسّع فيه. '+suggestion;
     return suggestion;
   }
-  function homeReadingLead(meta,lead,detail) {
-    return '<span class="aq-z-meta"><strong class="aq-z-impact">تأثيره على برج '+esc(DS[dsign])+'</strong>'+
-      (meta?'<span class="aq-z-context">'+esc(meta)+'</span>':'')+'</span><span class="aq-z-prose">'+
-      esc([lead,detail].filter(Boolean).join(' '))+'</span>';
+  function compactTransitPreview(value, limit) {
+    var clean=String(value||'').trim().replace(/\s+/g,' ');
+    var first=clean.match(/^.*?[.!؟](?=\s|$)/u);
+    if(first&&first[0].length<=limit)return first[0];
+    if(clean.length<=limit)return clean;
+    return clean.slice(0,limit+1).replace(/\s+\S*$/u,'').replace(/[،؛:]+$/u,'')+'…';
+  }
+  function homeReadingLead(lead) {
+    return '<span class="aq-z-prose">'+esc(compactTransitPreview(lead,116))+'</span>';
+  }
+  function homeReadingMeta(meta) {
+    return '<span class="aq-z-impact">تأثيره على برج '+esc(DS[dsign])+'</span>'+
+      (meta?'<span class="aq-z-context">'+esc(meta)+'</span>':'');
   }
   function homeContextCover(info) {
     return 'assets/images/daily/'+(PLIMG[info.sky[0][1]]||SIGNIMG[info.sky[0][0]])+'.jpg';
@@ -3682,7 +3691,7 @@ go()})();
       facts:homeCardFacts(info.sky,angle,phase,/^retro:/.test(info.id)?'حركة متراجعة':''),
       href:readingURL('context',info.id,1),cover:homeContextCover(info),
       badge:slot==='moon' && new Date(ms).toDateString()!==new Date().toDateString() ? 'موضع القمر' : info.badge,
-      title:info.title,art:homeSkyArt(info.sky,angle,mode,phase),lead:homeReadingLead(info.meta,info.lead,homeContextDetail(info,angle))
+      title:info.title,art:homeSkyArt(info.sky,angle,mode,phase),meta:homeReadingMeta(info.meta),lead:homeReadingLead(info.lines.find(function(line){return /^في قراءة برجك،/.test(line);})||info.lead)
     };
   }
   function homeEventCard(item) {
@@ -3693,7 +3702,7 @@ go()})();
       variant:'dfx-highlight aq-rich-event'+homeContextTone(mode,item.source.kind,angle),
       facts:homeCardFacts(item.phase?item.sky.slice(0,1):item.sky,angle,item.phase,item.source.kind==='station'?(item.source.direct?'حركة مباشرة':'حركة متراجعة'):''),href:readingURL('highlight',item.event,1),
       cover:item.cover,badge:tag[0] === 'تغيّر اتجاه الحركة الظاهرية' ? 'تغيّر الحركة' : tag[0],title:item.title,
-      art:homeSkyArt(item.sky,angle,mode,item.phase),lead:homeReadingLead(tag[1]||'',item.lead,homeEventDetail(item))
+      art:homeSkyArt(item.sky,angle,mode,item.phase),meta:homeReadingMeta(tag[1]||''),lead:homeReadingLead(item.lead)
     };
   }
   function homeRailCards(ms) {
@@ -4641,6 +4650,13 @@ go()})();
     return skyURL(q);
   }
   var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
+  function compactTransitPreview(value, limit) {
+    var clean=String(value||'').trim().replace(/\s+/g,' ');
+    var first=clean.match(/^.*?[.!؟](?=\s|$)/u);
+    if(first&&first[0].length<=limit)return first[0];
+    if(clean.length<=limit)return clean;
+    return clean.slice(0,limit+1).replace(/\s+\S*$/u,'').replace(/[،؛:]+$/u,'')+'…';
+  }
   function homeCard(it, school, at) {
     var skyLink=typeof school==='string', href=pageURL(it.id,skyLink?school:undefined,at), isAspect=it.kind==='aspect', isRetro=it.kind==='retro', isPhase=it.kind==='phase';
     var isSkyRetro=skyLink && !Number.isFinite(at) && it.retro && !isAspect && !isPhase && !isRetro;
@@ -4653,12 +4669,15 @@ go()})();
       (signRead(it.p,it.s)||(INTRO[it.p]||'').replace('{s}',SG[it.s]));
     var points=isAspect?[[it.sA,it.p],[it.sB,it.q]]:[[it.s,it.p]];
     var art=typeof window.AqHomeTransitArt==='function' && window.AqHomeTransitArt(points,degree,it.p==='moon'&&it.e!=null?phaseName(it.e):'');
-    var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
+    var compact=skyLink&&Number.isFinite(at);
+    if(compact)preview=compactTransitPreview(isRetro&&RETRO[it.p]?RETRO[it.p].replace(/^و/,''):preview,116);
+    var cta=compact?'تعمّق في القراءة':isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
     var arrow=skyLink && !Number.isFinite(at) ?
       '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15.5 10h-11m4.5-4.5L4.5 10 9 14.5"/></svg>' : '←';
+    var factsMarkup='<span class="nt-ed-facts'+(compact?' nt-ed-brief-facts':'')+'">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>';
     return '<a class="nt-card nt-editorial nt-ed-'+mode+'" href="'+esc(href)+'"'+(skyLink?' aria-haspopup="dialog"':'')+' data-id="'+esc(it.id)+'" data-kind="'+esc(it.kind)+'">'+
       '<span class="nt-ed-heading"><strong>'+esc(it.title)+'</strong><span class="nt-ed-tags"><b>'+esc(status)+'</b><i>'+esc(it.school)+'</i></span></span>'+
-      '<span class="nt-ed-copy"><span class="nt-ed-facts">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>'+
+      (compact?factsMarkup:'')+'<span class="nt-ed-copy">'+(compact?'':factsMarkup)+
       (preview?'<span class="nt-ed-preview">'+esc(preview)+'</span>':'')+'</span>'+
       '<span class="nt-vis nt-ed-art" aria-hidden="true">'+(art||visual(it))+'</span>'+
       '<span class="nt-ed-cta">'+cta+' <i aria-hidden="true">'+arrow+'</i></span></a>';

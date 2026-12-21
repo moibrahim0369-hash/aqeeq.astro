@@ -268,6 +268,13 @@
     return skyURL(q);
   }
   var orbitNumber = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:0});
+  function compactTransitPreview(value, limit) {
+    var clean=String(value||'').trim().replace(/\s+/g,' ');
+    var first=clean.match(/^.*?[.!؟](?=\s|$)/u);
+    if(first&&first[0].length<=limit)return first[0];
+    if(clean.length<=limit)return clean;
+    return clean.slice(0,limit+1).replace(/\s+\S*$/u,'').replace(/[،؛:]+$/u,'')+'…';
+  }
   function homeCard(it, school, at) {
     var skyLink=typeof school==='string', href=pageURL(it.id,skyLink?school:undefined,at), isAspect=it.kind==='aspect', isRetro=it.kind==='retro', isPhase=it.kind==='phase';
     var isSkyRetro=skyLink && !Number.isFinite(at) && it.retro && !isAspect && !isPhase && !isRetro;
@@ -280,12 +287,15 @@
       (signRead(it.p,it.s)||(INTRO[it.p]||'').replace('{s}',SG[it.s]));
     var points=isAspect?[[it.sA,it.p],[it.sB,it.q]]:[[it.s,it.p]];
     var art=typeof window.AqHomeTransitArt==='function' && window.AqHomeTransitArt(points,degree,it.p==='moon'&&it.e!=null?phaseName(it.e):'');
-    var cta=isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
+    var compact=skyLink&&Number.isFinite(at);
+    if(compact)preview=compactTransitPreview(isRetro&&RETRO[it.p]?RETRO[it.p].replace(/^و/,''):preview,116);
+    var cta=compact?'تعمّق في القراءة':isAspect?'تعمّق في الزاوية':isRetro?'تعمّق في التراجع':(it.ecl||isPhase)?'تعمّق في القراءة':'تعمّق في العبور';
     var arrow=skyLink && !Number.isFinite(at) ?
       '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15.5 10h-11m4.5-4.5L4.5 10 9 14.5"/></svg>' : '←';
+    var factsMarkup='<span class="nt-ed-facts'+(compact?' nt-ed-brief-facts':'')+'">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>';
     return '<a class="nt-card nt-editorial nt-ed-'+mode+'" href="'+esc(href)+'"'+(skyLink?' aria-haspopup="dialog"':'')+' data-id="'+esc(it.id)+'" data-kind="'+esc(it.kind)+'">'+
       '<span class="nt-ed-heading"><strong>'+esc(it.title)+'</strong><span class="nt-ed-tags"><b>'+esc(status)+'</b><i>'+esc(it.school)+'</i></span></span>'+
-      '<span class="nt-ed-copy"><span class="nt-ed-facts">'+facts.filter(Boolean).map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span>'+
+      (compact?factsMarkup:'')+'<span class="nt-ed-copy">'+(compact?'':factsMarkup)+
       (preview?'<span class="nt-ed-preview">'+esc(preview)+'</span>':'')+'</span>'+
       '<span class="nt-vis nt-ed-art" aria-hidden="true">'+(art||visual(it))+'</span>'+
       '<span class="nt-ed-cta">'+cta+' <i aria-hidden="true">'+arrow+'</i></span></a>';

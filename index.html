@@ -950,22 +950,51 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
 @layer aqHomeSignCard {
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track > .aq-rich-event,
   html[data-aqr="home"] body #home.aqh #nowtr .nt-home-school .nt-track > .nt-card.nt-editorial{
-    height:auto!important;min-height:clamp(334px,90vw,380px)!important;max-height:none!important;
-    grid-template-rows:auto minmax(min-content,1fr) auto!important;
+    height:auto!important;min-height:208px!important;max-height:none!important;contain:none!important;
+    grid-template-rows:auto auto minmax(min-content,1fr) auto!important;
+    gap:6px 10px!important;padding:12px clamp(10px,3vw,16px)!important;
+    grid-template-columns:minmax(0,1fr) clamp(65px,26%,118px)!important;
   }
+  html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track > .aq-rich-event{
+    grid-template-areas:"heading badge" "meta meta" "lead art" "read art"!important;
+  }
+  html[data-aqr="home"] body #home.aqh #nowtr .nt-home-school .nt-track > .nt-card.nt-editorial{
+    grid-template-areas:"heading heading" "meta meta" "copy art" "cta art"!important;
+  }
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-art{min-block-size:0}
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-event-art{max-inline-size:100%}
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-lead{align-self:start!important}
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-meta,
+  #home #nowtr .nt-home-school .nt-editorial .nt-ed-brief-facts{
+    grid-area:meta;display:flex;flex-wrap:wrap;align-items:baseline;align-content:start;gap:0 7px;
+    align-self:start;width:100%;margin:0;padding:0 0 5px;border-block-end:1px solid #eee6e1;
+    color:#5a4c46;font:650 clamp(.68rem,3.15vw,.81rem)/1.5 Cairo,sans-serif;
+  }
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-impact,
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-context,
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-facts > span,
+  #home #nowtr .nt-home-school .nt-ed-brief-facts > span{
+    display:inline!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;
+    color:inherit!important;box-shadow:none!important;text-shadow:none!important;
+    -webkit-text-fill-color:currentColor!important;font:inherit!important;text-align:start;white-space:normal;
+  }
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-impact{font-weight:850!important;color:#64283e!important}
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-facts{display:contents!important}
+  #home #dfx[data-home-sign-rail] .aq-rich-event .aq-z-facts > span::before,
+  #home #nowtr .nt-home-school .nt-ed-brief-facts > span + span::before{content:"·";margin-inline-end:5px;color:#9b8273}
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track .aq-z-prose,
   html[data-aqr="home"] #home #nowtr .nt-home-school .nt-ed-preview{
-    display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:5!important;line-clamp:5;
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:4!important;line-clamp:4;
     mask-image:none!important;-webkit-mask-image:none!important;clip-path:none!important;
     color:#281f23!important;-webkit-text-fill-color:currentColor!important;
-    font:620 clamp(.94rem,4.15vw,1.07rem)/1.75 Cairo,sans-serif!important;
-    min-height:0!important;max-height:8.75em!important;flex:0 0 auto!important;overflow:hidden!important;
+    font:650 clamp(.87rem,3.55vw,1.01rem)/1.66 Cairo,sans-serif!important;
+    min-height:0!important;max-height:6.64em!important;flex:0 0 auto!important;overflow:hidden!important;margin:0;
   }
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track .aq-z-read,
   html[data-aqr="home"] #home #nowtr .nt-home-school .nt-ed-cta{
     color:#542339!important;-webkit-text-fill-color:currentColor!important;
-    background:#fffaf3!important;border:1px solid #d7be9d!important;box-shadow:none!important;
-    font-size:.88rem!important;
+    background:transparent!important;border:1px solid #d5c1ca!important;box-shadow:none!important;
+    border-radius:999px!important;min-height:44px!important;font-size:.85rem!important;
   }
   html[data-aqr="home"] #home #nowtr .nt-home-school .nt-ed-cta i,
   html[data-aqr="home"] #home #dfx[data-home-sign-rail] .aq-home-forecast-track .aq-z-read span{
@@ -2284,7 +2313,7 @@ html[data-aqr="home"] #home #dfx .aq-hr-calendar-hint{color:#624f45;font:600 .75
 <script src="account-profile.js?v=202612091150" type="module"></script>
 <script src="assets/js/aq-bundle-8-5c747a668f.js" defer></script><script id="aq-read-hide">(function(){var ex=document.getElementById("eam-explain");if(!ex)return;function f(){ex.querySelectorAll(":scope > h3").forEach(function(h){var hide=/^\s*\u0643\u064a\u0641 \u062a\u0642\u0631\u0623/.test(h.textContent);h.style.display=hide?"none":"";var n=h.nextElementSibling;while(n&&n.classList.contains("y27-ex")){n.style.display=hide?"none":"";n=n.nextElementSibling}})}new MutationObserver(f).observe(ex,{childList:true});f()})();</script>
 
-<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script defer src="/assets/js/home-forecast-context.js?v=20261216"></script><script src="assets/js/aq-bundle-9-60dd97291b.js?v=20261221-manual-signs" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-e3d3d5254c.js?v=20261214-guide-load" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261216-static-readings" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"><link rel="stylesheet" href="assets/css/vedic-match.css?v=202612121720"><script src="assets/js/vedic-compat-core.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-compat-data.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-compat-ui.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-kaalsarp-types.js?v=20261211vc1" defer></script><script src="assets/js/vedic-match-texts.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-match.js?v=20261221-vedic-source-guard" defer></script><script defer src="lifepath-tree.js?v=202612100134"></script>
+<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script defer src="/assets/js/home-forecast-context.js?v=20261216"></script><script src="assets/js/aq-bundle-9-60dd97291b.js?v=20261221-compact-transits" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-e3d3d5254c.js?v=20261214-guide-load" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261216-static-readings" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"><link rel="stylesheet" href="assets/css/vedic-match.css?v=202612121720"><script src="assets/js/vedic-compat-core.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-compat-data.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-compat-ui.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-kaalsarp-types.js?v=20261211vc1" defer></script><script src="assets/js/vedic-match-texts.js?v=20261221-porutham-v1" defer></script><script src="assets/js/vedic-match.js?v=20261221-vedic-source-guard" defer></script><script defer src="lifepath-tree.js?v=202612100134"></script>
 <script defer src="assets/js/year2027-map.js?v=202612112352"></script><script defer src="assets/js/year2027-calendar-corrections.js?v=202612120017"></script><script defer src="assets/js/year2027-export.js?v=202612120017"></script><script defer src="assets/js/year2027-detail.js?v=202612112352"></script><script defer src="assets/js/year2027-paid-layout.js?v=20261213-reader"></script><script defer src="assets/js/home-zodiac-picker.js?v=20261221-sign-rail"></script>
 <script defer src="/assets/js/signs-native-forecasts.js?v=20261215-stable-daily"></script>
 <script defer src="/assets/js/home-transit-rail-match.js?v=20261221-separate-schools"></script>
