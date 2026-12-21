@@ -41,12 +41,18 @@ try{
    const bounds=el.getBoundingClientRect();
    const tiles=[...el.querySelectorAll('.sg-pick')].map(x=>x.getBoundingClientRect());
    return {rows:new Set(tiles.map(x=>Math.round(x.top))).size,overflow:el.scrollWidth>el.clientWidth,
-     peek:tiles[3].left<bounds.left && tiles[3].right>bounds.left};
+     peek:tiles[3].left<bounds.left && tiles[3].right>bounds.left,
+     allFit:tiles.length===12 && tiles.every(tile=>tile.left>=bounds.left-1 && tile.right<=bounds.right+1)};
   });
   assert.equal(railLayout.rows,1);
-  assert(railLayout.overflow);
-  if(width<=600) assert(railLayout.peek);
-  await rail.evaluate(el=>el.scrollLeft=-el.scrollWidth);
+  if(width>=760){
+   assert.equal(railLayout.overflow,false,'all 12 signs fit without desktop scrolling');
+   assert(railLayout.allFit);
+  } else {
+   assert(railLayout.overflow,'mobile sign rail stays swipeable');
+   if(width<=600) assert(railLayout.peek);
+   await rail.evaluate(el=>el.scrollLeft=-el.scrollWidth);
+  }
   await picker.last().click();
   assert.equal(await picker.last().getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#sg-cur [data-sgchg]').isVisible(),false);
