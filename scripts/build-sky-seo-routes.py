@@ -83,6 +83,10 @@ for i,(path,title,desc,body) in enumerate(pages):
    title=a['name']+': معناه في الخريطة الفلكية وموقعه اليوم | عقيق أسترو'
    desc='اعرف معنى '+a['name']+' في الفلك وموقعه اليوم ودرجته، ومدة عبوره ومعانيه في الأبراج الاثني عشر. احسب تأثيره على خريطتك.'
   body=body.replace('</article>',archive_guide(k)+'</article>')
+  if k in ('sun','venus'):
+   title=a['name']+': معناها في الخريطة الفلكية وموقعها اليوم | عقيق أسترو'
+   desc='اعرف معنى '+a['name']+' في الفلك وموقعها اليوم ودرجتها، ومدة عبورها ومعانيها في الأبراج الاثني عشر. احسب تأثيرها على خريطتك.'
+   body=body.replace('موقعه وحركته','موقعها وحركتها').replace('مدة تأثيره عليك','مدة تأثيرها عليك').replace('اليوم وموضعه عند ميلادك','اليوم وموضعها عند ميلادك')
  elif path in ('planets-today/','transits/'):
   body=body.replace('</article>',duration_summary()+'</article>')
  pages[i]=(path,title,desc,body)

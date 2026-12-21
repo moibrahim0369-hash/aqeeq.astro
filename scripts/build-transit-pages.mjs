@@ -5,6 +5,7 @@
    نص عادي داخل <p>، قابل للتحديد والنسخ. لا يلمس أي صفحة موجودة. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderNeptuneAriesNative } from './lib/neptune-aries-native.mjs';
 import { addTransitSearchGuide } from './lib/transit-search-guide.mjs';
 import { renderPublicReading } from './lib/public-reading-shell.mjs';
 
@@ -289,7 +290,7 @@ for (const f of files) {
     fs.mkdirSync(dir, { recursive: true });
     const slug = `${t.planet}-in-${t.sign}`;
     const article = addTransitSearchGuide(page(t, list), t);
-    const output = renderPublicReading(article, PUBLIC_SHELL, `transits/${slug}/index.html`).replaceAll('/live-sky/?view=transits#sky','/live-sky/transits/?view=transits#sky');
+    const output = renderNeptuneAriesNative(renderPublicReading(article, PUBLIC_SHELL, `transits/${slug}/index.html`),slug).replaceAll('/live-sky/?view=transits#sky','/live-sky/transits/?view=transits#sky');
     fs.writeFileSync(path.join(dir, 'index.html'), output, 'utf8');
     count++;
   }
