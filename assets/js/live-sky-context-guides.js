@@ -215,6 +215,9 @@
         // Live Sky scrolls inside its own scene; keep the footer in that scrollport.
         const slot = document.createElement('div');
         slot.className = 'aq-sky-site-footer-slot';
+        // Legacy rules aggressively hide footers in this route. Only opt in the new footer.
+        slot.style.setProperty('display','block','important');
+        footer.style.setProperty('display','block','important');
         slot.append(footer);
         sky.append(slot);
         document.body.classList.add('aq-sky-footer-ready');
