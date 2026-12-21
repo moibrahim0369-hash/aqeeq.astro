@@ -54,7 +54,7 @@ html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-s
   text-align:start!important;
 }
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-sky-guide-heading h2 {
-  color:#293d30!important; font:700 clamp(28px,7.2vw,50px)/1.27 Amiri,Georgia,serif!important;
+  color:#293d30!important; font:800 clamp(27px,7.4vw,46px)/1.38 Cairo,Tahoma,sans-serif!important;
   text-align:start!important; border:0!important; margin:0!important; padding:0!important; min-inline-size:0;
 }
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-sky-guide-heading .aq-sky-guide-badge {
@@ -78,13 +78,13 @@ html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-s
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) p {margin:0 0 12px!important}
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) > section {margin:13px 0 0!important;padding:12px 0 0!important;border-top-color:#e8ebe5!important}
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) :is(h3,h4) {
-  font:700 clamp(20px,4.8vw,26px)/1.45 "IBM Plex Sans Arabic",Tahoma,sans-serif!important;
+  font:700 clamp(20px,4.8vw,26px)/1.45 Cairo,Tahoma,sans-serif!important;
   color:#334d38!important; margin:14px 0 6px!important;
 }
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-elements-guide-modes {display:block!important;margin:0!important}
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-elements-guide-modes > div {padding:9px 0!important;border-bottom-color:#ebebe5!important}
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-elements-guide-modes dt {
-  font:700 clamp(19px,4.9vw,24px)/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif!important;
+  font:700 clamp(19px,4.9vw,24px)/1.4 Cairo,Tahoma,sans-serif!important;
   color:#762d47!important; margin:0 0 2px!important;
 }
 html body.aq-live-sky-tabs #sky .aq-sky-guide-stack :is(.aq-elements-guide,.aq-sky-guide-full):not(#aq-ed-style-guard):not(#aq-ed-style-guard2):not(#aq-ed-style-guard3) .aq-elements-guide-modes dd {margin:0!important}
