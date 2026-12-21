@@ -15,6 +15,8 @@ html body .aq-sf-page-guide :is(h1,h2,h3,h4) {
 html body .aq-sf-page-guide :is(h1,h2):first-of-type {font-size:clamp(27px,5.5vw,45px)!important}
 html body .aq-sf-page-guide :is(h3,h4) {font-size:clamp(19px,3.4vw,25px)!important}
 html body .aq-sf-page-guide :is(p,li) {color:#40372f!important;line-height:1.8!important}
+html body .aq-sf-page-guide a {color:#3e5945!important;text-decoration:underline!important;text-underline-offset:.2em}
+html body .aq-sf-page-guide a:focus-visible {outline:2px solid #3e5945;outline-offset:3px}
 html body .aq-sf-footer-slot {
   clear:both; margin:0; max-inline-size:none; inline-size:100%;
   direction:rtl; text-align:start; background:#fff;
