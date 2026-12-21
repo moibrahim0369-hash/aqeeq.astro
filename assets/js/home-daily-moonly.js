@@ -792,7 +792,7 @@
   }
   function trCards() { return window.AqTransit ? window.AqTransit.active().slice(0, 8) : []; }
   function trSection(list, base) {
-    return '<div class="dfx-head"><a class="dfx-sgb dfx-trb" href="bold.html" aria-label="قراءات بلا قناع، افتح كل المقالات"><span class="dfx-sgi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="dfx-sgt"><h2>قراءات بلا قناع</h2></span><span class="dfx-sgc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>' + (list.length ? '<div class="dfx-track" tabindex="0">' + list.map(function (c, i) {
+    return '<div class="dfx-head"><a class="dfx-sgb dfx-trb" href="/library/?topic=bold" aria-label="عرض مقالات لا يقولها أحد في المكتبة"><span class="dfx-sgi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="dfx-sgt"><h2>مقالات لا يقولها أحد</h2></span><span class="dfx-sgc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>' + (list.length ? '<div class="dfx-track" tabindex="0">' + list.map(function (c, i) {
       return '<a href="' + (c.slug && /^[a-z0-9-]+$/.test(c.slug) ? '/articles/' + c.slug + '/' : esc(readingURL('editorial',c._id,1))) + '" class="dfx-card" style="--img:url(\'../../' + esc(c.cover) + '\')"><span class="dfx-top"><b>' + esc(c.tag) + '</b></span><span class="dfx-mid"><strong>' + esc(c.title) + '</strong><span class="dfx-lead">' + esc(c.lead || '') + '</span></span><span class="dfx-more">عرض المزيد<i aria-hidden="true">←</i></span></a>';
     }).join('') + '</div>' : '<p class="dfx-empty">لا عبور بارز في هذا اليوم.</p>');
   }
@@ -1805,7 +1805,7 @@
     var anchor = firstPaint || document.getElementById('hsx-pair');
     if (!anchor || !window.Astro || !window.AqDay || !window.AqTransit || typeof window.AqTransit.bodies !== 'function') return;
     var s = section(), ts = document.createElement('section');
-    ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'قراءات بلا قناع');
+    ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'مقالات لا يقولها أحد');
     if (firstPaint) firstPaint.replaceWith(s); else anchor.after(s);
     s.after(ts); chipsRow(ts);
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
