@@ -217,3 +217,7 @@ html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sky-c
   }
 }
 }
+
+/* The two Home schools share the heading, card rail, and mobile peek. */
+#home #nowtr .nt-home-school{min-inline-size:0}
+#home #nowtr .nt-home-school+.nt-home-school{margin-block-start:clamp(16px,4vw,28px)}
