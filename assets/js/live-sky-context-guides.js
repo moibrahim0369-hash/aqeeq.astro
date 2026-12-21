@@ -158,8 +158,12 @@
     if (!frame) {
       frame = document.createElement('section');
       frame.className = 'aq-sky-guide-stack';
+      // This route hides legacy direct children; this is its explicit reading section.
+      frame.style.setProperty('display','block','important');
       frame.setAttribute('aria-label','أدلة السماء الآن');
-      context.before(frame);
+      // The reference begins a full-width reading area outside the chart's padded wrapper.
+      const sky = context.closest('#sky');
+      sky.insertBefore(frame, one(':scope > .aq-sky-site-footer-slot',sky));
       frame.append(context,divider,reference);
       // The route router may replace the public reference article; keep its new heading styled.
       new MutationObserver(buildGuideFrame).observe(frame,{childList:true});

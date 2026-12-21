@@ -125,7 +125,11 @@ try {
     assert.equal(await general.count(),1);
     assert.equal(await general.locator('#aq-editorial-live-sky').count(),1);
     await page.locator('#sky > .aq-sky-site-footer-slot > footer#site-footer').waitFor({state:'visible'});
-    assert.equal(await page.locator('#sky .aq-sky-guide-stack').count(),1);
+    const guideStack = page.locator('#sky > .aq-sky-guide-stack');
+    assert.equal(await guideStack.count(),1);
+    assert.ok(await guideStack.evaluate(el => Math.abs(el.getBoundingClientRect().width-el.parentElement.clientWidth) <= 1));
+    assert.equal(await guideStack.evaluate(el => getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+    assert.equal(await first.locator('dt').first().evaluate(el => getComputedStyle(el).color),'rgb(118, 45, 71)');
     assert.equal(await page.locator('#share-site').count(),1);
     assert.equal(await general.locator('h2').count(),1);
     assert.ok(await general.locator('p').count()>25);
