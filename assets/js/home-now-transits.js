@@ -318,10 +318,8 @@
   }
   function homeTransitBanner(school) {
     var info=HOME_SCHOOLS[school], href=skyURL(new URLSearchParams({school:school}));
-    return '<div class="nt-head"><a class="nt-pill" href="'+esc(href)+'" aria-label="'+esc(info.action)+' في صفحة السماء الآن">'+
-      '<span class="nt-pt"><span class="aq-nt-heading"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span>'+
-      '<h3 class="aq-general-school-label">'+info.label+'</h3></span></span>'+
-      '<small class="aq-nt-scope">'+info.note+'</small><span class="nt-pc"><span>'+info.action+'</span></span></a></div>';
+    return '<header class="aq-general-school-head"><div><h3>'+info.label+'</h3><p>'+info.note+'</p></div>'+
+      '<a class="aq-general-school-link" href="'+esc(href)+'" aria-label="'+esc(info.action)+' في صفحة السماء الآن">عرض الكل <span aria-hidden="true">←</span></a></header>';
   }
   function renderHome(items, at) {
     HOME.innerHTML = '<header class="aq-general-impact-head"><h2 id="aq-general-impact-title">التأثير الفلكي العام</h2><p>العبورات والزوايا الجارية في السماء، لا تخص برجًا بعينه.</p></header>'+Object.keys(HOME_SCHOOLS).map(function(school){
