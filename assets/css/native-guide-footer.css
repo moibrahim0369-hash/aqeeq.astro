@@ -31,4 +31,23 @@
   html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) :is(p,li,dd) {color:#40372f!important;font:500 clamp(17px,4.55vw,21px)/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif!important}
   html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) p {margin:0 0 12px!important}
   html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide,.aq-mx-def,.aq-mx-read) dl > div + div {margin-block-start:9px;padding-block-start:9px;border-block-start:1px solid #ebebe5}
+  /* The page opens with its subject and lead, not a duplicate brand or label. */
+  html body [data-aq-sf-native-guide] :is(.aqpg-guide,.aq-sf-page-guide) > .aq-ed-kicker {display:none!important}
+  html body [data-aq-sf-native-guide] .aqpg-guide .aq-sf-page-guide {
+    padding:16px 0 0!important;margin:20px 0 0!important;border-block-start:1px solid #e8ebe5!important;
+  }
+  html body [data-aq-sf-native-guide] .aqpg-guide .aq-sf-page-guide::before {content:none!important;display:none!important}
+  html body [data-aq-sf-native-guide] .aqpg-guide .aq-sf-page-guide > h2 {
+    font:700 clamp(23px,5.2vw,33px)/1.42 Cairo,Tahoma,sans-serif!important;
+  }
+  html body [data-aq-sf-native-guide] .aqpg-details {
+    border:0!important;padding:0!important;margin:12px 0 16px!important;
+  }
+  html body [data-aq-sf-native-guide] .aqpg-detail {
+    border-block-start:1px solid #e8ebe5!important;padding-block-start:9px!important;
+  }
+  html body [data-aq-sf-native-guide] .aqpg-detail > :is(strong,b) {
+    display:block!important;color:#762d47!important;font:700 clamp(19px,4.8vw,24px)/1.4 Cairo,Tahoma,sans-serif!important;
+    margin-block-end:4px!important;
+  }
 }

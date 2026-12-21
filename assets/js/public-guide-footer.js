@@ -127,6 +127,17 @@
     return true;
   }
 
+  function orderNativeGuides(target) {
+    for (const guide of target.querySelectorAll('.aqpg-guide')) {
+      if (guide.closest('dialog,[inert]')) continue;
+      const heading = get(':scope > h1, :scope > h2',guide);
+      const details = get(':scope > .aqpg-details',guide);
+      if (!heading || !details || !(details.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+      const lead = heading.nextElementSibling;
+      const after = lead && lead.matches('p:not(.aq-ed-kicker)') ? lead : heading;
+      after.after(details);
+    }
+  }
   async function start() {
     const canonical = get('link[rel="canonical"]');
     if (!canonical || /noindex/i.test(get('meta[name="robots"]')?.content || '') || get('meta[http-equiv="refresh" i]')) return;
@@ -139,7 +150,13 @@
     if (!target) return;
     if (nativeId) {
       target.setAttribute('data-aq-sf-native-guide','');
-      stylesheet('/assets/css/native-guide-footer.css?v=1',true).catch(() => {});
+      stylesheet('/assets/css/native-guide-footer.css?v=2',true).catch(() => {});
+      orderNativeGuides(target);
+      new MutationObserver(records => {
+        if (records.some(r => r.target.matches?.('.aqpg-guide') || [...r.addedNodes].some(n => n.matches?.('.aqpg-guide')))) {
+          orderNativeGuides(target);
+        }
+      }).observe(target,{childList:true,subtree:true});
     }
     const copyrightOnly = explicitStatic && get('body > footer:not([class]):not([id])');
     const old = get('body > footer.foot') || (copyrightOnly && /^©/.test(copyrightOnly.textContent.trim()) && !get('a,button,form',copyrightOnly) ? copyrightOnly : null);
