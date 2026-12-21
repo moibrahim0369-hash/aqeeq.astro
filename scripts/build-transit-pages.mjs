@@ -215,14 +215,17 @@ function page(t, all) {
   const title = `${pAr} في ${sAr}`;
   const topic = SEO_TOPICS[t.planet]?.[SIGNS.findIndex(([slug]) => slug === t.sign)];
   if (!topic) throw Error('Missing SEO topic for '+slug);
-  const seoTitle = `${title}: ${topic} | عقيق أسترو`;
-  const desc = t.planet === 'moon' ? `ماذا يعني ${title}؟ اقرأ دلالات ${topic} على مزاج برج ${sAr}، وتعرّف إلى مدة مرور القمر وتأثيره العام.` : t.planet === 'sun' ? `تعرّف إلى موسم ${title} ومدته في الفلك الغربي، ودلالات ${topic} وتأثير الشهر العام على مواليد برج ${sAr}.` : `ماذا يعني ${title} وكم يدوم عبوره؟ اقرأ دلالاته في ${topic} وتأثيره العام على مواليد برج ${sAr}، مع المدة التقريبية.`;
+  const seoTitle = t.guide?.title || `${title}: ${topic} | عقيق أسترو`;
+  const desc = t.guide?.description || (t.planet === 'moon' ? `ماذا يعني ${title}؟ اقرأ دلالات ${topic} على مزاج برج ${sAr}، وتعرّف إلى مدة مرور القمر وتأثيره العام.` : t.planet === 'sun' ? `تعرّف إلى موسم ${title} ومدته في الفلك الغربي، ودلالات ${topic} وتأثير الشهر العام على مواليد برج ${sAr}.` : `ماذا يعني ${title} وكم يدوم عبوره؟ اقرأ دلالاته في ${topic} وتأثيره العام على مواليد برج ${sAr}، مع المدة التقريبية.`);
   const seoImage = `https://aqeeqastro.com/assets/images/transits/tr-${t.planet}.jpg`;
   const url = `https://aqeeqastro.com/transits/${slug}/`;
 
   const det = splitCaveat(destage(t.details));
   const detailParas = paras(det.body, 180).map((p) => `<p>${esc(p)}</p>`).join('\n');
   const effectParas = paras(destage(t.effect), 260).map((p) => `<p>${esc(p)}</p>`).join('\n');
+
+  const guide = t.guide;
+  const guideHtml = guide ? '<section class="aq-shared-guide" id="transit-guide"><h2>متى يبدأ وينتهي عبور نبتون في الحمل؟</h2><ol>' + guide.dates.map(([date,label])=>'<li><time datetime="'+esc(date)+'">'+esc(date)+'</time> — '+esc(label)+'</li>').join('')+'</ol><p>'+esc(guide.timing)+'</p><p>المصادر: <a href="https://www.astro.com/swisseph/ae/neptune2000.pdf">جداول Astrodienst</a> · <a href="https://cafeastrology.com/events/neptune-enters-aries-2026/">جدول انتقالات نبتون</a></p><h2>تأثير نبتون في الحمل على الأبراج والطوالع الاثني عشر</h2><p>'+esc(guide.method)+'</p>'+guide.signs.map(([name,house,reading])=>'<section><h3>طالع '+esc(name)+' · البيت '+esc(house)+'</h3><p>'+esc(reading)+'</p></section>').join('')+'<p><a href="/natal-chart/">احسب طالعك وخريطتك الفلكية</a></p></section>' : '';
 
   const others = all
     .filter((x) => x.planet === t.planet && x.sign !== t.sign)
@@ -271,6 +274,7 @@ ${det.caveat ? `<p class="note">${esc(det.caveat)}</p>` : ''}
 ${effectParas}
 </section>
 
+${guideHtml}
 <nav class="o"><h2>عبورات ${esc(pAr)} في بقية الأبراج</h2>${others}</nav>
 <footer>© 2026 عقيق. جميع الحقوق محفوظة</footer>
 </main>
@@ -285,6 +289,7 @@ for (const f of files) {
   const list = doc.transits || doc.items || [];
   for (const t of list) {
     if (!t.planet || !t.sign) continue;
+    if (process.argv[2] && process.argv[2] !== `${t.planet}-in-${t.sign}`) continue;
     const dir = path.join(OUT, `${t.planet}-in-${t.sign}`);
     fs.mkdirSync(dir, { recursive: true });
     const slug = `${t.planet}-in-${t.sign}`;

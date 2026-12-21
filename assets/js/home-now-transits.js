@@ -727,6 +727,18 @@
           '<p' + (i ? '' : ' class="aq-tr-lead"') + '>' + esc(line) + '</p>';
       }).join('');
       reading.setAttribute('aria-busy','false');
+      if (it.id === 'w-neptune' && it.s === 0 && !it.vedic) {
+        var link = document.createElement('a');
+        link.href = '/transits/neptune-in-aries/';
+        link.textContent = 'مدة عبور نبتون وتأثيره على الأبراج والطوالع · القراءة الكاملة';
+        link.style.cssText = 'display:block;margin:16px 0;padding:10px;border:1px solid #d8bf8a;border-radius:12px;color:#632539;font-weight:800;text-align:center';
+        reading.appendChild(link);
+        fetch(link.href,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw Error('guide');return r.text();}).then(function(html){
+          if (!dialog.open || !dialog.contains(reading)) return;
+          var guide = new DOMParser().parseFromString(html,'text/html').querySelector('.aq-shared-guide');
+          if (guide) { guide.querySelectorAll('script,iframe,object,embed').forEach(function(n){n.remove();}); reading.appendChild(document.importNode(guide,true)); }
+        }).catch(function(){});
+      }
     };
     Promise.resolve().then(function () { return prepareSkyTransitReading(it); }).then(showText,showText);
   }
