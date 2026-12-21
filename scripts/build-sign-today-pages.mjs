@@ -5,10 +5,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderPublicReading } from './lib/public-reading-shell.mjs';
+import { buildForecastSnapshots } from './lib/forecast-snapshot.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PUBLIC_SHELL = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 import { SIGNS, STYLE_TAG, forecastNav, signCalendarLink } from './lib/forecast-navigation.mjs';
+
+const snapshots = buildForecastSnapshots(ROOT);
 
 // Evergreen explanation of the same relative-house calculation used by AqSignDaily.compose.
 function houseGuide(name, signIndex) {
@@ -20,25 +23,27 @@ function houseGuide(name, signIndex) {
   return `<section class="sgt-guide" aria-labelledby="sgt-guide-title">
 <h2 id="sgt-guide-title">كيف تقرأ نبض اليوم لبرج ${name}؟</h2>
 <p>تتغيّر القراءة مع حركة القمر. نبدأ العدّ من برج ${name} باعتباره البيت الأول، ثم نتابع ترتيب الأبراج حتى نصل إلى موقع القمر. الجدول يوضح هذا العدّ من البرج، وليس بيوت خريطة الميلاد الشخصية.</p>
+<h3>توقعات برج ${name} في الحب والعمل والمال</h3>
+<p>في هذه الطريقة لا يُقرأ القمر بصورة واحدة طوال الشهر. مثلًا، عندما يكون في ${SIGNS[(signIndex + 1) % SIGNS.length][1]} يُقرأ من برج ${name} في البيت الثاني (المال والموارد)، وفي ${SIGNS[(signIndex + 6) % SIGNS.length][1]} في البيت السابع (العلاقات والشراكات)، وفي ${SIGNS[(signIndex + 9) % SIGNS.length][1]} في البيت العاشر (العمل والمسؤوليات). هذه أمثلة على طريقة القراءة وليست وعدًا بحدث معين اليوم. راجع <a href="/live-sky/">موقع القمر الآن</a> لمعرفة المشهد الفلكي.</p>
 <details><summary>جدول بيوت القمر بالنسبة إلى برج ${name}</summary>
 <table><thead><tr><th scope="col">البرج الذي فيه القمر</th><th scope="col">البيت في القراءة</th></tr></thead><tbody>${rows}</tbody></table>
 </details></section>`;
 }
 const page = (slug, name, i) => `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو</title>
-<meta name="description" content="كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.">
+<title>برج ${name} اليوم: توقعاتك اليومية وحظك اليوم | عقيق أسترو</title>
+<meta name="description" content="توقعات برج ${name} اليوم في الحب والعمل والمال بحسب قراءة حركة القمر، مع دليل تأثيراته على برجك وروابط توقعات الأسبوع والشهر والسنة.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="عقيق أسترو">
 <meta property="og:url" content="https://aqeeqastro.com/signs/${slug}/today/">
-<meta property="og:title" content="توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو">
-<meta property="og:description" content="كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.">
+<meta property="og:title" content="برج ${name} اليوم: توقعاتك اليومية وحظك اليوم | عقيق أسترو">
+<meta property="og:description" content="توقعات برج ${name} اليوم في الحب والعمل والمال بحسب قراءة حركة القمر، مع دليل تأثيراته على برجك وروابط توقعات الأسبوع والشهر والسنة.">
 <meta property="og:image" content="https://aqeeqastro.com/assets/images/og-aqeeq-2.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو">
-<meta name="twitter:description" content="كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.">
+<meta name="twitter:title" content="برج ${name} اليوم: توقعاتك اليومية وحظك اليوم | عقيق أسترو">
+<meta name="twitter:description" content="توقعات برج ${name} اليوم في الحب والعمل والمال بحسب قراءة حركة القمر، مع دليل تأثيراته على برجك وروابط توقعات الأسبوع والشهر والسنة.">
 <meta name="twitter:image" content="https://aqeeqastro.com/assets/images/og-aqeeq-2.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://aqeeqastro.com/signs/${slug}/today/","url":"https://aqeeqastro.com/signs/${slug}/today/","name":"توقعات برج ${name} اليوم: القمر وتأثيراته | عقيق أسترو","description":"كيف يُقرأ نبض اليوم لبرج ${name}؟ قراءة متجددة بحسب موضع القمر وزواياه، مع دليل بيوت القمر بالنسبة إلى برجك.","inLanguage":"ar","isPartOf":{"@id":"https://aqeeqastro.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://aqeeqastro.com/signs/${slug}/today/","url":"https://aqeeqastro.com/signs/${slug}/today/","name":"برج ${name} اليوم: توقعاتك اليومية وحظك اليوم | عقيق أسترو","description":"توقعات برج ${name} اليوم في الحب والعمل والمال بحسب قراءة حركة القمر، مع دليل تأثيراته على برجك وروابط توقعات الأسبوع والشهر والسنة.","inLanguage":"ar","isPartOf":{"@id":"https://aqeeqastro.com/#website"}}</script>
 <link rel="canonical" href="https://aqeeqastro.com/signs/${slug}/today/">
 <link rel="alternate" hreflang="ar" href="https://aqeeqastro.com/signs/${slug}/today/"/>
 <link rel="alternate" hreflang="x-default" href="https://aqeeqastro.com/signs/${slug}/today/"/>
@@ -70,7 +75,7 @@ ${STYLE_TAG}
 <main class="sgt-main">
 <h1>نبض اليوم · برج ${name}</h1>
 ${forecastNav(slug, 'today')}
-<div class="np-card" id="np-card" data-sign-index="${i}"><h2>نبض اليوم</h2><div id="sgt-body"><p class="np-text">جارٍ تحضير نبض اليوم…</p></div><noscript><style>#sgt-body{display:none}</style><p class="np-text">تحتاج القراءة المتجددة إلى تشغيل جافاسكربت. دليل القمر أسفلها متاح من دونها.</p></noscript></div>
+<div class="np-card" id="np-card" data-sign-index="${i}"><h2>نبض اليوم</h2><div id="sgt-body">${snapshots[i]}</div><noscript><p class="np-text">هذه قراءة محفوظة بتاريخها. شغّل جافاسكربت للاطلاع على القراءة المتجددة.</p></noscript></div>
 ${houseGuide(name, i)}
 <p class="sgt-foot"><a href="../">صفات برج ${name} كاملة</a> · <a href="/signs/?period=today#free-forecasts">كل الأبراج</a> · ${signCalendarLink(slug)}</p>
 </main>
@@ -85,9 +90,9 @@ ${houseGuide(name, i)}
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function run() {
     var D = window.AqSignDaily;
-    if (!D) { if (tries++ < 40) return setTimeout(run, 150); box.innerHTML = '<p class="np-text">تعذّر تحميل نبض اليوم الآن.</p>'; return; }
+    if (!D) { if (tries++ < 40) return setTimeout(run, 150); if (!box.querySelector('[data-aq-forecast-snapshot]')) box.innerHTML = '<p class="np-text">تعذّر تحميل نبض اليوم الآن.</p>'; return; }
     var c = null; try { c = D.compose(i); } catch (e) { }
-    if (!c || !c.paras || !c.paras.length) { box.innerHTML = '<p class="np-text">لا يوجد نبض لهذا اليوم بعد.</p>'; return; }
+    if (!c || !c.paras || !c.paras.length) { if (!box.querySelector('[data-aq-forecast-snapshot]')) box.innerHTML = '<p class="np-text">لا يوجد نبض لهذا اليوم بعد.</p>'; return; }
     var h = '';
     if (c.lead) h += '<p class="np-text"><b>' + esc(c.lead) + '</b></p>';
     h += c.paras.map(function (t) { return '<p class="np-text">' + esc(t) + '</p>'; }).join('');
@@ -129,7 +134,7 @@ SIGNS.forEach(([slug, name], i) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), renderPublicReading(page(slug, name, i), PUBLIC_SHELL, `signs/${slug}/today/index.html`));
 });
-// Only stable, bare canonicals. The HTML has no fixed forecast date or artificial lastmod.
+// Only stable, bare canonicals. The saved reading shows its real generation time; no artificial lastmod.
 const smPath = path.join(ROOT, 'sitemap.xml');
 const sm = fs.readFileSync(smPath, 'utf8');
 if (!sm.includes('</urlset>')) throw new Error('Expected sitemap URL set');
