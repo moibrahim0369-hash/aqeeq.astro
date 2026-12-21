@@ -932,11 +932,28 @@
     var gap=head.lastIndexOf(' ');
     return head.slice(0,gap>0?gap:max).trimEnd()+'…';
   }
+  // The mood and number summarize the same lunar house already used by the
+  // daily reading. The weekday palette is an editorial suggestion, not a prediction.
+  var homeMoods=['رغبة في المبادرة','ميل إلى التثبّت','فضول وكلام','حنين إلى الهدوء','ميل إلى التعبير','رغبة في الترتيب','إصغاء قبل الرد','تأمّل أعمق','فضول للتعلّم','تركيز على الإنجاز','انفتاح على الناس','حاجة إلى مساحة'];
+  var homeDayPalette=[
+    ['ذهبي','#c5963e'],['فضي','#a2aab4'],['نحاسي','#a95438'],['زيتوني','#596843'],
+    ['أزرق ملكي','#324d85'],['وردي ترابي','#ab6778'],['رمادي أردوازي','#5b6370']
+  ];
+  function homeDailyNotes(day,date,fmt) {
+    var house=day.h;
+    if(!Number.isInteger(house)||house<0||house>=homeMoods.length)return '';
+    var weekday=fmt(date,{weekday:'short'});
+    var color=homeDayPalette[date.getDay()];
+    return '<dl class="aq-hread-daily-notes" aria-label="لمحات '+esc(weekday)+'">'+
+      '<div><dt>مزاج اليوم</dt><dd>'+esc(homeMoods[house])+'</dd></div>'+
+      '<div><dt>لون اليوم</dt><dd><span class="aq-daily-swatch" style="--swatch:'+color[1]+'" aria-hidden="true"></span><span>'+esc(color[0])+'</span></dd></div>'+
+      '<div><dt>رقم اليوم</dt><dd><bdi title="رقم بيت القمر في القراءة">'+(house+1)+'</bdi></dd></div></dl>';
+  }
   function homeMainReading(at, upcoming) {
     var fmt=function(date,options){return new Intl.DateTimeFormat('ar-EG-u-nu-latn',options).format(date);};
     var date=new Date(at), monthly=homePeriod==='month', weekly=homePeriod==='week';
     var label=homePeriod==='date'? 'تاريخ مختار':homePeriodLabel();
-    var stamp, lead, href, stats='';
+    var stamp, lead, href, stats='', notes='';
     if(monthly){
       stamp=fmt(date,{month:'long',year:'numeric'});
       lead=['اقرأ توقعات برجك لهذا الشهر في صفحة القراءة الشهرية.'];
@@ -951,6 +968,7 @@
       stamp=fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
       var daily=dailyData(dsign), draft=dailySynth(dsign);
       lead=[draft[0],draft[1]];
+      notes=homeDailyNotes(daily,date,fmt);
       var lanes=['الحب','المهنة','الصحة','العائلة'], tones=['#a33758','#99691d','#397454','#525c88'];
       stats='<section class="aq-hread-stats" aria-label="جوانب التوقع اليومي"><h4>جوانب يومك</h4>'+lanes.map(function(name,i){
         var measure=daily.areas.find(function(area){return area.n===name;});
@@ -959,7 +977,7 @@
       }).join('')+'</section>';
       href=readingURL('daily','',1);
     }
-    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header><div class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+lead.filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+stats+'<a class="aq-hread-more" data-home-main-cta="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
+    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header><div class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+lead.filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+notes+stats+'<a class="aq-hread-more" data-home-main-cta="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
   }
   function homeUpcomingCard() {
     if(homePeriod==='month'){
