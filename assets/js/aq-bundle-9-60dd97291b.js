@@ -3738,10 +3738,11 @@ go()})();
       forecastCardAt=at;
       try {
         var upcoming=homePeriod==='week'||homePeriod==='month';
-        var items=upcoming?[]:homeRailCards(at);
         var shaped=sec.hasAttribute('data-home-sign-rail');
-        var rail=items.length?'<div class="dfx-track aq-home-forecast-track" tabindex="0" aria-label="العبورات والزوايا">'+items.map(homeForecastCard).join('')+'</div>':'';
-        if(shaped)sec.querySelector('.aq-hread-slot').innerHTML=homeMainReading(at,upcoming)+(items.length?'<div class="aq-hread-events-title">العبورات والزوايا</div>':'');
+        var items=upcoming&&!shaped?[]:homeRailCards(at);
+        var impactSign=esc('برج '+DS[dsign]);
+        var rail=items.length?'<div class="dfx-track aq-home-forecast-track" tabindex="0" role="region" aria-labelledby="aq-home-impact-title">'+items.map(homeForecastCard).join('')+'</div>':'';
+        if(shaped)sec.querySelector('.aq-hread-slot').innerHTML=homeMainReading(at,upcoming)+(items.length?'<h2 id="aq-home-impact-title" class="aq-hread-events-title">العبورات والزوايا وتأثيرها على <span class="aq-impact-sign">'+impactSign+'</span></h2>'+(upcoming?'<p class="aq-impact-note">أحداث اليوم، منفصلة عن قراءة الفترة المختارة.</p>':''):'');
         sec.querySelector('.dfx-trk').innerHTML=(shaped?rail:'<div class="dfx-track aq-home-forecast-track" tabindex="0">'+(upcoming?homeUpcomingCard():dailyBtn())+items.map(homeForecastCard).join('')+'</div>')+
           "<nav class=\"aq-home-zodiac-nav\" aria-label=\"الأبراج والسماء\"><a href=\"" + esc(homePeriod==='month'?'/signs/'+readerSlugs[dsign]+'/month/':upcoming?readingURL('daily','',3):signForecastURL(dsign,at)) + "\" data-aq-zodiac-door=\"forecast\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"6\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M8 4v4m8-4v4M4 10h16m-12 5h2m4 0h2\"/></svg></i><span><strong>توقعات الأبراج</strong><small>" + (homePeriod==='month'?'قراءة الشهر':upcoming?'قراءة الأسبوع':'قراءة برجك') + "</small></span></a><a href=\"/zodiac-traits/\" data-aq-zodiac-door=\"traits\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13\"/></svg></i><span><strong>صفات الأبراج</strong><small>دليل الأبراج</small></span></a><a href=\"/live-sky/\" data-aq-zodiac-door=\"sky\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"5\" transform=\"rotate(-38 12 12)\"/><path d=\"M5 5h.01m14 14h.01\"/></svg></i><span><strong>السماء الآن</strong><small>المشهد الفلكي</small></span></a></nav>";
         if(shaped&&homePeriod==='month')setHomeMonthExcerpt(sec,dsign);
@@ -4648,13 +4649,11 @@ go()})();
   }
   function homeTransitBanner(school) {
     var info=HOME_SCHOOLS[school], href=skyURL(new URLSearchParams({school:school}));
-    return '<div class="nt-head"><a class="nt-pill" href="'+esc(href)+'" aria-label="'+esc(info.action)+' في صفحة السماء الآن">'+
-      '<span class="nt-pt"><span class="aq-nt-heading"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span>'+
-      '<h2>العبورات <span class="aq-nt-accent">الفلكية</span> الآن</h2></span><small class="aq-nt-schools"><b class="'+info.badge+'">'+info.label+'</b></small></span>'+
-      '<small class="aq-nt-scope">'+info.note+'</small><span class="nt-pc"><span>'+info.action+'</span></span></a></div>';
+    return '<header class="aq-general-school-head"><div><h3>'+info.label+'</h3><p>'+info.note+'</p></div>'+
+      '<a class="aq-general-school-link" href="'+esc(href)+'" aria-label="'+esc(info.action)+' في صفحة السماء الآن">عرض الكل <span aria-hidden="true">←</span></a></header>';
   }
   function renderHome(items, at) {
-    HOME.innerHTML = Object.keys(HOME_SCHOOLS).map(function(school){
+    HOME.innerHTML = '<header class="aq-general-impact-head"><h2 id="aq-general-impact-title">التأثير الفلكي العام</h2><p>العبورات والزوايا الجارية في السماء، لا تخص برجًا بعينه.</p></header>'+Object.keys(HOME_SCHOOLS).map(function(school){
       var group=homeSchoolItems(items,school);
       if(!group.length)return '';
       var info=HOME_SCHOOLS[school];
@@ -4850,11 +4849,16 @@ go()})();
     });
   }
   function mount() {
-    var ts = document.getElementById('dfx-tr'); if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
+    var rootHome=/^\/(?:index\.html)?$/.test(location.pathname);
+    var forecast=rootHome?document.querySelector('#home #dfx'):null;
+    var ts=forecast||document.getElementById('dfx-tr');
+    if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
     var at=Date.now(), items;
     try { items = build(at); } catch (e) { return false; }
-    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبورات الفلكية الآن');
-    ts.parentNode.insertBefore(HOME, ts); renderHome(items,at);
+    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-labelledby','aq-general-impact-title');
+    if(forecast)forecast.after(HOME);
+    else ts.parentNode.insertBefore(HOME,ts);
+    renderHome(items,at);
     HOME.addEventListener('click', function (e) {
       var link=e.target.closest('a.nt-card[data-id]');
       if(!link||!HOME.contains(link)||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!window.AqOpenHomeForecastSheet)return;
