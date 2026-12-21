@@ -205,3 +205,15 @@ html body #sky #swc #swp-transits #nowtr-standalone[data-sky-transits] .nt-sky-c
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+/* Only the home rail shows a clear preview of the next transit on phones. */
+@layer aqHomeGeneralTransitPeek {
+@media(max-width:600px){
+  html body #home.aqh #nowtr .nt-track{gap:10px!important}
+  html body #home.aqh #nowtr .nt-track>.nt-editorial:not(:only-child){
+    --nt-mobile-peek:clamp(32px,10vw,49px);
+    flex:0 0 calc(100% - var(--nt-mobile-peek))!important;
+    width:calc(100% - var(--nt-mobile-peek))!important
+  }
+}
+}
