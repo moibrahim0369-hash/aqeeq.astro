@@ -65,6 +65,28 @@ for k,n,topic,example in DATA['signs']:
  title=f'تأثير حركة الكواكب اليوم على برج {n}'
  desc=f'تابع عبورات الكواكب على برج {n}، وافهم البيوت الفلكية ومجالات الحياة المرتبطة بالسماء الحالية.'
  add('impact/'+k+'/',title,desc,art(title,section(f'كيف تقرأ السماء لبرج {n}؟',f'اختر برج {n} أو استخدم طالعك إذا كنت تعرفه. تعرض الخريطة موضع كل كوكب في البيت المقابل للبرج الذي اخترته. من موضوعات القراءة المرتبطة بهذا البرج {topic}. لا تعني القراءة أن كل شخص سيعيش الأحداث نفسها.')+section('مثال بسيط على قراءة البيوت',example+' هذا مثال تعليمي، وليس وصفًا لمواقع الكواكب في لحظة فتح الصفحة.')+section(f'العمل والموارد والبيت عند قراءة برج {n}',EXTRA['signs'][k]+' هذه أمثلة على ترتيب البيوت، وليست مواضع حالية ثابتة؛ راجع البطاقات أعلاه للبيانات الحية.')+section('كيف تستفيد من القراءة الحالية؟','ابدأ بالشمس والقمر ثم افتح الكوكب الذي يهمك. لاحظ البيت المرتبط بالعمل أو العلاقات أو الموارد، واقرأ الدلالة في ضوء ظروفك. هذه القراءة تستخدم ترتيب البيوت انطلاقًا من البرج المختار؛ ليست حسابًا لبيوت الميلاد الدقيقة.')+section('ما الفرق عن توقعات الأبراج اليومية؟','هذه الصفحة تشرح مواقع الكواكب والعبورات في اللحظة التي تختارها. أما <a href="/daily-horoscope/">توقعات الأبراج اليومية</a> فتعرض قراءة اليوم العامة؛ ولعبور شخصي استخدم <a href="/astrological-transit/">خريطة العبور</a>.')+sign_links()))
+
+# Add permanent links and approximate durations to the crawler-visible guides.
+SEARCH_DATA=json.loads((P/'scripts/transit-search-data.json').read_text())
+def archive_guide(k):
+ a=SEARCH_DATA['planets'][k];n=a['name'];d=a['duration'];topic=a['topic']
+ links=' · '.join(f'<a href="/transits/{k}-in-{slug}/">{n} في {sign}</a>' for slug,sign in SEARCH_DATA['signs'].items())
+ return f'<h3 id="aq-planet-duration">كم يستغرق عبور {n} في البرج؟</h3><p>{d}. هذه مدة عامة؛ يختلف الدخول والخروج حسب سرعة الحركة والتراجع والنظام الفلكي، ولا تعني مدة تأثيره عليك شخصيًا. لمعرفة الوقت المحدد استخدم <a href="/live-sky/transits/">صفحة العبورات الحالية</a>.</p><h3>معنى {n} في الأبراج الاثني عشر</h3><p>{links}</p><h3>ما الفرق بين موضع {n} اليوم وموضعه عند ميلادك؟</h3><p>موضع الميلاد ثابت في خريطتك ويُقرأ مع البيت والزوايا، بينما تتغير السماء مع الوقت. لفهم {topic} في خريطتك، قارن <a href="/natal-chart/">خريطة ميلادك</a> مع <a href="/astrological-transit/">عبور الكواكب عليها</a>.</p>'
+def duration_summary():
+ rows=''.join('<li><a href="/live-sky/'+('moon-today/' if k=='moon' else 'planets/'+k+'/')+'">'+a['name']+'</a>: '+a['duration']+'.</li>' for k,a in SEARCH_DATA['planets'].items())
+ return '<h3 id="aq-planet-duration">مدة بقاء كل كوكب في البرج</h3><p>هذه مدد تقريبية للحركة في دائرة الأبراج. قد يغيّر التراجع التوقيت ويعيد الكوكب إلى برج سابق. لا تخلط مدة عبور البرج مع مدة اتصال فلكي بعينه.</p><ul>'+rows+'</ul><p><a href="/transits/">دليل جميع عبورات الكواكب في الأبراج</a> · <a href="/live-sky/impact/">تأثير السماء على برجك</a>.</p>'
+for i,(path,title,desc,body) in enumerate(pages):
+ k=next((k for k in SEARCH_DATA['planets'] if path==('moon-today/' if k=='moon' else 'planets/'+k+'/')),None)
+ if k:
+  a=SEARCH_DATA['planets'][k]
+  if k!='moon':
+   title=a['name']+': معناه في الخريطة الفلكية وموقعه اليوم | عقيق أسترو'
+   desc='اعرف معنى '+a['name']+' في الفلك وموقعه اليوم ودرجته، ومدة عبوره ومعانيه في الأبراج الاثني عشر. احسب تأثيره على خريطتك.'
+  body=body.replace('</article>',archive_guide(k)+'</article>')
+ elif path in ('planets-today/','transits/'):
+  body=body.replace('</article>',duration_summary()+'</article>')
+ pages[i]=(path,title,desc,body)
+
 for path,title,desc,body in pages:
  s=page.replace(TITLE,title).replace(DESC,desc).replace(ROOT,ROOT+path)
  # Replace only crawler-facing/native title and page guide, preserving every UI component.

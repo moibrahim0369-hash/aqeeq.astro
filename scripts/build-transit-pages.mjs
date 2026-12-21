@@ -5,6 +5,7 @@
    نص عادي داخل <p>، قابل للتحديد والنسخ. لا يلمس أي صفحة موجودة. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { addTransitSearchGuide } from './lib/transit-search-guide.mjs';
 import { renderPublicReading } from './lib/public-reading-shell.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -287,8 +288,8 @@ for (const f of files) {
     const dir = path.join(OUT, `${t.planet}-in-${t.sign}`);
     fs.mkdirSync(dir, { recursive: true });
     const slug = `${t.planet}-in-${t.sign}`;
-    const article = page(t, list);
-    const output = renderPublicReading(article, PUBLIC_SHELL, `transits/${slug}/index.html`);
+    const article = addTransitSearchGuide(page(t, list), t);
+    const output = renderPublicReading(article, PUBLIC_SHELL, `transits/${slug}/index.html`).replaceAll('/live-sky/?view=transits#sky','/live-sky/transits/?view=transits#sky');
     fs.writeFileSync(path.join(dir, 'index.html'), output, 'utf8');
     count++;
   }
