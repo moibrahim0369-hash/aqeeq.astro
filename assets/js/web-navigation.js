@@ -311,6 +311,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!/^\/(?:natal-chart|karmic-tail|vedic-year-2027|life-path|destiny-matrix|vedic-chart|saju|nine-star-ki|zi-wei-dou-shu|destiny-matrix-child|destiny-matrix-compatibility|life-path-compatibility|solar-return|lunar-return|vedic-d1-rashi|vedic-d9-navamsa|vedic-dasha|vedic-ashtakavarga|vedic-d10-dashamsha|vedic-d11-ekadashamsha|vedic-d12-dvadashamsha|vedic-d16-shodashamsha|vedic-d2-hora|vedic-d20-vimshamsha|vedic-d24-siddhamsha|vedic-d27-bhamsha|vedic-d3-drekkana|vedic-d30-trimshamsha|vedic-d4-chaturthamsha|vedic-d40-khavedamsha|vedic-d45-akshavedamsha|vedic-d5-panchamsha|vedic-d6-shashthamsha|vedic-d60-shashtiamsha|vedic-d7-saptamsha|vedic-d8-ashtamsha|vedic-moon-chart|vedic-nakshatra|vedic-pratyantar|vedic-sade-sati|vedic-shadbala|vedic-sun-chart|vedic-varshaphala|synastry|planetary-returns|secondary-progressions|solar-arc|draconic-chart|annual-profections|eclipses|lunar-nodes|vedic-marriage-match|gene-keys|tree-of-life|composite-chart|name-numerology|vedic-varga-charts|astrological-transit|annual-return|signs\/[a-z]+)\/(?:index\.html)?$/.test(location.pathname) || document.querySelector('script[data-aq-site-footer-rollout]')) return;
   const script = document.createElement('script');
   script.defer = true; script.dataset.aqSiteFooterRollout = '';
-  script.src = '/assets/js/public-guide-footer.js?v=3';
+  script.src = '/assets/js/public-guide-footer.js?v=4';
   document.head.append(script);
 })();
