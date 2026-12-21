@@ -138,3 +138,21 @@ html body dialog.aq-hrs-sheet>.aq-hrs-header>.aq-hrs-grip{justify-self:center!im
 }
 .aq-hrs-question{padding:1px 12px 10px;border:1px solid #e9dcc3;border-radius:13px;background:#faf4e8}
 .aq-hrs-question p{margin:4px 0}
+
+/* Home's general transit date bar stays attached to its section heading. */
+html body #home #nowtr .nt-pill{
+  width:min(100%,760px);min-height:104px;padding-block:13px
+}
+html body #home #nowtr .nt-head .nt-pt h2{
+  font-size:clamp(1.24rem,5.5vw,1.85rem)!important;white-space:normal;line-height:1.36
+}
+html body #home #nowtr .aq-nt-scope{
+  display:block;margin-top:3px;color:#584237;font-size:.83rem;line-height:1.55
+}
+html body #home #nowtr .nt-period{
+  display:block;margin-top:4px;color:#6a2539;font-weight:800;font-size:.78rem
+}
+html body #home #nowtr .nt-days{margin-block-start:5px}
+.aq-hrs-sheet .aq-hrs-scroll :is(.aq-hrs-loading,.aq-hrs-deeper h4){
+  font-size:clamp(1rem,4.2vw,1.16rem);line-height:1.65
+}

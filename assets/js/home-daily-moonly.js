@@ -1050,7 +1050,7 @@
       '<span class="aq-z-facts">'+facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</span></span>';
     return '<a class="dfx-card aq-home-sign-card ' + card.variant + '" href="' + esc(card.href) +
       '" style="--img:url(\'../../' + esc(card.cover) + '\')"' + (card.daily ? ' data-daily="1" aria-haspopup="dialog"' : '') +
-      (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '" data-aq-art-key="' + esc(card.artKey) + '"' : '') + '>' +
+      (card.slot ? ' data-aq-slot="' + esc(card.slot) + '" data-aq-key="' + esc(card.key) + '" data-aq-art-key="' + esc(card.artKey) + '" data-aq-reading="' + esc(card.href) + '" aria-haspopup="dialog"' : '') + '>' +
       '<span class="aq-z-label">' + esc(card.badge) + '</span><strong class="aq-z-title">' + esc(card.title) + '</strong>' +
       '<span class="dfx-cc aq-z-art"'+(facts&&facts.length?'':' aria-hidden="true"')+'><span class="aq-z-orb" aria-hidden="true"></span>' + art + '</span>' +
       '<span class="aq-z-lead">' + card.lead + '</span><span class="aq-z-read">تعمّق في القراءة <span aria-hidden="true">←</span></span></a>';
@@ -1271,6 +1271,7 @@
               if(a&&b&&a.textContent!==b.textContent)a.textContent=b.textContent;
             });
           }
+          old.dataset.aqReading=model.href;
           old.href=model.href;
         });
         var ext=track.querySelector('[data-aq-slot="extended"]');
@@ -1828,6 +1829,33 @@
           }
           if(window.AqOpenHomeForecastSheet(homeReading,makeHomeReading(dsign))){e.preventDefault();return;}
         }catch(_){ /* Keep the original forecast URL available if the sheet cannot open. */ }
+      }
+      var eventLink=e.target.closest('a.aq-home-sign-card.dfx-highlight[data-aq-reading]');
+      if(eventLink&&s.contains(eventLink)&&homeRailEnabled()&&e.button===0&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&window.AqOpenHomeForecastSheet){
+        try{
+          var links=Array.from(s.querySelectorAll('a.aq-home-sign-card.dfx-highlight[data-aq-reading]'));
+          var readings=links.map(function(link){
+            return {query:new URL(link.dataset.aqReading,location.origin).searchParams,title:link.querySelector('.aq-z-title').textContent};
+          });
+          function makeEventReading(index){
+            var entry=readings[index], q=entry.query, at=Number(q.get('at')), sign=readerSlugs.indexOf(q.get('sign'));
+            var key=q.get('event'), kind=q.get('kind');
+            if(!Number.isFinite(at)||sign<0||!key)return null;
+            var c=kind==='context'?contextReading(at,sign,key):kind==='highlight'?
+              highlightItems(at,sign,key).find(function(item){return item.event===key;}):null;
+            if(!c)return null;
+            var model={event:true,kicker:'عقيق أسترو · أحداث فلكية',title:c.title,
+              label:new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at)),
+              lead:c.lead,more:(c.more||[]).filter(function(line){return line&&line.trim()!==c.lead.trim();})};
+            if(readings.length>1){
+              var next=(index+1)%readings.length;
+              model.nextTitle=readings[next].title;
+              model.next=function(){return makeEventReading(next);};
+            }
+            return model;
+          }
+          if(window.AqOpenHomeForecastSheet(eventLink,makeEventReading(links.indexOf(eventLink)))){e.preventDefault();return;}
+        }catch(_){ /* The direct reading URL remains available. */ }
       }
       if (e.target.closest('a.dfx-highlight, a.aq-home-sign-card')) return;
       var an = e.target.closest('.dfx-an'); if (an) return location.assign(readingURL('angle',an.dataset.asp,1));

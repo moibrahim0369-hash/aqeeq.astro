@@ -88,6 +88,7 @@
       }
       if(deeper.childElementCount)scroll.append(deeper);
     }
+    if(model.event)return;
     const areas=node('div','aq-hrs-areas'), extras=[], leading=new Map();
     for(const entry of data.querySelectorAll('.dfx-acc:not(.dfx-en) .dfx-ac')){
       const name=entry.querySelector('.dfx-ac-t b')?.textContent;
@@ -132,12 +133,13 @@
     }
   }
   function showForecast(origin, model){
-    if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal||!model?.lead)return false;
+    if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal||!(model?.lead||model?.load))return false;
     const sheet=node('dialog','aq-hrs-sheet');sheet.setAttribute('aria-labelledby','aq-hrs-heading');
     const header=node('header','aq-hrs-header'), title=node('div');
     const h=node('h2');h.id='aq-hrs-heading';h.tabIndex=-1;
     const date=node('p','aq-hrs-date');
-    title.append(node('p','aq-hrs-kicker','عقيق أسترو · توقعات برجك'),h,date);
+    const kicker=node('p','aq-hrs-kicker');
+    title.append(kicker,h,date);
     header.append(node('span','aq-hrs-grip'),title);
     const scroll=node('div','aq-hrs-scroll');scroll.tabIndex=0;
     const footer=node('footer','aq-hrs-footer'), close=node('button','aq-hrs-foot-close','إغلاق'), next=node('button','aq-hrs-next');
@@ -148,15 +150,33 @@
     next.append(nextCopy,chevron);footer.append(next,close);
     sheet.append(header,scroll,footer);
     function paint(){
-      h.textContent=model.title;date.textContent=model.label;nextTitle.textContent=model.nextTitle;
+      kicker.textContent=model.kicker||'عقيق أسترو · توقعات برجك';
+      h.textContent=model.title;date.textContent=model.label;nextTitle.textContent=model.nextTitle||'';
       next.hidden=typeof model.next!=='function';
-      paintReading(scroll,model);scroll.scrollTop=0;
+      scroll.scrollTop=0;
+      if(!model.load){scroll.removeAttribute('aria-busy');paintReading(scroll,model);return;}
+      const current=model;
+      const status=node('p','aq-hrs-loading','جارٍ تحميل القراءة…');status.setAttribute('role','status');
+      scroll.setAttribute('aria-busy','true');scroll.replaceChildren(status);
+      function unavailable(){
+        if(model!==current||!sheet.open)return;
+        scroll.removeAttribute('aria-busy');
+        const fallback=node('a','','افتح صفحة القراءة');fallback.href=origin.href;
+        scroll.replaceChildren(node('p','aq-hrs-lead','تعذّر تحميل النص هنا.'),fallback);
+      }
+      Promise.resolve().then(()=>current.load()).then(content=>{
+        if(model!==current||!sheet.open)return;
+        if(!content?.lead){unavailable();return;}
+        scroll.removeAttribute('aria-busy');
+        paintReading(scroll,{...current,...content});
+      }).catch(unavailable);
     }
     paint();document.body.append(sheet);
     close.addEventListener('click',()=>sheet.close());
     next.addEventListener('click',()=>{
       if(!model.next)return;
-      model=model.next();paint();h.focus({preventScroll:true});
+      const following=model.next();if(!following)return;
+      model=following;paint();h.focus({preventScroll:true});
     });
     sheet.addEventListener('close',()=>{sheet.remove();if(origin.isConnected)origin.focus({preventScroll:true});},{once:true});
     sheet.addEventListener('click',e=>{

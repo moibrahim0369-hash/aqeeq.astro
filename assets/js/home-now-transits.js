@@ -193,8 +193,8 @@
     return window.AqSignReads && window.AqSignReads[p] && window.AqSignReads[p][s] || '';
   }
   function closing(p) { return CLOSE[Math.max(0, ORDER.indexOf(p)) % 3]; }
-  function text(it, extended) {
-    var m = [], ms = nowMs();
+  function text(it, extended, at) {
+    var m = [], ms = Number.isFinite(at) ? at : nowMs();
     if (it.ecl) return [it.ecl.lead].concat(it.ecl.more || []);
     if (it.kind === 'aspect') {
       m.push('يلتقي ' + PN[it.p] + ' (' + THEME[it.p] + ') مع ' + PN[it.q] + ' (' + THEME[it.q] + ') بزاوية ' + ASPN[it.asp] + ' الآن، والفرق عن الدقة نحو ' + it.orb.toFixed(1) + ' درجة، وهو ' + (it.app ? 'يقترب منها' : 'يبتعد عنها') + '.');
@@ -301,7 +301,7 @@
       '<strong>' + esc(it.title) + '</strong><em>' + esc(sub) + '</em>' + (line ? '<small>' + esc(line) + '</small>' : '') + '<span class="nt-more">عرض المزيد<i>←</i></span></span>' +
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
-  var PILL = '<div class="nt-head"><a class="nt-pill" href="/live-sky/?view=transits#sky" aria-label="عرض العبورات الفلكية في صفحة السماء الآن"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات <span class="aq-nt-accent">الفلكية</span> <span class="nt-period">الآن</span></h2><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
+  var PILL = '<div class="nt-head"><a class="nt-pill" href="/live-sky/?view=transits#sky" aria-label="عرض العبورات الفلكية في صفحة السماء الآن"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span><span class="nt-pt"><h2>العبورات الفلكية العامة</h2><small class="aq-nt-scope">قراءة عامة للسماء، لا تخص برجًا بعينه.</small><small class="aq-nt-schools">الغربي <i aria-hidden="true">·</i> الفيدي</small><small class="nt-period">الآن</small></span><span class="nt-pc"><span>استكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span></a></div>';
   /* Calendar styling is shared; the selected date is local to general transits. */
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var CAL_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
@@ -540,7 +540,28 @@
       if (e.target.closest('.nt-calbtn')) { if (window.AqOpenHomeCalendar) window.AqOpenHomeCalendar(transitDay); return; }
       var ch = e.target.closest('.nt-chip');
       if (ch) { if (!ch.disabled) transitDay.set(+ch.getAttribute('data-ms')); return; }
-      // Cards are normal links to the selected transit, angle or phase.
+      var link=e.target.closest('a.nt-card[data-id]');
+      if(!link||!HOME.contains(link)||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!window.AqOpenHomeForecastSheet)return;
+      var pool=currentHomeItems(ITEMS), at=Number(new URL(link.href).searchParams.get('at'));
+      var index=pool.findIndex(function(it){return it.id===link.dataset.id;});
+      if(index<0||!Number.isFinite(at))return;
+      function makeTransitReading(i){
+        var it=pool[i], next=(i+1)%pool.length;
+        var model={event:true,kicker:'عقيق أسترو · العبورات الفلكية العامة',title:it.title,
+          label:new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at))+' · '+it.school,
+          load:function(){
+            return ensure().then(function(){
+              var lines=text(it,false,at).filter(function(line){return line&&line.trim();});
+              return {lead:lines.shift(),more:lines};
+            });
+          }};
+        if(pool.length>1){
+          model.nextTitle=pool[next].title;
+          model.next=function(){return makeTransitReading(next);};
+        }
+        return model;
+      }
+      if(window.AqOpenHomeForecastSheet(link,makeTransitReading(index)))e.preventDefault();
     });
     transitDay.on(function () { try { ITEMS = build(); renderHome(); } catch (e) { } });
     return true;
