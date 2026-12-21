@@ -686,6 +686,11 @@
 
   // Keep the original link for indexing, sharing and open-in-new-tab;
   // an ordinary tap uses the same reading sheet as the other forecast cards.
+  function zodiacImpactHeading(index) {
+    const heading=make('h3','','sgday-group-title aq-zodiac-impact-title');
+    heading.append(document.createTextNode('العبورات والزوايا وتأثيرها على '),make('span','برج '+names[index],'aq-impact-sign'));
+    return heading;
+  }
   function makeHomeRail(ms,index,events,shared) {
     const ctx = window.AqHomeForecastContext;
     const highlights = window.AqDayHighlights;
@@ -705,7 +710,7 @@
     const section = make('section','','sgday-home-rail');
     section.id = 'sgday-home-rail';
     section.setAttribute('aria-labelledby','sgday-home-title');
-    const title = make('h3','أهم عبورات اليوم','sgday-group-title');
+    const title = zodiacImpactHeading(index);
     title.id='sgday-home-title';
     const cards = make('div','','sgday-stack sgday-events');
     section.append(title,cards);
@@ -879,7 +884,7 @@
           pane.querySelector('[data-sgsub="transits"]')?.focus({preventScroll:true});
         });
         dayPanel.append(seeMore);
-        const h = make('h3','قراءات العبورات والزوايا لبرجك','sgday-group-title');
+        const h = zodiacImpactHeading(index);
         h.id = 'sgday-full-title';
         fullPanel.replaceChildren(h,details);
         if (overflow.length) fullPanel.append(make('h3',homeRail ? 'أحداث اليوم بالتوقيت' : 'باقي تأثيرات اليوم','sgday-group-title'),remaining);
