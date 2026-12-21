@@ -841,7 +841,7 @@
     var choice=homePeriods.find(function(p){return p[0]===homePeriod;}); return choice ? choice[1] : 'تاريخ مختار';
   }
   function homeRailMarkup() {
-    var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="عرض تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">التقويم</span><time class="aq-hr-date-value"></time></button>';
+    var dateButton='<button type="button" class="dfx-calbtn aq-hr-banner-date" data-hr-date aria-label="عرض أيام الجمال والسفر في تقويم الشهر" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="aq-date-label">أيام الجمال والسفر</span><time class="aq-hr-date-value"></time></button>';
     var controls='<div class="aq-hr-controls" role="group" aria-label="الفترة والتاريخ"><div class="aq-hr-periods" role="group" aria-label="فترة التوقع">'+homePeriods.map(function(pair){
         return '<button type="button" class="aq-hr-period" data-hr-period="'+pair[0]+'" aria-pressed="false">'+pair[1]+'</button>';
       }).join('')+'</div><div class="aq-hr-banner-date-row">'+dateButton+'<button type="button" class="aq-hr-rotate" data-hr-rotate aria-label="إيقاف التبديل التلقائي"><svg class="aq-rotate-pause" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg><svg class="aq-rotate-play" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg></button></div></div>';
@@ -867,7 +867,7 @@
     var dateButton=sec.querySelector('[data-hr-date]'), time=dateButton.querySelector('time');
     time.textContent=visualDate;
     time.dateTime=[date.getFullYear(),date.getMonth()+1,date.getDate()].map(function(n){return String(n).padStart(2,'0');}).join('-');
-    dateButton.setAttribute('aria-label','عرض تقويم الشهر، التاريخ المختار '+visualDate);
+    dateButton.setAttribute('aria-label','عرض أيام الجمال والسفر في تقويم الشهر، التاريخ المختار '+visualDate);
     dateButton.setAttribute('aria-pressed',String(homePeriod==='date'));
     sec.querySelectorAll('[data-hr-sign]').forEach(function(b){b.setAttribute('aria-pressed',String(b===sign));});
     sec.querySelectorAll('[data-hr-period]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hrPeriod===homePeriod));});
