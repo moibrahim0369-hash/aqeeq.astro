@@ -1,9 +1,5 @@
 #home #dfx[data-home-sign-rail]{--hr-burgundy:#621c37;--hr-edge:#ded0ba;min-width:0}
 #home #dfx .aq-hr-banner{box-sizing:border-box;width:calc(100% - 24px);min-width:0;margin:0 auto 12px;padding:clamp(8px,2.7vw,16px);border:1px solid var(--hr-edge);border-radius:23px;background:#fffdf9;box-shadow:0 6px 15px #561f2b0e}
-#home #dfx[data-home-sign-rail] .aq-hr-heading{display:flex!important;justify-content:center;margin:0 0 8px!important;padding:0!important}
-#home #dfx[data-home-sign-rail] .aq-hr-title{cursor:default!important;justify-content:center;box-shadow:none!important;background:transparent!important;border:0!important;margin:0!important;padding:3px!important}
-#home #dfx[data-home-sign-rail] .aq-hr-title::before,#home #dfx[data-home-sign-rail] .aq-hr-title::after{content:none!important}
-#home #dfx[data-home-sign-rail] .aq-hr-title .dfx-sgt{gap:clamp(3px,1.25vw,7px)}
 #home #dfx .aq-hr-signs,#home #dfx .aq-hr-periods{display:flex;flex-wrap:nowrap;gap:7px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#b9a58c transparent;padding:4px 3px 8px;direction:rtl}
 #home #dfx .aq-hr-choice{display:grid;place-items:center;gap:1px;flex:1 0 clamp(63px,19vw,79px);box-sizing:border-box;min-height:77px;min-width:0;padding:4px;border:1px solid var(--hr-edge);border-radius:13px;background:linear-gradient(150deg,#fff,#faf7f0);color:#571e32;font:850 .85rem/1.45 Cairo,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 #fff}
 #home #dfx .aq-hr-choice img{display:block;width:41px;height:41px;object-fit:contain;background:#fffcf5;border-radius:50%}
@@ -14,20 +10,23 @@
  html body #home #dfx[data-home-sign-rail] .aq-hr-choice[aria-pressed="true"]{background:#621c37!important;border-color:#744752!important;color:#fff7eb!important;-webkit-text-fill-color:#fff7eb!important;box-shadow:inset 0 1px 0 #ffffff30}
  html body #home #dfx[data-home-sign-rail] .aq-hr-choice[aria-pressed="true"] span{background:transparent!important;color:#fff7eb!important;-webkit-text-fill-color:#fff7eb!important}
  html body #home #dfx[data-home-sign-rail] .aq-hr-period{background:linear-gradient(150deg,#fff,#f9f6ee)!important;color:#512237!important;-webkit-text-fill-color:#512237!important}
- html body #home #dfx[data-home-sign-rail] .aq-hr-period[aria-pressed="true"]{border-color:#9b7c86!important;background:linear-gradient(150deg,#fff,#f5eff1)!important;box-shadow:inset 0 0 0 1px #6f324317,0 2px 5px #4c332019}
+ html body #home #dfx[data-home-sign-rail] .aq-hr-period:is([aria-pressed="true"],:active),
+ html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] .aq-hr-period[data-hr-date]{
+   border-color:#621c37!important;background:#621c37!important;color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important;
+   box-shadow:inset 0 1px 0 #ffffff30,0 2px 5px #4c332029!important
+ }
+ html body #home #dfx[data-home-sign-rail] [data-hr-date][aria-pressed="true"] .aq-date-label,
+ html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] [data-hr-date] .aq-date-label{color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+ html body #home #dfx[data-home-sign-rail] [data-hr-date][aria-pressed="true"] svg,
+ html body:has(#dfx-calpage[data-home-forecast-calendar]) #home #dfx[data-home-sign-rail] [data-hr-date] svg{stroke:#fffaf4!important}
 }
 #home #dfx :is(.aq-hr-period,.aq-hr-choice):focus-visible{outline:2px solid #6a2740;outline-offset:2px}
 #home #dfx[data-home-sign-rail] .aq-home-forecast-track{overflow-anchor:none}
 
 /* Keep the sign carousel swipeable, but fit the six time controls at once. */
-#home #dfx[data-home-sign-rail] .aq-hr-heading{margin-block-end:2px!important}
-#home #dfx[data-home-sign-rail] .aq-hr-title{min-width:0;max-width:100%}
-#home #dfx[data-home-sign-rail] .aq-hr-title .dfx-sgt{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;min-width:0}
-#home #dfx[data-home-sign-rail] .aq-hr-title .dfx-sgt :is(h2,b){font-size:clamp(1.05rem,4.9vw,1.54rem)!important;line-height:1.42!important}
-#home #dfx[data-home-sign-rail] .aq-hr-title .aq-hr-when{font-size:clamp(.78rem,3.25vw,1.02rem)!important}
 #home #dfx .aq-hr-sign-hint{margin:0 0 7px;text-align:center;color:#695348;font:750 clamp(.72rem,3.2vw,.85rem)/1.5 Cairo,sans-serif}
 #home #dfx[data-home-sign-rail] .aq-hr-periods{
-  display:grid;grid-template-columns:repeat(3,minmax(0,.82fr)) minmax(0,1.36fr) minmax(0,1.25fr) minmax(0,.85fr);gap:4px;overflow:visible
+  display:grid;grid-template-columns:repeat(3,minmax(0,.82fr)) minmax(0,1.36fr) minmax(0,.85fr) minmax(0,1.25fr);gap:4px;overflow:visible
 }
 #home #dfx[data-home-sign-rail] .aq-hr-period,#home #dfx[data-home-sign-rail] .aq-hr-period[data-hr-year]{
   min-inline-size:0;min-width:0;min-height:55px;padding:3px 1px;text-align:center;white-space:normal;
@@ -42,3 +41,22 @@
 @media(max-width:285px){
   #home #dfx[data-home-sign-rail] .aq-hr-periods{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+#home #dfx[data-home-sign-rail] .aq-hr-title{display:grid!important;justify-items:center;text-align:center;margin:6px 0 5px!important}
+#home #dfx[data-home-sign-rail] .aq-hr-title h2{
+  display:block!important;margin:0!important;text-align:center!important;max-width:100%;
+  font:900 clamp(1.24rem,6.1vw,2.05rem)/1.45 Cairo,sans-serif!important;
+  color:#271b1c!important;-webkit-text-fill-color:#271b1c!important
+}
+#home #dfx[data-home-sign-rail] .aq-hr-title h2 b{
+  font:inherit!important;white-space:nowrap;color:#721e3a!important;-webkit-text-fill-color:#721e3a!important
+}
+#home #dfx[data-home-sign-rail] .aq-hr-status{
+  display:flex;justify-content:center;align-items:center;min-height:28px;gap:7px;margin-top:3px;
+  color:#755331;font:800 clamp(.78rem,3.7vw,.99rem)/1.35 Cairo,sans-serif
+}
+#home #dfx[data-home-sign-rail] .aq-hr-emblem{
+  width:27px;height:27px;flex:none;display:grid;place-items:center;background:#fff9ec;
+  border-radius:50%;border:1px solid #ddc6a2;color:#721e3a
+}
+#home #dfx[data-home-sign-rail] .aq-hr-emblem svg{width:17px;height:17px}
