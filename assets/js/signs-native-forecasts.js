@@ -905,6 +905,8 @@
       dateLabel.append(make('span','التاريخ'));
       bannerDate = make('input');
       bannerDate.type = 'date';
+      // Keep this compact forecast control native; the global birth-date enhancer uses this flag.
+      bannerDate.__aqds = true;
       bannerDate.min = '1900-01-01';
       bannerDate.max = '2100-12-31';
       bannerDate.setAttribute('aria-label','تاريخ التوقعات');
