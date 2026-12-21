@@ -4,6 +4,7 @@
   if (window.__aqSiteFooterRollout || window.top !== window) return;
   window.__aqSiteFooterRollout = true;
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+  const explicitStatic = document.currentScript?.hasAttribute('data-aq-footer-static');
   const sign = '[a-z]+';
   const signs = new RegExp('^/signs/'+sign+'/$');
   const forecasts = new RegExp('^/signs/'+sign+'/(today|week|month|year)/$');
@@ -72,10 +73,10 @@
   const article = /^\/articles\/[a-z0-9-]+\/$/.test(path);
   const library = /^\/library\/(?:[a-z0-9-]+\/)?$/.test(path);
   const signTraits = signs.test(path), forecast = forecasts.test(path);
-  const staticReading = /^\/transits\/(?:[a-z0-9-]+\/)?$/.test(path) || event.test(path);
+  const staticReading = /^\/transits\/(?:[a-z0-9-]+\/)?$/.test(path) || event.test(path) || path === '/signs/forecast-events/';
   const standalone = ['/today/','/all-pages/','/signs/','/vedic-maps/','/relationships/','/planets/'].includes(path);
   const params = new URLSearchParams(location.search);
-  if (!(nativeId || article || library || signTraits || forecast || staticReading || standalone)) return;
+  if (!(nativeId || article || library || signTraits || forecast || staticReading || standalone || explicitStatic)) return;
   if (['print','pdf','embed','download','checkout','payment','result'].some(key => params.has(key))) return;
   const get = (sel, root=document) => root.querySelector(sel);
   const pageStyles = '/assets/css/public-guide-footer.css?v=1';
