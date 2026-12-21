@@ -18,5 +18,6 @@
   html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(h3,h4,dt) {font-size:clamp(19px,3.4vw,25px)!important}
   html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) :is(p,li,dd) {color:#40372f!important;line-height:1.75!important}
   html body [data-aq-sf-native-guide] :is(.aq-sf-page-guide,.aqpg-guide) a {color:#3e5945!important;text-decoration:underline!important;text-underline-offset:.2em}
+  html body :is(#karmic:has(#kt-result:not([hidden])),#year2027:has(#y27-result:not([hidden]))) > .aq-sf-footer-slot {display:none!important}
   html body [data-aq-sf-native-guide]:has(> .aq-sf-footer-slot) > footer.aqf {display:none!important}
 }
