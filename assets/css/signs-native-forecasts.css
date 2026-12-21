@@ -32,3 +32,25 @@
 #signs #panel #sg-editorial .sgf-date{color:#593c27}
 #signs #panel #sg-editorial [data-sgf-copy]{border:1px solid #e5d7c0;border-radius:15px;background:#fffdf9;padding:clamp(12px,3vw,20px)}
 #signs #panel #sg-editorial .sgf-periods button:focus-visible{outline:2px solid #845223!important;outline-offset:2px!important}
+
+/* Year shortcut and the native date picker belong to the selected sign banner. */
+#signs[data-aq-horoscope-page] #sg-cur > .sg-bar .horo-banner-period-meta {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px 10px;
+  grid-column:1 / -1 !important; grid-row:5 !important; justify-self:center;
+  width:100%; min-width:0; box-sizing:border-box; margin-block:6px 0; color:#573e32;
+}
+#signs[data-aq-horoscope-page][data-mode="traits"] .horo-banner-period-meta {display:none}
+#signs[data-aq-horoscope-page] .horo-banner-date, #signs[data-aq-horoscope-page] .horo-banner-year:not([hidden]) {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px;
+  box-sizing:border-box; font:600 13px/1.35 "IBM Plex Sans Arabic",Tahoma,sans-serif;
+}
+#signs[data-aq-horoscope-page] .horo-banner-date input {
+  font:inherit !important; color:#483526; border:1px solid #d8c8b1; background:#fffaf1;
+  border-radius:9px; max-width:142px; min-width:126px; width:132px; min-height:36px;
+  box-sizing:border-box; padding:4px 7px; direction:ltr;
+}
+#signs[data-aq-horoscope-page] .horo-banner-year:not([hidden]) {
+  padding-inline:13px; color:#294936; background:#e7f0e6; border:1px solid #a1bba2;
+  border-radius:999px; text-decoration:none;
+}
+#signs[data-aq-horoscope-page] .horo-banner-year:is(:hover,:focus-visible){text-decoration:underline}
