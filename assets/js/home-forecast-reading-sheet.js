@@ -55,7 +55,7 @@
     scroll.append(node('h3','aq-hrs-section-title',model.week?'خلاصة الأسبوع':'خلاصة القراءة'),node('p','aq-hrs-lead',model.lead));
     const advice=data.querySelector('.dfx-adv p');
     if(advice)scroll.append(node('p','aq-hrs-advice',advice.textContent));
-    const areas=node('div','aq-hrs-areas'), extras=[];
+    const areas=node('div','aq-hrs-areas'), extras=[], leading=new Map();
     for(const entry of data.querySelectorAll('.dfx-acc:not(.dfx-en) .dfx-ac')){
       const name=entry.querySelector('.dfx-ac-t b')?.textContent;
       if(!name)continue;
@@ -63,13 +63,14 @@
       const preview=entry.querySelector('.dfx-ac-t i')?.textContent;
       const paras=Array.from(entry.querySelectorAll('.dfx-ac-b p'),p=>p.textContent);
       const card=area(label,kind,preview,paras,entry.querySelector('.dfx-ac-i svg'));
-      if(kind==='other')extras.push(card);else areas.append(card);
+      if(kind==='other')extras.push(card);else leading.set(kind,card);
     }
     if(!model.week){
       const note=model.money||'لا تتضمن قراءة هذا اليوم توقعًا ماليًا منفصلًا.';
-      areas.insertBefore(area('المال','money',model.money?'الموارد والالتزامات في خريطة اليوم.':note,
-        model.money?[note]:['ترتبط هذه البطاقة فقط بما تتناوله القراءة الحالية عن المال أو الالتزامات المشتركة.']),areas.querySelector('[data-area="social"]'));
+      leading.set('money',area('المال','money',model.money?'الموارد والالتزامات في خريطة اليوم.':note,
+        model.money?[note]:['ترتبط هذه البطاقة فقط بما تتناوله القراءة الحالية عن المال أو الالتزامات المشتركة.']));
     }
+    for(const key of ['love','career','money','social'])if(leading.has(key))areas.append(leading.get(key));
     areas.append(...extras);
     if(areas.childElementCount)scroll.append(node('h3','aq-hrs-section-title','جوانب القراءة'),areas);
     const deeper=node('section','aq-hrs-deeper');
