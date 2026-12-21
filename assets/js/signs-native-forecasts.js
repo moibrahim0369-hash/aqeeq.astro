@@ -508,6 +508,24 @@
     }
     return template.innerHTML;
   }
+  // Keep the hub's existing sky context without restoring the old score rows.
+  function hubDailyReading(shared,index,ms) {
+    const model=shared.readingModel(index);
+    model.next=()=>hubDailyReading(shared,(index+1)%names.length,ms);
+    if (Math.abs(ms-Date.now()) >= 300000) return model;
+    const source=make('div');
+    for (const line of [model.lead,...model.more]) source.append(make(line.startsWith('# ') ? 'h4' : 'p',line.replace(/^# /,'')));
+    const template=make('template');
+    template.innerHTML=mergeDailyPulse(source.outerHTML,index,ms);
+    const details=template.content.firstElementChild;
+    const fill=part=>[...part.children].map(el=>(el.tagName==='H4'?'# ':'')+el.textContent);
+    for(const part of details.querySelectorAll(':scope > div,:scope > .sgday-pulse-digest')) {
+      model.more.push(...fill(part));
+    }
+    const question=[...details.children].find(el=>el.tagName==='H4'&&el.textContent==='سؤال اليوم');
+    if(question?.nextElementSibling) model.question=question.nextElementSibling.textContent;
+    return model;
+  }
   const zodiacGlyphs = Array.from('♈♉♊♋♌♍♎♏♐♑♒♓');
   // Adapt the existing text structure to the native details sheet without
   // copying its animation, controls, or scroll/close behavior.
@@ -842,7 +860,14 @@
               return rendered = kind === 'daily' ? mergeDailyPulse(output,index,ms) : output;
             }
           });
-          a.addEventListener('click',() => window.AqSignDetails?.show(sequence,pos,a));
+          a.addEventListener('click',() => {
+            if (kind === 'daily' && shared.readingModel && window.AqOpenHomeForecastSheet) {
+              try {
+                if (window.AqOpenHomeForecastSheet(a,hubDailyReading(shared,index,ms))) return;
+              } catch (_) { /* Keep the native reader if the shared view cannot load. */ }
+            }
+            window.AqSignDetails?.show(sequence,pos,a);
+          });
           (kind === 'daily' ? list : details).append(a);
         }
         if (!list.querySelector('[data-kind="daily"]')) throw new Error('missing daily card');
