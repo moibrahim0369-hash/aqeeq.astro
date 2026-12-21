@@ -912,12 +912,25 @@
         return r.text();
       }).then(function(html){
         var card=new DOMParser().parseFromString(html,'text/html').getElementById('np-card');
-        var p=card&&card.dataset.signIndex===String(sign)&&card.querySelector('.np-flow p');
-        if(!p || !p.textContent.trim())throw Error('Monthly excerpt unavailable');
-        return cutTx(p.textContent.trim(),250,'…');
-      }).catch(function(){delete homeMonthExcerpts[url];return '';});
+        var paragraphs=card&&card.dataset.signIndex===String(sign)&&Array.from(card.querySelectorAll('.np-flow p')).map(function(p){return p.textContent.trim();}).filter(Boolean);
+        if(!paragraphs||!paragraphs.length)throw Error('Monthly excerpt unavailable');
+        return paragraphs.slice(0,2).map(function(p){return homeExcerpt(p,270);});
+      }).catch(function(){delete homeMonthExcerpts[url];return [];});
     }
-    homeMonthExcerpts[url].then(function(copy){if(el.isConnected&&copy)el.textContent=copy;});
+    homeMonthExcerpts[url].then(function(paragraphs){
+      if(!el.isConnected||!paragraphs.length)return;
+      el.replaceChildren.apply(el,paragraphs.map(function(copy){
+        var p=document.createElement('p');p.textContent=copy;return p;
+      }));
+    });
+  }
+  function homeExcerpt(text, max) {
+    if(text.length<=max)return text;
+    var head=text.slice(0,max+1);
+    var end=Math.max(head.lastIndexOf('.'),head.lastIndexOf('؟'),head.lastIndexOf('!'));
+    if(end>max*.58)return head.slice(0,end+1);
+    var gap=head.lastIndexOf(' ');
+    return head.slice(0,gap>0?gap:max).trimEnd()+'…';
   }
   function homeMainReading(at, upcoming) {
     var fmt=function(date,options){return new Intl.DateTimeFormat('ar-EG-u-nu-latn',options).format(date);};
@@ -926,26 +939,27 @@
     var stamp, lead, href, stats='';
     if(monthly){
       stamp=fmt(date,{month:'long',year:'numeric'});
-      lead='اقرأ توقعات برجك لهذا الشهر في صفحة القراءة الشهرية.';
+      lead=['اقرأ توقعات برجك لهذا الشهر في صفحة القراءة الشهرية.'];
       href='/signs/'+readerSlugs[dsign]+'/month/';
     } else if(weekly){
       var end=new Date(date);end.setDate(end.getDate()+6);
       stamp=fmt(date,{day:'numeric',month:'short'})+' – '+fmt(end,{day:'numeric',month:'short',year:'numeric'});
-      lead=periodCard(dsign,3).lead;
+      var week=periodCard(dsign,3);
+      lead=[week.lead,homeExcerpt(week.more[1],250)];
       href=readingURL('daily','',3);
     } else {
       stamp=fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
       var daily=dailyData(dsign), draft=dailySynth(dsign);
-      lead=cutTx(draft[2],138,'.')+' '+cutTx(draft[3],105,'…');
-      var lanes=['الحب','المهنة','الصحة','العائلة'], tones=['#b95172','#b28a4d','#4d8565','#737992'];
-      stats='<div class="aq-hread-stats" aria-label="جوانب التوقع اليومي">'+lanes.map(function(name,i){
+      lead=[draft[0],draft[1]];
+      var lanes=['الحب','المهنة','الصحة','العائلة'], tones=['#a33758','#99691d','#397454','#525c88'];
+      stats='<section class="aq-hread-stats" aria-label="جوانب التوقع اليومي"><h4>جوانب يومك</h4>'+lanes.map(function(name,i){
         var measure=daily.areas.find(function(area){return area.n===name;});
         if(!measure)return '';
         return '<div class="aq-hread-stat"><span>'+name+'</span><bdi>'+measure.sc+'%</bdi><span class="aq-hread-meter" aria-hidden="true"><i style="--bar:'+measure.sc+'%;--tone:'+tones[i]+'"></i></span></div>';
-      }).join('')+'</div>';
+      }).join('')+'</section>';
       href=readingURL('daily','',1);
     }
-    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header><p class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+esc(lead)+'</p>'+stats+'<a class="aq-hread-more" data-home-main-cta="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
+    return '<article class="aq-hread"><header class="aq-hread-head"><div class="aq-hread-id"><img src="/assets/images/report-2027/zodiac/'+(dsign+1)+'.svg" width="48" height="48" alt="" decoding="async"><div><h3>برج '+esc(DS[dsign])+'</h3><small>المواليد: '+homeBirthRanges[dsign]+'</small></div></div><span class="aq-hread-date">'+esc(label)+' <span aria-hidden="true">·</span> '+esc(stamp)+'</span></header><div class="aq-hread-copy"'+(monthly?' data-aq-month-excerpt':'')+'>'+lead.filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+stats+'<a class="aq-hread-more" data-home-main-cta="1"'+(monthly?'':' aria-haspopup="dialog"')+' href="'+esc(href)+'">تعمّق في القراءة <span aria-hidden="true">←</span></a></article>';
   }
   function homeUpcomingCard() {
     if(homePeriod==='month'){
