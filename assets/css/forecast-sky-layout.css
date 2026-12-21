@@ -41,10 +41,13 @@
     border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;
     text-align:start!important;font:500 clamp(18px,4.6vw,22px)/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif!important;
   }
-  body.aq-forecast-sky-layout #signs:not([data-mode="traits"]) > .aq-forecast-guide::before {
-    content:""!important;display:block!important;inline-size:min(54%,280px)!important;block-size:2px!important;min-block-size:2px!important;margin:0 auto 26px!important;
-    border:0!important;border-radius:99px!important;background:#b58947!important;
+  /* Match the Live Sky break between the readings and the white guide. */
+  body.aq-forecast-sky-layout #signs:not([data-mode="traits"]) > .aq-forecast-guide-divider {
+    display:block!important;box-sizing:content-box;
+    inline-size:min(54%,280px);block-size:2px;
+    margin:0 auto 24px!important;padding:0!important;border:0!important;border-radius:999px!important;background:#b58947!important;
   }
+  body.aq-forecast-sky-layout #signs:not([data-mode="traits"]) > .aq-forecast-guide::before {content:none!important;display:none!important}
   body.aq-forecast-sky-layout #signs:not([data-mode="traits"]) > .aq-forecast-guide .aq-elements-guide-head > span {
     display:none!important;
   }
@@ -70,3 +73,5 @@
   body.aq-forecast-sky-footer-ready #signs[data-mode="traits"] > .aq-forecast-footer-slot {display:none!important}
 }
 html body.aq-forecast-sky-layout #signs .aq-forecast-footer-slot #site-footer {margin-block-start:0!important}
+
+#signs > .aq-forecast-guide-divider {display:none}
