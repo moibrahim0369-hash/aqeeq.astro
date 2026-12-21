@@ -1,6 +1,6 @@
 /* Aqeeq Astro · homepage directory only */
 html body footer#site-footer.aq-home-footer{display:block;background:#fff!important;color:#111;border:0!important;border-top:2px solid #161616!important;text-align:start;box-shadow:none!important;padding:0;margin-block-start:56px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
-.aq-home-footer :is(h2,p,li,a,label,small,input,button){font-family:inherit}
+html body footer#site-footer.aq-home-footer :is(h2,p,li,a,label,small,input,button,strong,span){font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif!important}
 .aq-home-footer a{color:#111;text-decoration:none}
 .aq-home-footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .aq-home-footer :is(a,button,input):focus-visible{outline:2px solid #67223a;outline-offset:3px}
