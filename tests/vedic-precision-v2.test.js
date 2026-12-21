@@ -107,3 +107,17 @@ test('same server and browser ephemeris, shared annual model, station and ingres
  }
  for(const hit of out.hits)assert.ok(hit.orb<0.0002);
 });
+
+test('native and direct Vedic routes always load the shared released engine',()=>{
+ const fs=require('node:fs'), path=require('node:path');
+ const re=/(?:assets\/(?:dist\/aq-bundle-js2-bdeaca2ae4\.js|js\/(?:aq-bundle-7-7c0095ea3d\.js|vedic-compat-core\.js|vedic-compat-ui\.js|vedic-match\.js|vedic-direct-route\.js|astro-engine\.js|vedic-forecast-engine\.js|year2027-core\.js)))(?:\?v=([^"'\s<>]+))?/g;
+ const root=read('index.html'), release=root.match(/assets\/dist\/aq-bundle-js2-bdeaca2ae4\.js\?v=([^"'\s<>]+)/)?.[1];
+ assert.ok(release);
+ const dirs=fs.readdirSync('.', {withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&fs.existsSync(p));
+ assert.ok(dirs.length>=30);
+ for(const p of ['index.html','assets/js/vedic-direct-route.js',...dirs]){
+   const matches=[...read(p).matchAll(re)];
+   assert.ok(matches.length>0,p+' missing runtime');
+   for(const m of matches)assert.equal(m[1],release,p+' stale '+m[0]);
+ }
+});
