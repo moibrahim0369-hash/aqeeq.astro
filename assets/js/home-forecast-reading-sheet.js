@@ -73,20 +73,21 @@
   }
   function paintReading(scroll, model){
     scroll.replaceChildren();
-    const data=fromHTML(model.html), facts=fromHTML(model.pre).querySelector('.dfx-facts');
-    if(facts){
-      const list=node('dl','aq-hrs-facts');
-      for(const item of facts.children){const fact=node('div');fact.append(node('dt','',item.querySelector('small')?.textContent),node('dd','',item.querySelector('b')?.textContent));list.append(fact);}
-      scroll.append(list);
+    const data=fromHTML(model.html);
+    const sentences=model.lead.split(/(?<=[.!؟])\s+/);
+    for(let i=0;i<sentences.length;i+=2){
+      scroll.append(node('p','aq-hrs-lead',sentences.slice(i,i+2).join(' ')));
     }
-    scroll.append(node('h3','aq-hrs-section-title',model.week?'خلاصة الأسبوع':'خلاصة القراءة'),node('p','aq-hrs-lead',model.lead));
     const advice=data.querySelector('.dfx-adv p');
     if(advice)scroll.append(node('p','aq-hrs-advice',advice.textContent));
-    if(model.more?.length){
+    if(model.week&&model.more?.length){
       const deeper=node('section','aq-hrs-deeper');
-      deeper.append(node('h3','aq-hrs-section-title','التفاصيل الفلكية'));
-      for(const line of model.more){if(line.startsWith('# '))deeper.append(node('h4','',line.slice(2)));else deeper.append(node('p','',line));}
-      scroll.append(deeper);
+      // Keep the weekly forecast itself, without the lunar timetable or method note.
+      for(const line of model.more.slice(2,-2)){
+        if(line.startsWith('# '))deeper.append(node('h4','',line.slice(2)));
+        else deeper.append(node('p','',line));
+      }
+      if(deeper.childElementCount)scroll.append(deeper);
     }
     const areas=node('div','aq-hrs-areas'), extras=[], leading=new Map();
     for(const entry of data.querySelectorAll('.dfx-acc:not(.dfx-en) .dfx-ac')){
