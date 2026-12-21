@@ -1,9 +1,9 @@
 @layer aqSkyPlacePicker {
   body.aq-live-sky-tabs #sky #swc .aq-sky-scene-status + .swc-adv {
-    margin-block-start: clamp(13px,3.4vw,20px) !important;
+    margin-block-start: clamp(8px,2vw,12px) !important;
   }
   body.aq-live-sky-tabs #sky #swc .swc-adv + .swc-quick {
-    margin-block-start: clamp(14px,3.8vw,22px) !important;
+    margin-block-start: clamp(9px,2.3vw,14px) !important;
   }
   body.aq-live-sky-tabs #swc .aq-sky-place {
     grid-column: 1/-1;
