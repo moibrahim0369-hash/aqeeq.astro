@@ -320,11 +320,11 @@
     var info=HOME_SCHOOLS[school], href=skyURL(new URLSearchParams({school:school}));
     return '<div class="nt-head"><a class="nt-pill" href="'+esc(href)+'" aria-label="'+esc(info.action)+' في صفحة السماء الآن">'+
       '<span class="nt-pt"><span class="aq-nt-heading"><span class="nt-pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/></svg></span>'+
-      '<h2>العبورات <span class="aq-nt-accent">الفلكية</span> الآن</h2></span><small class="aq-nt-schools"><b class="'+info.badge+'">'+info.label+'</b></small></span>'+
+      '<h3 class="aq-general-school-label">'+info.label+'</h3></span></span>'+
       '<small class="aq-nt-scope">'+info.note+'</small><span class="nt-pc"><span>'+info.action+'</span></span></a></div>';
   }
   function renderHome(items, at) {
-    HOME.innerHTML = Object.keys(HOME_SCHOOLS).map(function(school){
+    HOME.innerHTML = '<header class="aq-general-impact-head"><h2 id="aq-general-impact-title">التأثير الفلكي العام</h2><p>العبورات والزوايا الجارية في السماء، لا تخص برجًا بعينه.</p></header>'+Object.keys(HOME_SCHOOLS).map(function(school){
       var group=homeSchoolItems(items,school);
       if(!group.length)return '';
       var info=HOME_SCHOOLS[school];
@@ -520,11 +520,16 @@
     });
   }
   function mount() {
-    var ts = document.getElementById('dfx-tr'); if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
+    var rootHome=/^\/(?:index\.html)?$/.test(location.pathname);
+    var forecast=rootHome?document.querySelector('#home #dfx'):null;
+    var ts=forecast||document.getElementById('dfx-tr');
+    if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
     var at=Date.now(), items;
     try { items = build(at); } catch (e) { return false; }
-    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبورات الفلكية الآن');
-    ts.parentNode.insertBefore(HOME, ts); renderHome(items,at);
+    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-labelledby','aq-general-impact-title');
+    if(forecast)forecast.after(HOME);
+    else ts.parentNode.insertBefore(HOME,ts);
+    renderHome(items,at);
     HOME.addEventListener('click', function (e) {
       var link=e.target.closest('a.nt-card[data-id]');
       if(!link||!HOME.contains(link)||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!window.AqOpenHomeForecastSheet)return;
