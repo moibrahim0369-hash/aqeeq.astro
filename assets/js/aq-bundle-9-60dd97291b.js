@@ -4689,10 +4689,8 @@ go()})();
       '<span class="nt-vis">' + visual(it) + '</span>' + shut;
   }
   var HOME_SCHOOLS = {
-    western:{label:'الغربي',badge:'aq-nt-western',action:'عرض العبورات الغربية',
-      note:'قراءة عامة لمشهد السماء في الأبراج الاستوائية.'},
-    vedic:{label:'الفيدي النجمي',badge:'aq-nt-vedic',action:'عرض العبورات الفيدية',
-      note:'قراءة عامة لمشهد السماء في الأبراج النجمية.'}
+    western:'العبورات والزوايا الفلكية العامة الغربية',
+    vedic:'العبورات والزوايا الفلكية العامة الفيدية'
   };
   function homeSchoolItems(items, school) {
     if(school==='vedic')return items.filter(function(it){return it.kind==='vedic';});
@@ -4703,17 +4701,14 @@ go()})();
       });
     });
   }
-  function homeTransitBanner(school) {
-    var info=HOME_SCHOOLS[school];
-    return '<header class="aq-general-school-head"><h3>'+info.label+'</h3><p>'+info.note+'</p></header>';
-  }
   function renderHome(items, at) {
-    HOME.innerHTML = '<header class="aq-general-impact-head"><h2 id="aq-general-impact-title">العبورات الفلكية العامة وتأثيرها</h2><p>العبورات والزوايا الجارية في السماء، لا تخص برجًا بعينه.</p><a class="aq-general-school-link" href="/live-sky/" aria-label="عرض العبورات الفلكية العامة في صفحة السماء الآن">عرض العبورات الفلكية العامة <span aria-hidden="true">←</span></a></header>'+Object.keys(HOME_SCHOOLS).map(function(school){
+    HOME.innerHTML = Object.keys(HOME_SCHOOLS).map(function(school){
       var group=homeSchoolItems(items,school);
       if(!group.length)return '';
-      var info=HOME_SCHOOLS[school];
-      return '<section class="nt-home-school" data-nt-home-school="'+school+'" aria-label="'+info.action+'">'+
-        homeTransitBanner(school)+'<div class="nt-track" tabindex="0" role="region" aria-label="'+info.action+'">'+
+      var headingId='aq-general-school-'+school;
+      return '<section class="nt-home-school" data-nt-home-school="'+school+'" aria-labelledby="'+headingId+'">'+
+        '<header class="aq-general-school-head"><h2 id="'+headingId+'">'+HOME_SCHOOLS[school]+'</h2></header>'+
+        '<div class="nt-track" tabindex="0" role="group" aria-label="بطاقات العبورات">'+
         group.map(function(it){return homeCard(it,school,at);}).join('')+'</div></section>';
     }).join('');
   }
@@ -4910,7 +4905,7 @@ go()})();
     if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
     var at=Date.now(), items;
     try { items = build(at); } catch (e) { return false; }
-    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-labelledby','aq-general-impact-title');
+    HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label','العبورات الفلكية العامة');
     if(forecast)forecast.after(HOME);
     else ts.parentNode.insertBefore(HOME,ts);
     renderHome(items,at);
