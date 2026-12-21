@@ -67,3 +67,17 @@ body.aq-live-sky-tabs .mn-sheet .mnx-glass :is(.mnx-date button,.mn-range):focus
   outline:2px solid #78435a!important;outline-offset:2px!important
 }
 }
+
+/* Keep the photographic disk floating on the explorer’s existing surface. */
+@layer aqSkyMoonExplorer{
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-stage{background:transparent!important;margin:8px 0 5px!important;height:auto!important;min-height:0!important;aspect-ratio:1.18;max-height:348px;display:grid!important;place-items:center!important;overflow:hidden}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon{width:min(79%,294px)!important;filter:none!important}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-moon svg.mn-gold-disk{filter:none}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mn-gold-shadow{opacity:.12}
+}
+
+@layer aqSkyMoonExplorer{
+body.aq-live-sky-tabs .mn-sheet .mnx-glass{position:relative}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-photo-source{position:absolute;inset-block-start:8px;inset-inline-end:8px;width:36px;height:36px;display:grid;place-items:center;color:#665d53;text-decoration:none;border-radius:50%}
+body.aq-live-sky-tabs .mn-sheet .mnx-glass .mnx-photo-source:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+}

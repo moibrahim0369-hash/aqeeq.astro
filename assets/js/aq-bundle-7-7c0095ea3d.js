@@ -4902,7 +4902,19 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   window.AqeeqMoonImg = moonImg;
   function mInner(el) { try { return '<image href="' + moonImg(el) + '" x="10" y="10" width="100" height="100"/>'; } catch (e) { return window.AqeeqMoon ? window.AqeeqMoon(el) : ''; } }
-  function moonSvg(c, size) {
+  /* The explorer uses a real lunar surface and the same elongation as its phase/illumination labels. */
+  function goldenMoonSvg(c, size) {
+    var angle = ((c.el % 360) + 360) % 360;
+    var cos = Math.cos(angle * Math.PI / 180), limb = angle <= 180 ? 1 : 0;
+    var rx = (Math.abs(cos) * 50).toFixed(3), sweep = cos < 0 ? limb : 1 - limb;
+    var edge = 'M60 10 A50 50 0 0 ' + limb + ' 60 110 ' + (+rx < .01 ? 'L60 10' : 'A' + rx + ' 50 0 0 ' + sweep + ' 60 10') + ' Z';
+    var texture = '<image href="/assets/images/live-sky/golden-lunar-surface.webp" x="10" y="10" width="100" height="100"/>';
+    return '<svg class="mn-gold-disk" viewBox="5 5 110 110" width="' + size + '" height="' + size + '" role="img" aria-label="القمر: ' + PH[c.ph][0] + '، إضاءة ' + Math.round(c.il * 100) + '%">' +
+      '<defs><clipPath id="mnGoldDisk"><circle cx="60" cy="60" r="50"/></clipPath><clipPath id="mnGoldLight"><path d="' + edge + '"/></clipPath></defs>' +
+      '<g clip-path="url(#mnGoldDisk)"><g class="mn-gold-shadow">' + texture + '</g><g clip-path="url(#mnGoldLight)">' + texture + '</g></g></svg>';
+  }
+  function moonSvg(c, size, gold) {
+    if (gold && !c.lunar && !c.solar && Number.isFinite(c.el)) return goldenMoonSvg(c, size);
     var inner; try { inner = '<defs><radialGradient id="mnGlw" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#FFE3A6" stop-opacity=".6"/><stop offset=".78" stop-color="#FFD58A" stop-opacity=".18"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient><radialGradient id="mnRim" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></radialGradient></defs><circle cx="60" cy="60" r="63" fill="url(#mnGlw)" opacity="' + (.22 + .78 * c.il).toFixed(2) + '"/><circle cx="60" cy="60" r="50" fill="#0b0a12"/><image href="' + moonImg(c.el) + '" x="10" y="10" width="100" height="100"/><circle cx="60" cy="60" r="50" fill="url(#mnRim)"/>'; } catch (er) { inner = typeof window.AqeeqMoon === 'function' ? window.AqeeqMoon(c.el) : '<circle cx="60" cy="60" r="50" fill="#d9d2c3"/>'; }
     var over = '';
     if (c.lunar) over = '<defs><radialGradient id="mnCop" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C2542B" stop-opacity=".78"/><stop offset=".7" stop-color="#8E2D1E" stop-opacity=".82"/><stop offset="1" stop-color="#4A1812" stop-opacity=".9"/></radialGradient></defs><circle cx="60" cy="60" r="50" fill="url(#mnCop)" style="mix-blend-mode:multiply"/>';
@@ -4937,8 +4949,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function moonToday(c, p, flags) {
     var item = window.AqMoonSigns && window.AqMoonSigns[SIGNS.indexOf(c.sign)];
     var read = item && item.t ? '<section class="mnx-sign"><h4>القمر في ' + c.sign + '</h4><p>' + item.t + '</p>' + (item.q ? '<p>' + item.q + '</p>' : '') + '</section>' : '';
-    return '<div class="mnx-glass"><span class="mnx-kicker">رصد القمر</span><h4 class="mnx-phase">' + p[0] + '</h4><div class="mn-bs">' + badges(c) + '</div>' +
-      '<div class="mn-stage' + flags + '"><div class="mn-halo" style="--mnh:' + Math.max(0,(c.il-.6)/.4).toFixed(2) + '"></div><div id="mn-moon" class="mn-moon" tabindex="0" aria-label="اسحب أفقيًا أو استخدم مفاتيح الأسهم لتغيير اليوم">' + moonSvg(c,212) + '</div></div>' +
+    return '<div class="mnx-glass"><a class="mnx-photo-source" href="/assets/images/live-sky/golden-lunar-surface.html" target="_blank" rel="noopener noreferrer" aria-label="مصدر صورة القمر وترخيصها" title="مصدر صورة القمر"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></a><span class="mnx-kicker">رصد القمر</span><h4 class="mnx-phase">' + p[0] + '</h4><div class="mn-bs">' + badges(c) + '</div>' +
+      '<div class="mn-stage' + flags + '"><div class="mn-halo" style="--mnh:' + Math.max(0,(c.il-.6)/.4).toFixed(2) + '"></div><div id="mn-moon" class="mn-moon" tabindex="0" aria-label="اسحب أفقيًا أو استخدم مفاتيح الأسهم لتغيير اليوم">' + moonSvg(c,212,true) + '</div></div>' +
       '<div class="mnx-facts"><span>إضاءة <b>' + Math.round(c.il*100) + '%</b></span><span>القمر في <b>' + c.sign + '</b></span></div>' +
       '<div class="mn-date mnx-date"><button type="button" data-mn-step="-1" aria-label="اليوم السابق">السابق</button><span aria-live="polite">' + moonDate(c) + '</span><button type="button" data-mn-step="1" aria-label="اليوم التالي">التالي</button></div>' +
       '<input class="mn-range" id="mn-range" type="range" min="-45" max="45" step="1" value="' + off + '" aria-label="اختيار يوم رصد القمر"><p class="mnx-hint">اسحب القمر أفقيًا للتنقّل بين الأيام</p><button type="button" class="mn-now" data-mn-now' + (off===0 && moonFollowNow ? ' hidden' : '') + '>العودة إلى الآن</button></div>' +
@@ -5031,7 +5043,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   /* تحديث خفيف أثناء السحب: القمر والاسم والتاريخ فقط */
   function softUpdate() {
     var c = calc(base + off * 864e5), m = $('#mn-moon'); if (!m) return;
-    m.innerHTML = moonSvg(c, 232);
+    m.innerHTML = moonSvg(c, 232, skyMoon);
     var st = $('.mn-stage'); if (st) { st.className = 'mn-stage' + (c.full ? ' is-full' : '') + (c.lunar ? ' is-lunar' : c.solar ? ' is-solar' : '') + (c.supr ? ' is-super' : ''); $('.mn-halo', st).style.setProperty('--mnh', Math.max(0, (c.il - .6) / .4).toFixed(2)); }
     var h = $('.mn-title h4'); if (h) h.textContent = PH[c.ph][0]; var bs = $('.mn-bs'); if (bs) bs.innerHTML = badges(c);
     var ds = $('.mn-date span'); if (ds) {
