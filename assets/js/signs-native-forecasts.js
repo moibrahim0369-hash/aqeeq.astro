@@ -233,11 +233,27 @@
         }
       }
     };
-    let trigger = null;
+    const triggerSelector='.sgday-card[aria-haspopup="dialog"],[data-sgrow].pv-card,[data-sgrow].sg-lrow';
+    let trigger = null, triggerIdentity = null;
+    const triggerLabel = card => card.getAttribute('aria-label') || card.innerText.trim();
+    const triggerHost = card => card.closest('#sgday-home-rail,#sgday-full,.pv-list,.sg-lper')?.id || '';
     page.addEventListener('click',e=>{
-      const card = e.target.closest('.sgday-card[aria-haspopup="dialog"],[data-sgrow].pv-card,[data-sgrow].sg-lrow');
-      if (scope() && card) trigger = card;
+      const card = e.target.closest(triggerSelector);
+      if (scope() && card) {
+        trigger=card;
+        triggerIdentity={href:card.getAttribute('href'),event:card.dataset.event,key:card.getAttribute('data-sgrow'),label:triggerLabel(card),host:triggerHost(card)};
+      }
     },true);
+    // Protected reading data may refresh the card rail while its dialog is open.
+    // Restore focus to the same logical card, even when its DOM node was replaced.
+    function resolveTrigger(){
+      const visible=card=>card?.isConnected&&card.getClientRects().length&&getComputedStyle(card).visibility!=='hidden';
+      if(visible(trigger))return trigger;
+      if(!triggerIdentity)return null;
+      const {href,event,key,label,host}=triggerIdentity;
+      const candidates=[...page.querySelectorAll(triggerSelector)].filter(card=>visible(card)&&triggerHost(card)===host);
+      return candidates.find(card=>href&&card.getAttribute('href')===href)||candidates.find(card=>event&&card.dataset.event===event)||candidates.find(card=>key&&card.getAttribute('data-sgrow')===key)||candidates.find(card=>triggerLabel(card)===label)||null;
+    }
     const readerMark = title => {
       const mark = make('span','','horo-sheet-icon');
       mark.setAttribute('aria-hidden','true');
@@ -291,9 +307,9 @@
       let wasOpen = false;
       const visibility = () => {
         if (sheet.hidden) {
-          if (wasOpen && trigger?.isConnected && scope()) trigger.focus({preventScroll:true});
+          if (wasOpen && scope()) resolveTrigger()?.focus({preventScroll:true});
           wasOpen=false;
-          trigger=null;
+          trigger=null; triggerIdentity=null;
           return;
         }
         if (!scope()) return;
