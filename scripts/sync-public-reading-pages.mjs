@@ -60,7 +60,7 @@ for(const relative of routes){
    for(const m of preservedMain.matchAll(/<(?:p|h[234]|li)\b[^>]*>[\s\S]*?<\/(?:p|h[234]|li)>/g)){
      if(!next.includes(m[0]))throw Error('Changed source reading '+relative);
    }
-   for(const m of source.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g))if(!next.includes(m[0])&&!(relative==='signs/taurus/today/index.html'&&
+   for(const m of source.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g))if(!next.includes(m[0])&&!(/<script defer src="\/assets\/js\/public-forecast-header\.js\?[^"]+"><\/script>/.test(m[0])&&next.includes('/assets/js/public-forecast-header.js?v=sha256-'))&&!(relative==='signs/taurus/today/index.html'&&
      m[0]==='<script defer src="/assets/js/taurus-pair-preview.js?v=1"></script>'&&
      next.includes('<script defer src="/assets/js/taurus-pair-preview.js?v=2"></script>')))throw Error('Changed source script '+relative);
  }
