@@ -417,13 +417,13 @@
       }
       icon(edit,'تعديل','M14 5l5 5M4 20l4-1 12-12a2.1 2.1 0 0 0-3-3L5 16l-1 4Z');
       icon(fresh,'إضافة خريطة جديدة','M12 5v14M5 12h14');
-      icon(btn,'استخراج بطاقة المصفوفة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
+      icon(btn,'حفظ الخريطة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
       edit.setAttribute('aria-label','تعديل بيانات الميلاد');
       value.append(edit);
       details.append(nameRow,birthday);profile.append(details,ctrl);
       card.append(intro,profile);
       const chartActions=el('div','aqrb-matrix-chart-actions');
-      chartActions.append(btn,status);
+      chartActions.append(el('strong','aqrb-matrix-ready','خريطتك جاهزة'),btn,status);
       const diagram=qs(out,'#aqm-map svg.aqm-svg');
       const map=diagram?.closest('#aqm-map');
       if(map){
