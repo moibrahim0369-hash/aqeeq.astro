@@ -85,7 +85,9 @@
     }
     new MutationObserver(syncMenu).observe(nav,{attributes:true,attributeFilter:['hidden']});
     [close,scrim].forEach(function(el){el.addEventListener('click',function(){requestAnimationFrame(function(){if(nav.hidden)burger.focus({preventScroll:true});});});});
-    // Keep same-page navigation for hash routes in the root shell.
+    // The browser's public forecast shortcut leads straight to the full forecast, not the legacy shell.
+    body.querySelectorAll('a[href="/#signs"]').forEach(function (a) { a.href = '/daily-horoscope/'; });
+    // Keep same-page navigation for the remaining hash routes in the root shell.
     if(location.pathname==='/' || location.pathname==='/index.html')body.querySelectorAll('a[href^="/#"]').forEach(function(a){var u=a.getAttribute('href');a.setAttribute('href',u.slice(1));});
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount);

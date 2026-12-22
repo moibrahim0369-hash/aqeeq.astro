@@ -1,6 +1,7 @@
 /* Home: the transits row and the "اكتشف" row swap to other existing articles every 3 minutes. No new text. */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-home-stable')) return; // This Home uses the visible forecast, transit and article shelves instead.
   if (window.__aqRotArt) return; window.__aqRotArt = true;
   var EVERY = 180000, pool = null, step = 0;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

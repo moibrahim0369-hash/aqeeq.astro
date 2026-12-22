@@ -93,7 +93,7 @@
   function togglePanel(v) {
     if (!panel) return; var open = v === undefined ? panel.hidden : v;
     panel.hidden = !open; bellBtn.setAttribute('aria-expanded', String(open));
-    if (open) { renderPanel(); } else { markSeen(); badge(); }
+    if (open) { renderPanel(); loadBellArticles(); } else { markSeen(); badge(); }
   }
   function buildBell() {
     var tools = $('.aqh-tools.hd-act'), search = $('[data-aqh-search]'); if (!tools || !search) return; var pre = $('#aq-bell'); if (pre && pre._aqBell) return;
@@ -107,11 +107,17 @@
     document.addEventListener('click', function () { if (!panel.hidden) togglePanel(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) togglePanel(false); });
     window.addEventListener('hashchange', function () { if (!panel.hidden) togglePanel(false); });
-    window.AQ_FC().then(function (d) {
+    if (!document.documentElement.matches('[data-aq-home-stable],[data-aq-native-performance]') || user) loadBellArticles();
+  }
+  var bellLoading;
+  function loadBellArticles() {
+    if (articles || bellLoading) return;
+    bellLoading = window.AQ_FC().then(function (d) {
       var a = Array.isArray(d) ? d : (d.articles || []);
       articles = a.filter(function (x) { return x && x.publishedAt && x.slug; }).sort(function (x, y) { return x.publishedAt < y.publishedAt ? 1 : -1; });
-      badge(); renderPanel();
-    }).catch(function () { articles = []; });
+      badge();
+      if (panel && !panel.hidden) renderPanel();
+    }).catch(function () {}).finally(function () { bellLoading = null; });
   }
   function adminChip() {
     var host = $('#acct-user .acct-user-details'); if (!host) return;
@@ -124,7 +130,7 @@
   }
   document.addEventListener('aq:admin', adminChip);
   function joinBtn() { var j = $('.aqh-join span'); if (j) { j.removeAttribute('data-i18n-ar'); j.removeAttribute('data-i18n-en'); j.textContent = user ? 'حسابي' : 'انضم الآن'; } }
-  document.addEventListener('aq:session', function (e) { user = e.detail && e.detail.user; renderBar(); renderPanel(); joinBtn(); badge(); });
+  document.addEventListener('aq:session', function (e) { user = e.detail && e.detail.user; renderBar(); renderPanel(); joinBtn(); badge(); if (user && bellBtn) loadBellArticles(); });
   function init() { user = (window.AqSession && window.AqSession.user) || null; renderBar(); buildBell(); joinBtn(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

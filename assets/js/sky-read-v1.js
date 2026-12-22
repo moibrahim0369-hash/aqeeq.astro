@@ -328,14 +328,30 @@
     inject();
     var panel = document.getElementById('sky-panel');
     if (!panel) return;
-    build();
-    if (!window.MutationObserver) return;
-    var observer = new MutationObserver(function () {
-      observer.disconnect();
+    var root = document.documentElement;
+    var opts = { childList: true, subtree: true };
+    var nativePage = root.hasAttribute('data-aq-native-performance');
+    var gated = nativePage || root.hasAttribute('data-aq-home-stable');
+    var frame = 0;
+    function visibleRoute() {
+      return !gated || root.getAttribute('data-aqr') === 'sky';
+    }
+    function schedule() {
+      if (!nativePage) { update(); return; }
+      if (!frame) frame = requestAnimationFrame(function () { frame = 0; update(); });
+    }
+    var observer = window.MutationObserver && new MutationObserver(schedule);
+    function update() {
+      if (observer) observer.disconnect();
+      if (!visibleRoute()) return;
       try { build(); }
-      finally { observer.observe(panel, { childList: true, subtree: true }); }
-    });
-    observer.observe(panel, { childList: true, subtree: true });
+      finally { if (observer) observer.observe(panel, opts); }
+    }
+    update();
+    if (gated) {
+      if (window.MutationObserver) new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['data-aqr'] });
+      else window.addEventListener('hashchange', schedule);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

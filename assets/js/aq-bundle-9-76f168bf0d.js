@@ -733,6 +733,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
 /* Home: transits & retrogrades row in the articles card style, under the sky banner. Existing articles only (featured-content.json). */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-native-performance')) return;
   var done = false;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
@@ -760,6 +761,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
 /* Home carousels: reveal-on-scroll animation and a gentle auto-rotation every 3 minutes (transits row + library rows). Order and text are untouched. */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-native-performance')) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RING = 180000, lastTouch = 0, wired = new WeakSet();
   function cardsOf(t) { return Array.prototype.filter.call(t.children, function (c) { return c.nodeType === 1 && !c.classList.contains('aqh-car-btn'); }); }
@@ -804,6 +806,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
 /* Home: the transits row and the "اكتشف" row swap to other existing articles every 3 minutes. No new text. */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-native-performance')) return;
   if (window.__aqRotArt) return; window.__aqRotArt = true;
   var EVERY = 180000, pool = null, step = 0;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -3849,7 +3852,16 @@ go()})();
   function dfmt(ms, big) { return new Date(ms).toLocaleDateString('ar-EG', big ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' }); }
   function nfa(n) { return Number(n).toLocaleString('ar-EG'); }
   function stay(k, ms) {
-    var T = window.AqTransit, st = PI[k][3] * 864e5, cap = PI[k][4], sg = function (t) { var b = T.bodies(t)[k]; return b ? Math.floor(b.lon / 30) : -1; }, s0 = sg(ms), a = null, b = null, i, t;
+    var T = window.AqTransit, st = PI[k][3] * 864e5, cap = PI[k][4];
+    var astro = window.Astro;
+    function sg(t) {
+      if (astro && astro.lonOf && astro.jdFromMs && astro.deltaT && astro.yearOf) {
+        var jd = astro.jdFromMs(t), lon = astro.lonOf(k, jd + astro.deltaT(astro.yearOf(jd)) / 86400);
+        return Number.isFinite(lon) ? Math.floor((((lon % 360) + 360) % 360) / 30) : -1;
+      }
+      var p = T.bodies(t)[k]; return p ? Math.floor(p.lon / 30) : -1;
+    }
+    var s0 = sg(ms), a = null, b = null, i, t;
     if (s0 < 0) return null;
     for (i = 1; i <= cap && !b; i++) { t = ms + i * st; if (sg(t) !== s0) b = t; }
     for (i = 1; i <= cap && !a; i++) { t = ms - i * st; if (sg(t) !== s0) a = t; }
@@ -4062,6 +4074,16 @@ go()})();
     });
   })();
   function startForecastMount() {
+    if (document.documentElement.hasAttribute('data-aq-native-performance') && location.hash !== '#home') {
+      // The dedicated route has its own chart or forecast. The legacy Home is only
+      // needed if explicitly selected; keep the shared reading API available.
+      window.addEventListener('hashchange', function legacyHome() {
+        if (location.hash !== '#home') return;
+        window.removeEventListener('hashchange', legacyHome);
+        startForecastMount();
+      });
+      return;
+    }
     if(readerTime() && window.AqDay) window.AqDay.set(readerTime());
     run();
     if (!done) {
@@ -4653,6 +4675,7 @@ go()})();
     });
   }
   function mount() {
+    if (document.documentElement.hasAttribute('data-aq-native-performance') && location.hash !== '#home') return false;
     var ts = document.getElementById('dfx-tr'); if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
     try { ITEMS = build(); } catch (e) { return false; }
     HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label', 'العبورات الفلكية، غربي وفيدي');

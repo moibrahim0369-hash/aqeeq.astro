@@ -1,6 +1,7 @@
 /* Home carousels: reveal-on-scroll animation and a gentle auto-rotation every 3 minutes (transits row + library rows). Order and text are untouched. */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-home-stable')) return; // This Home uses the visible forecast, transit and article shelves instead.
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RING = 180000, lastTouch = 0, wired = new WeakSet();
   function cardsOf(t) { return Array.prototype.filter.call(t.children, function (c) { return c.nodeType === 1 && !c.classList.contains('aqh-car-btn'); }); }

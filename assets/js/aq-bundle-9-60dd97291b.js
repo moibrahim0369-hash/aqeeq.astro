@@ -750,6 +750,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
 /* Home: transits & retrogrades row in the articles card style, under the sky banner. Existing articles only (featured-content.json). */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-home-stable')) return; // This Home uses the visible forecast, transit and article shelves instead.
   var done = false;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
@@ -777,6 +778,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
 /* Home carousels: reveal-on-scroll animation and a gentle auto-rotation every 3 minutes (transits row + library rows). Order and text are untouched. */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-home-stable')) return; // This Home uses the visible forecast, transit and article shelves instead.
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RING = 180000, lastTouch = 0, wired = new WeakSet();
   function cardsOf(t) { return Array.prototype.filter.call(t.children, function (c) { return c.nodeType === 1 && !c.classList.contains('aqh-car-btn'); }); }
@@ -821,6 +823,7 @@ var p=document.getElementById('sky-panel');if(!p)return;new MutationObserver(fix
 /* Home: the transits row and the "اكتشف" row swap to other existing articles every 3 minutes. No new text. */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-home-stable')) return; // This Home uses the visible forecast, transit and article shelves instead.
   if (window.__aqRotArt) return; window.__aqRotArt = true;
   var EVERY = 180000, pool = null, step = 0;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -4229,11 +4232,13 @@ go()})();
     ts.id = 'dfx-tr'; ts.setAttribute('aria-label', 'مقالات لا يقولها أحد');
     if (firstPaint) firstPaint.replaceWith(s); else anchor.after(s);
     if (!document.getElementById('aq-home-topic-bold')) { s.after(ts); chipsRow(ts); }
+    // The stable homepage has static article shelves. No hidden legacy row needs a sky scan or the full catalog.
+    var legacyEditorial = ts.isConnected;
     refresh(false, true); // Real forecast and built-in readings, independent of the catalog.
     done = true;
     installHomeForecastClock(s);
     centerInitialHomeSign(s);
-    window.AqDay.on(function () { calMonth = null; refresh(false, !DATA.length); });
+    window.AqDay.on(function () { calMonth = null; refresh(false, !legacyEditorial || !DATA.length); });
     function onClick(e) {
       var sign=e.target.closest('[data-hr-sign]'), period=e.target.closest('[data-hr-period]');
       if(sign){
@@ -4299,7 +4304,7 @@ go()})();
     }
     s.addEventListener('click', onClick); ts.addEventListener('click', onClick);
     if (firstPaint) document.dispatchEvent(new Event('aq:home-forecast-ready'));
-    loadEditorial(false);
+    if (legacyEditorial) loadEditorial(false);
   }
   /* History entries belong to overlays, never to the standalone reading page. */
   if (!reader) (function () {
@@ -4901,15 +4906,48 @@ go()})();
       t.innerHTML = h;
     });
   }
+  var pendingHomeTransit = null;
   function mount() {
     var rootHome=/^\/(?:index\.html)?$/.test(location.pathname);
     var forecast=rootHome?document.querySelector('#home #dfx'):null;
     var ts=forecast||document.getElementById('dfx-tr');
     if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
+    if (forecast && document.documentElement.hasAttribute('data-aq-home-stable') && 'IntersectionObserver' in window) {
+      if (pendingHomeTransit) return true;
+      // The general sky shelves are below the sign reading. Keep their links visible and
+      // do not calculate their date windows until the reader is near this section.
+      var placeholder = document.createElement('section');
+      placeholder.className = 'aq-home-transits-pending';
+      placeholder.setAttribute('aria-label', 'العبورات الفلكية العامة');
+      placeholder.innerHTML = ['western', 'vedic'].map(function (school) {
+        var label = school === 'western' ? 'الغربية' : 'الفيدية';
+        return '<div><h2>العبورات والزوايا الفلكية العامة ' + label +
+          '</h2><a href="/live-sky/transits/?school=' + school + '&amp;view=transits#sky">عرض الكل</a></div>';
+      }).join('');
+      forecast.after(placeholder);
+      pendingHomeTransit = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        pendingHomeTransit.disconnect();
+        var handle = function () {
+          if (!placeholder.isConnected) return;
+          // Navigation may have happened while this job was queued. Resume only on Home.
+          if (document.documentElement.getAttribute('data-aqr') !== 'home') { pendingHomeTransit.observe(placeholder); return; }
+          paintHomeTransits(forecast, ts, placeholder);
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(handle, { timeout: 650 });
+        else setTimeout(handle, 0);
+      }, { rootMargin: '650px 0px' });
+      pendingHomeTransit.observe(placeholder);
+      return true;
+    }
+    return paintHomeTransits(forecast, ts, null);
+  }
+  function paintHomeTransits(forecast, ts, placeholder) {
     var at=Date.now(), items;
     try { items = build(at); } catch (e) { return false; }
     HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label','العبورات الفلكية العامة');
-    if(forecast)forecast.after(HOME);
+    if (placeholder) placeholder.replaceWith(HOME);
+    else if(forecast)forecast.after(HOME);
     else ts.parentNode.insertBefore(HOME,ts);
     renderHome(items,at);
     HOME.addEventListener('click', function (e) {
