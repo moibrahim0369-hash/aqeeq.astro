@@ -276,45 +276,45 @@ html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details > .aqpg-det
 }
 
 /* Matrix result only: reduced data card, flat hierarchy, more room for map. */
-html body :is(#matrix,#matrix-compat,#matrix-child) .aq-result-banner[data-aqrb].aqrb-matrix-compact {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aq-result-banner[data-aqrb].aqrb-matrix-compact {
   background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;
   display:grid;gap:5px;margin:12px auto 9px;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact h2 {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-compact h2 {
   font:800 clamp(1.35rem,5vw,1.9rem)/1.45 Cairo,"IBM Plex Sans Arabic",sans-serif!important;
   color:#542337!important;-webkit-text-fill-color:#542337!important;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-intro {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-intro {
   margin:0 0 5px;color:#625248;font:500 .9rem/1.65 Cairo,"IBM Plex Sans Arabic",sans-serif;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-profile {
   background:linear-gradient(155deg,#fff 0%,#fffdf9 68%,#faf3e6 100%);
   border:1.5px solid #c9ab70;border-radius:16px;
   padding:6px 12px 10px;box-shadow:inset 0 1px 0 #fff;min-width:0;text-align:start;
   box-sizing:border-box;width:min(100%,620px);margin-inline:auto;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-details {margin:0}
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-details {margin:0}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row {
   display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;
   min-height:44px;padding:3px 0;border-bottom:1px solid #e1d2b4;
   color:#442f32;font:600 .94rem/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile .aqrb-actions {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-profile .aqrb-actions {
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin-top:8px
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile .aqrb-actions .aqrb-action {width:auto;min-width:0;padding-inline:10px}
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-action {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-profile .aqrb-actions .aqrb-action {width:auto;min-width:0;padding-inline:10px}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-compact .aqrb-action {
   gap:5px;border-radius:11px;min-height:44px;padding:6px 5px;
   font:700 clamp(.73rem,3vw,.93rem)/1.4 Cairo,"IBM Plex Sans Arabic",sans-serif;
   background:linear-gradient(160deg,#fff,#fbf6ed);box-shadow:inset 0 1px 0 #fff;border:1.3px solid #c9ab70;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-action[data-aqrb-action="edit"]{
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-compact .aqrb-action[data-aqrb-action="edit"]{
   width:auto;flex:none;padding-inline:7px;background:transparent;border-color:transparent;margin-inline-start:0;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile .aqrb-action[data-aqrb-action="download"] {
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-profile .aqrb-action[data-aqrb-action="download"] {
   flex:0 0 auto;min-width:108px;min-height:44px;
   color:#4b2930;-webkit-text-fill-color:#4b2930;
   background:linear-gradient(115deg,#d7bd83,#ecd6a4 45%,#c6a866);
@@ -331,8 +331,8 @@ html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map {
 html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map > svg.aqm-svg {
   touch-action:pan-y pinch-zoom!important;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-action svg {width:17px;height:17px;flex:none}
-html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-compact .aqrb-action svg {width:17px;height:17px;flex:none}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
 @media(max-width:760px) {
   /* One consistent mobile gutter for the result, including all reading tabs.
      The input step and unrelated calculators keep their existing layout. */
@@ -474,92 +474,131 @@ html body :is(#matrix-compat,#matrix-child):has(.aqrb-matrix-compact) .mxm-map >
 /* Matrix inline readings: the Live Sky house cards' restrained gold edge,
    white surface and soft shadow. No sheet, forced height or nested scrolling. */
 @layer aq-calculator-opening {
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] {
     display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:clamp(13px,3.8vw,19px)!important;
     padding:0!important;margin:14px auto 0!important;min-width:0!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) :is(.aqm-hint,.aqm-inline-hint) {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) :is(.aqm-hint,.aqm-inline-hint) {
     display:flex!important;align-items:center;gap:8px;
     box-sizing:border-box;margin:12px 0!important;padding:10px 12px!important;
     color:#594438!important;background:#f6efdf!important;border:1px solid #e4d7bb!important;border-radius:11px!important;
     font:750 clamp(.83rem,3.3vw,.98rem)/1.55 Cairo,sans-serif!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-item {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-item {
     box-sizing:border-box;min-width:0!important;margin:0!important;padding:0!important;
     background:#fff!important;border:1px solid #c7a56d!important;border-radius:16px!important;
     box-shadow:0 8px 15px -7px #5a283267,inset 0 1px 0 #fff!important;overflow:hidden!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-header {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-header {
     display:grid!important;grid-template-columns:38px minmax(0,1fr) max-content!important;
     grid-template-rows:auto auto!important;align-items:center!important;gap:7px 8px!important;
     width:100%!important;padding:13px 10px!important;min-height:84px!important;box-sizing:border-box!important;
     border:0!important;background:#fff!important;box-shadow:none!important;text-align:start!important;
     scroll-margin-top:155px!important;transform:none!important;transition:none!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-header-left {display:contents!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-icon {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-header-left {display:contents!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-icon {
     grid-area:1/1/3/2!important;width:38px!important;height:38px!important;min-width:38px!important;
     border:1px solid #d8bf8e!important;border-radius:50%!important;background:#fff!important;
     color:#602238!important;display:grid!important;place-items:center!important;box-shadow:inset 0 1px 2px #3e302514!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-icon svg {width:22px!important;height:22px!important;color:#602238!important;stroke:currentColor!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-title-group {grid-area:1/2!important;min-width:0!important;display:block!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-title {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-icon svg {width:22px!important;height:22px!important;color:#602238!important;stroke:currentColor!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-title-group {grid-area:1/2!important;min-width:0!important;display:block!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-title {
     display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;white-space:normal!important;
     font:850 clamp(1.02rem,4.2vw,1.26rem)/1.45 Cairo,sans-serif!important;color:#602238!important;
     -webkit-text-fill-color:#602238!important;text-align:start!important;margin:0!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-subtitle {display:none!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-badges {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-subtitle {display:none!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-badges {
     grid-area:2/2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;
     gap:4px!important;min-width:0!important;margin:0!important;padding:0!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-badges .aqm-badge-arcana {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-badges .aqm-badge-arcana {
     display:inline-flex!important;align-items:center!important;gap:4px!important;max-width:100%!important;
     padding:2px 6px!important;font:750 .72rem/1.5 Cairo,sans-serif!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-chevron {display:none!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-inline-details {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-chevron {display:none!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-inline-details {
     grid-area:1/3/3/4!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     padding:7px 8px;min-height:38px;white-space:nowrap;box-sizing:border-box;
     border:1px solid #d2a7b6;border-radius:12px;background:#f7edf0;color:#6a2038;
     font:750 clamp(.67rem,2.7vw,.85rem)/1.5 Cairo,sans-serif!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-inline-arrow {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-inline-arrow {
     width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin-bottom:3px;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .open .aqm-inline-arrow {transform:rotate(225deg);margin-top:4px;margin-bottom:0}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-item > .aqm-acc-body {display:none!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-item.open > .aqm-acc-body {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .open .aqm-inline-arrow {transform:rotate(225deg);margin-top:4px;margin-bottom:0}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-item > .aqm-acc-body {display:none!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-item.open > .aqm-acc-body {
     display:block!important;max-height:none!important;height:auto!important;overflow:visible!important;
     background:#fff!important;padding:16px 13px!important;border-top:1px solid #e6d9c4!important;
     animation:none!important;opacity:1!important;transform:none!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-body :is(.aqm-content-grid,.aqm-slot,.aqm-slot-body,.mxm-reading) {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-body :is(.aqm-content-grid,.aqm-slot,.aqm-slot-body,.mxm-reading) {
     min-width:0!important;background:#fff!important;box-shadow:none!important;border-radius:0!important;
     padding-inline:0!important;max-height:none!important;overflow:visible!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-body .aqm-content-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-body :is(.aqm-slot,.mxm-reading) {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-body .aqm-content-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-body :is(.aqm-slot,.mxm-reading) {
     border:0!important;border-top:1px solid #e7dcca!important;padding-block:13px!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-body :is(h3,h4,h5,.aqm-slot-title,.aqm-g-h1,.aqm-g-h2,.aqm-g-tail-title,.mxm-depth-label) {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-body :is(h3,h4,h5,.aqm-slot-title,.aqm-g-h1,.aqm-g-h2,.aqm-g-tail-title,.mxm-depth-label) {
     font:850 clamp(1.12rem,4.6vw,1.35rem)/1.7 Cairo,sans-serif!important;
     color:#602238!important;margin:0 0 8px!important;text-align:start!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-body :is(p,li,.aqm-slot-p) {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-body :is(p,li,.aqm-slot-p) {
     color:#35261f!important;font:600 clamp(1.05rem,4.55vw,1.2rem)/1.95 Cairo,sans-serif!important;
     text-align:start!important;overflow-wrap:anywhere!important;
   }
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-body :is(b,strong,.aqm-inline-key,.mxm-depth-label) {font-weight:850!important;color:#602238!important}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-inline-footer {display:flex;justify-content:center;border-top:1px solid #e6d9c4;padding-top:14px;margin-top:12px}
-  html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-inline-close {
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-body :is(b,strong,.aqm-inline-key,.mxm-depth-label) {font-weight:850!important;color:#602238!important}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-inline-footer {display:flex;justify-content:center;border-top:1px solid #e6d9c4;padding-top:14px;margin-top:12px}
+  html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-inline-close {
     width:100%;min-height:44px;background:#f6edf0;color:#6a2038;border:1px solid #d2a7b6;border-radius:12px;
     font:800 .95rem/1.5 Cairo,sans-serif!important;cursor:pointer;
   }
   @media(max-width:350px){
-    html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-header {grid-template-columns:32px minmax(0,1fr) max-content!important;gap:5px!important;padding-inline:8px!important}
-    html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-acc-icon {width:32px!important;height:32px!important;min-width:32px!important}
-    html body :is(#mresult,#mxc-result,#mxk-result) [data-aq-matrix-inline] .aqm-inline-details {padding-inline:6px}
+    html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-header {grid-template-columns:32px minmax(0,1fr) max-content!important;gap:5px!important;padding-inline:8px!important}
+    html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-acc-icon {width:32px!important;height:32px!important;min-width:32px!important}
+    html body :is(#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result) [data-aq-matrix-inline] .aqm-inline-details {padding-inline:6px}
+  }
+}
+
+@layer aq-calculator-opening {
+  html body :is(#lifepath,#lifepath-compat) [data-aqhero] .aqhero-hook {white-space:pre-line;text-wrap:wrap!important;min-block-size:7.75em!important}
+  html body :is(#lifepath,#lifepath-compat) [data-aqhero] .aqhero-lead {min-block-size:5.49em!important}
+  html body :is(#lifepath,#lifepath-compat) nav.lpm-modes {order:-2!important;margin:4px auto 14px!important;animation:none!important;transition:none!important}
+  html body :is(#lifepath,#lifepath-compat) nav.lpm-modes a {min-height:44px!important;height:44px!important;box-sizing:border-box!important;animation:none!important}
+  html body :is(#lifepath:has(#lpresult:not([hidden])),#lifepath-compat:has(#syn-result:not([hidden]))) :is([data-aqhero-title],nav.lpm-modes,.aq-section-topbar) {display:none!important}
+  html body :is(#lpresult,#syn-result) [data-aq-life-inline] .aqm-acc-header {min-width:0!important;align-self:stretch!important;max-width:none!important}
+  html body :is(#lpresult,#syn-result) [data-aq-life-inline] .aqm-acc-header .aqm-acc-title-group > :is(small,span:not(.lp-hbadges)) {font:600 .76rem/1.5 Cairo,sans-serif!important;color:#6b5950!important;text-align:start!important}
+  html body :is(#lpresult,#syn-result) [data-aq-life-inline] .aqm-acc-badges > span {border:1px solid #d5bb87!important;background:#fff9ee!important;border-radius:8px!important;color:#552035!important;padding:2px 6px!important}
+  html body :is(#lpresult,#syn-result) [data-aq-life-inline] :is(.lpg-h,.cpt-grp) {font:850 clamp(1.05rem,4vw,1.3rem)/1.5 Cairo,sans-serif!important;text-align:start!important;color:#602238!important;margin:9px 0 0!important}
+  html body :is(#lpresult,#syn-result) .aqm-life-sample-note {font-size:.77rem!important;color:#806c56!important}
+  html body :is(#lpresult,#syn-result) .aqm-life-sample-numbers {display:grid;gap:6px;margin:12px 0}
+  html body :is(#lpresult,#syn-result) .aqm-life-sample-numbers > div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px solid #e6d9c4;padding:6px 0;font:700 .88rem/1.5 Cairo,sans-serif;color:#602238}
+  html body :is(#lpresult,#syn-result) .aqm-life-sample-numbers dd {margin:0;font-weight:850}
+  html body #lifepath:has(.aqrb-matrix-compact) #lpresult .lptree-root,
+  html body #lifepath:has(.aqrb-matrix-compact) #lpresult :is(.lpt-card,.lpt-tree,.lpt-scroll,.lpt-banner) {background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;max-width:100%!important}
+  html body #lifepath:has(.aqrb-matrix-compact) #lpresult .lpt-zoom {display:none!important}
+  html body #lifepath:has(.aqrb-matrix-compact) #lpresult .lpt-head h3 {font:800 clamp(1.13rem,4.7vw,1.45rem)/1.5 Cairo,sans-serif!important;color:#602238!important}
+  html body #lifepath:has(.aqrb-matrix-compact) #lpresult .lpt-head .lpt-k {display:none!important}
+  html body #lifepath:has(.aqrb-matrix-compact) #lpresult .lpt-svg {touch-action:pan-y pinch-zoom!important;width:100%!important;height:auto!important;max-width:none!important}
+  @media(max-width:760px){
+    html body :is(#lifepath,#lifepath-compat):has(.aqrb-matrix-compact) > .wrap {width:calc(100% - 20px)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+    html body :is(#lifepath,#lifepath-compat):has(.aqrb-matrix-compact) .lpx-wrap {width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+    html body :is(#lifepath,#lifepath-compat):has(.aqrb-matrix-compact) :is(#lpresult,#syn-result) {width:100%!important;max-width:none!important;margin-inline:0!important}
+  }
+  @media(max-width:360px){html body :is(#lifepath,#lifepath-compat) [data-aqhero] .aqhero-hook {min-block-size:9.3em!important}}
+  @media(min-width:761px){html body :is(#lifepath,#lifepath-compat) [data-aqhero] .aqhero-hook {min-block-size:4.65em!important}html body :is(#lifepath,#lifepath-compat) [data-aqhero] .aqhero-lead {min-block-size:3.66em!important}}
+}
+
+@layer aq-calculator-opening {
+  html body :is(#lifepath:has(#lpform:not([hidden])),#lifepath-compat:has(#synastry-form:not([hidden]))) {animation:none!important;transition:none!important;transform:none!important}
+  @media(max-width:1000px){
+    html body :is(#lifepath:has(#lpform:not([hidden])),#lifepath-compat:has(#synastry-form:not([hidden]))) {padding-top:calc(116px + env(safe-area-inset-top,0px))!important}
+  }
+  @media(min-width:1001px){
+    html body :is(#lifepath:has(#lpform:not([hidden])),#lifepath-compat:has(#synastry-form:not([hidden]))) {padding-top:125px!important}
   }
 }

@@ -1,4 +1,4 @@
-/* Temporary editorial pause: keep Life Path reading cards and source text. */
+/* Editorial review: retain original source details, allow bounded inline samples. */
 (function () {
   'use strict';
 
@@ -6,7 +6,8 @@
   if (!section) return;
 
   var panels = '#lifepath .lp-ed-interpretations > details, #lpresult details';
-  var buttons = '#lpresult [data-lpg], #lpresult [data-lpt], #lpresult [data-lpj-open], #lpresult [data-lpa-open]';
+  var buttons = '#lpresult [data-lpt], #lpresult [data-lpj-open], #lpresult [data-lpa-open]';
+  if(location.pathname.includes('name-numerology'))buttons+=', #lpresult [data-lpg]';
   var selectors = panels.split(', ').map(function (s) { return s + ' > summary'; }).concat(buttons).join(', ');
 
   // Capture both pointer and native keyboard activation before the reading sheet

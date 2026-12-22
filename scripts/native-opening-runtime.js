@@ -8,10 +8,12 @@
   if(new URLSearchParams(location.search).has('vedic'))return;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
   var matrix=/^matrix(?:-child|-compat)?$/.test(data.target);
-  var entries=matrix?['destiny-matrix','destiny-matrix-compatibility','destiny-matrix-child'].map(function(key){return window.__aqNativeOpenings[key];}).filter(Boolean):[data];
+  var life=/^lifepath(?:-compat)?$/.test(data.target)&&slug!=='name-numerology';
+  var entries=(matrix?['destiny-matrix','destiny-matrix-compatibility','destiny-matrix-child']:life?['life-path','life-path-compatibility']:[]).map(function(key){return window.__aqNativeOpenings[key];}).filter(Boolean);
+  if(!entries.length)entries=[data];
   var observer=new MutationObserver(mount);
   function mount(){
-    if(!matrix&&window.__aqEarlyOpening){observer.disconnect();return;}
+    if(!matrix&&!life&&window.__aqEarlyOpening){observer.disconnect();return;}
     if(entries.map(mountOne).every(Boolean))observer.disconnect();
   }
   function mountOne(entry){
@@ -28,7 +30,7 @@
     var title=entry.special||(entry.form==='eam-form'?entry.title:host.querySelector('h1,h2').textContent.trim())||entry.title;
     var block=el('div','aqhero-copy');var kicker=el('p','aqhero-kicker',entry.division?'عقيق أسترو · الخرائط الفيدية · D'+entry.division:'عقيق أسترو · '+title);kicker.dir='rtl';var rule=el('span','aqhero-rule');rule.setAttribute('aria-hidden','true');
     block.append(kicker,el('h2','aqhero-title',title),el('p','aqhero-hook',entry.copy[0]),rule,el('p','aqhero-lead',entry.copy[1]));
-    if(matrix){
+    if(matrix||life){
       var heading=block.querySelector('.aqhero-title'),hook=block.querySelector('.aqhero-hook'),lead=block.querySelector('.aqhero-lead');
       heading.style.setProperty('font','800 clamp(1.35rem,6.93vw,2.4rem)/1.5 AqCairo,Cairo,IBM Plex Sans Arabic,sans-serif','important');
       heading.style.setProperty('padding','0','important');
