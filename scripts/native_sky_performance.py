@@ -1,6 +1,7 @@
 """Remove unrelated calculator assets from the native Sky document only."""
 import re,hashlib
 from pathlib import Path
+from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
 SKY_VARIANTS={
   "aq-bundle-7-7c0095ea3d.js":"js",
@@ -30,6 +31,35 @@ def apply_sky_early_consent(s):
  assert s.count('<head>')==1
  return s.replace('<head>','<head>'+tag,1)
 
+SKY_DORMANT={'lifepath-compat','matrix-compat','matrix-child','year2027','karmic','compat'}
+class SkyPanelParser(HTMLParser):
+ def __init__(self,s):
+  super().__init__(convert_charrefs=False);self.stack=[];self.sections=[];self.offsets=[0]
+  for line in s.splitlines(keepends=True):self.offsets.append(self.offsets[-1]+len(line))
+ def pos(self):line,col=self.getpos();return self.offsets[line-1]+col
+ def handle_starttag(self,t,a):
+  if t not in {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}:self.stack.append((t,dict(a).get('id'),self.pos()))
+ def handle_endtag(self,t):
+  for i in range(len(self.stack)-1,-1,-1):
+   if self.stack[i][0]==t:
+    x=self.stack[i];parent=self.stack[i-1] if i>0 else None
+    if t=='section' and parent and parent[0]=='main' and x[1] in SKY_DORMANT:self.sections.append((x[1],x[2],self.pos()+len('</section>')))
+    self.stack=self.stack[:i];return
+
+def isolate_sky_dormant(s):
+ # Keep each section ID and class so the existing native link router can
+ # still navigate to the correct legacy destination. The unavailable form
+ # markup is redundant on Sky; originals remain in all calculator routes.
+ p=SkyPanelParser(s);p.feed(s);assert {x[0] for x in p.sections}==SKY_DORMANT
+ for name,a,b in reversed(sorted(p.sections,key=lambda x:x[1])):
+  old=s[a:b];placeholder='<section class="sec" id="'+name+'" data-aq-sky-dormant hidden></section>'
+  if old!=placeholder:s=s[:a]+placeholder+s[b:]
+ # This legacy Matrix data loader otherwise requests a 306KB dataset on
+ # every Sky visit after load. The actual matrix route still loads it.
+ loader=r'<script>/\* ملف بيانات المصفوفة \(306KB\).*?destiny-matrix-data\.js\?v=202612091150.*?</script>'
+ s,n=re.subn(loader,'',s,count=1,flags=re.S);assert n==1 or 'destiny-matrix-data.js?v=202612091150' not in s
+ return s
+
 SCRIPTS=['aq-bundle-3-9423aecddd','aq-bundle-6-ff60eb33a9','karmic-input','forecast-focus-glow','vedic-direct-route','home-paid-banner-swipe','vedic-compat-core','vedic-compat-data','vedic-compat-ui','vedic-kaalsarp-types','vedic-match-texts','vedic-match','lifepath-tree','year2027-map','year2027-calendar-corrections','year2027-export','year2027-detail','year2027-paid-layout','home-zodiac-picker','home-transit-rail-match']
 STYLES=[]
 ASSETS=['aq-bundle-js2-bdeaca2ae4','aq-bundle-5-4c91864fb7','aq-bundle-7-7c0095ea3d','aq-bundle-9-50c9c07729','aq-bundle-10-a568bf5f1e','aq-bundle-11-8ea9d1d92b','live-sky-planet-rows','live-sky-seo-routes','web-navigation']
@@ -38,4 +68,4 @@ def optimize_native_sky(s):
  for a in STYLES:s=re.sub(r'<link\b[^>]*\bhref="[^"]*/?'+re.escape(a)+r'\.css(?:\?[^"]*)?"[^>]*>','',s,flags=re.I)
  for a in ASSETS:s=re.sub(r'('+re.escape(a)+r'\.js)(?:\?[^"\s<>]*)?',r'\1?v=20261222-sky-responsive',s)
  if 'live-sky-native-navigation.js' not in s:s=s.replace('</head>','<script defer src="/assets/js/live-sky-native-navigation.js?v=20261222-sky-responsive"></script></head>',1)
- return apply_sky_early_consent(apply_sky_variants(s))
+ return isolate_sky_dormant(apply_sky_early_consent(apply_sky_variants(s)))
