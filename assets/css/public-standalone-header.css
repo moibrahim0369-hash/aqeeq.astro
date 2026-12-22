@@ -1,0 +1,5 @@
+/* Navigation shell only: do not inherit reader typography or recolor the standalone page. */
+body[data-aq-public-reading] .aq-public-forecast-header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;box-sizing:border-box!important;margin:0!important;max-width:none!important;line-height:1.5;direction:rtl}
+.aq-public-forecast-header .aq-public-menu nav a{display:block;color:#632539;text-decoration:none;padding:7px 9px;font-size:.86rem;line-height:1.5}
+.aq-public-forecast-header .aq-public-menu summary:focus-visible,.aq-public-forecast-header .aq-public-bell summary:focus-visible{outline:2px solid #8e6038;outline-offset:2px}
+.aq-public-forecast-header .aqh-brand{text-decoration:none!important}
