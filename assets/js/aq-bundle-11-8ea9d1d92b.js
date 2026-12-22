@@ -1140,6 +1140,7 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     }
   }
   function paint() {
+    if (/^\/(?:index\.html)?$/.test(location.pathname) && document.documentElement.hasAttribute("data-aq-home-stable") && document.documentElement.getAttribute("data-aqr") !== "sky") return;
     [].forEach.call(document.querySelectorAll('.swc-pc-go'), arrow);
     [].forEach.call(document.querySelectorAll('.swc-pc:not(.aq-sky-planet-row) .swc-pc-m'), function (m) {
       m.style.setProperty('color', '#B08A3E', 'important');
@@ -1504,13 +1505,13 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     var root = document.documentElement;
     var opts = { childList: true, subtree: true };
     var nativePage = root.hasAttribute('data-aq-native-performance');
-    var gated = nativePage;
+    var gated = nativePage || (/^\/(?:index\.html)?$/.test(location.pathname) && root.hasAttribute("data-aq-home-stable"));
     var frame = 0;
     function visibleRoute() {
       return !gated || root.getAttribute('data-aqr') === 'sky';
     }
     function schedule() {
-      if (!nativePage) { update(); return; }
+      if (!gated) { update(); return; }
       if (!frame) frame = requestAnimationFrame(function () { frame = 0; update(); });
     }
     var observer = window.MutationObserver && new MutationObserver(schedule);

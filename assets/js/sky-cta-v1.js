@@ -64,6 +64,7 @@
     }
   }
   function paint() {
+    if (/^\/(?:index\.html)?$/.test(location.pathname) && document.documentElement.hasAttribute("data-aq-home-stable") && document.documentElement.getAttribute("data-aqr") !== "sky") return;
     [].forEach.call(document.querySelectorAll('.swc-pc-go'), arrow);
     [].forEach.call(document.querySelectorAll('.swc-pc:not(.aq-sky-planet-row) .swc-pc-m'), function (m) {
       m.style.setProperty('color', '#B08A3E', 'important');

@@ -3418,11 +3418,17 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     track(inp, toSel);
   }
   function runAll() {
-    IDS.forEach(function (id) { enhance(document.getElementById(id)); });
+    var homeOnly = /^\/(?:index\.html)?$/.test(location.pathname) && document.documentElement.hasAttribute('data-aq-home-stable') && /^(#home)?$/.test(location.hash);
+    function eligible(inp) {
+      if (!inp) return false;
+      var sec = homeOnly && inp.closest('main > section.sec');
+      return !sec || sec.id === 'home';
+    }
+    IDS.forEach(function (id) { var inp=document.getElementById(id); if(eligible(inp)) enhance(inp); });
     var ds = document.querySelectorAll('input[type="date"],input.aq-ar-date');
-    for (var i = 0; i < ds.length; i++) { if (!ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
+    for (var i = 0; i < ds.length; i++) { if (eligible(ds[i]) && !ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
     var ts = document.querySelectorAll('input[type="time"],input.aq-ar-time');
-    for (var k = 0; k < ts.length; k++) { if (!ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
+    for (var k = 0; k < ts.length; k++) { if (eligible(ts[k]) && !ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
   }
   function run() {
     runAll();
@@ -3446,6 +3452,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable'))window.addEventListener('hashchange',runAll);
   setTimeout(runAll, 1200);
 })();
 
@@ -7488,7 +7495,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       host.classList.add('in');
     }
     show(0);
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (ROT.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     setInterval(function () { if (!document.hidden && /^(#home)?$/.test(location.hash)) show((i + 1) % ROT.length); }, 3000);
   }
 
@@ -8829,11 +8836,12 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     if (h) { var b = h.getBoundingClientRect(); var cs = getComputedStyle(h); if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.1 && b.bottom > 4) { var hit = document.elementFromPoint(Math.max(2, window.innerWidth / 2), Math.min(b.bottom - 4, 40)); if (hit && hit.closest && hit.closest('.aqh-header')) v = Math.max(0, Math.min(120, Math.round(b.bottom))); } }
     r.style.setProperty('--aq-hdr', v + 'px');
   }
-  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname)){
+  if((/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable')) || (document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))){
     var pending=0;function queue(){if(!pending)pending=requestAnimationFrame(function(){pending=0;set();});}
     var head=document.querySelector('.aqh-header');
     if(head&&window.ResizeObserver)new ResizeObserver(queue).observe(head);
-    ['resize','orientationchange','load'].forEach(function(e){window.addEventListener(e,queue,{passive:true});});
+    ['resize','orientationchange','load','hashchange'].forEach(function(e){window.addEventListener(e,queue,{passive:true});});
+    if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable'))window.addEventListener('scroll',function(){if(!/^(#home)?$/.test(location.hash))queue();},{passive:true});
     queue();
   }else{
     ['resize', 'hashchange', 'scroll', 'load', 'orientationchange'].forEach(function (e) { window.addEventListener(e, set, { passive: true }); });
@@ -8978,11 +8986,17 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     track(inp, toSel);
   }
   function runAll() {
-    IDS.forEach(function (id) { enhance(document.getElementById(id)); });
+    var homeOnly = /^\/(?:index\.html)?$/.test(location.pathname) && document.documentElement.hasAttribute('data-aq-home-stable') && /^(#home)?$/.test(location.hash);
+    function eligible(inp) {
+      if (!inp) return false;
+      var sec = homeOnly && inp.closest('main > section.sec');
+      return !sec || sec.id === 'home';
+    }
+    IDS.forEach(function (id) { var inp=document.getElementById(id); if(eligible(inp)) enhance(inp); });
     var ds = document.querySelectorAll('input[type="date"],input.aq-ar-date');
-    for (var i = 0; i < ds.length; i++) { if (!ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
+    for (var i = 0; i < ds.length; i++) { if (eligible(ds[i]) && !ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
     var ts = document.querySelectorAll('input[type="time"],input.aq-ar-time');
-    for (var k = 0; k < ts.length; k++) { if (!ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
+    for (var k = 0; k < ts.length; k++) { if (eligible(ts[k]) && !ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
   }
   function run() {
     runAll();
@@ -9006,6 +9020,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable'))window.addEventListener('hashchange',runAll);
   setTimeout(runAll, 1200);
 })();
 
@@ -15905,7 +15920,7 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
 /* assets/js/page-celestial.js */
 (function(){var M={matrix:'matrix',chart:'chart',sky:'sky',lifepath:'lifepath','lifepath-compat':'lifepath','matrix-compat':'matrix','matrix-child':'matrix','astro-maps':'chart',signs:'sky'},T=698;
 function u(n){return 'url('+new URL('assets/art/'+n+'.svg?v=20261122h',document.baseURI).href+')';}
-function size(s,f){var k=[].filter.call(s.children,function(c){return !/aqa-(art|flow)/.test(c.className)}),l=k[k.length-1],h=l?(l.offsetTop+l.offsetHeight):s.scrollHeight;h=h-T-8;f.style.height=(h>0?h:0)+'px';}
+function size(s,f){if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable')&&/^(#home)?$/.test(location.hash))return;var k=[].filter.call(s.children,function(c){return !/aqa-(art|flow)/.test(c.className)}),l=k[k.length-1],h=l?(l.offsetTop+l.offsetHeight):s.scrollHeight;h=h-T-8;f.style.height=(h>0?h:0)+'px';}
 Object.keys(M).forEach(function(id){if(id!=='sky'&&document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;var s=document.getElementById(id);if(!s||s.querySelector(':scope>.aqa-art'))return;
 var m=(id==='lifepath-compat'||id==='matrix-compat'||id==='matrix-child')?' aqa-mirror':'';
 var d=document.createElement('div');d.className='aqa-art'+m;d.setAttribute('aria-hidden','true');d.style.setProperty('--aqa-img',u('celestial-'+M[id]));

@@ -8,6 +8,14 @@
     if (h) { var b = h.getBoundingClientRect(); var cs = getComputedStyle(h); if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.1 && b.bottom > 4) { var hit = document.elementFromPoint(Math.max(2, window.innerWidth / 2), Math.min(b.bottom - 4, 40)); if (hit && hit.closest && hit.closest('.aqh-header')) v = Math.max(0, Math.min(120, Math.round(b.bottom))); } }
     r.style.setProperty('--aq-hdr', v + 'px');
   }
+  if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable')){
+    var pending=0;function queue(){if(!pending)pending=requestAnimationFrame(function(){pending=0;set();});}
+    var head=document.querySelector('.aqh-header');
+    if(head&&window.ResizeObserver)new ResizeObserver(queue).observe(head);
+    ['resize','orientationchange','load','hashchange'].forEach(function(e){window.addEventListener(e,queue,{passive:true});});
+    window.addEventListener('scroll',function(){if(!/^(#home)?$/.test(location.hash))queue();},{passive:true});
+    queue();return;
+  }
   ['resize', 'hashchange', 'scroll', 'load', 'orientationchange'].forEach(function (e) { window.addEventListener(e, set, { passive: true }); });
   document.addEventListener('DOMContentLoaded', set); set(); setInterval(set, 800);
 })();

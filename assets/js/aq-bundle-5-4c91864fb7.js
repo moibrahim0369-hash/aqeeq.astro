@@ -37,17 +37,21 @@
     }
   }
   /* المكتبة بتترسم بعد التحميل وبعد أي hashchange، فبنعيد اللون على فترات قصيرة */
+  var pulseTimer = 0;
   function pulse() {
+    if(pulseTimer){clearInterval(pulseTimer);pulseTimer=0;}
+    if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute("data-aq-home-stable")&&/^(#home)?$/.test(location.hash)){pad();return;}
     if(document.documentElement.hasAttribute("data-aq-native-performance")&&/^\/live-sky(?:\/|$)/.test(location.pathname)){pad();return;}
     var n = 0;
-    var t = setInterval(function () {
+    pulseTimer = setInterval(function () {
+      if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute("data-aq-home-stable")&&/^(#home)?$/.test(location.hash)){clearInterval(pulseTimer);pulseTimer=0;return;}
       pad(); contrast(); goldFix(); n++;
-      if (n > 22) clearInterval(t);
+      if (n > 22){clearInterval(pulseTimer);pulseTimer=0;}
     }, 400);
   }
   function later() { pulse(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
-  window.addEventListener('hashchange', function () { setTimeout(pad, 300); setTimeout(contrast, 900); setTimeout(contrast, 2000); });
+  window.addEventListener('hashchange', function () { if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable')&&!/^(#home)?$/.test(location.hash))pulse();setTimeout(pad, 300); setTimeout(contrast, 900); setTimeout(contrast, 2000); });
   window.addEventListener('resize', function () { setTimeout(pad, 200); });
 })();
 ;

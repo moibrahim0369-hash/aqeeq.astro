@@ -4906,12 +4906,26 @@ go()})();
     var forecast=rootHome?document.querySelector('#home #dfx'):null;
     var ts=forecast||document.getElementById('dfx-tr');
     if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
-    var at=Date.now(), items;
-    try { items = build(at); } catch (e) { return false; }
+    var at=Date.now(), items=[];
     HOME = document.createElement('section'); HOME.id = 'nowtr'; HOME.setAttribute('aria-label','العبورات الفلكية العامة');
     if(forecast)forecast.after(HOME);
     else ts.parentNode.insertBefore(HOME,ts);
-    renderHome(items,at);
+    function finish(value){items=value;HOME.removeAttribute('aria-busy');renderHome(items,at);}
+    function fallback(){
+      try{finish(build(at));}catch(e){HOME.removeAttribute('aria-busy');HOME.innerHTML='<a href="/live-sky/transits/">عرض العبورات والزوايا الفلكية</a>';}
+    }
+    // Compute the same transit list outside the UI thread, not during the initial page render.
+    if(rootHome&&document.documentElement.hasAttribute('data-aq-home-stable')&&window.Worker){
+      HOME.setAttribute('aria-busy','true');
+      HOME.innerHTML=Object.keys(HOME_SCHOOLS).map(function(school){return '<section class="nt-home-school"><header class="aq-general-school-head"><h2>'+HOME_SCHOOLS[school]+'</h2><a class="aq-general-school-all" href="/live-sky/transits/?school='+school+'">عرض الكل</a></header><div class="nt-track"><div class="nt-card nt-editorial" role="status" style="display:grid!important;place-items:center;min-height:272px!important;background:#fffdf8!important;color:#632239!important">جارٍ تحميل العبورات…</div></div></section>';}).join('');
+      try{
+        var worker=new Worker('/assets/js/live-sky-compute-worker.js?v=20261222-sky-responsive'),finished=false;
+        var timeout=setTimeout(function(){settle(null);},25000);
+        function settle(value){if(finished)return;finished=true;clearTimeout(timeout);worker.terminate();if(Array.isArray(value))finish(value);else setTimeout(fallback,0);}
+        worker.onmessage=function(e){settle(e.data.result);};worker.onerror=function(){settle(null);};
+        worker.postMessage({id:1,type:'list',stamp:at});
+      }catch(e){setTimeout(fallback,0);}
+    }else{fallback();}
     HOME.addEventListener('click', function (e) {
       var link=e.target.closest('a.nt-card[data-id]');
       if(!link||!HOME.contains(link)||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!window.AqOpenHomeForecastSheet)return;
