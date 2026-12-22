@@ -2,11 +2,12 @@
 """Home-only first-paint styles, with the complete cascade still delivered.
 Coverage is recorded at mobile/tablet/desktop viewports against the approved
 Home. Source digests prevent applying a stale critical snapshot blindly.
-Every original CSS rule remains in the full asynchronously loaded stylesheet.
+The complete original cascade remains available to every native/legacy page.
 """
 from pathlib import Path
 import hashlib,json,sys,re,bisect
 import tinycss2 as css
+from home_route_css import trim
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/'assets/data/home-critical-opening.json'
 FILES=['aq-home-base-1.css','aq-home-base-2.css']
@@ -68,7 +69,10 @@ for i,f in enumerate(FILES,1):
  name=f.replace('.css','-critical.css')
  emit(ROOT/'assets/css'/name,critical)
  url='assets/css/'+name+'?v=sha256-'+sha(critical)[:16]
- full='assets/css/'+f+'?v=sha256-'+sha(raw)[:16]
+ full_raw=trim(f,raw.decode()).encode()
+ full_name=f.replace('.css','-route.css')
+ emit(ROOT/'assets/css'/full_name,full_raw)
+ full='assets/css/'+full_name+'?v=sha256-'+sha(full_raw)[:16]
  legacy='assets/css/'+('aq-bundle-1-37dac89bcd.css' if i==1 else 'aq-bundle-2-eeba0065cc.css?v=20261211cards1')
  tag=f'''<script id="aq-home-base-demand-{i}">(function(){{var home=/^\\/(?:index\\.html)?$/.test(location.pathname)&&/^(#|#home)?$/.test(location.hash)&&!new URLSearchParams(location.search).has("legacy");document.write(home?'<link rel="stylesheet" href="{url}"><link rel="stylesheet" href="{full}" media="print" onload="this.media=\\'all\\'">':'<link rel="stylesheet" href="{legacy}">');}})();</script>'''
  pat=r'<script id="aq-home-base-demand-'+str(i)+r'">.*?</script>'
