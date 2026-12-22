@@ -108,19 +108,43 @@ test('same server and browser ephemeris, shared annual model, station and ingres
  for(const hit of out.hits)assert.ok(hit.orb<0.0002);
 });
 
-test('native and direct Vedic routes use the current release of each shared script',()=>{
+test('native and direct Vedic routes load versioned shared scripts without stale content fingerprints',()=>{
  const re=/(assets\/(?:dist\/aq-bundle-js2-bdeaca2ae4\.js|js\/(?:aq-bundle-7-7c0095ea3d\.js|vedic-compat-(?:core|data|ui)\.js|vedic-match(?:-texts)?\.js|vedic-direct-route\.js|astro-engine\.js|vedic-forecast-engine\.js|year2027-core\.js)))(?:\?v=([^"'\s<>]+))?/g;
- const root=read('index.html'), expected=new Map();
- for(const m of root.matchAll(re)){assert.ok(m[2],m[1]+' has no release');if(expected.has(m[1]))assert.equal(m[2],expected.get(m[1]));expected.set(m[1],m[2]);}
- for(const f of ['vedic-compat-core','vedic-compat-data','vedic-compat-ui','vedic-match','vedic-match-texts'])assert.ok(expected.has('assets/js/'+f+'.js'));
- assert.ok(expected.has('assets/dist/aq-bundle-js2-bdeaca2ae4.js'));
+ // The Home entry has content fingerprints; native/legacy routes still have
+ // deliberately distinct cache labels from their own deployed loaders. Bare
+ // path references in present() are checks, not requests.
+ const legacy=require('./helpers/production-page').productionPage().shell;
+ const allowed=new Map();
+ function allow(file,version){assert.ok(version,file+' missing release');if(!allowed.has(file))allowed.set(file,new Set());allowed.get(file).add(version);}
+ for(const m of legacy.matchAll(re))allow(m[1],m[2]);
+ const loader=read('assets/js/vedic-direct-route.js');
+ for(const m of loader.matchAll(re))if(m[2])allow(m[1],m[2]);
+ // The already published native navigation repair deliberately has its own
+ // cache label for the exact same runtime file.
+ allow('assets/js/aq-bundle-7-7c0095ea3d.js','20261222-nav-stable');
+ const crypto=require('node:crypto');
+ function verify(file,version,origin){
+   assert.ok(version,origin+' '+file+' missing release');
+   assert.ok(fs.existsSync(path.join(__dirname,'..',file)),origin+' '+file+' missing file');
+   if(version.startsWith('sha256-')){
+     const bytes=fs.readFileSync(path.join(__dirname,'..',file));
+     assert.equal(version,'sha256-'+crypto.createHash('sha256').update(bytes).digest('hex').slice(0,16),origin+' stale content fingerprint '+file);
+   }else assert.ok(allowed.get(file)?.has(version),origin+' unknown native release '+file+' '+version);
+ }
+ for(const f of ['vedic-compat-core','vedic-compat-data','vedic-compat-ui','vedic-match','vedic-match-texts'])assert.ok(allowed.has('assets/js/'+f+'.js'));
+ assert.ok(allowed.has('assets/dist/aq-bundle-js2-bdeaca2ae4.js'));
  const dirs=fs.readdirSync(path.join(__dirname,'..'),{withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&fs.existsSync(path.join(__dirname,'..',p)));
  assert.ok(dirs.length>=30);
- for(const p of ['index.html','assets/js/vedic-direct-route.js',...dirs]){
-   const matches=[...read(p).matchAll(re)];
-   assert.ok(matches.length>0,p+' missing runtime');
-   for(const m of matches)assert.equal(m[2],(expected.get(m[1])||expected.get('assets/dist/aq-bundle-js2-bdeaca2ae4.js')),p+' stale '+m[0]);
+ for(const f of [legacy,...dirs.map(read)]){
+   const matches=[...f.matchAll(re)];assert.ok(matches.length>0,'missing native runtime');
+   const counts=new Map();
+   for(const m of matches){verify(m[1],m[2],'native markup');counts.set(m[1],(counts.get(m[1])||0)+1);}
+   for(const file of ['assets/dist/aq-bundle-js2-bdeaca2ae4.js','assets/js/aq-bundle-7-7c0095ea3d.js'])assert.equal(counts.get(file),1,'duplicate or missing '+file);
  }
+ const loadCalls=[...loader.matchAll(re)].filter(m=>m[2]);
+ assert.equal(loadCalls.length,2,'fallback must load exactly the core and runtime');
+ assert.match(loadCalls[0][1],/aq-bundle-js2/);assert.match(loadCalls[1][1],/aq-bundle-7/);
+ for(const m of loadCalls)verify(m[1],m[2],'direct fallback');
 });
 test('strict Tamil Porutham: independent worked example, gender order, all 11664 pada pairs',()=>{
  // Navatara published worked example Pushya bride, Ashwini groom, and exhaustive published proportions.

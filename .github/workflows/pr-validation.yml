@@ -21,6 +21,8 @@ jobs:
           python3 scripts/build-home-early.py --check
           python3 scripts/build-home-runtime.py --check
           python3 scripts/build-home-hero-light.py --check
+          python3 scripts/build-home-tool-demand.py --check
+          python3 scripts/build-home-guide-demand.py --check
           python3 -m pip install tinycss2==1.4.0
           python3 scripts/build-home-critical-opening.py --check
           python3 scripts/build-home-legacy-panels.py --check

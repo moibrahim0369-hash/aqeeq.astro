@@ -1,0 +1,19 @@
+{
+  "natal-result-card.js": "<script src=\"/assets/js/natal-result-card.js?v=sha256-f47be8032b051311\" defer></script>",
+  "life-path-reading-pause.js": "<script defer src=\"/assets/js/life-path-reading-pause.js?v=sha256-de09020071345a12\"></script>",
+  "lifepath-relationship-choice.js": "<script defer src=\"/assets/js/lifepath-relationship-choice.js?v=sha256-b418f8c9248f9f48\"></script>",
+  "vedic-d1-result.js": "<script defer src=\"/assets/js/vedic-d1-result.js?v=sha256-89206be08369adf4\"></script>",
+  "vedic-compat-core.js": "<script src=\"assets/js/vedic-compat-core.js?v=sha256-d77b9031213033e3\" defer></script>",
+  "vedic-compat-data.js": "<script src=\"assets/js/vedic-compat-data.js?v=sha256-2acbe98f0e609811\" defer></script>",
+  "vedic-compat-ui.js": "<script src=\"assets/js/vedic-compat-ui.js?v=sha256-62d3d43203bcabf0\" defer></script>",
+  "vedic-kaalsarp-types.js": "<script src=\"assets/js/vedic-kaalsarp-types.js?v=sha256-abe49a888c3f4278\" defer></script>",
+  "vedic-match-texts.js": "<script src=\"assets/js/vedic-match-texts.js?v=sha256-f2bfe689688dd0ef\" defer></script>",
+  "vedic-match.js": "<script src=\"assets/js/vedic-match.js?v=sha256-9a7b06d536fb641c\" defer></script>",
+  "lifepath-tree.js": "<script defer src=\"lifepath-tree.js?v=sha256-a500915b69f7aeb0\"></script>",
+  "year2027-map.js": "<script defer src=\"assets/js/year2027-map.js?v=sha256-588a87f5a07450d4\"></script>",
+  "year2027-calendar-corrections.js": "<script defer src=\"assets/js/year2027-calendar-corrections.js?v=sha256-c1466f02dc989bf3\"></script>",
+  "year2027-export.js": "<script defer src=\"assets/js/year2027-export.js?v=sha256-eca38916383c40d7\"></script>",
+  "year2027-detail.js": "<script defer src=\"assets/js/year2027-detail.js?v=sha256-4922bc3f235ca5e0\"></script>",
+  "year2027-paid-layout.js": "<script defer src=\"assets/js/year2027-paid-layout.js?v=sha256-8967af7c885e731f\"></script>",
+  "signs-native-forecasts.js": "<script defer src=\"/assets/js/signs-native-forecasts.js?v=sha256-11703ae7f3a04065\"></script>"
+}

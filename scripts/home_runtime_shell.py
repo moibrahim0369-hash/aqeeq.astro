@@ -18,6 +18,17 @@ def restore_native_shell(shell):
     shell=re.sub(r'assets/images/home/hero-exact-mobile-[a-f0-9]+\.webp','assets/images/home/hero-plate-m.jpg?hero=202612121416',shell)
     shell=re.sub(r'assets/images/home/hero-exact-wide-[a-f0-9]+\.webp','assets/images/home/hero-plate.jpg',shell)
     shell=re.sub(r'<script id="aq-home-matrix-data-demand">.*?</script>',lambda _:'<script>/* ملف بيانات المصفوفة (306KB) يتحمّل بعد اكتمال الصفحة، ومايبطّأش أول ظهور */\n(function(){function l(){var s=document.createElement("script");s.src="assets/js/destiny-matrix-data.js?v=202612091150";document.body.appendChild(s)}if(document.readyState==="complete")setTimeout(l,0);else window.addEventListener("load",function(){setTimeout(l,0)})})();</script>',shell,count=1,flags=re.S)
+    if 'aq-home-legacy-guides-demand' in shell:
+        guides=json.loads((Path(__file__).resolve().parents[1]/'assets/data/home-legacy-guides.json').read_text())
+        shell=re.sub(r'<script id="aq-home-legacy-guides-demand">.*?</script>','',shell,count=1,flags=re.S)
+        for name,html in guides.items():
+            shell,n=re.subn(r'<script id="aq-home-guide-'+re.escape(name)+r'">.*?</script>',lambda _:html,shell,count=1,flags=re.S)
+            if n!=1:raise ValueError('Missing legacy guide '+name)
+    if 'aq-home-tool-script-' in shell:
+        tags=json.loads((Path(__file__).resolve().parents[1]/'assets/data/home-tool-script-tags.json').read_text())
+        for name,tag in tags.items():
+            shell,n=re.subn(r'<script id="aq-home-tool-script-'+re.escape(name.removesuffix('.js'))+r'">.*?</script>',lambda _:tag,shell,count=1,flags=re.S)
+            if n!=1:raise ValueError('Missing gated native tool '+name)
     originals={
         'aq-home-final-css-demand':'<link href="home-final-embedded.css?v=202612121416" rel="stylesheet"/>',
 

@@ -31,3 +31,23 @@ test('exact timestamp memoization preserves the current event readings and their
   }
   assert.ok(cached.calls()<baseline.calls()/3, 'Repeated unchanged ephemeris inputs should not be recalculated');
 });
+
+test('Home retains the original shared sidereal exports without initializing the hidden calculator',()=>{
+ const runtime=read('assets/js/aq-home-runtime-7.js');
+ const home=runtime.match(/\/\* assets\/js\/extended-astro-charts\.js — exact shared exports only \*\/\n([\s\S]*?)\n;\n/)[1];
+ const full=read('assets/js/extended-astro-charts.js');
+ for(const [from,to] of [
+   ['  function engineChart(utcMs,natal){','  function natalHouseFor('],
+   ['  function ayanamsa(jde){','  function renderChart(']
+ ])assert.ok(home.includes(full.slice(full.indexOf(from),full.indexOf(to,full.indexOf(from)))));
+ const world={console,Intl,Date,Math,Map};world.window=world;world.self=world;vm.createContext(world);
+ vm.runInContext(read('astronomy.min.js'),world);vm.runInContext(read('assets/js/astro-engine.js'),world);vm.runInContext(home,world);
+ const A=world.Astro,E=world.AqEam;
+ for(const utcMs of [Date.UTC(1999,8,25,4,16),Date.UTC(2026,11,22,12)]){
+   const ch=A.chart({utcMs,lat:30.0444,lon:31.2357,hs:'whole',known:true});
+   const v=E.siderealChart({ch,utcMs}),offset=A.lahiriAyanamsa(ch.jde);
+   assert.equal(v.ayanamsa,offset);assert.equal(v.asc,A.norm(ch.asc-offset));
+   assert.deepEqual(Array.from(v.bodies,x=>x.lon),Array.from(ch.bodies,x=>A.norm(x.lon-offset)));
+ }
+ assert.equal(typeof world.AqeeqCopyMap.attach,'function');
+});

@@ -28,6 +28,11 @@ for src,dest in specs.items():
    raw,n=re.subn(r'(?m)^(\s*const '+name+r' = )[^\n]+;',lambda m:m.group(1)+empty+';',raw)
    assert n==1,name
  if dest.endswith('aq-home-forecast.min.js'):
+  # Calculator result banners do not belong to Home. Keep the original
+  # component intact in the native reader/calculator bundle.
+  start=raw.index('/* ==== assets/js/aq-person-card.js ==== */')
+  stop=raw.index('/* ==== assets/js/aq-wheel-sky.js ==== */',start)
+  raw=raw[:start]+raw[stop:]
   # The approved Home uses three static, directly-linked article shelves.
   # The old dynamic editorial reader is not mounted there; its entire original
   # library remains available from the native article/legacy reader routes.

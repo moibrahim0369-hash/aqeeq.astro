@@ -66,3 +66,38 @@ test('primary public forecast and traits entry points agree with the release reg
   const routes=['daily-horoscope','zodiac-traits',...['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'].map(x=>'signs/'+x)];
   for(const route of routes){const html=fs.readFileSync(new URL('../'+route+'/index.html',import.meta.url),'utf8');const boot=html.match(/<script id="aq-release-boot">([\s\S]*?)<\/script>/)?.[1];if(boot)assert.ok(boot.includes(`var release="${release}"`),route);assert.match(html,/reader-position\.js\?v=sha256-[a-f0-9]{16}/,route);}
 });
+
+test('bare Home never loads native result controllers; direct legacy/native entry keeps exact tags',()=>{
+  const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+  const html=read('index.html');
+  const tags=JSON.parse(read('assets/data/home-tool-script-tags.json'));
+  for(const [name,tag] of Object.entries(tags)){
+    const id='aq-home-tool-script-'+name.replace(/\.js$/,'');
+    const code=html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)<\\/script>'))?.[1];
+    assert.ok(code,name);
+    for(const [pathname,hash,search,needed] of [
+      ['/','','',false],['/','#home','',false],['/','#vedic-match','',true],
+      ['/','#astro-maps','',true],['/','', '?legacy=1',true],['/natal-chart/','','',true]
+    ]){
+      const writes=[];vm.runInNewContext(code,{location:{pathname,hash,search},URLSearchParams,document:{write:value=>writes.push(value)}});
+      assert.deepEqual(writes,needed?[tag]:[],name+' '+pathname+hash);
+    }
+  }
+});
+
+test('Home omits invisible duplicate guides and native routes restore all approved text byte-for-byte',async()=>{
+  const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+  const html=read('index.html'), guides=JSON.parse(read('assets/data/home-legacy-guides.json'));
+  const code=html.match(/<script id="aq-home-legacy-guides-demand">([\s\S]*?)<\/script>/)?.[1];
+  for(const [hash,search,needed] of [['','',false],['#home','',false],['#chart','',true],['#home','?legacy=1',true]]){
+    const writes=[];vm.runInNewContext(code,{location:{pathname:'/',hash,search},URLSearchParams,document:{write:x=>writes.push(x)}});
+    assert.equal(writes.length>0,needed);
+  }
+  const win={};vm.runInNewContext(read('assets/js/home-legacy-guides.js'),{window:win});
+  assert.deepEqual(JSON.parse(JSON.stringify(win.__aqLegacyGuides)),guides);
+  const {execFileSync}=await import('node:child_process');
+  const restored=execFileSync('python3',['-c',"import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))"],{maxBuffer:10*1024*1024}).toString();
+  for(const [id,markup] of Object.entries(guides)){
+    assert.ok(html.includes('id="aq-home-guide-'+id+'"'));assert.ok(!html.includes(markup));assert.ok(restored.includes(markup),id);
+  }
+});
