@@ -316,18 +316,6 @@ html body #matrix .aqrb-matrix-chart-actions {
   display:grid;gap:8px;direction:rtl;
   font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;
 }
-html body #matrix .aqrb-matrix-core {
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:4px 10px;text-align:start;color:#59313a;
-}
-html body #matrix .aqrb-matrix-core-copy {display:grid;gap:2px;min-width:0}
-html body #matrix .aqrb-matrix-core-copy strong {font-size:1rem;font-weight:800;color:#542337}
-html body #matrix .aqrb-matrix-core-copy span {font-size:.82rem;color:#71604f}
-html body #matrix .aqrb-matrix-core-value {
-  flex:none;min-width:42px;min-height:42px;display:grid;place-items:center;
-  border:1.5px solid #c6a260;border-radius:50%;background:#f2e3bf;
-  color:#644622;font-size:1.15rem;font-weight:800;line-height:1;
-}
 html body #matrix .aqrb-matrix-chart-actions .aqrb-action[data-aqrb-action="download"] {
   display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;
   width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #bb9857;border-radius:14px;
@@ -375,3 +363,41 @@ html body #matrix .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
     grid-template-columns:minmax(275px,.75fr) minmax(0,1.5fr) 220px!important;
   }
 }
+
+/* Result-only editing sheet: independent UI, original form and engine on save. */
+dialog.aqrb-matrix-edit-dialog {
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(calc(100% - 24px),460px);
+  max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;border:1.5px solid #c9ab70;
+  border-radius:20px;padding:0;background:#fffdf9;color:#3b2b2d;
+  box-shadow:0 12px 40px rgba(32,18,23,.18);direction:rtl;
+  font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;
+}
+dialog.aqrb-matrix-edit-dialog::backdrop {background:rgba(38,25,30,.38)}
+dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-form {
+  box-sizing:border-box;display:grid;gap:12px;padding:18px;margin:0;
+}
+dialog.aqrb-matrix-edit-dialog h3 {
+  font:800 1.25rem/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif!important;
+  color:#6a2038!important;margin:0!important;
+}
+dialog.aqrb-matrix-edit-dialog p {font:500 .9rem/1.65 Cairo,"IBM Plex Sans Arabic",sans-serif;margin:0;color:#665548}
+.aqrb-matrix-edit-field {display:grid;gap:5px}
+dialog.aqrb-matrix-edit-dialog :is(label,legend) {font-weight:700;font-size:.88rem;color:#493630}
+dialog.aqrb-matrix-edit-dialog :is(input,select) {
+  box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px;
+  border:1.3px solid #c9ab70;border-radius:11px;background:#fff;color:#402e2e;
+  font:600 16px/1.45 Cairo,"IBM Plex Sans Arabic",sans-serif;
+}
+.aqrb-matrix-edit-birth {margin:0;min-width:0;border:0;padding:0}
+.aqrb-matrix-edit-birth legend {margin-bottom:5px;padding:0}
+.aqrb-matrix-edit-dates {display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.35fr) minmax(0,1fr);gap:7px}
+.aqrb-matrix-edit-actions {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;margin-top:3px}
+dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-actions button {
+  min-height:46px;border:1.3px solid #c9ab70;border-radius:12px;background:#fff;
+  color:#6a2038;font:700 .95rem/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;
+}
+dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-actions .aqrb-matrix-edit-save {
+  background:linear-gradient(115deg,#d7bd83,#ecd6a4 45%,#c6a866);color:#4b2930;
+}
+dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-error {color:#96393c;font-weight:700}
+dialog.aqrb-matrix-edit-dialog :is(button,input,select):focus-visible {outline:2px solid #9a6b26;outline-offset:2px}
