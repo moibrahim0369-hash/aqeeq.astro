@@ -18,7 +18,8 @@ SPECS={
     'compat-polish','compat-ui','matrix-ui','lp-knowledge','lifepath-modes','energy-secrets',
     # The recovery bundle duplicates the geo/date UI included later in this
     # same bundle; it is needed only by the independent natal form.
-    'natal-controls-recovery'}),
+    'natal-controls-recovery','age-map','matrix-loader','vedic-narratives',
+    'vedic-chart','astro-texts','chart-adv'}),
  'aq-bundle-8-5c747a668f.js':('aq-home-runtime-8.js',{
     'kigaku-engine','ziwei-engine','kg-texts','maps2-kigaku','zw-texts','maps2-ziwei'}),
  'aq-bundle-11-8ea9d1d92b.js':('aq-home-runtime-11.js',{
@@ -41,6 +42,20 @@ for name,(target,skip) in SPECS.items():
     start=part.index('  var CHAR_KEY = null;')
     stop=part.index('  var skyTimer = 0, initTries = 0;',start)
     part='/* assets/js/sky-world-chart.js — Home glyphs only */\n(function () {\n'+part[start:stop]+'})();\n;\n'
+   if n=='extended-astro-charts':
+    # Preserve the actual exported chart functions (used by the account's
+    # "For you" readings). The hidden calculator UI and DOM watchers only
+    # belong to its native/explicit legacy route.
+    norm_source='const $=(q,r=document)=>r.querySelector(q),norm=x=>((x%360)+360)%360,delta=(a,b)=>((a-b+540)%360)-180;'
+    assert norm_source in part
+    def slice_exact(a,b):
+     start=part.index(a);return part[start:part.index(b,start)]
+    copy=slice_exact('  function mountCopy(host,title){','  const attachTransitCopy=')
+    engine=slice_exact('  function engineChart(utcMs,natal){','  function natalHouseFor(')
+    sidereal=slice_exact('  function ayanamsa(jde){','  function renderChart(')
+    export='  window.AqEam={engineChart,siderealChart,ayanamsa,norm,vedicSky:Astro.vedicSky,siderealLongitudeAt:Astro.siderealLongitudeAt};'
+    assert export in part
+    part='/* assets/js/extended-astro-charts.js — exact shared exports only */\n(()=>{\n'+norm_source+'\n'+copy+engine+sidereal+export+'\n})();\n;\n'
    # These panels are permanently hidden on the approved Home. Keep shared
    # exports, but do not build their hidden DOM, rasterize moons, or poll.
    replacements={
