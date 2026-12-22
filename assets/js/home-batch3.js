@@ -1,6 +1,7 @@
 /* الدفعة الثالثة: شريط العروض المتحرك، نافذة الترحيب، كارت الأبراج، مساحة المسجّل، تقارير استثمر في ذاتك */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var SIGNS = ['الحمل', 'الثور', 'الجوزاء', 'السرطان', 'الأسد', 'العذراء', 'الميزان', 'العقرب', 'القوس', 'الجدي', 'الدلو', 'الحوت'];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

@@ -38,6 +38,7 @@
   }
   /* المكتبة بتترسم بعد التحميل وبعد أي hashchange، فبنعيد اللون على فترات قصيرة */
   function pulse() {
+    if(document.documentElement.hasAttribute("data-aq-native-performance")&&/^\/live-sky(?:\/|$)/.test(location.pathname)){pad();return;}
     var n = 0;
     var t = setInterval(function () {
       pad(); contrast(); goldFix(); n++;

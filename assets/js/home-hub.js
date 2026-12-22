@@ -2,6 +2,7 @@
    لا يمسّ auth.js ولا Supabase: يقرأ حالة الدخول من عنصر الحساب الموجود ويقرأ القراءات من AqeeqPlatform. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var ACT_KEY = 'aqeeq_activity_v1';
   var LABELS = {
     chart: 'الخريطة الفلكية', lifepath: 'مسار الحياة', matrix: 'مصفوفة القدر', compat: 'خريطة التوافق',

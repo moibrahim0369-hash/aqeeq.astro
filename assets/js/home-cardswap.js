@@ -3,6 +3,7 @@
    commits, and the loop is continuous (last -> first keeps moving the same way, it never runs
    backwards through the other slides). Auto 10s + swipe + dots. */
 (function () {
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var wrap = document.getElementById('aqh-cardswap');
   var track = document.getElementById('aqh-cardswap-track');
   if (!wrap || !track) return;

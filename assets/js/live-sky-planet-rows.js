@@ -16,7 +16,7 @@
   const slowStay={uranus:'نحو 7 سنوات',neptune:'نحو 14 سنة',pluto:'12–31 سنة'};
   const digits=new Intl.NumberFormat('ar-EG-u-nu-latn',{useGrouping:false});
   const western=value=>value.replace(/[٠-٩۰-۹]/g,n=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(n)%10));
-  let snapshot=null, queued=false;
+  let snapshot=null, queued=false, lastFirst=null, lastPaintMs=null, lastHouseFirst=null;
   const work=new Map(), cache=new Map();
   const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;};
   const signOf=(lon)=>Number.isFinite(lon)?Math.floor(((lon%360+360)%360)/30):-1;
@@ -187,7 +187,9 @@
     });
   }
   function paint(){
-    queued=false;snapshot=moment();
+    queued=false;const time=moment(), first=grid.firstElementChild, houseFirst=houses.firstElementChild;
+    if(first&&first===lastFirst&&houseFirst===lastHouseFirst&&time?.ms===lastPaintMs)return;
+    snapshot=time;lastFirst=first;lastPaintMs=time?.ms;lastHouseFirst=houseFirst;
     const map=new Map();
     houses.querySelectorAll('.swt-h').forEach(row=>{
       const n=Number(row.querySelector('.swt-hn')?.textContent.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
@@ -199,7 +201,8 @@
     // Keep queued work through tab switches; no scroll listeners or polling.
     next();
   }
-  const refresh=()=>{if(!queued){queued=true;requestAnimationFrame(paint);}};
+  const refresh=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{if(queued)paint();});}};
+  window.AqSkyPaintPlanetRows=paint;
   const watch=new MutationObserver(refresh);
   watch.observe(grid,{childList:true});watch.observe(houses,{childList:true});watch.observe(cap,{childList:true});
   if(moon)watch.observe(moon,{childList:true});

@@ -1,6 +1,7 @@
 /* سهم «كل باب يكشف جزءاً منك»: بينزل بهدوء لتحت وبيخفت وبيتكرر (زي سكرول داون). الجملة ثابتة، بدون توهج.
    Web Animations API لأن @keyframes على صفحة الهوم بيتعطّل بعد التحميل. */
 (function () {
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   function apply() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var g = document.querySelector('.aqh-cue svg');

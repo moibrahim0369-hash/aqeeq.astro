@@ -7,6 +7,7 @@
 
   // The existing router may delay the hash change for its entrance animation.
   var signupIntent = false;
+  try { if(location.hash==='#account'&&sessionStorage.getItem('aq-native-signup')==='1'){signupIntent=true;sessionStorage.removeItem('aq-native-signup');document.addEventListener('DOMContentLoaded',showSignup,{once:true});} } catch(_){}
   function showSignup() {
     if (!signupIntent || location.hash !== '#account') return;
     signupIntent = false;

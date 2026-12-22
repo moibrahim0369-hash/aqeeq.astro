@@ -3,6 +3,7 @@
  * Loads gk-engine/meta/data/deep files. Read-only reuse: window.Astro.localToUtcMs, AqeeqChartContext, __aqCITIES. */
 (function () {
 'use strict';
+if(document.documentElement.hasAttribute("data-aq-native-performance")&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
 var ID = 'gk';
 var DEPS = ['mx-kit.js', 'gk-engine.js', 'gk-meta.js', 'gk-data-1.js', 'gk-data-2.js', 'gk-data-3.js', 'gk-data-4.js', 'gk-deep-1.js', 'gk-deep-2.js', 'gk-deep-3.js', 'gk-deep-4.js'];
 function $(i) { return document.getElementById(i); }
@@ -162,6 +163,7 @@ if (want()) boot(); else {
  * Loads tol-engine/texts/deep + gk-engine (for planet longitudes). Read-only reuse: window.Astro.localToUtcMs, AqeeqChartContext, __aqCITIES. */
 (function () {
 'use strict';
+if(document.documentElement.hasAttribute("data-aq-native-performance")&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
 var ID = 'tol';
 var DEPS = ['mx-kit.js', 'gk-engine.js', 'tol-engine.js', 'tol-texts-1.js', 'tol-texts-2.js', 'tol-deep.js'];
 function $(i) { return document.getElementById(i); }
