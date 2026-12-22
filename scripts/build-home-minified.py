@@ -4,7 +4,7 @@ Pin Terser 5.51.4, invoke with --terser /path/to/terser (or npm install it).
 The unminified original bundles remain authoritative for native calculators.
 """
 from pathlib import Path
-import subprocess,gzip,argparse,hashlib,json,re
+import subprocess,gzip,argparse,hashlib,json,re,base64
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--terser',default='terser');args=parser.parse_args()
 version=subprocess.check_output([args.terser,'--version'],text=True).strip();assert version=='terser 5.51.4',version
@@ -15,6 +15,53 @@ specs={
  'assets/js/aq-home-runtime-11.js':'assets/js/aq-home-runtime-11.min.js',
  'assets/js/aq-bundle-9-60dd97291b.js':'assets/js/aq-home-forecast.min.js',
 }
+def pack_chiron(raw):
+ # Lossless delta-of-delta encoding for the 73,418 daily Chiron samples.
+ # Decode the original five-character base36 strings lazily, without changing
+ # the interpolation, date range, precision or any other ephemeris logic.
+ match=re.search(r'const CHIRON_TAB = "([0-9a-z]+)";',raw)
+ assert match and len(match[1])==73418*5
+ original=match[1];mod=36**5;prev=vel=0;packed=bytearray()
+ for i in range(0,len(original),5):
+  x=int(original[i:i+5],36);d=(x-prev+mod//2)%mod-mod//2;dd=d-vel;prev=x;vel=d
+  n=2*dd if dd>=0 else -2*dd-1
+  while n>=128:packed.append((n&127)|128);n>>=7
+  packed.append(n)
+ payload=base64.b64encode(packed).decode('ascii')
+ replacement='''let CHIRON_TAB;
+ const CHIRON_PACKED = "'''+payload+'''";
+ function unpackChiron() {
+   const bytes=atob(CHIRON_PACKED), mod=60466176, points=[];
+   let prev=0,vel=0,n=0,shift=0;
+   for(let i=0;i<bytes.length;i++) {
+     const b=bytes.charCodeAt(i); n+=(b&127)*Math.pow(2,shift);
+     if(b&128){shift+=7;continue;}
+     vel+=(n%2)?-(n+1)/2:n/2; prev=((prev+vel)%mod+mod)%mod;
+     points.push(prev.toString(36).padStart(5,'0'));n=0;shift=0;
+   }
+   return points.join('');
+ }'''
+ raw=raw[:match.start()]+replacement+raw[match.end():]
+ assert raw.count('function chironLon(jde) {')==1
+ raw=raw.replace('function chironLon(jde) {','function chironLon(jde) {\n    if(!CHIRON_TAB) CHIRON_TAB=unpackChiron();')
+ return raw
+def generated(path,value):
+ if args.check:assert path.read_bytes()==value,str(path)+' stale'
+ else:path.write_bytes(value)
+# The Home transit worker receives the exact original worker code and an
+# independently packed copy of the source engine. Other pages retain their
+# existing worker URL and engine.
+engine=(ROOT/'assets/js/astro-engine.js').read_text()
+engine_packed=pack_chiron(engine).encode()
+engine_path='assets/js/astro-engine-home-packed.js'
+generated(ROOT/engine_path,engine_packed)
+worker=(ROOT/'assets/js/live-sky-compute-worker.js').read_text()
+engine_url='/'+engine_path+'?v=sha256-'+hashlib.sha256(engine_packed).hexdigest()[:16]
+assert worker.count('/assets/js/astro-engine.js?v=20261222-sky-responsive')==1
+worker=worker.replace('/assets/js/astro-engine.js?v=20261222-sky-responsive',engine_url).encode()
+worker_path='assets/js/live-sky-home-packed-worker.js'
+generated(ROOT/worker_path,worker)
+worker_url='/'+worker_path+'?v=sha256-'+hashlib.sha256(worker).hexdigest()[:16]
 manifest={}
 for src,dest in specs.items():
  source=ROOT/src;target=ROOT/dest
@@ -27,12 +74,22 @@ for src,dest in specs.items():
   for name,empty in [('LP1_SOURCE_SECTIONS','[]'),('LP_COMPLETE_SOURCE','{}'),('LP_MASTER_SOURCE_4_7','{}'),('LP_MASTER_SOURCE_1_3','{}'),('LP1_REVISED_SOURCE','[]')]:
    raw,n=re.subn(r'(?m)^(\s*const '+name+r' = )[^\n]+;',lambda m:m.group(1)+empty+';',raw)
    assert n==1,name
+  raw=pack_chiron(raw)
  if dest.endswith('aq-home-forecast.min.js'):
   # Calculator result banners do not belong to Home. Keep the original
   # component intact in the native reader/calculator bundle.
   start=raw.index('/* ==== assets/js/aq-person-card.js ==== */')
   stop=raw.index('/* ==== assets/js/aq-wheel-sky.js ==== */',start)
   raw=raw[:start]+raw[stop:]
+  # The later results-banner bootstrap is also native-calculator-only. It
+  # sees the hidden legacy form fields in Home and otherwise downloads a
+  # substantial script and stylesheet for UI that cannot be shown here.
+  start=raw.index('/* Shared reference-matrix banner. Loaded once by every calculator shell. */')
+  assert raw[start:].strip().endswith('})();') and raw[start:].count('chart-result-banner.js')==1
+  assert raw[start:].count('(function () {')==1
+  raw=raw[:start]
+  assert raw.count('/assets/js/live-sky-compute-worker.js?v=20261222-sky-responsive')==1
+  raw=raw.replace('/assets/js/live-sky-compute-worker.js?v=20261222-sky-responsive',worker_url)
   # The approved Home uses three static, directly-linked article shelves.
   # The old dynamic editorial reader is not mounted there; its entire original
   # library remains available from the native article/legacy reader routes.
