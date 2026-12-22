@@ -276,45 +276,45 @@ html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details > .aqpg-det
 }
 
 /* Matrix result only: reduced data card, flat hierarchy, more room for map. */
-html body #matrix .aq-result-banner[data-aqrb="mresult"].aqrb-matrix-compact {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aq-result-banner[data-aqrb].aqrb-matrix-compact {
   background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;
   display:grid;gap:5px;margin:12px auto 9px;
 }
-html body #matrix .aqrb-matrix-compact h2 {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact h2 {
   font:800 clamp(1.35rem,5vw,1.9rem)/1.45 Cairo,"IBM Plex Sans Arabic",sans-serif!important;
   color:#542337!important;-webkit-text-fill-color:#542337!important;
 }
-html body #matrix .aqrb-matrix-intro {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-intro {
   margin:0 0 5px;color:#625248;font:500 .9rem/1.65 Cairo,"IBM Plex Sans Arabic",sans-serif;
 }
-html body #matrix .aqrb-matrix-profile {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile {
   background:linear-gradient(155deg,#fff 0%,#fffdf9 68%,#faf3e6 100%);
   border:1.5px solid #c9ab70;border-radius:16px;
   padding:6px 12px 10px;box-shadow:inset 0 1px 0 #fff;min-width:0;text-align:start;
   box-sizing:border-box;width:min(100%,620px);margin-inline:auto;
 }
-html body #matrix .aqrb-matrix-details {margin:0}
-html body #matrix .aqrb-matrix-row {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-details {margin:0}
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row {
   display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;
   min-height:44px;padding:3px 0;border-bottom:1px solid #e1d2b4;
   color:#442f32;font:600 .94rem/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif;
 }
-html body #matrix .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
-html body #matrix .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
-html body #matrix .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
-html body #matrix .aqrb-matrix-profile .aqrb-actions {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile .aqrb-actions {
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin-top:8px
 }
-html body #matrix .aqrb-matrix-profile .aqrb-actions .aqrb-action {width:auto;min-width:0;padding-inline:10px}
-html body #matrix .aqrb-matrix-compact .aqrb-action {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile .aqrb-actions .aqrb-action {width:auto;min-width:0;padding-inline:10px}
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-action {
   gap:5px;border-radius:11px;min-height:44px;padding:6px 5px;
   font:700 clamp(.73rem,3vw,.93rem)/1.4 Cairo,"IBM Plex Sans Arabic",sans-serif;
   background:linear-gradient(160deg,#fff,#fbf6ed);box-shadow:inset 0 1px 0 #fff;border:1.3px solid #c9ab70;
 }
-html body #matrix .aqrb-matrix-compact .aqrb-action[data-aqrb-action="edit"]{
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-action[data-aqrb-action="edit"]{
   width:auto;flex:none;padding-inline:7px;background:transparent;border-color:transparent;margin-inline-start:0;
 }
-html body #matrix .aqrb-matrix-profile .aqrb-action[data-aqrb-action="download"] {
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-profile .aqrb-action[data-aqrb-action="download"] {
   flex:0 0 auto;min-width:108px;min-height:44px;
   color:#4b2930;-webkit-text-fill-color:#4b2930;
   background:linear-gradient(115deg,#d7bd83,#ecd6a4 45%,#c6a866);
@@ -331,8 +331,8 @@ html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map {
 html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map > svg.aqm-svg {
   touch-action:pan-y pinch-zoom!important;
 }
-html body #matrix .aqrb-matrix-compact .aqrb-action svg {width:17px;height:17px;flex:none}
-html body #matrix .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-action svg {width:17px;height:17px;flex:none}
+html body :is(#matrix,#matrix-compat,#matrix-child) .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
 @media(max-width:760px) {
   /* One consistent mobile gutter for the result, including all reading tabs.
      The input step and unrelated calculators keep their existing layout. */
@@ -405,7 +405,7 @@ dialog.aqrb-matrix-edit-dialog :is(button,input,select):focus-visible {outline:2
     font:800 clamp(1.35rem,6.93vw,2.4rem)/1.5 AqCairo,Cairo,"IBM Plex Sans Arabic",sans-serif!important;
   }
   html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {
-    min-block-size:3.1em!important;display:grid!important;place-items:center;
+    min-block-size:7.75em!important;display:grid!important;place-items:center;white-space:pre-line;text-wrap:wrap!important;
   }
   html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {
     min-block-size:5.49em!important;
@@ -431,11 +431,12 @@ dialog.aqrb-matrix-edit-dialog :is(button,input,select):focus-visible {outline:2
   }
   @media(max-width:360px) {
     html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {min-block-size:7.32em!important}
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {min-block-size:9.3em!important}
   }
 }
 @layer aq-calculator-opening {
   @media(min-width:761px) {
-    html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {min-block-size:1.55em!important}
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {min-block-size:4.65em!important}
     html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {min-block-size:3.66em!important}
   }
 }
@@ -448,6 +449,24 @@ dialog.aqrb-matrix-edit-dialog :is(button,input,select):focus-visible {outline:2
   @media(min-width:1001px) {
     html body :is(#matrix:has(#mform:not([hidden])),#matrix-compat:has(#mxc-form:not([hidden])),#matrix-child:has(#mxk-form:not([hidden]))) {
       padding-top:125px!important;
+    }
+  }
+}
+
+/* Partner and child result cards share the individual geometry and actual SVG. */
+html body :is(#matrix-compat,#matrix-child) .aqrb-matrix-person-title {font:750 .9rem/1.5 Cairo,sans-serif;color:#6a2038;padding-block:6px 2px}
+html body :is(#matrix-compat,#matrix-child):has(.aqrb-matrix-compact) .mxm-map {border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;margin:12px auto!important;width:100%!important;max-width:620px!important}
+html body :is(#matrix-compat,#matrix-child):has(.aqrb-matrix-compact) .mxm-map > svg.aqm-svg {width:100%!important;max-width:none!important;height:auto!important;box-shadow:none!important;touch-action:pan-y pinch-zoom!important}
+html body :is(#matrix-compat,#matrix-child):has(.aqrb-matrix-compact) .mxm-map > :is(.aqm-zoom,p) {display:none!important}
+@media(max-width:760px){
+  html body :is(#matrix-compat,#matrix-child):has(.aqrb-matrix-compact) > .wrap {width:calc(100% - 20px)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box!important}
+  html body :is(#matrix-compat,#matrix-child):has(.aqrb-matrix-compact) .lpx-wrap {width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;box-sizing:border-box!important}
+  html body :is(#mxc-result,#mxk-result) {width:100%!important;max-width:none!important;margin-inline:0!important}
+}
+@layer aq-calculator-opening {
+  @media(max-width:760px) {
+    html body :is(#matrix-compat,#matrix-child):has(.aqrb-matrix-compact) > .wrap {
+      width:calc(100% - 20px)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important;
     }
   }
 }
