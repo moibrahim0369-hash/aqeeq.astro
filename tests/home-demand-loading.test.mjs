@@ -196,3 +196,43 @@ test('Home forecast images appear directly without blur animation; native and le
   if(expected){listeners.load();assert.deepEqual(classes,['aq-in'])}else assert.deepEqual(classes,[]);
  }
 });
+
+test('Home forecast artwork scans its own rail and waits for nearby cards before reading geometry',()=>{
+ const source=fs.readFileSync(new URL('../assets/js/forecast-cards-cons.js',import.meta.url),'utf8');
+ const mutations=[],intersections=[],events=[],layout=[];
+ const art={};
+ const card={style:{},querySelector:s=>s==='.dfx-cc'?art:null,getBoundingClientRect:()=>{layout.push('card');return {left:20,width:200}}};
+ const track={children:[card],querySelectorAll:()=>[card],addEventListener:n=>events.push(n),getBoundingClientRect:()=>{layout.push('track');return {left:0,width:400}}};
+ let scans=0;
+ const root={isConnected:true,querySelector:()=>art};
+ const document={documentElement:{},getElementById:()=>root,querySelectorAll:()=>{scans++;return [card]},querySelector:()=>track};
+ class MutationObserver{constructor(fn){this.fn=fn;mutations.push(this)}observe(){}disconnect(){}}
+ class IntersectionObserver{constructor(fn,options){this.fn=fn;this.options=options;intersections.push(this)}observe(){}disconnect(){}}
+ const window={AqConsFig:()=>'',AqConstData:{},AqConsSG:[],IntersectionObserver,matchMedia:()=>({matches:false}),addEventListener:n=>events.push(n)};
+ vm.runInNewContext(source,{window,location:{pathname:'/',hash:'',search:''},URLSearchParams,document,MutationObserver,IntersectionObserver,matchMedia:window.matchMedia,requestAnimationFrame:fn=>fn()});
+ assert.equal(scans,1);
+ for(let i=0;i<20;i++) mutations[1].fn();
+ assert.equal(scans,1,'unrelated document updates must not rescan cards');
+ mutations[0].fn();assert.equal(scans,2,'a real card mutation still updates the rail');
+ assert.deepEqual(layout,[]);
+ intersections[0].fn([{isIntersecting:true}]);
+ assert.deepEqual(layout,['track','card']);
+ assert.ok(card.style.transform.includes('scale('));assert.ok(events.includes('scroll'));
+});
+
+test('Home does not fetch the hidden product price before visiting its invest section',()=>{
+ const full=fs.readFileSync(new URL('../assets/js/aq-home-runtime-7.js',import.meta.url),'utf8');
+ const start=full.indexOf('/* assets/js/invest-page.js */'),end=full.indexOf('/* assets/js/',start+10);
+ assert.ok(start>=0&&end>start);
+ const source=full.slice(start,end),calls=[],events={};
+ const price={hidden:true,textContent:''},section={querySelector:()=>null};
+ const window={addEventListener:(n,f)=>events[n]=f,aqeeqSupabase:{from:t=>{calls.push(t);return {select:s=>({eq:(k,v)=>({maybeSingle:()=>({then:(f)=>f({data:{amount_cents:29900,currency:'EGP'}})})})})}}}};
+ const document={querySelector:s=>s==='#invest'?section:s==='#inv-price'?price:null};
+ const location={hash:'#home'};
+ vm.runInNewContext(source,{window,document,location});
+ events.load();assert.deepEqual(calls,[]);assert.equal(price.hidden,true);
+ location.hash='#signs';events.hashchange();assert.deepEqual(calls,[]);
+ location.hash='#invest';events.hashchange();assert.deepEqual(calls,['products']);assert.equal(price.textContent,'299 ج.م');assert.equal(price.hidden,false);
+ const native=fs.readFileSync(new URL('../assets/js/aq-bundle-7-7c0095ea3d.js',import.meta.url),'utf8');
+ assert.match(native,/window\.addEventListener\('load', price\)/);
+});

@@ -73,6 +73,10 @@ for name,(target,skip) in SPECS.items():
     'daily-banner': [('window.AqeeqMoon = moonSvg;', 'window.AqeeqMoon = moonSvg;\n  return;')],
     'home-v2': [("window.scrollY || root.scrollTop", "typeof window.scrollY === 'number' ? window.scrollY : root.scrollTop"),("var card = $('#aqh-energy'); if (!card) return;", "var card = $('#aqh-energy'); if (!card || document.documentElement.hasAttribute('data-aq-home-stable')) return;"),
       ("root.classList.add('aqh-js');", "root.classList.add('aqh-js','aqh-ready');\n    $$('.aqh-reveal').forEach(function(e){e.classList.add('is-in');});\n    window.__aqhObserve=function(e){e.classList.add('is-in');}; return;")],
+    # The Home shell retains the old hidden invest section; requesting its
+    # product price during Home load causes needless remote network work.
+    # On a real invest route, read the current product price exactly as before.
+    'invest-page': [("window.addEventListener('load', price);", "function priceOnInvest(){if(location.hash==='#invest')price();}\n  window.addEventListener('load', priceOnInvest);\n  window.addEventListener('hashchange', priceOnInvest);")],
     'nav-unified': [("var nav = document.getElementById('aqn-bnav'); if (!nav) return;", "var nav = document.getElementById('aqn-bnav'); if (!nav || document.documentElement.hasAttribute('data-aq-home-stable')) return;")],
     'home-notes3': [("var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);\n      var visible = getComputedStyle(nav).display !== 'none';", "var visible = !matchMedia('(max-width:1099px)').matches && getComputedStyle(nav).display !== 'none';\n      if (!visible) { b.classList.remove('is-on'); return; }\n      var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);")],
    }
