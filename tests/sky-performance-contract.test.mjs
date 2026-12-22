@@ -30,3 +30,14 @@ test('single-planet longitude uses the exact same chart zodiac at every tested t
   }
  }
 });
+
+test('native Sky variants are fingerprinted on all five directly routed documents only',()=>{
+ const paths=['live-sky/','live-sky/moon-today/','live-sky/transits/','live-sky/retrogrades/','live-sky/planets/jupiter/'];
+ const variants=['assets/js/aq-bundle-7-7c0095ea3d-sky-route.js','assets/css/aq-bundle-1-37dac89bcd-sky-route.css','assets/css/aq-bundle-2-eeba0065cc-sky-route.css','assets/css/aq-bundle-4-187d4d53aa-sky-route.css'];
+ const home=read('index.html'),natal=read('natal-chart/index.html');
+ for(const v of variants){
+  const original=v.replace('-sky-route','');assert.ok(read(v).length<read(original).length,v);
+  assert.ok(!home.includes(v)&&!natal.includes(v),v);
+  for(const path of paths){const h=read(path+'index.html');assert.ok(h.includes(v+'?v=sha256-'),path+' '+v);assert.ok(!h.includes(original+'?')&&!h.includes(original+'"'),path+' original '+v);}
+ }
+});
