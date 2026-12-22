@@ -74,6 +74,27 @@
   };
   const slug = path.split('/')[1];
   const nativeId = path === '/'+slug+'/' && Object.prototype.hasOwnProperty.call(native,slug) ? native[slug] : '';
+  // These calculators expose additional panels through hash-based tabs.
+  // Each panel keeps its own existing explanation; only the shared footer moves.
+  const matrixSections = {
+    matrix:'destiny-matrix', 'matrix-compat':'destiny-matrix-compatibility',
+    'matrix-child':'destiny-matrix-child'
+  };
+  const mapSections = {
+    lifepath:'life-path', 'lifepath-compat':'life-path-compatibility',
+    compat:'synastry', 'vedic-match':'vedic-marriage-match'
+  };
+  const matrixFamily = Object.values(matrixSections).includes(slug);
+  const tabSections = matrixFamily ? matrixSections : mapSections;
+  const tabbed = !!nativeId && (matrixFamily || Object.values(mapSections).includes(slug) || slug === 'composite-chart');
+  const tabId = () => location.hash.slice(1).split('/')[0] || nativeId;
+  const tabGuide = (id) => {
+    const owner = document.getElementById(id);
+    const name = id === nativeId && slug === 'composite-chart' ? 'composite' : tabSections[id];
+    if (!owner || !name) return null;
+    const guide = owner.querySelector('.aq-editorial-guide[aria-labelledby="aq-editorial-'+name+'"]');
+    return guide?.closest('section.sec') === owner ? guide : null;
+  };
   const article = /^\/articles\/[a-z0-9-]+\/$/.test(path);
   const library = /^\/library\/(?:[a-z0-9-]+\/)?$/.test(path);
   const signTraits = signs.test(path), forecast = forecasts.test(path);
@@ -103,6 +124,7 @@
     // The reader replaces #fc-reader-body after loading richer article data.
     if (article) return get('#featured-reader > .fc-wrap');
     if (library) return get('main#libRoot');
+    if (tabbed && Object.hasOwn(tabSections,tabId()) && tabGuide(tabId())) return document.getElementById(tabId());
     if (nativeId) return document.getElementById(nativeId) || (slug === 'life-path-compatibility' && get('#lpcompat'));
     if (signTraits) return get('main#signs') || get('section#signs');
     if (forecast) return get('main#signs.sgt-main');
@@ -114,6 +136,14 @@
     const pathGuide = get('.aq-editorial-guide[aria-labelledby="aq-editorial-'+slug+'"]',target);
     let guide;
     if (nativeId) {
+      const matchingTabGuide = tabbed && tabGuide(target.id);
+      if (matchingTabGuide) {
+        // Matrix's short introduction wraps the original long article.
+        const wrapper = matchingTabGuide.closest('.mx-route-guide');
+        if (wrapper && wrapper.closest('section.sec') === target) wrapper.classList.add('aq-sf-page-guide','aq-sf-tab-intro');
+        matchingTabGuide.classList.add('aq-sf-page-guide');
+        return true;
+      }
       guide = pathGuide ||
         (slug === 'vedic-year-2027' && get('article#aq-editorial-vedic-year-2027',target)) ||
         (slug === 'natal-chart' && get('article.nr-guide',target)) ||
@@ -141,6 +171,15 @@
       after.after(details);
     }
   }
+  function redirectMissingTab() {
+    const id = tabId();
+    if (matrixFamily || id === nativeId || !Object.hasOwn(mapSections,id) ||
+        tabGuide(id) || !document.getElementById(id)) return false;
+    // Legacy direct fragments still reach their own guide. Do not forward
+    // query strings (which can contain selections specific to the old tool).
+    location.replace('/'+mapSections[id]+'/#'+id);
+    return true;
+  }
   async function start() {
     const canonical = get('link[rel="canonical"]');
     if (get('meta[http-equiv="refresh" i]')) return;
@@ -151,18 +190,30 @@
         if (c.origin !== 'https://aqeeqastro.com' || c.pathname.replace(/\/?$/,'/') !== path) return;
       } catch { return; }
     }
+    if (tabbed && redirectMissingTab()) return;
     if (get('#site-footer')) return;
     const target = findTarget();
     if (!target) return;
     if (nativeId) {
       target.setAttribute('data-aq-sf-native-guide','');
-      stylesheet('/assets/css/native-guide-footer.css?v=2',true).catch(() => {});
+      stylesheet('/assets/css/native-guide-footer.css?v=3',true).catch(() => {});
       orderNativeGuides(target);
       new MutationObserver(records => {
         if (records.some(r => r.target.matches?.('.aqpg-guide') || [...r.addedNodes].some(n => n.matches?.('.aqpg-guide')))) {
           orderNativeGuides(target);
         }
       }).observe(target,{childList:true,subtree:true});
+    }
+    if (tabbed) {
+      // On older shells, a hash shortcut can point to a second calculator
+      // without its authored guide. Use that calculator's existing public URL.
+      // Leave the Matrix mode switch and its in-place forms/history alone.
+      for (const control of document.querySelectorAll('.aq-section-pill[href^="#"]')) {
+        const owner = control.closest('section.sec');
+        const id = control.getAttribute('href').slice(1);
+        if (!owner || !Object.hasOwn(mapSections,owner.id) || !Object.hasOwn(mapSections,id)) continue;
+        if (id !== nativeId && !tabGuide(id)) control.href = '/'+mapSections[id]+'/';
+      }
     }
     const copyrightOnly = explicitStatic && get('body > footer:not([class]):not([id])');
     const old = get('body > footer.foot') || (copyrightOnly && /^©/.test(copyrightOnly.textContent.trim()) && !get('a,button,form',copyrightOnly) ? copyrightOnly : null);
@@ -201,16 +252,36 @@
       else if (nativeId || (signTraits && target.matches('section.sec'))) {
         target.append(slot);
         if (nativeId) {
-          // The older short guide and shell footer can arrive after this mount.
-          const keepFooterLast = () => {
-            if (slot.parentElement === target && target.lastElementChild !== slot) target.append(slot);
-          };
-          new MutationObserver(keepFooterLast).observe(target,{childList:true});
+          // Tabs reuse the same footer node so its IDs and controls stay unique.
+          let owner = target;
+          const footerOrder = new MutationObserver(() => {
+            if (slot.parentElement === owner && owner.lastElementChild !== slot) owner.append(slot);
+          });
+          footerOrder.observe(owner,{childList:true});
+          if (tabbed) {
+            const syncTab = () => {
+              if (redirectMissingTab()) return;
+              const id = tabId();
+              const next = Object.hasOwn(tabSections,id) && (tabGuide(id) || id === nativeId) ? document.getElementById(id) : null;
+              slot.hidden = !next;
+              if (!next) return;
+              next.setAttribute('data-aq-sf-native-guide','');
+              markGuide(next);
+              orderNativeGuides(next);
+              if (next === owner) return;
+              footerOrder.disconnect();
+              owner = next;
+              owner.append(slot);
+              footerOrder.observe(owner,{childList:true});
+            };
+            window.addEventListener('hashchange',syncTab);
+            syncTab();
+          }
         }
       }
       else target.after(slot);
       if (old) {
-        const allow = () => !nativeId || !location.hash || location.hash.split('/')[0].slice(1) === target.id;
+        const allow = () => !nativeId || (!slot.hidden && slot.parentElement?.id === tabId());
         const sync = () => old.classList.toggle('aq-sf-legacy',allow());
         sync();
         window.addEventListener('hashchange',sync);
