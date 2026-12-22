@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_seo_entry import isolate_indexable_entry
 from native_sky_performance import optimize_native_sky
+from native_shared_performance import apply_native_shared_runtime
 from home_runtime_shell import restore_native_shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -229,7 +230,8 @@ def project(shell, slug, item, guide_html=""):
         page = optimize_native_sky(page)
         page = page.replace('<html dir="rtl" lang="ar">','<html dir="rtl" lang="ar" data-aq-native-performance>',1)
         return isolate_indexable_entry(page,target)
-    return isolate_indexable_entry(page, target, True) if slug == "vedic-varga-charts" else page
+    page=isolate_indexable_entry(page, target, True) if slug == "vedic-varga-charts" else page
+    return apply_native_shared_runtime(page)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
