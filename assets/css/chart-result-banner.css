@@ -302,7 +302,10 @@ html body #matrix .aqrb-matrix-row {
 html body #matrix .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
 html body #matrix .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
 html body #matrix .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
-html body #matrix .aqrb-matrix-profile .aqrb-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:8px}
+html body #matrix .aqrb-matrix-profile .aqrb-actions {
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin-top:8px
+}
+html body #matrix .aqrb-matrix-profile .aqrb-actions .aqrb-action {width:auto;min-width:0;padding-inline:10px}
 html body #matrix .aqrb-matrix-compact .aqrb-action {
   gap:5px;border-radius:11px;min-height:44px;padding:6px 5px;
   font:700 clamp(.73rem,3vw,.93rem)/1.4 Cairo,"IBM Plex Sans Arabic",sans-serif;
@@ -311,28 +314,12 @@ html body #matrix .aqrb-matrix-compact .aqrb-action {
 html body #matrix .aqrb-matrix-compact .aqrb-action[data-aqrb-action="edit"]{
   width:auto;flex:none;padding-inline:7px;background:transparent;border-color:transparent;margin-inline-start:0;
 }
-html body #matrix .aqrb-matrix-chart-actions {
-  box-sizing:border-box;width:min(100%,560px);margin:7px auto 0;
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;direction:rtl;
-  font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;
+html body #matrix .aqrb-matrix-profile .aqrb-action[data-aqrb-action="download"] {
+  flex:0 0 auto;min-width:108px;min-height:44px;
+  color:#4b2930;-webkit-text-fill-color:#4b2930;
+  background:linear-gradient(115deg,#d7bd83,#ecd6a4 45%,#c6a866);
+  border-color:#bb9857;box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
 }
-html body #matrix .aqrb-matrix-ready {
-  font:800 clamp(.95rem,3.8vw,1.1rem)/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif;
-  color:#344c3e;text-align:start;padding-inline-start:5px;
-}
-html body #matrix .aqrb-matrix-chart-actions .aqrb-status {grid-column:1/-1}
-html body #matrix .aqrb-matrix-chart-actions .aqrb-action[data-aqrb-action="download"] {
-  display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;
-  width:auto;min-width:128px;min-height:44px;padding:8px 14px;border:1.25px solid #aebfb2;border-radius:13px;
-  color:#2c4d3a;-webkit-text-fill-color:#2c4d3a;
-  background:linear-gradient(150deg,#f9fcf8 0%,#e1ece1 48%,#cbdccf 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);cursor:pointer;
-  font:700 .9rem/1.45 Cairo,"IBM Plex Sans Arabic",sans-serif;
-}
-html body #matrix .aqrb-matrix-chart-actions .aqrb-action[data-aqrb-action="download"]:focus-visible {
-  outline:2px solid #486b53;outline-offset:2px;
-}
-html body #matrix .aqrb-matrix-chart-actions .aqrb-action svg {width:18px;height:18px;flex:none}
 html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map > :is(.aqm-zoom,p) {display:none!important}
 html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map,
 html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map > svg.aqm-svg {
@@ -410,3 +397,57 @@ dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-actions .aqrb-matrix-edit-save 
 }
 dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-error {color:#96393c;font-weight:700}
 dialog.aqrb-matrix-edit-dialog :is(button,input,select):focus-visible {outline:2px solid #9a6b26;outline-offset:2px}
+
+/* Matrix introductions use the same flow geometry on every mode. Keep them
+   mounted while switching, but never show an input introduction over a result. */
+@layer aq-calculator-opening {
+  html body section[data-matrix-flow] :is(.aqhero-title) {
+    font:800 clamp(1.35rem,6.93vw,2.4rem)/1.5 AqCairo,Cairo,"IBM Plex Sans Arabic",sans-serif!important;
+  }
+  html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {
+    min-block-size:3.1em!important;display:grid!important;place-items:center;
+  }
+  html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {
+    min-block-size:5.49em!important;
+  }
+  html body section[data-matrix-flow] nav[data-matrix-mode-links] {
+    order:-2!important;margin:4px auto 14px!important;
+    animation:none!important;transition:none!important;
+  }
+  html body section[data-matrix-flow] nav[data-matrix-mode-links] a {
+    box-sizing:border-box!important;min-height:44px!important;height:44px!important;
+    animation:none!important;transition:none!important;
+  }
+  html body section[data-matrix-flow] :is(#mform,#mxc-form,#mxk-form):not([hidden]) {
+    margin-block-start:0!important;animation:none!important;transform:none!important;
+  }
+  html body :is(#matrix:has(#mresult:not([hidden])),#matrix-compat:has(#mxc-result:not([hidden])),#matrix-child:has(#mxk-result:not([hidden]))) [data-aqhero-title] {
+    display:none!important;
+  }
+  @media(max-width:760px) {
+    html body :is(#matrix:has(#mform:not([hidden])),#matrix-compat:has(#mxc-form:not([hidden])),#matrix-child:has(#mxk-form:not([hidden]))) {
+      padding-top:calc(116px + env(safe-area-inset-top,0px))!important;
+    }
+  }
+  @media(max-width:360px) {
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {min-block-size:7.32em!important}
+  }
+}
+@layer aq-calculator-opening {
+  @media(min-width:761px) {
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {min-block-size:1.55em!important}
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {min-block-size:3.66em!important}
+  }
+}
+@layer aq-calculator-opening {
+  @media(min-width:761px) and (max-width:1000px) {
+    html body :is(#matrix:has(#mform:not([hidden])),#matrix-compat:has(#mxc-form:not([hidden])),#matrix-child:has(#mxk-form:not([hidden]))) {
+      padding-top:calc(116px + env(safe-area-inset-top,0px))!important;
+    }
+  }
+  @media(min-width:1001px) {
+    html body :is(#matrix:has(#mform:not([hidden])),#matrix-compat:has(#mxc-form:not([hidden])),#matrix-child:has(#mxk-form:not([hidden]))) {
+      padding-top:125px!important;
+    }
+  }
+}
