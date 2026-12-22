@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+test('Vedic result shell settles after a filled date and does not close an open accordion',()=>{
+  const text=fs.readFileSync(new URL('../assets/js/signs-native-forecasts.js',import.meta.url),'utf8');
+  const code=text.slice(text.indexOf('/* غلاف نتائج فيدي موحّد'),text.indexOf('/* Aqeeq Analytics: install',text.indexOf('/* غلاف نتائج فيدي موحّد')));
+  const frames=[],observers=[];let writes=0,style='الشمالي · مُعين',label='احسب',open=true;
+  const mutate=()=>{writes++;observers.forEach(fn=>fn());};
+  const button={dataset:{s:'n'},get textContent(){return style;},set textContent(v){style=v;mutate();}};
+  const submit={tagName:'BUTTON',get textContent(){return label;},set textContent(v){label=v;mutate();}};
+  const acc={get open(){return open;},set open(v){open=v;mutate();}};
+  const result={hidden:false,querySelector(q){return q==='.aqv-related'?{}:null;},querySelectorAll(q){return q==='.vc-st'?[button]:q==='.eam-acc'?[{open:false},acc]:[];}};
+  const section={querySelector(q){return q==='#eam-result'?result:null;},querySelectorAll(){return [];},addEventListener(){}};
+  const d={getElementById(id){return {'astro-maps':section,'aq-vedic-shell-css':{},'eam-form':{querySelector(){return submit;}},'eam-b-date':{value:'1992-05-12'}}[id];},querySelector(){return null;},addEventListener(){}};
+  const env={window:{},document:d,location:{pathname:'/vedic-d9-navamsa/'},requestAnimationFrame(fn){frames.push(fn);},MutationObserver:class{constructor(fn){observers.push(fn);}observe(){}}};
+  vm.runInNewContext(code,env);
+  let count=0;while(frames.length&&count++<10)frames.shift()();
+  assert.equal(frames.length,0);assert.equal(label,'افتح خريطتي');assert.equal(open,false);assert.equal(writes,2);
+  acc.open=true;
+  while(frames.length&&count++<20)frames.shift()();
+  assert.equal(frames.length,0);assert.equal(open,true);assert.equal(writes,3);
+});

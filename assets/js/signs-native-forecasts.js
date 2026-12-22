@@ -1138,10 +1138,14 @@
   const create = api.createCard;
   api.createCard = function () {
     const card = create.apply(this, arguments), select = card?.querySelector?.('.vpd-zone');
-    if (!select || select.querySelector('option[value="Asia/Cairo"]')) return card;
-    const cairo = document.createElement('option');
-    cairo.value = 'Asia/Cairo'; cairo.textContent = 'Asia/Cairo · توقيت عقيق';
-    select.prepend(cairo); select.value = 'Asia/Cairo';
+    if (!select) return card;
+    let cairo = select.querySelector('option[value="Africa/Cairo"]');
+    if (!cairo) {
+      cairo = document.createElement('option');
+      cairo.value = 'Africa/Cairo'; cairo.textContent = 'القاهرة · توقيت عقيق';
+      select.prepend(cairo);
+    }
+    select.value = 'Africa/Cairo';
     select.dispatchEvent(new Event('change'));
     return card;
   };
@@ -1331,6 +1335,11 @@
 /* غلاف نتائج فيدي موحّد: طبقة ترتيب وهوية فقط فوق محرك عقيق القائم. */
 (() => {
   if (!/^\/vedic-(?:chart|d1-rashi|d2-hora|d3-drekkana|d4-chaturthamsha|d5-panchamsha|d6-shashthamsha|d7-saptamsha|d8-ashtamsha|d9-navamsa|d10-dashamsha|d11-ekadashamsha|d12-dvadashamsha|d16-shodashamsha|d20-vimshamsha|d24-siddhamsha|d27-bhamsha|d30-trimshamsha|d40-khavedamsha|d45-akshavedamsha|d60-shashtiamsha|moon-chart|sun-chart|nakshatra|dasha|pratyantar|sade-sati|shadbala|ashtakavarga|varshaphala|marriage-match)\//.test(location.pathname)) return;
+  if (window.__aqVedicResultShell) return;
+  window.__aqVedicResultShell = true;
+  const section = document.getElementById('astro-maps');
+  if (!section) return;
+  const initializedDetails = new WeakSet();
   const PAGES = {
     'vedic-chart':['D1','راشي','الصورة الأساسية للشخصية والبنية العامة ومسار الحياة.'], 'vedic-d1-rashi':['D1','راشي','الصورة الأساسية للشخصية والبنية العامة ومسار الحياة.'],
     'vedic-sun-chart':['سوريا لاغنا','خريطة الشمس','الحيوية والإرادة والاتجاه والصورة العامة.'], 'vedic-moon-chart':['تشاندرا لاغنا','خريطة القمر','الواقع الشعوري ودورات العقل وما يمنحك الأمان.'],
@@ -1363,11 +1372,21 @@
   function removeWheels(root){(root||document).querySelectorAll('button,a,summary,[role="button"],h1,h2,h3,h4,p,span').forEach(el=>{const t=el.textContent||'';if(/العجلة\s*والكواكب/.test(t)){el.textContent=t.replace(/العجلة\s*والكواكب/g,'الخريطة والكواكب');return;}if(/(?:عجلة\s*الخريطة|chart\s*wheel|western\s*wheel)/i.test(t)){if(el.matches('button,a,summary,[role="button"]'))el.remove();else el.textContent='';}});}
   function birth(root){const last=window.AqVedic?.last, n=last?.natal;if(!n||root.querySelector('.aqv-birth'))return;const date=n.y&&n.m&&n.d?[n.y,n.m,n.d].map((x,i)=>i?String(x).padStart(2,'0'):x).join('-'):'';const where=n.placeName||n.city||'';const box=document.createElement('section');box.className='aqv-birth';box.innerHTML='<div><b>بيانات خريطتك</b><span>'+esc([date,n.known===false?'وقت غير معروف':n.hh!=null?String(n.hh).padStart(2,'0')+':'+String(n.mm||0).padStart(2,'0'):'',where].filter(Boolean).join(' · '))+'</span></div><button type="button" data-aqv-edit>تعديل البيانات</button>';const head=root.querySelector('.eam-result-head');(head?.parentNode||root).insertBefore(box,head?.nextSibling||root.firstChild);box.querySelector('[data-aqv-edit]').addEventListener('click',()=>{document.querySelector('.vh-pre [data-eam-edit],.eam-edit,[data-eam-edit]')?.click()||document.querySelector('.vh-pre')?.scrollIntoView({behavior:'smooth',block:'start'});});}
   function decorate(root){if(!root||root.hidden)return false;style();removeWheels(root);birth(root);const chart=root.querySelector('.vc-card,#vx-vargas');if(chart&&!chart.querySelector('.aqv-method')){const note=document.createElement('p');note.className='aqv-method';note.innerHTML='<b>نظام لاهيري</b> · الأبراج النجمية · البيوت الكاملة · قواعد '+esc(meta[1])+'.';chart.appendChild(note);if(sensitive.has(slug)){const warn=document.createElement('p');warn.className='aqv-shell-note gold';warn.textContent='تنبيه دقة: هذه الخريطة شديدة الحساسية لوقت الميلاد؛ راجع هامش الدقائق قبل بناء قراءة تفصيلية.';chart.appendChild(warn);}if(supplementary.has(slug)){const warn=document.createElement('p');warn.className='aqv-shell-note';warn.textContent='خريطة مساندة متقدمة: استعمالها وقواعد ترجيحها تختلف بين المدارس، ولا تُقرأ منفصلة عن D1.';chart.appendChild(warn);}}
-    root.querySelectorAll('.vc-st').forEach(b=>{b.textContent=b.dataset.s==='s'?'الجنوبي · مربعات':'الشمالي · مُعين';});
-    root.querySelectorAll('.eam-acc').forEach((d,i)=>{if(i>0)d.open=false;});
+    root.querySelectorAll('.vc-st').forEach(b=>{const label=b.dataset.s==='s'?'الجنوبي · مربعات':'الشمالي · مُعين';if(b.textContent!==label)b.textContent=label;});
+    root.querySelectorAll('.eam-acc').forEach((d,i)=>{if(initializedDetails.has(d))return;initializedDetails.add(d);if(i>0&&d.open)d.open=false;});
     if(!root.querySelector('.aqv-related')){const x=document.createElement('nav');x.className='aqv-related';x.setAttribute('aria-label','خطوات فيدية مرتبطة');x.innerHTML='<h4>أكمل القراءة</h4><a href="/vedic-chart/">D1 · راشي</a><a href="/vedic-d9-navamsa/">D9 · نافامشا</a><a href="/vedic-d10-dashamsha/">D10 · داشامشا</a><a href="/vedic-dasha/">الفترات الكوكبية</a><a href="/vedic-maps/">كل الخرائط الفيدية</a>';root.appendChild(x);}return true;}
-  function boot(){style();removeWheels();const root=document.querySelector('#eam-result');if(root)decorate(root);const form=document.getElementById('eam-form'), date=document.getElementById('eam-b-date');if(form&&date?.value){const submit=form.querySelector('button[type="submit"],input[type="submit"]');if(submit){if(submit.tagName==='INPUT')submit.value='افتح خريطتي';else submit.textContent='افتح خريطتي';}}const pre=document.querySelector('.vh-pre');if(pre&&!root?.querySelector('#vx-vargas')&&!document.querySelector('.aqv-skeleton')){const sk=document.createElement('div');sk.className='aqv-skeleton';sk.setAttribute('aria-label','جارٍ تجهيز الخريطة');sk.innerHTML='<i></i><i></i><i></i>';pre.insertAdjacentElement('afterend',sk);}if(root?.querySelector('#vx-vargas'))document.querySelector('.aqv-skeleton')?.remove();}
-  document.addEventListener('aqeeq:natal-ready',()=>setTimeout(boot,80));document.addEventListener('DOMContentLoaded',boot);new MutationObserver(boot).observe(document.documentElement,{childList:true,subtree:true});let checks=0;const refill=()=>{boot();if(checks++<24)setTimeout(refill,250)};refill();
+  function boot(){style();removeWheels(section);const root=section.querySelector('#eam-result');if(root)decorate(root);const form=document.getElementById('eam-form'), date=document.getElementById('eam-b-date');if(form&&date?.value){const submit=form.querySelector('button[type="submit"],input[type="submit"]');if(submit){if(submit.tagName==='INPUT'){if(submit.value!=='افتح خريطتي')submit.value='افتح خريطتي';}else if(submit.textContent!=='افتح خريطتي')submit.textContent='افتح خريطتي';}}const pre=document.querySelector('.vh-pre');if(pre&&!root?.querySelector('#vx-vargas')&&!document.querySelector('.aqv-skeleton')){const sk=document.createElement('div');sk.className='aqv-skeleton';sk.setAttribute('aria-label','جارٍ تجهيز الخريطة');sk.innerHTML='<i></i><i></i><i></i>';pre.insertAdjacentElement('afterend',sk);}if(root?.querySelector('#vx-vargas'))document.querySelector('.aqv-skeleton')?.remove();}
+  // The old observer rewrote the submit label and every chart style button
+  // on every mutation, so entering a date created a self-sustaining microtask
+  // loop. Coalesce real changes into a frame and keep mutations idempotent.
+  let queued = false;
+  function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;boot();});}
+  document.addEventListener('aqeeq:natal-ready',schedule);
+  section.addEventListener('input',schedule);
+  section.addEventListener('change',schedule);
+  document.addEventListener('DOMContentLoaded',schedule,{once:true});
+  new MutationObserver(schedule).observe(section,{childList:true,subtree:true});
+  schedule();
 })();
 
 

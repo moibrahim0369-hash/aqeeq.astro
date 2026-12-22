@@ -42,7 +42,12 @@
   if (standalone && !window.__aqVedicStandaloneRuntime) {
     window.__aqVedicStandaloneRuntime = true;
     repairSharedStubs();
-    loadScript('/assets/dist/aq-bundle-js2-bdeaca2ae4.js?v=20261221-birth-validation', () => {
+    const present = path => [...document.scripts].some(s => s.src && new URL(s.src, location.href).pathname === path);
+    if (present('/assets/dist/aq-bundle-js2-bdeaca2ae4.js') && present('/assets/js/aq-bundle-7-7c0095ea3d.js')) {
+      // The generated native shell already loads both deferred bundles in order.
+      // Injecting them again redeclares global constants and repeats handlers.
+      document.addEventListener('DOMContentLoaded', () => document.dispatchEvent(new Event('aqeeq:vedic-runtime-ready')), {once:true});
+    } else loadScript('/assets/dist/aq-bundle-js2-bdeaca2ae4.js?v=20261221-birth-validation', () => {
       loadScript('/assets/js/aq-bundle-7-7c0095ea3d.js?v=20261221-library-mount', () => {
         document.dispatchEvent(new Event('aqeeq:vedic-runtime-ready'));
       });

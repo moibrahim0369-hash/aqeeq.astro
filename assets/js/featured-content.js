@@ -522,6 +522,22 @@
     var a = bySlug(slug), host = $('#fc-reader-body');
     var prerender = matchingPrerender(host, slug);
     reader.classList.add('fc-open'); if (!prerender) reader.scrollTop = 0;
+    // The full published article is already in the document. Do not fetch a
+    // second body or replace the text, title, image, or scroll position.
+    if (prerender && isArticlePage()) {
+      wirePrerender(prerender, slug);
+      if (a && !host.querySelector('[data-fc-prerender-extras]')) {
+        var tools = $('.fc-end-tools', prerender);
+        if (tools && !$('[data-fc-save]', tools)) {
+          tools.insertAdjacentHTML('afterbegin','<button type="button" class="fc-fab" data-fc-save aria-pressed="false" aria-label="حفظ المقال">'+ICO.save+'<span class="fc-sr">حفظ المقال</span></button>');
+          wireSave(prerender, slug, false);
+        }
+        var extra = document.createElement('div');extra.setAttribute('data-fc-prerender-extras','');
+        extra.innerHTML=nextBar(a)+'<div class="fc-art fc-art-cta">'+ctaCard(CAT_CTA[a.category]||'chart','article')+'</div><section class="fc-related" aria-labelledby="fc-rel-t"><h2 id="fc-rel-t">محتوى ذو صلة</h2><div class="fc-grid">'+related(a).map(function(x,i){return card(x,i,true);}).join('')+'</div></section>';
+        var back=$('.fc-back-cta',host);if(back)back.before(extra);else host.append(extra);
+      }
+      return;
+    }
     if (!a) {
       if (prerender) { wirePrerender(prerender, slug); return; }
       /* كاش محلي قديم (زيارة سابقة) + فشل تحميل الشبكة = المقال الجديد مش موجود في القائمة.
@@ -642,6 +658,11 @@
     wakeFeatured();
   } else {
     window.addEventListener('hashchange', route);
-    render(); route(); load();
+    render(); route();
+    var staticArticle=isArticlePage()&&matchingPrerender($('#fc-reader-body'),currentSlug());
+    if(staticArticle&&'IntersectionObserver' in window){
+      var end=$('.fc-actions',staticArticle)||staticArticle;
+      var io=new IntersectionObserver(function(entries){if(entries.some(function(x){return x.isIntersecting;})){io.disconnect();load();}}, {rootMargin:'700px 0px'});io.observe(end);
+    }else load();
   }
 })();

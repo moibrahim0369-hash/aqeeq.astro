@@ -41,7 +41,7 @@ test('failed or pending enhancement never replaces a valid same-slug reader', as
     const art = prerenderSlug && {getAttribute:()=>prerenderSlug};
     const host = { set innerHTML(_) { written++; } };
     const env = {
-      bySlug:()=>article,
+      bySlug:()=>article,isArticlePage:()=>false,
       reader:{classList:{add(){}}},
       currentSlug:()=>route,
       ensureBody:()=>new Promise((_,no)=>{pending=no;}),

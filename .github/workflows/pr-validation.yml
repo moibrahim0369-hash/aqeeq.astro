@@ -22,6 +22,8 @@ jobs:
           python3 scripts/build-home-runtime.py --check
           python3 scripts/build-home-legacy-panels.py --check
           python3 scripts/stamp-home-static.py --check
+          node scripts/build-native-opening.mjs --check
+          node --test tests/article-prerender.test.mjs tests/vedic-ui-idempotence.test.mjs
           node --test tests/home-demand-loading.test.mjs tests/home-header-first-paint.test.mjs tests/home-pagespeed-regression.test.mjs tests/static-cache-freshness.test.mjs
       - name: Atlas regression
         run: node tests/arab-atlas.test.js
