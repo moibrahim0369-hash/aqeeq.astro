@@ -35,7 +35,7 @@ jobs:
       - name: Native route-only panel gates
         run: python3 scripts/build-native-route-gates.py --check
       - name: Reader history startup restoration
-        run: node --test tests/reader-position-startup.test.mjs tests/public-reader-navigation.test.mjs
+        run: node --test tests/reader-position-startup.test.mjs tests/public-reader-navigation.test.mjs tests/legacy-library-route.test.mjs
       - name: Native forecast worker contract
         run: node --test tests/native-forecast-ingress-worker.test.js
       - name: Atlas regression
