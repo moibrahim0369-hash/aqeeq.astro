@@ -5,6 +5,8 @@
   window.__aqSiteFooterRollout = true;
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
   const explicitStatic = document.currentScript?.hasAttribute('data-aq-footer-static');
+  const extraPublicPage = explicitStatic && document.currentScript?.hasAttribute('data-aq-public-standalone') &&
+    (path === '/invest/' || path === '/forecast-reading/');
   const sign = '[a-z]+';
   const signs = new RegExp('^/signs/'+sign+'/$');
   const forecasts = new RegExp('^/signs/'+sign+'/(today|week|month|year)/$');
@@ -97,6 +99,7 @@
   }
 
   function findTarget() {
+    if (extraPublicPage && path === '/invest/') return get('#aqv > .aqv-in');
     // The reader replaces #fc-reader-body after loading richer article data.
     if (article) return get('#featured-reader > .fc-wrap');
     if (library) return get('main#libRoot');
@@ -140,11 +143,14 @@
   }
   async function start() {
     const canonical = get('link[rel="canonical"]');
-    if (!canonical || /noindex/i.test(get('meta[name="robots"]')?.content || '') || get('meta[http-equiv="refresh" i]')) return;
-    try {
-      const c = new URL(canonical.href);
-      if (c.origin !== 'https://aqeeqastro.com' || c.pathname.replace(/\/?$/,'/') !== path) return;
-    } catch { return; }
+    if (get('meta[http-equiv="refresh" i]')) return;
+    if (!extraPublicPage) {
+      if (!canonical || /noindex/i.test(get('meta[name="robots"]')?.content || '')) return;
+      try {
+        const c = new URL(canonical.href);
+        if (c.origin !== 'https://aqeeqastro.com' || c.pathname.replace(/\/?$/,'/') !== path) return;
+      } catch { return; }
+    }
     if (get('#site-footer')) return;
     const target = findTarget();
     if (!target) return;
@@ -191,6 +197,7 @@
         setTimeout(tryGuide,650);
       }
       if (article) { slot.classList.add('aq-sf-article-slot'); target.append(slot); }
+      else if (extraPublicPage && path === '/invest/') target.append(slot);
       else if (nativeId || (signTraits && target.matches('section.sec'))) {
         target.append(slot);
         if (nativeId) {
