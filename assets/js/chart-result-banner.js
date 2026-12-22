@@ -329,7 +329,7 @@
       heading.textContent='مصفوفة قدرك';
       heading.dir='rtl';
       heading.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
-      const intro=el('p','aqrb-matrix-intro','اقرأ الأرقام ومحاور الطاقة في خريطتك.');
+      const intro=el('p','aqrb-matrix-intro','تعرّف على معاني الأرقام في خريطتك، واستكشف تفسيراتها بالتفصيل في الأقسام التالية.');
       const profile=el('div','aqrb-matrix-profile'), details=el('dl','aqrb-matrix-details');
       const nameRow=el('div','aqrb-matrix-row');
       const name=el('dd','',model.name||'بدون اسم');name.dir='auto';
@@ -352,8 +352,30 @@
       icon(btn,'استخراج بطاقة المصفوفة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
       edit.setAttribute('aria-label','تعديل بيانات الميلاد');
       value.append(edit);
-      details.append(nameRow,birthday);profile.append(details,ctrl,status);
+      details.append(nameRow,birthday);profile.append(details,ctrl);
       card.append(intro,profile);
+      // The central point is distinct from the separate birth-day 'الجوهر'
+      // field in the engine. Use the existing center fact, never recalculate it.
+      const center=model.items.find(([k])=>k==='المركز')?.[1]||'';
+      const centerValue=center.match(/^(.*?)\s*\((\d+)\)$/u);
+      const chartActions=el('div','aqrb-matrix-chart-actions');
+      if(center){
+        const core=el('div','aqrb-matrix-core'),copy=el('div','aqrb-matrix-core-copy');
+        copy.append(el('strong','','جوهر خريطتك'),el('span','','الرقم المركزي'+(centerValue?' · '+centerValue[1].trim():'')));
+        core.append(copy,el('bdi','aqrb-matrix-core-value',centerValue?centerValue[2]:center));
+        chartActions.append(core);
+      }
+      chartActions.append(btn,status);
+      const diagram=qs(out,'#aqm-map svg.aqm-svg');
+      const map=diagram?.closest('#aqm-map');
+      if(map){
+        qs(map,'.aqrb-matrix-chart-actions')?.remove();
+        // The old layered Matrix skin forces a raised card with !important.
+        // Flatten this generated result's frame without touching the SVG.
+        for(const [prop,value] of [['box-shadow','none'],['border','0'],['background','transparent'],['padding','0']])
+          map.style.setProperty(prop,value,'important');
+        diagram.after(chartActions);
+      }else card.append(chartActions);
       return card;
     }
     if(model.pair.length){
