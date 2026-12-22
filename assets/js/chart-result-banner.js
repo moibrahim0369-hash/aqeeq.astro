@@ -17,7 +17,7 @@
   const names=(...ids)=>ids.map(id=>val(id)).filter(Boolean);
   const date=id=>{
     const source=by(id);
-    if(source&&['m-date','mxc-d1','mxc-d2','mxk-d'].includes(id)){
+    if(source&&['m-date','mxc-d1','mxc-d2','mxk-d','lp-date','syn-date-a','syn-date-b'].includes(id)){
       const group=source.parentElement;
       const y=qs(group,'.aq-ds-y,.aq-dsx-y')?.value,m=qs(group,'.aq-ds-m,.aq-dsx-m')?.value,d=qs(group,'.aq-ds-d,.aq-dsx-d')?.value;
       if(y&&m&&d)return [y,m.padStart(2,'0'),d.padStart(2,'0')].join('-');
@@ -83,12 +83,13 @@
     }
     for(const id of [...c.names,...c.dates,c.time,c.city]) if(id&&by(id)?.matches('input:not([type=checkbox])'))put(by(id),'');
     if(c.form==='cform')for(const id of ['f-lat','f-lon','f-off'])put(by(id),'');
-    if(['mform','mxc-form','mxk-form'].includes(f.id)){
+    if(['mform','mxc-form','mxk-form','lpform','synastry-form'].includes(f.id)){
       for(const id of c.dates){
         const group=by(id)?.parentElement;
         for(const node of qa(group,'select.aq-ds-d,select.aq-ds-m,select.aq-ds-y,select.aq-dsx-d,select.aq-dsx-m,select.aq-dsx-y'))put(node,'');
       }
     }
+    if(f.id==='synastry-form'&&by('syn-type'))put(by('syn-type'),by('syn-type').options[0]?.value||'romantic');
     savedFields.delete(f);
   }
   function reveal(c,f,out,sec,fresh) {
@@ -138,7 +139,7 @@
     field.append(label,select);anchor.after(field);
   }
   document.addEventListener('change',e=>{
-    const f=e.target.closest?.('#mform,#mxc-form,#mxk-form');
+    const f=e.target.closest?.('#mform,#mxc-form,#mxk-form,#lpform,#synastry-form');
     if(!f||!e.target.matches('select.aq-ds-d,select.aq-ds-m,select.aq-ds-y,select.aq-dsx-d,select.aq-dsx-m,select.aq-dsx-y'))return;
     queueMicrotask(()=>{
       const error=qs(f,'.ferr,[role="alert"]');
@@ -336,6 +337,8 @@
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   }
   const isMatrix=c=>['mresult','mxc-result','mxk-result'].includes(c.out);
+  const isLifePath=c=>['lpresult','syn-result'].includes(c.out)&&!location.pathname.includes('name-numerology');
+  const compactNumerology=c=>isMatrix(c)||isLifePath(c);
   const matrixMap=out=>qs(out,'#aqm-map,.mxm-map');
   // Inline reading is a presentation adapter. The original renderer and its
   // eager hydration remain the sole source of all readings and access rules.
@@ -380,11 +383,126 @@
       f.nodeValue=f.nodeValue.slice(m[0].length);p.insertBefore(b,f);
     }
   }
+
+  // The Life Path engine already renders the original material in hidden
+  // source cards. Show a short excerpt per section, never the entire reading.
+  let lifeSwitch=0,stopLifeAlign=null;
+  window.addEventListener('click',e=>{
+    const a=e.target.closest?.('nav.lpm-modes a');
+    if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target||location.pathname.includes('name-numerology'))return;
+    const destId=a.hash.slice(1),dest=by(destId);
+    if(!['lifepath','lifepath-compat'].includes(destId)||!dest)return;
+    const nav=a.closest('nav'),from=nav.closest('section');
+    if(!from||!['lifepath','lifepath-compat'].includes(from.id))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(location.hash==='#'+destId)return;
+    stopLifeAlign?.();
+    const desired=nav.getBoundingClientRect().top,serial=++lifeSwitch;
+    location.hash=destId;
+    function align(){
+      if(serial!==lifeSwitch||location.hash!=='#'+destId)return;
+      const n=qs(dest,'nav.lpm-modes');if(!n?.getClientRects().length)return;
+      const delta=n.getBoundingClientRect().top-desired;if(Math.abs(delta)<1)return;
+      if(getComputedStyle(dest).position==='fixed')dest.scrollTop+=delta;
+      else window.scrollBy({top:delta,behavior:'instant'});
+    }
+    align();requestAnimationFrame(align);
+    const inputs=['pointerdown','touchstart','wheel','keydown'];let timer;
+    function stop(){clearTimeout(timer);window.removeEventListener('scroll',guard,true);inputs.forEach(t=>window.removeEventListener(t,stop,true));if(stopLifeAlign===stop)stopLifeAlign=null}
+    function guard(){if(serial!==lifeSwitch||location.hash!=='#'+destId){stop();return}const y=getComputedStyle(dest).position==='fixed'?dest.scrollTop:window.scrollY;if(y===0&&qs(dest,'nav.lpm-modes')?.getBoundingClientRect().top-desired>1){align();stop()}}
+    stopLifeAlign=stop;window.addEventListener('scroll',guard,{capture:true,passive:true});
+    inputs.forEach(t=>window.addEventListener(t,stop,{capture:true,passive:true}));timer=setTimeout(stop,600);
+  },true);
+  const lpLists=new WeakSet();
+  function sampleText(node){
+    if(!node)return '';
+    const p=qa(node,'p,li').filter(n=>clean(n.textContent).length>65&&!/^\(لمن|^ملاحظة تحريرية/.test(clean(n.textContent)))[0];
+    const raw=clean(p?.textContent||node.textContent);
+    if(raw.length<=420)return raw;
+    const cut=raw.slice(0,420),last=Math.max(cut.lastIndexOf('。'),cut.lastIndexOf('.'),cut.lastIndexOf('؟'),cut.lastIndexOf('!'));
+    return (last>160?cut.slice(0,last+1):cut.slice(0,cut.lastIndexOf(' ')))+'…';
+  }
+  function lpRows(out,kind){
+    const cards=qs(out,'#lpj-pc');
+    const which=kind==='chal'?qs(cards,'.lpj-card.ch'):qs(cards,'.lpj-card:not(.ch)');
+    return qa(which,'.lpj-row').map(r=>[text(qs(r,'.tx > b')),text(qs(r,'.v')),text(qs(r,'.tx > span'))]);
+  }
+  function lpNumbers(out,kind){
+    if(kind==='t:peaks'||kind==='t:chal'||kind==='t:stages')return lpRows(out,kind==='t:chal'?'chal':'peaks');
+    if(kind==='t:name')return qa(out,'.aqeq-name-group').map(g=>[text(qs(g,'h4')),text(qs(g,'.aqeq-name-number')).match(/\d+/)?.[0]||'', '']);
+    if(kind==='t:extra')return [
+      ['.aqeq-personal-year:not(.aqeq-personal-month):not(.aqeq-personal-day)','السنة الشخصية'],
+      ['.aqeq-personal-month','الشهر الشخصي'],['.aqeq-personal-day','اليوم الشخصي'],
+      ['.aqeq-extra-birthday','رقم الميلاد'],['.aqeq-extra-maturity','رقم النضج']
+    ].map(([selector,label])=>[label,text(qs(qs(out,selector),'.aqeq-extra-number')).match(/\d+/)?.[0]||'', '']).filter(x=>x[1]);
+    return [];
+  }
+  function lpSource(out,key){
+    if(out.id==='syn-result')return qa(out,'.cpt-src')[Number(key)];
+    if(key==='q')return qs(out,'.lpj-bottom .lpj-reflect');
+    if(key==='t:name')return qs(out,'.aqeq-name-readings');
+    if(key==='t:extra')return qs(out,'.aqeq-personal-year,.aqeq-extra-birthday');
+    if(key==='t:stages'||key==='t:peaks'||key==='t:chal')return qs(out,'#lpj-stage');
+    const index=Number(key.split(':')[1]);
+    const ds=qa(out,'.panel .lp-sections > details').concat(qa(out,'.aq-lp-blueprint-summary details').filter(x=>!/الجوهر والرسالة|فخ الظل/.test(x.textContent.slice(0,80))));
+    return qs(ds[index],'.lp-sec-body,.lpa-body');
+  }
+  function prepareLifeReadings(out){
+    const individual=out.id==='lpresult',list=qs(out,individual?'.lpg':'.cpt-list');
+    if(!list||lpLists.has(list))return;
+    lpLists.add(list);list.setAttribute('data-aq-matrix-inline','');list.setAttribute('data-aq-life-inline','');
+    const note=qs(list,'.lpg-hint span');
+    const wording=individual?'اضغط على أي قسم لمعاينة تفسير مسار حياتك.':'اضغط على أي قسم لمعاينة تفسير توافق المسارين.';
+    if(note)note.textContent=wording;else list.prepend(el('p','aqm-inline-hint',wording));
+    for(const [index,head] of qa(list,individual?':scope > [data-lpg]':':scope > [data-cpt]').entries()){
+      const key=head.dataset.lpg??head.dataset.cpt;
+      const item=el('article','aqm-acc-item'),body=el('div','aqm-acc-body');
+      item.dataset.aqLifeKey=key;head.before(item);item.append(head,body);
+      head.classList.add('aqm-acc-header');head.removeAttribute('aria-disabled');head.setAttribute('aria-expanded','false');
+      body.id=out.id+'-sample-'+index;head.setAttribute('aria-controls',body.id);
+      const icon=qs(head,'.lpg-ic,.cpt-ic'),title=qs(head,'.lpg-tx,.cpt-tx'),titleText=qs(title,'b');
+      icon?.classList.add('aqm-acc-icon');title?.classList.add('aqm-acc-title-group');titleText?.classList.add('aqm-acc-title');
+      // Replace the disallowed four-point sparkle only; retain meaningful icons.
+      const star=qs(icon,'path[d^="M12 3l2.200 6"]');
+      if(star)star.setAttribute('d','M12 3l8 5-8 5-8-5 8-5zM4 13l8 5 8-5');
+      const badges=qs(title,'.cpt-bd');
+      if(badges){head.append(badges);badges.classList.add('aqm-acc-badges')}
+      else if(individual){
+        const group=el('span','aqm-acc-badges'),values=lpNumbers(out,key);
+        const num=text(qs(out,'.numbadge')).match(/\d+/)?.[0];
+        const rows=values.length?values:(num?[['مسار الحياة',num]]:[]);
+        for(const [label,value] of rows){const badge=el('span','aqm-badge-arcana');badge.append(el('b','',value),el('span','',label));group.append(badge)}
+        if(rows.length)head.append(group);
+      }
+      qs(head,'.lpg-go,.cpt-ch')?.remove();
+      const details=el('span','aqm-inline-details');details.append(el('span','aqm-inline-details-text','عرض التفاصيل'));
+      const arrow=el('span','aqm-inline-arrow');arrow.setAttribute('aria-hidden','true');details.append(arrow);head.append(details);
+      const reading=el('div','aqm-life-sample');body.append(reading);
+      const footer=el('div','aqm-inline-footer'),button=el('button','aqm-inline-close','إغلاق التبويب');
+      button.type='button';button.setAttribute('data-aq-matrix-close','');footer.append(button);body.append(footer);
+    }
+  }
+  function fillLifeSample(item){
+    const out=item.closest('#lpresult,#syn-result'),key=item.dataset.aqLifeKey;
+    const area=qs(item,'.aqm-life-sample');if(!out||!area)return;
+    const title=text(qs(item,'.aqm-acc-title'));area.replaceChildren(el('h4','aqm-slot-title',title),el('p','aqm-life-sample-note','عينة من القراءة الحالية للمراجعة.'));
+    const rows=out.id==='lpresult'?lpNumbers(out,key):[];
+    if(rows.length){
+      const dl=el('dl','aqm-life-sample-numbers');
+      rows.forEach(([label,value,period])=>{const row=el('div');row.append(el('dt','',label),el('dd','',value+(period?' · '+period:'')));dl.append(row)});
+      if(key==='t:stages')lpRows(out,'chal').forEach(([label,value,period])=>{const row=el('div');row.append(el('dt','',label),el('dd','',value+(period?' · '+period:'')));dl.append(row)});
+      area.append(dl);
+    }
+    const node=lpSource(out,key),sample=sampleText(node);
+    if(sample)area.append(el('p','aqm-g-p',sample));
+    else if(!rows.length)area.append(el('p','','تظهر عينة هذا القسم بعد توفر بياناته في القراءة.'));
+  }
+
   function toggleMatrixReading(item,open,returnFocus){
     const head=qs(item,':scope > .aqm-acc-header'),body=qs(item,':scope > .aqm-acc-body');
     if(!head||!body)return;
     item.classList.toggle('open',open);head.setAttribute('aria-expanded',String(open));
-    if(open)emphasizeMatrixReading(body);
+    if(open){if(item.hasAttribute('data-aq-life-key'))fillLifeSample(item);emphasizeMatrixReading(body);}
     if(returnFocus){
       head.focus({preventScroll:true});
       // The partner and child pages scroll their section, while the
@@ -410,7 +528,7 @@
     const button=e.target.closest?.('[data-aq-matrix-inline] .aqm-acc-header,[data-aq-matrix-inline] [data-aq-matrix-close]');
     if(!button)return;
     const item=button.closest('.aqm-acc-item');
-    if(!item||!item.closest('#mresult,#mxc-result,#mxk-result'))return;
+    if(!item||!item.closest('#mresult,#mxc-result,#mxk-result,#lpresult,#syn-result'))return;
     e.preventDefault();e.stopImmediatePropagation();
     const close=button.hasAttribute('data-aq-matrix-close');
     toggleMatrixReading(item,!close&&!item.classList.contains('open'),close);
@@ -424,19 +542,19 @@
   // handler as a fresh chart. The visible result stays intact until save.
   function openMatrixEdit(form,model,opener,person=0) {
     if(by('aqrb-matrix-edit'))return;
-    const config=form.id==='mform'?['m-name','m-date','m-gender']:form.id==='mxk-form'?['mxk-n','mxk-d']:pairFields[form.id]?.[person];
+    const config=form.id==='mform'?['m-name','m-date','m-gender']:form.id==='mxk-form'?['mxk-n','mxk-d']:form.id==='lpform'?['lp-name','lp-date','lp-gender']:pairFields[form.id]?.[person];
     if(!config)return;
     const [nameId,birthId,genderId]=config;
-    const sourceName=by(nameId),sourceGender=by(genderId),sourceBirth=by(birthId);
+    const sourceName=by(nameId),sourceGender=by(genderId),sourceBirth=by(birthId),sourceRelation=form.id==='synastry-form'?by('syn-type'):null;
     if(!sourceName||!sourceBirth)return;
     const dialog=el('dialog','aqrb-matrix-edit-dialog');
     dialog.id='aqrb-matrix-edit';dialog.dir='rtl';
     dialog.setAttribute('aria-labelledby','aqrb-matrix-edit-title');
     const sheet=el('form','aqrb-matrix-edit-form');
-    const title=el('h3','',form.id==='mxc-form'?'تعديل بيانات '+(person===0?'الطرف الأول':'الطرف الثاني'):'تعديل بيانات الميلاد');title.id='aqrb-matrix-edit-title';
+    const title=el('h3','',(form.id==='mxc-form'||form.id==='synastry-form')?'تعديل بيانات '+(person===0?'الطرف الأول':'الطرف الثاني'):'تعديل بيانات الميلاد');title.id='aqrb-matrix-edit-title';
     title.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
     title.tabIndex=-1;title.setAttribute('autofocus','');
-    const intro=el('p','','عدّل بياناتك الحالية، ثم حدّث المصفوفة.');
+    const intro=el('p','','عدّل البيانات الحالية، ثم حدّث الخريطة.');
     function field(label,id,input){
       const row=el('div','aqrb-matrix-edit-field'),caption=el('label','',label);
       caption.htmlFor=id;input.id=id;row.append(caption,input);return row;
@@ -446,6 +564,9 @@
     const gender=el('select');
     for(const option of sourceGender?.options||[]){const copy=el('option','',option.textContent);copy.value=option.value;gender.append(copy)}
     gender.value=sourceGender?.value||'';
+    const relation=el('select');
+    for(const option of sourceRelation?.options||[]){const copy=el('option','',option.textContent);copy.value=option.value;relation.append(copy)}
+    relation.value=sourceRelation?.value||'';
     const birth=el('fieldset','aqrb-matrix-edit-birth'),legend=el('legend','','تاريخ الميلاد'),group=el('div','aqrb-matrix-edit-dates');
     function select(label,values){
       const node=el('select');node.required=true;node.setAttribute('aria-label',label);
@@ -465,7 +586,7 @@
     cancel.type='button';save.type='submit';save.className='aqrb-matrix-edit-save';actions.append(cancel,save);
     sheet.append(title,intro,field('الاسم (اختياري)','aqrb-matrix-edit-name',name));
     if(sourceGender)sheet.append(field('الجنس (اختياري)','aqrb-matrix-edit-gender',gender));
-    sheet.append(birth,error,actions);
+    sheet.append(birth);if(sourceRelation)sheet.append(field('نوع العلاقة','aqrb-matrix-edit-relation',relation));sheet.append(error,actions);
     dialog.append(sheet);document.body.append(dialog);
     const close=()=>dialog.close();
     const route=location.hash;const onRoute=()=>{if(location.hash!==route)close()};
@@ -481,14 +602,14 @@
       }
       const iso=[String(y),String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
       const oldISO=date(birthId);
-      if(name.value.trim()===sourceName.value.trim()&&gender.value===(sourceGender?.value||'')&&iso===oldISO){close();return}
+      if(name.value.trim()===sourceName.value.trim()&&gender.value===(sourceGender?.value||'')&&iso===oldISO&&relation.value===(sourceRelation?.value||'')){close();return}
       // Use the real date picker if present; its own validation/normalisation
       // updates the date source. No parallel chart calculation is introduced.
       const dateGroup=sourceBirth.parentElement;
       const yy=qs(dateGroup,'.aq-ds-y,.aq-dsx-y'),mm=qs(dateGroup,'.aq-ds-m,.aq-dsx-m'),dd=qs(dateGroup,'.aq-ds-d,.aq-dsx-d');
       if(yy&&mm&&dd){put(yy,String(y));put(mm,String(m));put(dd,String(d))}
       else put(sourceBirth,iso);
-      put(sourceName,name.value.trim());put(sourceGender,gender.value);
+      put(sourceName,name.value.trim());put(sourceGender,gender.value);if(sourceRelation)put(sourceRelation,relation.value);
       close();
       form.requestSubmit();
     });
@@ -501,7 +622,7 @@
     for(const [k,v] of model.items){const pill=el('div'), label=el('dt','',k),vtag=el('dd','',v);vtag.dir='auto';pill.append(label,vtag);facts.append(pill)}
     const ctrl=el('div','aqrb-actions'),status=el('p','aqrb-status');status.setAttribute('role','status');
     const action=(id,label,fn)=>{const b=el('button','aqrb-action',label);b.type='button';b.dataset.aqrbAction=id;b.addEventListener('click',fn);ctrl.append(b);return b};
-    const editAction=action('edit','تعديل البيانات',()=>isMatrix(c)?openMatrixEdit(form,model,editAction):reveal(c,form,out,sec,false));
+    const editAction=action('edit','تعديل البيانات',()=>compactNumerology(c)?openMatrixEdit(form,model,editAction):reveal(c,form,out,sec,false));
     action('new','خريطة جديدة',()=>reveal(c,form,out,sec,true));
     const btn=action('download','استخراج بطاقة '+model.type,async()=>{
       if(btn.disabled)return;
@@ -511,14 +632,14 @@
       try{await exportCard(c,out,model);status.textContent='تم تنزيل البطاقة.'}catch(e){status.textContent=e.message||'تعذّر تنزيل البطاقة.'}
       finally{btn.disabled=false}
     });
-    if(isMatrix(c)){
+    if(compactNumerology(c)){
       // Compact Matrix-only presentation. Keep the existing action handlers and
       // complete model for the native image export; the chart engine is untouched.
       card.classList.add('aqrb-matrix-compact');
-      heading.textContent=c.out==='mresult'?'مصفوفة قدرك':c.out==='mxc-result'?'مصفوفة توافقكما':'مصفوفة طفلك';
+      heading.textContent=c.out==='mresult'?'مصفوفة قدرك':c.out==='mxc-result'?'مصفوفة توافقكما':c.out==='mxk-result'?'مصفوفة طفلك':c.out==='lpresult'?'خريطة مسار حياتك':'توافق مسارات حياتكما';
       heading.dir='rtl';
       heading.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
-      const intro=el('p','aqrb-matrix-intro',c.out==='mxc-result'?'تعرّفا على معاني الأرقام في خريطتكما المشتركة، واستكشفا تفسيراتها في الأقسام التالية.':c.out==='mxk-result'?'تعرّف على معاني الأرقام في خريطة طفلك، واستكشف تفسيراتها في الأقسام التالية.':'تعرّف على معاني الأرقام في خريطتك، واستكشف تفسيراتها بالتفصيل في الأقسام التالية.');
+      const intro=el('p','aqrb-matrix-intro',c.out==='mxc-result'?'تعرّفا على معاني الأرقام في خريطتكما المشتركة، واستكشفا تفسيراتها في الأقسام التالية.':c.out==='mxk-result'?'تعرّف على معاني الأرقام في خريطة طفلك، واستكشف تفسيراتها في الأقسام التالية.':c.out==='lpresult'?'تعرّف على رقم مسارك ومراحله، واستكشف معاني القمم والتحديات في الأقسام التالية.':c.out==='syn-result'?'تعرّفا على مسار كل منكما، واستكشفا دلالات الانسجام والاختلاف في الأقسام التالية.':'تعرّف على معاني الأرقام في خريطتك، واستكشف تفسيراتها بالتفصيل في الأقسام التالية.');
       const profile=el('div','aqrb-matrix-profile'), details=el('dl','aqrb-matrix-details');
       const edit=qs(ctrl,'[data-aqrb-action="edit"]'), fresh=qs(ctrl,'[data-aqrb-action="new"]');
       function icon(button,label,path){
@@ -531,7 +652,7 @@
         button.append(svg,el('span','',label));
       }
       icon(fresh,'إضافة خريطة جديدة','M12 5v14M5 12h14');
-      icon(btn,'حفظ الخريطة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
+      icon(btn,c.out==='syn-result'?'حفظ النتيجة':'حفظ الخريطة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
       c.names.forEach((nameId,i)=>{
         if(c.names.length>1){const group=el('div','aqrb-matrix-person-title');group.append(el('dt','',i===0?'الطرف الأول':'الطرف الثاني'),el('dd','',''));details.append(group);}
         const nameRow=el('div','aqrb-matrix-row'),name=el('dd','',val(nameId)||'بدون اسم');
@@ -604,7 +725,7 @@
     return def||null;
   }
   // Match the approved natal hierarchy without moving or rebuilding a form.
-  const FORM_PROMPTS={"life-path":["لماذا ترتاح إلى بعض الطرق حتى لو كانت أصعب من غيرها؟","يُحسب رقم مسار الحياة من تاريخ ميلادك. بعد الحساب سترى رقمك الأساسي، ثم القمم والتحديات موزّعة بحسب مراحل العمر، لتعرف من أين تبدأ القراءة."],"name-numerology":["ما الفرق بين ما تريده في داخلك وما يظهر للناس من اسمك؟","أدخل اسمك وتاريخ ميلادك. تعرض القراءة ثلاثة أرقام من الاسم: التعبير والرغبة والشخصية، وتفصلها عن رقم مسار الحياة المحسوب من الميلاد."],"destiny-matrix":["ما هو الدرس الصعب الذي يتكرر في حياتك دائماً؟\nلماذا تعود إلى نفس الدائرة؟\nوما الموهبة التي لم تدرك قيمتها بعد؟","تُبنى المصفوفة من تاريخ ميلادك، وتعرض دلالات شخصيتك ومواهبك وعلاقاتك وأنماط حياتك."],"destiny-matrix-child":["متى يبادر طفلك من تلقاء نفسه، ومتى يحتاج إلى وقت أو تشجيع؟\nما الذي يوقظ فضوله؟\nوكيف تدعمه دون أن تطفئ شخصيته؟","تُبنى المصفوفة من تاريخ ميلاد الطفل، وتعرض دلالات طباعه ومواهبه وطرق الدعم المناسبة له."],"destiny-matrix-compatibility":["هل تتفقان بسهولة على الهدف وتختلفان في طريقة الوصول إليه؟\nما الذي يجذبكما إلى بعضكما؟\nولماذا يعود الخلاف نفسه بينكما؟","تجمع المصفوفة تاريخَي ميلادكما، وتعرض دلالات الانسجام والتحديات في العلاقة والمال والتواصل."],"life-path-compatibility":["هل تبادر أنت بينما يحتاج الطرف الآخر إلى وقت قبل أن يقرر؟","أدخل تاريخَي الميلاد لمقارنة رقمَي مسار الحياة. ستقرأ كيف يتعامل كل منكما مع الاختلاف، وأين يلتقي إيقاعكما في القرارات اليومية."],"synastry":["لماذا يكون الكلام سهلًا بينكما، بينما يحتاج الاتفاق على بعض الأمور إلى جهد؟","تضع خريطة التوافق خريطتي الميلاد جنبًا إلى جنب، وتقارن زوايا كواكب كل شخص مع كواكب الآخر. مثلًا، تشرح اتصال زهرة أحدكما بزحل الآخر، مع بقاء مواضع كل خريطة مستقلة."],"composite-chart":["ما الطابع الذي يظهر للعلاقة عندما تكونان معًا؟","نأخذ نقطة المنتصف بين موضعَي الشمس، ثم القمر وبقية الكواكب، ونرسم منها خريطة واحدة للعلاقة. ابدأ بقراءة شمسها وقمرها وبيوتها بدل مقارنة كواكبكما واحدًا بواحد."],"vedic-marriage-match":["أين تتقاربان في الطبع والإيقاع، وأين تختلفان؟","يقارن نظام الأشتاكوتا منزلَي القمر في خريطتيكما عبر ثمانية محاور من أصل 36 نقطة. تعرض النتيجة كل محور على حدة، إلى جانب قراءة موضع المريخ في كل خريطة."],"saju":["أي عنصر يصف نقطة البداية في خريطتك: الخشب أم النار أم الأرض أم المعدن أم الماء؟","يرتّب الساجو سنة الميلاد وشهره ويومه وساعته في أربعة أعمدة. ابدأ بعنصر الذات المستخرج من عمود اليوم، ثم انظر إلى توزيع العناصر الخمسة حوله."],"nine-star-ki":["ما نجمتك الأساسية، وما الذي يختلف بين نجمتي السنة والشهر؟","يحوّل نظام تسع النجوم الياباني تاريخ ميلادك إلى أرقام مرتبطة بالعناصر الخمسة. ابدأ بنجمة السنة، ثم قارنها بنجمة الشهر وموقعها في الدورة السنوية."],"zi-wei-dou-shu":["كيف يبدو بيت النفس في خريطتك، وأين تظهر المهنة والشراكة؟","يعرض زي وي دو شو مواقع النجوم في اثني عشر بيتًا وفق بيانات الميلاد. ابدأ ببيت النفس ثم انتقل إلى البيت الذي تريد فهمه، بدل قراءة النجوم كلها منفصلة عن مواضعها."],"gene-keys":["لماذا يظهر نفس المفتاح في موضعين ولا تُقرأ دلالته بالطريقة نفسها؟","توزّع الخريطة أحد عشر موضعًا على مسارات التفعيل والزهرة واللؤلؤة. اقرأ رقم المفتاح والخط معًا، ثم انظر إلى اسم الموضع لتعرف أي جانب تستكشفه."],"tree-of-life":["أين تقع الشمس والطالع على شجرة حياتك، وماذا يربط بين الدوائر؟","تضع الخريطة مواضع الميلاد على دوائر موزّعة على ثلاثة أعمدة. ابدأ بطريق الشمس أو طريق الطالع، ثم تتبّع الدوائر التي يمر بها كل مسار."],"vedic-chart":["أي برج كان يصعد في الأفق لحظة ميلادك، وفي أي منزل نجمي كان قمرك؟","أدخل تاريخ الميلاد ووقته ومكانه لرؤية خريطتك الفيدية. ابدأ بالطالع والبيوت، ثم انظر إلى منزل القمر «النكشاترا» قبل الانتقال إلى الخرائط المقسّمة أو الفترات الكوكبية."],"vedic-d1-rashi":["أين تبدأ قراءة خريطتك الفيدية قبل التفرّع إلى خرائط الزواج والمهنة؟","راشي D1 هي خريطة الميلاد الأساسية. فيها ترى الطالع وحاكمه وتوزيع الكواكب على الأبراج والبيوت، وهي المرجع الذي تعود إليه عند قراءة أي خريطة فرعية."],"vedic-varga-charts":["إذا كان سؤالك عن الارتباط أو المهنة، فأي خريطة تفتح أولًا؟","انطلق من خريطة راشي D1، ثم اختر الخريطة المخصّصة لسؤالك: نافامشا D9 للارتباط أو داشامشا D10 للمهنة مثلًا. يُستخدم وقت الميلاد في حساب هذه التقسيمات."],"vedic-d9-navamsa":["كيف تُقرأ الشراكة في خريطتك حين تنظر إليها من زاوية مختلفة عن خريطة الميلاد؟","تقسم نافامشا D9 كل برج إلى تسعة أجزاء. اقرأ فيها مواضع الكواكب المرتبطة بالزواج والالتزام، ثم قارن حال الكوكب نفسه في راشي D1 ونافامشا D9."],"vedic-d2-hora":["ماذا تضيف خريطة هورا إلى قراءة المال والموارد في خريطة الميلاد؟","تقسم هورا D2 كل برج إلى جزأين، وتعيد توزيع الكواكب وفق هذا التقسيم. انظر إلى مواضعها بجانب بيت المال في راشي D1 لتقرأ طريقة التعامل مع الموارد."],"vedic-d3-drekkana":["كيف تبادر عندما يكون عليك أن تتصرّف، وأين يظهر دور الإخوة؟","تقسم دريكانا D3 كل برج إلى ثلاثة أجزاء. اقرأ مواضع الكواكب فيها إلى جانب البيت الثالث في D1 عندما تريد استكشاف الإخوة أو المبادرة والمهارات العملية."],"vedic-d4-chaturthamsha":["ما الفرق بين قراءة البيت في خريطة الميلاد وقراءته في خريطة الاستقرار؟","تقسم تشاتورثامشا D4 كل برج إلى أربعة أجزاء. تفتح قراءة أضيق للسكن والعقار والاستقرار، وتُقارن مع البيت الرابع في خريطة راشي."],"vedic-d5-panchamsha":["إذا برز دورك وسط مجموعة، فمن أين يبدأ تأثيرك فيها؟","تعيد بانتشامشا D5 ترتيب مواضع الكواكب بتقسيم البرج إلى خمسة أجزاء. تُقرأ فيها موضوعات النفوذ والحضور إلى جانب الخريطة الأساسية."],"vedic-d6-shashthamsha":["عندما تتكرر ضغوط اليوم، ما الجزء الذي يستحق أن تبدأ منه القراءة؟","تقسم شاشثامشا D6 البرج إلى ستة أجزاء. تنظر المدرسة من خلالها إلى أنماط الضغط والتحديات اليومية، مع الرجوع إلى مواضعها في خريطة الميلاد."],"vedic-d7-saptamsha":["كيف تُقرأ موضوعات الأبناء والرعاية في خريطة مستقلة؟","تقسم سابتامشا D7 البرج إلى سبعة أجزاء. ابدأ بمواضعها المرتبطة بالأبناء والرعاية ثم ارجع إلى البيت الخامس في خريطة راشي."],"vedic-d8-ashtamsha":["ما الذي تضيفه أشتامشا إلى قراءة الفترات التي يتغير فيها اتجاه الأمور؟","تستخدم أشتامشا D8 ثمانية أجزاء لكل برج لتكوين خريطة فرعية. قارن مواضعها بخريطة الميلاد عند قراءة التحوّلات وما يظهر خلالها."],"vedic-d10-dashamsha":["كيف يُقرأ العمل الذي تؤديه، وما الذي تُعرف به في مجالك؟","تقسم داشامشا D10 كل برج إلى عشرة أجزاء. تُقرأ فيها المهنة والمسؤولية والسمعة، وتُقارن مع البيت العاشر وحاكمه في راشي D1."],"vedic-d11-ekadashamsha":["من أين تأتي الفرص: من عملك المباشر أم من الدوائر التي تنتمي إليها؟","تقرأ إيكاداشامشا D11 المكاسب والدوائر المساندة، وتستخدم هذه الأداة طريقة رامان في التقسيم. قارنها بالبيت الحادي عشر في خريطة الميلاد."],"vedic-d12-dvadashamsha":["ما الذي يختلف حين تقرأ علاقة الوالدين والجذور في خريطة مخصّصة؟","تقسم دوادشامشا D12 كل برج إلى اثني عشر جزءًا. اعرضها إلى جانب راشي D1 لقراءة مواضع الوالدين والأصل العائلي بتفصيل أكبر."],"vedic-d16-shodashamsha":["أين تظهر موضوعات الراحة والتنقّل خارج القراءة العامة لخريطة الميلاد؟","تقسم شوداشامشا D16 كل برج إلى ستة عشر جزءًا. تُستخدم لقراءة المركبات والراحة المادية وما يرتبط بهما من مواضع في خريطتك."],"vedic-d20-vimshamsha":["أين تبدأ قراءة الممارسة الروحية في الفلك الفيدي؟","تعيد فيمشامشا D20 حساب المواضع بتقسيم البرج إلى عشرين جزءًا. ابدأ بالمواضع المرتبطة بالممارسة والالتزام، واقرأها إلى جانب الخريطة الأساسية."],"vedic-d24-siddhamsha":["هل يظهر التعلّم في خريطتك العامة بالطريقة نفسها في خريطة التعليم؟","تقسم سيدهامشا D24 كل برج إلى أربعة وعشرين جزءًا. تُقرأ فيها الدراسة والمعرفة، ثم تُقارن مواضعها بما يظهر في راشي D1."],"vedic-d27-bhamsha":["ماذا تعرض خريطة القوة حين تُقرأ بعيدًا عن عنوان البرج وحده؟","تعرض بهامشا D27 مواضع الكواكب بعد تقسيم الأبراج إلى سبعة وعشرين جزءًا. تستخدمها المدرسة لقراءة موضوعات القوة والتحمّل إلى جانب راشي."],"vedic-d30-trimshamsha":["أين تبحث عن تفاصيل التحديات التي لا تظهر من النظرة الأولى؟","تستخدم تريمشامشا D30 تقسيمًا خاصًا للأبراج في القراءة الفيدية. تُقرأ فيها مواضع التحديات والأعباء إلى جانب دلالاتها في خريطة الميلاد."],"vedic-d40-khavedamsha":["ما المواضع التي تُقرأ من خلالها عوامل التيسير والتعقيد؟","تعرض خافيدامشا D40 طبقة فرعية من تقسيم الأبراج إلى أربعين جزءًا. قارن مواضعها براشي، واستخدم وقت الميلاد الأقرب إلى الدقة عند الحساب."],"vedic-d45-akshavedamsha":["كيف تضيف خريطة أكشافيدامشا طبقة أخرى إلى قراءة الاختيارات؟","تعيد D45 تحديد المواضع بتقسيم كل برج إلى خمسة وأربعين جزءًا. اقرأها إلى جانب D1، لأن تغيير وقت الميلاد قد يغيّر بعض المواضع التي تراها هنا."],"vedic-d60-shashtiamsha":["لماذا يمكن أن يتغيّر شكل خريطتين بفارق دقائق في وقت الميلاد؟","تقسم شاشتيامشا D60 كل برج إلى ستين جزءًا. تُستخدم لقراءة الأنماط العميقة بجانب راشي، ولهذا تهم دقة وقت الميلاد قبل مقارنة المواضع."],"vedic-moon-chart":["ماذا يتغيّر في قراءة البيوت إذا بدأت من القمر بدل الطالع؟","تضع تشاندرا لاغنا برج القمر في البيت الأول وتعيد ترتيب البيوت انطلاقًا منه. قارنها بخريطة راشي لتقرأ ما يبرز عند البدء من القمر."],"vedic-sun-chart":["ماذا ترى في البيوت عندما يكون برج الشمس هو نقطة البداية؟","تضع سوريا لاغنا برج الشمس في البيت الأول. الكواكب لا تنتقل من أبراجها؛ الذي يتغيّر هو ترتيب البيوت وطريقة قراءة الحضور والإرادة فيها."],"vedic-dasha":["أي كوكب يحكم الفترة الحالية، ومتى تتبدّل إلى الفترة التالية؟","يبدأ حساب داشا فيمشوتاري من موضع القمر عند الميلاد. سترى تواريخ الفترات الكبرى والصغرى، ويمكنك قراءة الكوكب الذي تبدأ وتنتهي عنده كل فترة."],"vedic-pratyantar":["إذا كنت تعرف فترة الداشا الصغرى، فما الذي يوضحه المستوى التالي؟","تقسّم براتيانتر داشا كل فترة صغرى إلى فترات أقصر. تُظهر الأداة اسم كوكب كل فترة وتواريخها داخل ترتيب الداشا الأكبر."],"vedic-nakshatra":["في أي منزل نجمي كان القمر، وفي أي ربع منه تحديدًا؟","تعرض الأداة نكشاترا القمر والبادا، أي ربع ذلك المنزل. ابدأ بموقع القمر نفسه، ثم اقرأ اسم المنزل وحاكمه وصلته بحساب الداشا."],"vedic-shadbala":["لماذا يحصل كوكبان على درجتي قوة مختلفتين رغم أن كليهما في موضع بارز؟","تجمع شادبالا ستة مقاييس لقوة الكواكب، منها قوة الموضع والاتجاه والزمن. اقرأ المجموع لكل كوكب ثم انظر إلى البنود التي رفعت درجته أو خفّضتها."],"vedic-ashtakavarga":["أي برج يجمع نقاطًا أكثر، وهل تأتي من الكواكب نفسها؟","تُظهر أشتاكافارغا النقاط بحسب البرج والكوكب، ثم تجمعها في جدول عام. ابدأ بالمجموع لتعرف كيف تتوزع النقاط، ثم افتح جدول الكوكب الذي تريد مقارنته."],"vedic-sade-sati":["متى يدخل زحل البرج السابق لقمر ميلادك، ومتى يخرج من البرج التالي؟","يعرض الحساب مراحل سادِه ساتي الثلاث بحسب عبور زحل حول برج قمر الميلاد الفيدي. يمكنك مقارنة حدود كل مرحلة بدل قراءة الفترة كلها كتوقيت واحد."],"vedic-varshaphala":["ماذا يتغيّر في خريطتك السنوية الفيدية عندما تعود الشمس إلى موضعها؟","اختر السنة بعد إدخال بيانات الميلاد. تُحسب عودة الشمس إلى موضعها النجمي، وتعرض الخريطة طالع السنة ونقطة المونثا وسيد السنة."],"astrological-transit":["أي بيت في خريطة ميلادك تمرّ به الكواكب الآن، وما الزوايا التي تصنعها؟","أدخل بيانات ميلادك واختر يوم العبور. ستقارن مواضع الكواكب في ذلك اليوم بخريطة ميلادك، وتقرأ كل زاوية بين كوكب عابر وموضع ميلادي."],"annual-return":["ما الفرق بين طالع ميلادك وطالع السنة التي تختارها؟","أدخل بيانات الميلاد واختر سنة القراءة. تعرض الأداة خريطة عودة الشمس وبيوتها، لتقارن طالع السنة وموضع الشمس بطالعك ومواضعك الأصلية."],"solar-return":["حين تعود الشمس إلى درجتها وقت ميلادك، في أي بيت تقع هذه المرة؟","اختر سنة العودة بعد إدخال بيانات الميلاد. تُرسم خريطة اللحظة التي تعود فيها الشمس إلى درجتها الأصلية، فتقرأ طالع تلك السنة ومواضع الكواكب فيها."],"lunar-return":["عندما يعود القمر إلى موضعه، ماذا يتغيّر في بيوت الخريطة؟","تُحسب العودة القمرية عند رجوع القمر إلى درجة ميلاده، كل شهر تقريبًا. قارن بيت القمر والطالع في خريطة العودة بمواضعهما في خريطة الميلاد."],"planetary-returns":["متى يصل الكوكب مرة أخرى إلى الدرجة التي كان فيها يوم ولادتك؟","أدخل بيانات الميلاد وحدد الكوكب والفترة التي تريد فحصها. تأتي النتيجة بتاريخ العودة وخريطة توقيتها، لتقارنها بخريطتك الأساسية."],"secondary-progressions":["كيف تُقرأ تغيّرات خريطتك إذا قابل كل يوم بعد الولادة سنة من عمرك؟","يعتمد التقدّم الثانوي على قاعدة يوم مقابل سنة. اختر تاريخ القراءة لترى المواقع المتقدّمة، ثم قارن القمر المتقدّم والاتصالات بخريطة الميلاد."],"solar-arc":["ما الزوايا التي تظهر عندما تتحرك خريطتك كلها بالمقدار نفسه؟","يُحسب القوس من حركة الشمس المتقدّمة ثم يضاف إلى مواضع الخريطة. اختر تاريخ القراءة لترى الاتصالات بين المواضع الموجّهة والمواضع الأصلية."],"draconic-chart":["كيف يبدو ترتيب الكواكب عندما تبدأ القياس من العقدة الشمالية؟","تُعاد معايرة درجات الخريطة بحيث تصبح العقدة الشمالية عند بداية الحمل. قارن المواضع الناتجة بأبراج خريطة الميلاد الأصلية لترى الفرق بين المرجعين."],"annual-profections":["أي بيت يتقدّم في سنة عمرك، ومن الكوكب الذي يحكمه؟","ينتقل التوجيه السنوي بيتًا واحدًا في كل عيد ميلاد. حدّد السنة لتعرف البيت النشط وبرجه وحاكمه، ثم ارجع إلى موضع ذلك الحاكم في خريطة الميلاد."],"eclipses":["في أي بيت من خريطتك تقع درجة هذا الكسوف أو الخسوف؟","بعد إدخال بيانات الميلاد، تُقارن درجة الكسوف أو الخسوف ببيوتك ومواضع كواكبك. ابدأ بالبيت، ثم انظر إن كانت الدرجة قريبة من نقطة ميلادية."],"lunar-nodes":["في أي برج وبيت تقع كل من العقدتين في خريطة ميلادك؟","تعرض الحاسبة درجتي العقدتين الشمالية والجنوبية، وهما نقطتا تقاطع مدار القمر مع مسار الشمس الظاهري. اقرأ البرج والبيت معًا لتتبّع المحور في الخريطة."]};
+  const FORM_PROMPTS={"life-path":["لماذا ترتاح إلى بعض الطرق حتى لو كانت أصعب من غيرها؟\nما الدرس الذي يعيدك إلى نقطة البداية؟\nوأين تكمن قوتك التي لم تستثمرها بعد؟","يُحسب رقم مسار الحياة من تاريخ ميلادك، وتعرض الخريطة دلالات شخصيتك ومواهبك والقمم والتحديات في مراحل عمرك."],"name-numerology":["ما الفرق بين ما تريده في داخلك وما يظهر للناس من اسمك؟","أدخل اسمك وتاريخ ميلادك. تعرض القراءة ثلاثة أرقام من الاسم: التعبير والرغبة والشخصية، وتفصلها عن رقم مسار الحياة المحسوب من الميلاد."],"destiny-matrix":["ما هو الدرس الصعب الذي يتكرر في حياتك دائماً؟\nلماذا تعود إلى نفس الدائرة؟\nوما الموهبة التي لم تدرك قيمتها بعد؟","تُبنى المصفوفة من تاريخ ميلادك، وتعرض دلالات شخصيتك ومواهبك وعلاقاتك وأنماط حياتك."],"destiny-matrix-child":["متى يبادر طفلك من تلقاء نفسه، ومتى يحتاج إلى وقت أو تشجيع؟\nما الذي يوقظ فضوله؟\nوكيف تدعمه دون أن تطفئ شخصيته؟","تُبنى المصفوفة من تاريخ ميلاد الطفل، وتعرض دلالات طباعه ومواهبه وطرق الدعم المناسبة له."],"destiny-matrix-compatibility":["هل تتفقان بسهولة على الهدف وتختلفان في طريقة الوصول إليه؟\nما الذي يجذبكما إلى بعضكما؟\nولماذا يعود الخلاف نفسه بينكما؟","تجمع المصفوفة تاريخَي ميلادكما، وتعرض دلالات الانسجام والتحديات في العلاقة والمال والتواصل."],"life-path-compatibility":["هل تبادر أنت بينما يحتاج الطرف الآخر إلى وقت قبل أن يقرر؟\nما الذي يجمعكما رغم اختلافكما؟\nوأين تحتاجان إلى فهم بعضكما أكثر؟","تقارن خريطة التوافق رقمَي مسار الحياة، وتعرض دلالات الانسجام والاختلاف وطريقة التواصل واتخاذ القرارات بينكما."],"synastry":["لماذا يكون الكلام سهلًا بينكما، بينما يحتاج الاتفاق على بعض الأمور إلى جهد؟","تضع خريطة التوافق خريطتي الميلاد جنبًا إلى جنب، وتقارن زوايا كواكب كل شخص مع كواكب الآخر. مثلًا، تشرح اتصال زهرة أحدكما بزحل الآخر، مع بقاء مواضع كل خريطة مستقلة."],"composite-chart":["ما الطابع الذي يظهر للعلاقة عندما تكونان معًا؟","نأخذ نقطة المنتصف بين موضعَي الشمس، ثم القمر وبقية الكواكب، ونرسم منها خريطة واحدة للعلاقة. ابدأ بقراءة شمسها وقمرها وبيوتها بدل مقارنة كواكبكما واحدًا بواحد."],"vedic-marriage-match":["أين تتقاربان في الطبع والإيقاع، وأين تختلفان؟","يقارن نظام الأشتاكوتا منزلَي القمر في خريطتيكما عبر ثمانية محاور من أصل 36 نقطة. تعرض النتيجة كل محور على حدة، إلى جانب قراءة موضع المريخ في كل خريطة."],"saju":["أي عنصر يصف نقطة البداية في خريطتك: الخشب أم النار أم الأرض أم المعدن أم الماء؟","يرتّب الساجو سنة الميلاد وشهره ويومه وساعته في أربعة أعمدة. ابدأ بعنصر الذات المستخرج من عمود اليوم، ثم انظر إلى توزيع العناصر الخمسة حوله."],"nine-star-ki":["ما نجمتك الأساسية، وما الذي يختلف بين نجمتي السنة والشهر؟","يحوّل نظام تسع النجوم الياباني تاريخ ميلادك إلى أرقام مرتبطة بالعناصر الخمسة. ابدأ بنجمة السنة، ثم قارنها بنجمة الشهر وموقعها في الدورة السنوية."],"zi-wei-dou-shu":["كيف يبدو بيت النفس في خريطتك، وأين تظهر المهنة والشراكة؟","يعرض زي وي دو شو مواقع النجوم في اثني عشر بيتًا وفق بيانات الميلاد. ابدأ ببيت النفس ثم انتقل إلى البيت الذي تريد فهمه، بدل قراءة النجوم كلها منفصلة عن مواضعها."],"gene-keys":["لماذا يظهر نفس المفتاح في موضعين ولا تُقرأ دلالته بالطريقة نفسها؟","توزّع الخريطة أحد عشر موضعًا على مسارات التفعيل والزهرة واللؤلؤة. اقرأ رقم المفتاح والخط معًا، ثم انظر إلى اسم الموضع لتعرف أي جانب تستكشفه."],"tree-of-life":["أين تقع الشمس والطالع على شجرة حياتك، وماذا يربط بين الدوائر؟","تضع الخريطة مواضع الميلاد على دوائر موزّعة على ثلاثة أعمدة. ابدأ بطريق الشمس أو طريق الطالع، ثم تتبّع الدوائر التي يمر بها كل مسار."],"vedic-chart":["أي برج كان يصعد في الأفق لحظة ميلادك، وفي أي منزل نجمي كان قمرك؟","أدخل تاريخ الميلاد ووقته ومكانه لرؤية خريطتك الفيدية. ابدأ بالطالع والبيوت، ثم انظر إلى منزل القمر «النكشاترا» قبل الانتقال إلى الخرائط المقسّمة أو الفترات الكوكبية."],"vedic-d1-rashi":["أين تبدأ قراءة خريطتك الفيدية قبل التفرّع إلى خرائط الزواج والمهنة؟","راشي D1 هي خريطة الميلاد الأساسية. فيها ترى الطالع وحاكمه وتوزيع الكواكب على الأبراج والبيوت، وهي المرجع الذي تعود إليه عند قراءة أي خريطة فرعية."],"vedic-varga-charts":["إذا كان سؤالك عن الارتباط أو المهنة، فأي خريطة تفتح أولًا؟","انطلق من خريطة راشي D1، ثم اختر الخريطة المخصّصة لسؤالك: نافامشا D9 للارتباط أو داشامشا D10 للمهنة مثلًا. يُستخدم وقت الميلاد في حساب هذه التقسيمات."],"vedic-d9-navamsa":["كيف تُقرأ الشراكة في خريطتك حين تنظر إليها من زاوية مختلفة عن خريطة الميلاد؟","تقسم نافامشا D9 كل برج إلى تسعة أجزاء. اقرأ فيها مواضع الكواكب المرتبطة بالزواج والالتزام، ثم قارن حال الكوكب نفسه في راشي D1 ونافامشا D9."],"vedic-d2-hora":["ماذا تضيف خريطة هورا إلى قراءة المال والموارد في خريطة الميلاد؟","تقسم هورا D2 كل برج إلى جزأين، وتعيد توزيع الكواكب وفق هذا التقسيم. انظر إلى مواضعها بجانب بيت المال في راشي D1 لتقرأ طريقة التعامل مع الموارد."],"vedic-d3-drekkana":["كيف تبادر عندما يكون عليك أن تتصرّف، وأين يظهر دور الإخوة؟","تقسم دريكانا D3 كل برج إلى ثلاثة أجزاء. اقرأ مواضع الكواكب فيها إلى جانب البيت الثالث في D1 عندما تريد استكشاف الإخوة أو المبادرة والمهارات العملية."],"vedic-d4-chaturthamsha":["ما الفرق بين قراءة البيت في خريطة الميلاد وقراءته في خريطة الاستقرار؟","تقسم تشاتورثامشا D4 كل برج إلى أربعة أجزاء. تفتح قراءة أضيق للسكن والعقار والاستقرار، وتُقارن مع البيت الرابع في خريطة راشي."],"vedic-d5-panchamsha":["إذا برز دورك وسط مجموعة، فمن أين يبدأ تأثيرك فيها؟","تعيد بانتشامشا D5 ترتيب مواضع الكواكب بتقسيم البرج إلى خمسة أجزاء. تُقرأ فيها موضوعات النفوذ والحضور إلى جانب الخريطة الأساسية."],"vedic-d6-shashthamsha":["عندما تتكرر ضغوط اليوم، ما الجزء الذي يستحق أن تبدأ منه القراءة؟","تقسم شاشثامشا D6 البرج إلى ستة أجزاء. تنظر المدرسة من خلالها إلى أنماط الضغط والتحديات اليومية، مع الرجوع إلى مواضعها في خريطة الميلاد."],"vedic-d7-saptamsha":["كيف تُقرأ موضوعات الأبناء والرعاية في خريطة مستقلة؟","تقسم سابتامشا D7 البرج إلى سبعة أجزاء. ابدأ بمواضعها المرتبطة بالأبناء والرعاية ثم ارجع إلى البيت الخامس في خريطة راشي."],"vedic-d8-ashtamsha":["ما الذي تضيفه أشتامشا إلى قراءة الفترات التي يتغير فيها اتجاه الأمور؟","تستخدم أشتامشا D8 ثمانية أجزاء لكل برج لتكوين خريطة فرعية. قارن مواضعها بخريطة الميلاد عند قراءة التحوّلات وما يظهر خلالها."],"vedic-d10-dashamsha":["كيف يُقرأ العمل الذي تؤديه، وما الذي تُعرف به في مجالك؟","تقسم داشامشا D10 كل برج إلى عشرة أجزاء. تُقرأ فيها المهنة والمسؤولية والسمعة، وتُقارن مع البيت العاشر وحاكمه في راشي D1."],"vedic-d11-ekadashamsha":["من أين تأتي الفرص: من عملك المباشر أم من الدوائر التي تنتمي إليها؟","تقرأ إيكاداشامشا D11 المكاسب والدوائر المساندة، وتستخدم هذه الأداة طريقة رامان في التقسيم. قارنها بالبيت الحادي عشر في خريطة الميلاد."],"vedic-d12-dvadashamsha":["ما الذي يختلف حين تقرأ علاقة الوالدين والجذور في خريطة مخصّصة؟","تقسم دوادشامشا D12 كل برج إلى اثني عشر جزءًا. اعرضها إلى جانب راشي D1 لقراءة مواضع الوالدين والأصل العائلي بتفصيل أكبر."],"vedic-d16-shodashamsha":["أين تظهر موضوعات الراحة والتنقّل خارج القراءة العامة لخريطة الميلاد؟","تقسم شوداشامشا D16 كل برج إلى ستة عشر جزءًا. تُستخدم لقراءة المركبات والراحة المادية وما يرتبط بهما من مواضع في خريطتك."],"vedic-d20-vimshamsha":["أين تبدأ قراءة الممارسة الروحية في الفلك الفيدي؟","تعيد فيمشامشا D20 حساب المواضع بتقسيم البرج إلى عشرين جزءًا. ابدأ بالمواضع المرتبطة بالممارسة والالتزام، واقرأها إلى جانب الخريطة الأساسية."],"vedic-d24-siddhamsha":["هل يظهر التعلّم في خريطتك العامة بالطريقة نفسها في خريطة التعليم؟","تقسم سيدهامشا D24 كل برج إلى أربعة وعشرين جزءًا. تُقرأ فيها الدراسة والمعرفة، ثم تُقارن مواضعها بما يظهر في راشي D1."],"vedic-d27-bhamsha":["ماذا تعرض خريطة القوة حين تُقرأ بعيدًا عن عنوان البرج وحده؟","تعرض بهامشا D27 مواضع الكواكب بعد تقسيم الأبراج إلى سبعة وعشرين جزءًا. تستخدمها المدرسة لقراءة موضوعات القوة والتحمّل إلى جانب راشي."],"vedic-d30-trimshamsha":["أين تبحث عن تفاصيل التحديات التي لا تظهر من النظرة الأولى؟","تستخدم تريمشامشا D30 تقسيمًا خاصًا للأبراج في القراءة الفيدية. تُقرأ فيها مواضع التحديات والأعباء إلى جانب دلالاتها في خريطة الميلاد."],"vedic-d40-khavedamsha":["ما المواضع التي تُقرأ من خلالها عوامل التيسير والتعقيد؟","تعرض خافيدامشا D40 طبقة فرعية من تقسيم الأبراج إلى أربعين جزءًا. قارن مواضعها براشي، واستخدم وقت الميلاد الأقرب إلى الدقة عند الحساب."],"vedic-d45-akshavedamsha":["كيف تضيف خريطة أكشافيدامشا طبقة أخرى إلى قراءة الاختيارات؟","تعيد D45 تحديد المواضع بتقسيم كل برج إلى خمسة وأربعين جزءًا. اقرأها إلى جانب D1، لأن تغيير وقت الميلاد قد يغيّر بعض المواضع التي تراها هنا."],"vedic-d60-shashtiamsha":["لماذا يمكن أن يتغيّر شكل خريطتين بفارق دقائق في وقت الميلاد؟","تقسم شاشتيامشا D60 كل برج إلى ستين جزءًا. تُستخدم لقراءة الأنماط العميقة بجانب راشي، ولهذا تهم دقة وقت الميلاد قبل مقارنة المواضع."],"vedic-moon-chart":["ماذا يتغيّر في قراءة البيوت إذا بدأت من القمر بدل الطالع؟","تضع تشاندرا لاغنا برج القمر في البيت الأول وتعيد ترتيب البيوت انطلاقًا منه. قارنها بخريطة راشي لتقرأ ما يبرز عند البدء من القمر."],"vedic-sun-chart":["ماذا ترى في البيوت عندما يكون برج الشمس هو نقطة البداية؟","تضع سوريا لاغنا برج الشمس في البيت الأول. الكواكب لا تنتقل من أبراجها؛ الذي يتغيّر هو ترتيب البيوت وطريقة قراءة الحضور والإرادة فيها."],"vedic-dasha":["أي كوكب يحكم الفترة الحالية، ومتى تتبدّل إلى الفترة التالية؟","يبدأ حساب داشا فيمشوتاري من موضع القمر عند الميلاد. سترى تواريخ الفترات الكبرى والصغرى، ويمكنك قراءة الكوكب الذي تبدأ وتنتهي عنده كل فترة."],"vedic-pratyantar":["إذا كنت تعرف فترة الداشا الصغرى، فما الذي يوضحه المستوى التالي؟","تقسّم براتيانتر داشا كل فترة صغرى إلى فترات أقصر. تُظهر الأداة اسم كوكب كل فترة وتواريخها داخل ترتيب الداشا الأكبر."],"vedic-nakshatra":["في أي منزل نجمي كان القمر، وفي أي ربع منه تحديدًا؟","تعرض الأداة نكشاترا القمر والبادا، أي ربع ذلك المنزل. ابدأ بموقع القمر نفسه، ثم اقرأ اسم المنزل وحاكمه وصلته بحساب الداشا."],"vedic-shadbala":["لماذا يحصل كوكبان على درجتي قوة مختلفتين رغم أن كليهما في موضع بارز؟","تجمع شادبالا ستة مقاييس لقوة الكواكب، منها قوة الموضع والاتجاه والزمن. اقرأ المجموع لكل كوكب ثم انظر إلى البنود التي رفعت درجته أو خفّضتها."],"vedic-ashtakavarga":["أي برج يجمع نقاطًا أكثر، وهل تأتي من الكواكب نفسها؟","تُظهر أشتاكافارغا النقاط بحسب البرج والكوكب، ثم تجمعها في جدول عام. ابدأ بالمجموع لتعرف كيف تتوزع النقاط، ثم افتح جدول الكوكب الذي تريد مقارنته."],"vedic-sade-sati":["متى يدخل زحل البرج السابق لقمر ميلادك، ومتى يخرج من البرج التالي؟","يعرض الحساب مراحل سادِه ساتي الثلاث بحسب عبور زحل حول برج قمر الميلاد الفيدي. يمكنك مقارنة حدود كل مرحلة بدل قراءة الفترة كلها كتوقيت واحد."],"vedic-varshaphala":["ماذا يتغيّر في خريطتك السنوية الفيدية عندما تعود الشمس إلى موضعها؟","اختر السنة بعد إدخال بيانات الميلاد. تُحسب عودة الشمس إلى موضعها النجمي، وتعرض الخريطة طالع السنة ونقطة المونثا وسيد السنة."],"astrological-transit":["أي بيت في خريطة ميلادك تمرّ به الكواكب الآن، وما الزوايا التي تصنعها؟","أدخل بيانات ميلادك واختر يوم العبور. ستقارن مواضع الكواكب في ذلك اليوم بخريطة ميلادك، وتقرأ كل زاوية بين كوكب عابر وموضع ميلادي."],"annual-return":["ما الفرق بين طالع ميلادك وطالع السنة التي تختارها؟","أدخل بيانات الميلاد واختر سنة القراءة. تعرض الأداة خريطة عودة الشمس وبيوتها، لتقارن طالع السنة وموضع الشمس بطالعك ومواضعك الأصلية."],"solar-return":["حين تعود الشمس إلى درجتها وقت ميلادك، في أي بيت تقع هذه المرة؟","اختر سنة العودة بعد إدخال بيانات الميلاد. تُرسم خريطة اللحظة التي تعود فيها الشمس إلى درجتها الأصلية، فتقرأ طالع تلك السنة ومواضع الكواكب فيها."],"lunar-return":["عندما يعود القمر إلى موضعه، ماذا يتغيّر في بيوت الخريطة؟","تُحسب العودة القمرية عند رجوع القمر إلى درجة ميلاده، كل شهر تقريبًا. قارن بيت القمر والطالع في خريطة العودة بمواضعهما في خريطة الميلاد."],"planetary-returns":["متى يصل الكوكب مرة أخرى إلى الدرجة التي كان فيها يوم ولادتك؟","أدخل بيانات الميلاد وحدد الكوكب والفترة التي تريد فحصها. تأتي النتيجة بتاريخ العودة وخريطة توقيتها، لتقارنها بخريطتك الأساسية."],"secondary-progressions":["كيف تُقرأ تغيّرات خريطتك إذا قابل كل يوم بعد الولادة سنة من عمرك؟","يعتمد التقدّم الثانوي على قاعدة يوم مقابل سنة. اختر تاريخ القراءة لترى المواقع المتقدّمة، ثم قارن القمر المتقدّم والاتصالات بخريطة الميلاد."],"solar-arc":["ما الزوايا التي تظهر عندما تتحرك خريطتك كلها بالمقدار نفسه؟","يُحسب القوس من حركة الشمس المتقدّمة ثم يضاف إلى مواضع الخريطة. اختر تاريخ القراءة لترى الاتصالات بين المواضع الموجّهة والمواضع الأصلية."],"draconic-chart":["كيف يبدو ترتيب الكواكب عندما تبدأ القياس من العقدة الشمالية؟","تُعاد معايرة درجات الخريطة بحيث تصبح العقدة الشمالية عند بداية الحمل. قارن المواضع الناتجة بأبراج خريطة الميلاد الأصلية لترى الفرق بين المرجعين."],"annual-profections":["أي بيت يتقدّم في سنة عمرك، ومن الكوكب الذي يحكمه؟","ينتقل التوجيه السنوي بيتًا واحدًا في كل عيد ميلاد. حدّد السنة لتعرف البيت النشط وبرجه وحاكمه، ثم ارجع إلى موضع ذلك الحاكم في خريطة الميلاد."],"eclipses":["في أي بيت من خريطتك تقع درجة هذا الكسوف أو الخسوف؟","بعد إدخال بيانات الميلاد، تُقارن درجة الكسوف أو الخسوف ببيوتك ومواضع كواكبك. ابدأ بالبيت، ثم انظر إن كانت الدرجة قريبة من نقطة ميلادية."],"lunar-nodes":["في أي برج وبيت تقع كل من العقدتين في خريطة ميلادك؟","تعرض الحاسبة درجتي العقدتين الشمالية والجنوبية، وهما نقطتا تقاطع مدار القمر مع مسار الشمس الظاهري. اقرأ البرج والبيت معًا لتتبّع المحور في الخريطة."]};
   const heroSelectors={mform:'.mxp-head',lpform:'.lpx-head','mxk-form':'.lpx-head','mxc-form':'.lpx-head',
     'synastry-form':'.lpx-head','cp-form':'.cpx-head','vm-form':'.cpx-head','eam-form':'.eam-hero',
     'sj-form':'.mxp-head','kg-form':'.mxp-head','zw-form':'.mxp-head','gk-form':'.mxp-head','tol-form':'.mxp-head'};
@@ -622,7 +743,9 @@
   const matrixHeroEntries=[
     ['matrix','destiny-matrix','mform','.mxp-head','مصفوفة القدر'],
     ['matrix-compat','destiny-matrix-compatibility','mxc-form','.lpx-head','توافق مصفوفة القدر'],
-    ['matrix-child','destiny-matrix-child','mxk-form','.lpx-head','مصفوفة الطفل']
+    ['matrix-child','destiny-matrix-child','mxk-form','.lpx-head','مصفوفة الطفل'],
+    ['lifepath','life-path','lpform','.lpx-head','مسار الحياة'],
+    ['lifepath-compat','life-path-compatibility','synastry-form','.lpx-head','توافق مسارات الحياة']
   ];
   const matrixHeroIds=new Set(matrixHeroEntries.map(x=>x[0]));
   const matrixPrepared=new WeakSet();
@@ -662,7 +785,7 @@
     }
   }
   function syncHero(c,f,out,sec){
-    if(sec&&matrixHeroIds.has(sec.id)){prepareMatrixHeroes();return;}
+    if(sec&&matrixHeroIds.has(sec.id)&&guidePath!=='name-numerology'){prepareMatrixHeroes();return;}
     const key=c&&sec&&guideKey(c,sec), info=key&&PRECALC_GUIDES[key];
     const copy=key&&FORM_PROMPTS[key];
     const host=c&&sec&&qs(sec,heroSelectors[c.form]);
@@ -1057,6 +1180,7 @@
       if(out.dataset.vh==='expert'){mount?.card.remove();views.delete(out);return;}
     }
     if(isMatrix(c))prepareMatrixReadings(out);
+    if(isLifePath(c))prepareLifeReadings(out);
     const model=data(c,out,sec,f),key=JSON.stringify(model);
     let card=mount?.card;
     if(!card?.isConnected||mount.key!==key||(isMatrix(c)&&matrixMap(out)&&!matrixMap(out).hasAttribute('data-aqrb-matrix-flat'))){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
