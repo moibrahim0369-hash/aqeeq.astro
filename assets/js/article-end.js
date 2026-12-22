@@ -37,17 +37,22 @@
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i][0].test(hay)) return TOOLS[i];
     return null;
   }
+  function isArticlePage(){return !!document.documentElement.getAttribute('data-aq-article');}
+  function toolHref(href){
+    if(!isArticlePage())return href;
+    return ({'#karmic':'/karmic-tail/','#year2027':'/vedic-year-2027/','#saju':'/saju/','#kigaku':'/nine-star-ki/','#ziwei':'/zi-wei-dou-shu/','#matrix':'/destiny-matrix/','#lifepath':'/life-path/','#compat':'/synastry/','#astro-maps':'/astrological-transit/','#chart':'/natal-chart/'})[href]||href;
+  }
   function build(a, all) {
     var sec = el('section', 'aq-rel'); sec.setAttribute('aria-label', 'محتوى ذو صلة');
     sec.appendChild(el('h2', 'aq-rel-h', 'محتوى ذو صلة'));
     var tool = pickTool(a);
     if (tool) {
-      var t = el('a', 'aq-rel-item aq-rel-tool'); t.href = tool[1];
+      var t = el('a', 'aq-rel-item aq-rel-tool'); t.href = toolHref(tool[1]);
       var tx = el('span', 'aq-rel-t'); tx.appendChild(el('small', null, 'أداة ذات صلة')); tx.appendChild(el('b', null, tool[2]));
       t.appendChild(tx); var ic = el('span', 'aq-rel-ic'); ic.innerHTML = ARR; t.appendChild(ic); sec.appendChild(t);
     }
     pickSimilar(a, all).forEach(function (x) {
-      var r = el('a', 'aq-rel-item'); r.href = '#featured-content/' + x.slug;
+      var r = el('a', 'aq-rel-item'); r.href = isArticlePage()?'/articles/'+encodeURIComponent(x.slug)+'/':'#featured-content/' + x.slug;
       if (x.coverImage) { var th = el('span', 'aq-rel-img'); var im = document.createElement('img'); im.src = x.coverImage; im.alt = x.coverAlt || ''; im.loading = 'lazy'; im.decoding = 'async'; th.appendChild(im); r.appendChild(th); }
       var tx = el('span', 'aq-rel-t'); tx.appendChild(el('small', null, x.category)); tx.appendChild(el('b', null, x.title));
       r.appendChild(tx); var ic = el('span', 'aq-rel-ic'); ic.innerHTML = ARR; r.appendChild(ic); sec.appendChild(r);

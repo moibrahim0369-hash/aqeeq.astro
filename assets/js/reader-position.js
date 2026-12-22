@@ -2,7 +2,7 @@
    Never force restoration on a new navigation or after the visitor starts interacting. */
 (function(){
   if(window.__aqReaderPosition)return;window.__aqReaderPosition=true;
-  var key='aqReaderPositionV7',legacy='aqReaderPositionV6',reloadKey='aqHomeReloadPositionV7',timer=0,restoring=false,stopRestore=null,going=false,refreshing=false,dirty=false,interaction=0;
+  var key='aqReaderPositionV7',legacy='aqReaderPositionV6',reloadKey='aqHomeReloadPositionV7',timer=0,restoring=false,stopRestore=null,going=true,refreshing=false,dirty=false,interaction=0,firstShow=true;
   var rails=['#dfx .dfx-trk','#dfx .aq-hr-signs','#nowtr .nt-track','.aq-strip'];
   function urlKey(){var u=new URL(location.href);u.searchParams.delete('_r');if(/^\/(?:index\.html)?$/.test(u.pathname)&&/^(#|#home)?$/.test(u.hash))u.hash='';return u.pathname+u.search+u.hash;}
   function panels(){return [].slice.call(document.querySelectorAll('section.sec[id],main>section[id]')).filter(function(el){return el.getClientRects().length&&el.clientHeight>0&&el.scrollHeight>el.clientHeight+3&&/auto|scroll/.test(getComputedStyle(el).overflowY);});}
@@ -77,7 +77,17 @@
       var pending=restoring;if(stopRestore)stopRestore(false);if(!pending)capture();var saved=stored();try{if(saved)sessionStorage.setItem(reloadKey,JSON.stringify({url:urlKey(),at:Date.now(),state:saved}));}catch(e){}refreshing=true;location.reload();
     }).catch(function(){});
   }
-  function onShow(e){going=false;var n=performance.getEntriesByType('navigation')[0];var release=false;try{var p=JSON.parse(sessionStorage.getItem(reloadKey)||'null');release=!!(p&&p.url===urlKey()&&Date.now()-p.at<60000);}catch(e){}if(e.persisted||release||n&&(n.type==='back_forward'||n.type==='reload'))restore();if(e.persisted)checkHomeBuild();}
+  function onShow(e){
+    // Scroll events from parser-time panel mounts can precede pageshow.
+    // Until the initial navigation is known, never overwrite the existing
+    // history slot with the empty panel position (e.g. forward to forecasts).
+    var initial=firstShow;firstShow=false;going=false;
+    var n=performance.getEntriesByType('navigation')[0],release=false;
+    try{var p=JSON.parse(sessionStorage.getItem(reloadKey)||'null');release=!!(p&&p.url===urlKey()&&Date.now()-p.at<60000);}catch(e){}
+    if((e.persisted||release||n&&(n.type==='back_forward'||n.type==='reload'))&&(!initial||!interaction||e.persisted))restore();
+    else if(initial&&interaction)capture();
+    if(e.persisted)checkHomeBuild();
+  }
   window.addEventListener('pageshow',onShow);
   window.addEventListener('popstate',function(){if(stored())restore();});
   if(document.readyState==='complete')onShow({persisted:false});

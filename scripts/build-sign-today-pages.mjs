@@ -4,6 +4,7 @@
    لا نصوص جديدة هنا؛ الصفحة قالب فقط، والنص يأتي من المكتبة نفسها. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { renderPublicReading } from './lib/public-reading-shell.mjs';
 import { buildForecastSnapshots } from './lib/forecast-snapshot.mjs';
 
@@ -12,6 +13,7 @@ const PUBLIC_SHELL = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 import { SIGNS, STYLE_TAG, forecastNav, signCalendarLink } from './lib/forecast-navigation.mjs';
 
 const snapshots = buildForecastSnapshots(ROOT);
+const signLiveVersion = 'sha256-' + createHash('sha256').update(fs.readFileSync(path.join(ROOT,'assets/js/sign-live-texts.js'))).digest('hex').slice(0,16);
 
 // Evergreen explanation of the same relative-house calculation used by AqSignDaily.compose.
 function houseGuide(name, signIndex) {
@@ -81,7 +83,7 @@ ${houseGuide(name, i)}
 </main>
 <script src="../../../astronomy.min.js?v=202612091150"></script>
 <script src="../../../assets/js/astro-engine.js?v=202612091150"></script>
-<script src="../../../assets/js/sign-live-texts.js?v=202612091150"></script>
+<script src="../../../assets/js/sign-live-texts.js?v=${signLiveVersion}"></script>
 <script src="../../../assets/js/sign-question.js?v=202612091150"></script>
 <script src="../../../assets/js/sign-daily.js?v=202612091150"></script>
 <script>
