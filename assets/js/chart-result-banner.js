@@ -322,6 +322,40 @@
       try{await exportCard(c,out,model);status.textContent='تم تنزيل البطاقة.'}catch(e){status.textContent=e.message||'تعذّر تنزيل البطاقة.'}
       finally{btn.disabled=false}
     });
+    if(c.out==='mresult'){
+      // Compact Matrix-only presentation. Keep the existing action handlers and
+      // complete model for the native image export; the chart engine is untouched.
+      card.classList.add('aqrb-matrix-compact');
+      heading.textContent='مصفوفة قدرك';
+      heading.dir='rtl';
+      heading.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
+      const intro=el('p','aqrb-matrix-intro','اقرأ الأرقام ومحاور الطاقة في خريطتك.');
+      const profile=el('div','aqrb-matrix-profile'), details=el('dl','aqrb-matrix-details');
+      const nameRow=el('div','aqrb-matrix-row');
+      const name=el('dd','',model.name||'بدون اسم');name.dir='auto';
+      nameRow.append(el('dt','','الاسم'),name);
+      const birthday=el('div','aqrb-matrix-row'), value=el('dd');
+      const birth=el('bdi','',model.items.find(([k])=>k==='الميلاد')?.[1]||'—');birth.dir='ltr';
+      value.append(birth);birthday.append(el('dt','','تاريخ الميلاد'),value);
+      const edit=qs(ctrl,'[data-aqrb-action="edit"]'), fresh=qs(ctrl,'[data-aqrb-action="new"]');
+      function icon(button,label,path){
+        button.textContent='';
+        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+        svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');
+        svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+        const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);svg.append(line);
+        button.append(svg,el('span','',label));
+      }
+      icon(edit,'تعديل','M14 5l5 5M4 20l4-1 12-12a2.1 2.1 0 0 0-3-3L5 16l-1 4Z');
+      icon(fresh,'إضافة خريطة جديدة','M12 5v14M5 12h14');
+      icon(btn,'استخراج بطاقة المصفوفة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
+      edit.setAttribute('aria-label','تعديل بيانات الميلاد');
+      value.append(edit);
+      details.append(nameRow,birthday);profile.append(details,ctrl,status);
+      card.append(intro,profile);
+      return card;
+    }
     if(model.pair.length){
       const pairs=el('div','aqrb-people');
       for(const person of model.pair){
