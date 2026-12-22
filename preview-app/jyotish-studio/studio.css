@@ -97,3 +97,70 @@ body{background:#f8f5ec}
  .jContents a{text-decoration:none}
  .jBookSlot{orphans:2;widows:2}
 }
+
+/* Western natal calculator parity. Scoped to the expert workspace, not the printed book. */
+@font-face{font-family:AqNatalCairo;src:url("fonts/aqeeq-natal-cairo.woff2") format("woff2");font-style:normal;font-weight:200 1000;font-display:swap}
+@media screen{
+ #jyotish{--natal-card:#fffefa;--natal-tile:#fbf7ee;--natal-line:#e4d7bd;--natal-gold:#c9a35a;--natal-ink:#493c41;--natal-button:linear-gradient(115deg,#e5d5ae 0%,#f5e9ce 45%,#d9c799 100%)}
+ #jyotish .jHead{border:0;box-shadow:none;background:transparent;padding:22px 12px 15px;border-radius:0}
+ #jyotish .jHead h1{font-family:AqNatalCairo,Tahoma,sans-serif;font-size:clamp(29px,5vw,43px);font-weight:800;line-height:1.35}
+ #jyotish .jHead::after{background:linear-gradient(90deg,transparent,#b9975b,transparent)}
+ #jyotish .jNotice{font-size:12px;background:transparent;border:0;margin:0 0 6px;padding:4px;text-align:center;color:#685b51}
+ #jyotish .jDemo{max-width:760px;margin:0 auto 12px;border-color:#ebe0d2;border-radius:16px;box-shadow:none;background:#fffefa;padding:10px 14px}
+ #jyotish .jDemo p{font-size:12px;margin-block:3px}
+ #jyotish .jDemo .jPrimary{background:#f7eddb;color:#513c38;border:1px solid #d6c39d}
+ #jyotish .jTabs{max-width:760px;margin-inline:auto;background:#fbf7ee;border-color:#e4d7bd}
+ #jyotish .jTabs button{font-family:AqNatalCairo,Tahoma,sans-serif;font-weight:730}
+ #jyotish .jTabs button.on{background:#6f3750;color:#fff}
+ #jyotish .jClient{color:#51454b;background:var(--natal-card);border:1px solid #ebe0d2;border-radius:24px;padding:30px;box-shadow:0 8px 30px #252b3510}
+ #jyotish .jClient .jTitle{justify-content:center;margin:0 0 4px;text-align:center}
+ #jyotish .jClient .jTitle h2{color:#202024;font:620 20px/1.5 AqNatalCairo,Tahoma,sans-serif}
+ #jyotish .jClient .jTitle>.jMuted{display:none}
+ #jyotish .jFormIntro{text-align:center;font-size:13px;margin:0 0 13px}
+ #jyotish .jNatalPerson{min-width:0;display:block;border:0;background:none;padding:0;margin:0 0 14px}
+ #jyotish .jNatalPerson>legend{font:750 14px/1.5 AqNatalCairo,Tahoma,sans-serif;color:#6a3750;padding:0 0 8px}
+ #jyotish .jNatalPanels{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0}
+ #jyotish .jNatalPanel{min-width:0;background:var(--natal-tile);border:1px solid var(--natal-line);border-radius:24px;padding:15px;box-shadow:inset 0 1px 0 #fff,0 8px 30px #252b3509}
+ #jyotish .jNatal-person,#jyotish .jNatal-settings{grid-column:1/-1}
+ #jyotish .jNatalPanel h3{display:flex;align-items:center;gap:7px;margin:0 0 10px;font:780 14px/1.45 AqNatalCairo,Tahoma,sans-serif;color:#664f3e}
+ #jyotish .jNatalPanel h3 svg{color:#8b633e;flex:none}
+ #jyotish .jNatalPanel label,#jyotish .jBirthLabel{font:720 13px/1.4 AqNatalCairo,Tahoma,sans-serif;color:#57474a;margin:0 0 6px}
+ #jyotish .jNatalPanel :is(input,select){display:block;box-sizing:border-box;font:600 14px/1.4 AqNatalCairo,Tahoma,sans-serif;color:var(--natal-ink);background:#fff;border:1px solid var(--natal-gold);border-radius:13px;min-height:46px;padding:0 10px;box-shadow:0 1px 4px #4a14241a;width:100%;min-width:0;max-width:100%}
+ #jyotish .jNatalPanel input::placeholder{color:#7a6a64;opacity:1}
+ #jyotish .jNatalPanel :is(input,select):focus-visible{outline:2px solid #c9a35a;outline-offset:1px;border-color:#8a5a1f}
+ #jyotish .jBirthParts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+ #jyotish .jBirthParts select{padding-inline:5px;text-align:center;font-size:13px}
+ #jyotish .jBirthParts:last-child{margin-bottom:0}
+ #jyotish .jPlaceMeta{font-size:11px;line-height:1.55;color:#695a50;overflow-wrap:anywhere;margin:7px 0}
+ #jyotish .jNatalPanel .jPlace{background:transparent;border:0;padding:0;margin:8px 0 0}
+ #jyotish .jNatalPanel .jPlace summary{color:#6d3d4d;font-size:12px;font-weight:600;padding:3px 0}
+ #jyotish .jNatalSettings{display:grid;grid-template-columns:.9fr 1fr 1.35fr;gap:8px;align-items:stretch}
+ #jyotish .jNatalSettings>div{background:#fff;border:1px solid #e4d7bd;border-radius:12px;padding:6px 10px;display:grid;align-content:center;gap:4px}
+ #jyotish .jNatalSettings>div span{font-size:11px;color:#6d5c53}
+ #jyotish .jNatalSettings>div strong{font-size:.83rem;color:#4e3b3e}
+ #jyotish .jNatalSettings>label{margin:0}
+ #jyotish .jFormActions{display:flex;flex-direction:column;gap:7px;align-items:center}
+ #jyotish .jClient .jCalc{width:min(100%,420px);min-height:48px;padding:11px 20px;border-radius:15px;border:1px solid #d7c69e;background:var(--natal-button);color:#3e3c32;font:790 15px/1.4 AqNatalCairo,Tahoma,sans-serif;box-shadow:inset 0 1px 0 #fff,0 5px 15px #a38b5214}
+ #jyotish .jTemplateButton{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:3px 12px;color:#633b47;font-size:12px}
+ #jyotish .jStatus{text-align:center}
+ #jyotish .jReading{border-top:1px solid #d4b880}
+ #jyotish .jReading .jTitle h2,#jyotish .jReport h2,#jyotish .jSection>summary strong{font-family:AqNatalCairo,Tahoma,sans-serif}
+ #jyotish .jSection{border-radius:18px;border-color:#e3d5ba;background:#fffcf5;box-shadow:0 4px 14px #48351b0a}
+ #jyotish .jSection>summary{gap:11px;min-height:62px;color:#542b3d;background:linear-gradient(180deg,#fffdf8,#fbf5e9)}
+ #jyotish .jSection[open]>summary{background:#f5ead7;border-bottom:1px solid #e4d4b4}
+ #jyotish .jSection .jIcon{border:1px solid #dbc79e;color:#764659;background:#faf0dd;border-radius:11px;box-shadow:none}
+ #jyotish .jChevron{color:#765741;background:#f2e6ce;border:1px solid #e5d1ab;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;line-height:1}
+ #jyotish .jTopic{background:#fffdf8;border-radius:13px;border-color:#eadcc0}
+ #jyotish .jTopic[open]>summary{background:#f7edde;border-color:#eadcc0}
+ #jyotish .jReport{border-color:#e3d5ba;background:#fffefa}
+}
+@media screen and (max-width:650px){
+ #jyotish{padding-inline:12px}
+ #jyotish .jClient{padding:14px}
+ #jyotish .jNatalPanels{grid-template-columns:1fr;gap:10px}
+ #jyotish .jNatalPanel{padding:12px;border-radius:19px}
+ #jyotish .jNatalSettings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #jyotish .jNatalSettings>label{grid-column:1/-1}
+ #jyotish .jNatalPanel :is(input,select){font-size:16px}
+ #jyotish .jBirthParts select{padding-inline:3px;font-size:14px}
+}
