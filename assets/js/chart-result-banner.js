@@ -420,10 +420,8 @@
       icon(btn,'حفظ الخريطة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
       edit.setAttribute('aria-label','تعديل بيانات الميلاد');
       value.append(edit);
-      details.append(nameRow,birthday);profile.append(details,ctrl);
+      details.append(nameRow,birthday);profile.append(details,ctrl,status);
       card.append(intro,profile);
-      const chartActions=el('div','aqrb-matrix-chart-actions');
-      chartActions.append(el('strong','aqrb-matrix-ready','خريطتك جاهزة'),btn,status);
       const diagram=qs(out,'#aqm-map svg.aqm-svg');
       const map=diagram?.closest('#aqm-map');
       if(map){
@@ -432,8 +430,8 @@
         // Flatten this generated result's frame without touching the SVG.
         for(const [prop,value] of [['box-shadow','none'],['border','0'],['background','transparent'],['padding','0']])
           map.style.setProperty(prop,value,'important');
-        diagram.after(chartActions);
-      }else card.append(chartActions);
+        map.setAttribute('data-aqrb-matrix-flat','');
+      }
       return card;
     }
     if(model.pair.length){
@@ -894,7 +892,7 @@
     }
     const model=data(c,out,sec,f),key=JSON.stringify(model);
     let card=mount?.card;
-    if(!card?.isConnected||mount.key!==key||(c.out==='mresult'&&qs(out,'#aqm-map svg.aqm-svg')&&!qs(out,'#aqm-map .aqrb-matrix-chart-actions'))){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
+    if(!card?.isConnected||mount.key!==key||(c.out==='mresult'&&qs(out,'#aqm-map svg.aqm-svg')&&!qs(out,'#aqm-map[data-aqrb-matrix-flat]'))){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
     for(const x of qa(sec,c.legacy)){
       // Existing controls retain their handlers for the legacy form and native image export.
       if(x!==card&&!x.contains(card))suppressLegacy(x,c);
