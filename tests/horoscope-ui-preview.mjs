@@ -208,6 +208,11 @@ try{
     await sheet.locator('.aqm-foot-close').click();
     await sheet.waitFor({state:'hidden'});
     await featured.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
+    // A background reading refresh after the sheet closes must not discard
+    // keyboard focus by detaching and reattaching the native card rail.
+    await page.evaluate(()=>window.__aqSignsRerender?.());
+    await featured.and(page.locator(':focus')).waitFor({state:'attached',timeout:5000});
+
    }
    const metrics=await page.evaluate(()=>{const tabs=[...document.querySelectorAll('#panel .sgday-tab-row button:not([hidden])')],wrap=document.querySelector('#signs>.wrap').getBoundingClientRect();return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,wrapLeft:wrap.left,wrapRight:wrap.right,tabRows:new Set(tabs.map(x=>Math.round(x.getBoundingClientRect().top))).size,tabMin:Math.min(...tabs.map(x=>x.getBoundingClientRect().height)),bar:getComputedStyle(document.querySelector('#panel .sgday-tab-row')).backgroundColor,active:getComputedStyle(document.querySelector('#panel .sgday-tab-row button[aria-selected=true]')).backgroundImage}});
    assert(metrics.wrapLeft>=-2&&metrics.wrapRight<=width+2,JSON.stringify(metrics));

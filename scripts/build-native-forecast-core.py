@@ -33,6 +33,16 @@ workerfile=root/'assets/js/native-forecast-ingress-worker.js';emit(workerfile,wo
 producer='''  const _forecastIngressRoute = /^\\/daily-horoscope(?:\\/(?:index\\.html)?)?$/.test(location.pathname);
   let _forecastIngressWorker, _forecastIngressFailed=false, _forecastIngressSeq=0;
   const _forecastIngressPending=new Map();
+  function _refreshForecastIngress() {
+    if(location.hash!=='#signs'||signCur<0)return;
+    // The day and editorial panels are owned by the native UI. Keep their
+    // existing nodes (and modal triggers) mounted while timing becomes ready.
+    if(panel.classList.contains('sgday-open')||panel.classList.contains('sgf-open')){
+      const L=signLive(signCur);sgDailyLive={index:signCur,items:[...L.near,...L.mid,...L.far]};
+      return;
+    }
+    window.__aqSignsRerender?.();
+  }
   function _queueForecastIngress(ms) {
     if(!_forecastIngressRoute||location.hash!=='#signs'||_forecastIngressFailed||typeof Worker!=='function')return false;
     const day=Math.floor(ms/864e5);
@@ -42,13 +52,13 @@ producer='''  const _forecastIngressRoute = /^\\/daily-horoscope(?:\\/(?:index\\
         _forecastIngressWorker=new Worker('''+repr(url)+''');
         _forecastIngressWorker.onmessage=e=>{
           const data=e.data, day=Math.floor(data.ms/864e5);
-          if(data.error){_forecastIngressFailed=true;_forecastIngressPending.clear();_forecastIngressWorker.terminate();_forecastIngressWorker=null;try{window.__aqSignsRerender?.();}catch(_){}return;}
+          if(data.error){_forecastIngressFailed=true;_forecastIngressPending.clear();_forecastIngressWorker.terminate();_forecastIngressWorker=null;try{_refreshForecastIngress();}catch(_){}return;}
           if(_forecastIngressPending.get(day)!==data.id)return;
           _forecastIngressPending.delete(day);
           for(const k of Object.keys(HORIZON)){const dk=k+':'+day;if(!(dk in _ingMemo))_ingMemo[dk]=data.next[k];if(!(dk in _prvMemo))_prvMemo[dk]=data.prev[k];}
-          if(location.hash==='#signs'&&day===Math.floor(Date.now()/864e5)){try{window.__aqSignsRerender?.();window.AqUpGlyphs?.();}catch(_){}}
+          if(location.hash==='#signs'&&day===Math.floor(Date.now()/864e5)){try{_refreshForecastIngress();window.AqUpGlyphs?.();}catch(_){}}
         };
-        _forecastIngressWorker.onerror=()=>{_forecastIngressFailed=true;_forecastIngressPending.clear();try{_forecastIngressWorker.terminate();}catch(_){} _forecastIngressWorker=null;try{window.__aqSignsRerender?.();window.AqUpGlyphs?.();}catch(_){}};
+        _forecastIngressWorker.onerror=()=>{_forecastIngressFailed=true;_forecastIngressPending.clear();try{_forecastIngressWorker.terminate();}catch(_){} _forecastIngressWorker=null;try{_refreshForecastIngress();window.AqUpGlyphs?.();}catch(_){}};
       }
       const id=++_forecastIngressSeq;_forecastIngressPending.set(day,id);_forecastIngressWorker.postMessage({id,ms});return true;
     } catch(e){_forecastIngressFailed=true;return false;}
@@ -62,6 +72,22 @@ core=src[:a]+new+src[z:]
 old='const brief = ing ? `حتى ${d(ing.ms)} ثم ${SIGNS[ing.sign].n}` : "";'
 rep='const brief = ing ? `حتى ${d(ing.ms)} ثم ${SIGNS[ing.sign].n}` : (_forecastIngressRoute&&!_forecastIngressFailed&&_forecastIngressPending.has(Math.floor(ms/864e5)) ? "جارٍ حساب موعد الانتقال…" : "");'
 assert core.count(old)==1;core=core.replace(old,rep)
+# Non-worker asynchronous text refreshes can also detach an already focused
+# native panel. Restore keyboard focus only if the user was focused inside the
+# panel before the update and the focus was actually lost.
+old='if (panel && panel.innerHTML) renderSign();'
+rep="""if (panel && panel.innerHTML) {
+      const active=panel.contains(document.activeElement)?document.activeElement:null;
+      const key=active?.getAttribute('data-sgrow'), sub=active?.getAttribute('data-sgsub'), id=active?.id;
+      renderSign();
+      if(active)queueMicrotask(()=>{
+        if(document.activeElement!==document.body&&document.activeElement!==document.documentElement)return;
+        const candidate=active.isConnected?active:[...panel.querySelectorAll('[data-sgrow],[data-sgsub],[id]')].find(x=>(key&&x.getAttribute('data-sgrow')===key)||(sub&&x.getAttribute('data-sgsub')===sub)||(id&&x.id===id));
+        if(candidate?.getClientRects().length)candidate.focus({preventScroll:true});
+      });
+    }"""
+assert core.count(old)==1
+core=core.replace(old,rep)
 # No model or arithmetic minification, formatting only.
 out=subprocess.check_output([args.terser,'--format','comments=/@license|@preserve/'],input=core.encode());out=out+b'\n' if not out.endswith(b'\n') else out;emit(root/'assets/js/aq-native-forecast-core.min.js',out)
 print('worker',len(worker.encode()),'core',len(src.encode()),'->',len(out))
