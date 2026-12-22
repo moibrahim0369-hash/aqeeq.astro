@@ -27,3 +27,8 @@ for (const [mode,groups] of Object.entries(S.catalog)){
 assert.equal(entries.length,236);
 assert.equal(S.catalog.individual.length,16);assert.equal(S.catalog.pair.length,7);assert.equal(S.catalog.forecast.length,4);
 console.log("PASS: 236 stable editorial destinations and 40 report presets across all three modes.");
+for(const groups of Object.values(S.catalog))for(const g of groups){const mapped=S.chapterMaps(g.id);assert.ok(mapped.length);assert.ok(mapped.every(n=>S.maps.includes(n)&&S.chartLabel(n)));}
+assert.deepEqual(S.chapterMaps("love"),[1,9]);
+assert.deepEqual(S.chapterMaps("charts",[{id:"charts-3"}]),S.maps);
+assert.deepEqual(S.chapterMaps("charts",[{id:"charts-2"}]),[1,"moon","sun"]);
+console.log("PASS: all 27 chapters map to the existing 22 chart views.");

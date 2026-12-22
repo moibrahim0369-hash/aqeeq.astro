@@ -66,3 +66,9 @@ assert.throws(()=>P.calendarRange(sb,a,"multi","2027-01-01","2040-01-01"));
 const rangeRows=E.forecast(sb,a,custom,"range",0,F);
 assert.ok(rangeRows.some(x=>x[0]==="الفترة المحددة"));
 console.log("PASS: daily, weekly, custom and invalid date ranges.");
+for(const n of [...new Set([...S.chapterMaps("love"),...S.chapterMaps("wealth"),...S.chapterMaps("career"),...S.chapterMaps("education")])]){
+ const m=a.adapter.chart(n),label=S.chartLabel(n);
+ assert.match(sb.AqVedicChart.svg(m,label),/vc-north/);
+ assert.match(sb.AqVedicChart.svgSouth(m,label),/vc-south/);
+}
+console.log("PASS: chapter-mapped real natal charts render north and south SVGs.");

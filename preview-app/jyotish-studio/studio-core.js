@@ -158,6 +158,13 @@ function presetTopics(mode,id){
  return p?catalog[mode].filter(g=>p.groups.includes(g.id)).flatMap(g=>g.topics.map(t=>t.id)):[];
 }
 const maps=[1,2,3,4,5,6,7,8,9,10,11,12,16,20,24,27,30,40,45,60,"moon","sun"];
+const chartNames={1:"الخريطة الميلادية الأساسية",2:"المال والموارد",3:"الإخوة والمبادرة",4:"السكن والممتلكات",5:"النفوذ والتأثير",6:"الضغوط والعقبات",7:"الأبناء والإبداع",8:"التحولات",9:"النافامشا والشراكة",10:"المهنة والمكانة",11:"المكاسب",12:"الوالدان والجذور",16:"الراحة والموارد",20:"الروحانية",24:"التعليم والمعرفة",27:"القوة والتحمل",30:"المحن والتحديات",40:"الموروث",45:"الموروث والاختيارات",60:"الأنماط العميقة",moon:"خريطة القمر",sun:"خريطة الشمس"};
+const chapterMapIndex={charts:maps,birth:[1,12],identity:[1,"moon","sun"],love:[1,9],karma:[1,12,40,45,60],dosha:[1,9],wealth:[1,2,4,11],career:[1,10],family:[1,3,7,12],spirit:[1,9,20],education:[1,24],cycles:[1,9],summary:[1],social:[1,10,11],travel:[1,4,9],wellbeing:[1,6,8,30],chemistry:[1,9],emotions:[1,"moon"],commitment:[1,9],pairkarma:[1,9],traditional:[1,9],pairtime:[1,9],socialpair:[1,10],annual:[1],monthly:[1],saturn:[1,"moon"],range:[1]};
+function chapterMaps(id,selected=null){
+ if(id==="charts"&&selected){const ids=new Set(selected.map(t=>t.id));return ids.has("charts-3")?maps.slice():[...new Set([1,...(ids.has("charts-2")?["moon","sun"]:[])])];}
+ return (chapterMapIndex[id]||[1]).slice();
+}
+function chartLabel(id){return (typeof id==="number"?"D"+id:id==="moon"?"Chandra":"Surya")+" · "+chartNames[id];}
 const clone=x=>JSON.parse(JSON.stringify(x));
 function section(mode,id){return (catalog[mode]||[]).find(g=>g.id===id);}
 function select(mode,ids){const set=new Set(ids);return (catalog[mode]||[]).flatMap(g=>g.topics.filter(t=>set.has(t.id)).map(t=>({...t,group:g.id,groupTitle:g.title,sources:g.sources})));}
@@ -183,5 +190,5 @@ function fromNatal(engine,natal){
   if(ch.known!==input.ch.known)throw Error("حالة وقت الميلاد غير متطابقة");
   return createAdapter(engine,{ch,natal:input});
 }
-return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics};
+return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chartLabel};
 });
