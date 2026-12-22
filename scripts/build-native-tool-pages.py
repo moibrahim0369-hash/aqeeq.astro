@@ -201,6 +201,11 @@ def project(shell, slug, item, guide_html=""):
             body,
         )
 
+    # Keep the approved guides on the calculators with in-place tool tabs.
+    if slug in ["destiny-matrix","destiny-matrix-compatibility","destiny-matrix-child","life-path","life-path-compatibility","synastry","composite-chart","vedic-marriage-match"]:
+        head = re.sub(r'<script\b[^>]*src="/assets/js/public-guide-footer\.js[^"]*"[^>]*></script>', '', head)
+        head += '\n<script defer src="/assets/js/public-guide-footer.js?v=3" data-aq-site-footer-rollout></script>\n'
+
     # A JS-disabled browser should still render the page-specific material and the real form.
     # Do not simulate calculations or alter native focus/selection.
     head += STYLES + (

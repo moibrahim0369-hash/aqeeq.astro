@@ -50,4 +50,16 @@
     display:block!important;color:#762d47!important;font:700 clamp(19px,4.8vw,24px)/1.4 Cairo,Tahoma,sans-serif!important;
     margin-block-end:4px!important;
   }
+  /* The Matrix tabs keep the original short introduction and long article,
+     but read as one white guide, with a single shared gold separator. */
+  html body [data-aq-sf-native-guide] .aq-sf-tab-intro {
+    margin-inline:0!important;max-width:none!important;
+  }
+  html body [data-aq-sf-native-guide] .aq-sf-tab-intro > .aq-sf-page-guide {
+    margin:20px 0 0!important;padding:16px 0 0!important;
+    border-block-start:1px solid #e8ebe5!important;
+  }
+  html body [data-aq-sf-native-guide] .aq-sf-tab-intro > .aq-sf-page-guide::before {
+    content:none!important;display:none!important;
+  }
 }
