@@ -15,12 +15,12 @@
   function fit() {
     frame = 0;
     restore();
-    const below = Math.ceil(bar.getBoundingClientRect().bottom) + 8;
     const hash = location.hash.slice(1).split('/')[0];
     const section = hash && document.getElementById(hash);
     if (!section || section.parentElement !== main || section.id === 'home' || !section.classList.contains('sec')) return;
     const style = getComputedStyle(section);
     if (style.position !== 'fixed' || style.display === 'none') return;
+    const below = Math.ceil(bar.getBoundingClientRect().bottom) + 8;
     const top = parseFloat(style.top);
     const naturalPad = parseFloat(style.paddingTop) || 0;
     const pad = below - (Number.isFinite(top) ? top : 0);

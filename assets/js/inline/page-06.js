@@ -1403,7 +1403,9 @@ if (typeof window !== 'undefined') window.Astro = Astro;
 
   function fail(msg) { const el = $("#ferr"); el.textContent = msg; el.hidden = false; }
 
-  function calc() {
+  async function calc() {
+    const pendingForm = $("#cform");
+    if (pendingForm.getAttribute("aria-busy") === "true") return;
     $("#ferr").hidden = true;
     const gender = $("#f-gender").value;
     const date = $("#f-date").value;
@@ -1432,33 +1434,58 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       try { utcMs = Astro.localToUtcMs(y, m, d, hh, mm, c.tz); }
       catch (err) { return fail(err && err.code ? err.message : "المتصفح مش قادر يحسب التوقيت المحلي للمكان ده. جرّب الإدخال اليدوي."); }
     }
-    const ch = Astro.chart({ utcMs, lat, lon, hs: $("#f-hs").value, known });
-    const chosenCity = citySel.value === "manual" ? null : CITIES[+citySel.value];
-    LAST = { ch, name: $("#f-name").value.trim(), y, m, d, hh, mm, known, placeName, lat, lon, timeZone: chosenCity?.tz || "UTC", utcMs, gender };
-    /* الحاسبة الرئيسية كانت تحفظ المسودة المدفوعة فقط. لذلك كانت روابط D9
-       تصل إلى صفحة جديدة بلا بيانات. نحفظ نفس سياق الميلاد المحلي لكل الخرائط. */
+    // Give the browser a paint opportunity before the synchronous chart/render work.
+    // The existing formulas and validated input values are unchanged.
+    const selectedHouseSystem = $("#f-hs").value;
+    const selectedName = $("#f-name").value.trim();
+    const selectedCityValue = citySel.value;
+    const action = pendingForm.querySelector('button[type="submit"]');
+    const pendingRoute = location.hash;
+    const oldBusy = action?.getAttribute('aria-busy');
+    const oldDisabled = action?.disabled;
+    const spinner = document.createElement('span');
+    spinner.className = 'aq-natal-calculating';
+    spinner.setAttribute('aria-hidden','true');
+    Object.assign(spinner.style,{display:'inline-block',width:'1em',height:'1em',boxSizing:'border-box',border:'2px solid currentColor',borderInlineEndColor:'transparent',borderRadius:'50%',marginInlineStart:'8px',verticalAlign:'middle',flexShrink:'0'});
+    pendingForm.setAttribute('aria-busy','true');
+    if(action){action.disabled=true;action.setAttribute('aria-busy','true');action.appendChild(spinner);}
+    if(spinner.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) spinner.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:750,iterations:Infinity});
     try {
-      if (chosenCity && !(window.AqSession && AqSession.known && !AqSession.user)) {
-        const pad = x => String(x).padStart(2, "0");
-        localStorage.setItem("aq-last-birth-v1", JSON.stringify({ date: y + "-" + pad(m) + "-" + pad(d), time: known ? pad(hh) + ":" + pad(mm) : "", noTime: !known, city: chosenCity.n, name: LAST.name, gender }));
-      }
-    } catch (_) { }
-    document.dispatchEvent(new Event("aqeeq:natal-ready"));
-    // Keep the report draft on this device across the Paymob redirect; it is sent only
-    // after the user returns with a verified paid order and presses the report button.
-    try {
-      sessionStorage.setItem("aq-report-draft", JSON.stringify({
-        userName: LAST.name,
-        birthData: { year: y, month: m, day: d, hour: hh, minute: mm, known, placeName, lat, lon, utc: new Date(utcMs).toISOString(), houseSystem: ch.hs },
-        chartData: { bodies: ch.bodies.map(b => ({ key: b.key, lon: b.lon, speed: b.speed, retro: b.retro, sign: b.sign, house: b.house })), asc: ch.asc, mc: ch.mc, cusps: ch.cusps, hs: ch.hs, lat: ch.lat, lon: ch.lon, known: ch.known }
-      }));
-    } catch (_) { /* Private browsing/storage limits must not break chart calculation. */ }
-    renderResult(LAST); if (typeof isolateResultView === "function") isolateResultView("chart");
-    const r = $("#result"); r.hidden = false; r.style.display = "block";
-    const cf = $("#cform"); if (cf) { cf.hidden = true; cf.style.display = "none"; }
-    const chartIntro = document.querySelector("#chart .center"); if (chartIntro) { chartIntro.hidden = true; chartIntro.style.display = "none"; }
-    window.AqeeqGender?.apply(r, LAST.gender);
-    r.scrollIntoView({ behavior: "smooth" });
+      if(!document.hidden) await new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve();}};requestAnimationFrame(()=>requestAnimationFrame(finish));setTimeout(finish,60);});
+      if(!pendingForm.isConnected || pendingForm.hidden || location.hash!==pendingRoute) return;
+      const ch = Astro.chart({ utcMs, lat, lon, hs: selectedHouseSystem, known });
+      const chosenCity = selectedCityValue === "manual" ? null : CITIES[+selectedCityValue];
+      LAST = { ch, name: selectedName, y, m, d, hh, mm, known, placeName, lat, lon, timeZone: chosenCity?.tz || "UTC", utcMs, gender };
+      /* الحاسبة الرئيسية كانت تحفظ المسودة المدفوعة فقط. لذلك كانت روابط D9
+         تصل إلى صفحة جديدة بلا بيانات. نحفظ نفس سياق الميلاد المحلي لكل الخرائط. */
+      try {
+        if (chosenCity && !(window.AqSession && AqSession.known && !AqSession.user)) {
+          const pad = x => String(x).padStart(2, "0");
+          localStorage.setItem("aq-last-birth-v1", JSON.stringify({ date: y + "-" + pad(m) + "-" + pad(d), time: known ? pad(hh) + ":" + pad(mm) : "", noTime: !known, city: chosenCity.n, name: LAST.name, gender }));
+        }
+      } catch (_) { }
+      document.dispatchEvent(new Event("aqeeq:natal-ready"));
+      // Keep the report draft on this device across the Paymob redirect; it is sent only
+      // after the user returns with a verified paid order and presses the report button.
+      try {
+        sessionStorage.setItem("aq-report-draft", JSON.stringify({
+          userName: LAST.name,
+          birthData: { year: y, month: m, day: d, hour: hh, minute: mm, known, placeName, lat, lon, utc: new Date(utcMs).toISOString(), houseSystem: ch.hs },
+          chartData: { bodies: ch.bodies.map(b => ({ key: b.key, lon: b.lon, speed: b.speed, retro: b.retro, sign: b.sign, house: b.house })), asc: ch.asc, mc: ch.mc, cusps: ch.cusps, hs: ch.hs, lat: ch.lat, lon: ch.lon, known: ch.known }
+        }));
+      } catch (_) { /* Private browsing/storage limits must not break chart calculation. */ }
+      renderResult(LAST); if (typeof isolateResultView === "function") isolateResultView("chart");
+      const r = $("#result"); r.hidden = false; r.style.display = "block";
+      const cf = $("#cform"); if (cf) { cf.hidden = true; cf.style.display = "none"; }
+      const chartIntro = document.querySelector("#chart .center"); if (chartIntro) { chartIntro.hidden = true; chartIntro.style.display = "none"; }
+      window.AqeeqGender?.apply(r, LAST.gender);
+      r.scrollIntoView({ behavior: "smooth" });
+    } catch (error) {
+      fail("تعذّر حساب الخريطة الآن. راجع البيانات وحاول مرة أخرى.");
+    } finally {
+      spinner.remove();pendingForm.removeAttribute('aria-busy');
+      if(action){action.disabled=oldDisabled;if(oldBusy===null)action.removeAttribute('aria-busy');else action.setAttribute('aria-busy',oldBusy);}
+    }
   }
 
   /* ---------- خريطة التوافق الفلكي بين شخصين ---------- */
