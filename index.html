@@ -1,4 +1,17 @@
-<!DOCTYPE html><html data-aq-home-build="b6a35c6e7cf1c5f9dbdd" dir="rtl" lang="ar" data-aq-home-stable><head><meta charset="utf-8"><style id="aq-home-accessibility-repair">
+<!DOCTYPE html><html data-aq-home-build="d2528c500117c22bffd3" dir="rtl" lang="ar" data-aq-home-stable><head>
+<style id="aq-calculator-mode-placement">
+/* Keep the existing mode cards between the introduction and birth-data form.
+   First layer is intentional: override the older calculator opening order,
+   including locally cached layouts, without moving or rebuilding any form. */
+@layer aq-mode-placement {
+  #matrix:has(#mform:not([hidden])) .mxp-wrap > nav[data-matrix-mode-links],
+  #lifepath:has(#lpform:not([hidden])) .lpx-wrap > nav.lpm-modes {
+    order: -2 !important;
+    margin-block-end: 14px !important;
+  }
+}
+</style>
+<meta charset="utf-8"><style id="aq-home-accessibility-repair">
 @layer aqHomeAccessible {
   html[data-aqr="home"] #home #aqh-articles .aqh-article-txt .aqh-intro {color:#62554f!important;opacity:1!important;-webkit-text-fill-color:currentColor!important}
   html[data-aqr="home"] #site-footer #aq-ftr-news-form small a {text-decoration:underline!important;text-underline-offset:.18em!important;color:#365b46!important}
