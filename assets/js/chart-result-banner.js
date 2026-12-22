@@ -337,6 +337,89 @@
   }
   const isMatrix=c=>['mresult','mxc-result','mxk-result'].includes(c.out);
   const matrixMap=out=>qs(out,'#aqm-map,.mxm-map');
+  // Inline reading is a presentation adapter. The original renderer and its
+  // eager hydration remain the sole source of all readings and access rules.
+  const matrixReadingLists=new WeakSet();
+  const matrixHints={mresult:'اضغط على أي قسم لقراءة تفسير مصفوفتك.', 'mxc-result':'اضغط على أي قسم لقراءة تفسير مصفوفة التوافق.', 'mxk-result':'اضغط على أي قسم لقراءة تفسير مصفوفة طفلك.'};
+  function prepareMatrixReadings(out){
+    const list=qs(out,'.aqm-accordion-container');
+    if(!list)return;
+    const hint=qs(out,'.aqm-hint:not([data-aq-matrix-inline-hint])'),own=qs(out,'[data-aq-matrix-inline-hint]');
+    if(hint){
+      const label=qs(hint,'span')||hint;
+      if(label.textContent!==matrixHints[out.id])label.textContent=matrixHints[out.id];
+      own?.remove();
+    }else if(!own){
+      const p=el('p','aqm-inline-hint',matrixHints[out.id]);p.setAttribute('data-aq-matrix-inline-hint','');
+      list.before(p);
+    }
+    if(matrixReadingLists.has(list))return;
+    matrixReadingLists.add(list);list.setAttribute('data-aq-matrix-inline','');
+    for(const [index,item] of qa(list,'.aqm-acc-item').entries()){
+      const header=qs(item,':scope > .aqm-acc-header'),body=qs(item,':scope > .aqm-acc-body');
+      if(!header||!body)continue;
+      item.classList.remove('open','is-active');header.setAttribute('aria-expanded','false');
+      if(!body.id)body.id=out.id+'-reading-'+index;
+      header.setAttribute('aria-controls',body.id);
+      const old=qs(header,'.aqm-acc-chevron');if(old)old.hidden=true;
+      const details=el('span','aqm-inline-details');
+      details.append(el('span','aqm-inline-details-text','عرض التفاصيل'));
+      const arrow=el('span','aqm-inline-arrow');arrow.setAttribute('aria-hidden','true');details.append(arrow);
+      header.append(details);
+      const end=el('div','aqm-inline-footer'),close=el('button','aqm-inline-close','إغلاق التبويب');
+      close.type='button';close.setAttribute('data-aq-matrix-close','');end.append(close);body.append(end);
+    }
+  }
+  function emphasizeMatrixReading(body){
+    // Retain every original word; give leading labels the same emphasis as
+    // the previous reading sheet without copying or replacing the content.
+    for(const p of qa(body,'p.aqm-g-p,li.aqm-g-li')){
+      const f=p.firstChild;if(!f||f.nodeType!==3)continue;
+      const m=/^\s*([^:：\n]{2,28})([:：])/.exec(f.nodeValue);if(!m)continue;
+      const b=el('b','aqm-inline-key',m[1]+m[2]);
+      f.nodeValue=f.nodeValue.slice(m[0].length);p.insertBefore(b,f);
+    }
+  }
+  function toggleMatrixReading(item,open,returnFocus){
+    const head=qs(item,':scope > .aqm-acc-header'),body=qs(item,':scope > .aqm-acc-body');
+    if(!head||!body)return;
+    item.classList.toggle('open',open);head.setAttribute('aria-expanded',String(open));
+    if(open)emphasizeMatrixReading(body);
+    if(returnFocus){
+      head.focus({preventScroll:true});
+      // The partner and child pages scroll their section, while the
+      // individual uses document scrolling. Restore the collapsed card below
+      // the actual sticky header rather than jumping to the top of the route.
+      requestAnimationFrame(()=>{
+        if(!head.isConnected)return;
+        const clearance=(qs(document,'body > header.aqh-header')?.getBoundingClientRect().bottom||142)+12;
+        const rect=head.getBoundingClientRect();
+        if(rect.top>=clearance&&rect.bottom<=innerHeight)return;
+        const section=item.closest('section.sec');
+        const delta=rect.top-clearance;
+        if(section&&/auto|scroll/.test(getComputedStyle(section).overflowY)&&section.scrollHeight>section.clientHeight)
+          section.scrollTop+=delta;
+        else window.scrollBy({top:delta,behavior:'instant'});
+      });
+    }
+  }
+  // The legacy document-capture listener opens a mobile reading sheet.
+  // Handle only these prepared Matrix headers at window capture, before it.
+  // Do not touch the graph, other tab links, purchase controls or retry actions.
+  window.addEventListener('click',e=>{
+    const button=e.target.closest?.('[data-aq-matrix-inline] .aqm-acc-header,[data-aq-matrix-inline] [data-aq-matrix-close]');
+    if(!button)return;
+    const item=button.closest('.aqm-acc-item');
+    if(!item||!item.closest('#mresult,#mxc-result,#mxk-result'))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const close=button.hasAttribute('data-aq-matrix-close');
+    toggleMatrixReading(item,!close&&!item.classList.contains('open'),close);
+  },true);
+  document.addEventListener('aq-matrix-reading-ready',e=>{
+    const item=e.target.closest?.('[data-aq-matrix-inline] .aqm-acc-item.open');
+    if(item)emphasizeMatrixReading(qs(item,'.aqm-acc-body'));
+  });
+
   // The Matrix editor uses the same birth inputs and submit
   // handler as a fresh chart. The visible result stays intact until save.
   function openMatrixEdit(form,model,opener,person=0) {
@@ -973,6 +1056,7 @@
       }
       if(out.dataset.vh==='expert'){mount?.card.remove();views.delete(out);return;}
     }
+    if(isMatrix(c))prepareMatrixReadings(out);
     const model=data(c,out,sec,f),key=JSON.stringify(model);
     let card=mount?.card;
     if(!card?.isConnected||mount.key!==key||(isMatrix(c)&&matrixMap(out)&&!matrixMap(out).hasAttribute('data-aqrb-matrix-flat'))){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
