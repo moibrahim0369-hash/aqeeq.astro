@@ -236,3 +236,29 @@ test('Home does not fetch the hidden product price before visiting its invest se
  const native=fs.readFileSync(new URL('../assets/js/aq-bundle-7-7c0095ea3d.js',import.meta.url),'utf8');
  assert.match(native,/window\.addEventListener\('load', price\)/);
 });
+
+test('Home numerology metadata excludes long result texts without replacing native calculation bundles',async()=>{
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'),html=read('index.html');
+ const modules=[
+  ['0','aq-home-name-meta.min.js','assets/js/aq-bundle-6-ff60eb33a9.js'],
+  ['1','aq-home-lifepath-meta.min.js','assets/dist/aq-bundle-js3-1a775b6bf4.js']
+ ];
+ let before=0,after=0;
+ for(const [id,light,orig] of modules){
+  const code=html.match(new RegExp('<script id="aq-home-numerology-meta-'+id+'">([\\s\\S]*?)<\\/script>'))[1];
+  for(const [pathname,hash,search,home] of [['/','','',true],['/','#home','',true],['/','#lifepath','',false],['/','','?legacy=1',false],['/life-path/','','',false]]){
+   const writes=[];vm.runInNewContext(code,{location:{pathname,hash,search},URLSearchParams,document:{write:tag=>writes.push(tag)}});
+   assert.equal(writes.length,1);assert.ok(writes[0].includes(home?light:orig));assert.match(writes[0],/<\/script>$/);
+  }
+  before+=Buffer.byteLength(read(orig));after+=Buffer.byteLength(read('assets/js/'+light));
+ }
+ assert.ok(before-after>140000);
+ const {execFileSync}=await import('node:child_process');
+ const native=execFileSync('python',['-c',"import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))"],{maxBuffer:10*1024*1024}).toString();
+ assert.doesNotMatch(native,/aq-home-numerology-meta|aq-home-(name|lifepath)-meta\.min\.js/);
+ for(const [, ,orig] of modules)assert.ok(native.includes(orig));
+ const nameOriginal=read(modules[0][2]),nameLight=read('assets/js/'+modules[0][1]),dataOriginal=read(modules[1][2]);
+ assert.match(nameOriginal,/const EXTRA_READINGS = \(\{"personalYear"/);assert.match(nameLight,/EXTRA_READINGS=\{\}/);
+ assert.match(dataOriginal,/global\.AqeeqLifePathData = Object\.freeze\(lifePathData\)/);
+ assert.match(nameLight,/calculatePersonalYear/);assert.match(nameLight,/renderPinnaclesChallenges/);
+});

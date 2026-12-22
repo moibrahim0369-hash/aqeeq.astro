@@ -42,6 +42,8 @@ def restore_native_shell(shell):
         'aq-home-runtime-demand-2':'<script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261222-home-pagespeed" defer></script>',
         'aq-home-inactive-tools':'',
         'aq-home-minified-demand-0':'<script defer src="assets/dist/aq-bundle-js2-bdeaca2ae4.js?v=20261222-natal-progress"></script>',
+        'aq-home-numerology-meta-0':'<script src="assets/js/aq-bundle-6-ff60eb33a9.js?v=202612120203" defer></script>',
+        'aq-home-numerology-meta-1':'<script defer src="assets/dist/aq-bundle-js3-1a775b6bf4.js?v=202612091150"></script>',
         'aq-home-minified-demand-1':'<script src="assets/js/aq-bundle-9-60dd97291b.js?v=20261222-home-demand" defer></script>',
         'aq-home-early-0':'<script src="/assets/js/native-traits-entry.js?v=1"></script>',
         'aq-home-early-1':'<script src="assets/js/aq-bundle-0-5348feb0bc.js?v=20261211prio1"></script>',
