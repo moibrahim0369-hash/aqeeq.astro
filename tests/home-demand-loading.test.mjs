@@ -128,3 +128,25 @@ test('Home avoids starting two complete hidden tools and result-only styles, ret
  assert.doesNotMatch(native,/aq-home-runtime-10|aq-home-lite\.js|aq-home-header-clearance\.js/);
  assert.match(native,/aq-bundle-10-e3d3d5254c\.js/);assert.match(native,/assets\/js\/aq-lite\.js/);assert.match(native,/assets\/js\/aq-header-clearance\.js/);
 });
+
+test('route-only CSS variants preserve original native cascade and never remove shared route styles',async()=>{
+ const {createHash}=await import('node:crypto');const {execFileSync}=await import('node:child_process');
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
+ const html=read('index.html'), tags=JSON.parse(read('assets/data/home-route-css-tags.json'));let saved=0;
+ for(const [id,original] of Object.entries(tags)){
+  const url=original.match(/href="([^"]+)"/)[1],path=url.split('?')[0],lite=path.replace('.css','-home-route.css'),light=read(lite);saved+=Buffer.byteLength(read(path))-Buffer.byteLength(light);
+  const code=html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)<\\/script>'))[1];
+  for(const [pathname,hashName,search,cold] of [['/','','',true],['/','#home','',true],['/','#signs','',false],['/','#sky','',false],['/','','?legacy=1',false],['/live-sky/','','',false]]){
+   const writes=[];vm.runInNewContext(code,{location:{pathname,hash:hashName,search},URLSearchParams,document:{write:v=>writes.push(v)}});
+   assert.deepEqual(writes,[cold?original.replace(url,lite+'?v=sha256-'+hash(light)):original]);
+  }
+ }
+ for(const n of [1,2]){
+  const original=read('assets/css/aq-home-base-'+n+'.css'),litePath='assets/css/aq-home-base-'+n+'-route.css',lite=read(litePath);assert.ok(html.includes(litePath+'?v=sha256-'+hash(lite)));saved+=Buffer.byteLength(original)-Buffer.byteLength(lite);
+ }
+ assert.ok(saved>400000,'meaningful reduction in CSS source to parse');
+ assert.match(html,/dormant\.has\(key\).*'sky','signs','pay'/);
+ const native=execFileSync('python',['-c',`import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))`],{maxBuffer:10*1024*1024}).toString();
+ assert.doesNotMatch(native,/-home-route\.css|aq-home-base-[12]-route\.css|aq-home-route-css-/);
+ for(const f of ['aq-bundle-1-37dac89bcd.css','aq-bundle-2-eeba0065cc.css','aq-bundle-7-7796054c05.css','aq-bundle-9-44d263bd63.css','aq-bundle-16-2d53a6f157.css'])assert.ok(native.includes(f),f);
+});

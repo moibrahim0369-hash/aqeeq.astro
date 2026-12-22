@@ -25,6 +25,7 @@ jobs:
           python3 scripts/build-home-guide-demand.py --check
           python3 -m pip install tinycss2==1.4.0
           python3 scripts/build-home-critical-opening.py --check
+          python3 scripts/build-home-css-modules.py --check
           python3 scripts/build-home-legacy-panels.py --check
           python3 scripts/stamp-home-static.py --check
           node scripts/build-native-opening.mjs --check

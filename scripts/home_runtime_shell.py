@@ -70,6 +70,11 @@ def restore_native_shell(shell):
     for key,value in originals.items():
         shell=re.sub(r'<script id="'+re.escape(key)+r'">.*?</script>',lambda _:value,shell,count=1,flags=re.S)
     shell=re.sub(r'<noscript id="aq-home-base-fallback-[12]">.*?</noscript>','',shell,flags=re.S)
+    if 'aq-home-route-css-' in shell:
+        tags=json.loads((Path(__file__).resolve().parents[1]/'assets/data/home-route-css-tags.json').read_text())
+        for key,tag in tags.items():
+            shell,n=re.subn(r'<script id="'+re.escape(key)+r'">.*?</script>',lambda _:tag,shell,count=1,flags=re.S)
+            if n!=1:raise ValueError('Missing route CSS tag '+key)
     # The original bundles preserve exact CSS order on native forms and readers.
     for a,z,orig in [
         ('aq-home-input-critical.css','aq-home-calculator-late.css','aq-bundle-4-187d4d53aa.css'),
