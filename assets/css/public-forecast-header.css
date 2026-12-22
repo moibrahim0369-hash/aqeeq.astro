@@ -38,3 +38,7 @@ html body[data-aq-public-reading="forecast"] [data-aq-forecast-way] .af-period-n
 @layer aq-ivory-first {
   html.aq-ivory-preview body[data-aq-public-reading="forecast"] #dfx-sheet[data-reader-kind="daily"] .dfx-s-img{padding-block-start:12px!important}
 }
+@layer aq-ivory-first {
+  html body[data-aq-public-reading="forecast"] [data-aq-forecast-way] .af-period-nav>a[aria-current="page"]{color:#244b39!important;-webkit-text-fill-color:#244b39!important}
+  html.aq-ivory-preview body[data-aq-public-reading="forecast"] #dfx-sheet#dfx-sheet[data-reader-kind="daily"] .dfx-s-img{padding-top:12px!important}
+}
