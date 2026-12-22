@@ -109,7 +109,7 @@ test('same server and browser ephemeris, shared annual model, station and ingres
 });
 
 test('native and direct Vedic routes load versioned shared scripts without stale content fingerprints',()=>{
- const re=/(assets\/(?:dist\/aq-bundle-js2-bdeaca2ae4\.js|js\/(?:aq-bundle-7-7c0095ea3d\.js|vedic-compat-(?:core|data|ui)\.js|vedic-match(?:-texts)?\.js|vedic-direct-route\.js|astro-engine\.js|vedic-forecast-engine\.js|year2027-core\.js)))(?:\?v=([^"'\s<>]+))?/g;
+ const re=/(assets\/(?:dist\/aq-bundle-js2-bdeaca2ae4\.js|js\/(?:aq-bundle-7-7c0095ea3d\.js|aq-native-runtime-7\.min\.js|vedic-compat-(?:core|data|ui)\.js|vedic-match(?:-texts)?\.js|vedic-direct-route(?:-native)?\.js|astro-engine\.js|vedic-forecast-engine\.js|year2027-core\.js)))(?:\?v=([^"'\s<>]+))?/g;
  // The Home entry has content fingerprints; native/legacy routes still have
  // deliberately distinct cache labels from their own deployed loaders. Bare
  // path references in present() are checks, not requests.
@@ -139,12 +139,18 @@ test('native and direct Vedic routes load versioned shared scripts without stale
    const matches=[...f.matchAll(re)];assert.ok(matches.length>0,'missing native runtime');
    const counts=new Map();
    for(const m of matches){verify(m[1],m[2],'native markup');counts.set(m[1],(counts.get(m[1])||0)+1);}
-   for(const file of ['assets/dist/aq-bundle-js2-bdeaca2ae4.js','assets/js/aq-bundle-7-7c0095ea3d.js'])assert.equal(counts.get(file),1,'duplicate or missing '+file);
+   assert.equal(counts.get('assets/dist/aq-bundle-js2-bdeaca2ae4.js'),1,'duplicate or missing core');
+   assert.equal((counts.get('assets/js/aq-bundle-7-7c0095ea3d.js')||0)+(counts.get('assets/js/aq-native-runtime-7.min.js')||0),1,'duplicate or missing shared runtime');
  }
  const loadCalls=[...loader.matchAll(re)].filter(m=>m[2]);
  assert.equal(loadCalls.length,2,'fallback must load exactly the core and runtime');
  assert.match(loadCalls[0][1],/aq-bundle-js2/);assert.match(loadCalls[1][1],/aq-bundle-7/);
  for(const m of loadCalls)verify(m[1],m[2],'direct fallback');
+ const nativeLoader=read('assets/js/vedic-direct-route-native.js');
+ assert.match(nativeLoader,/present\('\/assets\/js\/aq-native-runtime-7\.min\.js'\)/,'optimized native runtime detected without duplication');
+ const nativeCalls=[...nativeLoader.matchAll(re)].filter(m=>m[2]);
+ assert.equal(nativeCalls.length,2,'native fallback still loads exactly core and original runtime');
+ for(const m of nativeCalls)verify(m[1],m[2],'native direct fallback');
 });
 test('strict Tamil Porutham: independent worked example, gender order, all 11664 pada pairs',()=>{
  // Navatara published worked example Pushya bride, Ashwini groom, and exhaustive published proportions.
