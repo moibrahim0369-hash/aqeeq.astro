@@ -256,3 +256,21 @@ body{background:#f8f5ec}
  #jyotish .jSections{--chapter-space:16px}
 }
 
+
+@media screen{
+ #jyotish .jForm label:not(.jCheck){display:grid;gap:8px;min-width:0}
+ #jyotish .jForm .jFormHelp{font-size:13px;color:#66564b;margin:3px 0 12px}
+ #jyotish .jForm .jNatal-person label+label{margin-top:12px}
+ #jyotish .jGemSection{margin-block:0 18px}
+ #jyotish .jGemIntro{margin:13px 0 8px;font-weight:650}
+ #jyotish .jGemDetail{margin-block:9px}
+ #jyotish .jGemDetail>summary{min-height:42px}
+ #jyotish .jGemResult{padding-block:4px 8px}
+ #jyotish .jGemCards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+ #jyotish .jGemCard,#jyotish .jGemPalette{padding:11px;border-radius:12px;border:1px solid #decaab;background:#fffcf5;min-width:0}
+ #jyotish .jGemCard h4,#jyotish .jGemPalette h4{color:var(--wine);margin:0 0 6px;font-size:17px}
+ #jyotish .jGemCard p,#jyotish .jGemPalette p{margin:4px 0}
+ #jyotish .jGemColor{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+ #jyotish .jGemColor i{width:14px;height:14px;border:1px solid #766352;border-radius:50%}
+ #jyotish .jGemPalette{margin-block:8px}
+}

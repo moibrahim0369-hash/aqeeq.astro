@@ -203,3 +203,9 @@ assert.ok(Math.abs(sb.Astro.d180(vrMap.items.find(q=>q.key==='sun').lon-a.adapte
 assert.match(sb.AqVedicChart.svg(vrMap,'Varshaphala'),/vc-north/);
 assert.match(sb.AqVedicChart.svgSouth(vrMap,'Varshaphala'),/vc-south/);
 console.log('PASS: annual default is the actual sidereal solar return for the selected year.');
+
+const gems=require('./studio-gems.js'),profileGems=gems.compare(F,a.adapter.shadbala());
+assert.equal(profileGems.screen.length,7);assert.equal(profileGems.elements.reduce((n,x)=>n+x.count,0),7);
+const neutralPair=P.pair(sb,a,b,true),addressPair=P.pair(sb,{...a,input:{...a.input,address:'feminine'}},{...b,input:{...b.input,address:'masculine'}},true);
+assert.equal(JSON.stringify(neutralPair),JSON.stringify(addressPair));
+console.log('PASS: stones view uses computed strengths; report addressing does not affect compatibility.');
