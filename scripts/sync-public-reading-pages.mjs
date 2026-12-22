@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { renderPublicReading, canonicalOf } from './lib/public-reading-shell.mjs';
+import { renderPublicReading, canonicalOf, sharedHeader, publicHeaderAssets } from './lib/public-reading-shell.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const shell=read('index.html');
@@ -13,6 +13,7 @@ const periods=['today','week','month','year'];
 const routes=['transits/index.html',...planets.flatMap(p=>signs.map(s=>'transits/'+p+'-in-'+s+'/index.html')),...signs.flatMap(s=>periods.map(p=>'signs/'+s+'/'+p+'/index.html'))];
 // Also pick up any remaining public guide using the same old static header.
 const sitemap=read('sitemap.xml');
+const allReadingSitemaps=sitemap+'\n'+read('sitemap-forecast-events.xml');
 // Verify native traits pages separately; they are not forecast readings.
 const directory=read('zodiac-traits/index.html');
 const directoryUrl='https://aqeeqastro.com/zodiac-traits/';
@@ -30,7 +31,7 @@ for(const sign of signs){
  }
 }
 if(!read('daily-horoscope/index.html').includes('/assets/js/native-traits-entry.js?v=1'))throw Error('Native traits entry is missing');
-for(const match of sitemap.matchAll(/<loc>https:\/\/aqeeqastro\.com\/([^<]*)<\/loc>/g)){
+for(const match of allReadingSitemaps.matchAll(/<loc>https:\/\/aqeeqastro\.com\/([^<]*)<\/loc>/g)){
  const relative=match[1]+'index.html';
  if(routes.includes(relative)||['index.html','signs/index.html','today/index.html'].includes(relative))continue;
  if(!/^[a-z0-9/-]+\/index\.html$/.test(relative)||!fs.existsSync(path.join(root,relative)))continue;
@@ -66,6 +67,12 @@ for(const relative of routes){
  }
  staged.push({relative,previous,next});
 }
+// The generic reading utility is intentionally noindex and has no canonical.
+// Update its shared header without changing either indexing directive.
+const utility='forecast-reading/index.html',utilityOld=read(utility);
+const utilityNew=publicHeaderAssets(utilityOld.replace(/<!-- aq-public-shell:start -->[\s\S]*?<!-- aq-public-shell:end -->/,()=>sharedHeader(shell,true)));
+if(!utilityNew.includes('name="robots" content="noindex,follow"'))throw Error('Changed generic reading indexing');
+staged.push({relative:utility,previous:utilityOld,next:utilityNew});
 if(check && staged.some(x=>x.previous!==x.next))throw Error('Run node scripts/sync-public-reading-pages.mjs; public reading shell is stale');
 if(!check)for(const x of staged)if(x.previous!==x.next)fs.writeFileSync(path.join(root,x.relative),x.next);
 console.log('Verified '+routes.length+' public reading URLs; canonical and original content preserved.');
