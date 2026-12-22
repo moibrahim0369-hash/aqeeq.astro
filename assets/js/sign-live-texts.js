@@ -33,9 +33,13 @@ var FAM=['HEAD','AREA','NMB','NMV','FMB','FMV','DAYB','DAYV','SIGNDAY','RTHB','R
    عند نشر النص الكامل: استعد جسم الدالة من تاريخ git قبل هذا التغيير وأزل هذا التعليق. */
 function load(tryNo){
   if(typeof fetch!=='function') return;
+  // Standalone daily readers publish their public preview in this file and
+  // do not include the authenticated data interceptor. Avoid requesting
+  // unavailable protected files (or a bogus nested assets/ directory).
+  if(/^\/signs\/[a-z-]+\/today\/(?:index\.html)?$/.test(window.location&&window.location.pathname||'')&&typeof window.AqLockFile!=='function')return;
   if(busy){ wantAgain=true; return; } busy=true; var got=0;
   Promise.all(FAM.map(function(F){
-    return fetch('assets/data/sky-live/'+F+'.json').then(function(r){return r.ok?r.json():null;}).then(function(j){ if(merge(F,j)) got++; }).catch(function(){});
+    return fetch('/assets/data/sky-live/'+F+'.json').then(function(r){return r.ok?r.json():null;}).then(function(j){ if(merge(F,j)) got++; }).catch(function(){});
   })).then(function(){
     busy=false;
     if(got){

@@ -28,7 +28,7 @@
   function mini(a, i) {
     return '<article class="fc-card fc-mini" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '" style="--d:' + Math.min(i, 8) * 60 + 'ms;--img:url(\'' + esc(new URL(a.coverImage, document.baseURI).href) + '\')">' +
       '<div class="fc-mini-img"><img src="' + esc(a.coverImage) + '" alt="' + esc(a.coverAlt) + '" loading="lazy" decoding="async" width="320" height="180" draggable="false"></div>' + topic(a) +
-      '<div class="fc-mini-b"><h3><a href="#featured-content/' + esc(a.slug) + '" draggable="false">' + esc(a.title) + '</a></h3>' +
+      '<div class="fc-mini-b"><h3><a href="' + esc(articleHref(a.slug)) + '" draggable="false">' + esc(a.title) + '</a></h3>' +
       (a.excerpt ? '<p class="fc-mini-x">' + esc(a.excerpt) + '</p>' : '') +
       '<div class="fc-meta"><span>' + esc(fmtDate(a.publishedAt)) + '</span><span>' + esc(a.readingTime) + ' د</span></div></div></article>';
   }
@@ -86,6 +86,26 @@
     return document.documentElement.getAttribute('data-aq-article') || '';
   }
   function isArticlePage(){ return !!document.documentElement.getAttribute('data-aq-article'); }
+  // Standalone readers must not send visitors through the older app hash UI.
+  // Leave the in-app reader's internal navigation unchanged.
+  function articleHref(slug) { return isArticlePage() ? '/articles/' + encodeURIComponent(slug) + '/' : '#featured-content/' + slug; }
+  function libraryHref() { return isArticlePage() ? '/library/' : '#featured-content'; }
+  function toolHref(href) {
+    if (!isArticlePage()) return href;
+    return ({'#chart':'/natal-chart/','#lifepath':'/life-path/','#matrix':'/destiny-matrix/','#relationships':'/#relationships'})[href] || href;
+  }
+  if (isArticlePage()) {
+    // The catalog URL is mutable: validate its current version once per document.
+    // On a network error retain the existing offline/catalog fallback.
+    var freshIndex = null;
+    window.AQ_FC = function () {
+      return freshIndex || (freshIndex = fetch('/assets/data/featured-content.json', {cache:'no-cache'}).then(function(r) {
+        if(!r.ok) throw Error('article-index-'+r.status);
+        return r.json();
+      }).catch(function(e){freshIndex=null;throw e;}));
+    };
+  }
+
   function url(slug) { return location.origin + '/articles/' + slug + '/'; }
 
 
@@ -115,7 +135,7 @@
   function card(a, i, tile) {
     return '<article class="fc-card' + (tile ? ' fc-tile' : '') + '" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '" style="--d:' + Math.min(i, 8) * 70 + 'ms;--img:url(\'' + esc(new URL(a.coverImage, document.baseURI).href) + '\')">' +
       '<div class="fc-card-img"><img src="' + esc(a.coverImage) + '" alt="' + esc(a.coverAlt) + '" loading="lazy" decoding="async" width="470" height="180"></div>' +
-      '<div class="fc-card-b">' + topic(a) + '<h3><a href="#featured-content/' + esc(a.slug) + '">' + esc(a.title) + '</a></h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') +
+      '<div class="fc-card-b">' + topic(a) + '<h3><a href="' + esc(articleHref(a.slug)) + '">' + esc(a.title) + '</a></h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') +
       '<div class="fc-card-f"><div class="fc-meta">' + meta(a) + '</div><span class="fc-go" aria-hidden="true">' + ARROW + '</span></div></div></article>';
   }
   /* ---------- البانر: ثابت، والجملة تحته هي اللي تتبدل ---------- */
@@ -126,7 +146,7 @@
     var a = pickA(); if (!a) return '';
     return '<section class="fc-pick" aria-labelledby="fc-pick-t" data-content-id="' + esc(a.id) + '" data-content-type="article" data-slug="' + esc(a.slug) + '" data-category="' + esc(a.category) + '">' +
       '<div class="fc-pick-main"><div class="fc-pick-txt"><span class="fc-flag">الأبرز الآن</span><h2 id="fc-pick-t">' + esc(a.title) + '</h2>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') +
-      '<div class="fc-pick-row"><a class="fc-btn" href="#featured-content/' + esc(a.slug) + '"><span>اقرأ المحتوى</span>' + ARROW + '</a><div class="fc-meta">' + meta(a) + '</div></div></div>' +
+      '<div class="fc-pick-row"><a class="fc-btn" href="' + esc(articleHref(a.slug)) + '"><span>اقرأ المحتوى</span>' + ARROW + '</a><div class="fc-meta">' + meta(a) + '</div></div></div>' +
       '<div class="fc-pick-img"><img src="' + esc(a.coverImage) + '" alt="' + esc(a.coverAlt) + '" decoding="async"></div></div>' +
       '<div class="fc-pick-q" aria-hidden="true">' + STAR + '<span id="fc-quote">' + esc(QUOTES[quoteI]) + '</span>' + STAR + '</div></section>';
   }
@@ -250,7 +270,7 @@
     var c = CTA[k]; if (!c) return '';
     return '<aside class="fc-cta" data-cta="' + k + '" data-where="' + where + '"><span class="fc-cta-ico">' + (TICO[c.ico] || TICO['الفلك']) + '</span>' +
       '<div class="fc-cta-t"><b>' + esc(c.t) + '</b><span>' + esc(c.x) + '</span></div>' +
-      '<a class="fc-cta-btn" href="' + esc(c.href) + '"><span>' + esc(c.b) + '</span>' + ARROW + '</a></aside>';
+      '<a class="fc-cta-btn" href="' + esc(toolHref(c.href)) + '"><span>' + esc(c.b) + '</span>' + ARROW + '</a></aside>';
   }
   var ROW_CTA = { 'الأبراج': ['chart'], 'الكواكب والقمر والعبور': ['chart'], 'مسار الحياة ومصفوفة القدر': ['life', 'matrix'], 'العلاقات والرموز': ['rel'] };
   function rowCtas(r) {
@@ -426,7 +446,7 @@
       '<span class="fc-stat">' + ICO.cal + '<span>' + esc(fmtDate(a.publishedAt)) + '</span></span></div>' +
       (a.excerpt ? '<p class="fc-pop-lead">' + esc(a.excerpt) + '</p>' : '') + '<div class="fc-body">' + body(a) + '</div>' +
       nextBar(a) +
-      '<div class="fc-pop-end"><a class="fc-pop-full" href="#featured-content/' + esc(a.slug) + '">فتح في صفحة كاملة</a><button type="button" class="fc-pop-close" data-fc-pop-x>إغلاق</button></div></div></div>';
+      '<div class="fc-pop-end"><a class="fc-pop-full" href="' + esc(articleHref(a.slug)) + '">فتح في صفحة كاملة</a><button type="button" class="fc-pop-close" data-fc-pop-x>إغلاق</button></div></div></div>';
     document.body.appendChild(el); document.documentElement.style.overflow = 'hidden';
     void el.offsetWidth; el.classList.add('is-open');
     wireSave(el, slug, true); wireShare(el, a);
@@ -498,8 +518,8 @@
   function nextBar(a) {
     var nx = nextOf(a); if (!nx) return '';
     return '<div class="fc-next"><div class="fc-next-t"><small>المقال التالي</small><b>' + esc(nx.title) + '</b></div>' +
-      '<div class="fc-next-act"><a class="fc-ghost" href="#featured-content"><span>رجوع للمكتبة</span></a>' +
-      '<a class="fc-btn" href="#featured-content/' + esc(nx.slug) + '"><span>اقرأ التالي</span>' + ARROW + '</a></div></div>';
+      '<div class="fc-next-act"><a class="fc-ghost" href="' + esc(libraryHref()) + '"><span>رجوع للمكتبة</span></a>' +
+      '<a class="fc-btn" href="' + esc(articleHref(nx.slug)) + '"><span>اقرأ التالي</span>' + ARROW + '</a></div></div>';
   }
   function showMissing(host) {
     host.innerHTML = '<div class="fc-art"><div class="fc-msg"><p>هذا المحتوى غير متاح حاليًا.</p><a class="fc-btn" href="#featured-content"><span>رجوع إلى المحتوى المميز</span>' + ARROW + '</a></div></div>';
@@ -610,13 +630,13 @@
     featured: ['#featured-content', 'العودة إلى المحتوى المميز'], home: ['#home', 'العودة إلى الرئيسية']
   };
   function backTarget() { return FROM[fromKey] || null; }
-  function goBack() { if (isArticlePage()) { location.href = '/#featured-content'; return; } var t = backTarget(); if (t) { fromKey = ''; location.hash = t[0]; return; } if (internal > 0) { internal--; history.back(); } else location.hash = '#featured-content'; }
+  function goBack() { if (isArticlePage()) { location.href = '/library/'; return; } var t = backTarget(); if (t) { fromKey = ''; location.hash = t[0]; return; } if (internal > 0) { internal--; history.back(); } else location.hash = '#featured-content'; }
   if (document.documentElement.getAttribute('data-aq-article')) {
     reader.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#featured-content"]'); if (!a) return;
       var m = /^#featured-content\/([\w-]+)/.exec(a.getAttribute('href') || '');
       e.preventDefault(); e.stopPropagation();
-      location.href = m ? ('/articles/' + m[1] + '/') : '/#featured-content';
+      location.href = m ? ('/articles/' + m[1] + '/') : '/library/';
     }, true);
   }
   reader.addEventListener('click', function (e) {
