@@ -12,7 +12,7 @@ import re
 import tinycss2 as css
 
 BASE={
- 'aq-home-base-1.css': {'personal-transits','matrix-page','extended-astro-charts','natal-view','natal-page','lifepath-desktop','lifepath-final','lifepath-unify','natal-dashboard','chiron-extensions','life-path','life-path-dashboard','synastry-page','lifepath-page'},
+ 'aq-home-base-1.css': {'personal-transits','matrix-page','extended-astro-charts','natal-view','natal-page','lifepath-desktop','lifepath-final','lifepath-unify','natal-dashboard','chiron-extensions','life-path','life-path-dashboard','synastry-page','lifepath-page','name_readings'},
  'aq-home-base-2.css': {'lifepath-vivid','compat-ui','matrix-compat','matrix-authored-completion'},
 }
 OTHER={
@@ -45,26 +45,26 @@ def selector_groups(tokens):
   else:groups[-1].append(t)
  return groups
 
-def signs_descendants(rule):
+def route_descendants(rule, prefix):
  # Keep every rule that can affect the shell, #sgs-sheet, the hidden root
  # itself or another sibling. Only remove descendants of the native panel.
  if rule.type=='qualified-rule':
-  return all(re.match(r'(?:html\s+body\s+)?#signs(?:\s|>)', selector)
+  return all(re.match(prefix, selector)
              and not re.search(r'[+~]',selector)
              for selector in (css.serialize(g).strip() for g in selector_groups(rule.prelude)))
  if rule.type=='at-rule' and rule.lower_at_keyword=='media' and rule.content is not None:
   children=css.parse_rule_list(rule.content,skip_comments=True,skip_whitespace=True)
-  return bool(children) and all(signs_descendants(r) for r in children)
+  return bool(children) and all(route_descendants(r,prefix) for r in children)
  return False
 
-def trim_sign_descendants(body):
+def trim_route_descendants(body,prefix):
  # Retain the byte-exact raw slices of rules we keep, including any
  # existing malformed rule. Do not serialize the legacy stylesheet.
  lines=body.splitlines(keepends=True);offsets=[0]
  for line in lines:offsets.append(offsets[-1]+len(line))
  rules=css.parse_stylesheet(body,skip_comments=True,skip_whitespace=True)
  starts=[offsets[r.source_line-1]+r.source_column-1 for r in rules]+[len(body)]
- return body[:starts[0]]+''.join(body[starts[i]:starts[i+1]] for i,r in enumerate(rules) if not signs_descendants(r))
+ return body[:starts[0]]+''.join(body[starts[i]:starts[i+1]] for i,r in enumerate(rules) if not route_descendants(r,prefix))
 
 def dedup_forecast(text):
  # The older bundle accidentally includes the exact same entire forecast
@@ -93,7 +93,14 @@ def trim(name,text):
    assert not re.search(r':root|#home\b|#account\b|#for-you\b|#individual\b',body),module
    out.append(m[0]+css.serialize(global_rules(css.parse_stylesheet(body,skip_comments=True,skip_whitespace=True)))+'\n')
   elif name=='aq-bundle-7-7796054c05.css' and module=='signs-old-look':
-   out.append(m[0]+trim_sign_descendants(text[m.end():end]))
+   out.append(m[0]+trim_route_descendants(text[m.end():end],r'(?:html\s+body\s+)?#signs(?:\s|>)'))
+  elif name=='aq-home-sky-critical-a.css' and module=='sky-layout':
+   # Keep the shared sky-reading sheet; discard only unreachable panel descendants.
+   out.append(m[0]+trim_route_descendants(text[m.end():end],r'(?:html\s+body\s+)?#sky(?:\s|>)'))
+  elif name=='aq-bundle-7-7796054c05.css' and module=='home-old-sky-look':
+   # The retired energy carousel does not initialize on the stable root.
+   # Keep its own root visibility and every non-carousel selector.
+   out.append(m[0]+trim_route_descendants(text[m.end():end],r'html\s+body\s+#home\.aqh\s+\.aqh-skyb\s+#aqh-energy(?:\s|>)'))
   else:out.append(text[m.start():end])
  assert seen==excluded,(name,excluded-seen)
  return ''.join(out)
