@@ -150,3 +150,21 @@ test('route-only CSS variants preserve original native cascade and never remove 
  assert.doesNotMatch(native,/-home-route\.css|aq-home-base-[12]-route\.css|aq-home-route-css-/);
  for(const f of ['aq-bundle-1-37dac89bcd.css','aq-bundle-2-eeba0065cc.css','aq-bundle-7-7796054c05.css','aq-bundle-9-44d263bd63.css','aq-bundle-16-2d53a6f157.css'])assert.ok(native.includes(f),f);
 });
+
+test('Home drops the identical earlier forecast module but retains the final cascade and native reader',()=>{
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const orig=read('assets/css/aq-bundle-12-5a739b190f.css'),light=read('assets/css/aq-bundle-12-5a739b190f-home-route.css');
+ const marker='/* ==== assets/css/home-daily-moonly.css ==== */';
+ const start=orig.indexOf(marker),nextModule=orig.indexOf('/* ==== ',start+marker.length),last=orig.lastIndexOf(marker),lastEnd=orig.indexOf('/* ==== ',last+marker.length);
+ assert.ok(start>=0&&last>start&&nextModule>start&&lastEnd>last);
+ assert.equal(orig.slice(start,nextModule),orig.slice(last,lastEnd));
+ assert.equal(light,orig.slice(0,start)+orig.slice(nextModule));
+});
+
+test('Home retains the signs sheet and native signs root styles while removing only native descendants',()=>{
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const orig=read('assets/css/aq-bundle-7-7796054c05.css'),light=read('assets/css/aq-bundle-7-7796054c05-home-route.css');
+ for(const selector of ['html body #signs:not(#_a)','html body :is(#signs,#sgs-sheet)','html body :is(#signs,#sgs-sheet) .sg-bd'])assert.ok(orig.includes(selector)&&light.includes(selector),selector);
+ assert.ok(orig.includes('html body #signs .sg-cur:not(#_a)'));
+ assert.ok(!light.includes('html body #signs .sg-cur:not(#_a)'));
+});
