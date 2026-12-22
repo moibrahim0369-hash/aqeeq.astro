@@ -1,3 +1,11 @@
+/* Publish the approved calculator opening in the parser's first document, not
+ * as a late replacement after the full calculator bundle initializes. */
+(function(){
+  var hash=window.AqNativeRoute?.hash||'',section=hash.replace(/^#/,'').split('/')[0];
+  if(!['matrix','lifepath','matrix-child','matrix-compat','lifepath-compat','compat','vedic-match','astro-maps','saju','kigaku','ziwei','gk','tol'].includes(section))return;
+  if(document.readyState!=='loading'||document.getElementById('aqrb-early-css'))return;
+  document.write('<link id="aqrb-early-css" rel="stylesheet" href="/assets/css/chart-result-banner.css?v=20261214-layout-lock"><script src="/assets/js/native-opening.js?v=20261222-stable-opening"><\/script>');
+})();
 /* Browser navigation; retain the tab bar for the installed standalone app. */
 (function () {
   'use strict';

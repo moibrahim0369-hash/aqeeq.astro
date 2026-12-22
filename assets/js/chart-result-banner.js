@@ -388,8 +388,19 @@
     const key=c&&sec&&guideKey(c,sec), info=key&&PRECALC_GUIDES[key];
     const copy=key&&FORM_PROMPTS[key];
     const host=c&&sec&&qs(sec,heroSelectors[c.form]);
-    if(!copy||!info||!host||!shown(f)||shown(out)){clearHero();return;}
+    const early=window.__aqEarlyOpening;
+    if(!copy||!info||!host||!shown(f)||shown(out)){
+      // The parser-time intro is already correct; native forms can still be
+      // hidden briefly while their route initializes. Don't flash the old title.
+      if(early&&(!c||!sec||(!shown(f)&&!shown(out))))return;
+      if(early){heroView=early;delete window.__aqEarlyOpening;}
+      clearHero();return;
+    }
     const current=qs(host,':scope > .aqhero-copy');
+    if(early){
+      heroView=early;delete window.__aqEarlyOpening;
+      if(early.host===host&&early.key===key&&current)return;
+    }
     if(heroView?.host===host&&heroView.key===key&&current)return;
     clearHero();
     const block=el('div','aqhero-copy');

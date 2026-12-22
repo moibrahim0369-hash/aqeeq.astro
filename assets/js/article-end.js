@@ -16,6 +16,7 @@
   ];
   function load() {
     if (DATA) return Promise.resolve(DATA);
+    var ready=window.FeaturedContent?.all?.();if(ready&&ready.length){DATA=ready;return Promise.resolve(DATA);}
     return pending || (pending = window.AQ_FC().then(function (j) { DATA = j.articles || j; return DATA; }));
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
