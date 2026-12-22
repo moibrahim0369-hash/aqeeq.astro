@@ -184,3 +184,15 @@ test('Home avoids synchronous target measurement while native and resize accessi
  }
  const {execFileSync}=await import('node:child_process');const native=execFileSync('python',['-c',"import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))"],{maxBuffer:10*1024*1024}).toString();assert.doesNotMatch(native,/aq-home-touch-pwa/);assert.match(native,/aq-bundle-5-4c91864fb7.js/);
 });
+test('Home forecast images appear directly without blur animation; native and legacy readers keep their existing treatment',()=>{
+ const source=fs.readFileSync(new URL('../assets/js/aq-soft-img.js',import.meta.url),'utf8');
+ for(const [pathname,hash,search,expected] of [['/','','',false],['/','#home','',false],['/','','?legacy=1',true],['/daily-horoscope/','#signs','',true]]){
+  const marks=[],listeners={},classes=[];
+  const image={complete:false,getAttribute:n=>n==='src'?'sign.svg':null,closest:n=>n==='#dfx'?{}:null,setAttribute:n=>marks.push(n),removeAttribute:()=>{},addEventListener:(n,f)=>listeners[n]=f,classList:{add:n=>classes.push(n),remove:()=>{}}};
+  class MutationObserver{observe(){}}
+  const document={documentElement:{hasAttribute:()=>true},querySelectorAll:()=>[image]};
+  vm.runInNewContext(source,{window:{},location:{pathname,hash,search},URLSearchParams,document,MutationObserver,setTimeout:()=>0});
+  assert.equal(marks.includes('data-aql'),expected);
+  if(expected){listeners.load();assert.deepEqual(classes,['aq-in'])}else assert.deepEqual(classes,[]);
+ }
+});
