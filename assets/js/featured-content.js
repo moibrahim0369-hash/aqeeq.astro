@@ -637,7 +637,7 @@
     route();
     if (loadState === 'idle' && /^#featured-content(?:\/|$)/.test(location.hash)) load();
   }
-  if (document.documentElement.hasAttribute('data-aq-home-stable')) {
+  if (document.documentElement.matches('[data-aq-home-stable],[data-aq-native-performance]')) {
     window.addEventListener('hashchange', wakeFeatured);
     wakeFeatured();
   } else {

@@ -1498,10 +1498,17 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     if (!panel) return;
     var root = document.documentElement;
     var opts = { childList: true, subtree: true };
+    var nativePage = root.hasAttribute('data-aq-native-performance');
+    var gated = nativePage || root.hasAttribute('data-aq-home-stable');
+    var frame = 0;
     function visibleRoute() {
-      return !root.hasAttribute('data-aq-home-stable') || root.getAttribute('data-aqr') === 'sky';
+      return !gated || root.getAttribute('data-aqr') === 'sky';
     }
-    var observer = window.MutationObserver && new MutationObserver(update);
+    function schedule() {
+      if (!nativePage) { update(); return; }
+      if (!frame) frame = requestAnimationFrame(function () { frame = 0; update(); });
+    }
+    var observer = window.MutationObserver && new MutationObserver(schedule);
     function update() {
       if (observer) observer.disconnect();
       if (!visibleRoute()) return;
@@ -1509,9 +1516,9 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
       finally { if (observer) observer.observe(panel, opts); }
     }
     update();
-    if (root.hasAttribute('data-aq-home-stable')) {
-      if (window.MutationObserver) new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['data-aqr'] });
-      else window.addEventListener('hashchange', update);
+    if (gated) {
+      if (window.MutationObserver) new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['data-aqr'] });
+      else window.addEventListener('hashchange', schedule);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

@@ -107,7 +107,7 @@
     document.addEventListener('click', function () { if (!panel.hidden) togglePanel(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) togglePanel(false); });
     window.addEventListener('hashchange', function () { if (!panel.hidden) togglePanel(false); });
-    if (!document.documentElement.hasAttribute('data-aq-home-stable') || user) loadBellArticles();
+    if (!document.documentElement.matches('[data-aq-home-stable],[data-aq-native-performance]') || user) loadBellArticles();
   }
   var bellLoading;
   function loadBellArticles() {
