@@ -791,7 +791,7 @@
   }
 
   function init() {
-    buildRot(); buildReports(); buildKarmic(); watchMatrix(); syncMe();
+    buildReports(); buildKarmic(); watchMatrix(); syncMe();
     var u = document.getElementById('acct-user'); if (u) new MutationObserver(syncMe).observe(u, { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('aqeeq:natal-ready', syncMe); document.addEventListener('aq:session', function () { setTimeout(syncMe, 400); setTimeout(syncMe, 2500); });
     /* نافذة الزيارة الأولى «خريطتك تنتظرك في مكان واحد» اتشالت بطلب المالك (29 نوفمبر): الموقع يفتح عادي من غير النافذة */
@@ -1275,6 +1275,7 @@
 (function () {
   var r = document.documentElement;
   function set() {
+    if (/^(#home)?$/.test(location.hash)) return;
     /* أثناء فتح ورقة سفلية يغطي الغطاء الهيدر فيُقرأ كأنه مخفي؛ نُبقي القيمة السابقة كي لا يقفز المحتوى */
     if (r.classList.contains('aqm-sheet-open') || document.querySelector('.aqm-sheet:not([hidden])')) return;
     var h = document.querySelector('.aqh-header'); var v = 0;

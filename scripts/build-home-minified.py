@@ -12,6 +12,7 @@ specs={
  'assets/dist/aq-bundle-js2-bdeaca2ae4.js':'assets/js/aq-home-core.min.js',
  'assets/js/aq-home-runtime-7.js':'assets/js/aq-home-runtime-7.min.js',
  'assets/js/aq-home-runtime-8.js':'assets/js/aq-home-runtime-8.min.js',
+ 'assets/js/aq-home-runtime-10.js':'assets/js/aq-home-runtime-10.min.js',
  'assets/js/aq-home-runtime-11.js':'assets/js/aq-home-runtime-11.min.js',
  'assets/js/aq-bundle-9-60dd97291b.js':'assets/js/aq-home-forecast.min.js',
 }

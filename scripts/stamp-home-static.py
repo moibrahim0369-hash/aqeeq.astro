@@ -9,7 +9,7 @@ import hashlib,re,sys,json
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=['index.html','live-sky/index.html','daily-horoscope/index.html','natal-chart/index.html']+['zodiac-traits/index.html']+['signs/'+s+'/index.html' for s in ('aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces')]
 SHARED={'web-navigation.js','aq-header-clearance.js','reader-position.js'}
-DYNAMIC_RE=r'((?:/)?assets/(?:css|js)/aq-home-(?:base-[12]\.css|input-critical\.css|sky-critical-[ab]\.css|runtime-(?:7|8|11)\.min\.js|core\.min\.js|forecast\.min\.js))(?:\?v=[A-Za-z0-9_.-]+)?'
+DYNAMIC_RE=r'((?:/)?assets/(?:css|js)/aq-home-(?:base-[12]\.css|input-critical\.css|sky-critical-[ab]\.css|runtime-(?:7|8|10|11)\.min\.js|core\.min\.js|forecast\.min\.js|lite\.js|header-clearance\.js))(?:\?v=[A-Za-z0-9_.-]+)?'
 def stamped(url):
  part=url.split('?',1)[0].split('#',1)[0];f=ROOT/part.lstrip('/')
  if not f.is_file() or not part.endswith(('.js','.css')):return url
@@ -37,7 +37,7 @@ for page in PAGES:
  if page=='index.html':
   out=re.sub(DYNAMIC_RE,lambda m:stamped(m.group()),out)
   # Runtime URLs are joined to "assets/js/" by the parser-time loader.
-  out=re.sub(r'(?<!/)aq-home-runtime-(?:7|8|11)\.min\.js(?:\?v=[A-Za-z0-9_.-]+)?',lambda m:stamped('assets/js/'+m.group()).removeprefix('assets/js/'),out)
+  out=re.sub(r'(?<!/)aq-home-runtime-(?:7|8|10|11)\.min\.js(?:\?v=[A-Za-z0-9_.-]+)?',lambda m:stamped('assets/js/'+m.group()).removeprefix('assets/js/'),out)
   # The root navigation script is parser-written conditionally, preserving legacy order.
   out=re.sub(r'assets/js/web-navigation\.js\?v=[A-Za-z0-9_.-]+',lambda m:stamped(m.group()),out)
   # The root fingerprint detects a genuinely new deployed Home on BFCache restore.
