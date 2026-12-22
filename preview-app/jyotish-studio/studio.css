@@ -231,3 +231,28 @@ body{background:#f8f5ec}
  #jyotish .jTopic:has(.jTopicPurpose)>summary{align-items:flex-start}
  #jyotish .jTopic:has(.jTopicPurpose)>summary .jDot{margin-block-start:.62em}
 }
+
+/* A light divider is enough: preserve the open/click affordance in all modes. */
+@media screen{
+ #jyotish .jSections{--chapter-space:18px;--topic-space:8px;--section-gold:#c8a875}
+ #jyotish .jSections>.jSection{margin-block-end:var(--chapter-space)}
+ #jyotish .jSections .jBody{padding-block-end:18px}
+ #jyotish .jSections .jSource{border-block-start:0;padding-block:14px}
+ #jyotish .jSections .jChapterTopicsTitle{
+   margin-block:18px 12px;padding-block-start:13px;
+   background:linear-gradient(90deg,transparent,var(--section-gold) 23%,var(--section-gold) 77%,transparent) top center/100% 1px no-repeat;
+ }
+ #jyotish .jSections .jTopic{position:relative;overflow:visible;border-block-start:0;margin:0}
+ #jyotish .jSections .jTopic+.jTopic{margin-block-start:var(--topic-space)}
+ #jyotish .jSections .jTopic+.jTopic::before{
+   content:"";pointer-events:none;position:absolute;inset-inline:12px;inset-block-start:-4px;block-size:1px;
+   background:linear-gradient(90deg,transparent,#dac49e 16%,#dac49e 84%,transparent);
+ }
+ #jyotish .jSections .jTopic>summary{padding-block:12px;border-radius:12px}
+ #jyotish .jSections .jTopic .jDetail{margin-block:4px 12px}
+ #jyotish .jSections .jBody>[data-group]{margin-block-start:16px}
+}
+@media screen and (max-width:420px){
+ #jyotish .jSections{--chapter-space:16px}
+}
+
