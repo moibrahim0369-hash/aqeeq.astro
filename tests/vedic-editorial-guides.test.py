@@ -8,7 +8,12 @@ root = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("native_builder", root / "scripts/build-native-tool-pages.py")
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
-shell = (root / "index.html").read_text()
+home_shell = (root / "index.html").read_text()
+# The cold Home shell skips hidden calculator editorial markup; native
+# pages still restore the exact original guides before projecting routes.
+shell = builder.restore_native_shell(home_shell)
+assert shell.count('id="aq-editorial-vedic-chart"') == 1
+assert shell.count('id="aq-editorial-vedic-marriage-match"') == 1
 registry = json.loads((root / "scripts/native-tool-pages.json").read_text())
 data = {}
 for group in ("vargas", "tools"):
