@@ -1,6 +1,7 @@
 """Generate the Sky Now pages from the current approved native shell only."""
 from pathlib import Path
 import json,re,html
+from native_seo_entry import isolate_indexable_entry
 P=Path(__file__).resolve().parents[1]
 ROOT='https://aqeeqastro.com/live-sky/'
 BASE=P/'live-sky/index.html'
@@ -95,6 +96,8 @@ for path,title,desc,body in pages:
  s=page.replace(TITLE,title).replace(DESC,desc).replace(ROOT,ROOT+path)
  # Replace only crawler-facing/native title and page guide, preserving every UI component.
  s=re.sub(pat,lambda _:body,s,count=1,flags=re.S)
+ if path in {'moon-today/','transits/','retrogrades/','planets/jupiter/'}:
+  s=isolate_indexable_entry(s,'sky')
  out=P/'live-sky'/path/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(s)
 # List each distinct canonical URL in the existing sitemap (only goes live after approval).
 sitemap=P/'sitemap.xml'
