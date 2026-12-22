@@ -101,3 +101,30 @@ test('Home omits invisible duplicate guides and native routes restore all approv
     assert.ok(html.includes('id="aq-home-guide-'+id+'"'));assert.ok(!html.includes(markup));assert.ok(restored.includes(markup),id);
   }
 });
+
+test('Home avoids starting two complete hidden tools and result-only styles, retaining original native routes',async()=>{
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const html=read('index.html');
+ const source=read('assets/js/aq-bundle-10-e3d3d5254c.js');
+ const home=read('assets/js/aq-home-runtime-10.js');
+ assert.ok(home.endsWith(source.slice(source.indexOf('/* ==== assets/js/smooth-nav.js ==== */'))));
+ assert.doesNotMatch(home,/gk-engine\.js|tol-engine\.js|gk-deep-1\.js|tol-texts-1\.js/);
+ assert.match(source,/gk-engine\.js/);assert.match(source,/tol-engine\.js/);
+ for(const [id,light,full] of [
+ ['aq-home-runtime-demand-3','aq-home-runtime-10.min.js','aq-bundle-10-e3d3d5254c.js'],
+ ['aq-home-lite-demand','aq-home-lite.js','aq-lite.js'],
+ ['aq-home-clearance-demand','aq-home-header-clearance.js','aq-header-clearance.js']]){
+  const code=html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)<\\/script>'))[1];
+  for(const [pathname,hash,search,cold] of [['/','','',true],['/','#home','',true],['/','#gk','',false],['/','#tol','',false],['/','','?legacy=1',false],['/gene-keys/','','',false],['/tree-of-life/','','',false]]){
+   const writes=[];vm.runInNewContext(code,{location:{pathname,hash,search},URLSearchParams,document:{write:v=>writes.push(v)}});
+   assert.equal(writes.length,1);assert.ok(writes[0].includes(cold?light:full));assert.ok(!writes[0].includes(cold?full:light));
+  }
+ }
+ const oldLite=read('assets/js/aq-lite.js');assert.match(oldLite,/lp-matrix-cards\.js/);assert.equal(read('assets/js/aq-home-lite.js'),oldLite.slice(0,oldLite.indexOf('/* مسار الحياة: تحميل طبقة الكروت البيضاء الزجاجية')));
+ const oldClear=read('assets/js/aq-header-clearance.js'),newClear=read('assets/js/aq-home-header-clearance.js');
+ assert.equal(newClear,oldClear.slice(0,oldClear.indexOf('/* These chart sheets were the remaining ones'))+oldClear.slice(oldClear.indexOf('/* Only the account shell contains'),oldClear.indexOf('/* The current Life Path reading replaces')));
+ assert.doesNotMatch(newClear,/aq-calculation-form\.css|aqLifePathVisibility/);
+ const {execFileSync}=await import('node:child_process');const native=execFileSync('python',['-c',`import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))`],{maxBuffer:10*1024*1024}).toString();
+ assert.doesNotMatch(native,/aq-home-runtime-10|aq-home-lite\.js|aq-home-header-clearance\.js/);
+ assert.match(native,/aq-bundle-10-e3d3d5254c\.js/);assert.match(native,/assets\/js\/aq-lite\.js/);assert.match(native,/assets\/js\/aq-header-clearance\.js/);
+});

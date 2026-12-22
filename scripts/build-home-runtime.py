@@ -22,6 +22,10 @@ SPECS={
     'vedic-chart','astro-texts','chart-adv'}),
  'aq-bundle-8-5c747a668f.js':('aq-home-runtime-8.js',{
     'kigaku-engine','ziwei-engine','kg-texts','maps2-kigaku','zw-texts','maps2-ziwei'}),
+ # The Gene Keys and Tree of Life controllers otherwise boot four seconds
+ # after load, even when their sections are absent. Native/legacy routes
+ # retain their full original bundle.
+ 'aq-bundle-10-e3d3d5254c.js':('aq-home-runtime-10.js',{'gk-main','tol-main'}),
  'aq-bundle-11-8ea9d1d92b.js':('aq-home-runtime-11.js',{
     'year2027-detail','year2027-parts','year2027-more','vedic-doshas-core','vedic-doshas-data','vedic-doshas-ui','vedic-pairs-inchart',
     'moon-drag-fix-v1','sky-sheet-glass-v1','sky-cta-v1','sky-read-v1','aq-style-preview','chart-patterns-tab-v1'}),
@@ -59,6 +63,13 @@ for name,(target,skip) in SPECS.items():
    # These panels are permanently hidden on the approved Home. Keep shared
    # exports, but do not build their hidden DOM, rasterize moons, or poll.
    replacements={
+    # The legacy offer strip is explicitly display:none in approved Home CSS.
+    # Do not construct it or force layout with offsetWidth on first paint.
+    'home-batch3': [("buildRot(); buildReports(); buildKarmic(); watchMatrix(); syncMe();", "buildReports(); buildKarmic(); watchMatrix(); syncMe();")],
+    # --aq-hdr applies to interior calculator/reading sheets, never Home.
+    # Measure only when an interior same-shell route is active; ResizeObserver
+    # and hashchange still update the value when actually needed.
+    'top-gap': [("  function set() {\n", "  function set() {\n    if (/^(#home)?$/.test(location.hash)) return;\n")],
     'daily-banner': [('window.AqeeqMoon = moonSvg;', 'window.AqeeqMoon = moonSvg;\n  if (getComputedStyle(root).display === "none") return;')],
     'home-v2': [("var card = $('#aqh-energy'); if (!card) return;", "var card = $('#aqh-energy'); if (!card || getComputedStyle(card).display === 'none') return;"),
       ("root.classList.add('aqh-js');", "root.classList.add('aqh-js','aqh-ready');\n    $$('.aqh-reveal').forEach(function(e){e.classList.add('is-in');});\n    window.__aqhObserve=function(e){e.classList.add('is-in');}; return;")],
@@ -76,3 +87,17 @@ for name,(target,skip) in SPECS.items():
   assert path.read_text()==text,f'{target} is stale'
  else:path.write_text(text)
  print(name,len(s.encode()),'->',len(text.encode()),target)
+
+# Smaller Home variants: remove native-only result polish; leave original
+# files available to all direct calculator and explicit legacy entries.
+for source,target,spans in [
+ ('aq-lite.js','aq-home-lite.js',[('/* مسار الحياة: تحميل طبقة الكروت البيضاء الزجاجية','')]),
+ ('aq-header-clearance.js','aq-home-header-clearance.js',[('/* These chart sheets were the remaining ones','/* Only the account shell contains'),('/* The current Life Path reading replaces','')]),
+]:
+ text=(ASSETS/source).read_text()
+ for start,end in spans:
+  a=text.index(start);b=text.index(end,a) if end else len(text);text=text[:a]+text[b:]
+ path=ASSETS/target
+ if '--check' in sys.argv:assert path.read_text()==text,f'{target} is stale'
+ else:path.write_text(text)
+ print(source,'->',target,len(text.encode()))
