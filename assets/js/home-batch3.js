@@ -27,7 +27,7 @@
       host.classList.add('in');
     }
     show(0);
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (ROT.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     setInterval(function () { if (!document.hidden && /^(#home)?$/.test(location.hash)) show((i + 1) % ROT.length); }, 3000);
   }
 

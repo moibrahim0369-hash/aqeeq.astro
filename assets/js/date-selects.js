@@ -133,11 +133,17 @@
     track(inp, toSel);
   }
   function runAll() {
-    IDS.forEach(function (id) { enhance(document.getElementById(id)); });
+    var homeOnly = /^\/(?:index\.html)?$/.test(location.pathname) && document.documentElement.hasAttribute('data-aq-home-stable') && /^(#home)?$/.test(location.hash);
+    function eligible(inp) {
+      if (!inp) return false;
+      var sec = homeOnly && inp.closest('main > section.sec');
+      return !sec || sec.id === 'home';
+    }
+    IDS.forEach(function (id) { var inp=document.getElementById(id); if(eligible(inp)) enhance(inp); });
     var ds = document.querySelectorAll('input[type="date"],input.aq-ar-date');
-    for (var i = 0; i < ds.length; i++) { if (!ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
+    for (var i = 0; i < ds.length; i++) { if (eligible(ds[i]) && !ds[i].__aqds && IDS.indexOf(ds[i].id) < 0 && ds[i].id !== 'sky-date') enhanceDate(ds[i]); }
     var ts = document.querySelectorAll('input[type="time"],input.aq-ar-time');
-    for (var k = 0; k < ts.length; k++) { if (!ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
+    for (var k = 0; k < ts.length; k++) { if (eligible(ts[k]) && !ts[k].__aqds && ts[k].id !== 'sky-time') enhanceTime(ts[k]); }
   }
   function run() {
     runAll();
@@ -161,5 +167,6 @@
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute('data-aq-home-stable'))window.addEventListener('hashchange',runAll);
   setTimeout(runAll, 1200);
 })();
