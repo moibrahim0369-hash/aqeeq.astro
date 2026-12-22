@@ -2007,10 +2007,10 @@
   var mineOpen = false, mineSheet = null, mineK = null;
   function numAr(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
   function mineData(st, k) {
-    var A = window.AqSky, R = window.AqReadings, sg = A.getSign(), bd = null;
+    var A = window.AqSky, R = window.AqReadings || {}, sg = A.getSign(), bd = null;
     st.items.forEach(function (i) { if (i.k === k) bd = i; });
-    var hh = ((bd.sign - sg + 12) % 12) + 1, H = A.HOUSES[hh - 1], hasTr = R.TR[k] && R.TR[k][hh - 1];
-    return { bd: bd, hh: hh, H: H, txt: hasTr || (R.PH[k] && R.PH[k][hh - 1]) || '', q1: (hasTr && A.PQH[k] && A.PQH[k][hh - 1]) || A.PQ[k] || '', q2: A.HQ[hh - 1] ? A.HQ[hh - 1][(Math.floor(Date.now() / 864e5) + sg) % 2] : '', rt: bd.retro && R.RT[k] ? R.RT[k] : '' };
+    var hh = ((bd.sign - sg + 12) % 12) + 1, H = A.HOUSES[hh - 1], hasTr = R.TR && R.TR[k] && R.TR[k][hh - 1];
+    return { bd: bd, hh: hh, H: H, txt: hasTr || (R.PH && R.PH[k] && R.PH[k][hh - 1]) || '', q1: (hasTr && A.PQH[k] && A.PQH[k][hh - 1]) || A.PQ[k] || '', q2: A.HQ[hh - 1] ? A.HQ[hh - 1][(Math.floor(Date.now() / 864e5) + sg) % 2] : '', rt: bd.retro && R.RT && R.RT[k] ? R.RT[k] : '' };
   }
   function renderMine(st) {
     var host = $('swc-mine'), A = window.AqSky, R = window.AqReadings; if (!host) return;

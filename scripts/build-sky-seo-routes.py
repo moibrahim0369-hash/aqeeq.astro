@@ -96,8 +96,7 @@ for path,title,desc,body in pages:
  s=page.replace(TITLE,title).replace(DESC,desc).replace(ROOT,ROOT+path)
  # Replace only crawler-facing/native title and page guide, preserving every UI component.
  s=re.sub(pat,lambda _:body,s,count=1,flags=re.S)
- if path in {'moon-today/','transits/','retrogrades/','planets/jupiter/'}:
-  s=isolate_indexable_entry(s,'sky')
+ s=isolate_indexable_entry(s,'sky')
  out=P/'live-sky'/path/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(s)
 # List each distinct canonical URL in the existing sitemap (only goes live after approval).
 sitemap=P/'sitemap.xml'

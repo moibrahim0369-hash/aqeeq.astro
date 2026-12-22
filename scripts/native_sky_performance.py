@@ -1,8 +1,10 @@
 """Remove unrelated calculator assets from the native Sky document only."""
-import re,hashlib
+import re,hashlib,json
 from pathlib import Path
 from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
+SKY_PAGES=['live-sky/index.html']+[x['path'] for x in json.loads((ROOT/'scripts/sky-route-manifest.json').read_text())]
+assert len(set(SKY_PAGES))==len(SKY_PAGES)
 SKY_VARIANTS={
   "aq-bundle-7-7c0095ea3d.js":"js",
   "aq-bundle-1-37dac89bcd.css":"css",
@@ -27,7 +29,11 @@ def apply_sky_early_consent(s):
  data=(ROOT/'assets/analytics/consent-early.js').read_bytes()
  url='/assets/analytics/consent-early.js?v=sha256-'+hashlib.sha256(data).hexdigest()[:16]
  tag='<script async data-aq-analytics="1" src="'+url+'"></script>'
- s=re.sub(r'<script async data-aq-analytics="1" src="/assets/analytics/consent-early\.js\?[^"]+"></script>','',s)
+ pattern=r'<script async data-aq-analytics="1" src="/assets/analytics/consent-early\.js\?[^"]+"></script>'
+ # Preserve the approved first-paint header style order while refreshing the hash.
+ if re.search(pattern,s):
+  assert len(re.findall(pattern,s))==1
+  return re.sub(pattern,tag,s,count=1)
  assert s.count('<head>')==1
  return s.replace('<head>','<head>'+tag,1)
 
