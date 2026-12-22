@@ -16,10 +16,18 @@
   var norm=function(v){return (v%360+360)%360;};
   var fold=function(x,y){var d=norm(x-y);return Math.min(d,360-d);};
   var signOf=function(v){return Math.floor(norm(v)/30);};
-  var contextMemo,contextAt;
+  var contextMemo,contextAt,pointEngine,pointAstronomy,points=new Map();
   function point(i,ms){
-    var A=window.Astro,jd=A.jdFromMs(ms);
-    return norm(A.lonOf(keys[i],jd+A.deltaT(A.yearOf(jd))/86400));
+    var A=window.Astro;
+    if(A!==pointEngine||window.Astronomy!==pointAstronomy){points.clear();contextMemo=null;pointEngine=A;pointAstronomy=window.Astronomy;}
+    var key=i+':'+ms;
+    if(points.has(key))return points.get(key);
+    var jd=A.jdFromMs(ms),value=norm(A.lonOf(keys[i],jd+A.deltaT(A.yearOf(jd))/86400));
+    // Cache exact instants and planets only. No rounding, interpolation or
+    // changes to the astronomical engine. Bound memory for long sessions.
+    if(points.size>=4096)points.delete(points.keys().next().value);
+    points.set(key,value);
+    return value;
   }
   function state(i,t){return signOf(point(i,t));}
   function retro(i,t){return norm(point(i,t+HOUR)-point(i,t-HOUR)+180)-180<0;}
@@ -75,7 +83,7 @@
     return hits[0]||null;
   }
   function basePositions(ms){
-    if(contextAt===ms&&contextMemo)return contextMemo;
+    if(contextAt===ms&&contextMemo&&pointEngine===window.Astro&&pointAstronomy===window.Astronomy)return contextMemo;
     var positions=keys.map(function(_,i){return point(i,ms);}),moon=signOf(positions[0]);
     var from=boundary(0,ms,3*HOUR,30,-1),to=boundary(0,ms,3*HOUR,30,1);
     var a=norm(positions[0]-positions[1]);

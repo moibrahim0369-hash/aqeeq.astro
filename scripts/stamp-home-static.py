@@ -36,6 +36,8 @@ for page in PAGES:
  for a,b,v in reversed(p.changes):out=out[:a]+v+out[b:]
  if page=='index.html':
   out=re.sub(DYNAMIC_RE,lambda m:stamped(m.group()),out)
+  # Runtime URLs are joined to "assets/js/" by the parser-time loader.
+  out=re.sub(r'(?<!/)aq-home-runtime-(?:7|8|11)\.min\.js(?:\?v=[A-Za-z0-9_.-]+)?',lambda m:stamped('assets/js/'+m.group()).removeprefix('assets/js/'),out)
   # The root navigation script is parser-written conditionally, preserving legacy order.
   out=re.sub(r'assets/js/web-navigation\.js\?v=[A-Za-z0-9_.-]+',lambda m:stamped(m.group()),out)
   # The root fingerprint detects a genuinely new deployed Home on BFCache restore.

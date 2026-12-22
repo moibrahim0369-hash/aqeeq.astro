@@ -13,7 +13,14 @@ def restore_native_shell(shell):
         for name,html in panels.items():
             shell,n=re.subn(r'<script id="aq-home-panel-'+re.escape(name)+r'">.*?</script>',lambda _:html,shell,count=1,flags=re.S)
             if n!=1: raise ValueError('Missing legacy panel '+name)
+    # Keep original hero CSS/URLs and unconditional matrix data on native routes.
+    shell=re.sub(r'<noscript id="aq-home-final-css-fallback">.*?</noscript>','',shell,count=1,flags=re.S)
+    shell=re.sub(r'assets/images/home/hero-exact-mobile-[a-f0-9]+\.webp','assets/images/home/hero-plate-m.jpg?hero=202612121416',shell)
+    shell=re.sub(r'assets/images/home/hero-exact-wide-[a-f0-9]+\.webp','assets/images/home/hero-plate.jpg',shell)
+    shell=re.sub(r'<script id="aq-home-matrix-data-demand">.*?</script>',lambda _:'<script>/* ملف بيانات المصفوفة (306KB) يتحمّل بعد اكتمال الصفحة، ومايبطّأش أول ظهور */\n(function(){function l(){var s=document.createElement("script");s.src="assets/js/destiny-matrix-data.js?v=202612091150";document.body.appendChild(s)}if(document.readyState==="complete")setTimeout(l,0);else window.addEventListener("load",function(){setTimeout(l,0)})})();</script>',shell,count=1,flags=re.S)
     originals={
+        'aq-home-final-css-demand':'<link href="home-final-embedded.css?v=202612121416" rel="stylesheet"/>',
+
         'aq-home-sign-library-demand':'<script src="assets/js/aq-bundle-3-9423aecddd.js" defer></script>',
         'aq-home-runtime-demand-0':'<script src="assets/js/aq-bundle-7-7c0095ea3d.js?v=20261222-home-pagespeed" defer></script>',
         'aq-home-runtime-demand-1':'<script src="assets/js/aq-bundle-8-5c747a668f.js" defer></script>',
