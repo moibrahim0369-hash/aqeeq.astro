@@ -196,3 +196,10 @@ const pendingRows=E.forecast(sb,a,{...custom,transitEvents:()=>null,transitStatu
 assert.equal(pendingRows[1][1],'جارٍ حساب تغيّرات العبور…');
 assert.ok(E.forecast(sb,a,custom,'range',eventIx,F).some(r=>r[1].includes('الداشا النشطة')));
 console.log('PASS: Gochar ingress, retrograde returns, stations, window bounds, active Dasha and worker-pending copy.');
+
+const vr=annual.annual(), vrMap=sb.AqVedicChart.build(vr.chart,1);
+assert.equal(vrMap.lagna,Math.floor(vr.chart.asc/30));
+assert.ok(Math.abs(sb.Astro.d180(vrMap.items.find(q=>q.key==='sun').lon-a.adapter.chart(1).items.find(q=>q.key==='sun').lon))<0.0001);
+assert.match(sb.AqVedicChart.svg(vrMap,'Varshaphala'),/vc-north/);
+assert.match(sb.AqVedicChart.svgSouth(vrMap,'Varshaphala'),/vc-south/);
+console.log('PASS: annual default is the actual sidereal solar return for the selected year.');

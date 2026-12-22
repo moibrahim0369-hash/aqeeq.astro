@@ -55,3 +55,15 @@ assert.match(T.chartLabel(20),/^D20.*Viṃśāṃśa/);
 assert.match(T.section("individual","dosha").topics[0].title,/Kuja Doṣa/);
 assert.equal(T.taxonomyRefs.length,3);
 console.log('PASS: all 27 chapters have scoped terminology, bibliography and honest technique availability.');
+
+const first={charts:1,birth:12,identity:1,love:9,karma:12,dosha:1,wealth:2,career:10,family:7,spirit:20,education:24,cycles:1,summary:1,social:1,travel:4,wellbeing:6,chemistry:1,emotions:'moon',commitment:9,pairkarma:1,traditional:9,pairtime:1,socialpair:10,annual:'return',monthly:1,saturn:'moon',range:1};
+for(const group of Object.values(T.catalog).flat()){
+ const choices=T.chapterChartChoices(group.id);
+ assert.equal(choices[0],first[group.id],group.id);
+ assert.equal(new Set(choices).size,choices.length,group.id);
+ assert.ok(choices.every(n=>T.maps.includes(n)||(n==='return'&&group.id==='annual')),group.id);
+}
+assert.ok(T.chapterChartChoices('karma').includes(60));
+assert.ok(T.chapterChartChoices('career').includes(5));
+assert.deepEqual(T.chapterChartChoices('not-a-chapter'),[]);
+console.log('PASS: every chapter has an explicit default and only supported chart choices.');

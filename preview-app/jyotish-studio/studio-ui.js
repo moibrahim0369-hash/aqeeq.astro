@@ -9,6 +9,7 @@ function mount(host,options={}){
  const engine=options.engine||root, cities=engine.AqStudioNative?.cities||[], cityLabel=c=>c.n+"، "+c.g;
  let mode="individual",templateMode=false,profiles={a:init(),b:init()},contexts={},facts={},pairResult=null,periodResult=null,modeReady=false,selection=new Set(),notes=new Map(),periodScopes=new Map(),cache=new Map(),preset="",chartId="1",layout="north",year=String(new Date().getFullYear()),month="",groom="a",relation="romantic",rangeKind="today",rangeStart="",rangeEnd="",query="",reportTitle="",showEvidence=true,showCharts=true,birthDraft={},calcRun=0,calculating=false;
  const $=s=>host.querySelector(s);
+ const chapterSelection=new Map(),liveChartMarkup=new WeakMap();let chapterObserver;
  const relationKinds={romantic:"الحب والارتباط",marriage:"الزواج",friends:"الصداقة",family:"العائلة",business:"الشراكة المهنية والتجارية"};
  const rangeKinds={today:"اليوم",tomorrow:"الغد",week:"أسبوع",month:"شهر",quarter:"ثلاثة أشهر",half:"ستة أشهر",year:"سنة",custom:"فترة مخصصة",multi:"نظرة متعددة السنوات"};
  const choices=(obj,selected)=>Object.entries(obj).map(([k,v])=>'<option value="'+k+'" '+(selected===k?"selected":"")+'>'+esc(v)+'</option>').join("");
@@ -22,7 +23,7 @@ function mount(host,options={}){
  const marks={person:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>',date:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4m8-4v4"/>',place:'<path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',settings:'<circle cx="12" cy="12" r="8"/><path d="M12 4c3 4 3 12 0 16m0-16c-3 4-3 12 0 16M4 12h16"/>'};
  const shape=k=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+marks[k]+'</svg>';
  function profileForm(id,title){
- const p=profiles[id], f=(key,label,type="text",extra="")=>'<label>'+label+'<input '+extra+' type="'+type+'" data-person="'+id+'" data-field="'+key+'" value="'+esc(p[key])+'"></label>';
+ const p=profiles[id], f=(key,label,type="text",extra="")=>'<label><span>'+label+'</span><input '+extra+' type="'+type+'" data-person="'+id+'" data-field="'+key+'" value="'+esc(p[key])+'"></label>';
  const [yr,mo,dy]=p.date.split("-"),[hh,mm]=p.time.split(":");
  const draft=birthDraft[id]||{};
  const part=(key,label,placeholder,values,active)=>'<select required aria-label="'+label+'" data-person="'+id+'" data-birth-part="'+key+'"><option value="">'+placeholder+'</option>'+values.map(v=>{const [code,view]=Array.isArray(v)?v:[v,v];return '<option value="'+code+'" '+(String(draft[key]??active)===String(code)?"selected":"")+'>'+view+'</option>';}).join("")+'</select>';
@@ -174,6 +175,51 @@ function mount(host,options={}){
  })).join("");
  return cards?'<div class="jChapterChartGrid">'+cards+'</div>'+(mode==="forecast"?'<p class="jMuted">هذه الخرائط ميلادية مرجعية للفترة المختارة؛ العبور والعودة السنوية لهما حساباتهما المنفصلة.</p>':""):"";
  }
+ function chapterPanel(g){
+  const choices=S.chapterChartChoices(g.id),selected=chapterSelection.get(g.id)??choices[0];
+  const pick=choices.length>1?'<div class="jChips jChapterChips" role="group" aria-label="خرائط '+esc(g.title)+'">'+choices.map(n=>'<button type="button" data-chapter-choice="'+esc(n)+'" aria-label="'+esc(n==="return"?S.chartControlLabel(n):S.chartLabel(n))+'" aria-pressed="'+(n===selected)+'" class="'+(n===selected?"on":"")+'">'+esc(S.chartControlLabel(n))+'</button>').join("")+'</div>':"";
+  return '<section class="jLiveChapter" data-chapter-map="'+esc(g.id)+'" aria-labelledby="jChapterMapLabel-'+esc(g.id)+'"><h3 id="jChapterMapLabel-'+esc(g.id)+'">خريطة الفصل</h3>'+pick+'<div class="jChapterMapBody"></div></section>';
+ }
+ function liveFigure(holder,n,ctx,index,total){
+  let cached=liveChartMarkup.get(ctx);
+  if(!cached){cached=new Map();liveChartMarkup.set(ctx,cached);}
+  const p=periodResult?.annual, annual=n==="return";
+  const key=[layout,n,index,total,annual?p?.year:""].join(":");
+  if(cached.has(key))return cached.get(key);
+  const label=annual?"خريطة العودة الشمسية الفيدية · "+(p?.year||""):(S.chartLabel(n)+(total>1?" · الطرف "+(index+1):""));
+  let view;
+  try{
+   const VC=engine.AqVedicChart;
+   if(annual&&!p)throw Error("احسب السنة المطلوبة أولًا.");
+   const map=annual?VC.build(p.annual().chart,1):ctx.adapter.chart(n);
+   const svg=layout==="north"?VC.svg(map,label):VC.svgSouth(map,label);
+   view='<figure class="jChapterFigure" data-rendered-map="'+esc(n)+'">'+svg+'<figcaption>'+esc(label)+'</figcaption></figure>';
+  }catch(e){view='<div class="jChartUnavailable"><strong>'+esc(label)+'</strong><p>'+esc(e.message)+'</p></div>';}
+  cached.set(key,view);return view;
+ }
+ function renderLiveChapter(holder,force=false){
+  if(!holder?.isConnected||!holder.closest(".jSection").open)return;
+  const body=holder.querySelector(".jChapterMapBody"),id=holder.dataset.chapterMap;
+  if(!modeReady){body.innerHTML='<p class="jMuted">تظهر خريطة الفصل بعد حساب بيانات الميلاد.</p>';return;}
+  const n=chapterSelection.get(id)??S.chapterChartChoices(id)[0];
+  if(!force&&holder.dataset.chartRendered===layout+":"+n)return;
+  holder.dataset.chartRendered=layout+":"+n;
+  const people=mode==="pair"?[contexts.a,contexts.b]:[contexts.a];
+  body.innerHTML='<div class="jChapterChartGrid'+(people.length===1?" jSoloChart":"")+'">'+people.map((ctx,i)=>liveFigure(holder,n,ctx,i,people.length)).join("")+'</div>'+
+   (n==="return"?'<p class="jMuted">العودة الشمسية محسوبة حاليًا على مدينة الميلاد.</p>':mode==="forecast"?'<p class="jMuted">خريطة ميلادية مرجعية؛ ليست خريطة عبور للفترة.</p>':"");
+ }
+ function activateChapterCharts(autoOpen){
+  const holders=[...$(".jSections").querySelectorAll("[data-chapter-map]")];
+  for(const h of holders){
+   const chapter=h.closest(".jSection");
+   chapter.addEventListener("toggle",()=>{
+    if(!chapter.open)return;
+    if(autoOpen&&chapterObserver)chapterObserver.observe(h);
+    else root.requestAnimationFrame(()=>renderLiveChapter(h));
+   });
+   if(autoOpen&&chapterObserver)chapterObserver.observe(h);
+  }
+ }
  const methodStatus={linked:"حساب متاح",indicators:"ربط جزئي",pending:"مرجع فقط · غير محسوب",editorial:"عنوان قراءة من عقيق"};
  function methodIndex(g,expanded){
   const methods=S.methodRows(g.id);
@@ -181,13 +227,17 @@ function mount(host,options={}){
  }
  const sourceIndex=()=>'<details class="jChapterMaps jSources"><summary>مراجع المصطلحات التقليدية</summary><ul>'+S.taxonomyRefs.map(([label,url])=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a></li>').join("")+'</ul></details>';
  function renderSections(){
+ chapterObserver?.disconnect();
+ chapterObserver=typeof root.IntersectionObserver==="function"?new root.IntersectionObserver(items=>{
+  for(const e of items)if(e.isIntersecting){renderLiveChapter(e.target);chapterObserver?.unobserve(e.target);}
+ },{rootMargin:"0px 0px 100px 0px"}):null;
  const all=S.catalog[mode], norm=S.normalizedSearch,q=norm(query);$(".jTotal").textContent=all.length+" فصول · "+all.reduce((n,g)=>n+g.topics.length,0)+" موضوعًا";
  const groups=all.map(g=>{
   const methodsMatch=!!q&&S.methodRows(g.id).some(m=>norm(m.name+" "+m.note).includes(q));
   return {...g,methodsMatch,topics:g.topics.filter(t=>!q||norm(g.title).includes(q)||norm(t.title).includes(q))};
  }).filter(g=>g.topics.length||g.methodsMatch);
- $(".jSections").innerHTML=(groups.map(g=>'<details class="jSection" '+(q?"open":"")+'><summary><span class="jIcon">'+symbols[g.icon]+'</span><span><strong>'+esc(g.title)+'</strong><small>'+g.topics.length+' موضوعات تحليلية</small></span><span class="jChevron">⌄</span></summary><div class="jBody"><p class="jSource">مراجع الفصل: <bdi>'+esc(g.sources)+'</bdi></p>'+methodIndex(g,g.methodsMatch)+'<details class="jChapterMaps" data-chapter-map="'+esc(g.id)+'"><summary>خرائط الفصل · '+S.chapterMaps(g.id).length+'</summary><div class="jChapterMapBody"></div></details>'+g.topics.map(t=>'<details class="jTopic" data-topic="'+t.id+'"><summary><span class="jDot"></span>'+esc(t.title)+'<span class="jChevron">⌄</span></summary><div class="jDetail"><h3>البيانات والدلالات الفلكية</h3><div class="jEvidence"></div><h3>القراءة الشخصية</h3><p class="jMuted">'+esc(E.pending)+'</p><div class="jEditor"></div><label class="jCheck"><input type="checkbox" data-pick="'+t.id+'" '+(selection.has(t.id)?"checked":"")+' '+""+'>إضافة الموضوع للتقرير</label></div></details>').join("")+(g.topics.length?'<button data-group="'+g.id+'" class="jSecondary">إضافة الفصل بالكامل</button>':"")+'</div></details>').join("")||'<p class="jMuted">لا توجد موضوعات مطابقة.</p>')+sourceIndex();
- $(".jSections").querySelectorAll("[data-chapter-map]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)d.querySelector(".jChapterMapBody").innerHTML=chartCards(S.section(mode,d.dataset.chapterMap));}));
+ $(".jSections").innerHTML=(groups.map(g=>'<details class="jSection" '+(q?"open":"")+'><summary><span class="jIcon">'+symbols[g.icon]+'</span><span><strong>'+esc(g.title)+'</strong><small>'+g.topics.length+' موضوعات تحليلية</small></span></summary><div class="jBody"><p class="jSource">مراجع الفصل: <bdi>'+esc(g.sources)+'</bdi></p>'+methodIndex(g,g.methodsMatch)+chapterPanel(g)+g.topics.map(t=>'<details class="jTopic" data-topic="'+t.id+'"><summary><span class="jDot"></span>'+esc(t.title)+'</summary><div class="jDetail"><h3>البيانات والدلالات الفلكية</h3><div class="jEvidence"></div><h3>القراءة الشخصية</h3><p class="jMuted">'+esc(E.pending)+'</p><div class="jEditor"></div><label class="jCheck"><input type="checkbox" data-pick="'+t.id+'" '+(selection.has(t.id)?"checked":"")+' '+""+'>إضافة الموضوع للتقرير</label></div></details>').join("")+(g.topics.length?'<button data-group="'+g.id+'" class="jSecondary">إضافة الفصل بالكامل</button>':"")+'</div></details>').join("")||'<p class="jMuted">لا توجد موضوعات مطابقة.</p>')+sourceIndex();
+ activateChapterCharts(!!q);
  $(".jSections").querySelectorAll("[data-topic]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){const g=all.find(g=>g.topics.some(t=>t.id===d.dataset.topic)),t=g.topics.find(t=>t.id===d.dataset.topic);renderEvidence(d,g,t);}}));
  }
  function renderMode(){
@@ -267,7 +317,13 @@ function mount(host,options={}){
  if(t.classList.contains("jReportCharts")){showCharts=t.checked;$(".jPreview").hidden=true;return;}
  if(t.classList.contains("jReportEvidence")){showEvidence=t.checked;$(".jPreview").hidden=true;return;}
  if(t.dataset.pick){t.checked?selection.add(t.dataset.pick):selection.delete(t.dataset.pick);preset="";$(".jPreview").hidden=true;update();}});
- host.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.mode){if(mode===b.dataset.mode)return;clearTransitJobs();cancelCalculation();mode=b.dataset.mode;modeReady=false;templateMode=false;query="";$(".jSearch").value="";clearReport();renderMode();return;}if(b.dataset.map){chartId=b.dataset.map;drawChart();return}if(b.dataset.style){layout=b.dataset.style;drawChart();host.querySelectorAll("[data-chapter-map][open]").forEach(d=>d.querySelector(".jChapterMapBody").innerHTML=chartCards(S.section(mode,d.dataset.chapterMap)));$(".jPreview").hidden=true;return}if(b.dataset.group){S.section(mode,b.dataset.group).topics.forEach(t=>selection.add(t.id));preset="";$(".jPreview").hidden=true;update();return}
+ host.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.mode){if(mode===b.dataset.mode)return;clearTransitJobs();cancelCalculation();mode=b.dataset.mode;modeReady=false;templateMode=false;query="";$(".jSearch").value="";clearReport();renderMode();return;}if(b.dataset.map){chartId=b.dataset.map;drawChart();return}if(b.dataset.chapterChoice){
+ const holder=b.closest("[data-chapter-map]"),value=b.dataset.chapterChoice,n=/^\d+$/.test(value)?Number(value):value;
+ if(!holder||!S.chapterChartChoices(holder.dataset.chapterMap).includes(n))return;
+ chapterSelection.set(holder.dataset.chapterMap,n);
+ holder.querySelectorAll("[data-chapter-choice]").forEach(control=>{const on=control===b;control.classList.toggle("on",on);control.setAttribute("aria-pressed",String(on));});
+ renderLiveChapter(holder);return;
+ }if(b.dataset.style){layout=b.dataset.style;drawChart();host.querySelectorAll(".jSection[open] [data-chart-rendered]").forEach(d=>renderLiveChapter(d));$(".jPreview").hidden=true;return}if(b.dataset.group){S.section(mode,b.dataset.group).topics.forEach(t=>selection.add(t.id));preset="";$(".jPreview").hidden=true;update();return}
  switch(b.dataset.action){case"template":if(modeReady){$("#jReadingTitle").focus();break;}templateMode=!templateMode;setStage();if(!templateMode)clearReport();else $("#jReadingTitle").focus();break;case"preset":{const k=$(".jPresets").value;selection=new Set(S.presetTopics(mode,k));preset=S.presets(mode).find(p=>p.id===k)?.title||"";update();$(".jPreview").hidden=true;break;}case"clear":clearReport();break;case"review":makeReport();break;case"close-preview":$(".jPreview").hidden=true;break;case"print":if(!$(".jPreview").hidden&&!b.disabled)root.print();break;}
  });
  renderMode();return {loadDemo(personA,personB){if(!options.allowDemo)throw Error("Demo disabled");profiles={a:{...init(),...personA},b:{...init(),...personB}};birthDraft={};contexts={};facts={};invalidate();renderMode();void calculate();},clear(){profiles={a:init(),b:init()};birthDraft={};contexts={};facts={};invalidate();renderMode();}};

@@ -243,6 +243,17 @@ function chapterMaps(id,selected=null){
  const topics=selected||Object.values(catalog).flat().find(g=>g.id===id)?.topics||[];
  return [...new Set([...base,...topics.flatMap(t=>topicMapIndex[t.id]||[])])];
 }
+// Display priority for an open chapter. This is only navigation; chart data
+// always comes from createAdapter().chart(n) or the existing annual return.
+const chapterPrimary={charts:1,birth:12,identity:1,love:9,karma:12,dosha:1,wealth:2,career:10,family:7,spirit:20,education:24,cycles:1,summary:1,social:1,travel:4,wellbeing:6,chemistry:1,emotions:"moon",commitment:9,pairkarma:1,traditional:9,pairtime:1,socialpair:10,annual:"return",monthly:1,saturn:"moon",range:1};
+const chapterDisplayExtras={career:[5],family:[4],socialpair:[9]};
+function chapterChartChoices(id){
+ if(!Object.hasOwn(chapterPrimary,id))return [];
+ const group=Object.values(catalog).flat().find(g=>g.id===id);
+ const available=[...chapterMaps(id),...(chapterDisplayExtras[id]||[]),...(group?.topics||[]).flatMap(t=>t.evidence?.charts||[])];
+ return [...new Set([chapterPrimary[id],...available.filter(n=>maps.includes(n))])];
+}
+function chartControlLabel(n){return n==="return"?"العودة الشمسية":n==="moon"?"خريطة القمر":n==="sun"?"خريطة الشمس":"D"+n;}
 function chartLabel(id){return (typeof id==="number"?"D"+id:id==="moon"?"Chandra":"Surya")+" · "+chartNames[id]+(classicCharts[id]?" · "+classicCharts[id]:"");}
 const clone=x=>JSON.parse(JSON.stringify(x));
 function section(mode,id){return (catalog[mode]||[]).find(g=>g.id===id);}
@@ -283,5 +294,5 @@ function fromNatal(engine,natal){
   if(ch.known!==input.ch.known)throw Error("حالة وقت الميلاد غير متطابقة");
   return createAdapter(engine,{ch,natal:input});
 }
-return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chartLabel,methodRows,normalizedSearch,taxonomyRefs};
+return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chapterChartChoices,chartControlLabel,chartLabel,methodRows,normalizedSearch,taxonomyRefs};
 });

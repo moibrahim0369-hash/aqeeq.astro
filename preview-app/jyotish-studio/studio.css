@@ -170,7 +170,7 @@ body{background:#f8f5ec}
 #jyotish .jWorld button{font:700 13px/1.55 AqNatalCairo,Tahoma,sans-serif;cursor:pointer;color:#573344;width:100%;text-align:start;overflow-wrap:anywhere}
 #jyotish .jWorld button:focus-visible{outline:2px solid #926636;outline-offset:-2px}
 #jyotish .jWorldTrigger{min-height:46px;background:#fff;border:1px solid var(--natal-gold);border-radius:13px;padding:7px 12px}
-#jyotish .jWorldTrigger::after{content:'⌄';float:inline-end;margin-inline-start:8px}
+
 #jyotish .jWorldPanel{display:grid;gap:6px;margin-top:7px;padding:7px;border:1px solid #dfccaa;border-radius:13px;background:#fffdf8;min-width:0}
 #jyotish .jWorldPanel .jWorldSearch{font-size:16px;min-height:44px}
 #jyotish .jWorldList{list-style:none;margin:0;padding:0;max-block-size:min(38vh,18rem);overflow:auto;overscroll-behavior:contain;min-width:0}
@@ -179,3 +179,19 @@ body{background:#f8f5ec}
 #jyotish .jWorldOption:hover,#jyotish .jWorldOption:focus-visible{background:#f7efdf}
 #jyotish .jWorldOption small,#jyotish .jWorldCredit,#jyotish .jWorldStatus{font-size:11px;color:#65523f;margin:0}
 #jyotish .jWorldBack,#jyotish .jWorldMore{background:#f8efdf;border:1px solid #e2cfad;border-radius:8px;padding:5px 8px;min-height:42px}
+
+
+/* Open state is shown by the existing warm highlight, not a chevron. */
+#jyotish summary{list-style:none;cursor:pointer}
+#jyotish summary::marker{content:""}
+#jyotish summary::-webkit-details-marker{display:none}
+#jyotish .jNatal-person label{display:grid;gap:8px}
+#jyotish .jNatal-person input[data-field="name"]{margin:0}
+#jyotish .jLiveChapter{min-width:0;margin:0 0 13px;padding:12px;border:1px solid #e5d7bc;border-radius:14px;background:#fffdf8}
+#jyotish .jLiveChapter h3{margin:0 0 8px;color:var(--wine);font:780 14px/1.5 AqNatalCairo,Tahoma,sans-serif}
+#jyotish .jLiveChapter .jChapterChips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+#jyotish .jLiveChapter .jChapterChips button{flex:none;min-height:38px;white-space:nowrap}
+#jyotish .jLiveChapter .jChapterChartGrid{margin-bottom:4px}
+#jyotish .jLiveChapter .jSoloChart{grid-template-columns:minmax(0,1fr)}
+#jyotish .jLiveChapter .jChapterFigure svg{max-width:280px}
+#jyotish .jLiveChapter p:last-child{margin-bottom:0}
