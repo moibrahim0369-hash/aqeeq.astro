@@ -7,7 +7,7 @@ const labelMap={individual:"الخريطة الميلادية",pair:"التوا�
 const init=()=>({name:"",date:"",time:"",city:"",lat:"",lon:"",tz:"",offset:"",margin:""});
 function mount(host,options={}){
  const engine=options.engine||root, cities=engine.AqStudioNative?.cities||[], cityLabel=c=>c.n+"، "+c.g;
- let mode="individual",templateMode=false,profiles={a:init(),b:init()},contexts={},facts={},pairResult=null,periodResult=null,modeReady=false,selection=new Set(),notes=new Map(),periodScopes=new Map(),cache=new Map(),preset="",chartId="1",layout="north",year=String(new Date().getFullYear()),month="",groom="a",relation="romantic",rangeKind="today",rangeStart="",rangeEnd="",query="",reportTitle="",showEvidence=true,showCharts=true;
+ let mode="individual",templateMode=false,profiles={a:init(),b:init()},contexts={},facts={},pairResult=null,periodResult=null,modeReady=false,selection=new Set(),notes=new Map(),periodScopes=new Map(),cache=new Map(),preset="",chartId="1",layout="north",year=String(new Date().getFullYear()),month="",groom="a",relation="romantic",rangeKind="today",rangeStart="",rangeEnd="",query="",reportTitle="",showEvidence=true,showCharts=true,birthDraft={},calcRun=0,calculating=false;
  const $=s=>host.querySelector(s);
  const relationKinds={romantic:"الحب والارتباط",marriage:"الزواج",friends:"الصداقة",family:"العائلة",business:"الشراكة المهنية والتجارية"};
  const rangeKinds={today:"اليوم",tomorrow:"الغد",week:"أسبوع",month:"شهر",quarter:"ثلاثة أشهر",half:"ستة أشهر",year:"سنة",custom:"فترة مخصصة",multi:"نظرة متعددة السنوات"};
@@ -24,7 +24,8 @@ function mount(host,options={}){
  function profileForm(id,title){
  const p=profiles[id], f=(key,label,type="text",extra="")=>'<label>'+label+'<input '+extra+' type="'+type+'" data-person="'+id+'" data-field="'+key+'" value="'+esc(p[key])+'"></label>';
  const [yr,mo,dy]=p.date.split("-"),[hh,mm]=p.time.split(":");
- const part=(key,label,placeholder,values,active)=>'<select required aria-label="'+label+'" data-person="'+id+'" data-birth-part="'+key+'"><option value="">'+placeholder+'</option>'+values.map(v=>{const [code,view]=Array.isArray(v)?v:[v,v];return '<option value="'+code+'" '+(String(active)===String(code)?"selected":"")+'>'+view+'</option>';}).join("")+'</select>';
+ const draft=birthDraft[id]||{};
+ const part=(key,label,placeholder,values,active)=>'<select required aria-label="'+label+'" data-person="'+id+'" data-birth-part="'+key+'"><option value="">'+placeholder+'</option>'+values.map(v=>{const [code,view]=Array.isArray(v)?v:[v,v];return '<option value="'+code+'" '+(String(draft[key]??active)===String(code)?"selected":"")+'>'+view+'</option>';}).join("")+'</select>';
  const panel=(key,inside)=>'<section class="jNatalPanel jNatal-'+key+'"><h3>'+shape(key)+headings[key]+'</h3>'+inside+'</section>';
  const city='<label>ابحث عن مدينة أو محافظة<input data-person="'+id+'" data-field="city" list="jCities" value="'+esc(p.city)+'" placeholder="مثال: القاهرة، بغداد، جدة" autocomplete="off" required></label>';
  const precision='<label>هامش دقة وقت الميلاد<select data-person="'+id+'" data-field="margin">'+[["","غير مؤكد"],["0.5","± نصف دقيقة"],["1","± دقيقة"],["2","± دقيقتين"],["5","± خمس دقائق"],["10","± عشر دقائق"]].map(([v,l])=>'<option value="'+v+'" '+(p.margin===v?"selected":"")+'>'+l+'</option>').join("")+'</select></label>';
@@ -34,19 +35,20 @@ function mount(host,options={}){
   panel("place",city+'<p class="jPlaceMeta" data-place-meta="'+id+'" aria-live="polite">'+(p.tz?esc(p.tz):'اختر مدينة من القائمة أو أدخل الإحداثيات يدويًا.')+'</p><details class="jPlace"><summary>إدخال الإحداثيات يدويًا</summary><div class="jFields">'+f("lat","خط العرض","number",'step="any" min="-89" max="89"')+f("lon","خط الطول","number",'step="any" min="-180" max="180"')+f("tz","المنطقة الزمنية","text",'placeholder="Africa/Cairo"')+f("offset","فرق UTC التاريخي عند الحاجة","number",'step="any" min="-14" max="14"')+'</div></details>')+
   panel("settings",'<div class="jNatalSettings"><div><span>نظام الأبراج</span><strong>النجمي · لاهيري</strong></div><div><span>نظام البيوت</span><strong>البيوت الكاملة</strong></div>'+precision+'</div>')+'</div></fieldset>';
  }
- function syncBirthParts(t){
-  const id=t.dataset.person, get=k=>host.querySelector('[data-person="'+id+'"][data-birth-part="'+k+'"]');
+ function syncBirthParts(id){
+  const get=k=>host.querySelector('[data-person="'+id+'"][data-birth-part="'+k+'"]');
   const day=get("day"), y=get("year").value, m=get("month").value, v=day.value;
   const days=y&&m?new Date(Date.UTC(Number(y),Number(m),0)).getUTCDate():31;
   day.setCustomValidity(v&&Number(v)>days?"اليوم لا يطابق الشهر والسنة المختارين.":"");
   profiles[id].date=y&&m&&v&&Number(v)<=days?y+"-"+two(m)+"-"+two(v):"";
   const h=get("hour").value, min=get("minute").value, mer=get("meridiem").value;
   profiles[id].time=h&&min&&mer?two(Number(h)%12+(mer==="pm"?12:0))+":"+min:"";
-  invalidate(id);
+  birthDraft[id]=Object.fromEntries(["year","month","day","hour","minute","meridiem"].map(k=>[k,get(k).value]));
  }
  function renderForm(){
  $(".formTitle").textContent=mode==="pair"?"بيانات ميلاد الطرفين":"بيانات الميلاد";
  $(".jForm").innerHTML=profileForm("a",mode==="pair"?"الطرف الأول":"ملف العميل")+(mode==="pair"?profileForm("b","الطرف الثاني")+'<label>نوع العلاقة<select data-setting="relation">'+choices(relationKinds,relation)+'</select></label><label>ترتيب التوافق التقليدي<select data-setting="groom"><option value="a" '+(groom==="a"?"selected":"")+'>الطرف الأول مرجع العريس</option><option value="b" '+(groom==="b"?"selected":"")+'>الطرف الثاني مرجع العريس</option></select></label>':"")+(mode==="forecast"?'<div class="jFields"><label>السنة<input type="number" min="1900" max="2100" data-setting="year" value="'+esc(year)+'"></label><label>الفترة<select data-setting="month"><option value="">السنة كاملة</option>'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'" '+(month===String(i+1)?"selected":"")+'>'+new Intl.DateTimeFormat("ar-EG",{month:"long",timeZone:"UTC"}).format(Date.UTC(2026,i,1))+'</option>').join("")+'</select></label></div><fieldset class="jRange"><legend>الفترة الشخصية المحددة</legend><label>نوع الفترة<select data-setting="rangeKind">'+choices(rangeKinds,rangeKind)+'</select></label><div class="jFields jRangeDates"><label>تاريخ البداية<input type="date" data-setting="rangeStart" value="'+esc(rangeStart)+'"></label><label>تاريخ النهاية (شامل)<input type="date" data-setting="rangeEnd" value="'+esc(rangeEnd)+'"></label></div><p class="jMuted">القراءة المحددة تستخدم توقيت ملف العميل؛ السنة والشهر أعلاه للقراءات التقليدية.</p></fieldset><p class="jMuted">العودة الشمسية تستخدم مدينة الميلاد في هذه المعاينة؛ تُراجع مدينة الإقامة قبل تسليم التقرير.</p>':"")+'<datalist id="jCities">'+cities.map(c=>'<option value="'+esc(cityLabel(c))+'"></option>').join("")+'</datalist>';
+ for(const id of mode==="pair"?["a","b"]:["a"])syncBirthParts(id);
  syncRangeControls();
  }
  function syncRangeControls(){
@@ -71,7 +73,10 @@ function mount(host,options={}){
   $(".jChart").hidden=true;$(".jAtlas").open=false;
   for(const sel of [".jChips",".jDiagram",".jChartFacts",".jChartStatus"])$(sel).replaceChildren();
  }
- function invalidate(id){if(id){delete contexts[id];delete facts[id];}modeReady=false;templateMode=false;pairResult=periodResult=null;clearReport();setStage();$(".jStatus").textContent="تغيرت البيانات. احسب القراءة مرة أخرى.";resetAtlas();host.querySelectorAll(".jEvidence").forEach(x=>x.textContent="احسب بيانات العميل أولًا.");host.querySelectorAll("[data-note]").forEach(x=>x.value="");}
+ function cancelCalculation(){calcRun++;calculating=false;$(".jCalc").disabled=false;$(".jForm").removeAttribute("aria-busy");}
+ function invalidate(id){if(calculating)cancelCalculation();if(id){delete contexts[id];delete facts[id];}
+ if(!modeReady&&!templateMode&&!selection.size&&!notes.size&&$(".jPreview").hidden){$(".jStatus").textContent="تغيرت البيانات. احسب القراءة مرة أخرى.";return;}
+ modeReady=false;templateMode=false;pairResult=periodResult=null;clearReport();setStage();$(".jStatus").textContent="تغيرت البيانات. احسب القراءة مرة أخرى.";resetAtlas();host.querySelectorAll(".jEvidence").forEach(x=>x.textContent="احسب بيانات العميل أولًا.");host.querySelectorAll("[data-note]").forEach(x=>x.value="");}
  function rows(r){return '<dl class="jFacts">'+r.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join("")+'</dl>';}
  function evidence(g,t){
  if(!modeReady)return {rows:[["الحالة","احسب بيانات الميلاد أولًا"]],ok:false};
@@ -111,12 +116,13 @@ function mount(host,options={}){
  function chartCards(group,selected=null,report=false){
  if(!modeReady)return '<p class="jMuted">ستظهر الخرائط المرتبطة بهذا الفصل بعد حساب بيانات الميلاد.</p>';
  const people=mode==="pair"?[contexts.a,contexts.b]:[contexts.a], VC=engine.AqVedicChart;
- return '<div class="jChapterChartGrid">'+S.chapterMaps(group.id,selected).flatMap(n=>people.map((c,i)=>{
+ const cards=S.chapterMaps(group.id,selected).flatMap(n=>people.map((c,i)=>{
   const label=S.chartLabel(n)+(people.length>1?" · الطرف "+(i+1):"");
   try{const map=c.adapter.chart(n),svg=layout==="north"?VC.svg(map,label):VC.svgSouth(map,label);
    return '<figure class="jChapterFigure">'+svg+'<figcaption>'+esc(label)+'</figcaption></figure>';
-  }catch(e){return '<div class="jChartUnavailable"><strong>'+esc(label)+'</strong><p>'+esc(e.message)+'</p></div>';}
- })).join("")+'</div>'+(mode==="forecast"?'<p class="jMuted">هذه الخرائط ميلادية مرجعية للفترة المختارة؛ العبور والعودة السنوية لهما حساباتهما المنفصلة.</p>':"");
+  }catch(e){if(report)return "";return '<div class="jChartUnavailable"><strong>'+esc(label)+'</strong><p>'+esc(e.message)+'</p></div>';}
+ })).join("");
+ return cards?'<div class="jChapterChartGrid">'+cards+'</div>'+(mode==="forecast"?'<p class="jMuted">هذه الخرائط ميلادية مرجعية للفترة المختارة؛ العبور والعودة السنوية لهما حساباتهما المنفصلة.</p>':""):"";
  }
  function renderSections(){
  const all=S.catalog[mode],q=query.trim().toLowerCase();$(".jTotal").textContent=all.length+" فصول · "+all.reduce((n,g)=>n+g.topics.length,0)+" موضوعًا";
@@ -144,18 +150,24 @@ function mount(host,options={}){
  $(".jChartStatus").textContent=[27,30,40,45,60].includes(n)?"اجتاز التقسيم عينات استقرار الوقت؛ ليست شهادة دقة مطلقة.":"الأبراج والبيوت من المحرك المعتمد؛ درجات الكواكب الأصلية في D1.";
  }catch(e){$(".jDiagram").innerHTML="";$(".jChartFacts").textContent=e.message;$(".jChartStatus").textContent="لم يُعرض هذا التقسيم.";}
  }
- function calculate(){
- $(".jStatus").textContent="جاري الحساب…";$(".jCalc").disabled=true;try{
+ async function calculate(focus=false){
+ if(calculating)return;
+ const run=++calcRun;calculating=true;
+ $(".jStatus").textContent="جاري الحساب…";$(".jCalc").disabled=true;$(".jForm").setAttribute("aria-busy","true");
+ // Paint pending status before the local astronomy call; a tab/input change cancels its commit.
+ await new Promise(resolve=>root.requestAnimationFrame(()=>root.setTimeout(resolve,0)));
+ if(run!==calcRun)return;
+ try{
  for(const id of mode==="pair"?["a","b"]:["a"]){const k=JSON.stringify(profiles[id]);if(contexts[id]?.key!==k){contexts[id]=P.build(engine,profiles[id]);facts[id]=P.facts(engine,contexts[id]);}}
  if(mode==="pair")pairResult=P.pair(engine,contexts.a,contexts.b,groom==="a");
  if(mode==="forecast")periodResult={annual:P.period(engine,contexts.a,year,""),monthly:month?P.period(engine,contexts.a,year,month):null,range:P.calendarRange(engine,contexts.a,rangeKind,rangeStart,rangeEnd)};
- modeReady=true;cache.clear();$(".jStatus").textContent="تم الحساب · "+P.date(contexts.a.natal.utcMs,contexts.a.input.tz)+" · "+P.revision;setStage();renderSections();update();drawChart();
- }catch(e){modeReady=false;$(".jStatus").textContent=e.message;resetAtlas();setStage();renderSections();update();}finally{$(".jCalc").disabled=false;}
+ modeReady=true;cache.clear();$(".jStatus").textContent="تم الحساب · "+contexts.a.input.date+" · "+contexts.a.input.time+" · "+contexts.a.offsetLabel+" · "+P.revision;setStage();renderSections();update();drawChart();if(focus)$("#jReadingTitle").focus();
+ }catch(e){modeReady=false;$(".jStatus").textContent=e.message;resetAtlas();setStage();renderSections();update();}finally{if(run===calcRun)cancelCalculation();}
  }
  function makeReport(){
  const chosen=S.select(mode,selection);if(!chosen.length)return;
  const title=reportTitle.trim()||preset||S.names[mode],a=modeReady?contexts.a:null,b=modeReady&&mode==="pair"?contexts.b:null;
- const person=c=>c?'<p><b>'+esc(c.input.name||"العميل")+'</b> · '+esc(c.input.date)+' · '+esc(c.input.time)+' · '+esc(c.input.city)+' <bdi>'+esc(c.input.tz)+'</bdi></p>':'<p>بيانات العميل تُضاف بعد الحساب</p>';
+ const person=c=>c?'<p><b>'+esc(c.input.name||"العميل")+'</b> · '+esc(c.input.date)+' · '+esc(c.input.time)+' · '+esc(c.input.city)+' <bdi>'+esc(c.input.tz+" · "+c.offsetLabel+(c.manualOffset?" (يدوي)":""))+'</bdi></p>':'<p>بيانات العميل تُضاف بعد الحساب</p>';
  const sections=S.catalog[mode].map(g=>{
    const ts=chosen.filter(t=>t.group===g.id);if(!ts.length)return null;
    const topics=ts.map(t=>{
@@ -182,8 +194,8 @@ function mount(host,options={}){
  $(".jBook").innerHTML='<header class="jCover"><div class="jCoverBrand">AQEEQ ASTRO · JYOTISH</div><div class="jSeal">☉</div><h1>'+esc(title)+'</h1><p>إعداد عقيق أسترو</p><div class="jGoldLine"></div>'+person(a)+(mode==="pair"?person(b):"")+(mode==="forecast"?'<p>السنة والشهر: '+esc(year)+(month?" / "+esc(month):"")+'</p><p>الفترة المختارة: '+esc(rangeKinds[rangeKind])+(periodResult?.range?" · "+esc(P.date(periodResult.range.start,periodResult.range.tz))+" — "+esc(P.date(periodResult.range.end,periodResult.range.tz)):"")+'</p>':mode==="pair"?'<p>نوع العلاقة: '+esc(relationKinds[relation])+'</p>':"")+'<small>'+(fullyWritten&&modeReady?"نسخة للمراجعة":"مسودة قبل استكمال النصوص")+'</small></header>'+contents+blocks+'<footer class="jBookFooter">AQEEQ ASTRO · aqeeqastro.com</footer>';
  $(".jPreview").hidden=false;$(".jPreview").scrollIntoView({behavior:"smooth",block:"start"});
  }
- host.addEventListener("submit",e=>{if(e.target!==$(".jForm"))return;e.preventDefault();calculate();if(modeReady)$("#jReadingTitle").focus();});
- host.addEventListener("input",e=>{const t=e.target;if(t.dataset.birthPart){syncBirthParts(t);return;}if(t.dataset.note){notes.set(noteKey(t.dataset.note,t.dataset.slot),t.value);$(".jPreview").hidden=true;update();return}if(t.classList.contains("jSearch")){query=t.value;renderSections();return}if(t.classList.contains("jReportName")){reportTitle=t.value;$(".jPreview").hidden=true;return}if(t.dataset.field){const id=t.dataset.person,k=t.dataset.field;profiles[id][k]=t.value;if(k==="city"){const c=cities.find(x=>cityLabel(x)===t.value);Object.assign(profiles[id],c?{lat:String(c.lat),lon:String(c.lon),tz:c.tz,offset:""}:{lat:"",lon:"",tz:"",offset:""});for(const key of ["lat","lon","tz","offset"]){const x=host.querySelector('[data-person="'+id+'"][data-field="'+key+'"]');if(x)x.value=profiles[id][key];}const meta=host.querySelector('[data-place-meta="'+id+'"]');if(meta)meta.textContent=c?"تم الاختيار · "+cityLabel(c)+" · "+c.tz:"اختر مدينة من القائمة أو أدخل الإحداثيات يدويًا.";}invalidate(id);}if(t.dataset.setting){if(t.dataset.setting==="year")year=t.value;if(t.dataset.setting==="month")month=t.value;if(t.dataset.setting==="groom")groom=t.value;if(t.dataset.setting==="relation")relation=t.value;if(t.dataset.setting==="rangeKind"){rangeKind=t.value;syncRangeControls();}if(t.dataset.setting==="rangeStart")rangeStart=t.value;if(t.dataset.setting==="rangeEnd")rangeEnd=t.value;invalidate();}});
+ host.addEventListener("submit",e=>{if(e.target!==$(".jForm"))return;e.preventDefault();void calculate(true);});
+ host.addEventListener("input",e=>{const t=e.target;if(t.dataset.birthPart){syncBirthParts(t.dataset.person);invalidate(t.dataset.person);return;}if(t.dataset.note){notes.set(noteKey(t.dataset.note,t.dataset.slot),t.value);$(".jPreview").hidden=true;update();return}if(t.classList.contains("jSearch")){query=t.value;renderSections();return}if(t.classList.contains("jReportName")){reportTitle=t.value;$(".jPreview").hidden=true;return}if(t.dataset.field){const id=t.dataset.person,k=t.dataset.field;profiles[id][k]=t.value;if(k==="city"){const c=cities.find(x=>cityLabel(x)===t.value);Object.assign(profiles[id],c?{lat:String(c.lat),lon:String(c.lon),tz:c.tz,offset:""}:{lat:"",lon:"",tz:"",offset:""});for(const key of ["lat","lon","tz","offset"]){const x=host.querySelector('[data-person="'+id+'"][data-field="'+key+'"]');if(x)x.value=profiles[id][key];}const meta=host.querySelector('[data-place-meta="'+id+'"]');if(meta)meta.textContent=c?"تم الاختيار · "+cityLabel(c)+" · "+c.tz:"اختر مدينة من القائمة أو أدخل الإحداثيات يدويًا.";}invalidate(id);}if(t.dataset.setting){if(t.dataset.setting==="year")year=t.value;if(t.dataset.setting==="month")month=t.value;if(t.dataset.setting==="groom")groom=t.value;if(t.dataset.setting==="relation")relation=t.value;if(t.dataset.setting==="rangeKind"){rangeKind=t.value;syncRangeControls();}if(t.dataset.setting==="rangeStart")rangeStart=t.value;if(t.dataset.setting==="rangeEnd")rangeEnd=t.value;invalidate();}});
  host.addEventListener("change",e=>{const t=e.target;
  if(t.dataset.lifeMajor||t.dataset.lifeAntar){
   const id=t.dataset.lifeMajor||t.dataset.lifeAntar,d=t.closest("[data-topic]"),g=S.section("individual","cycles"),topic=g.topics.find(x=>x.id===id);
@@ -195,10 +207,10 @@ function mount(host,options={}){
  if(t.classList.contains("jReportCharts")){showCharts=t.checked;$(".jPreview").hidden=true;return;}
  if(t.classList.contains("jReportEvidence")){showEvidence=t.checked;$(".jPreview").hidden=true;return;}
  if(t.dataset.pick){t.checked?selection.add(t.dataset.pick):selection.delete(t.dataset.pick);preset="";$(".jPreview").hidden=true;update();}});
- host.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.mode){if(mode===b.dataset.mode)return;mode=b.dataset.mode;modeReady=false;templateMode=false;query="";$(".jSearch").value="";clearReport();renderMode();return;}if(b.dataset.map){chartId=b.dataset.map;drawChart();return}if(b.dataset.style){layout=b.dataset.style;drawChart();host.querySelectorAll("[data-chapter-map][open]").forEach(d=>d.querySelector(".jChapterMapBody").innerHTML=chartCards(S.section(mode,d.dataset.chapterMap)));$(".jPreview").hidden=true;return}if(b.dataset.group){S.section(mode,b.dataset.group).topics.forEach(t=>selection.add(t.id));preset="";$(".jPreview").hidden=true;update();return}
+ host.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.mode){if(mode===b.dataset.mode)return;cancelCalculation();mode=b.dataset.mode;modeReady=false;templateMode=false;query="";$(".jSearch").value="";clearReport();renderMode();return;}if(b.dataset.map){chartId=b.dataset.map;drawChart();return}if(b.dataset.style){layout=b.dataset.style;drawChart();host.querySelectorAll("[data-chapter-map][open]").forEach(d=>d.querySelector(".jChapterMapBody").innerHTML=chartCards(S.section(mode,d.dataset.chapterMap)));$(".jPreview").hidden=true;return}if(b.dataset.group){S.section(mode,b.dataset.group).topics.forEach(t=>selection.add(t.id));preset="";$(".jPreview").hidden=true;update();return}
  switch(b.dataset.action){case"template":if(modeReady){$("#jReadingTitle").focus();break;}templateMode=!templateMode;setStage();if(!templateMode)clearReport();else $("#jReadingTitle").focus();break;case"preset":{const k=$(".jPresets").value;selection=new Set(S.presetTopics(mode,k));preset=S.presets(mode).find(p=>p.id===k)?.title||"";update();$(".jPreview").hidden=true;break;}case"clear":clearReport();break;case"review":makeReport();break;case"close-preview":$(".jPreview").hidden=true;break;case"print":if(!$(".jPreview").hidden&&!b.disabled)root.print();break;}
  });
- renderMode();return {loadDemo(personA,personB){if(!options.allowDemo)throw Error("Demo disabled");profiles={a:{...init(),...personA},b:{...init(),...personB}};contexts={};facts={};invalidate();renderMode();calculate();},clear(){profiles={a:init(),b:init()};contexts={};facts={};invalidate();renderMode();}};
+ renderMode();return {loadDemo(personA,personB){if(!options.allowDemo)throw Error("Demo disabled");profiles={a:{...init(),...personA},b:{...init(),...personB}};birthDraft={};contexts={};facts={};invalidate();renderMode();void calculate();},clear(){profiles={a:init(),b:init()};birthDraft={};contexts={};facts={};invalidate();renderMode();}};
 }
 root.AqJyotishWorkspace={mount};
 })(window);

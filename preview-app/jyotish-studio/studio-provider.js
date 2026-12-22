@@ -11,20 +11,28 @@ function build(engine,input){
  const A=required(engine.Astro,"Astro"), S=required(engine.AqJyotishStudio,"studio");
  const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(input.date||""), t=/^(\d{2}):(\d{2})$/.exec(input.time||"");
  if(!d||!t)throw Error("أدخل تاريخ ووقت الميلاد الفعليين؛ لا نفترض وقتًا من عندنا.");
- if(!input.city?.trim()||input.lat===""||input.lon===""||!input.tz?.trim())throw Error("اختر مكان الميلاد والمنطقة الزمنية.");
+ if(!input.city?.trim()||!String(input.lat??"").trim()||!String(input.lon??"").trim()||!input.tz?.trim())throw Error("اختر مكان الميلاد والمنطقة الزمنية.");
  const lat=Number(input.lat),lon=Number(input.lon);
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>89||Math.abs(lon)>180)throw Error("الإحداثيات غير صحيحة.");
  const [y,m,day]=d.slice(1).map(Number),[hh,mm]=t.slice(1).map(Number);
  if(y<1900||y>2100)throw Error("نطاق هذه المعاينة من 1900 إلى 2100.");
- const tz=input.tz.trim();new Intl.DateTimeFormat("ar-EG",{timeZone:tz});
+ const tz=input.tz.trim();try{new Intl.DateTimeFormat("ar-EG",{timeZone:tz});}catch{throw Error("المنطقة الزمنية غير صحيحة؛ اختر مدينة من القائمة أو أدخل رمزًا مثل Africa/Cairo.");}
  // No Date.UTC normalization: delegate strict timezone validation to the existing engine.
- let utcMs;if(input.offset!==""&&input.offset!=null){const offset=Number(input.offset);if(!Number.isFinite(offset)||Math.abs(offset)>14)throw Error("فرق UTC خارج النطاق.");utcMs=A.localToUtcMs(y,m,day,hh,mm,"UTC")-offset*3600000;}else utcMs=A.localToUtcMs(y,m,day,hh,mm,tz);
+ let utcMs; const manual=String(input.offset??"").trim();
+ if(manual){
+  const offset=Number(manual);
+  if(!Number.isFinite(offset)||Math.abs(offset)>14||Math.abs(offset*60-Math.round(offset*60))>1e-7)throw Error("أدخل فرق UTC بالساعات والدقائق ضمن ±14 ساعة؛ مثل 5.75 لفرق +5:45.");
+  utcMs=A.localToUtcMs(y,m,day,hh,mm,"UTC")-Math.round(offset*60)*60000;
+ }else utcMs=A.localToUtcMs(y,m,day,hh,mm,tz);
+ const offsetMinutes=manual?Math.round(Number(manual)*60):A.tzOffsetMin(tz,utcMs);
+ const abs=Math.abs(Math.round(offsetMinutes)),offsetLabel="UTC"+(offsetMinutes<0?"−":"+")+String(Math.floor(abs/60)).padStart(2,"0")+":"+String(abs%60).padStart(2,"0");
  if(utcMs>Date.now())throw Error("تاريخ الميلاد في المستقبل.");
  const sky=A.vedicSky(utcMs);if(sky.revision!==revision)throw Error("إصدار المحرك غير مطابق.");
  const ch=A.chart({utcMs,lat,lon,hs:"whole",known:true});
- const natal={ch,utcMs,y,placeName:input.city,zone:tz,birthMargin:Number(input.margin)||0};
+ const margin=Number(input.margin??0);if(![0,0.5,1,2,5,10].includes(margin))throw Error("هامش دقة وقت الميلاد غير مدعوم.");
+ const natal={ch,utcMs,y,placeName:input.city,zone:tz,birthMargin:margin};
  const adapter=S.fromNatal(engine,natal);const sid=engine.AqEam.siderealChart(natal);
- return {natal,adapter,sid,input:{...input,lat,lon},key:JSON.stringify(input)};
+ return {natal,adapter,sid,offsetLabel,manualOffset:!!manual,input:{...input,lat,lon,tz},key:JSON.stringify(input)};
 }
 function pair(engine,a,b,groomIsA){
  const make=x=>{const p=k=>x.sid.bodies.find(y=>y.key===k)?.lon;return {known:true,asc:x.sid.asc,moon:p("moon"),mars:p("mars"),jupiter:p("jupiter")}};

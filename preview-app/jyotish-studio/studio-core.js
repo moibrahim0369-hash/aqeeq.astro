@@ -160,9 +160,12 @@ function presetTopics(mode,id){
 const maps=[1,2,3,4,5,6,7,8,9,10,11,12,16,20,24,27,30,40,45,60,"moon","sun"];
 const chartNames={1:"الخريطة الميلادية الأساسية",2:"المال والموارد",3:"الإخوة والمبادرة",4:"السكن والممتلكات",5:"النفوذ والتأثير",6:"الضغوط والعقبات",7:"الأبناء والإبداع",8:"التحولات",9:"النافامشا والشراكة",10:"المهنة والمكانة",11:"المكاسب",12:"الوالدان والجذور",16:"الراحة والموارد",20:"الروحانية",24:"التعليم والمعرفة",27:"القوة والتحمل",30:"المحن والتحديات",40:"الموروث",45:"الموروث والاختيارات",60:"الأنماط العميقة",moon:"خريطة القمر",sun:"خريطة الشمس"};
 const chapterMapIndex={charts:maps,birth:[1,12],identity:[1,"moon","sun"],love:[1,9],karma:[1,12,40,45,60],dosha:[1,9],wealth:[1,2,4,11],career:[1,10],family:[1,3,7,12],spirit:[1,9,20],education:[1,24],cycles:[1,9],summary:[1],social:[1,10,11],travel:[1,4,9],wellbeing:[1,6,8,30],chemistry:[1,9],emotions:[1,"moon"],commitment:[1,9],pairkarma:[1,9],traditional:[1,9],pairtime:[1,9],socialpair:[1,10],annual:[1],monthly:[1],saturn:[1,"moon"],range:[1]};
+const topicMapIndex={"range-love":[9],"range-work":[10],"range-money":[2],"annual-4":[2,10],"annual-5":[9]};
 function chapterMaps(id,selected=null){
  if(id==="charts"&&selected){const ids=new Set(selected.map(t=>t.id));return ids.has("charts-3")?maps.slice():[...new Set([1,...(ids.has("charts-2")?["moon","sun"]:[])])];}
- return (chapterMapIndex[id]||[1]).slice();
+ const base=chapterMapIndex[id]||[1];
+ const topics=selected||Object.values(catalog).flat().find(g=>g.id===id)?.topics||[];
+ return [...new Set([...base,...topics.flatMap(t=>topicMapIndex[t.id]||[])])];
 }
 function chartLabel(id){return (typeof id==="number"?"D"+id:id==="moon"?"Chandra":"Surya")+" · "+chartNames[id];}
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -170,9 +173,23 @@ function section(mode,id){return (catalog[mode]||[]).find(g=>g.id===id);}
 function select(mode,ids){const set=new Set(ids);return (catalog[mode]||[]).flatMap(g=>g.topics.filter(t=>set.has(t.id)).map(t=>({...t,group:g.id,groupTitle:g.title,sources:g.sources})));}
 // Capture only explicitly supplied fresh natal context; never read global cached client implicitly.
 function capture(context){if(!context||!context.ch||!context.natal||context.ch.sidereal!==true||!Number.isFinite(context.natal.utcMs)||!Array.isArray(context.ch.bodies))throw Error("تحتاج بيانات ميلاد نجمية محسوبة من المحرك المعتمد");return clone(context);}
-function createAdapter(engine,context){const C=capture(context),V=engine.AqVedic,VC=engine.AqVedicChart;const cache=new Map();function cached(k,f){if(!cache.has(k))cache.set(k,f());return clone(cache.get(k));}
+function createAdapter(engine,context){const C=capture(context),V=engine.AqVedic,VC=engine.AqVedicChart;const cache=new Map(),rejectedCharts=new Map();function cached(k,f){if(!cache.has(k))cache.set(k,f());return clone(cache.get(k));}
 function required(obj,k){if(!obj||typeof obj[k]!=="function")throw Error("الحساب غير متاح: "+k);return obj[k].bind(obj);}
-function chart(n){if(!maps.includes(n))throw Error("تقسيم غير مدعوم");if([27,30,40,45,60].includes(n)){if(!C.ch.known||![0.5,1,2,5,10].includes(C.natal.birthMargin))throw Error("حدد هامش دقة وقت الميلاد لفحص استقرار التقسيم");const m=required(VC,"build")(clone(C.ch),n);const check=required(engine.AqVedicNarratives,"stability")(m,clone(C.natal),C.natal.birthMargin);if(check.status!=="stable")throw Error("التقسيم غير مستقر ضمن هامش الوقت؛ لا تستخدمه في القراءة");}if(!C.ch.known&&typeof n==="number"&&n!==1)throw Error("وقت الميلاد غير معروف");return cached("chart:"+n,()=>{const m=required(VC,"build")(clone(C.ch),n);if(!C.ch.known&&n===1){m.lagna=null;m.basis="unknown";m.items.forEach(x=>x.house=null);}return m;});}
+function chart(n){
+ if(!maps.includes(n))throw Error("تقسيم غير مدعوم");
+ if(!C.ch.known&&typeof n==="number"&&n!==1)throw Error("وقت الميلاد غير معروف");
+ if(rejectedCharts.has(n))throw Error(rejectedCharts.get(n));
+ return cached("chart:"+n,()=>{
+  const m=required(VC,"build")(clone(C.ch),n);
+  if([27,30,40,45,60].includes(n)){
+   if(!C.ch.known||![0.5,1,2,5,10].includes(C.natal.birthMargin))throw Error("حدد هامش دقة وقت الميلاد لفحص استقرار التقسيم");
+   const check=required(engine.AqVedicNarratives,"stability")(m,clone(C.natal),C.natal.birthMargin);
+   if(check.status!=="stable"){const msg="التقسيم غير مستقر ضمن هامش الوقت؛ لا تستخدمه في القراءة";rejectedCharts.set(n,msg);throw Error(msg);}
+  }
+  if(!C.ch.known&&n===1){m.lagna=null;m.basis="unknown";m.items.forEach(x=>x.house=null);}
+  return m;
+ });
+}
 function doshas(){if(!C.ch.known)throw Error("تحتاج الدوشا المرتبطة بالبيوت وقت ميلاد معلومًا");return cached("doshas",()=>required(engine.AqDoshaCore,"compute")(clone(C.ch)));}
 function dashas(){const moon=C.ch.bodies.find(x=>x.key==="moon");if(!C.ch.known||!moon||!Number.isFinite(moon.lon))throw Error("وقت معلوم وموضع قمر مطلوبان");return cached("dashas",()=>required(V,"dashas")(moon.lon,C.natal.utcMs));}
 function active(ms){if(!Number.isFinite(ms)||ms<C.natal.utcMs)throw Error("تاريخ خارج مجال القراءة");const pick=a=>a.find(x=>ms>=x.s&&ms<x.e);const maha=pick(dashas());if(!maha)throw Error("خارج دورة الداشا المحسوبة");const antar=pick(required(V,"antars")(maha));const prat=antar?pick(required(V,"pratyantars")(antar)):null;return {maha,antar:antar||null,prat:prat||null};}

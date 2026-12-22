@@ -126,3 +126,51 @@ for(const [client,facts] of [[a,F],[b,G]]){
 assert.notEqual(E.topicTrace(sb,a,F,"work").houseLinks.map(x=>x.ruler).join(","),E.topicTrace(sb,b,G,"work").houseLinks.map(x=>x.ruler).join(","));
 assert.equal(P.periodLordKey(null),null);assert.equal(P.periodLordKey(9),null);
 console.log("PASS: actual D1 and D2/D9/D10 joins for two charts, precise dasha windows, snapshots, and fail-closed cases.");
+
+// Civil-time regression cases with known UTC values, including two disambiguated
+// instants from the same displayed local timestamp.
+const testBirth=(date,time,tz,other={})=>P.build(sb,{...a.input,date,time,tz,...other});
+const civil=[
+ ['1900-01-01','00:00','UTC','1900-01-01T00:00:00Z'],
+ ['2000-02-29','00:15','UTC','2000-02-29T00:15:00Z'],
+ ['2000-02-29','12:15','UTC','2000-02-29T12:15:00Z'],
+ ['1999-06-20','23:45','America/New_York','1999-06-21T03:45:00Z'],
+ ['2012-02-29','12:00','Asia/Kathmandu','2012-02-29T06:15:00Z'],
+ ['2000-01-01','00:00','Pacific/Kiritimati','1999-12-31T10:00:00Z'],
+ ['2012-07-15','08:30','Australia/Lord_Howe','2012-07-14T22:00:00Z']
+];
+for(const [localDate,time,tz,expected] of civil){
+ const subject=testBirth(localDate,time,tz);
+ assert.equal(subject.natal.utcMs,Date.parse(expected),tz+' '+localDate);
+ const d1=subject.adapter.chart(1);
+ for(const key of ['sun','moon','mercury','venus','mars','jupiter','saturn','node']){
+  const body=d1.items.find(x=>x.key===key);
+  assert.ok(Math.abs(sb.Astro.d180(body.lon-sb.Astro.siderealLongitudeAt(key,subject.natal.utcMs)))<1e-7,key);
+  assert.equal(body.house,(body.sign-d1.lagna+12)%12);
+ }
+}
+for(const x of [['1900-02-29','12:15'],['2024-04-31','12:00'],['2000-01-01','24:00'],['2000-01-01','12:60'],['2099-01-01','12:00']]){
+ assert.throws(()=>testBirth(...x,'UTC'));
+}
+assert.throws(()=>testBirth('2000-01-01','12:00','City/Unknown'),/المنطقة الزمنية/);
+assert.throws(()=>testBirth('2000-01-01','12:00','UTC',{lat:'  '}),/مكان الميلاد/);
+assert.throws(()=>testBirth('2000-01-01','12:00','UTC',{offset:'2.001'}),/فرق UTC/);
+assert.throws(()=>testBirth('2024-04-26','00:30','Africa/Cairo'),e=>e.code==='NONEXISTENT_LOCAL_TIME');
+assert.throws(()=>testBirth('2012-11-04','01:30','America/New_York'),e=>e.code==='AMBIGUOUS_LOCAL_TIME');
+for(const [offset,expected,label] of [['-4','2012-11-04T05:30:00Z','UTC−04:00'],['-5','2012-11-04T06:30:00Z','UTC−05:00']]){
+ const found=testBirth('2012-11-04','01:30','America/New_York',{offset});
+ assert.equal(found.natal.utcMs,Date.parse(expected));
+ assert.equal(found.offsetLabel,label);assert.equal(found.manualOffset,true);
+}
+const byGroup=(id,topic)=>Array.from(S.chapterMaps(id,topic?[{id:topic}]:null));
+assert.deepEqual(byGroup('range','range-love'),[1,9]);
+assert.deepEqual(byGroup('range','range-money'),[1,2]);
+assert.deepEqual(byGroup('range','range-work'),[1,10]);
+assert.deepEqual(byGroup('annual','annual-4'),[1,2,10]);
+assert.deepEqual(byGroup('annual','annual-5'),[1,9]);
+for(const groups of Object.values(S.catalog))for(const g of groups){
+ const maps=byGroup(g.id);
+ assert.ok(maps.length&&maps[0]===1&&maps.every(x=>S.maps.includes(x)));
+ assert.equal(new Set(maps).size,maps.length);
+}
+console.log('PASS: 7 birth/timezone fixtures, leap-year/DST rejection, manual offset disambiguation, and 27 chapter map assignments.');
