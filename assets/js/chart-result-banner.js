@@ -329,7 +329,7 @@
       heading.textContent='مصفوفة قدرك';
       heading.dir='rtl';
       heading.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
-      const intro=el('p','aqrb-matrix-intro','اقرأ الأرقام ومحاور الطاقة في خريطتك.');
+      const intro=el('p','aqrb-matrix-intro','تعرّف على معاني الأرقام في خريطتك، واستكشف تفسيراتها بالتفصيل في الأقسام التالية.');
       const profile=el('div','aqrb-matrix-profile'), details=el('dl','aqrb-matrix-details');
       const nameRow=el('div','aqrb-matrix-row');
       const name=el('dd','',model.name||'بدون اسم');name.dir='auto';
