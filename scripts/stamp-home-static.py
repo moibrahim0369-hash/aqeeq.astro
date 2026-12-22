@@ -9,7 +9,7 @@ import hashlib,re,sys,json
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=['index.html','live-sky/index.html','daily-horoscope/index.html','natal-chart/index.html']+['zodiac-traits/index.html']+['signs/'+s+'/index.html' for s in ('aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces')]
 SHARED={'web-navigation.js','aq-header-clearance.js','reader-position.js'}
-DYNAMIC_RE=r'((?:/)?assets/(?:css|js)/aq-home-(?:base-[12]\.css|input-critical\.css|sky-critical-[ab]\.css|runtime-(?:7|8|10|11)\.min\.js|core\.min\.js|forecast\.min\.js|lite\.js|header-clearance\.js))(?:\?v=[A-Za-z0-9_.-]+)?'
+DYNAMIC_RE=r'((?:/)?assets/(?:css|js)/aq-home-(?:base-[12]\.css|input-critical\.css|sky-critical-[ab]\.css|runtime-(?:7|8|10|11)\.min\.js|core\.min\.js|forecast\.min\.js|name-meta\.min\.js|lifepath-meta\.min\.js|lite\.js|header-clearance\.js))(?:\?v=[A-Za-z0-9_.-]+)?'
 def stamped(url):
  part=url.split('?',1)[0].split('#',1)[0];f=ROOT/part.lstrip('/')
  if not f.is_file() or not part.endswith(('.js','.css')):return url

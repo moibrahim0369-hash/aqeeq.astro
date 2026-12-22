@@ -15,6 +15,8 @@ specs={
  'assets/js/aq-home-runtime-10.js':'assets/js/aq-home-runtime-10.min.js',
  'assets/js/aq-home-runtime-11.js':'assets/js/aq-home-runtime-11.min.js',
  'assets/js/aq-bundle-9-60dd97291b.js':'assets/js/aq-home-forecast.min.js',
+ 'assets/js/aq-bundle-6-ff60eb33a9.js':'assets/js/aq-home-name-meta.min.js',
+ 'assets/dist/aq-bundle-js3-1a775b6bf4.js':'assets/js/aq-home-lifepath-meta.min.js',
 }
 def pack_chiron(raw):
  # Lossless delta-of-delta encoding for the 73,418 daily Chiron samples.
@@ -68,6 +70,19 @@ for src,dest in specs.items():
  source=ROOT/src;target=ROOT/dest
  # Preserve license notices. Terser CLI only formats unless -c/-m supplied.
  raw=source.read_text()
+ if dest.endswith('aq-home-name-meta.min.js'):
+  # These long name/personal-cycle readings are only consumed by the
+  # Life Path result screen. Keep every calculation/export and all native
+  # original files; Home's hidden form never renders these readings.
+  for name in ['EXTRA_READINGS','EXTRA_DEEP_READINGS','BIRTHDAY_MATURITY_READINGS']:
+   raw,n=re.subn(r'(?m)^  const '+name+r' = .+;$','  const '+name+' = {};',raw)
+   assert n==1,name
+ if dest.endswith('aq-home-lifepath-meta.min.js'):
+  # Preserve the data API shape; the complete original dictionary is loaded
+  # by the direct Life Path route (or explicit legacy shell), not bare Home.
+  marker='/* assets/js/life-path-data.js */'
+  assert raw.count(marker)==1 and raw[raw.index(marker):].strip().endswith('})(window);')
+  raw=raw[:raw.index(marker)]+'window.AqeeqLifePathData = Object.freeze({});\n'
  if dest.endswith('aq-home-core.min.js'):
   # Long-form Life Path readings are only consumed by the dedicated Life Path
   # result renderer. Bare Home routes to the full native/legacy tool before
