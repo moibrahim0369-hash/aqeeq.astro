@@ -49,3 +49,11 @@ test('native Sky preserves route IDs but omits six unreachable calculator forms 
  assert.ok(!read('natal-chart/index.html').includes('data-aq-sky-dormant'));
  assert.ok(!read('destiny-matrix/index.html').includes('data-aq-sky-dormant'));
 });
+
+test('native Sky only uses the formatting-only slim core; other calculator routes retain original core',()=>{
+ const variant='assets/js/aq-native-sky-core.min.js',original='assets/dist/aq-bundle-js2-bdeaca2ae4.js';
+ const core=read(variant),full=read(original);assert.ok(core.length<full.length);
+ for(const name of ['LP1_SOURCE_SECTIONS','LP_COMPLETE_SOURCE','LP_MASTER_SOURCE_4_7','LP_MASTER_SOURCE_1_3','LP1_REVISED_SOURCE'])assert.ok(core.includes(name+'=')||core.includes(name+' ='),name);
+ for(const path of ['live-sky/','live-sky/moon-today/','live-sky/transits/','live-sky/retrogrades/','live-sky/planets/jupiter/']){const h=read(path+'index.html');assert.ok(h.includes(variant+'?v=sha256-'),path);assert.ok(!h.includes(original+'?'),path);}
+ assert.ok(!read('natal-chart/index.html').includes(variant));assert.ok(!read('life-path/index.html').includes(variant));
+});

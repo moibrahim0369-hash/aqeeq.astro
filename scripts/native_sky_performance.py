@@ -31,6 +31,13 @@ def apply_sky_early_consent(s):
  assert s.count('<head>')==1
  return s.replace('<head>','<head>'+tag,1)
 
+def apply_sky_core(s):
+ data=(ROOT/'assets/js/aq-native-sky-core.min.js').read_bytes()
+ url='/assets/js/aq-native-sky-core.min.js?v=sha256-'+hashlib.sha256(data).hexdigest()[:16]
+ pattern=r'(?:/?assets/dist/aq-bundle-js2-bdeaca2ae4\.js|/assets/js/aq-native-sky-core\.min\.js)(?:\?[^"]*)?(?=")'
+ s,n=re.subn(pattern,url,s);assert n==1
+ return s
+
 SKY_DORMANT={'lifepath-compat','matrix-compat','matrix-child','year2027','karmic','compat'}
 class SkyPanelParser(HTMLParser):
  def __init__(self,s):
@@ -71,4 +78,4 @@ def optimize_native_sky(s):
  for a in STYLES:s=re.sub(r'<link\b[^>]*\bhref="[^"]*/?'+re.escape(a)+r'\.css(?:\?[^"]*)?"[^>]*>','',s,flags=re.I)
  for a in ASSETS:s=re.sub(r'('+re.escape(a)+r'\.js)(?:\?[^"\s<>]*)?',r'\1?v=20261222-sky-responsive',s)
  if 'live-sky-native-navigation.js' not in s:s=s.replace('</head>','<script defer src="/assets/js/live-sky-native-navigation.js?v=20261222-sky-responsive"></script></head>',1)
- return isolate_sky_dormant(apply_sky_early_consent(apply_sky_variants(s)))
+ return isolate_sky_dormant(apply_sky_early_consent(apply_sky_core(apply_sky_variants(s))))
