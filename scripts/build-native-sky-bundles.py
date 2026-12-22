@@ -91,6 +91,19 @@ def trim_js(s):
      ("sigs.mine = ''; if (cur) renderMine(cur);", "sigs.mine = ''; if (cur && (!document.documentElement.hasAttribute('data-aq-native-performance') || !document.getElementById('swp-mine').hidden || (mineSheet&&!mineSheet.hidden))) renderMine(cur);"),
     ]
     for a,b in replacements:assert part.count(a)==1,a;part=part.replace(a,b)
+   # Separate chart/You readers remain on their actual routes. The native Sky
+   # navigation redirects those sections, so do not start their protected
+   # text requests while the user is simply viewing the Sky. Keep auth/UI
+   # lifecycle intact and the original on-demand loaders when active.
+   if key=='vedic-narratives':
+    a='function prefetch(){';b=a+" if(document.documentElement.hasAttribute('data-aq-native-performance'))return;"
+    assert part.count(a)==1;part=part.replace(a,b)
+   if key=='you-page':
+    a='function loadTexts() {';b=a+"\n    if(document.documentElement.hasAttribute('data-aq-native-performance')&&!/^#for-you(?:$|[/?])/.test(location.hash))return;"
+    assert part.count(a)==1;part=part.replace(a,b)
+   if key=='you-tab':
+    a='function loadAll() {';b=a+"\n    if(document.documentElement.hasAttribute('data-aq-native-performance')&&!/^#for-you(?:$|[/?])/.test(location.hash))return;"
+    assert part.count(a)==1;part=part.replace(a,b)
    out.append(part)
  assert seen==SKIP,SKIP-seen
  return ''.join(out)

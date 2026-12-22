@@ -1214,7 +1214,7 @@
     document.head.appendChild(st);
   }
   /* تحميل مسبق: أول ما السكربت يشتغل نبدأ نجيب مكتبة القراءة بدل ما نستنى ضغطة المستخدم */
-  function prefetch(){ try{ load().catch(function(){}); }catch(e){} }
+  function prefetch(){ if(document.documentElement.hasAttribute('data-aq-native-performance'))return; try{ load().catch(function(){}); }catch(e){} }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prefetch);else prefetch();
   window.AqVedicNarratives={load:load,validate:validate,facts:facts,render:render,mount:mount,dignity:dignity,combustion:physicalCombustion,separation:separation,stability:stability,chartKeys:KEYS};
 })();
@@ -4302,6 +4302,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   var ST = { all: false, tab: 'home', ht: 'day', year: new Date().getFullYear(), view: null, memo: null };
   var TXT = ['sun', 'moon', 'mercury', 'venus', 'mars', 'saturn'];
   function loadTexts() {
+    if(document.documentElement.hasAttribute('data-aq-native-performance')&&!/^#for-you(?:$|[/?])/.test(location.hash))return;
     if (ST.ix || ST.ixLoading) return; ST.ixLoading = true;
     Promise.all(TXT.map(function (b) { return fetch('data/interpretations/' + b + '.json?v=20261127z').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); })).then(function (ls) {
       var ix = {}; ls.forEach(function (a) { (Array.isArray(a) ? a : []).forEach(function (e) { if (e && e.id && e.status === 'approved' && e.text) ix[e.id] = e; }); });
@@ -10798,6 +10799,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     try { return window.AqYouLib.patternsHtml(ch); } catch (e) { return empty('تعذّر تجهيز صفات خريطتك الآن.'); }
   }
   function loadAll() {
+    if(document.documentElement.hasAttribute('data-aq-native-performance')&&!/^#for-you(?:$|[/?])/.test(location.hash))return;
     window.__aqYouLibPaint = function () { try { mount(true); } catch (e) {} };
     if (window.AqYouLib) { try { window.AqYouLib.loadTransits(); window.AqYouLib.loadPatterns(); } catch (e) {} }
     if (!texts() && window.AqSkyTexts && !ST.tl) { ST.tl = 1; window.AqSkyTexts.load().then(function () { ST.tl = 0; mount(true); }); }
