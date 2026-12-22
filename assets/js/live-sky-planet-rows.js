@@ -143,7 +143,14 @@
     const read=window.AqTransit?.bodies;
     if(typeof read!=='function')return null;
     const [step,horizon]=bounds[k], stride=step*hour;
-    const fn=t=>signOf(read(t)?.[k]?.lon);
+    const astro=window.Astro;
+    const fn=t=>{
+      if(astro?.lonOf&&astro.jdFromMs&&astro.deltaT&&astro.yearOf){
+        const jd=astro.jdFromMs(t);
+        return signOf(astro.lonOf(k,jd+astro.deltaT(astro.yearOf(jd))/86400));
+      }
+      return signOf(read(t)?.[k]?.lon);
+    };
     if(fn(ms)!==idx)return null;
     let lo=ms,hi=0;
     for(let at=Math.floor(ms/stride)*stride+stride; at<=ms+horizon*day;at+=stride) {

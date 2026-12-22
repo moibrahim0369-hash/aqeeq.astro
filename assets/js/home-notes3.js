@@ -19,6 +19,7 @@
 
   /* --- زر عرض الكل تحت المعرض + شارة جديد مكانه --- */
   function articles() {
+    if(document.documentElement.hasAttribute('data-aq-native-performance') && location.hash!=='#home')return;
     var head = $('#aqh-articles .aqh-articles-head'), all = $('#aqh-all-articles'), sec = $('#aqh-articles');
     if (!head || !all || !sec || sec.getAttribute('data-hn')) return;
     sec.setAttribute('data-hn', '1');

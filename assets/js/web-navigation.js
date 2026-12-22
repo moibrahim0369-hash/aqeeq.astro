@@ -85,6 +85,8 @@
     }
     new MutationObserver(syncMenu).observe(nav,{attributes:true,attributeFilter:['hidden']});
     [close,scrim].forEach(function(el){el.addEventListener('click',function(){requestAnimationFrame(function(){if(nav.hidden)burger.focus({preventScroll:true});});});});
+    // Go straight to the canonical native Sky page from the drawer.
+    body.querySelectorAll('a[href="/#sky"],a[href="#sky"]').forEach(function(a){a.href='/live-sky/';});
     // Keep same-page navigation for hash routes in the root shell.
     if(location.pathname==='/' || location.pathname==='/index.html')body.querySelectorAll('a[href^="/#"]').forEach(function(a){var u=a.getAttribute('href');a.setAttribute('href',u.slice(1));});
   }

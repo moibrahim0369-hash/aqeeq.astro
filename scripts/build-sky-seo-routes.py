@@ -110,3 +110,7 @@ sitemap.write_text(xml)
 
 print('Generated',len(pages),'routes')
 (P/'scripts/sky-route-manifest.json').write_text(json.dumps([dict(path='live-sky/'+p+'index.html',title=t,description=d,article=b) for p,t,d,b in pages],ensure_ascii=False,indent=2)+'\n')
+
+# Refresh the compact, exact route guide payload after child pages are written.
+import runpy
+runpy.run_path(str(P/"scripts/build-live-sky-route-guides.py"),run_name="__main__")

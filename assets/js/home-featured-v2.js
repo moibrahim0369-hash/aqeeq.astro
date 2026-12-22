@@ -47,6 +47,7 @@ function build(list){
  two.onclick=function(e){var c=e.target.closest('.aqh-article');if(!c)return;var l=c.querySelector('.aqh-article-link');if(l&&!e.target.closest('a')){e.preventDefault();location.hash='#featured-content/'+l.getAttribute('data-slug')}};
  return true}
 function run(){
+ if(document.documentElement.hasAttribute('data-aq-native-performance')&&location.hash!=='#home')return;
  var t=document.getElementById('aqh-track');if(!t||!t.querySelector('.aqh-article'))return;
  if(t.getAttribute('data-v2')==='1')return;
  var all=window.AqhArticles&&window.AqhArticles.all&&window.AqhArticles.all();

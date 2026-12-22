@@ -63,7 +63,9 @@
   function num(n) { try { return Math.round(n).toLocaleString('ar-EG-u-nu-latn'); } catch (e) { return String(Math.round(n)); } }
   function kindAr(k) { k = String(k).toLowerCase(); return /total/.test(k) ? 'كلي' : /annular/.test(k) ? 'حلقي' : /hybrid/.test(k) ? 'هجين' : /partial/.test(k) ? 'جزئي' : /penumbral/.test(k) ? 'شبه ظلي' : ''; }
 
+  var moonCalcCache = new Map(), moonCloseTimer = 0, moonInputFrame = 0;
   function calc(ms) {
+    if (moonCalcCache.has(ms)) return moonCalcCache.get(ms);
     var Z = A(), d = new Date(ms), el = Z.MoonPhase(d), il = Z.Illumination('Moon', d).phase_fraction;
     var dist = Z.GeoMoon(d).Length() * AU, lon = Z.EclipticGeoMoon(d).lon, o = { ms: ms, d: d, el: el, il: il, age: el / 360 * SYN, dist: dist, sign: SIGNS[Math.floor(mod(lon) / 30)], deg: Math.floor(mod(lon) % 30), ph: phIdx(el) };
     var W = 18 * 36e5;
@@ -71,6 +73,8 @@
     try { var se = Z.SearchGlobalSolarEclipse(new Date(ms - 2 * 864e5)); o.nextS = se; if (se && Math.abs(se.peak.date - ms) < W) o.solar = se; else o.nextS = Z.SearchGlobalSolarEclipse(d); } catch (e) {}
     try { o.newM = Z.SearchMoonPhase(0, d, 40).date; o.fullM = Z.SearchMoonPhase(180, d, 40).date; } catch (e) {}
     o.full = il >= 0.985; o.supr = o.full && dist < 361500; o.peri = dist < 362000;
+    if (moonCalcCache.size >= 24) moonCalcCache.delete(moonCalcCache.keys().next().value);
+    moonCalcCache.set(ms,o);
     return o;
   }
   /* قمر واقعي: خامة بحار وفوهات مولَّدة مرة واحدة، ثم إضاءة الطور بحساب لامبرت من زاوية الاستطالة الفعلية. */
@@ -219,7 +223,10 @@
       m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
       m.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') setOff(off + 1); if (e.key === 'ArrowRight') setOff(off - 1); });
     }
-    var r = $('#mn-range'); if (r) r.addEventListener('input', function () { off = +r.value; softUpdate(); }), r.addEventListener('change', render);
+    var r = $('#mn-range'); if (r) {
+      r.addEventListener('input',function(){off=+r.value;if(!moonInputFrame)moonInputFrame=requestAnimationFrame(function(){moonInputFrame=0;softUpdate();});});
+      r.addEventListener('change',function(){if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}render();});
+    }
   }
   /* تحديث خفيف أثناء السحب: القمر والاسم والتاريخ فقط */
   function softUpdate() {
@@ -251,8 +258,8 @@
     sheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); var p = e.target.closest && e.target.closest('[data-mn-ph]'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick = +p.getAttribute('data-mn-ph'); render(); } });
     return sheet;
   }
-  function open(t) { base = Date.now(); off = 0; pick = null; tab = t || 'moon'; var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); }
-  function close() { if (!sheet || sheet.hidden) return; sheet.classList.add('is-closing'); var s = sheet; setTimeout(function () { s.hidden = true; s.classList.remove('is-closing'); root.classList.remove('aqm-sheet-open'); }, 230); }
+  function open(t) { clearTimeout(moonCloseTimer); moonCloseTimer = 0; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}  base = Date.now(); off = 0; pick = null; tab = t || 'moon'; var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); }
+  function close() { if (!sheet || sheet.hidden || moonCloseTimer) return; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;} sheet.classList.add('is-closing'); var s = sheet; moonCloseTimer=setTimeout(function () { moonCloseTimer=0; s.hidden = true; s.classList.remove('is-closing'); root.classList.remove('aqm-sheet-open'); }, 230); }
   window.AqeeqMoonSheet = { open: open, close: close };
 
   /* زر الفتح: داخل بطاقة القمر في صفحة السماء، وعلى القمر نفسه */

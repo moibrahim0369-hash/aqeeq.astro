@@ -438,17 +438,19 @@
     /* --- فتح المحتوى: صفحة القراءة الداخلية (featured-content.js) --- */
     function openArticle(slug) { location.hash = '#featured-content/' + slug; }
     window.AqhArticles = { all: function () { return ARTICLES; }, open: openArticle };
-    if (stableHome) {
+    if (stableHome || document.documentElement.hasAttribute('data-aq-native-performance')) {
       state('ready'); update();
       var loaded = false;
       var prepare = function () {
         if (loaded) return; loaded = true;
         window.AQ_FC().then(function (j) {
           ARTICLES = ((j && j.articles) || []).map(function (a) { return { slug:a.slug,title:a.title,category:a.category,intro:a.excerpt }; });
+          var query = document.getElementById('aqh-q');
+          if (query) query.dispatchEvent(new Event('input'));
         }).catch(function () { loaded = false; });
       };
       var idle = function () { if (window.requestIdleCallback) requestIdleCallback(prepare, { timeout:2000 }); else setTimeout(prepare, 250); };
-      document.addEventListener('aq:home-forecast-ready', idle, { once:true });
+      if (!document.documentElement.hasAttribute('data-aq-native-performance')) document.addEventListener('aq:home-forecast-ready', idle, { once:true });
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-aqh-search]')) prepare(); }, true);
     } else load();
   })();
@@ -461,7 +463,7 @@
       { t: 'مصفوفة القدر', k: 'ماتريكس اركانا الشاكرات الذيل الكارمي', h: '#matrix' },
       { t: 'مسار الحياة', k: 'علم الارقام رقم المسار القمم', h: '#lifepath' },
       { t: 'التوافق', k: 'سينسترى علاقة شريك', h: '#compat' },
-      { t: 'السماء', k: 'ترانزيت عبور مرصد كواكب', h: '#sky' },
+      { t: 'السماء الآن', k: 'ترانزيت عبور مرصد كواكب', h: '/live-sky/' },
       { t: 'حسابي', k: 'تسجيل دخول ملف شخصي ارشيف', h: '#account' }
     ];
     btn.addEventListener('click', function () {
@@ -481,7 +483,7 @@
         $$('a', ul).forEach(function (a, k) { a.addEventListener('click', function (e) { var x = r[k]; if (x.slug) { e.preventDefault(); closeLayer(true); window.AqhArticles.open(x.slug, btn); } else closeLayer(true); }); });
       }
       inp.addEventListener('input', render);
-      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = $('a', ul); if (a) { e.preventDefault(); a.click(); if (a.getAttribute('href').charAt(1) !== 'a') location.hash = a.getAttribute('href'); } } });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = $('a', ul); if (a) { e.preventDefault(); a.click(); if (a.getAttribute('href').charAt(0) === '#' && a.getAttribute('href').charAt(1) !== 'a') location.hash = a.getAttribute('href'); } } });
       render(); inp.focus();
     });
   })();
