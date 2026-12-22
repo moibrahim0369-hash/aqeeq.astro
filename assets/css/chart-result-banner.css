@@ -397,3 +397,57 @@ dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-actions .aqrb-matrix-edit-save 
 }
 dialog.aqrb-matrix-edit-dialog .aqrb-matrix-edit-error {color:#96393c;font-weight:700}
 dialog.aqrb-matrix-edit-dialog :is(button,input,select):focus-visible {outline:2px solid #9a6b26;outline-offset:2px}
+
+/* Matrix introductions use the same flow geometry on every mode. Keep them
+   mounted while switching, but never show an input introduction over a result. */
+@layer aq-calculator-opening {
+  html body section[data-matrix-flow] :is(.aqhero-title) {
+    font:800 clamp(1.35rem,6.93vw,2.4rem)/1.5 AqCairo,Cairo,"IBM Plex Sans Arabic",sans-serif!important;
+  }
+  html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {
+    min-block-size:3.1em!important;display:grid!important;place-items:center;
+  }
+  html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {
+    min-block-size:5.49em!important;
+  }
+  html body section[data-matrix-flow] nav[data-matrix-mode-links] {
+    order:-2!important;margin:4px auto 14px!important;
+    animation:none!important;transition:none!important;
+  }
+  html body section[data-matrix-flow] nav[data-matrix-mode-links] a {
+    box-sizing:border-box!important;min-height:44px!important;height:44px!important;
+    animation:none!important;transition:none!important;
+  }
+  html body section[data-matrix-flow] :is(#mform,#mxc-form,#mxk-form):not([hidden]) {
+    margin-block-start:0!important;animation:none!important;transform:none!important;
+  }
+  html body :is(#matrix:has(#mresult:not([hidden])),#matrix-compat:has(#mxc-result:not([hidden])),#matrix-child:has(#mxk-result:not([hidden]))) [data-aqhero-title] {
+    display:none!important;
+  }
+  @media(max-width:760px) {
+    html body :is(#matrix:has(#mform:not([hidden])),#matrix-compat:has(#mxc-form:not([hidden])),#matrix-child:has(#mxk-form:not([hidden]))) {
+      padding-top:calc(116px + env(safe-area-inset-top,0px))!important;
+    }
+  }
+  @media(max-width:360px) {
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {min-block-size:7.32em!important}
+  }
+}
+@layer aq-calculator-opening {
+  @media(min-width:761px) {
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-hook {min-block-size:1.55em!important}
+    html body section[data-matrix-flow] [data-aqhero] .aqhero-lead {min-block-size:3.66em!important}
+  }
+}
+@layer aq-calculator-opening {
+  @media(min-width:761px) and (max-width:1000px) {
+    html body :is(#matrix:has(#mform:not([hidden])),#matrix-compat:has(#mxc-form:not([hidden])),#matrix-child:has(#mxk-form:not([hidden]))) {
+      padding-top:calc(116px + env(safe-area-inset-top,0px))!important;
+    }
+  }
+  @media(min-width:1001px) {
+    html body :is(#matrix:has(#mform:not([hidden])),#matrix-compat:has(#mxc-form:not([hidden])),#matrix-child:has(#mxk-form:not([hidden]))) {
+      padding-top:125px!important;
+    }
+  }
+}
