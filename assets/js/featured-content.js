@@ -633,6 +633,15 @@
       var host = $('#fc-list-body'); if (host && !host.firstChild) render();
     } else releaseList();
   }
-  window.addEventListener('hashchange', route);
-  render(); route(); load();
+  function wakeFeatured() {
+    route();
+    if (loadState === 'idle' && /^#featured-content(?:\/|$)/.test(location.hash)) load();
+  }
+  if (document.documentElement.hasAttribute('data-aq-home-stable')) {
+    window.addEventListener('hashchange', wakeFeatured);
+    wakeFeatured();
+  } else {
+    window.addEventListener('hashchange', route);
+    render(); route(); load();
+  }
 })();

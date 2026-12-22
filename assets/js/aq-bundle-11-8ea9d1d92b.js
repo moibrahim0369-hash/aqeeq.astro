@@ -1496,14 +1496,23 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     inject();
     var panel = document.getElementById('sky-panel');
     if (!panel) return;
-    build();
-    if (!window.MutationObserver) return;
-    var observer = new MutationObserver(function () {
-      observer.disconnect();
+    var root = document.documentElement;
+    var opts = { childList: true, subtree: true };
+    function visibleRoute() {
+      return !root.hasAttribute('data-aq-home-stable') || root.getAttribute('data-aqr') === 'sky';
+    }
+    var observer = window.MutationObserver && new MutationObserver(update);
+    function update() {
+      if (observer) observer.disconnect();
+      if (!visibleRoute()) return;
       try { build(); }
-      finally { observer.observe(panel, { childList: true, subtree: true }); }
-    });
-    observer.observe(panel, { childList: true, subtree: true });
+      finally { if (observer) observer.observe(panel, opts); }
+    }
+    update();
+    if (root.hasAttribute('data-aq-home-stable')) {
+      if (window.MutationObserver) new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['data-aqr'] });
+      else window.addEventListener('hashchange', update);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

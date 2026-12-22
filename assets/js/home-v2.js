@@ -445,10 +445,11 @@
         if (loaded) return; loaded = true;
         window.AQ_FC().then(function (j) {
           ARTICLES = ((j && j.articles) || []).map(function (a) { return { slug:a.slug,title:a.title,category:a.category,intro:a.excerpt }; });
+          var query = document.getElementById('aqh-q');
+          if (query) query.dispatchEvent(new Event('input'));
         }).catch(function () { loaded = false; });
       };
-      var idle = function () { if (window.requestIdleCallback) requestIdleCallback(prepare, { timeout:2000 }); else setTimeout(prepare, 250); };
-      document.addEventListener('aq:home-forecast-ready', idle, { once:true });
+      // Static article shelves do not need full articles; fetch only when search opens.
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-aqh-search]')) prepare(); }, true);
     } else load();
   })();

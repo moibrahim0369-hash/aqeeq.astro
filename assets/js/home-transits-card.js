@@ -1,6 +1,7 @@
 /* Home: transits & retrogrades row in the articles card style, under the sky banner. Existing articles only (featured-content.json). */
 (function () {
   'use strict';
+  if (document.documentElement.hasAttribute('data-aq-home-stable')) return; // This Home uses the visible forecast, transit and article shelves instead.
   var done = false;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
