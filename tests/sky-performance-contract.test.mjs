@@ -33,7 +33,7 @@ test('single-planet longitude uses the exact same chart zodiac at every tested t
 
 test('native Sky variants are fingerprinted on all five directly routed documents only',()=>{
  const paths=['live-sky/','live-sky/moon-today/','live-sky/transits/','live-sky/retrogrades/','live-sky/planets/jupiter/'];
- const variants=['assets/js/aq-bundle-7-7c0095ea3d-sky-route.js','assets/css/aq-bundle-1-37dac89bcd-sky-route.css','assets/css/aq-bundle-2-eeba0065cc-sky-route.css','assets/css/aq-bundle-4-187d4d53aa-sky-route.css'];
+ const variants=['assets/js/aq-bundle-7-7c0095ea3d-sky-route.js','assets/css/aq-bundle-1-37dac89bcd-sky-route.css','assets/css/aq-bundle-2-eeba0065cc-sky-route.css','assets/css/aq-bundle-4-187d4d53aa-sky-route.css',...['3-5e3b81ca14','5-b28f25659e','7-7796054c05','9-44d263bd63','12-5a739b190f','16-2d53a6f157'].map(x=>'assets/css/aq-bundle-'+x+'-sky-route.css')];
  const home=read('index.html'),natal=read('natal-chart/index.html');
  for(const v of variants){
   const original=v.replace('-sky-route','');assert.ok(read(v).length<read(original).length,v);

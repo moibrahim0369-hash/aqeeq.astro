@@ -15,6 +15,7 @@ JS='aq-bundle-7-7c0095ea3d.js'
 SKIP={'age-map','matrix-authored-completion','matrix-additions','matrix-loader','matrix-report-map','matrix-method-adapter','numerology-matrix','matrix-modes','matrix-sheet','lifepath-sheet','chart-sheet','vedic-pratyantar','vedic-ashtakavarga','vedic-shadbala','vedic-varshaphala','vedic-hub','astro-result-view','year2027-core','year2027-checkout','year2027-reading-model','year2027-export','year2027','natal-view','natal-dashboard','interpretation-library','life-path-view','lp-accordion','lifepath-chapters','compat-polish','compat-ui','matrix-ui','lp-knowledge','lifepath-modes'}
 OTHER_PANELS={'home','chart','matrix','lifepath','astro-maps','signs','year2027','compat','lifepath-compat','matrix-compat','matrix-child','karmic','gk','tol','quick','saju','kigaku','ziwei'}
 CSS_FILES=['aq-bundle-1-37dac89bcd.css','aq-bundle-2-eeba0065cc.css','aq-bundle-4-187d4d53aa.css']
+RAW_CSS_FILES=['aq-bundle-3-5e3b81ca14.css','aq-bundle-5-b28f25659e.css','aq-bundle-7-7796054c05.css','aq-bundle-9-44d263bd63.css','aq-bundle-12-5a739b190f.css','aq-bundle-16-2d53a6f157.css']
 # Only native Sky documents that already use direct navigation are included.
 PAGES=['live-sky/index.html','live-sky/moon-today/index.html','live-sky/transits/index.html','live-sky/retrogrades/index.html','live-sky/planets/jupiter/index.html']
 CHECK='--check' in sys.argv
@@ -47,6 +48,26 @@ def filter_rules(rules):
   out.append(r)
  return out
 
+def remove_raw_rule(r):
+ if r.type=='qualified-rule':return all(skip_selector(g) for g in selector_groups(r.prelude))
+ if r.type=='at-rule' and r.content is not None and r.lower_at_keyword in NEST:
+  children=css.parse_rule_list(r.content,skip_comments=True,skip_whitespace=True)
+  return bool(children) and all(remove_raw_rule(x) for x in children)
+ return False
+
+def trim_raw_css(s):
+ # Some legacy bundles contain invalid rules. Preserve all remaining raw
+ # byte slices, including parse errors and every mixed/shared selector;
+ # don't reserialize or repair unrelated source. Remove only entire rules
+ # whose selector branches exclusively address unavailable descendants.
+ offsets=[0]
+ for line in s.splitlines(keepends=True):offsets.append(offsets[-1]+len(line))
+ rules=css.parse_stylesheet(s,skip_comments=True,skip_whitespace=True)
+ if not rules:return s
+ starts=[offsets[r.source_line-1]+r.source_column-1 for r in rules]+[len(s)]
+ assert starts==sorted(starts)
+ return s[:starts[0]]+''.join(s[starts[i]:starts[i+1]] for i,r in enumerate(rules) if not remove_raw_rule(r))
+
 def trim_js(s):
  marks=list(re.finditer(r'/\*\s*(?:====\s*)?(assets/js/[^*]+?\.js)\s*(?:====)?\s*\*/',s));seen=set();out=[s[:marks[0].start()]]
  for i,m in enumerate(marks):
@@ -56,8 +77,8 @@ def trim_js(s):
  assert seen==SKIP,SKIP-seen
  return ''.join(out)
 
-for f in [JS]+CSS_FILES:
- ext=Path(f).suffix;folder='js' if ext=='.js' else 'css';source=ROOT/'assets'/folder/f;raw=source.read_text();new=trim_js(raw) if ext=='.js' else css.serialize(filter_rules(css.parse_stylesheet(raw)))
+for f in [JS]+CSS_FILES+RAW_CSS_FILES:
+ ext=Path(f).suffix;folder='js' if ext=='.js' else 'css';source=ROOT/'assets'/folder/f;raw=source.read_text();new=trim_js(raw) if ext=='.js' else trim_raw_css(raw) if f in RAW_CSS_FILES else css.serialize(filter_rules(css.parse_stylesheet(raw)))
  dest=source.with_name(source.stem+'-sky-route'+ext);data=new.encode();emit(dest,data)
  print(f,len(raw.encode())-len(data),'raw bytes saved',len(gzip.compress(raw.encode()))-len(gzip.compress(data)),'gzip bytes')
 for p in PAGES:
