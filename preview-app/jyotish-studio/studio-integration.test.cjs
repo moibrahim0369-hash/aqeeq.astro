@@ -72,3 +72,57 @@ for(const n of [...new Set([...S.chapterMaps("love"),...S.chapterMaps("wealth"),
  assert.match(sb.AqVedicChart.svgSouth(m,label),/vc-south/);
 }
 console.log("PASS: chapter-mapped real natal charts render north and south SVGs.");
+
+// Trace joins must be justified by actual D1 rulership/occupancy and by
+// original engine period intervals; no inferred windows or synthetic placements.
+const classical=["mars","venus","mercury","moon","sun","mercury","venus","mars","jupiter","saturn","saturn","jupiter"];
+const knownKeys=["ketu","venus","sun","moon","mars","node","jupiter","saturn","mercury"];
+const domainCases=[["love",9,[5,7],"range-love"],["money",2,[2,11],"range-money"],["work",10,[6,10,11],"range-work"]];
+for(const [client,facts] of [[a,F],[b,G]]){
+ const year=P.period(sb,client,2027,"");
+ const one=P.calendarRange(sb,client,"custom","2027-01-03","2027-01-05");
+ for(const [key,division,houses,rangeId] of domainCases){
+  const trace=E.topicTrace(sb,client,facts,key,year);
+  const target=client.adapter.chart(division);
+  assert.ok(trace.timeline.hasCoverage);
+  assert.equal(trace.division,division);
+  assert.equal(trace.houseLinks.map(h=>h.house).join(","),houses.join(","));
+  assert.equal(trace.missing,false);
+  for(const link of trace.houseLinks){
+   assert.equal(link.ruler,classical[(facts.map.lagna+link.house-1)%12]);
+   assert.equal(link.rulerHouse,facts.planet(link.ruler).house+1);
+  }
+  for(const link of trace.divisionLinks)assert.equal(link.house,target.items.find(x=>x.key===link.ruler).house+1);
+  const relevant=new Set(trace.houseLinks.flatMap(h=>[h.ruler,...h.occupants]));
+  const matchingIntervals=year.intervals.filter(x=>[x.maha,x.antar,x.prat].some(k=>relevant.has(knownKeys[k])));
+  assert.equal(trace.windows.length,matchingIntervals.length);
+  for(let n=0;n<trace.windows.length;n++){
+   const w=trace.windows[n], original=matchingIntervals[n];
+   assert.equal(w.start,original.s);assert.equal(w.end,original.e);
+   assert.ok(w.start>=year.start&&w.end<=year.end);
+   assert.ok(w.matches.length&&w.matches.every(x=>x.rules.length||x.occupies.length));
+   for(const match of w.matches){
+    assert.equal(w.chain[match.level],match.planet);
+    assert.ok(match.rules.every(h=>trace.houseLinks.find(r=>r.house===h).ruler===match.planet));
+    assert.ok(match.occupies.every(h=>facts.planet(match.planet).house+1===h));
+   }
+  }
+  const rawSnapshots=[...year.first,...year.last].filter(x=>houses.includes(x.house));
+  assert.equal(trace.snapshots.length,rawSnapshots.length);
+  for(const z of trace.snapshots)assert.ok(rawSnapshots.some(x=>x.key===z.planet&&x.lon===z.longitude&&x.house===z.house));
+  const ix=S.section("forecast","range").topics.findIndex(t=>t.id===rangeId);
+  const rows=E.forecast(sb,client,one,"range",ix,facts);
+  assert.ok(rows.some(r=>r[0].includes("تتبّع المؤشرات")));
+  assert.ok(rows.some(r=>r[0]==="لقطتا العبور"));
+  const empty=E.topicTrace(sb,client,facts,key,{...one,intervals:[]});
+  assert.equal(empty.timeline.hasCoverage,false);assert.equal(empty.windows.length,0);
+  const withheld={adapter:{known:false,chart(){throw Error("Must not request an unverified division");}}};
+  assert.equal(E.topicTrace(sb,withheld,facts,key,one).missing,true);
+  const unavailable=E.topicTrace(sb,{adapter:{known:true,chart(){throw Error("Unavailable division");}}},facts,key,one);
+  assert.equal(unavailable.divisionUnavailable,true);
+  assert.equal(unavailable.houseLinks.length,houses.length);
+ }
+}
+assert.notEqual(E.topicTrace(sb,a,F,"work").houseLinks.map(x=>x.ruler).join(","),E.topicTrace(sb,b,G,"work").houseLinks.map(x=>x.ruler).join(","));
+assert.equal(P.periodLordKey(null),null);assert.equal(P.periodLordKey(9),null);
+console.log("PASS: actual D1 and D2/D9/D10 joins for two charts, precise dasha windows, snapshots, and fail-closed cases.");

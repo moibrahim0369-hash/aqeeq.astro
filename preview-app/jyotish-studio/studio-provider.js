@@ -100,7 +100,8 @@ function facts(engine,ctx){
  const map=ctx.adapter.chart(1),planet=k=>map.items.find(x=>x.key===k);
  const placement=p=>p?signs[p.sign]+" · البيت "+(p.house+1)+" · "+degrees(p.lon%30)+(p.retro?" ℞":""):"غير متاح";
  const pl=(...keys)=>keys.map(k=>[names[k]||k,placement(planet(k))]);
- const house=(...hs)=>hs.map(h=>{const s=(map.lagna+h-1)%12,k=ruler[s],p=planet(k);return ["البيت "+h,signs[s]+" · الحاكم: "+names[k]+" — "+placement(p)+" · الموجودون: "+(map.items.filter(q=>q.house===h-1).map(q=>q.name).join("، ")||"لا كواكب")];});
+ const houseLord=h=>Number.isInteger(h)&&h>=1&&h<=12&&Number.isInteger(map.lagna)&&map.lagna>=0&&map.lagna<12?ruler[(map.lagna+h-1)%12]:null;
+ const house=(...hs)=>hs.map(h=>{const s=(map.lagna+h-1)%12,k=houseLord(h),p=planet(k);return ["البيت "+h,signs[s]+" · الحاكم: "+names[k]+" — "+placement(p)+" · الموجودون: "+(map.items.filter(q=>q.house===h-1).map(q=>q.name).join("، ")||"لا كواكب")];});
  const varga=n=>{const m=ctx.adapter.chart(n);return [["الخريطة D"+n,"الطالع "+signs[m.lagna]],...m.items.map(p=>[p.name,signs[p.sign]+" · البيت "+(p.house+1)])];};
  const nk=()=>{const p=planet("moon");const part=360/27,i=Math.floor(p.lon/part),pada=Math.floor((p.lon%part)/(part/4))+1;const n=engine.AqVedic.T.NK[i];return [["Janma Nakshatra",Array.isArray(n)?n[0]:n],["Pada",pada],["حاكم الناكشاترا",engine.AqVedic.T.LORDS[i%9]]];};
  const dosha=k=>{const x=ctx.adapter.doshas().doshas[k];return [["الحالة",x.present===true?"منطبقة وفق القاعدة":x.present==="partial"?"جزئية / مخففة":"لا تنطبق وفق القاعدة"],...(x.lines||[]).map((v,i)=>["الدلالة "+(i+1),v]),...(x.cancel||[]).map(v=>["عامل تخفيف",v])];};
@@ -108,7 +109,7 @@ function facts(engine,ctx){
  const dasha=()=>ctx.adapter.dashas().map(d=>[engine.AqVedic.T.LORDS[d.lord],date(d.s,ctx.input.tz)+" — "+date(d.e,ctx.input.tz)]);
  const active=ms=>{const r=ctx.adapter.active(ms);return Object.entries(r).filter(([,v])=>v).map(([k,v])=>[{maha:"Mahadasha",antar:"Antardasha",prat:"Pratyantardasha"}[k],engine.AqVedic.T.LORDS[v.lord]+" · "+date(v.s,ctx.input.tz)+" — "+date(v.e,ctx.input.tz)]);};
  let sadeCache;const sade=()=>{const x=sadeCache??(sadeCache=engine.AqStudioNative.sadeCycles({ch:ctx.sid}));return [["الحالة الآن",x.active<0?"خارج المراحل النشطة":"المرحلة "+(x.active+1)],...x.cl.flatMap((c,i)=>c.ph.flatMap((l,j)=>l.map(p=>["دورة "+(i+1)+" · المرحلة "+(j+1),date(p.s,ctx.input.tz)+" — "+date(p.e,ctx.input.tz)])))];};
- return {map,pl,house,varga,nk,dosha,yoga,dasha,active,sade,placement,planet};
+ return {map,pl,house,houseLord,varga,nk,dosha,yoga,dasha,active,sade,placement,planet};
 }
-return {revision,signs,names,date,degrees,build,pair,period,calendarRange,facts,lifePeriods,lifeRows};
+return {revision,signs,names,date,degrees,build,pair,period,calendarRange,facts,lifePeriods,lifeRows,periodLordKey:lord=>Number.isInteger(lord)&&lord>=0?periodKeys[lord]??null:null};
 });
