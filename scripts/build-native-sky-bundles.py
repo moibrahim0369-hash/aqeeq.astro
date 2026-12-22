@@ -73,7 +73,25 @@ def trim_js(s):
  for i,m in enumerate(marks):
   key=Path(m[1]).stem;end=marks[i+1].start() if i+1<len(marks) else len(s)
   if key in SKIP:seen.add(key)
-  else:out.append(s[m.start():end])
+  else:
+   part=s[m.start():end]
+   if key=='sky-world-chart':
+    # Native Sky renders only the selected tab. Chart, planetary cards and
+    # Moon remain immediately available, and houses also supply the planet-row labels.
+    # The independent interpretation and elements tabs render on demand.
+    # The existing calculation/reading functions and legacy behavior stay exact.
+    replacements=[
+     ('function renderTabs(st) { renderMine(st); renderHouses(st); renderElem(st); }', '''function renderTabs(st) {
+      if(!document.documentElement.hasAttribute('data-aq-native-performance')){renderMine(st);renderHouses(st);renderElem(st);return;}
+      renderHouses(st); // planet rows read the exact current house mapping from these nodes
+      var selected=document.querySelector('#sky .swt-t[aria-selected="true"]');var name=selected&&selected.getAttribute('data-tab');
+      if(name==='mine')renderMine(st);else if(name==='elem')renderElem(st);
+    }'''),
+     ("[].forEach.call(document.querySelectorAll('.swt-p'), function (p) { var hidden=p.id!=='swp-'+name;if(p.hidden!==hidden)p.hidden=hidden; });", "[].forEach.call(document.querySelectorAll('.swt-p'), function (p) { var hidden=p.id!=='swp-'+name;if(p.hidden!==hidden)p.hidden=hidden; });\n    if(nativePerf&&cur)renderTabs(cur);"),
+     ("sigs.mine = ''; if (cur) renderMine(cur);", "sigs.mine = ''; if (cur && (!document.documentElement.hasAttribute('data-aq-native-performance') || !document.getElementById('swp-mine').hidden || (mineSheet&&!mineSheet.hidden))) renderMine(cur);"),
+    ]
+    for a,b in replacements:assert part.count(a)==1,a;part=part.replace(a,b)
+   out.append(part)
  assert seen==SKIP,SKIP-seen
  return ''.join(out)
 

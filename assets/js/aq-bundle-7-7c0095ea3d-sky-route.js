@@ -1972,7 +1972,12 @@
   var sigs = {};
   function barRow(label, pct, cls) { return '<div class="swb"><span>' + label + '</span><i><u class="' + cls + '" style="width:' + pct + '%"></u></i><b>' + pct + '%</b></div>'; }
   function sgIc(i) { return path('s' + i, 'swt-sg'); }
-  function renderTabs(st) { renderMine(st); renderHouses(st); renderElem(st); }
+  function renderTabs(st) {
+      if(!document.documentElement.hasAttribute('data-aq-native-performance')){renderMine(st);renderHouses(st);renderElem(st);return;}
+      renderHouses(st); // planet rows read the exact current house mapping from these nodes
+      var selected=document.querySelector('#sky .swt-t[aria-selected="true"]');var name=selected&&selected.getAttribute('data-tab');
+      if(name==='mine')renderMine(st);else if(name==='elem')renderElem(st);
+    }
   function skipSame(name, key) { if (sigs[name] === key) return true; sigs[name] = key; return false; }
 
   /* قفل تمرير الخلفية بثبات: نحفظ الموضع ونعيده بلا قفزة، والإخفاء بعد انتهاء حركة الخروج */
@@ -2161,12 +2166,13 @@
       }catch(e){}}
     });
     [].forEach.call(document.querySelectorAll('.swt-p'), function (p) { var hidden=p.id!=='swp-'+name;if(p.hidden!==hidden)p.hidden=hidden; });
+    if(nativePerf&&cur)renderTabs(cur);
   }
   window.addEventListener('hashchange', function () { /* #world دُمجت في #sky */ });
   /* وصلت نصوص السماء المؤجلة: أعد رسم تبويب «برجك» الذي كان يعرض «قيد التحميل» */
   document.addEventListener('aq:sky-texts', function () {
     try {
-      sigs.mine = ''; if (cur) renderMine(cur);
+      sigs.mine = ''; if (cur && (!document.documentElement.hasAttribute('data-aq-native-performance') || !document.getElementById('swp-mine').hidden || (mineSheet&&!mineSheet.hidden))) renderMine(cur);
       if (mineK && mineSheet && !mineSheet.hidden && !mineSheet.classList.contains('is-closing')) showMine(mineK, true);
     } catch (e) { }
   });
