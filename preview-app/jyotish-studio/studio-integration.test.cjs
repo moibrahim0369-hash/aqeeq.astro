@@ -174,3 +174,25 @@ for(const groups of Object.values(S.catalog))for(const g of groups){
  assert.equal(new Set(maps).size,maps.length);
 }
 console.log('PASS: 7 birth/timezone fixtures, leap-year/DST rejection, manual offset disambiguation, and 27 chapter map assignments.');
+
+const tt0=Date.UTC(2027,0,1),HH=3600000;
+const testSky={siderealLongitudeAt(k,t){const h=(t-tt0)/HH;if(k==='mercury')return 30.15-(h-6)**2*.02;if(k==='moon')return 359+h/2;return 10;}};
+const curved=P.scanTransits(testSky,tt0,tt0+12*HH,0);
+assert.deepEqual(Array.from(curved.events.filter(e=>e.key==='mercury'),e=>[e.type,e.direct]),[['ingress',true],['station',false],['ingress',false]]);
+const wrap=curved.events.find(e=>e.key==='moon');assert.equal(wrap.from,11);assert.equal(wrap.to,0);
+assert.equal(P.scanTransits(testSky,wrap.t-10,wrap.t,0).events.filter(e=>e.key==='moon').length,0);
+assert.equal(P.scanTransits(testSky,wrap.t,wrap.t+10,0).events.filter(e=>e.key==='moon').length,1);
+const ev=P.scanTransits(sb.Astro,tt0,tt0+365*24*HH,49);
+assert.equal(ev.events.length,226);assert.equal(ev.events.filter(e=>e.type==='station').length,11);
+assert.ok(ev.events.some(e=>e.key==='mercury'&&!e.direct&&e.type==='station'&&Math.abs(e.t-Date.parse('2027-02-09T17:35:45Z'))<2000));
+for(const e of ev.events.filter(x=>x.type==='ingress')){
+ const angle=t=>((sb.Astro.siderealLongitudeAt(e.key==='ketu'?'node':e.key,t)+(e.key==='ketu'?180:0))%360+360)%360;
+ assert.equal(Math.floor(angle(e.t-2000)/30),e.from);
+ assert.equal(Math.floor(angle(e.t+2000)/30),e.to);
+ assert.equal(e.house,(e.to-1+12)%12+1);
+}
+const eventIx=S.section('forecast','range').topics.findIndex(t=>t.id==='range-events');
+const pendingRows=E.forecast(sb,a,{...custom,transitEvents:()=>null,transitStatus:'جارٍ حساب تغيّرات العبور…'},'range',eventIx,F);
+assert.equal(pendingRows[1][1],'جارٍ حساب تغيّرات العبور…');
+assert.ok(E.forecast(sb,a,custom,'range',eventIx,F).some(r=>r[1].includes('الداشا النشطة')));
+console.log('PASS: Gochar ingress, retrograde returns, stations, window bounds, active Dasha and worker-pending copy.');

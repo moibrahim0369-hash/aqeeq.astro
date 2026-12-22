@@ -164,3 +164,18 @@ body{background:#f8f5ec}
  #jyotish .jNatalPanel :is(input,select){font-size:16px}
  #jyotish .jBirthParts select{padding-inline:3px;font-size:14px}
 }
+
+/* Studio birthplace atlas, within the approved natal card. */
+#jyotish .jWorld [hidden]{display:none!important}
+#jyotish .jWorld button{font:700 13px/1.55 AqNatalCairo,Tahoma,sans-serif;cursor:pointer;color:#573344;width:100%;text-align:start;overflow-wrap:anywhere}
+#jyotish .jWorld button:focus-visible{outline:2px solid #926636;outline-offset:-2px}
+#jyotish .jWorldTrigger{min-height:46px;background:#fff;border:1px solid var(--natal-gold);border-radius:13px;padding:7px 12px}
+#jyotish .jWorldTrigger::after{content:'⌄';float:inline-end;margin-inline-start:8px}
+#jyotish .jWorldPanel{display:grid;gap:6px;margin-top:7px;padding:7px;border:1px solid #dfccaa;border-radius:13px;background:#fffdf8;min-width:0}
+#jyotish .jWorldPanel .jWorldSearch{font-size:16px;min-height:44px}
+#jyotish .jWorldList{list-style:none;margin:0;padding:0;max-block-size:min(38vh,18rem);overflow:auto;overscroll-behavior:contain;min-width:0}
+#jyotish .jWorldList:empty{display:none}
+#jyotish .jWorldOption{min-height:44px;display:grid;gap:1px;background:#fff;border:0;border-bottom:1px solid #ecdfcc;padding:5px 8px}
+#jyotish .jWorldOption:hover,#jyotish .jWorldOption:focus-visible{background:#f7efdf}
+#jyotish .jWorldOption small,#jyotish .jWorldCredit,#jyotish .jWorldStatus{font-size:11px;color:#65523f;margin:0}
+#jyotish .jWorldBack,#jyotish .jWorldMore{background:#f8efdf;border:1px solid #e2cfad;border-radius:8px;padding:5px 8px;min-height:42px}

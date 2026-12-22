@@ -27,12 +27,12 @@ function mount(host,options={}){
  const draft=birthDraft[id]||{};
  const part=(key,label,placeholder,values,active)=>'<select required aria-label="'+label+'" data-person="'+id+'" data-birth-part="'+key+'"><option value="">'+placeholder+'</option>'+values.map(v=>{const [code,view]=Array.isArray(v)?v:[v,v];return '<option value="'+code+'" '+(String(draft[key]??active)===String(code)?"selected":"")+'>'+view+'</option>';}).join("")+'</select>';
  const panel=(key,inside)=>'<section class="jNatalPanel jNatal-'+key+'"><h3>'+shape(key)+headings[key]+'</h3>'+inside+'</section>';
- const city='<label>ابحث عن مدينة أو محافظة<input data-person="'+id+'" data-field="city" list="jCities" value="'+esc(p.city)+'" placeholder="مثال: القاهرة، بغداد، جدة" autocomplete="off" required></label>';
+ const city='<label>ابحث عن مدينة أو محافظة<input data-person="'+id+'" data-field="city" list="jCities" value="'+esc(p.city)+'" placeholder="مثال: القاهرة، بغداد، جدة" autocomplete="off"></label>';
  const precision='<label>هامش دقة وقت الميلاد<select data-person="'+id+'" data-field="margin">'+[["","غير مؤكد"],["0.5","± نصف دقيقة"],["1","± دقيقة"],["2","± دقيقتين"],["5","± خمس دقائق"],["10","± عشر دقائق"]].map(([v,l])=>'<option value="'+v+'" '+(p.margin===v?"selected":"")+'>'+l+'</option>').join("")+'</select></label>';
  return '<fieldset class="jNatalPerson"><legend>'+title+'</legend><div class="jNatalPanels">'+
   panel("person",f("name","الاسم (اختياري)","text",'autocomplete="off" maxlength="90" placeholder="اكتب الاسم هنا"'))+
   panel("date",'<div class="jBirthLabel">تاريخ الميلاد</div><div class="jBirthParts jDateParts">'+part("day","اليوم","اليوم",numbers(31),Number(dy))+part("month","الشهر","الشهر",months.map((m,i)=>[String(i+1),m]),Number(mo))+part("year","السنة","السنة",years,yr)+'</div><div class="jBirthLabel">وقت الميلاد</div><div class="jBirthParts jTimeParts">'+part("hour","الساعة","ساعة",numbers(12),hh?Number(hh)%12||12:"")+part("minute","الدقيقة","دقيقة",numbers(60,0).map(two),mm)+part("meridiem","صباحًا أو مساءً","ص / م",[["am","صباحًا"],["pm","مساءً"]],hh?(Number(hh)<12?"am":"pm"):"")+'</div>')+
-  panel("place",city+'<p class="jPlaceMeta" data-place-meta="'+id+'" aria-live="polite">'+(p.tz?esc(p.tz):'اختر مدينة من القائمة أو أدخل الإحداثيات يدويًا.')+'</p><details class="jPlace"><summary>إدخال الإحداثيات يدويًا</summary><div class="jFields">'+f("lat","خط العرض","number",'step="any" min="-89" max="89"')+f("lon","خط الطول","number",'step="any" min="-180" max="180"')+f("tz","المنطقة الزمنية","text",'placeholder="Africa/Cairo"')+f("offset","فرق UTC التاريخي عند الحاجة","number",'step="any" min="-14" max="14"')+'</div></details>')+
+  panel("place",'<div data-world-place="'+id+'" class="jWorld"></div><p class="jPlaceMeta" data-place-meta="'+id+'" aria-live="polite">'+(p.tz?esc(p.tz):'اختر مدينة من القائمة أو أدخل الإحداثيات يدويًا.')+'</p><details class="jPlace"><summary>إدخال المدينة والإحداثيات يدويًا</summary>'+city+'<div class="jFields">'+f("lat","خط العرض","number",'step="any" min="-89" max="89"')+f("lon","خط الطول","number",'step="any" min="-180" max="180"')+f("tz","المنطقة الزمنية","text",'placeholder="Africa/Cairo"')+f("offset","فرق UTC التاريخي عند الحاجة","number",'step="any" min="-14" max="14"')+'</div></details>')+
   panel("settings",'<div class="jNatalSettings"><div><span>نظام الأبراج</span><strong>النجمي · لاهيري</strong></div><div><span>نظام البيوت</span><strong>البيوت الكاملة</strong></div>'+precision+'</div>')+'</div></fieldset>';
  }
  function syncBirthParts(id){
@@ -48,7 +48,19 @@ function mount(host,options={}){
  function renderForm(){
  $(".formTitle").textContent=mode==="pair"?"بيانات ميلاد الطرفين":"بيانات الميلاد";
  $(".jForm").innerHTML=profileForm("a",mode==="pair"?"الطرف الأول":"ملف العميل")+(mode==="pair"?profileForm("b","الطرف الثاني")+'<label>نوع العلاقة<select data-setting="relation">'+choices(relationKinds,relation)+'</select></label><label>ترتيب التوافق التقليدي<select data-setting="groom"><option value="a" '+(groom==="a"?"selected":"")+'>الطرف الأول مرجع العريس</option><option value="b" '+(groom==="b"?"selected":"")+'>الطرف الثاني مرجع العريس</option></select></label>':"")+(mode==="forecast"?'<div class="jFields"><label>السنة<input type="number" min="1900" max="2100" data-setting="year" value="'+esc(year)+'"></label><label>الفترة<select data-setting="month"><option value="">السنة كاملة</option>'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'" '+(month===String(i+1)?"selected":"")+'>'+new Intl.DateTimeFormat("ar-EG",{month:"long",timeZone:"UTC"}).format(Date.UTC(2026,i,1))+'</option>').join("")+'</select></label></div><fieldset class="jRange"><legend>الفترة الشخصية المحددة</legend><label>نوع الفترة<select data-setting="rangeKind">'+choices(rangeKinds,rangeKind)+'</select></label><div class="jFields jRangeDates"><label>تاريخ البداية<input type="date" data-setting="rangeStart" value="'+esc(rangeStart)+'"></label><label>تاريخ النهاية (شامل)<input type="date" data-setting="rangeEnd" value="'+esc(rangeEnd)+'"></label></div><p class="jMuted">القراءة المحددة تستخدم توقيت ملف العميل؛ السنة والشهر أعلاه للقراءات التقليدية.</p></fieldset><p class="jMuted">العودة الشمسية تستخدم مدينة الميلاد في هذه المعاينة؛ تُراجع مدينة الإقامة قبل تسليم التقرير.</p>':"")+'<datalist id="jCities">'+cities.map(c=>'<option value="'+esc(cityLabel(c))+'"></option>').join("")+'</datalist>';
- for(const id of mode==="pair"?["a","b"]:["a"])syncBirthParts(id);
+ for(const id of mode==="pair"?["a","b"]:["a"]){
+  syncBirthParts(id);
+  const box=host.querySelector('[data-world-place="'+id+'"]'),field=k=>host.querySelector('[data-person="'+id+'"][data-field="'+k+'"]');
+  if(root.AqStudioPlace&&box){
+   const p=profiles[id],meta=host.querySelector('[data-place-meta="'+id+'"]');
+   const picker=root.AqStudioPlace.attach(box,{id,url:options.placeAtlasURL||'../../assets/data/live-sky-places.v1.json',current:()=>p.city,select(place,country){
+    const values={city:place.name+'، '+country.name,lat:String(place.lat),lon:String(place.lon),tz:place.tz,offset:''};
+    Object.assign(p,values);for(const [k,v] of Object.entries(values))field(k).value=v;
+    meta.textContent=values.city+' · '+values.tz;invalidate(id);
+   }});
+   field('city').addEventListener('input',()=>root.queueMicrotask(picker.refresh));
+  }
+ }
  syncRangeControls();
  }
  function syncRangeControls(){
@@ -74,14 +86,51 @@ function mount(host,options={}){
   for(const sel of [".jChips",".jDiagram",".jChartFacts",".jChartStatus"])$(sel).replaceChildren();
  }
  function cancelCalculation(){calcRun++;calculating=false;$(".jCalc").disabled=false;$(".jForm").removeAttribute("aria-busy");}
- function invalidate(id){if(calculating)cancelCalculation();if(id){delete contexts[id];delete facts[id];}
+ function invalidate(id){clearTransitJobs();if(calculating)cancelCalculation();if(id){delete contexts[id];delete facts[id];}
  if(!modeReady&&!templateMode&&!selection.size&&!notes.size&&$(".jPreview").hidden){$(".jStatus").textContent="تغيرت البيانات. احسب القراءة مرة أخرى.";return;}
  modeReady=false;templateMode=false;pairResult=periodResult=null;clearReport();setStage();$(".jStatus").textContent="تغيرت البيانات. احسب القراءة مرة أخرى.";resetAtlas();host.querySelectorAll(".jEvidence").forEach(x=>x.textContent="احسب بيانات العميل أولًا.");host.querySelectorAll("[data-note]").forEach(x=>x.value="");}
  function rows(r){return '<dl class="jFacts">'+r.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join("")+'</dl>';}
+ const transitTopics=new Set(["annual-3","annual-events","monthly-2","range-events"]);
+ const transitJobs=new Map();
+ function forecastPeriod(g){return periodResult?.[g.id==="range"?"range":g.id==="monthly"?"monthly":"annual"];}
+ function clearTransitJobs(){
+  for(const job of transitJobs.values()){job.worker?.terminate();if(job.timer)root.clearTimeout(job.timer);}
+  transitJobs.clear();
+ }
+ function forecastEvidence(g,t){
+  const p=forecastPeriod(g), job=transitTopics.has(t.id)&&p?transitJobs.get(p):null;
+  return transitTopics.has(t.id)&&p?{...p,transitStatus:job?.error||
+   (job&&!job.scan?"جارٍ حساب تغيّرات العبور…":"افتح موضوع العبور لحساب التغيّرات."),transitEvents:()=>job?.scan||null}:p;
+ }
+ function requestTransits(g,t){
+  const p=forecastPeriod(g);
+  if(!modeReady||mode!=="forecast"||!transitTopics.has(t.id)||!p||transitJobs.has(p))return;
+  const job={};transitJobs.set(p,job);for(const id of transitTopics)cache.delete(id);
+  function finish(payload){
+   if(job.timer)root.clearTimeout(job.timer);
+   job.worker?.terminate();
+   if(transitJobs.get(p)!==job)return;
+   job.scan=payload?.scan;
+   job.error=payload?.error||(!job.scan?"تعذر حساب العبور في هذه الجلسة.":"");
+   for(const id of transitTopics)cache.delete(id);
+   host.querySelectorAll("[data-topic][open]").forEach(d=>{
+    const id=d.dataset.topic, parent=S.catalog.forecast.find(c=>c.topics.some(q=>q.id===id));
+    if(!parent||forecastPeriod(parent)!==p||!transitTopics.has(id))return;
+    d.querySelector(".jEvidence").innerHTML=rows(evidence(parent,parent.topics.find(q=>q.id===id)).rows);
+   });
+  }
+  try{
+   job.worker=new root.Worker(options.transitWorkerURL||"./studio-transits.worker.js");
+   job.timer=root.setTimeout(()=>finish({error:"استغرق حساب العبور وقتًا أطول من المتوقع. جرّب فترة أقصر."}),45000);
+   job.worker.onmessage=e=>finish(e.data);
+   job.worker.onerror=()=>finish({error:"تعذر فتح محرك العبور في هذا المتصفح."});
+   job.worker.postMessage({start:p.start,end:p.end,asc:contexts.a.sid.asc});
+  }catch(e){finish({error:"تعذر فتح محرك العبور في هذا المتصفح."});}
+ }
  function evidence(g,t){
  if(!modeReady)return {rows:[["الحالة","احسب بيانات الميلاد أولًا"]],ok:false};
  if(cache.has(t.id))return cache.get(t.id);
- let result;try{const i=g.topics.findIndex(x=>x.id===t.id);if(mode==="individual"&&g.id==="cycles"&&[1,2].includes(i)&&!periodScopes.has(t.id)){const d=P.lifePeriods(engine,contexts.a,i+1);periodScopes.set(t.id,{majorIndex:d.majorIndex,antarIndex:d.antarIndex});}const a=contexts.a,b=contexts.b,F=facts.a,G=facts.b;const r=mode==="individual"?E.individual(engine,a,g.id,i,F,periodScopes.get(t.id)):mode==="pair"?E.matching(engine,a,b,pairResult,g.id,i,F,G):E.forecast(engine,a,g.id==="monthly"?periodResult.monthly:g.id==="range"?periodResult.range:periodResult.annual,g.id,i,F);result={rows:r,ok:true};}catch(e){result={rows:[["الحالة",e.message||"الحساب غير متاح"]],ok:false};}cache.set(t.id,result);return result;
+ let result;try{const i=g.topics.findIndex(x=>x.id===t.id);if(mode==="individual"&&g.id==="cycles"&&[1,2].includes(i)&&!periodScopes.has(t.id)){const d=P.lifePeriods(engine,contexts.a,i+1);periodScopes.set(t.id,{majorIndex:d.majorIndex,antarIndex:d.antarIndex});}const a=contexts.a,b=contexts.b,F=facts.a,G=facts.b;const r=mode==="individual"?E.individual(engine,a,g.id,i,F,periodScopes.get(t.id)):mode==="pair"?E.matching(engine,a,b,pairResult,g.id,i,F,G):E.forecast(engine,a,forecastEvidence(g,t),g.id,i,F);result={rows:r,ok:true};}catch(e){result={rows:[["الحالة",e.message||"الحساب غير متاح"]],ok:false};}cache.set(t.id,result);return result;
  }
  function noteKey(id,field="reading"){
   const scope=periodScopes.get(id);
@@ -98,6 +147,7 @@ function mount(host,options={}){
   }catch{return "";}
  }
  function renderEvidence(d,g,t){
+ requestTransits(g,t);
  const el=d.querySelector(".jEvidence"),i=g.topics.findIndex(x=>x.id===t.id);
  let controls="";
  if(modeReady&&mode==="individual"&&g.id==="cycles"&&[1,2].includes(i)){
@@ -161,6 +211,7 @@ function mount(host,options={}){
  }
  async function calculate(focus=false){
  if(calculating)return;
+ clearTransitJobs();
  const run=++calcRun;calculating=true;
  $(".jStatus").textContent="جاري الحساب…";$(".jCalc").disabled=true;$(".jForm").setAttribute("aria-busy","true");
  // Paint pending status before the local astronomy call; a tab/input change cancels its commit.
@@ -216,7 +267,7 @@ function mount(host,options={}){
  if(t.classList.contains("jReportCharts")){showCharts=t.checked;$(".jPreview").hidden=true;return;}
  if(t.classList.contains("jReportEvidence")){showEvidence=t.checked;$(".jPreview").hidden=true;return;}
  if(t.dataset.pick){t.checked?selection.add(t.dataset.pick):selection.delete(t.dataset.pick);preset="";$(".jPreview").hidden=true;update();}});
- host.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.mode){if(mode===b.dataset.mode)return;cancelCalculation();mode=b.dataset.mode;modeReady=false;templateMode=false;query="";$(".jSearch").value="";clearReport();renderMode();return;}if(b.dataset.map){chartId=b.dataset.map;drawChart();return}if(b.dataset.style){layout=b.dataset.style;drawChart();host.querySelectorAll("[data-chapter-map][open]").forEach(d=>d.querySelector(".jChapterMapBody").innerHTML=chartCards(S.section(mode,d.dataset.chapterMap)));$(".jPreview").hidden=true;return}if(b.dataset.group){S.section(mode,b.dataset.group).topics.forEach(t=>selection.add(t.id));preset="";$(".jPreview").hidden=true;update();return}
+ host.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.mode){if(mode===b.dataset.mode)return;clearTransitJobs();cancelCalculation();mode=b.dataset.mode;modeReady=false;templateMode=false;query="";$(".jSearch").value="";clearReport();renderMode();return;}if(b.dataset.map){chartId=b.dataset.map;drawChart();return}if(b.dataset.style){layout=b.dataset.style;drawChart();host.querySelectorAll("[data-chapter-map][open]").forEach(d=>d.querySelector(".jChapterMapBody").innerHTML=chartCards(S.section(mode,d.dataset.chapterMap)));$(".jPreview").hidden=true;return}if(b.dataset.group){S.section(mode,b.dataset.group).topics.forEach(t=>selection.add(t.id));preset="";$(".jPreview").hidden=true;update();return}
  switch(b.dataset.action){case"template":if(modeReady){$("#jReadingTitle").focus();break;}templateMode=!templateMode;setStage();if(!templateMode)clearReport();else $("#jReadingTitle").focus();break;case"preset":{const k=$(".jPresets").value;selection=new Set(S.presetTopics(mode,k));preset=S.presets(mode).find(p=>p.id===k)?.title||"";update();$(".jPreview").hidden=true;break;}case"clear":clearReport();break;case"review":makeReport();break;case"close-preview":$(".jPreview").hidden=true;break;case"print":if(!$(".jPreview").hidden&&!b.disabled)root.print();break;}
  });
  renderMode();return {loadDemo(personA,personB){if(!options.allowDemo)throw Error("Demo disabled");profiles={a:{...init(),...personA},b:{...init(),...personB}};birthDraft={};contexts={};facts={};invalidate();renderMode();void calculate();},clear(){profiles={a:init(),b:init()};birthDraft={};contexts={};facts={};invalidate();renderMode();}};

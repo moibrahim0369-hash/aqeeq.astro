@@ -82,7 +82,7 @@ function traceRows(trace,tz){
   P.date(r.start,tz)+" — "+P.date(r.end,tz)+" (النهاية غير مشمولة)\n"+
   r.matches.map(m=>levelNames[m.level]+" · "+personPlanet(m.planet)+": "+[m.rules.length?"يحكم "+listNumbers(m.rules):"",m.occupies.length?"يشغل "+listNumbers(m.occupies):""].filter(Boolean).join("؛ ")).join("\n")
  ]));
- rows.push(["لقطتا العبور","المواضع التالية من طرفَي الفترة، في البيوت نسبةً إلى الطالع الميلادي. لا تحدد دخول الكوكب إلى البيت أو خروجه منه داخل الفترة."]);
+ rows.push(["لقطتا العبور","المواضع التالية من طرفَي الفترة، في البيوت نسبةً إلى الطالع الميلادي. لا تحدد دخول الكوكب إلى البيت أو خروجه منه داخل الفترة؛ راجع موضوع انتقالات الكواكب ومحطات التراجع."]);
  for(const s of trace.snapshots)rows.push([s.boundary+" · "+personPlanet(s.planet),P.signs[s.sign]+" · البيت "+s.house+" · "+P.degrees(s.longitude%30)]);
  if(!trace.snapshots.length)rows.push(["العبور عند الطرفين","لا تظهر كواكب في بيوت هذا الموضوع عند اللقطتين المحسوبتين فقط."]);
  return rows;
@@ -145,6 +145,21 @@ function matching(E, a,b,result,g,i,F,G){
  if(g==="pairtime")return [...F.active(Date.now()).map(([k,v])=>["أ · "+k,v]),...G.active(Date.now()).map(([k,v])=>["ب · "+k,v])];
  return [];
 }
+function transitRows(period,lords,limit=240){
+ const scan=period.transitEvents();
+ if(!scan)return [["حالة مسح العبور",period.transitStatus||"الحساب لم يكتمل بعد."]];
+ const shown=scan.events.slice(0,limit);
+ const result=[["تغيّرات العبور داخل الفترة",scan.events.length+" تغيّرًا"+(shown.length<scan.events.length?"؛ المعروض "+shown.length+" بالترتيب. اختر فترة أقصر لرؤية بقية التفاصيل.":".")+" يشمل دخول الأبراج وتحوّل اتجاه الكواكب الخمسة؛ لا يشمل الزوايا أو الكسوف."]];
+ if(!scan.complete)result.push(["نطاق المسح","يغطي أول 370 يومًا فقط حتى "+P.date(scan.end,period.tz)+" (النهاية غير مشمولة). اختر فترة أقصر لمراجعة باقي المدة."]);
+ if(!shown.length)result.push(["النتيجة","لا تغيّرات من الأنواع المعروضة في النطاق المحسوب."]);
+ for(const x of shown){
+  const d=period.intervals.find(v=>v.s<=x.t&&x.t<v.e);
+  const active=d?" · الداشا النشطة: "+[d.maha,d.antar,d.prat].map(n=>lords[n]??n).join(" / "):" · لا تتوفر داشا لهذه اللحظة";
+  const note=x.type==="ingress"?((x.direct?"مباشر":"متراجع")+" · من "+P.signs[x.from]+" (البيت "+x.fromHouse+") إلى "+P.signs[x.to]+" (البيت "+x.house+")"):((x.direct?"استئناف السير المباشر":"بدء التراجع")+" · "+P.signs[x.sign]+" (البيت "+x.house+")");
+  result.push([P.names[x.key]+" · "+(x.type==="ingress"?"انتقال برج":"محطة"),P.date(x.t,period.tz)+" · "+note+active]);
+ }
+ return result;
+}
 function forecast(E,c,p,g,i,F){
  if(g==="saturn")return F.sade();
  if(!p)return [["الفترة الشهرية","اختر شهرًا محددًا ثم احسب القراءة."]];
@@ -153,6 +168,10 @@ function forecast(E,c,p,g,i,F){
  const transits=()=>[...p.first.map(x=>["البداية · "+P.names[x.key],P.signs[x.sign]+" · البيت "+x.house+" · "+P.degrees(x.lon%30)]),...p.last.map(x=>["النهاية · "+P.names[x.key],P.signs[x.sign]+" · البيت "+x.house+" · "+P.degrees(x.lon%30)])];
  const topic=S.section("forecast",g)?.topics[i], spec=topic?.evidence;
  const domainsForTopic=topic&&Object.hasOwn(rangeLinks,topic.id)?rangeLinks[topic.id]:null;
+ if(["range-events","annual-events","annual-3","monthly-2"].includes(topic?.id)){
+  const span=["الفترة المحددة",P.date(p.start,p.tz)+" — "+P.date(p.end,p.tz)+" (النهاية غير مشمولة)"];
+  return [span,...transitRows(p,V)];
+ }
  if(domainsForTopic)return [["الفترة المحددة",P.date(p.start,p.tz)+" — "+P.date(p.end,p.tz)+" (النهاية غير مشمولة)"],...domainsForTopic.flatMap(key=>traceRows(topicTrace(E,c,F,key,p),p.tz))];
  if(spec){const base=declared(E,c,{...spec,timeline:false},F),summary=["الفترات الدقيقة",p.intervals.length+" نطاقًا خلال الفترة المحسوبة؛ التفاصيل الزمنية في موضوع الأحداث أو الداشا"];return [["الفترة المحددة",P.date(p.start,p.tz)+" — "+P.date(p.end,p.tz)+" (النهاية غير مشمولة)"],...base,...(spec.pending?[...intervals(),...transits()]:[summary,...transits().filter(([k])=>(spec.planets||[]).some(x=>k.endsWith(P.names[x])))])];}
  if(g==="saturn")return F.sade();

@@ -38,6 +38,38 @@ function pair(engine,a,b,groomIsA){
  const make=x=>{const p=k=>x.sid.bodies.find(y=>y.key===k)?.lon;return {known:true,asc:x.sid.asc,moon:p("moon"),mars:p("mars"),jupiter:p("jupiter")}};
  return required(engine.AqVedicCompat,"AqVedicCompat").compute(make(a),make(b),{groomIsA});
 }
+const transitKeys=['sun','moon','mercury','venus','mars','jupiter','saturn','node','ketu'];
+const transitStationKeys=new Set(['mercury','venus','mars','jupiter','saturn']);
+const transitHour=3600000,transitMaxDays=370;
+const transitNorm=x=>((x%360)+360)%360;
+const transitDelta=(a,b)=>transitNorm(a-b+180)-180;
+function scanTransits(A,start,end,asc){
+ if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||end<=start||!Number.isFinite(asc))throw Error('الفترة أو الطالع غير صالح لمسح العبور.');
+ const stop=Math.min(end,start+transitMaxDays*24*transitHour),lagna=Math.floor(transitNorm(asc)/30);
+ const house=s=>(s-lagna+12)%12+1,events=[];
+ for(const key of transitKeys){
+  const cache=new Map();
+  function at(t){if(!cache.has(t)){const L=A.siderealLongitudeAt(key==='ketu'?'node':key,t);
+    if(!Number.isFinite(L))throw Error('موضع العبور غير متاح من المحرك.');
+    cache.set(t,transitNorm(L+(key==='ketu'?180:0)));}return cache.get(t);}
+  const sign=t=>Math.floor(at(t)/30);
+  const forward=t=>transitDelta(at(t+transitHour),at(t-transitHour))>=0;
+  function firstChanged(a,b,sample){const left=sample(a);while(b-a>1){const m=a+Math.floor((b-a)/2);if(sample(m)===left)a=m;else b=m;}return b;}
+  function emit(type,t,info){if(t>=start&&t<stop)events.push({type,key,t,lon:at(t),...info});}
+  function ingress(a,b){const from=sign(a),to=sign(b);if(from===to)return;const t=firstChanged(a,b,sign);
+    emit('ingress',t,{from,to,fromHouse:house(from),house:house(to),direct:(to-from+12)%12===1});}
+  // Twelve-hour brackets and two-hour centered speed, as in the tested annual model.
+  // Splitting at a station catches retrograde exits and reentries in one bracket.
+  const stations=transitStationKeys.has(key);
+  let a=start-1,ad=stations?forward(a):false;
+  while(a<stop){const b=Math.min(stop,a+12*transitHour),bd=stations?forward(b):false;
+   if(stations&&ad!==bd){const t=firstChanged(a,b,forward);ingress(a,t);ingress(t,b);emit('station',t,{house:house(sign(t)),sign:sign(t),direct:bd});}
+   else ingress(a,b);a=b;ad=bd;
+  }
+ }
+ events.sort((a,b)=>a.t-b.t||transitKeys.indexOf(a.key)-transitKeys.indexOf(b.key));
+ return {start,end:stop,complete:stop===end,events};
+}
 function periodWindow(engine,ctx,start,end,{year=null,month=null,loc=null}={}){
  const A=engine.Astro,tz=ctx.input.tz;
  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end<=ctx.natal.utcMs)throw Error("الفترة غير صحيحة أو قبل الميلاد.");
@@ -46,7 +78,8 @@ function periodWindow(engine,ctx,start,end,{year=null,month=null,loc=null}={}){
  const at=ms=>keys.map(k=>{const l=A.siderealLongitudeAt(k,ms),s=Math.floor(l/30);return {key:k,lon:l,sign:s,house:(s-Math.floor(ctx.sid.asc/30)+12)%12+1}});
  let v=null;const annual=()=>{if(!year)throw Error("اختر سنة للعودة الشمسية");return v??(v=ctx.adapter.annual(year,loc||{lat:ctx.input.lat,lon:ctx.input.lon}));};
  const intervals=[];for(const d of ctx.adapter.dashas())if(d.s<end&&d.e>anchor)for(const a of engine.AqVedic.antars(d))if(a.s<end&&a.e>anchor)for(const p of engine.AqVedic.pratyantars(a))if(p.s<end&&p.e>anchor)intervals.push({maha:d.lord,antar:a.lord,prat:p.lord,s:Math.max(p.s,anchor),e:Math.min(p.e,end)});
- return {year,month,start:anchor,end,first:at(anchor),last:at(end-1),intervals,annual,tz};
+ let transitCache;const transitEvents=()=>transitCache??(transitCache=scanTransits(A,anchor,end,ctx.sid.asc));
+ return {year,month,start:anchor,end,first:at(anchor),last:at(end-1),intervals,annual,tz,transitEvents};
 }
 function period(engine,ctx,year,month,loc){
  const y=Number(year),m=Number(month||1),tz=ctx.input.tz;
@@ -119,5 +152,5 @@ function facts(engine,ctx){
  let sadeCache;const sade=()=>{const x=sadeCache??(sadeCache=engine.AqStudioNative.sadeCycles({ch:ctx.sid}));return [["الحالة الآن",x.active<0?"خارج المراحل النشطة":"المرحلة "+(x.active+1)],...x.cl.flatMap((c,i)=>c.ph.flatMap((l,j)=>l.map(p=>["دورة "+(i+1)+" · المرحلة "+(j+1),date(p.s,ctx.input.tz)+" — "+date(p.e,ctx.input.tz)])))];};
  return {map,pl,house,houseLord,varga,nk,dosha,yoga,dasha,active,sade,placement,planet};
 }
-return {revision,signs,names,date,degrees,build,pair,period,calendarRange,facts,lifePeriods,lifeRows,periodLordKey:lord=>Number.isInteger(lord)&&lord>=0?periodKeys[lord]??null:null};
+return {revision,signs,names,date,degrees,build,pair,period,calendarRange,scanTransits,facts,lifePeriods,lifeRows,periodLordKey:lord=>Number.isInteger(lord)&&lord>=0?periodKeys[lord]??null:null};
 });

@@ -69,7 +69,7 @@ const additions={
  annual:[
  topic("annual-domains","البيت والعائلة والتعليم والسفر والمجتمع",[3,4,5,9,11],["moon","jupiter"]),
  topic("annual-inner","الروحانية والضغط والعادات والنمو الشخصي",[6,8,9,12],["moon","saturn"]),
- topic("annual-events","خط زمني للتحولات داخل السنة",[],[],[],{pending:"رصد جميع أحداث العبور داخل الفترة لم يُربط بعد",timeline:true})],
+ topic("annual-events","انتقالات الكواكب ومحطات التراجع خلال السنة · Gochar",[],[],[],{timeline:true})],
  monthly:[topic("monthly-domains","الحب والعمل والموارد والعائلة والنمو الشخصي",[2,4,7,10,11],["moon","venus","saturn"],[],{timeline:true})]
 };
 const extraGroups={
@@ -111,7 +111,7 @@ const extraGroups={
  topic("range-inner","الروحانية وتغير الأولويات",[8,9,12],["jupiter","ketu"]),
  topic("range-stress","الضغوط والعادات والتحديات",[6,8,12],["moon","saturn"]),
  topic("range-opportunities","الفرص والموضوعات الداعمة",[2,5,9,10,11],["jupiter","venus"]),
- topic("range-events","الأحداث الفلكية والتحولات داخل الفترة",[],[],[],{pending:"النسخة الحالية تعرض حدود الفترة والداشا؛ مسح أحداث العبور الداخلي يحتاج ربطًا"}),
+ topic("range-events","انتقالات الكواكب ومحطات التراجع داخل الفترة · Gochar",[],[],[],{timeline:true}),
  topic("range-practical","خطوات عملية ومراجعة الأولويات",[1,6,10],["mercury","saturn"])]]
  ]
 };
@@ -172,7 +172,7 @@ const chapterMethods={
  family:[["Drekkāṇa D3 · Saptāṃśa D7 · Dvādaśāṃśa D12","linked","مراجع الإخوة والأبناء والجذور حسب الفصل."]],
  spirit:[["Dharma · Mokṣa","indicators","محوران في القراءة؛ لا نتيجة دينية أو حكم على معتقد الشخص."],["Navāṃśa D9 · Viṃśāṃśa D20 · Ātmakāraka","linked","مراجع تقليدية داخل الفصل: D9 وD20 ودال الذات."],["Kārakāṃśa · Pravrajyā Yoga (Sannyāsa)","pending","كاراكامشا وتركيبات الزهد؛ لا نحسبهما من D20 وحدها."]],
  education:[["Siddhāṃśa D24 · Budha · Guru","linked","التقسيم التعليمي ومواضع عطارد والمشتري."]],
- cycles:[["Viṃśottarī Daśā","linked","Mahādaśā، Antardaśā، Pratyantardaśā؛ كبرى وفرعية ودقيقة."],["Sade Sati · Gochar","indicators","حساب دورة سادي ساتي موجود؛ مسح العبور داخل كل فترة غير مكتمل."],["Cara · Yoginī · Aṣṭottarī · Kālacakra Daśā","pending","أنظمة مستقلة، لا أسماء أخرى لفيمشوتاري."]],
+ cycles:[["Viṃśottarī Daśā","linked","Mahādaśā، Antardaśā، Pratyantardaśā؛ كبرى وفرعية ودقيقة."],["Sade Sati · Gochar","indicators","دورات سادي ساتي متاحة؛ انتقالات الأبراج ومحطات التراجع في تبويب التوقعات."],["Cara · Yoginī · Aṣṭottarī · Kālacakra Daśā","pending","أنظمة مستقلة، لا أسماء أخرى لفيمشوتاري."]],
  social:[["Bhāva 3 / 7 / 11","linked","مراجع البيوت؛ الأصدقاء والمجتمع أبواب قراءة."]],
  travel:[["Caturthāṃśa D4 · Bhāva 3 / 9 / 12","linked","بيانات البيوت والتقسيم؛ لا تحدد سفرًا حتميًا."]],
  wellbeing:[["Trimśāṃśa D30 · Bhāva 6 / 8 / 12","indicators","مراجع للعقبات وفق نطاق الوقت؛ لا تشخيص صحي."]],
@@ -184,10 +184,10 @@ const chapterMethods={
  traditional:[["Aṣṭakūṭa Guṇa Milan · Tamil Porutham · Maṅgala / Kuja Doṣa","linked","ثلاثة فحوص منفصلة، ولا تُدمج في نسبة توافق واحدة."],["Nāḍī · Bhakūṭa","indicators","الدرجات الأصلية موجودة؛ قواعد إلغاء النتائج بين المدارس ليست مكتملة."]],
  pairtime:[["Viṃśottarī Daśā · Gochar","indicators","الداشا النشطة لكل طرف؛ لا محرك مركّب لتوقيت العلاقة بعد."]],
  socialpair:[["Bhāva · Daśāṃśa D10","linked","مراجع مستقلة للطرفين؛ العائلة والعمل أبواب تطبيقية."]],
- annual:[["Varṣaphala · Munthā · Tājika","linked","محرك العودة السنوية والعناصر المختارة منه."]],
- monthly:[["Pratyantardaśā · Gochar","indicators","فترات دقيقة ولقطات عبور؛ ليس مسحًا لكل الأحداث الفلكية."]],
+ annual:[["Varṣaphala · Munthā · Tājika","linked","محرك العودة السنوية والعناصر المختارة منه."],["Gochar","indicators","دخول الأبراج ومحطات التراجع؛ لا يشمل الزوايا والكسوف."]],
+ monthly:[["Pratyantardaśā · Gochar","indicators","فترات دقيقة، ودخول الأبراج ومحطات التراجع. لا يشمل رصد الزوايا والكسوف."]],
  saturn:[["Śani Sade Sati","linked","عبور زحل نسبة إلى برج القمر الميلادي."]],
- range:[["Viṃśottarī Daśā · Gochar","indicators","الفترات المتداخلة ومواضع البداية والنهاية؛ العبور الداخلي غير مكتمل."],["Muhūrta · Praśna","pending","اختيار التوقيت وسؤال اللحظة مدرستان منفصلتان عن توقعات الميلاد؛ مذكورتان في الفهرس فقط."]]
+ range:[["Viṃśottarī Daśā · Gochar","indicators","الفترات المتداخلة وانتقالات الأبراج ومحطات التراجع؛ لا يشمل رصد الزوايا والكسوف."],["Muhūrta · Praśna","pending","اختيار التوقيت وسؤال اللحظة مدرستان منفصلتان عن توقعات الميلاد؛ مذكورتان في الفهرس فقط."]]
 };
 function methodRows(id){return (chapterMethods[id]||[]).map(([name,state,note])=>({name,state,note}));}
 function normalizedSearch(text){return String(text??"").toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/ى/g,"ي").trim();}
