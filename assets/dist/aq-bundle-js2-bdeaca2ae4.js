@@ -2813,7 +2813,8 @@ if (typeof window !== 'undefined') window.Astro = Astro;
       ${(() => { const E = window.AqMoonSigns && window.AqMoonSigns[moon.sign], LG = window.AqReadingBlock && window.AqReadingBlock.natParas ? window.AqReadingBlock.natParas('moon', moon.sign) : null; return E ? `<div class="mn-sign">${LG && LG.length ? LG.map(x => `<p>${x}</p>`).join("") : `<p>${E.t}</p>`}<p class="mn-sign-q">${E.q}</p></div>` : ""; })()}
       <small class="mn-date">${dtxt}${ttxt}</small></div>`;
   }
-  setInterval(() => { if (!skyDateInput.value && !document.hidden) { const ms = Date.now(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false }); moonCard(ms, ch.bodies.find(x => x.key === "moon"), ch.bodies.find(x => x.key === "sun")); } }, 60000);
+  const inactiveHomeSky = () => /^\/(?:index\.html)?$/.test(location.pathname) && document.documentElement.hasAttribute("data-aq-home-stable") && !/^#sky(?:$|[/?])/.test(location.hash);
+  setInterval(() => { if (!inactiveHomeSky() && !skyDateInput.value && !document.hidden) { const ms = Date.now(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false }); moonCard(ms, ch.bodies.find(x => x.key === "moon"), ch.bodies.find(x => x.key === "sun")); } }, 60000);
 
   let liveSkyAspectChart = null;
   document.addEventListener("aq:sky-chart-aspects", event => {
@@ -2823,6 +2824,8 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     document.dispatchEvent(new Event('aq:sky-aspects-repaint'));
   });
   function renderSky() {
+    // The legacy sky panel is hidden on Home. Only calculate when it is opened.
+    if(inactiveHomeSky())return;
     const ms = skyMs(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false });
     const b = k => ch.bodies.find(x => x.key === k);
     moonCard(ms, b("moon"), b("sun"));
@@ -2923,6 +2926,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
   });
   skyDateInput.addEventListener("change", renderSky);
   renderSky();
+  if(/^\/(?:index\.html)?$/.test(location.pathname)&&document.documentElement.hasAttribute("data-aq-home-stable"))window.addEventListener("hashchange",function(){if(!inactiveHomeSky())renderSky();});
 
 
   /* ---------- صفحة «لك»: نافذة يومية مخصصة من خريطة الميلاد المحفوظة ---------- */

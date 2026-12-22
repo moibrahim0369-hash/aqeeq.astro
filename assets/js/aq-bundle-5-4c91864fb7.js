@@ -66,8 +66,13 @@
     /* Release boot refreshes only when a newer published version is verified. */
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
-        function check() { try { reg.update(); } catch (e) {} }
-        check();
+        var checking=false;
+        function check() {
+          if(checking||document.hidden||navigator.onLine===false)return;
+          checking=true;
+          Promise.resolve().then(function(){return reg.update();}).catch(function(){}).finally(function(){checking=false;});
+        }
+        // register() already checks for a newer worker. Do not fetch it twice on initial load.
         setInterval(check, 60000);
         document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
         window.addEventListener('online', check);

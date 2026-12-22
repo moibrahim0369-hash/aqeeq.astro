@@ -1,53 +1,49 @@
-/* عقيق أسترو: تخفيف وزن تحميل الصفحة الرئيسية. لا يغيّر أي نص ولا أي تصميم.
-   ملفات data/interpretations (نحو 1.1 ميغابايت) لا تلزم لعرض الرئيسية؛ تُؤجَّل حتى أول نقرة
-   أو ضغط مفتاح أو تغيير صفحة (أو 25 ثانية). اختصارات الهيدر لا تحتاج بيانات التفسيرات. */
-(function () {
-  var of = window.fetch; if (!of || window.__aqLightFetch) return; window.__aqLightFetch = 1;
-  var go = false, q = [], lastScroll = 0;
-  function home() { var h = location.hash; return (location.pathname === '/' || location.pathname === '/index.html') && (!h || h === '#' || h === '#home'); }
-  var triggers = ['click', 'keydown', 'hashchange', 'popstate'];
-  function release(e) {
-    if (go) return;
-    // These shortcuts either leave this document or open search; neither uses natal interpretations.
-    if (e && (e.type === 'click' || e.type === 'keydown') && e.target &&
-        e.target.closest && e.target.closest('.aq-strip')) return;
-    // A real link leaving this document does not use this page's interpretation files.
-    var link = e && e.target && e.target.closest && e.target.closest('a[href]');
-    if (link) {
-      var to = new URL(link.href, location.href);
-      if (to.origin !== location.origin || to.pathname !== location.pathname || to.search !== location.search) return;
-    }
-    // Clicking home filters/buttons or returning to home does not need chart interpretations.
-    if (e && home() && (!link || !new URL(link.href, location.href).hash || new URL(link.href, location.href).hash === '#home')) return;
-    go = true;
-    window.removeEventListener('scroll', trackScroll);
-    triggers.forEach(function (name) { window.removeEventListener(name, release, true); });
-    q.splice(0).forEach(function (f) { f(); });
+/* Do not fetch hidden readings or the full article catalog on the home screen.
+   Preserve the original fetch/auth path; release its exact requests when needed. */
+(function(){
+  if(!/^\/(?:index\.html)?$/.test(location.pathname))return;
+  var original=window.fetch;if(!original||window.__aqLightFetch)return;window.__aqLightFetch=1;
+  function home(){return /^(#|#home)?$/.test(location.hash);}
+  var queues={catalog:[],sky:[],signs:[],charts:[]},opened={},running={};
+  function flush(kind){
+    if(opened[kind])return running[kind]||Promise.resolve();
+    opened[kind]=true;
+    running[kind]=Promise.allSettled(queues[kind].splice(0).map(function(job){return job();})).then(function(){return new Promise(function(ok){setTimeout(ok,0);});});
+    return running[kind];
   }
-  triggers.forEach(function (e) { window.addEventListener(e, release, { passive: true, capture: true }); });
-  function trackScroll() { lastScroll = Date.now(); }
-  window.addEventListener('scroll', trackScroll, { passive: true });
-  // Keep the original warm-up, but do not start a large JSON batch during active scrolling.
-  function warm() {
-    if (go) return;
-    if (home() && Date.now() - lastScroll < 1800) { setTimeout(warm, 2000); return; }
-    if (home() && typeof requestIdleCallback === 'function') {
-      requestIdleCallback(function () {
-        if (go) return;
-        if (Date.now() - lastScroll < 1800) { setTimeout(warm, 2000); return; }
-        release();
-      }, { timeout: 4000 });
-      return;
-    }
-    release();
+  function all(){Object.keys(queues).forEach(flush);}
+  function type(u){
+    var p=String(u||'').split(/[?#]/)[0];
+    if(/(^|\/)featured-content\.json$/.test(p))return 'catalog';
+    if(/(^|\/)data\/sky-sign-reads\//.test(p))return 'signs';
+    if(/(^|\/)data\/(?:sky-readings|sky-live|sky-layer2)\//.test(p))return 'sky';
+    if(/(^|\/)data\/(?:interpretations|vedic|western|matrix|patterns|name|synastry|vedic-patterns)\//.test(p))return 'charts';
+    return '';
   }
-  setTimeout(warm, 25000);
-  window.fetch = function (u, o) {
-    var s = typeof u === 'string' ? u : (u && u.url) || '';
-    if (!go && /(^|\/)data\/interpretations\/[a-z_]+\.json/.test(s) && home()) {
-      var a = arguments, self = this;
-      return new Promise(function (ok, no) { q.push(function () { of.apply(self, a).then(ok, no); }); });
-    }
-    return of.apply(this, arguments);
+  function route(){if(!home())all();}
+  function interaction(e){
+    var el=e.target;if(!el||!el.closest)return;
+    if(!home()){all();return;}
+    var a=el.closest('a[href]');
+    if(a){var dest=new URL(a.href,location.href);if(dest.origin===location.origin&&dest.pathname===location.pathname&&dest.search===location.search&&dest.hash&&dest.hash!=='#home'&&dest.hash!=='#')all();}
+    // Search and notifications need article data; no other header click starts it.
+    if(el.closest('.aq-strip-search,[data-aqh-search],#aq-bell,[data-aqn-notif],.aqh-layer--search'))flush('catalog');
+    // Detailed home transit/daily reading uses real sky texts, not natal interpretations.
+    if(el.closest('#nowtr .nt-card'))flush('signs');
+    if(el.closest('[data-home-main-cta],.dfx-highlight,.dfx-daily,[data-aq-reading],.aq-z-read'))flush('sky');
+    if(el.closest('#aq-you-item,.aqh-foryou'))flush('charts');
+  }
+  window.addEventListener('hashchange',route,true);
+  window.addEventListener('popstate',route,true);
+  window.addEventListener('click',interaction,true);
+  window.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')interaction(e);},true);
+  // A direct initial legacy route uses its normal network behavior.
+  route();
+  window.fetch=function(u,o){
+    var input=typeof u==='string'?u:u&&u.url,kind=type(input);
+    if(!kind||!home()||opened[kind])return original.apply(this,arguments);
+    var args=arguments,self=this;
+    return new Promise(function(resolve,reject){queues[kind].push(function(){return original.apply(self,args).then(resolve,reject);});});
   };
+  window.AqHomeDemand={release:flush};
 })();

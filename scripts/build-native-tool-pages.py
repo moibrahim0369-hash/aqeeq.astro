@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_seo_entry import isolate_indexable_entry
 from native_sky_performance import optimize_native_sky
+from home_runtime_shell import restore_native_shell
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://aqeeqastro.com"
@@ -237,7 +238,7 @@ def main():
     args = parser.parse_args()
     root = args.root
     choices = json.loads((args.config or root/"scripts/native-tool-pages.json").read_text())
-    shell = (root/"index.html").read_text()
+    shell = restore_native_shell((root/"index.html").read_text())
     for slug in args.slugs or choices:
         if not re.fullmatch(r"[a-z0-9-]+",slug):
             raise ValueError(f"Invalid route slug {slug!r}")

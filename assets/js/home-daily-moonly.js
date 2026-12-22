@@ -1986,7 +1986,8 @@
     }
     s.addEventListener('click', onClick); ts.addEventListener('click', onClick);
     if (firstPaint) document.dispatchEvent(new Event('aq:home-forecast-ready'));
-    loadEditorial(false);
+    // The curated Home article shelves already have real links and text.
+    if(!homeRailEnabled()||!document.getElementById("aq-home-topic-bold"))loadEditorial(false);
   }
   /* History entries belong to overlays, never to the standalone reading page. */
   if (!reader) (function () {

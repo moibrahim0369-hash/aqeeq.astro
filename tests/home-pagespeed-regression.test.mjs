@@ -9,7 +9,8 @@ test('home CSS split is byte-for-byte identical to the existing cascades',()=>{
   assert.equal(css('aq-home-sky-critical-a')+css('aq-home-signs-late')+css('aq-home-sky-critical-b'),css('aq-bundle-9-44d263bd63'));
   const root=read('index.html');
   for(const name of ['aq-home-calculator-late','aq-home-signs-late']){
-    assert.match(root,new RegExp(name+'\\.css\\?v=[^"]+" data-aq-late-style media="print"'));
+    assert.match(root,new RegExp(name+'\\.css\\?v=[^"]+"'));
+    assert.match(root,/id="aq-home-css-demand-/);
   }
   assert.ok(root.indexOf('aq-home-sky-critical-a.css')<root.indexOf('aq-home-signs-late.css'));
   assert.ok(root.indexOf('aq-home-signs-late.css')<root.indexOf('aq-home-sky-critical-b.css'));
