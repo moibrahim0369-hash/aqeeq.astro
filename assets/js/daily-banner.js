@@ -232,6 +232,7 @@
     }
   }
   window.AqeeqFX = { FX: FX, SUN_SHORT: SUN_SHORT, ASP_FX: ASP_FX, moonShort: moonShort, phaseShort: phaseShort };
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   /* ضغط الكوكب في البانر: افتح صفحة السماء على تفاصيله (التراجع والتأثير) */
   var SGT_SLUGS = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
   function sgtSaved() { var i = -1; try { i = parseInt(localStorage.getItem('aq-sky-sign'), 10); } catch (e) { } return (i >= 0 && i < 12) ? '/signs/' + SGT_SLUGS[i] + '/today/' : '/signs/'; }

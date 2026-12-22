@@ -1,6 +1,7 @@
 /* لوحة المواقع الحية بجانب الخريطة. قراءة فقط من نفس محرك السماء. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var rowsEl = document.getElementById('hv-rows'), dotsEl = document.getElementById('hv-dots'), live = document.getElementById('hv-live');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EVERY = 180000;

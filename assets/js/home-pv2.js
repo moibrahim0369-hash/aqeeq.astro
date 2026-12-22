@@ -2,6 +2,7 @@
    لا تغيير في أي نص؛ بقية البطاقات تبقى في الموقع (روابط التذييل). */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var st = document.createElement('style');
   st.textContent = 'html body #home .aqh-system-ico svg,html body #home .aqhc-planet-img img,html body #home .aqh-fuse .aqh-system .aqh-system-ico svg:not(#_a){animation:none!important}' +
     'html body #home.aqh .aqh-fuse .aqh-system.is-chart .aqh-system-ico svg:not(#_a):not(#_b){animation:none!important;transform:none!important}' +

@@ -1091,6 +1091,11 @@ window.AqDoshaTexts = {"doshas":{"manglik":{"name":"مانجليك دوشا","sk
     + 'background-color:#7E2340!important;box-shadow:0 4px 12px rgba(92,21,48,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.20)!important;'
     + 'border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}';
   var st = document.createElement('style'); st.id = 'aq-skycta'; st.textContent = css; document.head.appendChild(st);
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname)){
+    var rules='.aq-live-sky-tabs #sky .swc-quick button[aria-pressed="true"],.aq-live-sky-tabs .aqm-sheet-foot .aqm-foot-next{background-image:linear-gradient(165deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 32%,rgba(0,0,0,.06) 62%,rgba(0,0,0,.16) 100%)!important;background-color:#7E2340!important;box-shadow:0 4px 12px rgba(92,21,48,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.20)!important;color:#fff!important}';
+    st.appendChild(document.createTextNode(rules));
+    return;
+  }
   function maroon(c) {
     var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); if (!m) return false;
     var r = +m[1], g = +m[2], b = +m[3];

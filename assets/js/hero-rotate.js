@@ -1,6 +1,7 @@
 /* تبديل نصوص (وصور اختيارية) البانر العلوي: كل 3 دقائق، وبداية مختلفة عند كل تحديث للصفحة */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var EVERY = 180000;
   /* لإضافة صورة جديدة لأي شريحة: ضع الملف في assets/images/home/ وأضف الحقل img (مثال: img: 'assets/images/home/hero-2.jpg', pos: '70% 30%') */
   var SLIDES = [

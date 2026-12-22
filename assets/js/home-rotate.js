@@ -3,6 +3,7 @@
    منشور بموافقة المالك (ثبت 2 ديسمبر 20:14). */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   if (window.__aqRotate || document.documentElement.hasAttribute('data-aq-home-stable')) return;
   window.__aqRotate = 1;
   var EVERY = 15 * 60 * 1000, ROW1 = 12, ROW2 = 10, BOLD = 10;

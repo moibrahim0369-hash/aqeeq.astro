@@ -2,6 +2,7 @@
    line = first sentence of AqLive.SIGNDAY[sign]; sky banner = moon row of the existing live sky card. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var NAMES = ['الحمل', 'الثور', 'الجوزاء', 'السرطان', 'الأسد', 'العذراء', 'الميزان', 'العقرب', 'القوس', 'الجدي', 'الدلو', 'الحوت'];
   var i = 0, box, timer, built = false, syncTimer;
   function first(t) { return String(t || '').split(/(?<=[.؟!۔])\s/)[0]; }

@@ -5,6 +5,7 @@
    المواضع لحظية من Astro.chart مثل صفحة السماء تمامًا. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
 
   var KEYS = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
   var IMG = { sun: 'planet-sun.png', moon: 'planet-moon.png', mercury: 'planet-mercury.png', venus: 'planet-venus.png', mars: 'planet-mars.png', jupiter: 'planet-jupiter.png', saturn: 'planet-saturn.png', uranus: 'planet-uranus.png', neptune: 'planet-neptune.png', pluto: 'planet-pluto.png' };

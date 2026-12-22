@@ -2827,8 +2827,14 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const b = k => ch.bodies.find(x => x.key === k);
     moonCard(ms, b("moon"), b("sun"));
     $("#sky-chips").innerHTML = PLANET_KEYS.map(k => { const p = b(k), f = fmt(p.lon); return `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === skyKey}"><span class="sg" aria-hidden="true">${gl(PLANETS[k].g)}</span><span class="cn">${PLANETS[k].n}${p.retro ? ' <i class="rxb">راجع</i>' : ""}</span><span class="cs">${SIGNS[f.s].n}</span>${num(f.txt)}</button>`; }).join("");
-    $$("#sky-chips .chip").forEach(c => c.addEventListener("click", () => { skyKey = c.dataset.k; renderSky(); }));
-    renderSkyPanel(ch, ms);
+    $$("#sky-chips .chip").forEach(c => c.addEventListener("click", () => {
+      skyKey=c.dataset.k;
+      if(!document.body.classList.contains('aq-live-sky-tabs')){renderSky();return;}
+      $$("#sky-chips .chip").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));
+      const now=skyMs(), current=Astro.chart({utcMs:now,lat:30,lon:31,known:false});
+      renderSkyPanel(current,now);
+    }));
+    if(!document.body.classList.contains('aq-live-sky-tabs')||document.querySelector('.swp-sheet:not([hidden]) #sky-panel'))renderSkyPanel(ch, ms);
     renderSkyAspects(liveSkyAspectChart || ch);
   }
   function renderSkyAspects(ch) {
@@ -2912,7 +2918,7 @@ if (typeof window !== 'undefined') window.Astro = Astro;
     const panel = $("#sky-panel"), moonPanel = $("#sky-moon");
     if (!panel || !moonPanel) return;
     const ms = skyMs(), ch = Astro.chart({ utcMs: ms, lat: 30, lon: 31, known: false });
-    renderSkyPanel(ch, ms);
+    if(!document.body.classList.contains("aq-live-sky-tabs")||document.querySelector(".swp-sheet:not([hidden]) #sky-panel"))renderSkyPanel(ch, ms);
     moonCard(ms, ch.bodies.find(x => x.key === "moon"), ch.bodies.find(x => x.key === "sun"));
   });
   skyDateInput.addEventListener("change", renderSky);
@@ -3452,7 +3458,7 @@ const pvLead = x => {
     cur.querySelectorAll("[data-sgtab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.sgtab === main)));
     panel.innerHTML = `${sub}${body}${foot}`; if (foot) panel.style.setProperty("background", "transparent", "important"); else panel.style.removeProperty("background");
   }
-  window.__aqSignsRerender = () => { try { if (panel && panel.innerHTML) renderSign(); } catch (e) {} };
+  window.__aqSignsRerender = () => { try { if(document.documentElement.hasAttribute("data-aq-native-performance")&&location.hash!=="#signs"){signsDirty=true;return;} if (panel && panel.innerHTML) renderSign(); } catch (e) {} };
   cur.addEventListener("click", e => {
     const t = e.target.closest("[data-sgtab]"); if (t && t.dataset.sgtab !== signsMode) { setMode(t.dataset.sgtab); toTop(); }
   });
@@ -3478,7 +3484,7 @@ const pvLead = x => {
     if (d < 0) { try { d = Astro.chart({ utcMs: Date.now(), lat: 30, lon: 31, known: false }).bodies.find(b => b.key === "sun").sign; } catch (e) { d = 0; } }
     pickSign(d, location.hash !== "#signs");
   })();
-  (function () { const ks = ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"]; let n = 0; const step = () => { if (n >= ks.length) { ensureSignRender(); return; } try { nextIngress(ks[n++], Date.now()); } catch (e) {} setTimeout(step, 150); }; let started = false; const go = () => { if (started) return; if (location.hash !== "#sky" && location.hash !== "#signs") return; started = true; setTimeout(step, 600); }; window.addEventListener("hashchange", go); window.addEventListener("load", () => setTimeout(go, 800)); })();
+  (function () { const ks = ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"]; let n = 0; const step = () => { if (n >= ks.length) { if(!document.documentElement.hasAttribute("data-aq-native-performance")||location.hash==="#signs")ensureSignRender(); return; } try { nextIngress(ks[n++], Date.now()); } catch (e) {} setTimeout(step, 150); }; let started = false; const go = () => { if (started) return; if (location.hash !== "#sky" && location.hash !== "#signs") return; if(document.documentElement.hasAttribute("data-aq-native-performance") && location.hash!=="#signs")return; started = true; setTimeout(step, 600); }; window.addEventListener("hashchange", go); window.addEventListener("load", () => setTimeout(go, 800)); })();
   window.addEventListener("hashchange", () => { if (location.hash !== "#signs") sgClose(); else ensureSignRender(); });
   const glyphs = $("#glyphs");
   SIGNS.forEach((s, i) => {

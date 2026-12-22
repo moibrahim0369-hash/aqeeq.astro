@@ -7,7 +7,7 @@
   const pathFor=k=>base+(k==='moon'?'moon-today/':'planets/'+k+'/');
   const valid=p=>p===base||p===base+'retrogrades/'||Object.values(tabs).some(t=>p===base+t)||keys.some(k=>p===pathFor(k))||signs.some(s=>p===base+'impact/'+s+'/');
   const guide=()=>document.querySelector('article[aria-labelledby="aq-editorial-live-sky"]');
-  let current=location.pathname, requested=current, generation=0, initializing=true, activation=0;
+  let current=location.pathname, displayedGuide=current, requested=current, generation=0, initializing=true, activation=0;
   const cache=new Map();
   function snapshot(doc){return {article:doc.querySelector('article[aria-labelledby="aq-editorial-live-sky"]')?.outerHTML,title:doc.title,description:doc.querySelector('meta[name="description"]')?.content,canonical:doc.querySelector('link[rel="canonical"]')?.href,structured:doc.querySelector('script[type="application/ld+json"]')?.textContent};}
   cache.set(current,snapshot(document));
@@ -39,7 +39,7 @@
   async function navigate(path,replace=false){
     if(!valid(path))return;
     const id=++generation;requested=path;
-    if(path===current){loadingGuide(false);syncURL(path,replace);return;}
+    if(path===current&&path===displayedGuide){loadingGuide(false);syncURL(path,replace);return;}
     try{
       let data=cache.get(path);
       if(!data){
@@ -58,8 +58,13 @@
       }
       document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(l=>l.href=data.canonical);
       const structured=document.querySelector('script[type="application/ld+json"]');if(structured&&data.structured)structured.textContent=data.structured;
-      if(guide())guide().outerHTML=data.article;
-      loadingGuide(false);syncURL(path,replace);
+      syncURL(path,replace);
+      loadingGuide(true);
+      requestAnimationFrame(()=>setTimeout(()=>{
+        if(id!==generation)return;
+        if(guide())guide().outerHTML=data.article;displayedGuide=path;
+        loadingGuide(false);
+      },0));
     }catch(e){if(id===generation)loadingGuide(false);console.warn('Sky route unavailable',e);}
   }
   function waitFor(predicate,callback,id){

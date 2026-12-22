@@ -7462,6 +7462,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
 /* الدفعة الثالثة: شريط العروض المتحرك، نافذة الترحيب، كارت الأبراج، مساحة المسجّل، تقارير استثمر في ذاتك */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var SIGNS = ['الحمل', 'الثور', 'الجوزاء', 'السرطان', 'الأسد', 'العذراء', 'الميزان', 'العقرب', 'القوس', 'الجدي', 'الدلو', 'الحوت'];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -7851,6 +7852,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     }).join('');
     idleCap(st);
     renderTabs(st);
+    if(document.body.classList.contains("aq-live-sky-tabs")&&window.AqSkyPaintPlanetRows)window.AqSkyPaintPlanetRows();
   }
   function idleCap(st) {
     capEl.className = 'swc-cap';
@@ -8350,7 +8352,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     skyTimer = 0;
     if (!skyActive() || document.hidden) return;
     var sec = document.getElementById('sky');
-    if (!window.AqSky || !window.AqReadings || !sec || !sec.clientHeight) {
+    if (!window.AqSky || (!document.body.classList.contains("aq-live-sky-tabs")&&!window.AqReadings) || !sec || !sec.clientHeight) {
       if (++initTries < 60) queueSky(initTries < 10 ? 150 : 300);
       return;
     }
@@ -8827,8 +8829,16 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     if (h) { var b = h.getBoundingClientRect(); var cs = getComputedStyle(h); if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.1 && b.bottom > 4) { var hit = document.elementFromPoint(Math.max(2, window.innerWidth / 2), Math.min(b.bottom - 4, 40)); if (hit && hit.closest && hit.closest('.aqh-header')) v = Math.max(0, Math.min(120, Math.round(b.bottom))); } }
     r.style.setProperty('--aq-hdr', v + 'px');
   }
-  ['resize', 'hashchange', 'scroll', 'load', 'orientationchange'].forEach(function (e) { window.addEventListener(e, set, { passive: true }); });
-  document.addEventListener('DOMContentLoaded', set); set(); setInterval(set, 800);
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname)){
+    var pending=0;function queue(){if(!pending)pending=requestAnimationFrame(function(){pending=0;set();});}
+    var head=document.querySelector('.aqh-header');
+    if(head&&window.ResizeObserver)new ResizeObserver(queue).observe(head);
+    ['resize','orientationchange','load'].forEach(function(e){window.addEventListener(e,queue,{passive:true});});
+    queue();
+  }else{
+    ['resize', 'hashchange', 'scroll', 'load', 'orientationchange'].forEach(function (e) { window.addEventListener(e, set, { passive: true }); });
+    document.addEventListener('DOMContentLoaded', set); set(); setInterval(set, 800);
+  }
 })();
 
 ;
@@ -9004,6 +9014,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
 /* لوحة المواقع الحية بجانب الخريطة. قراءة فقط من نفس محرك السماء. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var rowsEl = document.getElementById('hv-rows'), dotsEl = document.getElementById('hv-dots'), live = document.getElementById('hv-live');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EVERY = 180000;
@@ -9060,6 +9071,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
 /* تبديل نصوص (وصور اختيارية) البانر العلوي: كل 3 دقائق، وبداية مختلفة عند كل تحديث للصفحة */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var EVERY = 180000;
   /* لإضافة صورة جديدة لأي شريحة: ضع الملف في assets/images/home/ وأضف الحقل img (مثال: img: 'assets/images/home/hero-2.jpg', pos: '70% 30%') */
   var SLIDES = [
@@ -11462,6 +11474,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
    لا يمسّ auth.js ولا Supabase: يقرأ حالة الدخول من عنصر الحساب الموجود ويقرأ القراءات من AqeeqPlatform. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var ACT_KEY = 'aqeeq_activity_v1';
   var LABELS = {
     chart: 'الخريطة الفلكية', lifepath: 'مسار الحياة', matrix: 'مصفوفة القدر', compat: 'خريطة التوافق',
@@ -14041,7 +14054,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       if (!ready()) return false;
       try { document.dispatchEvent(new CustomEvent('aq:sky-texts')); } catch (e) { }
       /* رسم #signs يحسب تواريخ الدخول بين الأبراج (ثقيل): لا نرسمه إلا إن كانت الصفحة مفتوحة، وإلا يُرسم عند دخولها */
-      var onSigns = /^#signs\b/.test(location.hash); rerenderSigns(); if (onSigns) setTimeout(rerenderSigns, 500); else stale = true;
+      var onSigns = /^#signs\b/.test(location.hash); if (onSigns || !document.documentElement.hasAttribute("data-aq-native-performance")) rerenderSigns(); if (onSigns) setTimeout(rerenderSigns, 500); else stale = true;
       return true;
     });
     return p;
@@ -14548,6 +14561,7 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
    المواضع لحظية من Astro.chart مثل صفحة السماء تمامًا. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
 
   var KEYS = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
   var IMG = { sun: 'planet-sun.png', moon: 'planet-moon.png', mercury: 'planet-mercury.png', venus: 'planet-venus.png', mars: 'planet-mars.png', jupiter: 'planet-jupiter.png', saturn: 'planet-saturn.png', uranus: 'planet-uranus.png', neptune: 'planet-neptune.png', pluto: 'planet-pluto.png' };
@@ -15104,6 +15118,7 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
     }
   }
   window.AqeeqFX = { FX: FX, SUN_SHORT: SUN_SHORT, ASP_FX: ASP_FX, moonShort: moonShort, phaseShort: phaseShort };
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   /* ضغط الكوكب في البانر: افتح صفحة السماء على تفاصيله (التراجع والتأثير) */
   function openPlanet(k, target) {
     if (target !== 'asp') { var sgtI = -1; try { sgtI = parseInt(localStorage.getItem('aq-sky-sign'), 10); } catch (e) { } location.href = (sgtI >= 0 && sgtI < 12) ? '/signs/' + ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'][sgtI] + '/today/' : '/signs/'; return; }
@@ -15891,7 +15906,7 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
 (function(){var M={matrix:'matrix',chart:'chart',sky:'sky',lifepath:'lifepath','lifepath-compat':'lifepath','matrix-compat':'matrix','matrix-child':'matrix','astro-maps':'chart',signs:'sky'},T=698;
 function u(n){return 'url('+new URL('assets/art/'+n+'.svg?v=20261122h',document.baseURI).href+')';}
 function size(s,f){var k=[].filter.call(s.children,function(c){return !/aqa-(art|flow)/.test(c.className)}),l=k[k.length-1],h=l?(l.offsetTop+l.offsetHeight):s.scrollHeight;h=h-T-8;f.style.height=(h>0?h:0)+'px';}
-Object.keys(M).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope>.aqa-art'))return;
+Object.keys(M).forEach(function(id){if(id!=='sky'&&document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;var s=document.getElementById(id);if(!s||s.querySelector(':scope>.aqa-art'))return;
 var m=(id==='lifepath-compat'||id==='matrix-compat'||id==='matrix-child')?' aqa-mirror':'';
 var d=document.createElement('div');d.className='aqa-art'+m;d.setAttribute('aria-hidden','true');d.style.setProperty('--aqa-img',u('celestial-'+M[id]));
 var f=document.createElement('div');f.className='aqa-flow'+m;f.setAttribute('aria-hidden','true');f.style.setProperty('--aqa-img',u('flow-'+M[id]));
@@ -19629,6 +19644,7 @@ window.AQ_REVIEW_OPEN=false;document.documentElement.classList.add("aq-review-op
    منشور بموافقة المالك (ثبت 2 ديسمبر 20:14). */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   if (window.__aqRotate || document.documentElement.hasAttribute('data-aq-home-stable')) return;
   window.__aqRotate = 1;
   var EVERY = 15 * 60 * 1000, ROW1 = 12, ROW2 = 10, BOLD = 10;
@@ -19720,6 +19736,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    يُخفي قسم العبورات والتراجعات تحت «اكتشف» (مقالاته في المكتبة). لا تغيير في أي نص. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var st = document.createElement('style');
   st.textContent = 'html body #home #hsx-tr{display:none!important}';
   document.head.appendChild(st);
@@ -19730,6 +19747,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    لا تغيير في أي نص؛ بقية البطاقات تبقى في الموقع (روابط التذييل). */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   var st = document.createElement('style');
   st.textContent = 'html body #home .aqh-system-ico svg,html body #home .aqhc-planet-img img,html body #home .aqh-fuse .aqh-system .aqh-system-ico svg:not(#_a){animation:none!important}' +
     'html body #home.aqh .aqh-fuse .aqh-system.is-chart .aqh-system-ico svg:not(#_a):not(#_b){animation:none!important;transform:none!important}' +
@@ -19792,6 +19810,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* عقيق أسترو: معاينة خاصة (?pv=5): إخفاء عنوان «اكتشف» وصفوف الأزرار تحته (إخفاء فقط، الكود باقٍ). لا تغيير في أي نص. */
 (function () {
   'use strict';
+  if(document.documentElement.hasAttribute('data-aq-native-performance')&&/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   function hide() {
     ['hsx-disc'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.setProperty('display', 'none', 'important'); });
     var c = document.querySelectorAll('#home .aqhc-catalog'); for (var i = 0; i < c.length; i++) c[i].style.setProperty('display', 'none', 'important');

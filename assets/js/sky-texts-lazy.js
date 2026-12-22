@@ -24,7 +24,7 @@
       try { document.dispatchEvent(new CustomEvent('aq:sky-texts')); } catch (e) { }
       /* رسم #signs يحسب تواريخ الدخول بين الأبراج (ثقيل): لا نرسمه إلا إن كانت الصفحة مفتوحة، وإلا يُرسم عند دخولها */
       var onSigns = /^#signs\b/.test(location.hash);
-      rerenderSigns(); if (onSigns) setTimeout(rerenderSigns, 500); else stale = true;
+      if (onSigns || !document.documentElement.hasAttribute("data-aq-native-performance")) rerenderSigns(); if (onSigns) setTimeout(rerenderSigns, 500); else stale = true;
       return true;
     });
     return p;
