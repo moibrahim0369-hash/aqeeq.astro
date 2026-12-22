@@ -8,14 +8,14 @@ const ORIGIN = 'https://aqeeqastro.com';
 const START = '<!-- aq-public-shell:start -->', END = '<!-- aq-public-shell:end -->';
 const CSS = '<link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">';
 const assetVersion = p => 'sha256-'+createHash('sha256').update(readFileSync(new URL('../..'+p,import.meta.url))).digest('hex').slice(0,16);
-const FORECAST_ASSETS = '<link rel="stylesheet" href="/assets/css/public-forecast-header.css?v='+assetVersion('/assets/css/public-forecast-header.css')+'"><script defer src="/assets/js/public-forecast-header.js?v='+assetVersion('/assets/js/public-forecast-header.js')+'"></script>';
-function forecastAssets(html){return html.replace(/<link rel="stylesheet" href="\/assets\/css\/public-forecast-header\.css\?[^"]+">/g,'').replace(/<script defer src="\/assets\/js\/public-forecast-header\.js\?[^"]+"><\/script>/g,'').replace('</head>',FORECAST_ASSETS+'</head>');}
+export const PUBLIC_HEADER_ASSETS = '<link rel="stylesheet" href="/assets/css/public-forecast-header.css?v='+assetVersion('/assets/css/public-forecast-header.css')+'"><script defer src="/assets/js/public-forecast-header.js?v='+assetVersion('/assets/js/public-forecast-header.js')+'"></script>';
+export function publicHeaderAssets(html){return html.replace(/<link rel="stylesheet" href="\/assets\/css\/public-forecast-header\.css\?[^"]+">/g,'').replace(/<script defer src="\/assets\/js\/public-forecast-header\.js\?[^"]+"><\/script>/g,'').replace('</head>',PUBLIC_HEADER_ASSETS+'</head>');}
 function need(s,re,label) { const m=s.match(re); if(!m) throw Error('Missing '+label); return m[0]; }
 function absolute(fragment) {
   return fragment.replace(/href="#([^"]+)"/g, (_,hash) => 'href="'+({home:'/',sky:'/live-sky/',signs:'/daily-horoscope/'}[hash] || '/#'+hash)+'"')
     .replace(/src="assets\//g,'src="/assets/');
 }
-export function sharedHeader(shell,forecast=false) {
+export function sharedHeader(shell,forecast=true) {
   const header=need(shell,/<header class="top top-nav aqh-header"[\s\S]*?<\/header>/,'native header');
   const brand=absolute(need(header,/<a class="brand aqh-brand"[\s\S]*?<\/a>/,'native wordmark')).replace('fetchpriority="high"','');
   const join=absolute(need(header,/<a class="aqh-join"[\s\S]*?<\/a>/,'native join action'));
@@ -38,12 +38,12 @@ export function renderPublicReading(html,shell,relative) {
   // The old full-app pilot must be recovered from the original static source first.
   if(out.includes('id="aq-canonical-reading"')) throw Error('Recover original pilot content first: '+relative);
   if(out.includes(START)){
-    out=out.replace(/<!-- aq-public-shell:start -->[\s\S]*?<!-- aq-public-shell:end -->/,()=>sharedHeader(shell,forecast));
-    return forecast?forecastAssets(withForecastWay(out,relative)):out;
+    out=out.replace(/<!-- aq-public-shell:start -->[\s\S]*?<!-- aq-public-shell:end -->/,()=>sharedHeader(shell,true));
+    return publicHeaderAssets(forecast?withForecastWay(out,relative):out);
   }
   const oldHeader=out.match(/<header class="t">[\s\S]*?<\/header>|<div class="sgt-bar">[\s\S]*?<\/div>/);
   if(!oldHeader)throw Error('Unexpected old header: '+relative);
-  out=out.replace(oldHeader[0],()=>sharedHeader(shell,forecast));
+  out=out.replace(oldHeader[0],()=>sharedHeader(shell,true));
   out=out.replace(/<body(?:\s[^>]*)?>/,m=>m.slice(0,-1)+' data-aq-public-reading="'+kind+'">');
   out=out.replace('</head>',CSS+'\n</head>');
   if(isTransit){
@@ -74,5 +74,5 @@ export function renderPublicReading(html,shell,relative) {
     out=out.replace('</head>','<link rel="stylesheet" href="/assets/css/signs-native-forecasts.css?v=20261215-stable-daily">\n</head>');
   }
   if(canonicalOf(out)!==canonical)throw Error('Canonical changed: '+relative);
-  return forecast?forecastAssets(withForecastWay(out,relative)):out;
+  return publicHeaderAssets(forecast?withForecastWay(out,relative):out);
 }
