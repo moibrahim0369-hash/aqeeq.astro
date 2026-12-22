@@ -274,3 +274,66 @@ html body :is(.aqpg-guide,.nr-guide,.mx-route-guide) > .aqpg-details > .aqpg-det
     }
   }
 }
+
+/* Matrix result only: reduced data card, flat hierarchy, more room for map. */
+html body #matrix .aq-result-banner[data-aqrb="mresult"].aqrb-matrix-compact {
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;
+  display:grid;gap:5px;margin:12px auto 9px;
+}
+html body #matrix .aqrb-matrix-compact h2 {
+  font:800 clamp(1.35rem,5vw,1.9rem)/1.45 Cairo,"IBM Plex Sans Arabic",sans-serif!important;
+  color:#542337!important;-webkit-text-fill-color:#542337!important;
+}
+html body #matrix .aqrb-matrix-intro {
+  margin:0 0 5px;color:#625248;font:500 .9rem/1.65 Cairo,"IBM Plex Sans Arabic",sans-serif;
+}
+html body #matrix .aqrb-matrix-profile {
+  background:#fffdf9;border:1px solid #e3d4b8;border-radius:16px;
+  padding:6px 12px 10px;box-shadow:none;min-width:0;text-align:start;
+  box-sizing:border-box;width:min(100%,620px);margin-inline:auto;
+}
+html body #matrix .aqrb-matrix-details {margin:0}
+html body #matrix .aqrb-matrix-row {
+  display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;
+  min-height:44px;padding:3px 0;border-bottom:1px solid #eae2d4;
+  color:#442f32;font:600 .94rem/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif;
+}
+html body #matrix .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
+html body #matrix .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
+html body #matrix .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #matrix .aqrb-matrix-profile .aqrb-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+html body #matrix .aqrb-matrix-compact .aqrb-action {
+  gap:5px;border-radius:11px;min-height:44px;padding:6px 5px;
+  font:700 clamp(.73rem,3vw,.93rem)/1.4 Cairo,"IBM Plex Sans Arabic",sans-serif;
+  background:#faf6ed;box-shadow:none;border:1px solid #ddc69a;
+}
+html body #matrix .aqrb-matrix-compact .aqrb-action[data-aqrb-action="edit"]{
+  width:auto;flex:none;padding-inline:7px;background:transparent;border-color:transparent;margin-inline-start:0;
+}
+html body #matrix .aqrb-matrix-compact .aqrb-action[data-aqrb-action="download"]{
+  grid-column:auto;background:#f0e2c3;border-color:#d5bb83;
+}
+html body #matrix .aqrb-matrix-compact .aqrb-action svg {width:17px;height:17px;flex:none}
+html body #matrix .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
+@media(max-width:760px) {
+  /* Widen only the graphic, not the reading cards or the page itself. */
+  html body #matrix #mresult .aqm-dash > #aqm-map.aqm-canvas-wrap {
+    box-sizing:border-box;width:calc(100% + 32px)!important;max-width:none!important;
+    margin-inline:-16px!important;padding-inline:4px!important;
+    box-shadow:none!important;
+  }
+  html body #matrix #mresult #aqm-map > svg.aqm-svg {width:100%!important;max-width:none!important;box-shadow:none!important}
+  html body #matrix:has(.aqrb-matrix-compact) #mresult .aqm-shell {margin-block-start:12px!important}
+}
+
+@media(min-width:1001px) {
+  html body #matrix:has(.aqrb-matrix-compact) #mresult {margin-block-start:12px!important}
+  html body #matrix:has(.aqrb-matrix-compact) #mresult .aqm-dash {
+    grid-template-columns:minmax(275px,.75fr) minmax(0,1.5fr)!important;
+  }
+}
+@media(min-width:1280px) {
+  html body #matrix:has(.aqrb-matrix-compact) #mresult .aqm-dash {
+    grid-template-columns:minmax(275px,.75fr) minmax(0,1.5fr) 220px!important;
+  }
+}
