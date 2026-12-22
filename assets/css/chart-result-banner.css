@@ -302,7 +302,7 @@ html body #matrix .aqrb-matrix-row {
 html body #matrix .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
 html body #matrix .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
 html body #matrix .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
-html body #matrix .aqrb-matrix-profile .aqrb-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+html body #matrix .aqrb-matrix-profile .aqrb-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:8px}
 html body #matrix .aqrb-matrix-compact .aqrb-action {
   gap:5px;border-radius:11px;min-height:44px;padding:6px 5px;
   font:700 clamp(.73rem,3vw,.93rem)/1.4 Cairo,"IBM Plex Sans Arabic",sans-serif;
@@ -311,9 +311,41 @@ html body #matrix .aqrb-matrix-compact .aqrb-action {
 html body #matrix .aqrb-matrix-compact .aqrb-action[data-aqrb-action="edit"]{
   width:auto;flex:none;padding-inline:7px;background:transparent;border-color:transparent;margin-inline-start:0;
 }
-html body #matrix .aqrb-matrix-compact .aqrb-action[data-aqrb-action="download"]{
-  grid-column:auto;background:linear-gradient(115deg,#d7bd83,#ecd6a4 45%,#c6a866);
-  border-color:#bb9857;box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+html body #matrix .aqrb-matrix-chart-actions {
+  box-sizing:border-box;width:min(100%,560px);margin:7px auto 0;
+  display:grid;gap:8px;direction:rtl;
+  font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;
+}
+html body #matrix .aqrb-matrix-core {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:4px 10px;text-align:start;color:#59313a;
+}
+html body #matrix .aqrb-matrix-core-copy {display:grid;gap:2px;min-width:0}
+html body #matrix .aqrb-matrix-core-copy strong {font-size:1rem;font-weight:800;color:#542337}
+html body #matrix .aqrb-matrix-core-copy span {font-size:.82rem;color:#71604f}
+html body #matrix .aqrb-matrix-core-value {
+  flex:none;min-width:42px;min-height:42px;display:grid;place-items:center;
+  border:1.5px solid #c6a260;border-radius:50%;background:#f2e3bf;
+  color:#644622;font-size:1.15rem;font-weight:800;line-height:1;
+}
+html body #matrix .aqrb-matrix-chart-actions .aqrb-action[data-aqrb-action="download"] {
+  display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;
+  width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #bb9857;border-radius:14px;
+  color:#4b2930;background:linear-gradient(115deg,#d7bd83,#ecd6a4 45%,#c6a866);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75);cursor:pointer;
+  font:700 .95rem/1.45 Cairo,"IBM Plex Sans Arabic",sans-serif;
+}
+html body #matrix .aqrb-matrix-chart-actions .aqrb-action svg {width:18px;height:18px;flex:none}
+html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map > :is(.aqm-zoom,p) {display:none!important}
+html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map,
+html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map > svg.aqm-svg {
+  box-shadow:none!important;
+}
+html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map {
+  background:transparent!important;border:0!important;padding:0!important;
+}
+html body #matrix:has(.aqrb-matrix-compact) #mresult #aqm-map > svg.aqm-svg {
+  touch-action:pan-y pinch-zoom!important;
 }
 html body #matrix .aqrb-matrix-compact .aqrb-action svg {width:17px;height:17px;flex:none}
 html body #matrix .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
@@ -325,7 +357,7 @@ html body #matrix .aqrb-matrix-compact .aqrb-status:not(:empty) {margin-top:7px}
   }
   html body #matrix #mresult .aqm-dash > #aqm-map.aqm-canvas-wrap {
     box-sizing:border-box;width:100%!important;max-width:none!important;
-    margin-inline:0!important;padding-inline:4px!important;
+    margin-inline:0!important;padding:0!important;
     box-shadow:none!important;
   }
   html body #matrix #mresult #aqm-map > svg.aqm-svg {width:100%!important;max-width:none!important;box-shadow:none!important}
