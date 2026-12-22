@@ -42,6 +42,41 @@ function period(engine,ctx,year,month,loc){
  const intervals=[];for(const d of ctx.adapter.dashas())if(d.s<end&&d.e>anchor)for(const a of engine.AqVedic.antars(d))if(a.s<end&&a.e>anchor)for(const p of engine.AqVedic.pratyantars(a))if(p.s<end&&p.e>anchor)intervals.push({maha:d.lord,antar:a.lord,prat:p.lord,s:Math.max(p.s,anchor),e:Math.min(p.e,end)});
  return {year:y,month:month?m:null,start:anchor,end,first:at(anchor),last:at(end-1),intervals,annual,tz};
 }
+// Interpret domain activation from the natal house occupied and houses ruled by each
+// period lord. Keep this separate from predictive rules: no event or probability is inferred.
+const periodKeys=["ketu","venus","sun","moon","mars","node","jupiter","saturn","mercury"];
+const houseThemes=["الهوية والحضور","الموارد والدخل والكلام","التواصل والمهارات والإخوة","الطفولة والسكن والجذور","التعليم والإبداع والعاطفة","العمل اليومي والالتزامات والعادات","العلاقات والعقود والشراكات","الموارد المشتركة والميراث والتحولات","الدراسة العليا والسفر والمعتقدات","المهنة والمكانة والمسؤوليات","المكاسب والجمهور والشبكات الاجتماعية","الاغتراب والخلوة والإنفاق والحدود"];
+function lifePeriods(engine,ctx,level=1,majorIndex=null,antarIndex=null){
+ if(![1,2,3].includes(level))throw Error("مستوى داشا غير مدعوم");
+ const V=engine.AqVedic, map=ctx.adapter.chart(1), birth=ctx.natal.utcMs;
+ if(!ctx.adapter.known||!Number.isInteger(map.lagna))throw Error("وقت ميلاد معلوم مطلوب");
+ const major=ctx.adapter.dashas();
+ const clip=p=>({...p,s:Math.max(p.s,birth),originalStart:p.s});
+ const relevant=p=>p.e>birth;
+ const planetFacts=lord=>{
+  const key=periodKeys[lord],p=map.items.find(x=>x.key===key);
+  if(!p||!Number.isInteger(p.house))throw Error("موضع حاكم الفترة غير متاح");
+  const occupied=p.house+1, ruled=Array.from({length:12},(_,i)=>i+1).filter(h=>ruler[(map.lagna+h-1)%12]===key);
+  const dignity=engine.AqVedicNarratives.dignity(p);
+  return {key,occupied,ruled,topics:[...new Set([occupied,...ruled])].map(h=>houseThemes[h-1]),dignity,retro:!!p.retro};
+ };
+ const pick=(list,index,label)=>{if(!Number.isInteger(index)||!list[index])throw Error("اختر "+label);return list[index]};
+ const active=major.findIndex(p=>p.s<=Date.now()&&Date.now()<p.e);
+ const mi=majorIndex??(active>=0?active:0), m=pick(major,mi,"الفترة الكبرى");
+ const antars=V.antars(m).filter(relevant);
+ const current=antars.findIndex(p=>p.s<=Date.now()&&Date.now()<p.e);
+ const ai=antarIndex??(current>=0?current:0), a=pick(antars,ai,"الفترة الفرعية");
+ const entries=(level===1?major:level===2?antars:V.pratyantars(a)).filter(relevant).map(p=>{
+  const chain=level===1?[p.lord]:level===2?[m.lord,p.lord]:[m.lord,a.lord,p.lord];
+  return {...clip(p),chain,indicators:[...new Set(chain)].map(planetFacts)};
+ });
+ return {entries,major:major.map(clip),antars:antars.map(clip),majorIndex:mi,antarIndex:ai};
+}
+function lifeRows(engine,ctx,level,majorIndex,antarIndex){
+ const data=lifePeriods(engine,ctx,level,majorIndex,antarIndex), V=engine.AqVedic.T.LORDS;
+ return [["حدود القراءة","الموضوعات المرتبطة بالبيوت الميلادية للحكام؛ ليست أحداثًا مؤكدة أو مواعيد زواج أو مكسب. بداية أول فترة معروضة مقصوصة عند الميلاد بعد حساب التقسيم الأصلي."],
+ ...data.entries.map(p=>[p.chain.map(k=>V[k]).join(" / "),date(p.s,ctx.input.tz)+" — "+date(p.e,ctx.input.tz)+" · عمر تقريبي "+Math.floor((p.s-ctx.natal.utcMs)/(365.25*864e5))+"–"+Math.floor((p.e-ctx.natal.utcMs)/(365.25*864e5))+" سنة\n"+p.indicators.map(f=>names[f.key]+": موجود في البيت "+f.occupied+(f.ruled.length?"، ويحكم "+f.ruled.join(" و"):"، لا تُسند له حاكمية برج في هذه القاعدة")+(f.dignity?" · "+({exalted:"شرف",debilitated:"هبوط",own:"برج الحكم"}[f.dignity]||f.dignity):"")+(f.retro?" · متراجع":"")+"؛ محاور القراءة: "+f.topics.join("، ")).join("\n")])];
+}
 function facts(engine,ctx){
  const map=ctx.adapter.chart(1),planet=k=>map.items.find(x=>x.key===k);
  const placement=p=>p?signs[p.sign]+" · البيت "+(p.house+1)+" · "+degrees(p.lon%30)+(p.retro?" ℞":""):"غير متاح";
@@ -56,5 +91,5 @@ function facts(engine,ctx){
  let sadeCache;const sade=()=>{const x=sadeCache??(sadeCache=engine.AqStudioNative.sadeCycles({ch:ctx.sid}));return [["الحالة الآن",x.active<0?"خارج المراحل النشطة":"المرحلة "+(x.active+1)],...x.cl.flatMap((c,i)=>c.ph.flatMap((l,j)=>l.map(p=>["دورة "+(i+1)+" · المرحلة "+(j+1),date(p.s,ctx.input.tz)+" — "+date(p.e,ctx.input.tz)])))];};
  return {map,pl,house,varga,nk,dosha,yoga,dasha,active,sade,placement,planet};
 }
-return {revision,signs,names,date,degrees,build,pair,period,facts};
+return {revision,signs,names,date,degrees,build,pair,period,facts,lifePeriods,lifeRows};
 });

@@ -24,6 +24,27 @@ assert.notEqual(a.natal.utcMs,b.natal.utcMs);
 const m=P.pair(sb,a,b,true),F=P.facts(sb,a),G=P.facts(sb,b);
 assert.equal(m.ashtakoot.rows.length,8);assert.equal(m.dashakoot.rows.length,10);
 const period=P.period(sb,a,2027,1);assert.ok(period.intervals.length);assert.equal(period.first.length,8);assert.equal(period.start,sb.Astro.localToUtcMs(2027,1,1,0,0,'Africa/Cairo','compatible'));const annual=P.period(sb,a,2027,'');assert.ok(annual.end>period.end);assert.ok(E.forecast(sb,a,null,'monthly',0,F)[0][1].includes('شهر'));
+// Life atlas retains uncut parent durations for subdivision, clips only displayed intervals.
+const life=P.lifePeriods(sb,a,1), raw=a.adapter.dashas();
+assert.equal(life.entries[0].s,a.natal.utcMs);
+assert.equal(life.entries[0].originalStart,raw[0].s);
+assert.equal(life.entries[8].e,raw[8].e);
+for(let mi=0;mi<life.major.length;mi++){
+ const sub=P.lifePeriods(sb,a,2,mi,0);
+ assert.equal(sub.entries[0].s,Math.max(raw[mi].s,a.natal.utcMs));
+ assert.equal(sub.entries.at(-1).e,raw[mi].e);
+ for(let ai=0;ai<sub.antars.length;ai++){
+  const fine=P.lifePeriods(sb,a,3,mi,ai);
+  assert.equal(fine.entries[0].s,sub.antars[ai].s);
+  assert.equal(fine.entries.at(-1).e,sub.antars[ai].e);
+  for(let i=1;i<fine.entries.length;i++)assert.equal(fine.entries[i].s,fine.entries[i-1].e);
+  assert.ok(fine.entries.every(p=>p.e>p.s&&p.s>=a.natal.utcMs&&p.indicators.every(f=>f.occupied>=1&&f.occupied<=12&&f.topics.length>0)));
+ }
+}
+assert.notDeepEqual(P.lifeRows(sb,a,2,0,0),P.lifeRows(sb,a,2,1,0));
+assert.notDeepEqual(P.lifeRows(sb,a,1),P.lifeRows(sb,b,1));
+assert.throws(()=>P.lifePeriods(sb,a,3,99,0),/اختر/);
+assert.ok(E.individual(sb,a,"cycles",2,F,{majorIndex:1,antarIndex:0}).length>1);
 const exceptions=[];
 for(const [mode,groups] of Object.entries(S.catalog))for(const g of groups)for(let i=0;i<g.topics.length;i++){try{
  const rows=mode==='individual'?E.individual(sb,a,g.id,i,F):mode==='pair'?E.matching(sb,a,b,m,g.id,i,F,G):E.forecast(sb,a,period,g.id,i,F);

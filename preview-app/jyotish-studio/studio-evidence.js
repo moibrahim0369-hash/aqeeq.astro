@@ -2,7 +2,7 @@
 "use strict";
 const P=root.AqStudioProvider, S=root.AqJyotishStudio;
 const pending="القواعد التفسيرية المتخصصة لم تُعتمد بعد. البيانات أدناه مراجع للخبير وليست حكمًا على حياة العميل.";
-function individual(E,c,g,i,F){
+function individual(E,c,g,i,F,scope={}){
  const {pl,house,varga,nk,dosha,yoga,dasha,active,sade,planet,map}=F, now=Date.now();
  const positions=()=>pl(...Object.keys(P.names));
  const asc=()=>house(1);
@@ -22,7 +22,7 @@ function individual(E,c,g,i,F){
  if(g==="family"){return [()=>[...pl("moon"),...house(4),...varga(12)],()=>[...pl("sun"),...house(9),...varga(12)],()=>[...house(3),...varga(3)],()=>[...varga(12),...dosha("pitru")],()=>[...house(5),...varga(7)],()=>[...house(5),...varga(7)],()=>[...house(4),...varga(4)]][i]();}
  if(g==="spirit"){return [()=>varga(20),()=>[...house(9),...varga(9),...ak()],moksha,()=>[...house(8,12),...pl("moon","ketu")],()=>[...pl("node","ketu"),...moksha()],()=>[...house(6,8,12),["حدود القراءة","لا تُثبت الخريطة حسدًا أو أذىً من شخص آخر."]],()=>house(1,7,12),()=>[...house(8,9,12),...varga(20)],()=>[...pl("saturn","node"),...house(6,12)],()=>moksha()][i]();}
  if(g==="education"){return [()=>varga(24),()=>[...house(4,5),...pl("mercury")],()=>[...house(3,5),...pl("venus","mercury")],()=>[...house(9),...varga(24)],()=>[...house(4,6),...pl("saturn")],()=>[...house(3,9),...pl("jupiter","mercury")]][i]();}
- if(g==="cycles"){return i===0||i===3?dasha():i===1||i===2?active(now):i===4?sade():i<8?[...active(now),...house(2,7,10,11)]:[["النظام","مرحلة لاحقة؛ لم يُفعّل"]];}
+ if(g==="cycles"){return i===0||i===3?P.lifeRows(E,c,1):i===1||i===2?P.lifeRows(E,c,i+1,scope.majorIndex,scope.antarIndex):i===4?sade():i<8?[...active(now),...house(2,7,10,11)]:[["النظام","مرحلة لاحقة؛ لم يُفعّل"]];}
  if(g==="summary"){return i===0?[...asc(),...strengths()]:i===1?house(3,5,9):i===2?house(6,8,12):i===3?house(2,10,11):i===4?[...pl("node","ketu","saturn"),...ak()]:[...asc(),...pl("sun","moon"),...active(now)];}
  return [];
 }
