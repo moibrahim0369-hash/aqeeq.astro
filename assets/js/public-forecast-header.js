@@ -1,0 +1,20 @@
+(() => {
+  'use strict';
+  const header=document.querySelector('.aq-public-forecast-header');if(!header)return;
+  let pending;
+  const getArticles=()=>pending||(pending=fetch('/assets/data/featured-content.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(j=>Array.isArray(j)?j:j.articles||[]).catch(e=>{pending=null;throw e;}));
+  const link=(title,href)=>{const a=document.createElement('a');a.textContent=title;a.href=href;return a;};
+  const articles=a=>a.filter(x=>x&&x.title&&/^[a-z0-9-]+$/.test(x.slug||''));
+  const bell=header.querySelector('.aq-public-bell'),menu=header.querySelector('.aq-public-menu');
+  let loaded=false;
+  bell?.addEventListener('toggle',()=>{if(!bell.open)return;menu.open=false;if(loaded)return;const host=bell.querySelector('[data-public-bell-items]');getArticles().then(a=>{loaded=true;host.replaceChildren(...articles(a).filter(x=>x.publishedAt).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0,5).map(x=>link(x.title,'/articles/'+x.slug+'/')));}).catch(()=>{host.replaceChildren(link('تصفّح المكتبة','/library/'));});});
+  menu?.addEventListener('toggle',()=>{if(menu.open&&bell)bell.open=false;});
+  document.addEventListener('click',e=>{if(!header.contains(e.target)){if(menu)menu.open=false;if(bell)bell.open=false;}});
+  const search=header.querySelector('.aq-strip-search');
+  const signs=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
+  const keys=['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
+  const destinations=[['توقعات الأبراج','/daily-horoscope/'],['السماء الآن','/live-sky/'],['الخريطة الفلكية','/natal-chart/'],['الخريطة الفيدية','/vedic-chart/'],['مصفوفة القدر','/destiny-matrix/'],['مسار الحياة','/life-path/'],['التوافق الفيدي','/vedic-marriage-match/'],['المكتبة','/library/'],['كل الخرائط والأدوات','/all-pages/'],...signs.map((s,i)=>['توقعات برج '+s,'/signs/'+keys[i]+'/today/'])];
+  const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u064b-\u065f]/g,'').replace(/[أإآ]/g,'ا').toLowerCase().trim();
+  let dialog;
+  search?.addEventListener('click',()=>{if(menu)menu.open=false;if(bell)bell.open=false;if(!dialog){dialog=document.createElement('dialog');dialog.className='aq-public-search-dialog';dialog.setAttribute('aria-label','بحث في الموقع');const close=document.createElement('button');close.type='button';close.textContent='إغلاق';close.addEventListener('click',()=>dialog.close());const title=document.createElement('h2');title.textContent='بحث في الموقع';const input=document.createElement('input');input.type='search';input.placeholder='ابحث عن برج أو خريطة أو مقال';input.setAttribute('aria-label','بحث في عقيق أسترو');const results=document.createElement('div');let catalog=[];function render(){const q=normalize(input.value);const rows=destinations.concat(catalog).filter(x=>!q||normalize(x[0]).includes(q)).slice(0,12);results.replaceChildren(...rows.map(x=>link(x[0],x[1])));if(!rows.length)results.textContent='لا توجد نتائج مطابقة.';}input.addEventListener('input',render);dialog.append(close,title,input,results);document.body.append(dialog);dialog.addEventListener('close',()=>search.focus());render();getArticles().then(a=>{catalog=articles(a).map(x=>[x.title,'/articles/'+x.slug+'/']);render();}).catch(()=>{});}if(!dialog.open){dialog.showModal();dialog.querySelector('input').focus();}});
+})();

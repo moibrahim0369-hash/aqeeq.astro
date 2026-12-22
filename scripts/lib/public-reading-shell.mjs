@@ -1,23 +1,30 @@
 import { withForecastWay } from './forecast-way.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 // Reuse the current site's own header brand, join action and shortcut links.
 // Keep the published reading HTML, scripts, canonical URLs and private-content gates.
 const FOOTER_HOOK = '<script defer src="/assets/js/public-guide-footer.js?v=1" data-aq-footer-static></script>';
 const ORIGIN = 'https://aqeeqastro.com';
 const START = '<!-- aq-public-shell:start -->', END = '<!-- aq-public-shell:end -->';
 const CSS = '<link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">';
+const assetVersion = p => 'sha256-'+createHash('sha256').update(readFileSync(new URL('../..'+p,import.meta.url))).digest('hex').slice(0,16);
+const FORECAST_ASSETS = '<link rel="stylesheet" href="/assets/css/public-forecast-header.css?v='+assetVersion('/assets/css/public-forecast-header.css')+'"><script defer src="/assets/js/public-forecast-header.js?v='+assetVersion('/assets/js/public-forecast-header.js')+'"></script>';
+function forecastAssets(html){return html.replace(/<link rel="stylesheet" href="\/assets\/css\/public-forecast-header\.css\?[^"]+">/g,'').replace(/<script defer src="\/assets\/js\/public-forecast-header\.js\?[^"]+"><\/script>/g,'').replace('</head>',FORECAST_ASSETS+'</head>');}
 function need(s,re,label) { const m=s.match(re); if(!m) throw Error('Missing '+label); return m[0]; }
 function absolute(fragment) {
   return fragment.replace(/href="#([^"]+)"/g, (_,hash) => 'href="'+({home:'/',sky:'/live-sky/',signs:'/daily-horoscope/'}[hash] || '/#'+hash)+'"')
     .replace(/src="assets\//g,'src="/assets/');
 }
-export function sharedHeader(shell) {
+export function sharedHeader(shell,forecast=false) {
   const header=need(shell,/<header class="top top-nav aqh-header"[\s\S]*?<\/header>/,'native header');
   const brand=absolute(need(header,/<a class="brand aqh-brand"[\s\S]*?<\/a>/,'native wordmark')).replace('fetchpriority="high"','');
   const join=absolute(need(header,/<a class="aqh-join"[\s\S]*?<\/a>/,'native join action'));
-  const shortcuts=need(header,/<div class="aq-strip-shell">[\s\S]*?<\/nav><\/div>/,'native shortcuts')
-    .replace(/<button\b[^>]*class="aq-strip-search"[\s\S]*?<\/button>/,'<a class="aq-strip-search" href="/all-pages/">دليل الموقع</a>');
+  const rawShortcuts=need(header,/<div class="aq-strip-shell">[\s\S]*?<\/nav><\/div>/,'native shortcuts');
+  const shortcuts=forecast?rawShortcuts:rawShortcuts.replace(/<button\b[^>]*class="aq-strip-search"[\s\S]*?<\/button>/,'<a class="aq-strip-search" href="/all-pages/">دليل الموقع</a>');
   const menu='<details class="aq-public-menu"><summary aria-label="فتح قائمة الموقع">☰</summary><nav aria-label="قائمة الموقع"><a href="/">الرئيسية</a><a href="/live-sky/">السماء الآن</a><a href="/daily-horoscope/">توقعات الأبراج</a><a href="/transits/">العبور الفلكي</a><a href="/natal-chart/">الخريطة الفلكية</a><a href="/destiny-matrix/">مصفوفة القدر</a><a href="/life-path/">مسار الحياة</a><a href="/library/">المكتبة</a><a href="/invest/">التقارير المدفوعة</a><a href="/all-pages/">دليل الموقع</a></nav></details>';
-  return START+'<header class="top top-nav aqh-header aq-public-header"><div class="hd top-in wrap aqh-header-in">'+brand+'<div class="hd-act aq-header-tools aqh-tools">'+menu+join+'</div></div>'+shortcuts+'</header>'+END;
+  const bell=forecast?'<details class="aq-public-bell"><summary aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></summary><div class="aq-public-bell-panel"><strong>الإشعارات</strong><div data-public-bell-items><p>أحدث المقالات والتحديثات</p></div><a href="/#account">إشعارات حسابي</a></div></details>':'';
+  const fullMenu=forecast?menu.replace('☰','<span aria-hidden="true" class="aq-public-bars"><i></i><i></i><i></i></span>'):menu;
+  return START+'<header class="top top-nav aqh-header aq-public-header'+(forecast?' aq-public-forecast-header':'')+'"><div class="hd top-in wrap aqh-header-in">'+brand+'<div class="hd-act aq-header-tools aqh-tools">'+fullMenu+bell+join+'</div></div>'+shortcuts+'</header>'+END;
 }
 export function canonicalOf(html) { return need(html,/<link rel="canonical" href="[^"]+"/,'canonical').split('"')[3]; }
 export function renderPublicReading(html,shell,relative) {
@@ -31,12 +38,12 @@ export function renderPublicReading(html,shell,relative) {
   // The old full-app pilot must be recovered from the original static source first.
   if(out.includes('id="aq-canonical-reading"')) throw Error('Recover original pilot content first: '+relative);
   if(out.includes(START)){
-    out=out.replace(/<!-- aq-public-shell:start -->[\s\S]*?<!-- aq-public-shell:end -->/,()=>sharedHeader(shell));
-    return forecast?withForecastWay(out,relative):out;
+    out=out.replace(/<!-- aq-public-shell:start -->[\s\S]*?<!-- aq-public-shell:end -->/,()=>sharedHeader(shell,forecast));
+    return forecast?forecastAssets(withForecastWay(out,relative)):out;
   }
   const oldHeader=out.match(/<header class="t">[\s\S]*?<\/header>|<div class="sgt-bar">[\s\S]*?<\/div>/);
   if(!oldHeader)throw Error('Unexpected old header: '+relative);
-  out=out.replace(oldHeader[0],()=>sharedHeader(shell));
+  out=out.replace(oldHeader[0],()=>sharedHeader(shell,forecast));
   out=out.replace(/<body(?:\s[^>]*)?>/,m=>m.slice(0,-1)+' data-aq-public-reading="'+kind+'">');
   out=out.replace('</head>',CSS+'\n</head>');
   if(isTransit){
@@ -67,5 +74,5 @@ export function renderPublicReading(html,shell,relative) {
     out=out.replace('</head>','<link rel="stylesheet" href="/assets/css/signs-native-forecasts.css?v=20261215-stable-daily">\n</head>');
   }
   if(canonicalOf(out)!==canonical)throw Error('Canonical changed: '+relative);
-  return forecast?withForecastWay(out,relative):out;
+  return forecast?forecastAssets(withForecastWay(out,relative)):out;
 }
