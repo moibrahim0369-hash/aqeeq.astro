@@ -113,7 +113,19 @@
     (rep.sections || []).forEach(function (s, i) { var l = look(s.title, i); rows.push({ title: s.title, hook: hookOf(firstText(s)), expert: true, idx: i, ic: l.ic, tone: l.tone }); });
     return rows;
   }
-  function setRows() { S.rows = (S.expertOn && S.expert) ? expertRows(S.expert) : rowsFor(S.code); }
+  // Use public excerpts only while locked. Once authorized, build the accordion
+  // from the exact same current report returned by the paid endpoint.
+  function clientRows(rep) {
+    var rows = [];
+    var introText = (rep.intro || []).map(function (b) { return b.t === 'ul' ? (b.items || []).join(' ') : (b.text || ''); }).join(' ').trim();
+    if (introText || rep.tagline) rows.push({ title: 'افتتاحية تقريرك', hook: hookOf(introText || rep.tagline), client: true, idx: -1, ic: 'moon', tone: 'n' });
+    (rep.sections || []).forEach(function (s, i) { var l = look(s.title, i); rows.push({ title: s.title, hook: hookOf(firstText(s)), client: true, idx: i, ic: l.ic, tone: l.tone }); });
+    return rows;
+  }
+  function setRows() {
+    S.rows = S.mode === 'open' && S.report ? ((S.expertOn && S.expert) ? expertRows(S.expert) : clientRows(S.report)) : rowsFor(S.code);
+  }
+  function reportChanged(a, b) { return JSON.stringify(a || null) !== JSON.stringify(b || null); }
 
   function render() {
     var old = out.querySelector('.kt-rows27'); if (old) old.remove();
@@ -129,7 +141,7 @@
       html += '<details class="y27-acc y27-t-' + r.tone + (extra ? ' kt-extra' : '') + '" data-lock="' + st + '" data-i="' + i + '"' + (extra ? ' hidden' : '') + '><summary aria-haspopup="dialog"><span class="y27-ic">' + svg(r.ic) + '</span><span class="y27-t">' + esc(r.title) + '<small class="y27-hook">' + esc(r.hook) + '</small></span>' + badge + '<span class="y27-ch" aria-hidden="true"></span></summary></details>';
     });
     if (S.rows.length > VISIBLE) html += '<button type="button" class="kt-more" data-kt-more aria-expanded="false">عرض كل الأقسام (' + S.rows.length + ')</button>';
-    if (open) html += '<div class="kt-buybar"><button type="button" class="y27-btn y27-lock-btn" data-kt-pdf>حفظ تقريري PDF</button><small>ملف كامل بغلاف عقيق أسترو</small></div>';
+    if (open) html += '<div class="kt-buybar"><button type="button" class="y27-btn y27-lock-btn" data-kt-pdf>' + (S.expertOn ? 'حفظ نسخة العميل PDF' : 'حفظ تقريري PDF') + '</button><small>ملف كامل بغلاف عقيق أسترو</small></div>';
     else html += '<div class="kt-buybar">' + (S.mode === 'pending' ? '<button type="button" class="y27-btn y27-lock-btn" data-kt-check>تحقق من حالة طلبك</button><small>طلبك قيد المراجعة</small>' : '<button type="button" class="y27-btn y27-lock-btn" data-kt-buy>افتح التقرير الكامل</button><small>يُفتح هنا ويمكنك حفظه PDF</small>') + '</div>';
     box.innerHTML = html;
     lock.parentNode.insertBefore(box, lock.nextSibling);
@@ -202,6 +214,10 @@
       var part = r.idx < 0 ? { blocks: S.expert.intro } : (S.expert.sections[r.idx] || { blocks: [] });
       return '<div class="y27-pv"><span class="y27-pv-tag">نسخة الخبير · لك وحدك</span><div class="y27-prose kt-full">' + blocksHtml(part.blocks) + '</div></div>';
     }
+    if (r.client && S.mode === 'open' && S.report) {
+      var part = r.idx < 0 ? { blocks: (S.report.tagline ? [{ t: 'p', text: S.report.tagline }] : []).concat(S.report.intro || []) } : S.report.sections[r.idx];
+      return '<div class="y27-pv"><div class="y27-prose kt-full">' + blocksHtml(part && part.blocks) + '</div></div>';
+    }
     if (r.free) return '<div class="y27-hookbox y27-pv"><span class="y27-pv-tag">مجاني</span><div class="y27-prose"><p>' + esc(r.text) + '</p></div></div>';
     if (S.mode === 'open' && S.report) {
       var s = S.report.sections.filter(function (x) { return x.title === r.title; })[0] || S.report.sections[r.idx];
@@ -244,14 +260,14 @@
   function buy() { var a = out.querySelector('.kt-lock .b3-acts a'); if (a) a.click(); }
 
   /* ---------- access: signed-in buyer -> status -> full text ---------- */
-  async function fetchReport(token, date) {
-    var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + token }, body: JSON.stringify({ mode: 'report', date: date, review: window.AQ_REVIEW_OPEN === true }) });
+  async function fetchReport(token, date, code) {
+    var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + token }, body: JSON.stringify({ mode: 'report', date: date, review: window.AQ_REVIEW_OPEN === true }), cache: 'no-store' });
     if (!r.ok) return null;
     var j = await r.json();
-    return j && j.report ? j.report : null;
+    return j && j.code === code && j.report && Array.isArray(j.report.intro) && Array.isArray(j.report.sections) && j.report.sections.length ? j.report : null;
   }
   async function refreshAccess() {
-    var date = S.date; if (!date || !S.code) return;
+    var date = S.date, code = S.code, triad = S.triad; if (!date || !code) return;
     var sb = window.aqeeqSupabase, ses = null;
     try { ses = sb && sb.auth ? (await sb.auth.getSession()).data.session : null; } catch (e) { ses = null; }
     var mode = 'locked', report = null, expert = null;
@@ -260,20 +276,20 @@
       try { var q = await sb.rpc('karmic_status', { p_date: date }); if (!q.error && typeof q.data === 'string') st = q.data; } catch (e) {}
       if (st === 'pending') mode = 'pending';
       else {
-        try { report = await fetchReport(ses.access_token, date); } catch (e) { report = null; }
+        try { report = await fetchReport(ses.access_token, date, code); } catch (e) { report = null; }
         if (report) mode = 'open'; else if (st === 'rejected') mode = 'rejected';
         if (report && window.AqSession && window.AqSession.isAdmin) {
           try { var xr = await sb.rpc('karmic_expert', { p_date: date }); if (!xr.error && typeof xr.data === 'string') expert = parseMd(xr.data); } catch (e) { expert = null; }
         }
       }
     }
-    if (date !== S.date) return; /* another reading was calculated meanwhile */
-    var changed = mode !== S.mode || (report && !S.report) || (!!expert !== !!S.expert);
-    S.report = report; S.expert = expert;
+    if (date !== S.date || code !== S.code || triad !== S.triad || ctx().date !== date || ctx().triad !== triad) return; /* another reading was calculated meanwhile */
+    var changed = mode !== S.mode || reportChanged(report, S.report) || reportChanged(expert, S.expert);
+    if (changed) close(true); /* never leave an old report section open after access/content changed */
+    S.report = report; S.expert = expert; S.mode = mode;
     if (!expert) S.expertOn = false;
     setRows();
-    S.mode = mode;
-    if (changed) { render(); if (sheet && !sheet.hidden && current >= 0) openSheet(current); }
+    if (changed) render();
     if (mode === 'pending') startPoll(); else stopPoll();
   }
   function startPoll() {
@@ -290,25 +306,51 @@
   }
 
   /* ---------- PDF: the branded file from the locked bucket, streamed by the gated function ---------- */
+  var bookPdfReady = null;
+  function loadBookPdf() {
+    if (window.AqeeqKarmicBookPDF) return Promise.resolve(window.AqeeqKarmicBookPDF);
+    if (!bookPdfReady) bookPdfReady = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = '/assets/js/karmic-book-pdf.js?v=20261219-book2';
+      script.onload = function () { window.AqeeqKarmicBookPDF ? resolve(window.AqeeqKarmicBookPDF) : reject(Error('book renderer')); };
+      script.onerror = function () { reject(Error('book renderer')); };
+      document.head.appendChild(script);
+    }).catch(function (e) { bookPdfReady = null; throw e; });
+    return bookPdfReady;
+  }
   async function downloadPdf(btn) {
-    var date = S.date; if (!date) return;
+    var date = S.date, triad = S.triad, code = S.code, person = el('kt-name');
+    if (!date || !triad || !code || S.mode !== 'open') return;
+    person = person ? person.value.trim() : '';
     var old = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'جاري التحضير…'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'جاري تجهيز كتابك…'; }
     try {
       var sb = window.aqeeqSupabase, ses = null;
       try { ses = sb && sb.auth ? (await sb.auth.getSession()).data.session : null; } catch (e) { ses = null; }
-      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (ses && ses.access_token ? ses.access_token : KEY) }, body: JSON.stringify({ mode: 'pdf', date: date, review: window.AQ_REVIEW_OPEN === true }) });
-      if (!r.ok) throw new Error('http ' + r.status);
-      var blob = await r.blob();
-      var cd = r.headers.get('Content-Disposition') || '', m = /filename="([^"]+)"/.exec(cd);
-      var name = m ? m[1] : ('aqeeq-karmic-' + (S.code || 'report') + '.pdf');
+      /* Reauthorize this exact date. Never use public excerpts or stale state as paid content. */
+      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (ses && ses.access_token ? ses.access_token : KEY) }, body: JSON.stringify({ mode: 'report', date: date, review: window.AQ_REVIEW_OPEN === true }), cache: 'no-store' });
+      if (!r.ok) throw Error('http ' + r.status);
+      var j = await r.json();
+      if (!j || j.code !== code || !j.report) throw Error('report identity');
+      if (S.mode !== 'open' || S.date !== date || S.triad !== triad || S.code !== code || ctx().date !== date || ctx().triad !== triad) throw Error('selection changed');
+      var renderer = await loadBookPdf();
+      var bytes = await renderer.build({date: date, triad: triad, code: code, person: person, report: j.report}, {progress: function (n, total) {
+        if (btn) btn.textContent = 'جاري تجهيز الصفحة ' + n + ' من ' + total;
+      }});
+      if (S.mode !== 'open' || S.date !== date || S.triad !== triad || S.code !== code || ctx().date !== date || ctx().triad !== triad) throw Error('selection changed');
+      var blob = new Blob([bytes], {type: 'application/pdf'});
       var u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(u); }, 20000);
-      if (btn) { btn.textContent = 'تم التحميل'; setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2500); }
+      a.href = u; a.download = 'aqeeq-karmic-' + triad + '.pdf'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+      if (btn) { btn.textContent = 'تم تجهيز الملف'; setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2500); }
+      // If the owner edited the report since its accordion was opened, synchronize
+      // the authorized client view to the freshly downloaded exact content.
+      if (reportChanged(j.report, S.report)) {
+        close(true); S.report = j.report; setRows(); render();
+      }
     } catch (e) {
-      if (btn) { btn.disabled = false; btn.textContent = old; }
-      printReport(); /* fallback: the printable page still works */
+      /* Paid reading stays accessible in the page; do not silently give an old or incorrect PDF. */
+      if (btn) { btn.disabled = false; btn.textContent = 'تعذّر التجهيز — حاول مجددًا'; setTimeout(function () { if (!btn.disabled) btn.textContent = old; }, 4500); }
     }
   }
 
@@ -356,3 +398,4 @@
     vst.textContent = '.kt-verbar{display:flex;gap:8px;margin:10px 0 4px}.kt-ver{flex:1;border:1px solid #e3d3b3;background:#fff;color:#7d6a52;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}.kt-ver.on{background:#650d35;border-color:#650d35;color:#fff}';
     document.head.appendChild(vst);
 })();
+
