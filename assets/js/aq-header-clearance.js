@@ -46,6 +46,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(queue).observe(bar);
   else addEventListener('resize', queue, {passive:true});
   addEventListener('hashchange', onRoute);
+  addEventListener('pageshow', onRoute);
   addEventListener('load', onRoute, {once:true});
   onRoute();
 })();

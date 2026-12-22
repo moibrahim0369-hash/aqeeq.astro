@@ -5828,7 +5828,9 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
 
   /* =============== Reveal عند التمرير: مرة واحدة، 15%، 16px، 500ms =============== */
   (function reveal() {
-    root.classList.add('aqh-js');
+    root.classList.add('aqh-js','aqh-ready');
+    $$('.aqh-reveal').forEach(function(e){e.classList.add('is-in');});
+    window.__aqhObserve=function(e){e.classList.add('is-in');}; return;
     var ready = function () { requestAnimationFrame(function () { root.classList.add('aqh-ready'); }); };
     if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
     setTimeout(function () { root.classList.add('aqh-ready'); }, 1200);

@@ -1,18 +1,18 @@
 /* عقيق أسترو — Service Worker: إشعارات الويب + تحديث فوري للصفحات.
    سياسة التخزين: شبكة-أولًا للصفحات (HTML). مفيش خدمة نسخة قديمة أبدًا.
-   الأصول الثابتة ذات الإصدار والخطوط المحلية تُخدَم من الكاش وتُحدَّث في الخلفية. */
+   الأصول المتغيرة تُحدَّث من الشبكة؛ ذات بصمة المحتوى والخطوط تُخدَّم فورًا من الكاش. */
 
 /* كاش الصور: GitHub Pages بيفرض max-age=600 على كل حاجة، فالصور كانت بتتنزّل كل 10 دقايق.
    الصور هنا بتتخدم من الكاش فورًا وبتتحدّث في الخلفية (stale-while-revalidate) — نفس الصورة لو اتغيّر
    محتواها بنفس الاسم بتوصل في الزيارة اللي بعدها. */
 var IMG = 'aq-sw-img-1', IMG_MAX = 400;
-var STATIC = 'aq-sw-static-1', STATIC_MAX = 160;
+var STATIC = 'aq-sw-static-2', STATIC_MAX = 220;
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) {
   event.waitUntil(self.clients.claim().then(function () {
     return caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k.indexOf('aq-sw-pages-') === 0; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k.indexOf('aq-sw-pages-') === 0 || (k.indexOf('aq-sw-static-') === 0 && k !== STATIC); }).map(function (k) { return caches.delete(k); }));
     });
   }));
 });
@@ -45,26 +45,31 @@ function unavailable() {
     status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}
   });
 }
-/* Only same-origin versioned static JS/CSS and fonts, never user data or HTML.
-   Return a cached file immediately; revalidate in the background for same-URL edits. */
+/* Code and styles with a mutable URL must be network-validated before use.
+   Otherwise a fresh HTML page may pair with cached CSS/JS from an older deployment.
+   Content-fingerprinted assets are fast cache-first, after verifying the bytes.
+   Never cache HTML, API data, or a private/no-store response. */
+function assetFingerprint(url){var v=new URL(url).searchParams.get('v')||'';var m=/^sha256-([a-f0-9]{16})$/.exec(v);return m?m[1]:null;}
+function validFingerprint(response,expected){
+  if(!expected)return Promise.resolve(true);
+  if(!self.crypto||!self.crypto.subtle)return Promise.resolve(false);
+  return response.clone().arrayBuffer().then(function(bytes){return self.crypto.subtle.digest('SHA-256',bytes);}).then(function(buf){var hex=Array.from(new Uint8Array(buf)).map(function(n){return n.toString(16).padStart(2,'0');}).join('');return hex.slice(0,16)===expected;}).catch(function(){return false;});
+}
 function staticServe(event, req) {
-  var work = caches.open(STATIC).then(function(c) {
-    return c.match(req).then(function(hit) {
-      var write = Promise.resolve();
-      var net = fetch(req, {cache: 'no-cache'}).then(function(res) {
-        if(res.ok && res.type !== 'opaque' && !/\b(?:private|no-store)\b/i.test(res.headers.get('Cache-Control')||'')){
-          var copy=res.clone();
-          write = c.put(req,copy).then(function(){return c.keys()}).then(function(keys){
-            if(keys.length>STATIC_MAX)return Promise.all(keys.slice(0,keys.length-STATIC_MAX).map(function(key){return c.delete(key)}));
-          }).catch(function(){});
-        }
-        return res;
-      });
-      return {response:hit||net, background:net.then(function(){return write},function(){})};
-    });
-  }).catch(function(){return {response:fetch(req),background:Promise.resolve()}});
-  event.respondWith(work.then(function(x){return x.response}));
-  event.waitUntil(work.then(function(x){return x.background}));
+  var fingerprint=assetFingerprint(req.url), font=req.destination==='font';
+  var work=caches.open(STATIC).then(function(c){return c.match(req).then(function(hit){
+    if(hit&&(fingerprint||font))return {response:hit,background:Promise.resolve()};
+    var write=Promise.resolve();
+    var net=fetch(req,{cache:fingerprint?'default':'no-cache'}).then(function(res){
+      if(res.ok&&res.type!=='opaque'&&!/text\/html/i.test(res.headers.get('Content-Type')||'')&&!/\b(?:private|no-store)\b/i.test(res.headers.get('Cache-Control')||'')){
+        var copy=res.clone();
+        write=validFingerprint(copy,fingerprint).then(function(valid){if(valid)return c.put(req,copy);}).then(function(){return c.keys();}).then(function(keys){if(keys.length>STATIC_MAX)return Promise.all(keys.slice(0,keys.length-STATIC_MAX).map(function(k){return c.delete(k);}));}).catch(function(){});
+      }
+      return res;
+    }).catch(function(err){if(hit)return hit;throw err;});
+    return {response:net,background:net.then(function(){return write;},function(){})};
+  });}).catch(function(){return {response:fetch(req,{cache:'no-cache'}),background:Promise.resolve()};});
+  event.respondWith(work.then(function(x){return x.response;}));event.waitUntil(work.then(function(x){return x.background;}));
 }
 self.addEventListener('fetch', function (event) {
   var req=event.request;
@@ -78,7 +83,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   if(/^\/assets\/(images|art)\//.test(u.pathname)){event.respondWith(imgServe(req));return;}
-  if((req.destination==='script'||req.destination==='style')&&u.searchParams.has('v')&&/\.(?:js|css)$/.test(u.pathname)||req.destination==='font'&&/^\/assets\/fonts\/[^/]+\.woff2?$/.test(u.pathname))staticServe(event,req);
+  if((req.destination==='script'||req.destination==='style')&&(/^\/assets\/(?:css|js|dist)\/[^?#]+\.(?:js|css)$/.test(u.pathname)||/^\/(?:auth|supabase-client|astronomy\.min)\.js$/.test(u.pathname))||req.destination==='font'&&/^\/assets\/fonts\/[^/]+\.woff2?$/.test(u.pathname))staticServe(event,req);
 });
 
 self.addEventListener('push', function (event) {

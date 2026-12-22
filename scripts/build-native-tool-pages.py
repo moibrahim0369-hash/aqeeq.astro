@@ -79,6 +79,8 @@ def substitute(pattern, replacement, src):
     return src
 
 def project(shell, slug, item, guide_html=""):
+    # Callers (including the route contract tests) may pass the Home source directly.
+    shell = restore_native_shell(shell)
     route = item["hash"]
     assert re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)?", route), route
     target = route.split("/")[0]

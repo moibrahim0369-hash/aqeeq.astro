@@ -33,6 +33,36 @@ test('cold home holds hidden interpretation and article fetches until their own 
 test('Home excludes legacy-only styles but native generation restores their original tags', async () => {
   const {execFileSync}=await import('node:child_process');
   const out=execFileSync('python',['-c',`import sys; sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))`],{maxBuffer:10*1024*1024}).toString();
-  assert.doesNotMatch(out,/aq-home-tool-css-|aq-home-base-demand-|aq-home-base-fallback-|aq-home-base-[12]\.css/);
+  assert.doesNotMatch(out,/aq-home-tool-css-|aq-home-base-demand-|aq-home-base-fallback-|aq-home-base-[12]\.css|aq-home-early-|aq-home-nav-demand|aq-home-minified-demand-|aq-home-legacy-panels-demand|aq-home-panel-|aq-home-core\.min\.js|aq-home-runtime-7\.min\.js/);
   for(const name of ['aq-bundle-1-37dac89bcd.css','aq-bundle-2-eeba0065cc.css','aq-bundle-3-5e3b81ca14.css','aq-bundle-5-b28f25659e.css','aq-bundle-6-d95326a938.css','vedic-editorial-guides.css','matrix-route-polish.css','vedic-match.css'])assert.ok(out.includes(name),name);
+});
+
+
+test('legacy-only panels are never downloaded by bare Home and restored byte-exact for old routes',()=>{
+  const root=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const code=root.match(/<script id="aq-home-legacy-panels-demand">([\s\S]*?)<\/script>/)[1];
+  for(const [hash,search,expected] of [['','',false],['#home','',false],['#matrix-child','',true],['#home','?legacy=1',true]]){
+    const writes=[];vm.runInNewContext(code,{location:{pathname:'/',hash,search},URLSearchParams,document:{write:html=>writes.push(html)}});
+    assert.equal(writes.length>0,expected);
+  }
+  const raw=JSON.parse(fs.readFileSync(new URL('../assets/data/home-legacy-panels.json',import.meta.url),'utf8'));
+  const sidecar=fs.readFileSync(new URL('../assets/js/home-legacy-panels.js',import.meta.url),'utf8');const win={};vm.runInNewContext(sidecar,{window:win});
+  assert.deepEqual(JSON.parse(JSON.stringify(win.__aqLegacyPanels)),raw);
+  for(const [id,markup] of Object.entries(raw)){assert.ok(root.includes(`id="aq-home-panel-${id}"`));assert.ok(!root.includes(markup));}
+});
+
+test('Home-only minified bundles cannot silently drift behind original code',async()=>{
+  const {createHash}=await import('node:crypto');
+  const hash=p=>createHash('sha256').update(fs.readFileSync(new URL('../'+p,import.meta.url))).digest('hex');
+  const manifest=JSON.parse(fs.readFileSync(new URL('../assets/data/home-minified-manifest.json',import.meta.url),'utf8'));
+  for(const [source,entry] of Object.entries(manifest)){
+    assert.equal(hash(source),entry.sourceSha256,'Regenerate Home minified bundles after changing '+source);
+    assert.equal(hash(entry.output),entry.outputSha256,entry.output);
+  }
+});
+
+test('primary public forecast and traits entry points agree with the release register',()=>{
+  const release=JSON.parse(fs.readFileSync(new URL('../version.json',import.meta.url),'utf8')).release;
+  const routes=['daily-horoscope','zodiac-traits',...['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'].map(x=>'signs/'+x)];
+  for(const route of routes){const html=fs.readFileSync(new URL('../'+route+'/index.html',import.meta.url),'utf8');const boot=html.match(/<script id="aq-release-boot">([\s\S]*?)<\/script>/)?.[1];if(boot)assert.ok(boot.includes(`var release="${release}"`),route);assert.match(html,/reader-position\.js\?v=sha256-[a-f0-9]{16}/,route);}
 });

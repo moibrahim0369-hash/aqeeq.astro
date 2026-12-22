@@ -1,15 +1,32 @@
 """Reinstate the full legacy bundle tags before projecting independent native pages.
 The Home-only loaders and inactive-panel optimization must never leak there.
 No native routes are rewritten by importing this module."""
-import re
+import re,json
+from pathlib import Path
 
 def restore_native_shell(shell):
+    shell=re.sub(r' data-aq-home-build="[^"]*"','',shell,count=1)
+    # Full legacy markup for every native page; no parser-time asset dependency.
+    if 'aq-home-legacy-panels-demand' in shell:
+        panels=json.loads((Path(__file__).resolve().parents[1]/'assets/data/home-legacy-panels.json').read_text())
+        shell=re.sub(r'<script id="aq-home-legacy-panels-demand">.*?</script>','',shell,count=1,flags=re.S)
+        for name,html in panels.items():
+            shell,n=re.subn(r'<script id="aq-home-panel-'+re.escape(name)+r'">.*?</script>',lambda _:html,shell,count=1,flags=re.S)
+            if n!=1: raise ValueError('Missing legacy panel '+name)
     originals={
         'aq-home-sign-library-demand':'<script src="assets/js/aq-bundle-3-9423aecddd.js" defer></script>',
         'aq-home-runtime-demand-0':'<script src="assets/js/aq-bundle-7-7c0095ea3d.js?v=20261222-home-pagespeed" defer></script>',
         'aq-home-runtime-demand-1':'<script src="assets/js/aq-bundle-8-5c747a668f.js" defer></script>',
         'aq-home-runtime-demand-2':'<script src="assets/js/aq-bundle-11-8ea9d1d92b.js?v=20261222-home-pagespeed" defer></script>',
         'aq-home-inactive-tools':'',
+        'aq-home-minified-demand-0':'<script defer src="assets/dist/aq-bundle-js2-bdeaca2ae4.js?v=20261222-natal-progress"></script>',
+        'aq-home-minified-demand-1':'<script src="assets/js/aq-bundle-9-60dd97291b.js?v=20261222-home-demand" defer></script>',
+        'aq-home-early-0':'<script src="/assets/js/native-traits-entry.js?v=1"></script>',
+        'aq-home-early-1':'<script src="assets/js/aq-bundle-0-5348feb0bc.js?v=20261211prio1"></script>',
+        'aq-home-early-2':'<script src="assets/js/aq-bundle-1-da09945132.js"></script>',
+        'aq-home-early-3':'<script src="assets/js/aq-bundle-2-b97f3b5d6e.js?v=202612121910"></script>',
+        'aq-home-early-4':'<script src="assets/js/home-light-fetch.js?v=20261222-home-demand"></script>',
+        'aq-home-nav-demand':'<script src="assets/js/web-navigation.js?v=20261222-sky-perf"></script>',
         'aq-home-base-demand-1':'<link rel="stylesheet" href="assets/css/aq-bundle-1-37dac89bcd.css">',
         'aq-home-base-demand-2':'<link rel="stylesheet" href="assets/css/aq-bundle-2-eeba0065cc.css?v=20261211cards1">',
         'aq-home-tool-css-0':'<link rel="stylesheet" href="/assets/css/live-sky-moon-sheet.css?v=20261216-moon-sheet-expanded" data-aq-late-style media="print" onload="this.media=\'all\'">',
@@ -46,4 +63,9 @@ def restore_native_shell(shell):
             close=re.match(r'<script>.*?</script>',shell[stop:],re.S)
             if close:stop+=close.end()
         shell=shell[:begin.start()]+'<link rel="stylesheet" href="assets/css/'+orig+'">'+shell[stop:]
+    # Native pages keep their established external asset tags. Only the Home
+    # entry uses content-fingerprinted URLs; navigation assets are shared.
+    legacy_urls=json.loads((Path(__file__).resolve().parent/'home-static-native-urls.json').read_text())
+    for path,original in legacy_urls.items():
+        shell=re.sub(re.escape(path)+r'\?v=sha256-[a-f0-9]{16}(?=["\'])',lambda _:original,shell)
     return shell
