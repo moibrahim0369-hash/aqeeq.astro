@@ -5,7 +5,12 @@
   var key='aqReaderPositionV7',legacy='aqReaderPositionV6',reloadKey='aqHomeReloadPositionV7',timer=0,restoring=false,stopRestore=null,going=false,refreshing=false,dirty=false,interaction=0;
   var rails=['#dfx .dfx-trk','#dfx .aq-hr-signs','#nowtr .nt-track','.aq-strip'];
   function urlKey(){var u=new URL(location.href);u.searchParams.delete('_r');if(/^\/(?:index\.html)?$/.test(u.pathname)&&/^(#|#home)?$/.test(u.hash))u.hash='';return u.pathname+u.search+u.hash;}
-  function panels(){return [].slice.call(document.querySelectorAll('section.sec[id],main>section[id]')).filter(function(el){return el.getClientRects().length&&el.clientHeight>0&&el.scrollHeight>el.clientHeight+3&&/auto|scroll/.test(getComputedStyle(el).overflowY);});}
+  function panels(){
+    // The stable public Home uses document scrolling; its horizontal rails
+    // are stored separately. Native routes and legacy panels retain full capture.
+    var root=document.documentElement;
+    if(root.getAttribute('data-aqr')==='home'&&root.hasAttribute('data-aq-home-stable')&&/^\/(?:index\.html)?$/.test(location.pathname)&&/^(#|#home)?$/.test(location.hash)&&!new URLSearchParams(location.search).has('legacy'))return [];
+    return [].slice.call(document.querySelectorAll('section.sec[id],main>section[id]')).filter(function(el){return el.getClientRects().length&&el.clientHeight>0&&el.scrollHeight>el.clientHeight+3&&/auto|scroll/.test(getComputedStyle(el).overflowY);});}
   function capture(){
     var current=history.state;
     if(current!==null&&(typeof current!=='object'||Array.isArray(current)))return;

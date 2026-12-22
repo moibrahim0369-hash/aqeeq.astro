@@ -184,3 +184,26 @@ test('Home avoids synchronous target measurement while native and resize accessi
  }
  const {execFileSync}=await import('node:child_process');const native=execFileSync('python',['-c',"import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))"],{maxBuffer:10*1024*1024}).toString();assert.doesNotMatch(native,/aq-home-touch-pwa/);assert.match(native,/aq-bundle-5-4c91864fb7.js/);
 });
+
+test('Home forecast artwork scans its own rail and waits for nearby cards before reading geometry',()=>{
+ const source=fs.readFileSync(new URL('../assets/js/forecast-cards-cons.js',import.meta.url),'utf8');
+ const mutations=[],intersections=[],events=[],layout=[];
+ const art={};
+ const card={style:{},querySelector:s=>s==='.dfx-cc'?art:null,getBoundingClientRect:()=>{layout.push('card');return {left:20,width:200}}};
+ const track={children:[card],querySelectorAll:()=>[card],addEventListener:n=>events.push(n),getBoundingClientRect:()=>{layout.push('track');return {left:0,width:400}}};
+ let scans=0;
+ const root={isConnected:true,querySelector:()=>art};
+ const document={documentElement:{},getElementById:()=>root,querySelectorAll:()=>{scans++;return [card]},querySelector:()=>track};
+ class MutationObserver{constructor(fn){this.fn=fn;mutations.push(this)}observe(){}disconnect(){}}
+ class IntersectionObserver{constructor(fn,options){this.fn=fn;this.options=options;intersections.push(this)}observe(){}disconnect(){}}
+ const window={AqConsFig:()=>'',AqConstData:{},AqConsSG:[],IntersectionObserver,matchMedia:()=>({matches:false}),addEventListener:n=>events.push(n)};
+ vm.runInNewContext(source,{window,location:{pathname:'/',hash:'',search:''},URLSearchParams,document,MutationObserver,IntersectionObserver,matchMedia:window.matchMedia,requestAnimationFrame:fn=>fn()});
+ assert.equal(scans,1);
+ for(let i=0;i<20;i++) mutations[1].fn();
+ assert.equal(scans,1,'unrelated document updates must not rescan cards');
+ mutations[0].fn();assert.equal(scans,2,'a real card mutation still updates the rail');
+ assert.deepEqual(layout,[]);
+ intersections[0].fn([{isIntersecting:true}]);
+ assert.deepEqual(layout,['track','card']);
+ assert.ok(card.style.transform.includes('scale('));assert.ok(events.includes('scroll'));
+});
