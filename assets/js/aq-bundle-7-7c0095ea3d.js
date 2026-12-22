@@ -4837,7 +4837,9 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function num(n) { try { return Math.round(n).toLocaleString('ar-EG-u-nu-latn'); } catch (e) { return String(Math.round(n)); } }
   function kindAr(k) { k = String(k).toLowerCase(); return /total/.test(k) ? 'كلي' : /annular/.test(k) ? 'حلقي' : /hybrid/.test(k) ? 'هجين' : /partial/.test(k) ? 'جزئي' : /penumbral/.test(k) ? 'شبه ظلي' : ''; }
 
+  var moonCalcCache = new Map(), moonCloseTimer = 0, moonInputFrame = 0;
   function calc(ms) {
+    if (moonCalcCache.has(ms)) return moonCalcCache.get(ms);
     var Z = A(), d = new Date(ms), el = Z.MoonPhase(d), il = Z.Illumination('Moon', d).phase_fraction;
     var dist = Z.GeoMoon(d).Length() * AU, lon = Z.EclipticGeoMoon(d).lon, o = { ms: ms, d: d, el: el, il: il, age: el / 360 * SYN, dist: dist, sign: SIGNS[Math.floor(mod(lon) / 30)], deg: Math.floor(mod(lon) % 30), ph: phIdx(el) };
     var W = 18 * 36e5;
@@ -4845,6 +4847,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     try { var se = Z.SearchGlobalSolarEclipse(new Date(ms - 2 * 864e5)); o.nextS = se; if (se && Math.abs(se.peak.date - ms) < W) o.solar = se; else o.nextS = Z.SearchGlobalSolarEclipse(d); } catch (e) {}
     try { o.newM = Z.SearchMoonPhase(0, d, 40).date; o.fullM = Z.SearchMoonPhase(180, d, 40).date; } catch (e) {}
     o.full = il >= 0.985; o.supr = o.full && dist < 361500; o.peri = dist < 362000;
+    if (moonCalcCache.size >= 24) moonCalcCache.delete(moonCalcCache.keys().next().value);
+    moonCalcCache.set(ms,o);
     return o;
   }
   /* قمر واقعي: خامة بحار وفوهات مولَّدة مرة واحدة، ثم إضاءة الطور بحساب لامبرت من زاوية الاستطالة الفعلية. */
@@ -5072,7 +5076,10 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
       m.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') setOff(off + 1); if (e.key === 'ArrowRight') setOff(off - 1); });
     }
-    var r = $('#mn-range'); if (r) r.addEventListener('input', function () { off = +r.value; softUpdate(); }), r.addEventListener('change', render);
+    var r = $('#mn-range'); if (r) {
+      r.addEventListener('input',function(){off=+r.value;if(!moonInputFrame)moonInputFrame=requestAnimationFrame(function(){moonInputFrame=0;softUpdate();});});
+      r.addEventListener('change',function(){if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}render();});
+    }
   }
   /* تحديث خفيف أثناء السحب: القمر والاسم والتاريخ فقط */
   function softUpdate() {
@@ -5107,8 +5114,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     sheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); var p = e.target.closest && e.target.closest('[data-mn-ph]'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick = +p.getAttribute('data-mn-ph'); render(); } });
     return sheet;
   }
-  function open(t) { var moment=skyMoon && typeof window.AqeeqSkyMoonMoment==='function' && window.AqeeqSkyMoonMoment(); moonFollowNow=!moment||moment.live; moonZone=moment&&moment.zone||undefined; base=moment&&!moment.live ? moment.utcMs : Date.now(); off = 0; pick = null; tab = t || 'moon'; var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); }
-  function close() { if (!sheet || sheet.hidden) return; sheet.classList.add('is-closing'); var s = sheet; setTimeout(function () { s.hidden = true; s.classList.remove('is-closing'); root.classList.remove('aqm-sheet-open'); }, 230); }
+  function open(t) { clearTimeout(moonCloseTimer); moonCloseTimer = 0; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}  var moment=skyMoon && typeof window.AqeeqSkyMoonMoment==='function' && window.AqeeqSkyMoonMoment(); moonFollowNow=!moment||moment.live; moonZone=moment&&moment.zone||undefined; base=moment&&!moment.live ? moment.utcMs : Date.now(); off = 0; pick = null; tab = t || 'moon'; var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); }
+  function close() { if (!sheet || sheet.hidden || moonCloseTimer) return; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;} sheet.classList.add('is-closing'); var s = sheet; moonCloseTimer=setTimeout(function () { moonCloseTimer=0; s.hidden = true; s.classList.remove('is-closing'); root.classList.remove('aqm-sheet-open'); }, 230); }
   window.AqeeqMoonSheet = { open: open, close: close };
 
   /* زر الفتح: داخل بطاقة القمر في صفحة السماء، وعلى القمر نفسه */
@@ -7880,17 +7887,22 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function lockBg() { if (!locks++) { lockY = window.pageYOffset || 0; } root.classList.add('aqm-sheet-open'); }
   function unlockBg() { if (locks > 0 && !--locks) { root.classList.remove('aqm-sheet-open'); if ((window.pageYOffset || 0) !== lockY) window.scrollTo(0, lockY); } }
   /* كل فتح يبدأ من أول الورقة: نعيد الضبط بعد كل إعادة رسم أو تحميل نص متأخر، ونتوقف إن لمس القارئ الشاشة */
+  var scrollStops = new WeakMap();
   function topScroll(s) {
+    var previous=scrollStops.get(s);if(previous)previous();
     var b = s.querySelector('.aqm-sheet-body'), pn = s.querySelector('.aqm-sheet-panel'), stop = false;
     function z() { if (stop) return; if (b) b.scrollTop = 0; if (pn) pn.scrollTop = 0; }
-    function off() { stop = true; s.removeEventListener('touchstart', off, true); s.removeEventListener('wheel', off, true); }
-    s.addEventListener('touchstart', off, true); s.addEventListener('wheel', off, true);
-    z(); requestAnimationFrame(function () { z(); requestAnimationFrame(z); });
-    [120, 350, 800].forEach(function (t) { setTimeout(z, t); });
-    setTimeout(off, 900);
+    var events=['touchstart','pointerdown','wheel','keydown'], timers=[];
+    function off(){if(stop)return;stop=true;events.forEach(function(e){s.removeEventListener(e,off,true);});timers.forEach(clearTimeout);if(scrollStops.get(s)===off)scrollStops.delete(s);}
+    scrollStops.set(s,off);
+    events.forEach(function(e){s.addEventListener(e,off,true);});
+    z();requestAnimationFrame(z);
+    if(document.documentElement.hasAttribute('data-aq-native-performance')){timers.push(setTimeout(off,200));return;}
+    [120,350,800].forEach(function(t){timers.push(setTimeout(z,t));});timers.push(setTimeout(off,900));
   }
-  function openSh(s) { var was = !s.hidden; s.classList.remove('is-closing'); s.hidden = false; if (!was) lockBg(); topScroll(s); }
-  function closeSh(s) { if (!s || s.hidden || s.classList.contains('is-closing')) return; s.classList.add('is-closing'); setTimeout(function () { s.hidden = true; s.classList.remove('is-closing'); unlockBg(); }, 240); }
+  var closeTimers = new WeakMap();
+  function openSh(s) { var pending=closeTimers.get(s);if(pending){clearTimeout(pending);closeTimers.delete(s);}var was = !s.hidden; s.classList.remove('is-closing'); s.hidden = false; if (!was) lockBg(); topScroll(s); }
+  function closeSh(s) { if (!s || s.hidden || s.classList.contains('is-closing')) return; var stop=scrollStops.get(s);if(stop)stop();s.classList.add('is-closing'); closeTimers.set(s,setTimeout(function () { closeTimers.delete(s);s.hidden = true; s.classList.remove('is-closing'); unlockBg(); }, 240)); }
   var mineOpen = false, mineSheet = null, mineK = null;
   function numAr(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
   function mineData(st, k) {
@@ -8042,8 +8054,17 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
 
   function setTab(name) {
-    [].forEach.call(document.querySelectorAll('.swt-t'), function (b) { var on = b.getAttribute('data-tab') === name; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); if (on && b.scrollIntoView) { try { var bar = b.parentNode; bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); } catch (e) { } } });
-    [].forEach.call(document.querySelectorAll('.swt-p'), function (p) { p.hidden = p.id !== 'swp-' + name; });
+    var nativePerf=document.documentElement.hasAttribute('data-aq-native-performance');
+    [].forEach.call(document.querySelectorAll('.swt-t'), function (b) {
+      var on=b.getAttribute('data-tab')===name;
+      if(b.classList.contains('is-on')!==on)b.classList.toggle('is-on',on);
+      if(b.getAttribute('aria-selected')!==String(on))b.setAttribute('aria-selected',on);
+      if(on&&b.scrollIntoView){try{var bar=b.parentNode;
+        if(nativePerf){var r=b.getBoundingClientRect(),p=bar.getBoundingClientRect(),delta=r.left<p.left?r.left-p.left:r.right>p.right?r.right-p.right:0;if(delta)bar.scrollBy({left:delta,behavior:'instant'});}
+        else bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'});
+      }catch(e){}}
+    });
+    [].forEach.call(document.querySelectorAll('.swt-p'), function (p) { var hidden=p.id!=='swp-'+name;if(p.hidden!==hidden)p.hidden=hidden; });
   }
   window.addEventListener('hashchange', function () { /* #world دُمجت في #sky */ });
   /* وصلت نصوص السماء المؤجلة: أعد رسم تبويب «برجك» الذي كان يعرض «قيد التحميل» */
@@ -9388,6 +9409,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
 
   /* --- زر عرض الكل تحت المعرض + شارة جديد مكانه --- */
   function articles() {
+    if(document.documentElement.hasAttribute('data-aq-native-performance') && location.hash!=='#home')return;
     var head = $('#aqh-articles .aqh-articles-head'), all = $('#aqh-all-articles'), sec = $('#aqh-articles');
     if (!head || !all || !sec || sec.getAttribute('data-hn')) return;
     sec.setAttribute('data-hn', '1');
@@ -9679,7 +9701,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function togglePanel(v) {
     if (!panel) return; var open = v === undefined ? panel.hidden : v;
     panel.hidden = !open; bellBtn.setAttribute('aria-expanded', String(open));
-    if (open) { renderPanel(); } else { markSeen(); badge(); }
+    if (open) { renderPanel(); loadBellArticles(); } else { markSeen(); badge(); }
   }
   function buildBell() {
     var tools = $('.aqh-tools.hd-act'), search = $('[data-aqh-search]'); if (!tools || !search) return; var pre = $('#aq-bell'); if (pre && pre._aqBell) return;
@@ -9693,11 +9715,17 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     document.addEventListener('click', function () { if (!panel.hidden) togglePanel(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) togglePanel(false); });
     window.addEventListener('hashchange', function () { if (!panel.hidden) togglePanel(false); });
-    window.AQ_FC().then(function (d) {
+    if (!document.documentElement.matches('[data-aq-native-performance]') || user) loadBellArticles();
+  }
+  var bellLoading;
+  function loadBellArticles() {
+    if (articles || bellLoading) return;
+    bellLoading = window.AQ_FC().then(function (d) {
       var a = Array.isArray(d) ? d : (d.articles || []);
       articles = a.filter(function (x) { return x && x.publishedAt && x.slug; }).sort(function (x, y) { return x.publishedAt < y.publishedAt ? 1 : -1; });
-      badge(); renderPanel();
-    }).catch(function () { articles = []; });
+      badge();
+      if (panel && !panel.hidden) renderPanel();
+    }).catch(function () {}).finally(function () { bellLoading = null; });
   }
   function adminChip() {
     var host = $('#acct-user .acct-user-details'); if (!host) return;
@@ -9710,7 +9738,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   document.addEventListener('aq:admin', adminChip);
   function joinBtn() { var j = $('.aqh-join span'); if (j) { j.removeAttribute('data-i18n-ar'); j.removeAttribute('data-i18n-en'); j.textContent = user ? 'حسابي' : 'انضم الآن'; } }
-  document.addEventListener('aq:session', function (e) { user = e.detail && e.detail.user; renderBar(); renderPanel(); joinBtn(); badge(); });
+  document.addEventListener('aq:session', function (e) { user = e.detail && e.detail.user; renderBar(); renderPanel(); joinBtn(); badge(); if (user && bellBtn) loadBellArticles(); });
   function init() { user = (window.AqSession && window.AqSession.user) || null; renderBar(); buildBell(); joinBtn(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
@@ -11361,17 +11389,19 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     /* --- فتح المحتوى: صفحة القراءة الداخلية (featured-content.js) --- */
     function openArticle(slug) { location.hash = '#featured-content/' + slug; }
     window.AqhArticles = { all: function () { return ARTICLES; }, open: openArticle };
-    if (stableHome) {
+    if (stableHome || document.documentElement.hasAttribute('data-aq-native-performance')) {
       state('ready'); update();
       var loaded = false;
       var prepare = function () {
         if (loaded) return; loaded = true;
         window.AQ_FC().then(function (j) {
           ARTICLES = ((j && j.articles) || []).map(function (a) { return { slug:a.slug,title:a.title,category:a.category,intro:a.excerpt }; });
+          var query = document.getElementById('aqh-q');
+          if (query) query.dispatchEvent(new Event('input'));
         }).catch(function () { loaded = false; });
       };
       var idle = function () { if (window.requestIdleCallback) requestIdleCallback(prepare, { timeout:2000 }); else setTimeout(prepare, 250); };
-      document.addEventListener('aq:home-forecast-ready', idle, { once:true });
+      if (!document.documentElement.hasAttribute('data-aq-native-performance')) document.addEventListener('aq:home-forecast-ready', idle, { once:true });
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-aqh-search]')) prepare(); }, true);
     } else load();
   })();
@@ -11384,7 +11414,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       { t: 'مصفوفة القدر', k: 'ماتريكس اركانا الشاكرات الذيل الكارمي', h: '#matrix' },
       { t: 'مسار الحياة', k: 'علم الارقام رقم المسار القمم', h: '#lifepath' },
       { t: 'التوافق', k: 'سينسترى علاقة شريك', h: '#compat' },
-      { t: 'السماء', k: 'ترانزيت عبور مرصد كواكب', h: '#sky' },
+      { t: 'السماء الآن', k: 'ترانزيت عبور مرصد كواكب', h: '/live-sky/' },
       { t: 'حسابي', k: 'تسجيل دخول ملف شخصي ارشيف', h: '#account' }
     ];
     btn.addEventListener('click', function () {
@@ -11404,7 +11434,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
         $$('a', ul).forEach(function (a, k) { a.addEventListener('click', function (e) { var x = r[k]; if (x.slug) { e.preventDefault(); closeLayer(true); window.AqhArticles.open(x.slug, btn); } else closeLayer(true); }); });
       }
       inp.addEventListener('input', render);
-      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = $('a', ul); if (a) { e.preventDefault(); a.click(); if (a.getAttribute('href').charAt(1) !== 'a') location.hash = a.getAttribute('href'); } } });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = $('a', ul); if (a) { e.preventDefault(); a.click(); if (a.getAttribute('href').charAt(0) === '#' && a.getAttribute('href').charAt(1) !== 'a') location.hash = a.getAttribute('href'); } } });
       render(); inp.focus();
     });
   })();
@@ -12094,8 +12124,17 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
       var host = $('#fc-list-body'); if (host && !host.firstChild) render();
     } else releaseList();
   }
-  window.addEventListener('hashchange', route);
-  render(); route(); load();
+  function wakeFeatured() {
+    route();
+    if (loadState === 'idle' && /^#featured-content(?:\/|$)/.test(location.hash)) load();
+  }
+  if (document.documentElement.matches('[data-aq-native-performance]')) {
+    window.addEventListener('hashchange', wakeFeatured);
+    wakeFeatured();
+  } else {
+    window.addEventListener('hashchange', route);
+    render(); route(); load();
+  }
 })();
 
 ;
@@ -16888,7 +16927,7 @@ var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function icons(){document.querySelectorAll('.fc-chip[data-cat]').forEach(function(b){if(b.querySelector('.fc-chip-i'))return;var span=document.createElement('span');span.className='fc-chip-i';span.setAttribute('aria-hidden','true');span.innerHTML=TICO[b.getAttribute('data-cat')]||TICO['الفلك'];b.insertBefore(span,b.firstChild)})}
 function start(){
  var t=document.getElementById('aqh-track'),two=document.getElementById('aqh-track2');
- if(!document.documentElement.hasAttribute('data-aq-home-stable')&&t&&two&&document.getElementById('aqh-row2'))window.AQ_FC().then(function(j){
+ if(!document.documentElement.hasAttribute('data-aq-native-performance')&&!document.documentElement.hasAttribute('data-aq-home-stable')&&t&&two&&document.getElementById('aqh-row2'))window.AQ_FC().then(function(j){
  var all=(j.articles||[]).map(function(a,n){return {a:{id:a.id,slug:a.slug,category:a.category,title:a.title,date:a.publishedAt,readMinutes:a.readingTime,image:a.coverImage,imageAlt:a.coverAlt,intro:a.excerpt,hook:a.hook},n:n}}).sort(function(x,y){return String(y.a.date).localeCompare(String(x.a.date))||y.n-x.n}).map(function(x){return x.a});
  var top=all.slice(0,4),rest=['sade-sati','saturn-over-moon','saturn-hermetic-path','symbol-and-reading'].map(function(s){return all.find(function(a){return a.slug===s})}).filter(function(a){return a&&!top.some(function(x){return x.slug===a.slug})});
  if(top.length!==4||rest.length!==4||top.concat(rest).some(function(a){return !a.slug||!a.title||!a.image}))return;
@@ -17297,6 +17336,7 @@ function build(list){
  two.onclick=function(e){var c=e.target.closest('.aqh-article');if(!c)return;var l=c.querySelector('.aqh-article-link');if(l&&!e.target.closest('a')){e.preventDefault();location.hash='#featured-content/'+l.getAttribute('data-slug')}};
  return true}
 function run(){
+ if(document.documentElement.hasAttribute('data-aq-native-performance')&&location.hash!=='#home')return;
  var t=document.getElementById('aqh-track');if(!t||!t.querySelector('.aqh-article'))return;
  if(t.getAttribute('data-v2')==='1')return;
  var all=window.AqhArticles&&window.AqhArticles.all&&window.AqhArticles.all();

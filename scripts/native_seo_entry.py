@@ -3,8 +3,9 @@ import re
 def isolate_indexable_entry(s,target,varga=False):
  # Preserve the runtime's shared nodes. The inactive home screen must not be visible without JS.
  tag=r'(<section\b[^>]*\bid="home"[^>]*)(>)'
- s,n=re.subn(tag,r'\1 hidden="hidden"\2',s,count=1);assert n==1
- s=s.replace('</head>',f'<style id="aq-seo-entry-isolation">html:not([data-aqr="home"]) body section#home#home{{display:none!important}}html body section#home[hidden]{{display:none!important}}</style><script id="aq-seo-entry-home">(function(){{function sync(){{var h=document.getElementById("home");if(h)h.hidden=location.hash!=="#home"}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync,{{once:true}});else sync();addEventListener("hashchange",sync)}})();</script></head>',1)
+ if 'id="aq-seo-entry-home"' not in s:
+  s,n=re.subn(tag,r'\1 hidden="hidden"\2',s,count=1);assert n==1
+  s=s.replace('</head>',f'<style id="aq-seo-entry-isolation">html:not([data-aqr="home"]) body section#home#home{{display:none!important}}html body section#home[hidden]{{display:none!important}}</style><script id="aq-seo-entry-home">(function(){{function sync(){{var h=document.getElementById("home");if(h)h.hidden=location.hash!=="#home"}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync,{{once:true}});else sync();addEventListener("hashchange",sync)}})();</script></head>',1)
  s=s.replace(f'html body main > section.sec:not(#{target})',f'html body main > section:not(#{target})')
  # Native standalone home links should go to the canonical Home (no legacy hash shell).
  s=re.sub(r'(<a\b[^>]*\bhref=)"#home"([^>]*\bid="top"[^>]*>)',r'\1"/"\2',s,count=1)

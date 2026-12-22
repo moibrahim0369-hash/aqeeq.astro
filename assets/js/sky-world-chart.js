@@ -199,17 +199,22 @@
   function lockBg() { if (!locks++) { lockY = window.pageYOffset || 0; } root.classList.add('aqm-sheet-open'); }
   function unlockBg() { if (locks > 0 && !--locks) { root.classList.remove('aqm-sheet-open'); if ((window.pageYOffset || 0) !== lockY) window.scrollTo(0, lockY); } }
   /* كل فتح يبدأ من أول الورقة: نعيد الضبط بعد كل إعادة رسم أو تحميل نص متأخر، ونتوقف إن لمس القارئ الشاشة */
+  var scrollStops = new WeakMap();
   function topScroll(s) {
+    var previous=scrollStops.get(s);if(previous)previous();
     var b = s.querySelector('.aqm-sheet-body'), pn = s.querySelector('.aqm-sheet-panel'), stop = false;
     function z() { if (stop) return; if (b) b.scrollTop = 0; if (pn) pn.scrollTop = 0; }
-    function off() { stop = true; s.removeEventListener('touchstart', off, true); s.removeEventListener('wheel', off, true); }
-    s.addEventListener('touchstart', off, true); s.addEventListener('wheel', off, true);
-    z(); requestAnimationFrame(function () { z(); requestAnimationFrame(z); });
-    [120, 350, 800].forEach(function (t) { setTimeout(z, t); });
-    setTimeout(off, 900);
+    var events=['touchstart','pointerdown','wheel','keydown'], timers=[];
+    function off(){if(stop)return;stop=true;events.forEach(function(e){s.removeEventListener(e,off,true);});timers.forEach(clearTimeout);if(scrollStops.get(s)===off)scrollStops.delete(s);}
+    scrollStops.set(s,off);
+    events.forEach(function(e){s.addEventListener(e,off,true);});
+    z();requestAnimationFrame(z);
+    if(document.documentElement.hasAttribute('data-aq-native-performance')){timers.push(setTimeout(off,200));return;}
+    [120,350,800].forEach(function(t){timers.push(setTimeout(z,t));});timers.push(setTimeout(off,900));
   }
-  function openSh(s) { var was = !s.hidden; s.classList.remove('is-closing'); s.hidden = false; if (!was) lockBg(); topScroll(s); }
-  function closeSh(s) { if (!s || s.hidden || s.classList.contains('is-closing')) return; s.classList.add('is-closing'); setTimeout(function () { s.hidden = true; s.classList.remove('is-closing'); unlockBg(); }, 240); }
+  var closeTimers = new WeakMap();
+  function openSh(s) { var pending=closeTimers.get(s);if(pending){clearTimeout(pending);closeTimers.delete(s);}var was = !s.hidden; s.classList.remove('is-closing'); s.hidden = false; if (!was) lockBg(); topScroll(s); }
+  function closeSh(s) { if (!s || s.hidden || s.classList.contains('is-closing')) return; var stop=scrollStops.get(s);if(stop)stop();s.classList.add('is-closing'); closeTimers.set(s,setTimeout(function () { closeTimers.delete(s);s.hidden = true; s.classList.remove('is-closing'); unlockBg(); }, 240)); }
   var mineOpen = false, mineSheet = null, mineK = null;
   function numAr(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
   function mineData(st, k) {
@@ -328,8 +333,17 @@
   }
 
   function setTab(name) {
-    [].forEach.call(document.querySelectorAll('.swt-t'), function (b) { var on = b.getAttribute('data-tab') === name; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); if (on && b.scrollIntoView) { try { var bar = b.parentNode; bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); } catch (e) { } } });
-    [].forEach.call(document.querySelectorAll('.swt-p'), function (p) { p.hidden = p.id !== 'swp-' + name; });
+    var nativePerf=document.documentElement.hasAttribute('data-aq-native-performance');
+    [].forEach.call(document.querySelectorAll('.swt-t'), function (b) {
+      var on=b.getAttribute('data-tab')===name;
+      if(b.classList.contains('is-on')!==on)b.classList.toggle('is-on',on);
+      if(b.getAttribute('aria-selected')!==String(on))b.setAttribute('aria-selected',on);
+      if(on&&b.scrollIntoView){try{var bar=b.parentNode;
+        if(nativePerf){var r=b.getBoundingClientRect(),p=bar.getBoundingClientRect(),delta=r.left<p.left?r.left-p.left:r.right>p.right?r.right-p.right:0;if(delta)bar.scrollBy({left:delta,behavior:'instant'});}
+        else bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'});
+      }catch(e){}}
+    });
+    [].forEach.call(document.querySelectorAll('.swt-p'), function (p) { var hidden=p.id!=='swp-'+name;if(p.hidden!==hidden)p.hidden=hidden; });
   }
   window.addEventListener('hashchange', function () { /* #world دُمجت في #sky */ });
   /* وصلت نصوص السماء المؤجلة: أعد رسم تبويب «برجك» الذي كان يعرض «قيد التحميل» */
