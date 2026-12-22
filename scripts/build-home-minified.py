@@ -75,6 +75,11 @@ for src,dest in specs.items():
   for name,empty in [('LP1_SOURCE_SECTIONS','[]'),('LP_COMPLETE_SOURCE','{}'),('LP_MASTER_SOURCE_4_7','{}'),('LP_MASTER_SOURCE_1_3','{}'),('LP1_REVISED_SOURCE','[]')]:
    raw,n=re.subn(r'(?m)^(\s*const '+name+r' = )[^\n]+;',lambda m:m.group(1)+empty+';',raw)
    assert n==1,name
+  # Do not reset every dormant section's scroll position on the cold
+  # Home bootstrap. The hashchange callback retains its native behavior.
+  old='window.addEventListener("hashchange", sgFab); sgFab();'
+  assert raw.count(old)==1
+  raw=raw.replace(old,'window.addEventListener("hashchange", sgFab); document.body.classList.toggle("aq-signs-open", location.hash === "#signs");')
   raw=pack_chiron(raw)
  if dest.endswith('aq-home-forecast.min.js'):
   # Calculator result banners do not belong to Home. Keep the original
@@ -107,6 +112,12 @@ for src,dest in specs.items():
   part,n=re.subn(r'(?m)^  var LONGX = [^\n]+;', '  var LONGX = {};', part)
   assert n==1,'LONGX'
   raw=head+part+tail
+  # The root's explicit direction is the carousel's logical direction;
+  # reading computed style at startup forced a full-page style recalculation.
+  old="function sgn() { return getComputedStyle(document.documentElement).direction === 'rtl' ? 1 : -1; }"
+  new="function sgn() { return (document.documentElement.dir || getComputedStyle(document.documentElement).direction) === 'rtl' ? 1 : -1; }"
+  assert raw.count(old)==1
+  raw=raw.replace(old,new)
   # All signs in the same rendered Home view share the same exact sky instant.
   # The existing 60-second live refresh replaces this stamp; selected dates
   # and reader/legacy paths keep their original precise inputs.

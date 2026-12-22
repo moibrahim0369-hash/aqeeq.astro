@@ -30,6 +30,7 @@ def restore_native_shell(shell):
             shell,n=re.subn(r'<script id="aq-home-tool-script-'+re.escape(name.removesuffix('.js'))+r'">.*?</script>',lambda _:tag,shell,count=1,flags=re.S)
             if n!=1:raise ValueError('Missing gated native tool '+name)
     originals={
+        'aq-home-touch-demand':'<script src="assets/js/aq-bundle-5-4c91864fb7.js?v=sha256-99de27417361fdb9" defer></script>',
         'aq-home-final-css-demand':'<link href="home-final-embedded.css?v=202612121416" rel="stylesheet"/>',
 
         'aq-home-sign-library-demand':'<script src="assets/js/aq-bundle-3-9423aecddd.js" defer></script>',
