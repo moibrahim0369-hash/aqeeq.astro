@@ -36,7 +36,8 @@ for name,(target,skip) in SPECS.items():
    # exports, but do not build their hidden DOM, rasterize moons, or poll.
    replacements={
     'daily-banner': [('window.AqeeqMoon = moonSvg;', 'window.AqeeqMoon = moonSvg;\n  if (getComputedStyle(root).display === "none") return;')],
-    'home-v2': [("var card = $('#aqh-energy'); if (!card) return;", "var card = $('#aqh-energy'); if (!card || getComputedStyle(card).display === 'none') return;")],
+    'home-v2': [("var card = $('#aqh-energy'); if (!card) return;", "var card = $('#aqh-energy'); if (!card || getComputedStyle(card).display === 'none') return;"),
+      ("root.classList.add('aqh-js');", "root.classList.add('aqh-js','aqh-ready');\n    $$('.aqh-reveal').forEach(function(e){e.classList.add('is-in');});\n    window.__aqhObserve=function(e){e.classList.add('is-in');}; return;")],
     'nav-unified': [("var nav = document.getElementById('aqn-bnav'); if (!nav) return;", "var nav = document.getElementById('aqn-bnav'); if (!nav || getComputedStyle(nav).display === 'none') return;")],
     'home-notes3': [("var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);\n      var visible = getComputedStyle(nav).display !== 'none';", "var visible = getComputedStyle(nav).display !== 'none';\n      if (!visible) { b.classList.remove('is-on'); return; }\n      var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);")],
    }

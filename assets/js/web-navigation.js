@@ -314,3 +314,6 @@ document.addEventListener('DOMContentLoaded', function () {
   script.src = '/assets/js/public-guide-footer.js?v=4';
   document.head.append(script);
 })();
+
+/* Position restoration for native pages sharing this header. */
+(function(){function add(){if(window.__aqReaderPosition||document.querySelector('script[src*="reader-position.js"]'))return;var s=document.createElement('script');s.src='/assets/js/reader-position.js?v=20261222-back-state';document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add();})();
