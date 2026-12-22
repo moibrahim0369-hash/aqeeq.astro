@@ -57,6 +57,14 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    if(process.env.AQ_STUDIO_SCREEN_DIR){await page.screenshot({path:process.env.AQ_STUDIO_SCREEN_DIR+'/report-'+width+'.png'});}
    await page.locator('[data-action="close-preview"]').click();await page.locator('[data-mode="individual"]').click();await page.locator('.jCalc').click();
    await page.waitForFunction(()=>document.querySelector('.jStatus').textContent.includes('تم الحساب'));
+   const atlas=page.locator('.jAtlas');
+   assert.equal(await atlas.evaluate(x=>x.open),false);
+   assert.equal(await page.locator('.jDiagram svg').count(),0);
+   await atlas.locator('summary').click();
+   await page.locator('.jDiagram svg').first().waitFor();
+   assert.equal(await atlas.locator('[data-map]').count(),22);
+   await atlas.locator('summary').click();
+   assert.equal(await atlas.evaluate(x=>x.open),false);
    const cycles=await open('cycles-3');await cycles.locator('[data-life-major]').selectOption('1');
    await cycles.locator('[data-slot="reading"]').fill('نطاق واحد');
    await cycles.locator('[data-life-major]').selectOption('2');
