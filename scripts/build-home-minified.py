@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Minify only Home entry bundles, with no compression or symbol mangling.
+"""Minify only Home entry bundles; preserve all public and local symbol names.
 Pin Terser 5.51.4, invoke with --terser /path/to/terser (or npm install it).
-The unminified original bundles remain authoritative for native calculators.
+Only the Home UI/forecast bundles use conservative unreachable/unused-code
+elimination; the astronomical core and native calculator sources are unchanged.
 """
 from pathlib import Path
 import subprocess,gzip,argparse,hashlib,json,re,base64
@@ -153,7 +154,12 @@ for src,dest in specs.items():
   old="var track=sec.querySelector('.aq-home-forecast-track'), at=Date.now();"
   assert raw.count(old)==1
   raw=raw.replace(old,old+' homeDisplayAt=at;')
- result=subprocess.run([args.terser,'--comments','/@license|@preserve|^!/'],input=raw.encode(),check=True,stdout=subprocess.PIPE).stdout
+ command=[args.terser,'--comments','/@license|@preserve|^!/']
+ if dest.endswith(('aq-home-runtime-7.min.js','aq-home-forecast.min.js')):
+  # No symbol/property mangling, no top-level elimination, no mathematical
+  # folding/reassociation. Only remove unreachable or unused local work.
+  command+=['--compress','defaults=false,dead_code=true,unused=true,side_effects=true,keep_fnames=true,keep_classnames=true']
+ result=subprocess.run(command,input=raw.encode(),check=True,stdout=subprocess.PIPE).stdout
  if args.check:assert target.read_bytes()==result,f'{dest} stale'
  else:target.write_bytes(result)
  manifest[src]={'sourceSha256':hashlib.sha256(source.read_bytes()).hexdigest(),'output':dest,'outputSha256':hashlib.sha256(result).hexdigest()}
