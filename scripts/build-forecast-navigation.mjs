@@ -23,6 +23,8 @@ for (const [slug] of SIGNS) {
   }
 }
 update('today/index.html', html => {
+  // The restored calendar has its own persistent guide and canonical navigation.
+  if (html.includes('id="td-guide-title"')) return html;
   if (html.includes('id="td-sign-forecasts"')) return addCss(html);
   if (!html.includes('</main>')) throw Error('Missing daily forecast main');
   const guide = '<section class="td-panel af-daily-guide" id="td-sign-forecasts" aria-labelledby="td-sign-forecasts-title"><h2 id="td-sign-forecasts-title">توقعات الأبراج</h2><p data-af-period-context>اختر الفترة، ثم البرج الذي تريد قراءته.</p>' + forecastNav() + '</section>';

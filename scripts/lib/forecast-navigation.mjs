@@ -14,5 +14,5 @@ export function forecastNav(slug, current) {
   return '<nav class="af-period-nav" aria-label="فترات توقعات الأبراج">' + links + '</nav>';
 }
 export function signCalendarLink(slug) {
-  return '<a class="af-calendar-link" href="/today/?sign=' + slug + '">التقويم اليومي العام</a>';
+  return '<a class="af-calendar-link" href="/today/">التقويم اليومي العام</a>';
 }
