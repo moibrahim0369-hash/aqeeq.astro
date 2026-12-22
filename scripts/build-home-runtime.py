@@ -70,11 +70,11 @@ for name,(target,skip) in SPECS.items():
     # Measure only when an interior same-shell route is active; ResizeObserver
     # and hashchange still update the value when actually needed.
     'top-gap': [("  function set() {\n", "  function set() {\n    if (/^(#home)?$/.test(location.hash)) return;\n")],
-    'daily-banner': [('window.AqeeqMoon = moonSvg;', 'window.AqeeqMoon = moonSvg;\n  if (getComputedStyle(root).display === "none") return;')],
-    'home-v2': [("var card = $('#aqh-energy'); if (!card) return;", "var card = $('#aqh-energy'); if (!card || getComputedStyle(card).display === 'none') return;"),
+    'daily-banner': [('window.AqeeqMoon = moonSvg;', 'window.AqeeqMoon = moonSvg;\n  return;')],
+    'home-v2': [("window.scrollY || root.scrollTop", "typeof window.scrollY === 'number' ? window.scrollY : root.scrollTop"),("var card = $('#aqh-energy'); if (!card) return;", "var card = $('#aqh-energy'); if (!card || document.documentElement.hasAttribute('data-aq-home-stable')) return;"),
       ("root.classList.add('aqh-js');", "root.classList.add('aqh-js','aqh-ready');\n    $$('.aqh-reveal').forEach(function(e){e.classList.add('is-in');});\n    window.__aqhObserve=function(e){e.classList.add('is-in');}; return;")],
-    'nav-unified': [("var nav = document.getElementById('aqn-bnav'); if (!nav) return;", "var nav = document.getElementById('aqn-bnav'); if (!nav || getComputedStyle(nav).display === 'none') return;")],
-    'home-notes3': [("var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);\n      var visible = getComputedStyle(nav).display !== 'none';", "var visible = getComputedStyle(nav).display !== 'none';\n      if (!visible) { b.classList.remove('is-on'); return; }\n      var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);")],
+    'nav-unified': [("var nav = document.getElementById('aqn-bnav'); if (!nav) return;", "var nav = document.getElementById('aqn-bnav'); if (!nav || document.documentElement.hasAttribute('data-aq-home-stable')) return;")],
+    'home-notes3': [("var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);\n      var visible = getComputedStyle(nav).display !== 'none';", "var visible = !matchMedia('(max-width:1099px)').matches && getComputedStyle(nav).display !== 'none';\n      if (!visible) { b.classList.remove('is-on'); return; }\n      var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);")],
    }
    for old,new in replacements.get(n,[]):
     assert part.count(old)==1, f'{name}/{n}: missing or ambiguous patch'
@@ -101,3 +101,29 @@ for source,target,spans in [
  if '--check' in sys.argv:assert path.read_text()==text,f'{target} is stale'
  else:path.write_text(text)
  print(source,'->',target,len(text.encode()))
+
+# The stable Home already has a static header. The Join control's verified
+# 36 px target doesn't need a synchronous layout pass just to set min-height.
+# All resize/route-change and native accessibility checks remain original.
+import hashlib,json
+source='aq-bundle-5-4c91864fb7.js';target='aq-home-touch-pwa.js'
+raw=(ASSETS/source).read_text()
+old="test(location.hash)){pad();return;}"
+new="test(location.hash)){var join=document.querySelector('.aqh-join');if(join)join.style.setProperty('min-height','36px','important');return;}"
+assert raw.count(old)==1
+light=raw.replace(old,new)
+path=ASSETS/target
+if '--check' in sys.argv:assert path.read_text()==light,f'{target} stale'
+else:path.write_text(light)
+native='<script src="assets/js/'+source+'?v=sha256-'+hashlib.sha256(raw.encode()).hexdigest()[:16]+'" defer></script>'
+home='<script src="assets/js/'+target+'?v=sha256-'+hashlib.sha256(light.encode()).hexdigest()[:16]+'" defer></script>'
+loader='<script id="aq-home-touch-demand">(function(){var home=/^\\/(?:index\\.html)?$/.test(location.pathname)&&/^(#|#home)?$/.test(location.hash)&&!new URLSearchParams(location.search).has("legacy");document.write(home?'+json.dumps(home.replace('</script>','<\\/script>'))+':'+json.dumps(native.replace('</script>','<\\/script>'))+');})();</script>'
+# JSON doubles the escaped close tag for JS. Use a single escape so the
+# parser writes the real closing tag, not a literal backslash.
+loader=loader.replace('<\\\\/script>','<\\/script>')
+index=ROOT/'index.html';s=index.read_text()
+pattern=r'<script id="aq-home-touch-demand">.*?</script>'
+out=re.sub(pattern,lambda _:loader,s,count=1,flags=re.S) if re.search(pattern,s,re.S) else s.replace(native,loader,1)
+assert 'id="aq-home-touch-demand"' in out
+if '--check' in sys.argv:assert out==s,'Home touch loader stale'
+else:index.write_text(out)

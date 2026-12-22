@@ -1705,7 +1705,7 @@
 
 /* موضع تجويف التبويب النشط في الشريط السفلي: يُحسب من مركز الزر النشط */
 (function () {
-  var nav = document.getElementById('aqn-bnav'); if (!nav || getComputedStyle(nav).display === 'none') return;
+  var nav = document.getElementById('aqn-bnav'); if (!nav || document.documentElement.hasAttribute('data-aq-home-stable')) return;
   var frame = 0;
   function place() {
     var on = nav.querySelector('.bnav-item.on'), r = nav.getBoundingClientRect(), x = '-200px';
@@ -1888,7 +1888,7 @@
     var b = document.createElement('button'); b.type = 'button'; b.className = 'aqh-nav-more'; b.setAttribute('aria-label', 'عرض المزيد من الروابط'); b.innerHTML = SVG.chev;
     nav.parentNode.insertBefore(b, nav.nextSibling);
     function upd() {
-      var visible = getComputedStyle(nav).display !== 'none';
+      var visible = !matchMedia('(max-width:1099px)').matches && getComputedStyle(nav).display !== 'none';
       if (!visible) { b.classList.remove('is-on'); return; }
       var max = nav.scrollWidth - nav.clientWidth, pos = Math.abs(nav.scrollLeft);
       b.classList.toggle('is-on', visible && max > 6 && pos < max - 6);
@@ -3490,7 +3490,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   /* =============== Header =============== */
   (function header() {
     var h = $('.aqh-header'); if (!h) return;
-    var onScroll = function () { h.classList.toggle('is-scrolled', (window.scrollY || root.scrollTop) > 40); };
+    var onScroll = function () { h.classList.toggle('is-scrolled', (typeof window.scrollY === 'number' ? window.scrollY : root.scrollTop) > 40); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     var drop = $('.aqh-drop');
     if (drop) {
@@ -3757,7 +3757,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
 
   /* =============== DailyEnergy: Skeleton ← بيانات / خطأ + إعادة المحاولة =============== */
   (function dailyEnergy() {
-    var card = $('#aqh-energy'); if (!card || getComputedStyle(card).display === 'none') return;
+    var card = $('#aqh-energy'); if (!card || document.documentElement.hasAttribute('data-aq-home-stable')) return;
     var DAY_RULER = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn']; /* كوكب اليوم التقليدي حسب يوم الأسبوع */
     var t = $('#aqh-today'), d = new Date();
     try { t.textContent = d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { t.textContent = d.toDateString(); }
@@ -5804,7 +5804,7 @@ window.AqMoonSigns = [{"t": "شرارة صغيرة تكفي اليوم لتشع�
       '<circle cx="60" cy="60" r="50" fill="none" stroke="#8E877C" stroke-opacity=".55" stroke-width="1"/>';
   }
   window.AqeeqMoon = moonSvg;
-  if (getComputedStyle(root).display === "none") return;
+  return;
   function themeNum() { var m = /(\d+)/.exec(txt('aq-obs-daynum')); return m ? m[1] : ''; }
   function txt(id) { var n = document.getElementById(id); return n ? (n.textContent || '').trim() : ''; }
   var last = { key: '', ingKey: '' }, ing = null, errState = false;

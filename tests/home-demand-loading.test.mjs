@@ -168,3 +168,19 @@ test('Home retains the signs sheet and native signs root styles while removing o
  assert.ok(orig.includes('html body #signs .sg-cur:not(#_a)'));
  assert.ok(!light.includes('html body #signs .sg-cur:not(#_a)'));
 });
+
+test('Home avoids synchronous target measurement while native and resize accessibility remain intact',async()=>{
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const orig=read('assets/js/aq-bundle-5-4c91864fb7.js'),light=read('assets/js/aq-home-touch-pwa.js');
+ const old='test(location.hash)){pad();return;}',patch="test(location.hash)){var join=document.querySelector('.aqh-join');if(join)join.style.setProperty('min-height','36px','important');return;}";
+ assert.equal(light,orig.replace(old,patch));
+ assert.match(light,/setTimeout\(pad, 200\)/);
+ const code=read('index.html').match(/<script id="aq-home-touch-demand">([\s\S]*?)<\/script>/)[1];
+ for(const [pathname,hash,search,home] of [['/','','',true],['/','#home','',true],['/','#signs','',false],['/','','?legacy=1',false],['/live-sky/','','',false]]){
+  const writes=[];vm.runInNewContext(code,{location:{pathname,hash,search},URLSearchParams,document:{write:x=>writes.push(x)}});
+  assert.equal(writes.length,1);
+  assert.ok(writes[0].includes(home?'aq-home-touch-pwa.js':'aq-bundle-5-4c91864fb7.js'));
+  assert.match(writes[0],/<\/script>$/);
+ }
+ const {execFileSync}=await import('node:child_process');const native=execFileSync('python',['-c',"import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()))"],{maxBuffer:10*1024*1024}).toString();assert.doesNotMatch(native,/aq-home-touch-pwa/);assert.match(native,/aq-bundle-5-4c91864fb7.js/);
+});
