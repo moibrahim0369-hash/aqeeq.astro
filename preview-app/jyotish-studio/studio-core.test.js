@@ -32,3 +32,26 @@ assert.deepEqual(S.chapterMaps("love"),[1,9]);
 assert.deepEqual(S.chapterMaps("charts",[{id:"charts-3"}]),S.maps);
 assert.deepEqual(S.chapterMaps("charts",[{id:"charts-2"}]),[1,"moon","sun"]);
 console.log("PASS: all 27 chapters map to the existing 22 chart views.");
+
+// Expert glossary does not introduce new report IDs or silently activate methods.
+const T=require('./studio-core.js');
+const refStates=['linked','indicators','pending','editorial'];
+const modes=Object.entries(T.catalog);
+assert.deepEqual(modes.map(([_,g])=>[g.length,g.flatMap(x=>x.topics).length]),[[16,172],[7,32],[4,32]]);
+for(const [_,groups] of modes)for(const group of groups){
+ const rows=T.methodRows(group.id);
+ assert.ok(rows.length,group.id);
+ assert.ok(rows.every(r=>r.name&&r.note&&refStates.includes(r.state)),group.id);
+}
+const refs=(group,state)=>T.methodRows(group).filter(m=>m.state===state).map(m=>T.normalizedSearch(m.name)).join(" ");
+assert.match(refs("spirit","linked"),/vimsamsa/);
+assert.match(refs("spirit","pending"),/pravrajya/);
+assert.match(refs("karma","indicators"),/pitr dosa/);
+assert.match(refs("dosha","linked"),/kuja dosa/);
+assert.match(refs("charts","pending"),/pancanga/);
+assert.match(refs("range","pending"),/muhurta/);
+assert.equal(T.normalizedSearch("Ātmakāraka"),T.normalizedSearch("Atmakaraka"));
+assert.match(T.chartLabel(20),/^D20.*Viṃśāṃśa/);
+assert.match(T.section("individual","dosha").topics[0].title,/Kuja Doṣa/);
+assert.equal(T.taxonomyRefs.length,3);
+console.log('PASS: all 27 chapters have scoped terminology, bibliography and honest technique availability.');

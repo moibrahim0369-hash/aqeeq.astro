@@ -115,12 +115,88 @@ const extraGroups={
  topic("range-practical","خطوات عملية ومراجعة الأولويات",[1,6,10],["mercury","saturn"])]]
  ]
 };
+// These are names and implementation statuses, not interpretive text/rules.
+// Primary references: BPHS Sanskrit ch. 6–7, 29–33, 46; Phaladipika Sanskrit
+// (IGNCA edition); Indian Positional Astronomy Centre Panchanga explanation.
+const taxonomyRefs=[
+ ["بريهات باراشارا هورا شاسترا","https://www.siva.sh/brihat-parashara-hora-shastra/6/1-5"],
+ ["فالاديبيكا · النص السنسكريتي وترجمته","https://ignca.gov.in/Asi_data/6945.pdf"],
+ ["شرح البانتشانغا · مركز الفلك الموضعي بالهند","https://packolkata.imd.gov.in/panchang/en/explanation"]
+];
+const traditionalTitles={
+ "charts-1":"الخريطة الميلادية D1 · Rāśi","charts-2":"خريطتا القمر والشمس · Chandra Lagna / Sūrya Lagna",
+ "charts-3":"الخرائط التقسيمية · Vargas حتى D60","charts-4":"مواضع الكواكب ودرجاتها · Graha",
+ "charts-5":"منازل القمر وأرباعها · Nakṣatra / Pāda","charts-6":"البيوت وحكامها ونظرات الكواكب · Bhāva / Graha Dṛṣṭi",
+ "charts-7":"القوى الست للكواكب · Ṣaḍbala","charts-8":"أشتاكافارغا · Aṣṭakavarga","charts-10":"البانتشانغا · Pañcāṅga",
+ "charts-11":"أرودها لاغنا · Ārūḍha Lagna","charts-12":"حالات الكواكب · Graha Avasthā",
+ "birth-9":"منزل القمر عند الميلاد · Janma Nakṣatra","birth-10":"اليوم القمري عند الميلاد · Janma Tithi",
+ "identity-1":"الطالع وحاكمه · Lagna / Lagna Lord","love-9":"النافامشا D9 · Navāṃśa",
+ "love-10":"داراكاراكا وأوبابادا لاغنا · Dārakāraka / Upapada Lagna",
+ "karma-1":"راهو وكيتو · Rāhu / Ketu","karma-2":"زحل · Śani (محور الكارما في قراءة عقيق)",
+ "karma-3":"دالّ الذات · Ātmakāraka","karma-4":"بيتري دوشا · Pitṛ Doṣa (فحص أولي)",
+ "karma-8":"شاشتيامشا D60 · Ṣaṣṭiāṃśa (مشروطة بدقة الوقت)",
+ "dosha-1":"مانجليك: دوشا المريخ · Maṅgala Doṣa / Kuja Doṣa","dosha-2":"بيتري دوشا · Pitṛ Doṣa (فحص أولي)",
+ "dosha-3":"كال ساربا يوغا · Kāla Sarpa Yoga","dosha-4":"غورو تشاندالا يوغا · Guru Chāṇḍāla Yoga",
+ "dosha-5":"غراهان دوشا · Grahaṇa Doṣa","dosha-6":"شرابيت يوغا · Shrapit Yoga","dosha-7":"كيمادرُما يوغا · Kemadruma Yoga",
+ "wealth-1":"هورا D2 · Horā","wealth-3":"دانا يوغا: تركيبات الثروة · Dhana Yoga",
+ "career-1":"داشامشا D10 · Daśāṃśa","spirit-1":"فيمشامشا D20 · Viṃśāṃśa",
+ "spirit-2":"الدارما · Dharma","spirit-3":"الموكشا: التحرر · Mokṣa","education-1":"سِدّهامشا D24 · Siddhāṃśa",
+ "cycles-1":"الداشا الكبرى · Mahādaśā","cycles-2":"الداشا الفرعية · Antardaśā","cycles-3":"الداشا الدقيقة · Pratyantardaśā",
+ "cycles-5":"سادي ساتي · Sade Sati","cycles-9":"تشارا داشا · Cara Daśā","cycles-10":"يوغيني داشا · Yoginī Daśā",
+ "traditional-1":"أشتاكوتا غونا ميلان · Ashtakoota (36 Guṇa)","traditional-2":"التوافق التاميلي · Tamil Porutham (10)",
+ "traditional-3":"مانجليك الطرفين · Maṅgala / Kuja Doṣa",
+ "annual-1":"العودة الشمسية السنوية · Varṣaphala","annual-3":"العبور السنوي · Gochar",
+ "annual-7":"مونثا · Munthā","annual-8":"تاجيكا · Tājika","monthly-2":"العبور الشهري · Gochar"
+};
+const classicCharts={1:"Rāśi",2:"Horā",3:"Drekkāṇa",4:"Caturthāṃśa",5:"Pañcāṃśa",6:"Ṣaṣṭhāṃśa",7:"Saptāṃśa",8:"Aṣṭāṃśa",9:"Navāṃśa",10:"Daśāṃśa",11:"Ekādaśāṃśa",12:"Dvādaśāṃśa",16:"Ṣoḍaśāṃśa",20:"Viṃśāṃśa",24:"Siddhāṃśa",27:"Bhāṃśa",30:"Triṃśāṃśa",40:"Khavedāṃśa",45:"Akṣavedāṃśa",60:"Ṣaṣṭiāṃśa"};
+// Each row is scoped to this workspace. "Indicators" deliberately never means
+// that a named combination, personal life event or interpretive rule was proved.
+const chapterMethods={
+ charts:[
+ ["Rāśi · Bhāva · Nakṣatra / Pāda","linked","الخريطة الأساسية والبيوت الكاملة ومنازل القمر وأرباعها."],
+ ["Vargas","linked","الخرائط التقسيمية المتاحة وفق قواعد المحرك؛ بعضها مشروط باستقرار وقت الميلاد."],
+ ["Ṣaḍbala · Aṣṭakavarga","linked","قوة الكواكب ونقاط الأشتاكافارغا."],
+ ["Pañcāṅga","pending","العناصر الخمسة: Vāra، Tithi، Nakṣatra، Yoga، Karaṇa. منزل القمر موجود منفردًا؛ التقويم الكامل غير مفعّل هنا."],
+ ["Bhāva Chalit · Bhāva Bala · Viṃśopaka Bala · Iṣṭa / Kaṣṭa","pending","طرق منفصلة عن البيوت الكاملة والشادبالا؛ ليست متاحة لمجرد ظهور أسمائها."],
+ ["Ārūḍha Lagna · Argala · Rāśi Dṛṣṭi · Graha Avasthā","pending","طرق متقدمة؛ نظرات الأبراج ليست نظرات الكواكب المحسوبة هنا."],
+ ["Hora Lagna · Ghati Lagna · Indu Lagna · Upagraha","pending","طوالع ونقاط خاصة."],
+ ["Parāśarī · Jaimini","indicators","المكتب يستعمل أدوات من أكثر من إطار؛ لا يقدّم منظومة جايميني كاملة."]
+ ],
+ birth:[["Janma Nakṣatra · Lagna · Dvādaśāṃśa D12","linked","منزل القمر والطالع وخريطة الجذور."],["Janma Tithi","pending","اليوم القمري وقت الميلاد؛ مستقل عن منزل القمر."]],
+ identity:[["Lagna · Graha · Chandra Lagna · Sūrya Lagna","linked","مواضع الطالع والكواكب، وخريطتا القمر والشمس."],["الشخصية والظل","editorial","تنظيم حديث لمحاور القراءة، لا تقنية سنسكريتية مستقلة."]],
+ love:[["Navāṃśa D9 · Maṅgala / Kuja Doṣa","linked","النافامشا وفحص المريخ وفق قاعدة المكتب."],["Dārakāraka · Upapada Lagna","pending","دال الشريك وأوبابادا؛ لا تُستنتج النتيجة من D9 وحدها."]],
+ karma:[["Rāhu · Ketu · Śani","linked","مواضع العقدتين وزحل؛ «الكارما» إطار قراءة وليست درجة محسوبة."],["Ātmakāraka","linked","دال الذات وفق صيغة المحرك، لا جميع طرق الكاراكا."],["Pitṛ Doṣa","indicators","فحص أولي في D1 فقط، لا حكم نهائي على الأجداد أو الموروث."],["Dvādaśāṃśa D12 · Ṣaṣṭiāṃśa D60","linked","مراجع تقسيمية؛ D60 لا تظهر إذا لم يثبت وقت الميلاد."]],
+ dosha:[["Maṅgala / Kuja Doṣa (Manglik)","linked","دوشا المريخ، مع التخفيف المتاح وفق القاعدة الحالية."],["Pitṛ Doṣa · Kāla Sarpa Yoga · Guru Chāṇḍāla Yoga · Grahaṇa Doṣa · Shrapit Yoga · Kemadruma Yoga","indicators","فحوص محددة في المحرك؛ التسميات الشائعة وقواعدها لا تمثّل مدرسة واحدة."],["Pañca Mahāpuruṣa · Gaja Kesarī · Budha Āditya · Candra Maṅgala · Nīcabhaṅga","linked","أمثلة من اليوغات التي يفحصها المحرك، لا موسوعة لكل صور اليوغات."]],
+ wealth:[["Horā D2 · Caturthāṃśa D4 · Dhana Yoga","linked","خرائط الموارد والممتلكات وقاعدة تركيبات الثروة الحالية."]],
+ career:[["Daśāṃśa D10 · Rāja Yoga · Ṣaḍbala","linked","الخريطة المهنية وتركيبات المكانة التي يفحصها المحرك وقوة الكواكب."],["صناعة المحتوى والعمل الحر","editorial","أبواب تطبيقية حديثة وليست أسماء تقنيات أصلية."]],
+ family:[["Drekkāṇa D3 · Saptāṃśa D7 · Dvādaśāṃśa D12","linked","مراجع الإخوة والأبناء والجذور حسب الفصل."]],
+ spirit:[["Dharma · Mokṣa","indicators","محوران في القراءة؛ لا نتيجة دينية أو حكم على معتقد الشخص."],["Navāṃśa D9 · Viṃśāṃśa D20 · Ātmakāraka","linked","مراجع تقليدية داخل الفصل: D9 وD20 ودال الذات."],["Kārakāṃśa · Pravrajyā Yoga (Sannyāsa)","pending","كاراكامشا وتركيبات الزهد؛ لا نحسبهما من D20 وحدها."]],
+ education:[["Siddhāṃśa D24 · Budha · Guru","linked","التقسيم التعليمي ومواضع عطارد والمشتري."]],
+ cycles:[["Viṃśottarī Daśā","linked","Mahādaśā، Antardaśā، Pratyantardaśā؛ كبرى وفرعية ودقيقة."],["Sade Sati · Gochar","indicators","حساب دورة سادي ساتي موجود؛ مسح العبور داخل كل فترة غير مكتمل."],["Cara · Yoginī · Aṣṭottarī · Kālacakra Daśā","pending","أنظمة مستقلة، لا أسماء أخرى لفيمشوتاري."]],
+ social:[["Bhāva 3 / 7 / 11","linked","مراجع البيوت؛ الأصدقاء والمجتمع أبواب قراءة."]],
+ travel:[["Caturthāṃśa D4 · Bhāva 3 / 9 / 12","linked","بيانات البيوت والتقسيم؛ لا تحدد سفرًا حتميًا."]],
+ wellbeing:[["Trimśāṃśa D30 · Bhāva 6 / 8 / 12","indicators","مراجع للعقبات وفق نطاق الوقت؛ لا تشخيص صحي."]],
+ summary:[["خلاصة عقيق","editorial","تجميع موضوعي للأدلة المنتقاة، لا طريقة كلاسيكية جديدة."]],
+ chemistry:[["Maṅgala · Śukra","linked","مواضع المريخ والزهرة للطرفين؛ لا مقياس حتمي للانسجام."]],
+ emotions:[["Chandra · Nakṣatra","linked","مواقع القمر ومنازله للطرفين."]],
+ commitment:[["Navāṃśa D9 · Bhāva 7","linked","خريطة الطرفين ومراجع البيت السابع."]],
+ pairkarma:[["Rāhu · Ketu · Śani","linked","مقارنة المواضع؛ لا نتيجة اسمها «درجة الكارما»."]],
+ traditional:[["Aṣṭakūṭa Guṇa Milan · Tamil Porutham · Maṅgala / Kuja Doṣa","linked","ثلاثة فحوص منفصلة، ولا تُدمج في نسبة توافق واحدة."],["Nāḍī · Bhakūṭa","indicators","الدرجات الأصلية موجودة؛ قواعد إلغاء النتائج بين المدارس ليست مكتملة."]],
+ pairtime:[["Viṃśottarī Daśā · Gochar","indicators","الداشا النشطة لكل طرف؛ لا محرك مركّب لتوقيت العلاقة بعد."]],
+ socialpair:[["Bhāva · Daśāṃśa D10","linked","مراجع مستقلة للطرفين؛ العائلة والعمل أبواب تطبيقية."]],
+ annual:[["Varṣaphala · Munthā · Tājika","linked","محرك العودة السنوية والعناصر المختارة منه."]],
+ monthly:[["Pratyantardaśā · Gochar","indicators","فترات دقيقة ولقطات عبور؛ ليس مسحًا لكل الأحداث الفلكية."]],
+ saturn:[["Śani Sade Sati","linked","عبور زحل نسبة إلى برج القمر الميلادي."]],
+ range:[["Viṃśottarī Daśā · Gochar","indicators","الفترات المتداخلة ومواضع البداية والنهاية؛ العبور الداخلي غير مكتمل."],["Muhūrta · Praśna","pending","اختيار التوقيت وسؤال اللحظة مدرستان منفصلتان عن توقعات الميلاد؛ مذكورتان في الفهرس فقط."]]
+};
+function methodRows(id){return (chapterMethods[id]||[]).map(([name,state,note])=>({name,state,note}));}
+function normalizedSearch(text){return String(text??"").toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/ى/g,"ي").trim();}
 const catalog=Object.fromEntries(Object.entries(raw).map(([mode,groups])=>{
  const base=groups.map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics:[...topics.map((title,i)=>({id:id+"-"+(i+1),title})),...(additions[id]||[])]}));
  const extra=extraGroups[mode].map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics}));
  // Put the new individual life domains before the existing summary, keeping its ID.
  if(mode==="individual")base.splice(base.findIndex(g=>g.id==="summary"),0,...extra);else base.push(...extra);
- return [mode,base];
+ return [mode,base.map(g=>({...g,topics:g.topics.map(t=>({...t,title:traditionalTitles[t.id]||t.title}))}))];
 }));
 const names={individual:"كتاب المصير الفيدي الشامل",pair:"كتاب المصير العاطفي المشترك",forecast:"التوقعات الفيدية الشخصية"};
 const reportNames={charts:"الملف الحسابي الفيدي",birth:"الميلاد والجذور الأولى",identity:"أسرار الشخصية الفيدية",love:"أسرار الزواج والمصير العاطفي",karma:"كتاب الكارما والأجداد",dosha:"الدوشا واليوغات والعقبات",wealth:"كتاب المال والثروة",career:"كتاب المهنة والمكانة",family:"الجذور والعائلة والأبناء",spirit:"كتاب الروح والدارما",education:"المعرفة والمواهب",cycles:"دورات العمر والتحولات",summary:"خلاصة الخريطة",chemistry:"الانجذاب والحميمية",emotions:"التوافق العاطفي",commitment:"الزواج والاستمرارية",pairkarma:"التوافق الكرمي",traditional:"التوافق الزوجي التقليدي",pairtime:"تحولات العلاقة",annual:"القراءة السنوية",monthly:"القراءة الشهرية",saturn:"دورات زحل",social:"الأصدقاء والمجتمع",travel:"السفر والهجرة والانتقال",wellbeing:"العافية والتحولات",socialpair:"الصداقة والعائلة والشراكة المهنية",range:"توقعات الفترة المختارة"};
@@ -167,7 +243,7 @@ function chapterMaps(id,selected=null){
  const topics=selected||Object.values(catalog).flat().find(g=>g.id===id)?.topics||[];
  return [...new Set([...base,...topics.flatMap(t=>topicMapIndex[t.id]||[])])];
 }
-function chartLabel(id){return (typeof id==="number"?"D"+id:id==="moon"?"Chandra":"Surya")+" · "+chartNames[id];}
+function chartLabel(id){return (typeof id==="number"?"D"+id:id==="moon"?"Chandra":"Surya")+" · "+chartNames[id]+(classicCharts[id]?" · "+classicCharts[id]:"");}
 const clone=x=>JSON.parse(JSON.stringify(x));
 function section(mode,id){return (catalog[mode]||[]).find(g=>g.id===id);}
 function select(mode,ids){const set=new Set(ids);return (catalog[mode]||[]).flatMap(g=>g.topics.filter(t=>set.has(t.id)).map(t=>({...t,group:g.id,groupTitle:g.title,sources:g.sources})));}
@@ -207,5 +283,5 @@ function fromNatal(engine,natal){
   if(ch.known!==input.ch.known)throw Error("حالة وقت الميلاد غير متطابقة");
   return createAdapter(engine,{ch,natal:input});
 }
-return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chartLabel};
+return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chartLabel,methodRows,normalizedSearch,taxonomyRefs};
 });
