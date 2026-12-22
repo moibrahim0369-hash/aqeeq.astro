@@ -8,10 +8,16 @@ const root = path.join(__dirname, '../..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 function productionPage() {
   const shell = read('index.html');
-  const scripts = [...shell.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)]
+  // The homepage now emits route-specific script tags at parse time. The
+  // calculator contracts must follow the full legacy/native shell, not infer
+  // missing engines from the literal Home markup or its reduced bundles.
+  const resolved = require('node:child_process').execFileSync('python3',[
+    '-c',"import sys;sys.path.insert(0,'scripts');from home_runtime_shell import restore_native_shell;print(restore_native_shell(open('index.html').read()),end='')"
+  ],{cwd:root,encoding:'utf8',maxBuffer:10*1024*1024});
+  const scripts = [...resolved.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)]
     .map(m => m[1].split('?')[0]).filter(p => !/^(https?:|\/\/)/.test(p))
     .map(src => ({src, code: read(src)}));
-  return {shell, scripts, code: scripts.map(s => s.code).join('\n')};
+  return {shell:resolved, scripts, code: scripts.map(s => s.code).join('\n')};
 }
 function loadAstro() {
   const page = productionPage();
