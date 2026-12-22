@@ -15,7 +15,10 @@ SPECS={
     'vedic-pratyantar','vedic-ashtakavarga','vedic-shadbala','vedic-varshaphala','vedic-hub',
     'astro-result-view','year2027-core','year2027-checkout','year2027-reading-model','year2027-export','year2027',
     'natal-view','natal-dashboard','interpretation-library','life-path-view','lp-accordion','lifepath-chapters',
-    'compat-polish','compat-ui','matrix-ui','lp-knowledge','lifepath-modes','energy-secrets'}),
+    'compat-polish','compat-ui','matrix-ui','lp-knowledge','lifepath-modes','energy-secrets',
+    # The recovery bundle duplicates the geo/date UI included later in this
+    # same bundle; it is needed only by the independent natal form.
+    'natal-controls-recovery'}),
  'aq-bundle-8-5c747a668f.js':('aq-home-runtime-8.js',{
     'kigaku-engine','ziwei-engine','kg-texts','maps2-kigaku','zw-texts','maps2-ziwei'}),
  'aq-bundle-11-8ea9d1d92b.js':('aq-home-runtime-11.js',{
@@ -32,6 +35,12 @@ for name,(target,skip) in SPECS.items():
   if n in skip:found.add(n)
   else:
    part=s[m.start():end]
+   if n=='sky-world-chart':
+    # Preserve the original Home/modal glyph upgrader without constructing or
+    # polling the full offscreen legacy sky chart. Its route loads the original.
+    start=part.index('  var CHAR_KEY = null;')
+    stop=part.index('  var skyTimer = 0, initTries = 0;',start)
+    part='/* assets/js/sky-world-chart.js — Home glyphs only */\n(function () {\n'+part[start:stop]+'})();\n;\n'
    # These panels are permanently hidden on the approved Home. Keep shared
    # exports, but do not build their hidden DOM, rasterize moons, or poll.
    replacements={
