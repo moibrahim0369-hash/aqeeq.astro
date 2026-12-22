@@ -4299,7 +4299,8 @@ go()})();
     }
     s.addEventListener('click', onClick); ts.addEventListener('click', onClick);
     if (firstPaint) document.dispatchEvent(new Event('aq:home-forecast-ready'));
-    loadEditorial(false);
+    // The curated Home article shelves already have real links and text.
+    if(!homeRailEnabled()||!document.getElementById("aq-home-topic-bold"))loadEditorial(false);
   }
   /* History entries belong to overlays, never to the standalone reading page. */
   if (!reader) (function () {
@@ -4918,13 +4919,21 @@ go()})();
     if(rootHome&&document.documentElement.hasAttribute('data-aq-home-stable')&&window.Worker){
       HOME.setAttribute('aria-busy','true');
       HOME.innerHTML=Object.keys(HOME_SCHOOLS).map(function(school){return '<section class="nt-home-school"><header class="aq-general-school-head"><h2>'+HOME_SCHOOLS[school]+'</h2><a class="aq-general-school-all" href="/live-sky/transits/?school='+school+'">عرض الكل</a></header><div class="nt-track"><div class="nt-card nt-editorial" role="status" style="display:grid!important;place-items:center;min-height:272px!important;background:#fffdf8!important;color:#632239!important">جارٍ تحميل العبورات…</div></div></section>';}).join('');
-      try{
-        var worker=new Worker('/assets/js/live-sky-compute-worker.js?v=20261222-sky-responsive'),finished=false;
-        var timeout=setTimeout(function(){settle(null);},25000);
-        function settle(value){if(finished)return;finished=true;clearTimeout(timeout);worker.terminate();if(Array.isArray(value))finish(value);else setTimeout(fallback,0);}
-        worker.onmessage=function(e){settle(e.data.result);};worker.onerror=function(){settle(null);};
-        worker.postMessage({id:1,type:'list',stamp:at});
-      }catch(e){setTimeout(fallback,0);}
+      var started=false, observer=null;
+      function start(){
+        if(started)return;started=true;if(observer)observer.disconnect();
+        if(window.AqHomeDemand)window.AqHomeDemand.release('signs');
+        at=Date.now();
+        try{
+          var worker=new Worker('/assets/js/live-sky-compute-worker.js?v=20261222-sky-responsive'),finished=false;
+          var timeout=setTimeout(function(){settle(null);},25000);
+          function settle(value){if(finished)return;finished=true;clearTimeout(timeout);worker.terminate();if(Array.isArray(value))finish(value);else setTimeout(fallback,0);}
+          worker.onmessage=function(e){settle(e.data.result);};worker.onerror=function(){settle(null);};
+          worker.postMessage({id:1,type:'list',stamp:at});
+        }catch(e){setTimeout(fallback,0);}
+      }
+      if(window.IntersectionObserver){observer=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting;}))start();},{rootMargin:'500px 0px'});observer.observe(HOME);}
+      else start();
     }else{fallback();}
     HOME.addEventListener('click', function (e) {
       var link=e.target.closest('a.nt-card[data-id]');
@@ -4939,7 +4948,8 @@ go()})();
         var model={event:true,kicker:'عقيق أسترو · العبورات الفلكية العامة',title:it.title,
           label:new Intl.DateTimeFormat('ar-EG',{dateStyle:'long'}).format(new Date(at))+' · '+it.school,
           load:function(){
-            return ensure().then(function(){
+            var ready=window.AqHomeDemand?window.AqHomeDemand.release('signs'):Promise.resolve();
+            return ready.then(ensure).then(function(){
               var lines=text(it,false,at).filter(function(line){return line&&line.trim();});
               return {lead:lines.shift(),more:lines};
             });
