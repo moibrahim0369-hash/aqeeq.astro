@@ -221,3 +221,13 @@ body{background:#f8f5ec}
  #jyotish .jSection>summary strong{font-size:20px}
  #jyotish .jLiveChapter{padding-inline:8px}
 }
+
+/* Keep the original label first; a quiet second line answers "what is it for?". */
+@media screen{
+ #jyotish .jTopicCopy{display:grid;min-width:0;gap:4px}
+ #jyotish .jTopicName{font-weight:750}
+ #jyotish .jTopicPurpose,#jyotish .jMapPurpose{display:block;color:#66564b;font:580 13px/1.65 AqNatalCairo,Tahoma,sans-serif;overflow-wrap:anywhere}
+ #jyotish .jMapPurpose{margin:4px auto 0;max-width:36ch}
+ #jyotish .jTopic:has(.jTopicPurpose)>summary{align-items:flex-start}
+ #jyotish .jTopic:has(.jTopicPurpose)>summary .jDot{margin-block-start:.62em}
+}

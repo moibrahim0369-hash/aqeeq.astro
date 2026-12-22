@@ -120,6 +120,8 @@ const extraGroups={
 // (IGNCA edition); Indian Positional Astronomy Centre Panchanga explanation.
 const taxonomyRefs=[
  ["بريهات باراشارا هورا شاسترا","https://www.siva.sh/brihat-parashara-hora-shastra/6/1-5"],
+ ["باراشارا: الأرودها وبادا البيوت","https://www.siva.sh/brihat-parashara-hora-shastra/29/"],
+ ["باراشارا: الكاراكامشا","https://www.siva.sh/brihat-parashara-hora-shastra/33/"],
  ["فالاديبيكا · النص السنسكريتي وترجمته","https://ignca.gov.in/Asi_data/6945.pdf"],
  ["شرح البانتشانغا · مركز الفلك الموضعي بالهند","https://packolkata.imd.gov.in/panchang/en/explanation"]
 ];
@@ -258,7 +260,7 @@ const technicalArabicPairs=[
  ["Graha Dṛṣṭi","غراها دريشتي"],["Rāśi Dṛṣṭi","راشي دريشتي"],["Chandra Lagna","طالع القمر"],["Sūrya Lagna","طالع الشمس"],["Lagna Lord","حاكم الطالع"],
  ["Hora Lagna","هورا لاغنا"],["Ghati Lagna","غاتي لاغنا"],["Indu Lagna","إندو لاغنا"],["Upapada Lagna","أوبابادا لاغنا"],
  ["Maṅgala / Kuja Doṣa (Manglik)","مانجليك دوشا (كوجا دوشا)"],["Maṅgala / Kuja Doṣa","مانجليك دوشا (كوجا دوشا)"],
- ["Janma Nakṣatra","جانما ناكشاترا"],["Janma Tithi","جانما تيثي"],["Kāla Sarpa Yoga","كال ساربا يوغا"],["Guru Chāṇḍāla Yoga","غورو تشاندالا يوغا"],
+ ["Janma Nakshatra","جانما ناكشاترا"],["Pada","بادا"],["Drishti","دريشتي"],["Atmakaraka","أتماكاراكا"],["Karakamsa","كاراكامشا"],["Muntha","مونثا"],["Tajika","تاجيكا"],["Janma Nakṣatra","جانما ناكشاترا"],["Janma Tithi","جانما تيثي"],["Kāla Sarpa Yoga","كال ساربا يوغا"],["Guru Chāṇḍāla Yoga","غورو تشاندالا يوغا"],
  ["Grahaṇa Doṣa","غراهان دوشا"],["Shrapit Yoga","شرابيت يوغا"],["Kemadruma Yoga","كيمادرُما يوغا"],["Pitṛ Doṣa","بيتري دوشا"],
  ["Gaja Kesarī","غاجا كيساري"],["Budha Āditya","بودها أديتيا"],["Candra Maṅgala","تشاندرا مانغالا"],["Nīcabhaṅga","نيتشابهانغا"],
  ["Dhana Yoga","دانا يوغا"],["Rāja Yoga","راجا يوغا"],["Pravrajyā Yoga (Sannyāsa)","برافراجيا يوغا (سانّياسا)"],
@@ -277,12 +279,89 @@ const technicalArabicPairs=[
 ];
 const arabicRenderPairs=[...Object.entries(classicCharts).map(([id,name])=>[name,chartArabic[id]]),...technicalArabicPairs].sort((a,b)=>b[0].length-a[0].length);
 function localizeTerm(value){let s=String(value??"");if(!/[a-z]/i.test(s))return s;for(const [roman,ar] of arabicRenderPairs)s=s.replaceAll(roman,ar);return s;}
+// Reading guides: purpose only, not calculated outcomes or proof about a person.
+const topicPurposes={
+ "charts-1":"خريطة الميلاد الأساسية: مواضع الكواكب والبيوت عند الولادة.",
+ "charts-2":"القمر: المشاعر والاستجابة. الشمس: الهوية والإرادة. تبدأ كل خريطة من برج القمر أو الشمس على الترتيب.",
+ "charts-3":"كل تقسيم يركّز على مجال، مثل الزواج أو المهنة أو الجذور.",
+ "charts-4":"تبيّن البرج والدرجة والبيت الذي يقع فيه كل كوكب.",
+ "charts-5":"منزل القمر وقت الميلاد وربعه، ومنه تبدأ حسابات الداشا.",
+ "charts-6":"من يحكم كل بيت، وإلى أي مواضع ينظر كل كوكب في القراءة.",
+ "charts-7":"قياس قوة الكوكب من ستة أنواع من القوة، لا درجة حظ.",
+ "charts-8":"نقاط للأبراج تُستخدم في قراءة قوة المواضع والعبور.",
+ "charts-9":"حالة الكوكب في برجه والتركيبات الناتجة من اجتماعه بغيره.",
+ "charts-10":"تقويم من خمسة عناصر، منها اليوم القمري ومنزل القمر. الحساب الكامل غير مفعّل هنا.",
+ "charts-11":"الطالع الظاهر: مرجع تقليدي لقراءة الصورة التي يراك بها الآخرون. غير محسوب هنا.",
+ "charts-12":"تصنيف أحوال الكوكب في القراءة التقليدية. الحساب التفصيلي غير مفعّل هنا.",
+ "charts-bhava":"يُراجع البيت الذي يقع فيه الكوكب، وقد يختلف عن برجه. غير محسوب هنا.",
+ "charts-jaimini":"طرق لقراءة دالّ الذات والشراكة: الكاراكامشا يربط دالّ الذات بالنافامشا، والأوبابادا يُستخدم للزواج. الربط الكامل غير مفعّل.",
+ "charts-strengths":"بهافا بالا لقوة البيوت، وفيمشوباكا لقوة الكواكب عبر التقسيمات، وإشتا وكاشتا لدلالات الدعم والتحدي.",
+ "charts-special-lagnas":"طوالع ونقاط مشتقة تُقرأ حسب الطريقة، منها مراجع للموارد والمكانة. غير محسوبة هنا.",
+ "charts-relations":"توضح علاقة الكواكب ببعضها وقوتها أو قربها من الشمس واتجاه حركتها.",
+ "birth-9":"منزل القمر عند الولادة، ويُستخدم مرجعًا لبدء دورة الداشا.",
+ "birth-10":"اليوم القمري عند الولادة، ويُحسب من المسافة الزاوية بين الشمس والقمر. لم يُربط هنا.",
+ "identity-1":"مدخل لقراءة الحضور الأول وطريقة المبادرة.",
+ "identity-2":"الهوية والإرادة وكيف يعبّر الشخص عن نفسه.",
+ "identity-3":"المشاعر والاستجابة والحاجة إلى الأمان.",
+ "identity-4":"الدافع والمواجهة وطريقة التصرّف تحت الضغط.",
+ "identity-5":"التفكير والتعلّم وطريقة الكلام والتواصل.",
+ "identity-6":"المعتقدات والتعلّم والبحث عن المعنى.",
+ "identity-7":"الذوق وطريقة التقارب وما يقدّره الشخص في العلاقة.",
+ "identity-8":"المسؤولية والالتزام والتعامل مع الحدود.",
+ "identity-9":"الطموح والرغبة في التجربة أو التوسّع.",
+ "identity-10":"الابتعاد عمّا اعتاده الشخص والبحث عمّا له معنى.",
+ "love-9":"الخريطة التقسيمية التاسعة، وتُقرأ مع خريطة الميلاد في أسئلة الشراكة.",
+ "love-10":"داراكاراكا دالّ الشريك، وأوبابادا مرجع للزواج. الحسابان لا يظهران هنا بعد.",
+ "karma-1":"العقدتان القمريتان: محورا الرغبة والتخلّي في هذه القراءة.",
+ "karma-2":"يُقرأ هنا من زاوية الالتزام والحدود والأنماط المتكررة.",
+ "karma-3":"دالّ الذات في القراءة الفيدية، وفق طريقة اختيار الكاراكا في المحرك.",
+ "karma-4":"يفحص مؤشرات أولية في الميلادية مرتبطة بقراءة الأجداد؛ ليس حكمًا نهائيًا.",
+ "karma-8":"تقسيم دقيق يُستخدم هنا للأنماط العميقة، ولا يُعرض إذا لم يستقر وقت الميلاد.",
+ "dosha-1":"تركيبة تخص موضع المريخ، تُراجع في أسئلة الزواج والتوافق مع عوامل التخفيف.",
+ "dosha-2":"فحص أولي لمؤشرات الأجداد في الميلادية، لا إثبات لمشكلة عائلية.",
+ "dosha-3":"يفحص توزيع الكواكب بين راهو وكيتو.",
+ "dosha-4":"يفحص اجتماع المشتري وراهو وفق قاعدة الأداة.",
+ "dosha-5":"يفحص اجتماع الشمس أو القمر مع العقدتين؛ ليس موعد كسوف.",
+ "dosha-6":"يفحص اجتماع زحل وراهو وفق قاعدة الأداة.",
+ "dosha-7":"يفحص العزلة حول موضع القمر والاستثناءات التي تخففها.",
+ "wealth-1":"تقسيم يُستخدم لقراءة المال والموارد.",
+ "wealth-3":"تركيبات تُراجع في أبواب الدخل والمكاسب، من غير وعد بمكسب.",
+ "career-1":"تقسيم يُستخدم لقراءة العمل والدور المهني والمكانة.",
+ "spirit-1":"تقسيم يُستخدم في قراءة الاهتمام الروحي والممارسة والتأمل.",
+ "spirit-2":"المعنى والقيم والاتجاه الذي يسعى إليه الشخص في القراءة.",
+ "spirit-3":"التحرر في التقليد الفيدي؛ يُذكر كموضوع للقراءة، لا كحكم على المعتقد.",
+ "education-1":"تقسيم يُستخدم في قراءة التعلّم والدراسة والمعرفة.",
+ "cycles-1":"يحدّد الكوكب صاحب الفترة الرئيسية من دورة فيمشوتاري.",
+ "cycles-2":"يقسّم الفترة الرئيسية حسب ترتيب حكامها الفرعيين.",
+ "cycles-3":"يقسّم الفترة الفرعية إلى نطاقات زمنية أدق.",
+ "cycles-5":"يتتبّع عبور زحل في برج القمر الميلادي والبرجين المجاورين.",
+ "saturn-1":"دورة عبور زحل في برج القمر الميلادي والبرجين المجاورين.",
+ "cycles-9":"طريقة توقيت تعتمد على فترات الأبراج؛ ليست مفعّلة هنا.",
+ "cycles-10":"نظام فترات مستقل عن فيمشوتاري؛ ليس مفعّلًا هنا.",
+ "traditional-1":"توافق تقليدي من ثمانية معايير مرتبطة بموضع القمر.",
+ "traditional-2":"منهج تاميلي يقارن عشرة معايير تقليدية، منفصل عن الأشتاكوتا.",
+ "traditional-3":"يفحص موضع المريخ في خريطة كل طرف وعوامل التخفيف المتاحة.",
+ "annual-1":"خريطة تُحسب عند عودة الشمس إلى موضعها الميلادي في السنة المختارة.",
+ "annual-3":"يبيّن انتقالات الأبراج ومحطات التراجع في السنة المختارة.",
+ "annual-7":"نقطة سنوية تتحرّك من الطالع الميلادي، ويُقرأ بيتها في خريطة السنة.",
+ "annual-8":"منهج يقرأ اتصالات الكواكب وحكام السنة في العودة الشمسية.",
+ "annual-events":"تواريخ دخول الأبراج وتغيّر اتجاه الكواكب خلال السنة.",
+ "monthly-2":"انتقالات الكواكب ومحطات التراجع في الشهر المختار.",
+ "range-events":"تواريخ انتقالات الأبراج ومحطات التراجع في الفترة المحددة."
+};
+const mapPurposes={
+ 1:"نقطة البداية: الكواكب والبيوت وقت الميلاد.",2:"قراءة المال وطبيعة الموارد.",3:"الإخوة والمبادرة وطريقة التصرّف.",4:"السكن والممتلكات والاستقرار.",5:"الحضور والنفوذ في القراءة.",6:"الضغوط والالتزامات اليومية.",7:"الأبناء والأبوة والأمومة والإبداع.",8:"التحوّلات والتغيّرات الكبيرة.",9:"الشراكة والزواج، مع الخريطة الميلادية.",10:"العمل والمسؤولية والمكانة المهنية.",11:"المكاسب في قراءة التقسيم المتاح.",12:"علاقة الشخص بالوالدين والجذور العائلية.",16:"الراحة والانتفاع بالممتلكات.",20:"الاهتمام الروحي والممارسة.",24:"التعلّم والدراسة والمعرفة.",27:"القوة والقدرة على التحمّل.",30:"العقبات ومجالات الضغط في القراءة.",40:"أحد التقسيمات المستخدمة لقراءة الموروث.",45:"تقسيم يُستخدم هنا للموروث والاختيارات.",60:"مرجع للأنماط العميقة، مشروط بدقة وقت الميلاد.",
+ moon:"المشاعر والاستجابة الداخلية؛ تبدأ البيوت من برج القمر.",
+ sun:"الهوية والإرادة؛ تبدأ البيوت من برج الشمس.",
+ return:"قراءة السنة الفيدية من لحظة عودة الشمس إلى درجتها وقت الميلاد."
+};
+function chartPurpose(id){return mapPurposes[id]||"";}
 const catalog=Object.fromEntries(Object.entries(raw).map(([mode,groups])=>{
  const base=groups.map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics:[...topics.map((title,i)=>({id:id+"-"+(i+1),title})),...(additions[id]||[])]}));
  const extra=extraGroups[mode].map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics}));
  // Put the new individual life domains before the existing summary, keeping its ID.
  if(mode==="individual")base.splice(base.findIndex(g=>g.id==="summary"),0,...extra);else base.push(...extra);
- return [mode,base.map(g=>({...g,topics:g.topics.map(t=>({...t,title:visibleTopicNames[t.id]||localizeTerm(traditionalTitles[t.id]||t.title),searchAliases:[t.title,traditionalTitles[t.id]||""]}))}))];
+ return [mode,base.map(g=>({...g,topics:g.topics.map(t=>({...t,title:visibleTopicNames[t.id]||localizeTerm(traditionalTitles[t.id]||t.title),searchAliases:[t.title,traditionalTitles[t.id]||""],purpose:topicPurposes[t.id]||""}))}))];
 }));
 const chapterMapIndex={charts:maps,birth:[1,12],identity:[1,"moon","sun"],love:[1,9],karma:[1,12,40,45,60],dosha:[1,9],wealth:[1,2,4,11],career:[1,10],family:[1,3,7,12],spirit:[1,9,20],education:[1,24],cycles:[1,9],summary:[1],social:[1,10,11],travel:[1,4,9],wellbeing:[1,6,8,30],chemistry:[1,9],emotions:[1,"moon"],commitment:[1,9],pairkarma:[1,9],traditional:[1,9],pairtime:[1,9],socialpair:[1,10],annual:[1],monthly:[1],saturn:[1,"moon"],range:[1]};
 const topicMapIndex={"range-love":[9],"range-work":[10],"range-money":[2],"annual-4":[2,10],"annual-5":[9]};
@@ -350,5 +429,5 @@ function fromNatal(engine,natal){
   if(ch.known!==input.ch.known)throw Error("حالة وقت الميلاد غير متطابقة");
   return createAdapter(engine,{ch,natal:input});
 }
-return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chapterChartChoices,chapterLabel,chartControlLabel,chartLabel,localizeTerm,methodRows,normalizedSearch,taxonomyRefs};
+return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chapterChartChoices,chapterLabel,chartControlLabel,chartLabel,chartPurpose,localizeTerm,methodRows,normalizedSearch,taxonomyRefs};
 });

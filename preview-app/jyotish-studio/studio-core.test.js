@@ -53,7 +53,7 @@ assert.match(refs("range","pending"),/muhurta/);
 assert.equal(T.normalizedSearch("Ātmakāraka"),T.normalizedSearch("Atmakaraka"));
 assert.match(T.chartLabel(20),/^فيمشامشا.*D20$/);
 assert.match(T.section("individual","dosha").topics[0].title,/مانجليك دوشا/);
-assert.equal(T.taxonomyRefs.length,3);
+assert.equal(T.taxonomyRefs.length,5);
 console.log('PASS: all 27 chapters have scoped terminology, bibliography and honest technique availability.');
 
 const first={charts:1,birth:12,identity:1,love:9,karma:12,dosha:1,wealth:2,career:10,family:7,spirit:20,education:24,cycles:1,summary:1,social:1,travel:4,wellbeing:6,chemistry:1,emotions:'moon',commitment:9,pairkarma:1,traditional:9,pairtime:1,socialpair:10,annual:'return',monthly:1,saturn:'moon',range:1};
@@ -80,3 +80,14 @@ assert.match(T.chartLabel(12),/^دفاداشامشا: خريطة الوالدي�
 assert.equal(T.chartLabel('moon'),'خريطة القمر');assert.equal(T.chartLabel('sun'),'خريطة الشمس');
 assert.ok(T.normalizedSearch(T.section('individual','karma').topics[2].searchAliases.join(' ')).includes('atmakaraka'));
 console.log('PASS: Arabic-visible chapter, technical and chart labels; Latin aliases remain searchable.');
+
+const topicsOf=id=>Object.values(T.catalog).flat().flatMap(g=>g.topics).find(t=>t.id===id);
+for(const g of Object.values(T.catalog).flat()){
+ for(const n of T.chapterChartChoices(g.id))assert.ok(T.chartPurpose(n),g.id);
+ for(const t of g.topics.filter(x=>x.searchAliases.some(a=>/[A-Za-z]{3}/.test(a))))assert.ok(t.purpose,t.id);
+}
+assert.match(topicsOf('charts-jaimini').purpose,/دالّ الذات.*الشراكة.*النافامشا/);
+assert.match(topicsOf('charts-11').purpose,/الصورة التي يراك بها الآخرون/);
+assert.match(T.chartPurpose('moon'),/المشاعر/);assert.match(T.chartPurpose('sun'),/الهوية/);
+assert.match(topicsOf('dosha-1').purpose,/المريخ.*الزواج/);
+console.log('PASS: every chart and topic with a technical reference explains its scope in plain Arabic.');
