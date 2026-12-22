@@ -143,6 +143,8 @@ function init() {
   loadJs(DEPS, function () {
     ensureSection(); fillCities(); wireSearch(); prefill();
     $('gk-form').addEventListener('submit', submit);
+    var readyButton = $('gk-form').querySelector('button[type=submit]');
+    if (readyButton) { readyButton.disabled = false; readyButton.removeAttribute('aria-busy'); }
     $('gk-f-unknown').addEventListener('change', function () { $('gk-f-time').disabled = this.checked; if (this.checked) $('gk-f-time').value = ''; });
     window.addEventListener('hashchange', route);
     route();
@@ -321,6 +323,8 @@ function init() {
   loadJs(DEPS, function () {
     ensureSection(); fillCities(); wireSearch(); prefill();
     $('tol-form').addEventListener('submit', submit);
+    var readyButton = $('tol-form').querySelector('button[type=submit]');
+    if (readyButton) { readyButton.disabled = false; readyButton.removeAttribute('aria-busy'); }
     $('tol-f-unknown').addEventListener('change', function () { $('tol-f-time').disabled = this.checked; if (this.checked) $('tol-f-time').value = ''; });
     window.addEventListener('hashchange', route);
     route();
