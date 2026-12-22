@@ -1,0 +1,4192 @@
+{
+  "schemaVersion": 1,
+  "note": "Blank authoring index. Not a client record or deployed interpretation library.",
+  "entries": {
+    "charts-1": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "الخريطة الميلادية D1",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-2": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "خريطتا الشمس والقمر",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-3": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "الخرائط التقسيمية المتاحة حتى D60",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-4": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "مواقع الكواكب والدرجات",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-5": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "الناكشاترا والبادة",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-6": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "حكام البيوت والنظرات الفيدية",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-7": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "قوة الكواكب — Shadbala",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-8": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "نقاط الأبراج — Ashtakavarga",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-9": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "الكرامات واليوغات",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-10": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "البانتشانغا — Panchanga (يتطلب ربطًا)",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-11": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "أرودها لاغنا — Arudha Lagna (يتطلب تحققًا)",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-12": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "حالات الكواكب — Avasthas (يتطلب تحققًا)",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "charts-bhava": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "Bhava Chalit والبيوت المتقدمة",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "يحتاج حساب Bhava Chalit مستقلًا ومراجعة منهج البيوت"
+      }
+    },
+    "charts-jaimini": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "Jaimini · Karakamsha · Chara Karakas · Upapada",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "تحتاج الحسابات الجايمينية المتقدمة ربطًا واختبارًا"
+      }
+    },
+    "charts-strengths": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "Bhava Bala · Vimsopaka · Ishta / Kashta",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "تحتاج مؤشرات القوة الإضافية قواعد موثقة"
+      }
+    },
+    "charts-special-lagnas": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "Hora / Ghati / Bhava / Indu Lagna · Upagrahas",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "تحتاج الطوالع الخاصة وUpagrahas ربطًا"
+      }
+    },
+    "charts-relations": {
+      "mode": "individual",
+      "chapter": "charts",
+      "title": "العلاقات الطبيعية والمؤقتة والكرامات والاحتراق والتراجع",
+      "sources": "D1 · Vargas · Shadbala · Ashtakavarga",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          10
+        ],
+        "planets": [
+          "sun",
+          "moon",
+          "mars",
+          "mercury",
+          "jupiter",
+          "venus",
+          "saturn"
+        ],
+        "charts": [],
+        "pending": "العلاقات المؤقتة والاحتراق التفصيلي تحتاج اعتمادًا إضافيًا"
+      }
+    },
+    "birth-1": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "الطالع وطبيعة البدايات",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-2": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "الشمس والقمر عند الميلاد",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-3": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "المريخ والطاقة المبكرة",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-4": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "الناكشاترا وظروف النشأة",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-5": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "البيئة العائلية والأمان المبكر",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-6": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "البيوت الأول والرابع والثامن والثاني عشر",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-7": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "التوقيت المبكر من الداشا",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-8": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "حدود استنتاج ظروف الولادة من الخريطة",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-9": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "جانما ناكشاترا — Janma Nakshatra",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-10": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "تيثي الميلاد — Janma Tithi (يتطلب ربطًا)",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "birth-childhood-phases": {
+      "mode": "individual",
+      "chapter": "birth",
+      "title": "مراحل الطفولة والتحولات المبكرة",
+      "sources": "D1 · D12 · Lagna · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          4,
+          9
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": [
+          12
+        ],
+        "timeline": true
+      }
+    },
+    "identity-1": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "الطالع وحاكمه",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-2": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "الشمس — الهوية والإرادة",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-3": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "القمر — النفس والمشاعر",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-4": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "المريخ — الدافع والغضب",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-5": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "عطارد — العقل والتواصل",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-6": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "المشتري — الحكمة والمعتقدات",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-7": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "الزهرة — الحب والقيم",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-8": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "زحل — المسؤولية والقيود",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-9": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "راهو — الرغبات والطموح",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-10": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "كيتو — الانفصال والتجارب المألوفة",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-11": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "الشخصية الخفية والظل",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-12": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "المواهب والمخاوف والعقبات",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "identity-defenses": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "ردود الفعل وآليات الدفاع",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          4,
+          8,
+          12
+        ],
+        "planets": [
+          "moon",
+          "mars",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "identity-rejection": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "التعامل مع الرفض والخوف من الفشل",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          5,
+          8
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "identity-attachment": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "التعلق والاستقلال والحدود النفسية",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          7,
+          12
+        ],
+        "planets": [
+          "moon",
+          "venus",
+          "node"
+        ],
+        "charts": []
+      }
+    },
+    "identity-contradictions": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "التناقضات الخفية وصورة الذات أمام الناس",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          10,
+          11
+        ],
+        "planets": [
+          "sun",
+          "moon"
+        ],
+        "charts": []
+      }
+    },
+    "identity-resilience": {
+      "mode": "individual",
+      "chapter": "identity",
+      "title": "المرونة وتطوير الذات واستعادة القوة",
+      "sources": "D1 · Chandra · Surya",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          6,
+          8
+        ],
+        "planets": [
+          "mars",
+          "saturn",
+          "jupiter"
+        ],
+        "charts": []
+      }
+    },
+    "love-1": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "طبيعة الشخص في الحب",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-2": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "الانجذاب الجنسي والعاطفي",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-3": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "صفات الشريك المحتمل",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-4": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "ظروف التعارف",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-5": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "الحب والزواج التقليدي",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-6": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "الخصوصية والعلاقات غير التقليدية",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-7": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "تأخر الزواج",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-8": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "تحديات الاستقرار والانفصال",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-9": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "النافامشا D9",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-10": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "داراكاراكا وأوبابادا لاغنا — Darakaraka / Upapada Lagna (يتطلب تحققًا)",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-11": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "الفترات المرشحة للارتباط",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-12": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "الحياة الزوجية",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "love-language": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "لغة الحب والاحتياجات العاطفية",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          5,
+          7
+        ],
+        "planets": [
+          "moon",
+          "venus"
+        ],
+        "charts": [
+          9
+        ]
+      }
+    },
+    "love-boundaries": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "الثقة والغيرة والخصوصية والحدود",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          7,
+          8,
+          12
+        ],
+        "planets": [
+          "moon",
+          "mars",
+          "venus"
+        ],
+        "charts": []
+      }
+    },
+    "love-intimacy": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "الحميمية لدى البالغين والانسجام والاختلافات",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          5,
+          7,
+          8,
+          12
+        ],
+        "planets": [
+          "venus",
+          "mars"
+        ],
+        "charts": [
+          9
+        ]
+      }
+    },
+    "love-recovery": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "التعافي بعد الانفصال وإعادة بناء العلاقة",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          7,
+          8,
+          12
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "love-partner-responsibility": {
+      "mode": "individual",
+      "chapter": "love",
+      "title": "المسؤوليات المشتركة والقيم والحياة المنزلية",
+      "sources": "D1 · D9 · Dasha · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          4,
+          7,
+          8
+        ],
+        "planets": [
+          "venus",
+          "jupiter"
+        ],
+        "charts": [
+          9
+        ]
+      }
+    },
+    "karma-1": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "راهو وكيتو — العقدتان القمريتان",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-2": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "كارما زحل — Shani",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-3": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "دال الروح — Atmakaraka",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-4": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "كارما الأجداد — Pitru Dosha",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-5": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "الموروث العائلي",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-6": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "التعلق والتحرر",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-7": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "الاختبارات المتكررة",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-8": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "D60 — الأنماط العميقة (مشروط بدقة الوقت)",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "karma-maternal-paternal": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "الموروث من جهتي الأم والأب",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          4,
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "sun",
+          "saturn"
+        ],
+        "charts": [
+          12,
+          40,
+          45
+        ]
+      }
+    },
+    "karma-choices": {
+      "mode": "individual",
+      "chapter": "karma",
+      "title": "الاختيارات المتكررة والمسؤولية الشخصية",
+      "sources": "D1 · D12 · D60",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          6,
+          8,
+          12
+        ],
+        "planets": [
+          "saturn",
+          "node",
+          "ketu"
+        ],
+        "charts": []
+      }
+    },
+    "dosha-1": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "Manglik Dosha",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-2": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "Pitru Dosha",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-3": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "Kaal Sarpa Yoga",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-4": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "Guru Chandal Yoga",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-5": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "Grahan Dosha",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-6": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "Shrapit Yoga",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-7": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "Kemadruma Yoga",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-8": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "شروط التخفيف والإلغاء",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "dosha-9": {
+      "mode": "individual",
+      "chapter": "dosha",
+      "title": "اليوغات الداعمة",
+      "sources": "Dosha · Yoga · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-1": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "خريطة الثروة D2",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-2": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "مصادر المال",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-3": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "يوغات الثروة — Dhana Yoga",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-4": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "المال المشترك والميراث",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-5": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "العقبات والأنماط المالية",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-6": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "العمل الحر والتجارة",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-7": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "المكاسب والممتلكات",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-8": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "الفترات الداعمة ماليًا",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "wealth-spending": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "الإنفاق والادخار وإدارة الموارد",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          6,
+          11,
+          12
+        ],
+        "planets": [
+          "venus",
+          "saturn"
+        ],
+        "charts": [
+          2
+        ]
+      }
+    },
+    "wealth-debt": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "الالتزامات والديون والمخاطر المالية",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          6,
+          8,
+          12
+        ],
+        "planets": [
+          "saturn",
+          "mars"
+        ],
+        "charts": []
+      }
+    },
+    "wealth-income-types": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "أنواع المكاسب: المال والمعرفة والعلاقات والمكانة",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          9,
+          10,
+          11
+        ],
+        "planets": [
+          "jupiter",
+          "mercury"
+        ],
+        "charts": [
+          2,
+          11
+        ]
+      }
+    },
+    "wealth-assets": {
+      "mode": "individual",
+      "chapter": "wealth",
+      "title": "الممتلكات والإرث والموارد العائلية المشتركة",
+      "sources": "D1 · D2 · D4 · D11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          4,
+          8
+        ],
+        "planets": [
+          "moon",
+          "jupiter"
+        ],
+        "charts": [
+          4
+        ]
+      }
+    },
+    "career-1": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "الخريطة المهنية D10",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-2": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "المجالات المهنية",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-3": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "المواهب العملية",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-4": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "القيادة والسلطة",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-5": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "الشهرة والظهور",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-6": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "الوظيفة والعمل الحر",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-7": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "العلاقة بالمؤسسات",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-8": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "العقبات والتحولات المهنية",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "career-digital": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "السوشيال ميديا وصناعة المحتوى والجمهور",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          5,
+          10,
+          11
+        ],
+        "planets": [
+          "mercury",
+          "venus",
+          "node"
+        ],
+        "charts": [
+          10
+        ]
+      }
+    },
+    "career-enterprise": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "ريادة الأعمال والمشروعات والاستقلال المهني",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          3,
+          7,
+          10,
+          11
+        ],
+        "planets": [
+          "mars",
+          "mercury"
+        ],
+        "charts": [
+          10
+        ]
+      }
+    },
+    "career-employment": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "الوظيفة والمؤسسات والإدارة والمسؤولية",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          10,
+          11
+        ],
+        "planets": [
+          "sun",
+          "saturn"
+        ],
+        "charts": [
+          10
+        ]
+      }
+    },
+    "career-fields": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "التجارة والتعليم والفنون والتقنية والمجالات المتخصصة",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          5,
+          9,
+          10
+        ],
+        "planets": [
+          "mercury",
+          "venus",
+          "jupiter"
+        ],
+        "charts": [
+          10
+        ]
+      }
+    },
+    "career-partners": {
+      "mode": "individual",
+      "chapter": "career",
+      "title": "العلاقات المهنية والتحالفات والشراكات",
+      "sources": "D1 · D5 · D10 · Shadbala",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          7,
+          10,
+          11
+        ],
+        "planets": [
+          "mercury",
+          "jupiter"
+        ],
+        "charts": [
+          10
+        ]
+      }
+    },
+    "family-1": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "العلاقة بالأم",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "family-2": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "العلاقة بالأب",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "family-3": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "الإخوة والأقارب",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "family-4": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "الموروث الأسري",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "family-5": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "الأبوة والأمومة",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "family-6": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "الأبناء والإبداع",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "family-7": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "المنزل والسكن والاستقرار",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "family-roles": {
+      "mode": "individual",
+      "chapter": "family",
+      "title": "الأدوار الأسرية والرعاية والمسؤوليات",
+      "sources": "D1 · D3 · D4 · D7 · D12",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "planets": [
+          "moon",
+          "jupiter"
+        ],
+        "charts": [
+          7,
+          12
+        ]
+      }
+    },
+    "spirit-1": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الخريطة الروحية D20",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-2": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الدارما ورسالة الحياة",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-3": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الموكشا والتحرر",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-4": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الحدس والحساسية الروحية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-5": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "التعلق والاستنزاف",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-6": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الخوف من الحسد والطاقات السلبية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-7": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الحدود الشخصية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-8": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الانجذاب للعلوم الباطنية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-9": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "العقبات الروحية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-10": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "الممارسات التأملية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "spirit-beliefs": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "المعتقدات والشك وتغير الرؤية الدينية والفكرية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          9,
+          12
+        ],
+        "planets": [
+          "jupiter",
+          "saturn",
+          "ketu"
+        ],
+        "charts": [
+          20
+        ]
+      }
+    },
+    "spirit-meaning": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "القيم والمعنى والخدمة والتحول الداخلي",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          5,
+          9,
+          12
+        ],
+        "planets": [
+          "jupiter",
+          "ketu"
+        ],
+        "charts": [
+          20
+        ]
+      }
+    },
+    "spirit-practice": {
+      "mode": "individual",
+      "chapter": "spirit",
+      "title": "ممارسات تأملية وعملية للتوازن والمسؤولية",
+      "sources": "D1 · D9 · D20 · Moksha",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": [
+          20
+        ]
+      }
+    },
+    "education-1": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "خريطة التعليم D24",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "education-2": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "قدرات التعلم",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "education-3": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "المواهب الفكرية والإبداعية",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "education-4": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "التخصص والمعرفة",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "education-5": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "العقبات الدراسية",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "education-6": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "التعليم ونقل المعرفة",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "education-interruption": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "استمرارية الدراسة والانقطاع والعودة للتعلم",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          4,
+          5,
+          9
+        ],
+        "planets": [
+          "mercury",
+          "saturn"
+        ],
+        "charts": [
+          24
+        ],
+        "timeline": true
+      }
+    },
+    "education-skills": {
+      "mode": "individual",
+      "chapter": "education",
+      "title": "التعلم الذاتي والتأهيل المهني والمهارات الرقمية",
+      "sources": "D1 · D24 · Mercury · Jupiter",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          6,
+          9,
+          10
+        ],
+        "planets": [
+          "mercury",
+          "jupiter"
+        ],
+        "charts": [
+          24
+        ]
+      }
+    },
+    "cycles-1": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "الداشا الكبرى Mahadasha",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-2": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "الداشا الفرعية Antardasha",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-3": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "الداشا الدقيقة Pratyantardasha",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-4": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "المراحل العمرية الرئيسية",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-5": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "دورات سادي ساتي",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-6": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "الفترات الداعمة للزواج والمال والمهنة",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-7": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "الفترات الأكثر تحديًا",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-8": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "التحولات والدروس",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-9": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "تشَرا داشا — Chara Dasha (مرحلة لاحقة)",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-10": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "يوغيني داشا — Yogini Dasha (مرحلة لاحقة)",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "cycles-childhood": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "فترات الطفولة والنضج وتغير الأولويات",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          4,
+          5
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "cycles-education": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "فترات الدراسة والتعلم وإعادة التوجيه",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          4,
+          5,
+          9
+        ],
+        "planets": [
+          "mercury",
+          "jupiter"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "cycles-love": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "فترات التقارب والارتباط وإعادة تقييم العلاقات",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          5,
+          7,
+          8
+        ],
+        "planets": [
+          "venus",
+          "saturn"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "cycles-money": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "فترات الموارد والمكاسب وطبيعتها",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          8,
+          11
+        ],
+        "planets": [
+          "jupiter",
+          "venus"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "cycles-career": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "فترات العمل والظهور والتحولات المهنية",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          10,
+          11
+        ],
+        "planets": [
+          "sun",
+          "saturn"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "cycles-travel": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "فترات السفر والانتقال وتغيير البيئة",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          4,
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "node"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "cycles-beliefs": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "فترات البحث عن المعنى والتحول الداخلي",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          8,
+          9,
+          12
+        ],
+        "planets": [
+          "jupiter",
+          "ketu"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "cycles-planetary": {
+      "mode": "individual",
+      "chapter": "cycles",
+      "title": "دورات المشتري وزحل والعقد القمرية وتفعيل اليوغات",
+      "sources": "Vimshottari · Sade Sati · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "حساب دورات إضافية وتفعيل اليوغات زمنيًا لم يُربط بعد"
+      }
+    },
+    "social-friends": {
+      "mode": "individual",
+      "chapter": "social",
+      "title": "الصداقات والانتماء والثقة",
+      "sources": "D1 · بيوت 3 / 7 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          7,
+          11
+        ],
+        "planets": [
+          "moon",
+          "mercury"
+        ],
+        "charts": []
+      }
+    },
+    "social-network": {
+      "mode": "individual",
+      "chapter": "social",
+      "title": "الشبكات المهنية والجمهور والتأثير",
+      "sources": "D1 · بيوت 3 / 7 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          10,
+          11
+        ],
+        "planets": [
+          "mercury",
+          "sun",
+          "node"
+        ],
+        "charts": [
+          10
+        ]
+      }
+    },
+    "social-competition": {
+      "mode": "individual",
+      "chapter": "social",
+      "title": "المنافسة والخصومات وإدارة الحدود",
+      "sources": "D1 · بيوت 3 / 7 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          7,
+          11
+        ],
+        "planets": [
+          "mars",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "social-support": {
+      "mode": "individual",
+      "chapter": "social",
+      "title": "الحلفاء والتعاون والدعم المتبادل",
+      "sources": "D1 · بيوت 3 / 7 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          7,
+          9,
+          11
+        ],
+        "planets": [
+          "jupiter",
+          "venus"
+        ],
+        "charts": []
+      }
+    },
+    "travel-short": {
+      "mode": "individual",
+      "chapter": "travel",
+      "title": "السفر القصير والطويل",
+      "sources": "D1 · D4 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          9
+        ],
+        "planets": [
+          "mercury",
+          "jupiter"
+        ],
+        "charts": []
+      }
+    },
+    "travel-abroad": {
+      "mode": "individual",
+      "chapter": "travel",
+      "title": "الاغتراب والهجرة والبيئات الجديدة",
+      "sources": "D1 · D4 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "node"
+        ],
+        "charts": [
+          4
+        ]
+      }
+    },
+    "travel-home": {
+      "mode": "individual",
+      "chapter": "travel",
+      "title": "تغيير السكن والانتماء والاستقرار",
+      "sources": "D1 · D4 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          4,
+          12
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": [
+          4
+        ]
+      }
+    },
+    "travel-timing": {
+      "mode": "individual",
+      "chapter": "travel",
+      "title": "فترات الانتقال والسفر",
+      "sources": "D1 · D4 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          4,
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "node"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "wellbeing-routine": {
+      "mode": "individual",
+      "chapter": "wellbeing",
+      "title": "الروتين والعادات والراحة والعناية بالنفس",
+      "sources": "D1 · D6 · D8 · D30",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          6,
+          12
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "wellbeing-stress": {
+      "mode": "individual",
+      "chapter": "wellbeing",
+      "title": "الضغط والاستنزاف واستعادة التوازن",
+      "sources": "D1 · D6 · D8 · D30",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          8,
+          12
+        ],
+        "planets": [
+          "moon",
+          "mars",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "wellbeing-coping": {
+      "mode": "individual",
+      "chapter": "wellbeing",
+      "title": "التعامل مع الهروب والعادات المؤذية دون تشخيص",
+      "sources": "D1 · D6 · D8 · D30",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          8,
+          12
+        ],
+        "planets": [
+          "moon",
+          "node",
+          "ketu"
+        ],
+        "charts": []
+      }
+    },
+    "wellbeing-loss": {
+      "mode": "individual",
+      "chapter": "wellbeing",
+      "title": "الأزمات والخسائر والمرونة وإعادة بناء الذات",
+      "sources": "D1 · D6 · D8 · D30",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          8,
+          12
+        ],
+        "planets": [
+          "saturn",
+          "mars"
+        ],
+        "charts": [
+          8,
+          30
+        ]
+      }
+    },
+    "wellbeing-practice": {
+      "mode": "individual",
+      "chapter": "wellbeing",
+      "title": "خطوات عملية وتأملية داعمة للتوازن",
+      "sources": "D1 · D6 · D8 · D30",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          6,
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "jupiter",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "summary-1": {
+      "mode": "individual",
+      "chapter": "summary",
+      "title": "أقوى الدلالات",
+      "sources": "ربط الدلالات المتكررة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "summary-2": {
+      "mode": "individual",
+      "chapter": "summary",
+      "title": "المواهب الأساسية",
+      "sources": "ربط الدلالات المتكررة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "summary-3": {
+      "mode": "individual",
+      "chapter": "summary",
+      "title": "العقبات المحورية",
+      "sources": "ربط الدلالات المتكررة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "summary-4": {
+      "mode": "individual",
+      "chapter": "summary",
+      "title": "الفرص",
+      "sources": "ربط الدلالات المتكررة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "summary-5": {
+      "mode": "individual",
+      "chapter": "summary",
+      "title": "الدروس الكرمية",
+      "sources": "ربط الدلالات المتكررة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "summary-6": {
+      "mode": "individual",
+      "chapter": "summary",
+      "title": "الخلاصة الشخصية",
+      "sources": "ربط الدلالات المتكررة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "chemistry-1": {
+      "mode": "pair",
+      "chapter": "chemistry",
+      "title": "الكيمياء الجسدية",
+      "sources": "Mars · Venus · D1",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "chemistry-2": {
+      "mode": "pair",
+      "chapter": "chemistry",
+      "title": "الحميمية والرغبة",
+      "sources": "Mars · Venus · D1",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "chemistry-3": {
+      "mode": "pair",
+      "chapter": "chemistry",
+      "title": "الانجذاب مقابل الالتزام",
+      "sources": "Mars · Venus · D1",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "chemistry-boundaries": {
+      "mode": "pair",
+      "chapter": "chemistry",
+      "title": "الرغبات والحدود والانسجام الحميم لدى البالغين",
+      "sources": "Mars · Venus · D1",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          5,
+          7,
+          8,
+          12
+        ],
+        "planets": [
+          "mars",
+          "venus",
+          "moon"
+        ],
+        "charts": []
+      }
+    },
+    "emotions-1": {
+      "mode": "pair",
+      "chapter": "emotions",
+      "title": "الأمان العاطفي",
+      "sources": "Moon · Venus · Nakshatra",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "emotions-2": {
+      "mode": "pair",
+      "chapter": "emotions",
+      "title": "الاحتياجات المتبادلة",
+      "sources": "Moon · Venus · Nakshatra",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "emotions-3": {
+      "mode": "pair",
+      "chapter": "emotions",
+      "title": "التواصل",
+      "sources": "Moon · Venus · Nakshatra",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "emotions-conflict": {
+      "mode": "pair",
+      "chapter": "emotions",
+      "title": "الخلافات والتواصل وإصلاح سوء الفهم",
+      "sources": "Moon · Venus · Nakshatra",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          6,
+          7
+        ],
+        "planets": [
+          "mercury",
+          "mars",
+          "moon"
+        ],
+        "charts": []
+      }
+    },
+    "emotions-trust": {
+      "mode": "pair",
+      "chapter": "emotions",
+      "title": "الثقة والاحتياجات والحدود النفسية",
+      "sources": "Moon · Venus · Nakshatra",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          4,
+          7,
+          8
+        ],
+        "planets": [
+          "moon",
+          "venus",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "commitment-1": {
+      "mode": "pair",
+      "chapter": "commitment",
+      "title": "قابلية الالتزام",
+      "sources": "D1 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "commitment-2": {
+      "mode": "pair",
+      "chapter": "commitment",
+      "title": "طبيعة الشراكة",
+      "sources": "D1 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "commitment-3": {
+      "mode": "pair",
+      "chapter": "commitment",
+      "title": "الخصوصية والعلاقات غير التقليدية",
+      "sources": "D1 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "commitment-4": {
+      "mode": "pair",
+      "chapter": "commitment",
+      "title": "تحديات الاستقرار",
+      "sources": "D1 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "commitment-home": {
+      "mode": "pair",
+      "chapter": "commitment",
+      "title": "المنزل والعائلة وتوزيع المسؤوليات",
+      "sources": "D1 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          4,
+          7,
+          8
+        ],
+        "planets": [
+          "moon",
+          "venus",
+          "saturn"
+        ],
+        "charts": [
+          9
+        ]
+      }
+    },
+    "commitment-values": {
+      "mode": "pair",
+      "chapter": "commitment",
+      "title": "القيم والمعتقدات وأهداف الحياة المشتركة",
+      "sources": "D1 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          7,
+          9,
+          11
+        ],
+        "planets": [
+          "jupiter",
+          "venus"
+        ],
+        "charts": [
+          9
+        ]
+      }
+    },
+    "commitment-finance": {
+      "mode": "pair",
+      "chapter": "commitment",
+      "title": "الموارد المشتركة والمال وإدارة الخلافات العملية",
+      "sources": "D1 · D9",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          7,
+          8,
+          11
+        ],
+        "planets": [
+          "mercury",
+          "venus"
+        ],
+        "charts": []
+      }
+    },
+    "pairkarma-1": {
+      "mode": "pair",
+      "chapter": "pairkarma",
+      "title": "دروس العلاقة",
+      "sources": "Rahu · Ketu · Saturn",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "pairkarma-2": {
+      "mode": "pair",
+      "chapter": "pairkarma",
+      "title": "التعلق والصراع",
+      "sources": "Rahu · Ketu · Saturn",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "pairkarma-3": {
+      "mode": "pair",
+      "chapter": "pairkarma",
+      "title": "الغيرة والسيطرة",
+      "sources": "Rahu · Ketu · Saturn",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "traditional-1": {
+      "mode": "pair",
+      "chapter": "traditional",
+      "title": "أشتاكوتا غونا ميلان — Ashtakoota Guna Milan (36 Guna)",
+      "sources": "Ashtakoota · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "traditional-2": {
+      "mode": "pair",
+      "chapter": "traditional",
+      "title": "تاميل بوروتام — Tamil 10 Porutham",
+      "sources": "Ashtakoota · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "traditional-3": {
+      "mode": "pair",
+      "chapter": "traditional",
+      "title": "مانجليك الطرفين",
+      "sources": "Ashtakoota · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "traditional-4": {
+      "mode": "pair",
+      "chapter": "traditional",
+      "title": "الدلالات الداعمة والمعارضة",
+      "sources": "Ashtakoota · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      }
+    },
+    "traditional-nadi-bhakoot": {
+      "mode": "pair",
+      "chapter": "traditional",
+      "title": "نادي وبهاكوت: القواعد وشروط التخفيف",
+      "sources": "Ashtakoota · Manglik",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "يحتاج اعتماد شروط التخفيف التفصيلية لكل مدرسة؛ النتائج التقليدية موجودة بالأشتاكوتا"
+      }
+    },
+    "pairtime-1": {
+      "mode": "pair",
+      "chapter": "pairtime",
+      "title": "الفترات المرشحة للتقارب",
+      "sources": "Dasha · Gochar للطرفين",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "pairtime-2": {
+      "mode": "pair",
+      "chapter": "pairtime",
+      "title": "فترات التوتر",
+      "sources": "Dasha · Gochar للطرفين",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "pairtime-3": {
+      "mode": "pair",
+      "chapter": "pairtime",
+      "title": "تزامن الداشا",
+      "sources": "Dasha · Gochar للطرفين",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "pairtime-review": {
+      "mode": "pair",
+      "chapter": "pairtime",
+      "title": "تغير الأولويات وفترات إعادة تقييم الشراكة",
+      "sources": "Dasha · Gochar للطرفين",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          5,
+          7,
+          8,
+          10
+        ],
+        "planets": [
+          "venus",
+          "saturn"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "socialpair-friends": {
+      "mode": "pair",
+      "chapter": "socialpair",
+      "title": "الصداقة والتعاون والاهتمامات المشتركة",
+      "sources": "D1 للطرفين · بيوت 2 / 3 / 4 / 7 / 10 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          5,
+          11
+        ],
+        "planets": [
+          "moon",
+          "mercury"
+        ],
+        "charts": []
+      }
+    },
+    "socialpair-family": {
+      "mode": "pair",
+      "chapter": "socialpair",
+      "title": "العلاقات العائلية والأدوار والحدود",
+      "sources": "D1 للطرفين · بيوت 2 / 3 / 4 / 7 / 10 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          4,
+          7
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "socialpair-business": {
+      "mode": "pair",
+      "chapter": "socialpair",
+      "title": "الشراكات المهنية والمشروعات والمسؤوليات",
+      "sources": "D1 للطرفين · بيوت 2 / 3 / 4 / 7 / 10 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          7,
+          10,
+          11
+        ],
+        "planets": [
+          "mercury",
+          "saturn"
+        ],
+        "charts": [
+          10
+        ]
+      }
+    },
+    "socialpair-growth": {
+      "mode": "pair",
+      "chapter": "socialpair",
+      "title": "القيم وفرص النمو المتبادل",
+      "sources": "D1 للطرفين · بيوت 2 / 3 / 4 / 7 / 10 / 11",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          7,
+          9,
+          11
+        ],
+        "planets": [
+          "jupiter",
+          "venus"
+        ],
+        "charts": []
+      }
+    },
+    "annual-1": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "العودة الشمسية الفيدية",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-2": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "الداشا النشطة خلال السنة",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-3": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "العبورات السنوية",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-4": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "المال والمهنة",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-5": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "الحب والزواج",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-6": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "الفترات الداعمة والتحديات",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-7": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "مونثا — Muntha",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-8": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "تاجيكا — Tajika",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "annual-domains": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "البيت والعائلة والتعليم والسفر والمجتمع",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          4,
+          5,
+          9,
+          11
+        ],
+        "planets": [
+          "moon",
+          "jupiter"
+        ],
+        "charts": []
+      }
+    },
+    "annual-inner": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "الروحانية والضغط والعادات والنمو الشخصي",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          8,
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "annual-events": {
+      "mode": "forecast",
+      "chapter": "annual",
+      "title": "خط زمني للتحولات داخل السنة",
+      "sources": "Varshaphala · Dasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "رصد جميع أحداث العبور داخل الفترة لم يُربط بعد",
+        "timeline": true
+      }
+    },
+    "monthly-1": {
+      "mode": "forecast",
+      "chapter": "monthly",
+      "title": "الداشا الدقيقة",
+      "sources": "Pratyantardasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "monthly-2": {
+      "mode": "forecast",
+      "chapter": "monthly",
+      "title": "العبورات الشهرية",
+      "sources": "Pratyantardasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "monthly-3": {
+      "mode": "forecast",
+      "chapter": "monthly",
+      "title": "النوافذ الزمنية",
+      "sources": "Pratyantardasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "monthly-4": {
+      "mode": "forecast",
+      "chapter": "monthly",
+      "title": "الأبواب الأكثر تأثرًا",
+      "sources": "Pratyantardasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "monthly-domains": {
+      "mode": "forecast",
+      "chapter": "monthly",
+      "title": "الحب والعمل والموارد والعائلة والنمو الشخصي",
+      "sources": "Pratyantardasha · Gochar",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          4,
+          7,
+          10,
+          11
+        ],
+        "planets": [
+          "moon",
+          "venus",
+          "saturn"
+        ],
+        "charts": [],
+        "timeline": true
+      }
+    },
+    "saturn-1": {
+      "mode": "forecast",
+      "chapter": "saturn",
+      "title": "شاني سادي ساتي — Shani Sade Sati",
+      "sources": "Saturn · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "saturn-2": {
+      "mode": "forecast",
+      "chapter": "saturn",
+      "title": "بداية ونهاية المرحلة",
+      "sources": "Saturn · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "saturn-3": {
+      "mode": "forecast",
+      "chapter": "saturn",
+      "title": "دلالات الفترة",
+      "sources": "Saturn · Moon",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      }
+    },
+    "range-priorities": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "الحالة النفسية والأولويات",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          4
+        ],
+        "planets": [
+          "moon",
+          "sun"
+        ],
+        "charts": []
+      }
+    },
+    "range-love": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "الحب والزواج والشراكة",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          5,
+          7,
+          8
+        ],
+        "planets": [
+          "venus",
+          "moon"
+        ],
+        "charts": []
+      }
+    },
+    "range-work": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "المهنة والعمل والمشروعات",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          10,
+          11
+        ],
+        "planets": [
+          "mercury",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "range-money": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "المال والمكاسب والموارد",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          8,
+          11
+        ],
+        "planets": [
+          "jupiter",
+          "venus"
+        ],
+        "charts": []
+      }
+    },
+    "range-study": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "التعليم والمعرفة والمهارات",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          5,
+          9
+        ],
+        "planets": [
+          "mercury",
+          "jupiter"
+        ],
+        "charts": []
+      }
+    },
+    "range-family": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "المنزل والعائلة والمسؤوليات",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          4,
+          5
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "range-travel": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "السفر والانتقال",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          9,
+          12
+        ],
+        "planets": [
+          "moon",
+          "node"
+        ],
+        "charts": []
+      }
+    },
+    "range-social": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "الأصدقاء والعلاقات الاجتماعية",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          3,
+          7,
+          11
+        ],
+        "planets": [
+          "mercury",
+          "venus"
+        ],
+        "charts": []
+      }
+    },
+    "range-inner": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "الروحانية وتغير الأولويات",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          8,
+          9,
+          12
+        ],
+        "planets": [
+          "jupiter",
+          "ketu"
+        ],
+        "charts": []
+      }
+    },
+    "range-stress": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "الضغوط والعادات والتحديات",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          6,
+          8,
+          12
+        ],
+        "planets": [
+          "moon",
+          "saturn"
+        ],
+        "charts": []
+      }
+    },
+    "range-opportunities": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "الفرص والموضوعات الداعمة",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          2,
+          5,
+          9,
+          10,
+          11
+        ],
+        "planets": [
+          "jupiter",
+          "venus"
+        ],
+        "charts": []
+      }
+    },
+    "range-events": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "الأحداث الفلكية والتحولات داخل الفترة",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [],
+        "planets": [],
+        "charts": [],
+        "pending": "النسخة الحالية تعرض حدود الفترة والداشا؛ مسح أحداث العبور الداخلي يحتاج ربطًا"
+      }
+    },
+    "range-practical": {
+      "mode": "forecast",
+      "chapter": "range",
+      "title": "خطوات عملية ومراجعة الأولويات",
+      "sources": "Vimshottari · Gochar · الفترة المحددة",
+      "fields": {
+        "reading": "",
+        "support": "",
+        "examples": "",
+        "practice": "",
+        "timing": "",
+        "expert": ""
+      },
+      "evidence": {
+        "houses": [
+          1,
+          6,
+          10
+        ],
+        "planets": [
+          "mercury",
+          "saturn"
+        ],
+        "charts": []
+      }
+    }
+  }
+}

@@ -2,7 +2,19 @@
 "use strict";
 const P=root.AqStudioProvider, S=root.AqJyotishStudio;
 const pending="القواعد التفسيرية المتخصصة لم تُعتمد بعد. البيانات أدناه مراجع للخبير وليست حكمًا على حياة العميل.";
+// New template topics use declared, traceable evidence rather than an unrelated
+// legacy row or a fabricated interpretation. A blocked division does not hide D1.
+function declared(E,c,spec,F){
+ const r=[];
+ if(spec.houses?.length)r.push(...F.house(...spec.houses));
+ if(spec.planets?.length)r.push(...F.pl(...spec.planets));
+ for(const n of spec.charts||[]){try{r.push(...F.varga(n));}catch(e){r.push(["D"+n+" · غير متاح",e.message]);}}
+ if(spec.timeline)r.push(...P.lifeRows(E,c,1));
+ if(spec.pending)r.push(["حساب إضافي قيد الربط",spec.pending]);
+ return r.length?r:[["الحالة","قالب القراءة جاهز؛ ربط الأدلة المتخصصة قيد الاستكمال"]];
+}
 function individual(E,c,g,i,F,scope={}){
+ const spec=S.section("individual",g)?.topics[i]?.evidence;if(spec)return declared(E,c,spec,F);
  const {pl,house,varga,nk,dosha,yoga,dasha,active,sade,planet,map}=F, now=Date.now();
  const positions=()=>pl(...Object.keys(P.names));
  const asc=()=>house(1);
@@ -27,6 +39,7 @@ function individual(E,c,g,i,F,scope={}){
  return [];
 }
 function matching(E, a,b,result,g,i,F,G){
+ const spec=S.section("pair",g)?.topics[i]?.evidence;if(spec)return [["مرجع القراءة","مقارنة دلالات الطرفين؛ التفسير المركب قيد التحرير"],...declared(E,a,spec,F).map(([k,v])=>["أ · "+k,v]),...declared(E,b,spec,G).map(([k,v])=>["ب · "+k,v])];
  const compare=(...keys)=>["الطرف الأول","الطرف الثاني"].flatMap((label,j)=>(j?G:F).pl(...keys).map(([k,v])=>[label+" · "+k,v]));
  const houses=(...h)=>["الطرف الأول","الطرف الثاني"].flatMap((label,j)=>(j?G:F).house(...h).map(([k,v])=>[label+" · "+k,v]));
  const ash=()=>[["Ashtakoota",result.ashtakoot.total+" / 36"],...result.ashtakoot.rows.map(r=>[r.id,r.pts+" / "+r.max])];
@@ -45,6 +58,8 @@ function forecast(E,c,p,g,i,F){
  const V=E.AqVedic.T.LORDS;
  const intervals=()=>p.intervals.map(r=>[V[r.maha]+" / "+V[r.antar]+" / "+V[r.prat],P.date(r.s,p.tz)+" — "+P.date(r.e,p.tz)]);
  const transits=()=>[...p.first.map(x=>["البداية · "+P.names[x.key],P.signs[x.sign]+" · البيت "+x.house+" · "+P.degrees(x.lon%30)]),...p.last.map(x=>["النهاية · "+P.names[x.key],P.signs[x.sign]+" · البيت "+x.house+" · "+P.degrees(x.lon%30)])];
+ const spec=S.section("forecast",g)?.topics[i]?.evidence;
+ if(spec){const base=declared(E,c,{...spec,timeline:false},F),summary=["الفترات الدقيقة",p.intervals.length+" نطاقًا خلال الفترة المحسوبة؛ التفاصيل الزمنية في موضوع الأحداث أو الداشا"];return [["الفترة المحددة",P.date(p.start,p.tz)+" — "+P.date(p.end,p.tz)+" (النهاية غير مشمولة)"],...base,...(spec.pending?[...intervals(),...transits()]:[summary,...transits().filter(([k])=>(spec.planets||[]).some(x=>k.endsWith(P.names[x])))])];}
  if(g==="saturn")return F.sade();
  if(g==="monthly")return i===0||i===2?intervals():transits();
  if(g==="annual"){if([1,5].includes(i))return intervals();if([2,3,4].includes(i))return [...(i===3?F.house(2,10,11):i===4?F.house(5,7):[]),...transits()];const a=p.annual();if(i===6)return [["Muntha",Object.entries(a.muntha).map(([k,v])=>k+": "+(Number.isInteger(v)?v:String(v))).join(" · ")]];if(i===7)return [["Tajika","الحاكم والاتصالات من محرك العودة السنوية"],["عدد الاتصالات",a.aspects.length]];return [["العودة الشمسية",P.date(a.returnMs,p.tz)],["العودة التالية",P.date(a.nextMs,p.tz)],["المكان",c.input.city],["النظام",a.convention]];}

@@ -13,3 +13,17 @@ assert.equal(S.fromNatal(strict,fresh).chart(1).items[0].lon,31);
 assert.equal(verified,1);
 assert.throws(()=>S.fromNatal({...strict,AqEam:{...strict.AqEam,siderealChart(){throw Error("strict failure")}}},fresh),/strict failure/);
 console.log("PASS: explicit natal conversion contract and fail-closed provider boundary.");
+const template=require("./studio-reading-template.json");
+assert.equal(Object.keys(template.entries).length,entries.length);
+for (const [mode,groups] of Object.entries(S.catalog)){
+ const presets=S.presets(mode);assert.equal(new Set(presets.map(p=>p.id)).size,presets.length);
+ for(const p of presets){const ids=S.presetTopics(mode,p.id);assert.ok(ids.length);assert.equal(S.select(mode,ids).length,ids.length);}
+ for(const g of groups)for(const t of g.topics){
+ const f=S.readingSlots(g,t);assert.equal(new Set(f.map(x=>x.id)).size,f.length);
+ assert.equal(template.entries[t.id].mode,mode);assert.equal(template.entries[t.id].chapter,g.id);
+ assert.deepEqual(Object.keys(template.entries[t.id].fields),f.map(x=>x.id));assert.ok(Object.values(template.entries[t.id].fields).every(v=>v===""));
+ }
+}
+assert.equal(entries.length,236);
+assert.equal(S.catalog.individual.length,16);assert.equal(S.catalog.pair.length,7);assert.equal(S.catalog.forecast.length,4);
+console.log("PASS: 236 stable editorial destinations and 40 report presets across all three modes.");

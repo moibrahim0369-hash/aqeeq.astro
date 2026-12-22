@@ -30,17 +30,36 @@ function pair(engine,a,b,groomIsA){
  const make=x=>{const p=k=>x.sid.bodies.find(y=>y.key===k)?.lon;return {known:true,asc:x.sid.asc,moon:p("moon"),mars:p("mars"),jupiter:p("jupiter")}};
  return required(engine.AqVedicCompat,"AqVedicCompat").compute(make(a),make(b),{groomIsA});
 }
+function periodWindow(engine,ctx,start,end,{year=null,month=null,loc=null}={}){
+ const A=engine.Astro,tz=ctx.input.tz;
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end<=ctx.natal.utcMs)throw Error("الفترة غير صحيحة أو قبل الميلاد.");
+ const anchor=Math.max(start,ctx.natal.utcMs);
+ const keys=["sun","moon","mars","mercury","jupiter","venus","saturn","node"];
+ const at=ms=>keys.map(k=>{const l=A.siderealLongitudeAt(k,ms),s=Math.floor(l/30);return {key:k,lon:l,sign:s,house:(s-Math.floor(ctx.sid.asc/30)+12)%12+1}});
+ let v=null;const annual=()=>{if(!year)throw Error("اختر سنة للعودة الشمسية");return v??(v=ctx.adapter.annual(year,loc||{lat:ctx.input.lat,lon:ctx.input.lon}));};
+ const intervals=[];for(const d of ctx.adapter.dashas())if(d.s<end&&d.e>anchor)for(const a of engine.AqVedic.antars(d))if(a.s<end&&a.e>anchor)for(const p of engine.AqVedic.pratyantars(a))if(p.s<end&&p.e>anchor)intervals.push({maha:d.lord,antar:a.lord,prat:p.lord,s:Math.max(p.s,anchor),e:Math.min(p.e,end)});
+ return {year,month,start:anchor,end,first:at(anchor),last:at(end-1),intervals,annual,tz};
+}
 function period(engine,ctx,year,month,loc){
  const y=Number(year),m=Number(month||1),tz=ctx.input.tz;
  if(!Number.isInteger(y)||y<1900||y>2100||!Number.isInteger(m)||m<1||m>12)throw Error("حدد فترة صحيحة.");
  const A=engine.Astro,start=A.localToUtcMs(y,m,1,0,0,tz,"compatible"),end=month?A.localToUtcMs(m===12?y+1:y,m===12?1:m+1,1,0,0,tz,"compatible"):A.localToUtcMs(y+1,1,1,0,0,tz,"compatible");
- if(end<=ctx.natal.utcMs)throw Error("الفترة قبل الميلاد.");
- const anchor=Math.max(start,ctx.natal.utcMs);
- const keys=["sun","moon","mars","mercury","jupiter","venus","saturn","node"];
- const at=ms=>keys.map(k=>{const l=A.siderealLongitudeAt(k,ms),s=Math.floor(l/30);return {key:k,lon:l,sign:s,house:(s-Math.floor(ctx.sid.asc/30)+12)%12+1}});
- let v=null;const annual=()=>v??(v=ctx.adapter.annual(y,loc||{lat:ctx.input.lat,lon:ctx.input.lon}));
- const intervals=[];for(const d of ctx.adapter.dashas())if(d.s<end&&d.e>anchor)for(const a of engine.AqVedic.antars(d))if(a.s<end&&a.e>anchor)for(const p of engine.AqVedic.pratyantars(a))if(p.s<end&&p.e>anchor)intervals.push({maha:d.lord,antar:a.lord,prat:p.lord,s:Math.max(p.s,anchor),e:Math.min(p.e,end)});
- return {year:y,month:month?m:null,start:anchor,end,first:at(anchor),last:at(end-1),intervals,annual,tz};
+ return periodWindow(engine,ctx,start,end,{year:y,month:month?m:null,loc});
+}
+function calendarRange(engine,ctx,kind,startText,endText,now=Date.now()){
+ const tz=ctx.input.tz, A=engine.Astro;
+ const dayParts=ms=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(ms);return ["year","month","day"].map(k=>Number(p.find(x=>x.type===k).value));};
+ const parse=text=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(text||"");if(!m)throw Error("حدد تاريخ بداية ونهاية صالحين");const v=m.slice(1).map(Number), check=new Date(Date.UTC(v[0],v[1]-1,v[2]));if(v[0]<1900||v[0]>2100||check.getUTCFullYear()!==v[0]||check.getUTCMonth()!==v[1]-1||check.getUTCDate()!==v[2])throw Error("تاريخ غير صحيح");return v;};
+ const shift=(p,days)=>{let d=new Date(Date.UTC(p[0],p[1]-1,p[2]+days));return [d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
+ const shiftMonth=(p,n)=>{let d=new Date(Date.UTC(p[0],p[1]-1+n,1));let y=d.getUTCFullYear(),m=d.getUTCMonth()+1;return [y,m,Math.min(p[2],new Date(Date.UTC(y,m,0)).getUTCDate())]};
+ const local=p=>A.localToUtcMs(...p,0,0,tz,"compatible");
+ let a,b;
+ if(kind==="today"||kind==="tomorrow"){a=shift(dayParts(now),kind==="tomorrow"?1:0);b=shift(a,1);}
+ else if(kind==="custom"||kind==="multi"){a=parse(startText);b=shift(parse(endText),1);}
+ else {a=startText?parse(startText):dayParts(now);if(kind==="week")b=shift(a,7);else if(kind==="month")b=shiftMonth(a,1);else if(kind==="quarter")b=shiftMonth(a,3);else if(kind==="half")b=shiftMonth(a,6);else if(kind==="year")b=shiftMonth(a,12);else throw Error("نوع الفترة غير معروف");}
+ const start=local(a),end=local(b);
+ if(end-start>3660*864e5)throw Error("الفترة المخصصة لا تتجاوز عشر سنوات في هذه النسخة");
+ return periodWindow(engine,ctx,start,end);
 }
 // Interpret domain activation from the natal house occupied and houses ruled by each
 // period lord. Keep this separate from predictive rules: no event or probability is inferred.
@@ -91,5 +110,5 @@ function facts(engine,ctx){
  let sadeCache;const sade=()=>{const x=sadeCache??(sadeCache=engine.AqStudioNative.sadeCycles({ch:ctx.sid}));return [["الحالة الآن",x.active<0?"خارج المراحل النشطة":"المرحلة "+(x.active+1)],...x.cl.flatMap((c,i)=>c.ph.flatMap((l,j)=>l.map(p=>["دورة "+(i+1)+" · المرحلة "+(j+1),date(p.s,ctx.input.tz)+" — "+date(p.e,ctx.input.tz)])))];};
  return {map,pl,house,varga,nk,dosha,yoga,dasha,active,sade,placement,planet};
 }
-return {revision,signs,names,date,degrees,build,pair,period,facts,lifePeriods,lifeRows};
+return {revision,signs,names,date,degrees,build,pair,period,calendarRange,facts,lifePeriods,lifeRows};
 });

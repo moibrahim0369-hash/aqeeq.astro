@@ -15,3 +15,12 @@ body{background:#f6f0e5}
 
 /* Period evidence preserves distinct lord indicators on screen and in print. */
 .jFacts dd{white-space:pre-line;overflow-wrap:anywhere}
+/* Same visual language for the editorial slots and the printable draft. */
+.jEditor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.jEditor label:first-child,.jEditor label:last-child{grid-column:1/-1}
+.jEditor textarea{display:block;margin-top:4px;resize:vertical;min-height:68px}
+.jRange{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px}
+.jRangeDates{margin-top:10px}.jBookSlot{margin:12px 0}
+.jBookSlot h4{font-size:14px;color:var(--gold);margin:0 0 5px;break-after:avoid}
+.jBookSlot p{margin:0 0 8px}.jBookSlot .jMissing{border-inline-start:2px solid var(--line);padding-inline-start:9px}
+@media(max-width:540px){.jEditor{grid-template-columns:minmax(0,1fr)}.jEditor label{grid-column:1/-1}}

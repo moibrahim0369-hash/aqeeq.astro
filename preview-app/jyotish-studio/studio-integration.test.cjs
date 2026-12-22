@@ -53,3 +53,16 @@ for(const [mode,groups] of Object.entries(S.catalog))for(const g of groups)for(l
 console.log('Evidence exceptions:',exceptions);assert.deepEqual(exceptions,[]);
 const sade=sb.AqStudioNative.sadeCycles({ch:a.sid});assert.ok(sade.cl.length>0);assert.ok(sade.cl.every(c=>c.ph.every(p=>p.length)));
 assert.equal(sb.AqStudioNative.revision,'lahiri-mean-v2');console.log('PASS: real engine, civil time, charts, pair, forecasts, evidence, Sade Sati.');
+const today=P.calendarRange(sb,a,"today","","",Date.parse("2027-01-01T10:00:00Z"));
+assert.equal(today.start,sb.Astro.localToUtcMs(2027,1,1,0,0,"Africa/Cairo","compatible"));
+const week=P.calendarRange(sb,a,"week","2027-01-01","");
+assert.equal(week.end,sb.Astro.localToUtcMs(2027,1,8,0,0,"Africa/Cairo","compatible"));
+const custom=P.calendarRange(sb,a,"custom","2027-01-03","2027-01-05");
+assert.equal(custom.end,sb.Astro.localToUtcMs(2027,1,6,0,0,"Africa/Cairo","compatible"));
+assert.ok(custom.intervals.length);
+assert.throws(()=>P.calendarRange(sb,a,"custom","2027-03-01","2027-02-01"));
+assert.throws(()=>P.calendarRange(sb,a,"custom","2027-02-30","2027-03-30"));
+assert.throws(()=>P.calendarRange(sb,a,"multi","2027-01-01","2040-01-01"));
+const rangeRows=E.forecast(sb,a,custom,"range",0,F);
+assert.ok(rangeRows.some(x=>x[0]==="الفترة المحددة"));
+console.log("PASS: daily, weekly, custom and invalid date ranges.");

@@ -2,9 +2,161 @@
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.AqJyotishStudio=api;})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
 const raw={"individual":[["charts","الخرائط والحسابات","orbit","D1 · Vargas · Shadbala · Ashtakavarga",["الخريطة الميلادية D1","خريطتا الشمس والقمر","الخرائط التقسيمية المتاحة حتى D60","مواقع الكواكب والدرجات","الناكشاترا والبادة","حكام البيوت والنظرات الفيدية","قوة الكواكب — Shadbala","نقاط الأبراج — Ashtakavarga","الكرامات واليوغات","البانتشانغا — Panchanga (يتطلب ربطًا)","أرودها لاغنا — Arudha Lagna (يتطلب تحققًا)","حالات الكواكب — Avasthas (يتطلب تحققًا)"]],["birth","الميلاد والطفولة والجذور الأولى","birth","D1 · D12 · Lagna · Moon",["الطالع وطبيعة البدايات","الشمس والقمر عند الميلاد","المريخ والطاقة المبكرة","الناكشاترا وظروف النشأة","البيئة العائلية والأمان المبكر","البيوت الأول والرابع والثامن والثاني عشر","التوقيت المبكر من الداشا","حدود استنتاج ظروف الولادة من الخريطة","جانما ناكشاترا — Janma Nakshatra","تيثي الميلاد — Janma Tithi (يتطلب ربطًا)"]],["identity","الشخصية والهوية والأسرار النفسية","person","D1 · Chandra · Surya",["الطالع وحاكمه","الشمس — الهوية والإرادة","القمر — النفس والمشاعر","المريخ — الدافع والغضب","عطارد — العقل والتواصل","المشتري — الحكمة والمعتقدات","الزهرة — الحب والقيم","زحل — المسؤولية والقيود","راهو — الرغبات والطموح","كيتو — الانفصال والتجارب المألوفة","الشخصية الخفية والظل","المواهب والمخاوف والعقبات"]],["love","الزواج والمصير العاطفي","heart","D1 · D9 · Dasha · Manglik",["طبيعة الشخص في الحب","الانجذاب الجنسي والعاطفي","صفات الشريك المحتمل","ظروف التعارف","الحب والزواج التقليدي","الخصوصية والعلاقات غير التقليدية","تأخر الزواج","تحديات الاستقرار والانفصال","النافامشا D9","داراكاراكا وأوبابادا لاغنا — Darakaraka / Upapada Lagna (يتطلب تحققًا)","الفترات المرشحة للارتباط","الحياة الزوجية"]],["karma","الكارما والأجداد","karma","D1 · D12 · D60",["راهو وكيتو — العقدتان القمريتان","كارما زحل — Shani","دال الروح — Atmakaraka","كارما الأجداد — Pitru Dosha","الموروث العائلي","التعلق والتحرر","الاختبارات المتكررة","D60 — الأنماط العميقة (مشروط بدقة الوقت)"]],["dosha","الدوشا واليوغات والعقبات","shield","Dosha · Yoga · Moksha",["Manglik Dosha","Pitru Dosha","Kaal Sarpa Yoga","Guru Chandal Yoga","Grahan Dosha","Shrapit Yoga","Kemadruma Yoga","شروط التخفيف والإلغاء","اليوغات الداعمة"]],["wealth","المال والثروة والممتلكات","coins","D1 · D2 · D4 · D11",["خريطة الثروة D2","مصادر المال","يوغات الثروة — Dhana Yoga","المال المشترك والميراث","العقبات والأنماط المالية","العمل الحر والتجارة","المكاسب والممتلكات","الفترات الداعمة ماليًا"]],["career","المهنة والسلطة والمكانة","career","D1 · D5 · D10 · Shadbala",["الخريطة المهنية D10","المجالات المهنية","المواهب العملية","القيادة والسلطة","الشهرة والظهور","الوظيفة والعمل الحر","العلاقة بالمؤسسات","العقبات والتحولات المهنية"]],["family","العائلة والأجداد والأبناء","family","D1 · D3 · D4 · D7 · D12",["العلاقة بالأم","العلاقة بالأب","الإخوة والأقارب","الموروث الأسري","الأبوة والأمومة","الأبناء والإبداع","المنزل والسكن والاستقرار"]],["spirit","الروحانية والأسرار الباطنية","moon","D1 · D9 · D20 · Moksha",["الخريطة الروحية D20","الدارما ورسالة الحياة","الموكشا والتحرر","الحدس والحساسية الروحية","التعلق والاستنزاف","الخوف من الحسد والطاقات السلبية","الحدود الشخصية","الانجذاب للعلوم الباطنية","العقبات الروحية","الممارسات التأملية"]],["education","التعليم والمعرفة والمواهب","book","D1 · D24 · Mercury · Jupiter",["خريطة التعليم D24","قدرات التعلم","المواهب الفكرية والإبداعية","التخصص والمعرفة","العقبات الدراسية","التعليم ونقل المعرفة"]],["cycles","دورات العمر والتحولات المصيرية","time","Vimshottari · Sade Sati · Gochar",["الداشا الكبرى Mahadasha","الداشا الفرعية Antardasha","الداشا الدقيقة Pratyantardasha","المراحل العمرية الرئيسية","دورات سادي ساتي","الفترات الداعمة للزواج والمال والمهنة","الفترات الأكثر تحديًا","التحولات والدروس","تشَرا داشا — Chara Dasha (مرحلة لاحقة)","يوغيني داشا — Yogini Dasha (مرحلة لاحقة)"]],["summary","الخلاصة الكبرى للخريطة","book","ربط الدلالات المتكررة",["أقوى الدلالات","المواهب الأساسية","العقبات المحورية","الفرص","الدروس الكرمية","الخلاصة الشخصية"]]],"pair":[["chemistry","الانجذاب الجنسي والجسدي","heart","Mars · Venus · D1",["الكيمياء الجسدية","الحميمية والرغبة","الانجذاب مقابل الالتزام"]],["emotions","التوافق العاطفي والنفسي","person","Moon · Venus · Nakshatra",["الأمان العاطفي","الاحتياجات المتبادلة","التواصل"]],["commitment","الزواج والاستمرارية","heart","D1 · D9",["قابلية الالتزام","طبيعة الشراكة","الخصوصية والعلاقات غير التقليدية","تحديات الاستقرار"]],["pairkarma","التوافق الكرمي والصراعات","karma","Rahu · Ketu · Saturn",["دروس العلاقة","التعلق والصراع","الغيرة والسيطرة"]],["traditional","التوافق الزوجي التقليدي","shield","Ashtakoota · Manglik",["أشتاكوتا غونا ميلان — Ashtakoota Guna Milan (36 Guna)","تاميل بوروتام — Tamil 10 Porutham","مانجليك الطرفين","الدلالات الداعمة والمعارضة"]],["pairtime","توقيت التحولات في العلاقة","time","Dasha · Gochar للطرفين",["الفترات المرشحة للتقارب","فترات التوتر","تزامن الداشا"]]],"forecast":[["annual","القراءة السنوية","time","Varshaphala · Dasha · Gochar",["العودة الشمسية الفيدية","الداشا النشطة خلال السنة","العبورات السنوية","المال والمهنة","الحب والزواج","الفترات الداعمة والتحديات","مونثا — Muntha","تاجيكا — Tajika"]],["monthly","القراءة الشهرية","time","Pratyantardasha · Gochar",["الداشا الدقيقة","العبورات الشهرية","النوافذ الزمنية","الأبواب الأكثر تأثرًا"]],["saturn","سادي ساتي ودورات زحل","moon","Saturn · Moon",["شاني سادي ساتي — Shani Sade Sati","بداية ونهاية المرحلة","دلالات الفترة"]]]};
-const catalog=Object.fromEntries(Object.entries(raw).map(([mode,groups])=>[mode,groups.map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics:topics.map((title,i)=>({id:id+"-"+(i+1),title}))}))]));
+// Additive editorial inventory. Existing positional IDs never move; every new
+// topic has an explicit durable key and a declared evidence route.
+const topic=(id,title,houses=[],planets=[],charts=[],extra={})=>({id,title,evidence:{houses,planets,charts,...extra}});
+const additions={
+ birth:[topic("birth-childhood-phases","مراحل الطفولة والتحولات المبكرة",[1,4,9],["moon","saturn"],[12],{timeline:true})],
+ identity:[
+ topic("identity-defenses","ردود الفعل وآليات الدفاع",[1,4,8,12],["moon","mars","saturn"]),
+ topic("identity-rejection","التعامل مع الرفض والخوف من الفشل",[1,5,8],["moon","saturn"]),
+ topic("identity-attachment","التعلق والاستقلال والحدود النفسية",[1,7,12],["moon","venus","node"]),
+ topic("identity-contradictions","التناقضات الخفية وصورة الذات أمام الناس",[1,10,11],["sun","moon"]),
+ topic("identity-resilience","المرونة وتطوير الذات واستعادة القوة",[3,6,8],["mars","saturn","jupiter"])],
+ love:[
+ topic("love-language","لغة الحب والاحتياجات العاطفية",[5,7],["moon","venus"],[9]),
+ topic("love-boundaries","الثقة والغيرة والخصوصية والحدود",[7,8,12],["moon","mars","venus"]),
+ topic("love-intimacy","الحميمية لدى البالغين والانسجام والاختلافات",[5,7,8,12],["venus","mars"],[9]),
+ topic("love-recovery","التعافي بعد الانفصال وإعادة بناء العلاقة",[7,8,12],["moon","saturn"]),
+ topic("love-partner-responsibility","المسؤوليات المشتركة والقيم والحياة المنزلية",[4,7,8],["venus","jupiter"],[9])],
+ karma:[
+ topic("karma-maternal-paternal","الموروث من جهتي الأم والأب",[4,9,12],["moon","sun","saturn"],[12,40,45]),
+ topic("karma-choices","الاختيارات المتكررة والمسؤولية الشخصية",[1,6,8,12],["saturn","node","ketu"])],
+ wealth:[
+ topic("wealth-spending","الإنفاق والادخار وإدارة الموارد",[2,6,11,12],["venus","saturn"],[2]),
+ topic("wealth-debt","الالتزامات والديون والمخاطر المالية",[2,6,8,12],["saturn","mars"]),
+ topic("wealth-income-types","أنواع المكاسب: المال والمعرفة والعلاقات والمكانة",[2,9,10,11],["jupiter","mercury"],[2,11]),
+ topic("wealth-assets","الممتلكات والإرث والموارد العائلية المشتركة",[2,4,8],["moon","jupiter"],[4])],
+ career:[
+ topic("career-digital","السوشيال ميديا وصناعة المحتوى والجمهور",[3,5,10,11],["mercury","venus","node"],[10]),
+ topic("career-enterprise","ريادة الأعمال والمشروعات والاستقلال المهني",[2,3,7,10,11],["mars","mercury"],[10]),
+ topic("career-employment","الوظيفة والمؤسسات والإدارة والمسؤولية",[6,10,11],["sun","saturn"],[10]),
+ topic("career-fields","التجارة والتعليم والفنون والتقنية والمجالات المتخصصة",[3,5,9,10],["mercury","venus","jupiter"],[10]),
+ topic("career-partners","العلاقات المهنية والتحالفات والشراكات",[7,10,11],["mercury","jupiter"],[10])],
+ family:[topic("family-roles","الأدوار الأسرية والرعاية والمسؤوليات",[2,4,5,7],["moon","jupiter"],[7,12])],
+ spirit:[
+ topic("spirit-beliefs","المعتقدات والشك وتغير الرؤية الدينية والفكرية",[9,12],["jupiter","saturn","ketu"],[20]),
+ topic("spirit-meaning","القيم والمعنى والخدمة والتحول الداخلي",[5,9,12],["jupiter","ketu"],[20]),
+ topic("spirit-practice","ممارسات تأملية وعملية للتوازن والمسؤولية",[6,9,12],["moon","saturn"],[20])],
+ education:[
+ topic("education-interruption","استمرارية الدراسة والانقطاع والعودة للتعلم",[4,5,9],["mercury","saturn"],[24],{timeline:true}),
+ topic("education-skills","التعلم الذاتي والتأهيل المهني والمهارات الرقمية",[3,6,9,10],["mercury","jupiter"],[24])],
+ cycles:[
+ topic("cycles-childhood","فترات الطفولة والنضج وتغير الأولويات",[1,4,5],["moon","saturn"],[],{timeline:true}),
+ topic("cycles-education","فترات الدراسة والتعلم وإعادة التوجيه",[4,5,9],["mercury","jupiter"],[],{timeline:true}),
+ topic("cycles-love","فترات التقارب والارتباط وإعادة تقييم العلاقات",[5,7,8],["venus","saturn"],[],{timeline:true}),
+ topic("cycles-money","فترات الموارد والمكاسب وطبيعتها",[2,8,11],["jupiter","venus"],[],{timeline:true}),
+ topic("cycles-career","فترات العمل والظهور والتحولات المهنية",[6,10,11],["sun","saturn"],[],{timeline:true}),
+ topic("cycles-travel","فترات السفر والانتقال وتغيير البيئة",[3,4,9,12],["moon","node"],[],{timeline:true}),
+ topic("cycles-beliefs","فترات البحث عن المعنى والتحول الداخلي",[8,9,12],["jupiter","ketu"],[],{timeline:true}),
+ topic("cycles-planetary","دورات المشتري وزحل والعقد القمرية وتفعيل اليوغات",[],[],[],{pending:"حساب دورات إضافية وتفعيل اليوغات زمنيًا لم يُربط بعد"})],
+ charts:[
+ topic("charts-bhava","Bhava Chalit والبيوت المتقدمة",[],[],[],{pending:"يحتاج حساب Bhava Chalit مستقلًا ومراجعة منهج البيوت"}),
+ topic("charts-jaimini","Jaimini · Karakamsha · Chara Karakas · Upapada",[],[],[],{pending:"تحتاج الحسابات الجايمينية المتقدمة ربطًا واختبارًا"}),
+ topic("charts-strengths","Bhava Bala · Vimsopaka · Ishta / Kashta",[],[],[],{pending:"تحتاج مؤشرات القوة الإضافية قواعد موثقة"}),
+ topic("charts-special-lagnas","Hora / Ghati / Bhava / Indu Lagna · Upagrahas",[],[],[],{pending:"تحتاج الطوالع الخاصة وUpagrahas ربطًا"}),
+ topic("charts-relations","العلاقات الطبيعية والمؤقتة والكرامات والاحتراق والتراجع",[1,10],["sun","moon","mars","mercury","jupiter","venus","saturn"],[],{pending:"العلاقات المؤقتة والاحتراق التفصيلي تحتاج اعتمادًا إضافيًا"})],
+ chemistry:[topic("chemistry-boundaries","الرغبات والحدود والانسجام الحميم لدى البالغين",[5,7,8,12],["mars","venus","moon"])],
+ emotions:[
+ topic("emotions-conflict","الخلافات والتواصل وإصلاح سوء الفهم",[3,6,7],["mercury","mars","moon"]),
+ topic("emotions-trust","الثقة والاحتياجات والحدود النفسية",[4,7,8],["moon","venus","saturn"])],
+ commitment:[
+ topic("commitment-home","المنزل والعائلة وتوزيع المسؤوليات",[4,7,8],["moon","venus","saturn"],[9]),
+ topic("commitment-values","القيم والمعتقدات وأهداف الحياة المشتركة",[7,9,11],["jupiter","venus"],[9]),
+ topic("commitment-finance","الموارد المشتركة والمال وإدارة الخلافات العملية",[2,7,8,11],["mercury","venus"])],
+ traditional:[topic("traditional-nadi-bhakoot","نادي وبهاكوت: القواعد وشروط التخفيف",[],[],[],{pending:"يحتاج اعتماد شروط التخفيف التفصيلية لكل مدرسة؛ النتائج التقليدية موجودة بالأشتاكوتا"})],
+ pairtime:[topic("pairtime-review","تغير الأولويات وفترات إعادة تقييم الشراكة",[5,7,8,10],["venus","saturn"],[],{timeline:true})],
+ annual:[
+ topic("annual-domains","البيت والعائلة والتعليم والسفر والمجتمع",[3,4,5,9,11],["moon","jupiter"]),
+ topic("annual-inner","الروحانية والضغط والعادات والنمو الشخصي",[6,8,9,12],["moon","saturn"]),
+ topic("annual-events","خط زمني للتحولات داخل السنة",[],[],[],{pending:"رصد جميع أحداث العبور داخل الفترة لم يُربط بعد",timeline:true})],
+ monthly:[topic("monthly-domains","الحب والعمل والموارد والعائلة والنمو الشخصي",[2,4,7,10,11],["moon","venus","saturn"],[],{timeline:true})]
+};
+const extraGroups={
+ individual:[
+ ["social","الأصدقاء والمجتمع والمنافسة","person","D1 · بيوت 3 / 7 / 11",[
+ topic("social-friends","الصداقات والانتماء والثقة",[3,7,11],["moon","mercury"]),
+ topic("social-network","الشبكات المهنية والجمهور والتأثير",[3,10,11],["mercury","sun","node"],[10]),
+ topic("social-competition","المنافسة والخصومات وإدارة الحدود",[6,7,11],["mars","saturn"]),
+ topic("social-support","الحلفاء والتعاون والدعم المتبادل",[7,9,11],["jupiter","venus"])]],
+ ["travel","السفر والهجرة والسكن والاغتراب","orbit","D1 · D4 · D9",[
+ topic("travel-short","السفر القصير والطويل",[3,9],["mercury","jupiter"]),
+ topic("travel-abroad","الاغتراب والهجرة والبيئات الجديدة",[9,12],["moon","node"],[4]),
+ topic("travel-home","تغيير السكن والانتماء والاستقرار",[4,12],["moon","saturn"],[4]),
+ topic("travel-timing","فترات الانتقال والسفر",[3,4,9,12],["moon","node"],[],{timeline:true})]],
+ ["wellbeing","العافية والعادات والضغوط والتحولات","shield","D1 · D6 · D8 · D30",[
+ topic("wellbeing-routine","الروتين والعادات والراحة والعناية بالنفس",[1,6,12],["moon","saturn"]),
+ topic("wellbeing-stress","الضغط والاستنزاف واستعادة التوازن",[6,8,12],["moon","mars","saturn"]),
+ topic("wellbeing-coping","التعامل مع الهروب والعادات المؤذية دون تشخيص",[6,8,12],["moon","node","ketu"]),
+ topic("wellbeing-loss","الأزمات والخسائر والمرونة وإعادة بناء الذات",[6,8,12],["saturn","mars"],[8,30]),
+ topic("wellbeing-practice","خطوات عملية وتأملية داعمة للتوازن",[1,6,9,12],["moon","jupiter","saturn"])]]
+ ],
+ pair:[
+ ["socialpair","الصداقة والعلاقات العائلية والمهنية","person","D1 للطرفين · بيوت 2 / 3 / 4 / 7 / 10 / 11",[
+ topic("socialpair-friends","الصداقة والتعاون والاهتمامات المشتركة",[3,5,11],["moon","mercury"]),
+ topic("socialpair-family","العلاقات العائلية والأدوار والحدود",[2,4,7],["moon","saturn"]),
+ topic("socialpair-business","الشراكات المهنية والمشروعات والمسؤوليات",[2,7,10,11],["mercury","saturn"],[10]),
+ topic("socialpair-growth","القيم وفرص النمو المتبادل",[7,9,11],["jupiter","venus"])]]
+ ],
+ forecast:[
+ ["range","القراءة اليومية والأسبوعية والفترات المخصصة","time","Vimshottari · Gochar · الفترة المحددة",[
+ topic("range-priorities","الحالة النفسية والأولويات",[1,4],["moon","sun"]),
+ topic("range-love","الحب والزواج والشراكة",[5,7,8],["venus","moon"]),
+ topic("range-work","المهنة والعمل والمشروعات",[6,10,11],["mercury","saturn"]),
+ topic("range-money","المال والمكاسب والموارد",[2,8,11],["jupiter","venus"]),
+ topic("range-study","التعليم والمعرفة والمهارات",[3,5,9],["mercury","jupiter"]),
+ topic("range-family","المنزل والعائلة والمسؤوليات",[2,4,5],["moon","saturn"]),
+ topic("range-travel","السفر والانتقال",[3,9,12],["moon","node"]),
+ topic("range-social","الأصدقاء والعلاقات الاجتماعية",[3,7,11],["mercury","venus"]),
+ topic("range-inner","الروحانية وتغير الأولويات",[8,9,12],["jupiter","ketu"]),
+ topic("range-stress","الضغوط والعادات والتحديات",[6,8,12],["moon","saturn"]),
+ topic("range-opportunities","الفرص والموضوعات الداعمة",[2,5,9,10,11],["jupiter","venus"]),
+ topic("range-events","الأحداث الفلكية والتحولات داخل الفترة",[],[],[],{pending:"النسخة الحالية تعرض حدود الفترة والداشا؛ مسح أحداث العبور الداخلي يحتاج ربطًا"}),
+ topic("range-practical","خطوات عملية ومراجعة الأولويات",[1,6,10],["mercury","saturn"])]]
+ ]
+};
+const catalog=Object.fromEntries(Object.entries(raw).map(([mode,groups])=>{
+ const base=groups.map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics:[...topics.map((title,i)=>({id:id+"-"+(i+1),title})),...(additions[id]||[])]}));
+ const extra=extraGroups[mode].map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics}));
+ // Put the new individual life domains before the existing summary, keeping its ID.
+ if(mode==="individual")base.splice(base.findIndex(g=>g.id==="summary"),0,...extra);else base.push(...extra);
+ return [mode,base];
+}));
 const names={individual:"كتاب المصير الفيدي الشامل",pair:"كتاب المصير العاطفي المشترك",forecast:"التوقعات الفيدية الشخصية"};
-const reportNames={charts:"الملف الحسابي الفيدي",birth:"الميلاد والجذور الأولى",identity:"أسرار الشخصية الفيدية",love:"أسرار الزواج والمصير العاطفي",karma:"كتاب الكارما والأجداد",dosha:"الدوشا واليوغات والعقبات",wealth:"كتاب المال والثروة",career:"كتاب المهنة والمكانة",family:"الجذور والعائلة والأبناء",spirit:"كتاب الروح والدارما",education:"المعرفة والمواهب",cycles:"دورات العمر والتحولات",summary:"خلاصة الخريطة",chemistry:"الانجذاب والحميمية",emotions:"التوافق العاطفي",commitment:"الزواج والاستمرارية",pairkarma:"التوافق الكرمي",traditional:"التوافق الزوجي التقليدي",pairtime:"تحولات العلاقة",annual:"القراءة السنوية",monthly:"القراءة الشهرية",saturn:"دورات زحل"};
+const reportNames={charts:"الملف الحسابي الفيدي",birth:"الميلاد والجذور الأولى",identity:"أسرار الشخصية الفيدية",love:"أسرار الزواج والمصير العاطفي",karma:"كتاب الكارما والأجداد",dosha:"الدوشا واليوغات والعقبات",wealth:"كتاب المال والثروة",career:"كتاب المهنة والمكانة",family:"الجذور والعائلة والأبناء",spirit:"كتاب الروح والدارما",education:"المعرفة والمواهب",cycles:"دورات العمر والتحولات",summary:"خلاصة الخريطة",chemistry:"الانجذاب والحميمية",emotions:"التوافق العاطفي",commitment:"الزواج والاستمرارية",pairkarma:"التوافق الكرمي",traditional:"التوافق الزوجي التقليدي",pairtime:"تحولات العلاقة",annual:"القراءة السنوية",monthly:"القراءة الشهرية",saturn:"دورات زحل",social:"الأصدقاء والمجتمع",travel:"السفر والهجرة والانتقال",wellbeing:"العافية والتحولات",socialpair:"الصداقة والعائلة والشراكة المهنية",range:"توقعات الفترة المختارة"};
+// Each topic has the same stable editorial slots in the accordion and in print.
+const readingFields=[
+ {id:"reading",label:"القراءة الأساسية"},
+ {id:"support",label:"المؤشرات الداعمة والمعارضة"},
+ {id:"examples",label:"التجليات الواقعية والأمثلة"},
+ {id:"practice",label:"التوجيه العملي والتأملي"}
+];
+const timedGroups=new Set(["cycles","pairtime","annual","monthly","saturn","range"]);
+function readingSlots(group,topic){
+ return [...readingFields,...(timedGroups.has(group.id)||topic.evidence?.timeline?[{id:"timing",label:"الفترات والتوقيتات المحتملة"}]:[]),{id:"expert",label:"ملاحظات الخبير"}];
+}
+const specialPresets={
+ individual:[
+ {id:"personality-shadow",title:"الشخصية والظل والأسرار النفسية",groups:["identity","birth"]},
+ {id:"marriage-love",title:"الزواج والشريك والمصير العاطفي",groups:["love","cycles"]},
+ {id:"money-career",title:"المال والمهنة والمشروعات",groups:["wealth","career"]},
+ {id:"family-karma",title:"الطفولة والعائلة والكارما",groups:["birth","family","karma"]},
+ {id:"life-atlas",title:"أطلس فترات العمر والتحولات",groups:["cycles"]}],
+ pair:[
+ {id:"pair-romantic",title:"التوافق العاطفي والزوجي الشامل",groups:["chemistry","emotions","commitment","pairkarma","traditional","pairtime"]},
+ {id:"pair-business",title:"الصداقة والعلاقات العائلية والمهنية",groups:["emotions","socialpair","pairtime"]}],
+ forecast:[
+ {id:"forecast-year",title:"التقرير السنوي الشخصي",groups:["annual","saturn"]},
+ {id:"forecast-month",title:"التقرير الشهري الشخصي",groups:["monthly","range"]},
+ {id:"forecast-range",title:"تقرير الفترة المختارة",groups:["range"]}]
+};
+function presets(mode){
+ return [{id:"all",title:names[mode],groups:catalog[mode].map(g=>g.id)},...catalog[mode].map(g=>({id:g.id,title:reportNames[g.id],groups:[g.id]})),...specialPresets[mode]];
+}
+function presetTopics(mode,id){
+ const p=presets(mode).find(x=>x.id===id);
+ return p?catalog[mode].filter(g=>p.groups.includes(g.id)).flatMap(g=>g.topics.map(t=>t.id)):[];
+}
 const maps=[1,2,3,4,5,6,7,8,9,10,11,12,16,20,24,27,30,40,45,60,"moon","sun"];
 const clone=x=>JSON.parse(JSON.stringify(x));
 function section(mode,id){return (catalog[mode]||[]).find(g=>g.id===id);}
@@ -31,5 +183,5 @@ function fromNatal(engine,natal){
   if(ch.known!==input.ch.known)throw Error("حالة وقت الميلاد غير متطابقة");
   return createAdapter(engine,{ch,natal:input});
 }
-return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal};
+return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics};
 });
