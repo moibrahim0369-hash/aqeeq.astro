@@ -7,6 +7,12 @@ SKY_VARIANTS={
   "aq-bundle-1-37dac89bcd.css":"css",
   "aq-bundle-2-eeba0065cc.css":"css",
   "aq-bundle-4-187d4d53aa.css":"css",
+  "aq-bundle-3-5e3b81ca14.css":"css",
+  "aq-bundle-5-b28f25659e.css":"css",
+  "aq-bundle-7-7796054c05.css":"css",
+  "aq-bundle-9-44d263bd63.css":"css",
+  "aq-bundle-12-5a739b190f.css":"css",
+  "aq-bundle-16-2d53a6f157.css":"css",
 }
 def apply_sky_variants(s):
  for orig,folder in SKY_VARIANTS.items():
