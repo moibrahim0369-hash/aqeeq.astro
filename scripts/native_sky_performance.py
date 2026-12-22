@@ -58,6 +58,9 @@ def isolate_sky_dormant(s):
  # every Sky visit after load. The actual matrix route still loads it.
  loader=r'<script>/\* ملف بيانات المصفوفة \(306KB\).*?destiny-matrix-data\.js\?v=202612091150.*?</script>'
  s,n=re.subn(loader,'',s,count=1,flags=re.S);assert n==1 or 'destiny-matrix-data.js?v=202612091150' not in s
+ data=(ROOT/'assets/js/live-sky-native-navigation.js').read_bytes()
+ url='live-sky-native-navigation.js?v=sha256-'+hashlib.sha256(data).hexdigest()[:16]
+ s,n=re.subn(r'live-sky-native-navigation\.js(?:\?[^"]*)?(?=")',url,s,count=1);assert n==1
  return s
 
 SCRIPTS=['aq-bundle-3-9423aecddd','aq-bundle-6-ff60eb33a9','karmic-input','forecast-focus-glow','vedic-direct-route','home-paid-banner-swipe','vedic-compat-core','vedic-compat-data','vedic-compat-ui','vedic-kaalsarp-types','vedic-match-texts','vedic-match','lifepath-tree','year2027-map','year2027-calendar-corrections','year2027-export','year2027-detail','year2027-paid-layout','home-zodiac-picker','home-transit-rail-match']

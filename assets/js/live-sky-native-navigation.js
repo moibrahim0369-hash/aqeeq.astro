@@ -3,7 +3,7 @@
 (function(){
   if(!document.documentElement.hasAttribute('data-aq-native-performance')||!/^\/live-sky(?:\/|$)/.test(location.pathname))return;
   const direct={home:'/',signs:'/daily-horoscope/', 'sign-traits':'/zodiac-traits/',chart:'/natal-chart/',matrix:'/destiny-matrix/',lifepath:'/life-path/',saju:'/saju/'};
-  const known=new Set(['account','home','signs','sign-traits','chart','matrix','matrix-child','matrix-compat','lifepath','lifepath-compat','saju','compat','individual','astro-maps','featured-content','for-you','invest','karmic','tarot-chamber']);
+  const known=new Set(['account','home','signs','sign-traits','chart','matrix','matrix-child','matrix-compat','lifepath','lifepath-compat','saju','compat','individual','astro-maps','featured-content','for-you','invest','year2027','karmic','tarot-chamber']);
   function destination(hash){
     const id=hash.slice(1).split(/[/?]/)[0];
     if(!id||id==='sky'||id==='world')return null;
