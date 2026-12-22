@@ -41,3 +41,11 @@ test('native Sky variants are fingerprinted on all five directly routed document
   for(const path of paths){const h=read(path+'index.html');assert.ok(h.includes(v+'?v=sha256-'),path+' '+v);assert.ok(!h.includes(original+'?')&&!h.includes(original+'"'),path+' original '+v);}
  }
 });
+
+test('native Sky preserves route IDs but omits six unreachable calculator forms and Matrix data bootstrap',()=>{
+ const paths=['live-sky/','live-sky/moon-today/','live-sky/transits/','live-sky/retrogrades/','live-sky/planets/jupiter/'];
+ const ids=['lifepath-compat','matrix-compat','matrix-child','year2027','karmic','compat'];
+ for(const path of paths){const h=read(path+'index.html');for(const id of ids)assert.ok(h.includes('<section class="sec" id="'+id+'" data-aq-sky-dormant hidden></section>'),path+' '+id);assert.ok(!h.includes('destiny-matrix-data.js?v=202612091150'),path);assert.ok(h.includes('live-sky-native-navigation.js'),path);}
+ assert.ok(!read('natal-chart/index.html').includes('data-aq-sky-dormant'));
+ assert.ok(!read('destiny-matrix/index.html').includes('data-aq-sky-dormant'));
+});
