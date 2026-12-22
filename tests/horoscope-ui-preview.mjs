@@ -20,7 +20,7 @@ try{
    const consent=page.getByRole('button',{name:'رفض',exact:true});
    if(await consent.isVisible()) await consent.click();
    await page.locator('#dfx [data-hr-sign="7"]').click();
-   await page.locator('#dfx a.aq-home-sign-expanded[data-daily]').click();
+   await page.locator('#dfx a[data-home-main-cta][aria-haspopup="dialog"]').click();
    await page.locator('.aq-hrs-sheet[open]').waitFor();
    homeDaily=await domainText();
    await page.locator('.aq-hrs-foot-close').click();

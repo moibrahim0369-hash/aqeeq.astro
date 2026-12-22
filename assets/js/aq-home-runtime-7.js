@@ -933,7 +933,9 @@
       }, function () {});
     } catch (e) { /* بدون سعر */ }
   }
-  window.addEventListener('load', price);
+  function priceOnInvest(){if(location.hash==='#invest')price();}
+  window.addEventListener('load', priceOnInvest);
+  window.addEventListener('hashchange', priceOnInvest);
   /* الشراء: صفحة الدفع (تتولى طلب تسجيل الدخول لو لزم) */
   if (buy) buy.addEventListener('click', function () { location.hash = '#pay'; });
 })();
