@@ -7,7 +7,7 @@ mangle names. Source astronomical tables remain byte-exact.
 """
 from pathlib import Path
 import re,sys,subprocess,gzip,argparse
-from native_sky_performance import apply_sky_core
+from native_sky_performance import SKY_PAGES,apply_sky_core
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--terser',default='terser');args=parser.parse_args()
 assert subprocess.check_output([args.terser,'--version'],text=True).strip()=='terser 5.51.4'
@@ -22,7 +22,7 @@ out=ROOT/'assets/js/aq-native-sky-core.min.js';
 if args.check:assert out.read_bytes()==minified,'Sky core stale'
 else:out.write_bytes(minified)
 print('Core',len(raw.encode()),'→',len(minified),'gzip',len(gzip.compress(raw.encode())),'→',len(gzip.compress(minified)))
-for p in ['live-sky/index.html','live-sky/moon-today/index.html','live-sky/transits/index.html','live-sky/retrogrades/index.html','live-sky/planets/jupiter/index.html']:
+for p in SKY_PAGES:
  path=ROOT/p;old=path.read_text();new=apply_sky_core(old)
  if args.check:assert old==new,p+' core URL stale'
  else:path.write_text(new)

@@ -9,7 +9,7 @@ from pathlib import Path
 import re,sys,gzip
 import tinycss2 as css
 from home_route_css import selector_groups,NEST
-from native_sky_performance import apply_sky_variants
+from native_sky_performance import SKY_PAGES,apply_sky_variants
 ROOT=Path(__file__).resolve().parents[1]
 JS='aq-bundle-7-7c0095ea3d.js'
 SKIP={'age-map','matrix-authored-completion','matrix-additions','matrix-loader','matrix-report-map','matrix-method-adapter','numerology-matrix','matrix-modes','matrix-sheet','lifepath-sheet','chart-sheet','vedic-pratyantar','vedic-ashtakavarga','vedic-shadbala','vedic-varshaphala','vedic-hub','astro-result-view','year2027-core','year2027-checkout','year2027-reading-model','year2027-export','year2027','natal-view','natal-dashboard','interpretation-library','life-path-view','lp-accordion','lifepath-chapters','compat-polish','compat-ui','matrix-ui','lp-knowledge','lifepath-modes'}
@@ -17,7 +17,7 @@ OTHER_PANELS={'home','chart','matrix','lifepath','astro-maps','signs','year2027'
 CSS_FILES=['aq-bundle-1-37dac89bcd.css','aq-bundle-2-eeba0065cc.css','aq-bundle-4-187d4d53aa.css']
 RAW_CSS_FILES=['aq-bundle-3-5e3b81ca14.css','aq-bundle-5-b28f25659e.css','aq-bundle-7-7796054c05.css','aq-bundle-9-44d263bd63.css','aq-bundle-12-5a739b190f.css','aq-bundle-16-2d53a6f157.css']
 # Only native Sky documents that already use direct navigation are included.
-PAGES=['live-sky/index.html','live-sky/moon-today/index.html','live-sky/transits/index.html','live-sky/retrogrades/index.html','live-sky/planets/jupiter/index.html']
+PAGES=SKY_PAGES
 CHECK='--check' in sys.argv
 
 def emit(path,data):
@@ -90,6 +90,14 @@ def trim_js(s):
      ("[].forEach.call(document.querySelectorAll('.swt-p'), function (p) { var hidden=p.id!=='swp-'+name;if(p.hidden!==hidden)p.hidden=hidden; });", "[].forEach.call(document.querySelectorAll('.swt-p'), function (p) { var hidden=p.id!=='swp-'+name;if(p.hidden!==hidden)p.hidden=hidden; });\n    if(nativePerf&&cur)renderTabs(cur);"),
      ("sigs.mine = ''; if (cur) renderMine(cur);", "sigs.mine = ''; if (cur && (!document.documentElement.hasAttribute('data-aq-native-performance') || !document.getElementById('swp-mine').hidden || (mineSheet&&!mineSheet.hidden))) renderMine(cur);"),
     ]
+    # The protected text loaders may be at PH-only state on a slow network.
+    # House and planet facts are still available; guard optional text maps.
+    replacements.extend([
+     ('var A = window.AqSky, R = window.AqReadings, sg = A.getSign(), bd = null;', 'var A = window.AqSky, R = window.AqReadings || {}, sg = A.getSign(), bd = null;'),
+     ('hasTr = R.TR[k] && R.TR[k][hh - 1];', 'hasTr = R.TR && R.TR[k] && R.TR[k][hh - 1];'),
+     ('(R.PH[k] && R.PH[k][hh - 1])', '(R.PH && R.PH[k] && R.PH[k][hh - 1])'),
+     ('rt: bd.retro && R.RT[k] ? R.RT[k] :', 'rt: bd.retro && R.RT && R.RT[k] ? R.RT[k] :'),
+    ])
     for a,b in replacements:assert part.count(a)==1,a;part=part.replace(a,b)
    # Separate chart/You readers remain on their actual routes. The native Sky
    # navigation redirects those sections, so do not start their protected

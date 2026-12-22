@@ -6,10 +6,10 @@ accept, no consent inferred, no change to preference key or route scope.
 """
 from pathlib import Path
 import sys
-from native_sky_performance import apply_sky_early_consent
+from native_sky_performance import SKY_PAGES,apply_sky_early_consent
 ROOT=Path(__file__).resolve().parents[1]
 CHECK='--check' in sys.argv
-PAGES=['live-sky/index.html','live-sky/moon-today/index.html','live-sky/transits/index.html','live-sky/retrogrades/index.html','live-sky/planets/jupiter/index.html']
+PAGES=SKY_PAGES
 source=ROOT/'assets/analytics/consent.js';s=source.read_text()
 def replace_once(old,new):
  global s
