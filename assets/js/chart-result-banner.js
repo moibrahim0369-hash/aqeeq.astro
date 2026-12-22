@@ -305,6 +305,74 @@
     const link=el('a'), url=URL.createObjectURL(png);link.href=url;link.download='aqeeq-'+model.code+'.png';
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   }
+  // The individual Matrix editor uses the same birth inputs and submit
+  // handler as a fresh chart. The visible result stays intact until save.
+  function openMatrixEdit(form,model,opener) {
+    if(by('aqrb-matrix-edit'))return;
+    const sourceName=by('m-name'),sourceGender=by('m-gender'),sourceBirth=by('m-date');
+    if(!sourceName||!sourceGender||!sourceBirth)return;
+    const dialog=el('dialog','aqrb-matrix-edit-dialog');
+    dialog.id='aqrb-matrix-edit';dialog.dir='rtl';
+    dialog.setAttribute('aria-labelledby','aqrb-matrix-edit-title');
+    const sheet=el('form','aqrb-matrix-edit-form');
+    const title=el('h3','','تعديل بيانات الميلاد');title.id='aqrb-matrix-edit-title';
+    title.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
+    title.tabIndex=-1;title.setAttribute('autofocus','');
+    const intro=el('p','','عدّل بياناتك الحالية، ثم حدّث المصفوفة.');
+    function field(label,id,input){
+      const row=el('div','aqrb-matrix-edit-field'),caption=el('label','',label);
+      caption.htmlFor=id;input.id=id;row.append(caption,input);return row;
+    }
+    const name=el('input');name.type='text';name.autocomplete='off';name.maxLength=sourceName.maxLength>0?sourceName.maxLength:40;
+    name.value=sourceName.value||model.name||'';
+    const gender=el('select');
+    for(const option of sourceGender.options){const copy=el('option','',option.textContent);copy.value=option.value;gender.append(copy)}
+    gender.value=sourceGender.value;
+    const birth=el('fieldset','aqrb-matrix-edit-birth'),legend=el('legend','','تاريخ الميلاد'),group=el('div','aqrb-matrix-edit-dates');
+    function select(label,values){
+      const node=el('select');node.required=true;node.setAttribute('aria-label',label);
+      const empty=el('option','',label);empty.value='';node.append(empty);
+      for(const [v,t] of values){const option=el('option','',String(t));option.value=String(v);node.append(option)}
+      return node;
+    }
+    const now=new Date(),months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const day=select('اليوم',Array.from({length:31},(_,i)=>[i+1,i+1]));
+    const month=select('الشهر',months.map((t,i)=>[i+1,t]));
+    const year=select('السنة',Array.from({length:now.getFullYear()-1899},(_,i)=>[now.getFullYear()-i,now.getFullYear()-i]));
+    const current=(model.items.find(([k])=>k==='الميلاد')?.[1]||'').match(/^(\d{2})-(\d{2})-(\d{4})$/u);
+    if(current){day.value=String(+current[1]);month.value=String(+current[2]);year.value=current[3]}
+    group.append(day,month,year);birth.append(legend,group);
+    const error=el('p','aqrb-matrix-edit-error');error.setAttribute('role','alert');error.hidden=true;
+    const actions=el('div','aqrb-matrix-edit-actions'),cancel=el('button','','إلغاء'),save=el('button','','تحديث الخريطة');
+    cancel.type='button';save.type='submit';save.className='aqrb-matrix-edit-save';actions.append(cancel,save);
+    sheet.append(title,intro,field('الاسم (اختياري)','aqrb-matrix-edit-name',name),field('الجنس (اختياري)','aqrb-matrix-edit-gender',gender),birth,error,actions);
+    dialog.append(sheet);document.body.append(dialog);
+    const close=()=>dialog.close();
+    const onRoute=()=>{if(location.hash.slice(1).split(/[/?]/)[0]!=='matrix')close()};
+    dialog.addEventListener('close',()=>{window.removeEventListener('hashchange',onRoute);dialog.remove();if(opener?.isConnected)opener.focus({preventScroll:true})},{once:true});
+    window.addEventListener('hashchange',onRoute);
+    cancel.addEventListener('click',close);
+    for(const input of [day,month,year])input.addEventListener('change',()=>{error.hidden=true});
+    sheet.addEventListener('submit',e=>{
+      e.preventDefault();
+      const y=+year.value,m=+month.value,d=+day.value,chosen=new Date(y,m-1,d);
+      if(!y||!m||!d||chosen.getFullYear()!==y||chosen.getMonth()!==m-1||chosen.getDate()!==d||chosen>now||y<1900){
+        error.textContent='تأكد من صحة تاريخ الميلاد.';error.hidden=false;return;
+      }
+      const iso=[String(y),String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+      const oldISO=current?[current[3],current[2],current[1]].join('-'):'';
+      if(name.value.trim()===sourceName.value.trim()&&gender.value===sourceGender.value&&iso===oldISO){close();return}
+      // Use the real date picker if present; its own validation/normalisation
+      // updates the date source. No parallel chart calculation is introduced.
+      const yy=qs(form,'.aq-ds-y,.aq-dsx-y'),mm=qs(form,'.aq-ds-m,.aq-dsx-m'),dd=qs(form,'.aq-ds-d,.aq-dsx-d');
+      if(yy&&mm&&dd){put(yy,String(y));put(mm,String(m));put(dd,String(d))}
+      else put(sourceBirth,iso);
+      put(sourceName,name.value.trim());put(sourceGender,gender.value);
+      close();
+      form.requestSubmit();
+    });
+    dialog.showModal();title.focus({preventScroll:true});
+  }
   function build(c,form,out,sec,model){
     const card=el('header','aq-result-banner');card.dataset.aqrb=c.out;
     const heading=el('h2','',model.name||model.type);heading.dir='auto';card.append(heading);
@@ -312,7 +380,7 @@
     for(const [k,v] of model.items){const pill=el('div'), label=el('dt','',k),vtag=el('dd','',v);vtag.dir='auto';pill.append(label,vtag);facts.append(pill)}
     const ctrl=el('div','aqrb-actions'),status=el('p','aqrb-status');status.setAttribute('role','status');
     const action=(id,label,fn)=>{const b=el('button','aqrb-action',label);b.type='button';b.dataset.aqrbAction=id;b.addEventListener('click',fn);ctrl.append(b);return b};
-    action('edit','تعديل البيانات',()=>reveal(c,form,out,sec,false));
+    const editAction=action('edit','تعديل البيانات',()=>c.out==='mresult'?openMatrixEdit(form,model,editAction):reveal(c,form,out,sec,false));
     action('new','خريطة جديدة',()=>reveal(c,form,out,sec,true));
     const btn=action('download','استخراج بطاقة '+model.type,async()=>{
       if(btn.disabled)return;
@@ -354,17 +422,7 @@
       value.append(edit);
       details.append(nameRow,birthday);profile.append(details,ctrl);
       card.append(intro,profile);
-      // The central point is distinct from the separate birth-day 'الجوهر'
-      // field in the engine. Use the existing center fact, never recalculate it.
-      const center=model.items.find(([k])=>k==='المركز')?.[1]||'';
-      const centerValue=center.match(/^(.*?)\s*\((\d+)\)$/u);
       const chartActions=el('div','aqrb-matrix-chart-actions');
-      if(center){
-        const core=el('div','aqrb-matrix-core'),copy=el('div','aqrb-matrix-core-copy');
-        copy.append(el('strong','','جوهر خريطتك'),el('span','','الرقم المركزي'+(centerValue?' · '+centerValue[1].trim():'')));
-        core.append(copy,el('bdi','aqrb-matrix-core-value',centerValue?centerValue[2]:center));
-        chartActions.append(core);
-      }
       chartActions.append(btn,status);
       const diagram=qs(out,'#aqm-map svg.aqm-svg');
       const map=diagram?.closest('#aqm-map');
@@ -836,7 +894,7 @@
     }
     const model=data(c,out,sec,f),key=JSON.stringify(model);
     let card=mount?.card;
-    if(!card?.isConnected||mount.key!==key){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
+    if(!card?.isConnected||mount.key!==key||(c.out==='mresult'&&qs(out,'#aqm-map svg.aqm-svg')&&!qs(out,'#aqm-map .aqrb-matrix-chart-actions'))){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
     for(const x of qa(sec,c.legacy)){
       // Existing controls retain their handlers for the legacy form and native image export.
       if(x!==card&&!x.contains(card))suppressLegacy(x,c);
