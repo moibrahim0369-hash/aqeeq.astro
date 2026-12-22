@@ -189,15 +189,8 @@ const chapterMethods={
  saturn:[["Śani Sade Sati","linked","عبور زحل نسبة إلى برج القمر الميلادي."]],
  range:[["Viṃśottarī Daśā · Gochar","indicators","الفترات المتداخلة وانتقالات الأبراج ومحطات التراجع؛ لا يشمل رصد الزوايا والكسوف."],["Muhūrta · Praśna","pending","اختيار التوقيت وسؤال اللحظة مدرستان منفصلتان عن توقعات الميلاد؛ مذكورتان في الفهرس فقط."]]
 };
-function methodRows(id){return (chapterMethods[id]||[]).map(([name,state,note])=>({name,state,note}));}
+function methodRows(id){return (chapterMethods[id]||[]).map(([name,state,note])=>({name,state,note,displayName:localizeTerm(name),displayNote:localizeTerm(note)}));}
 function normalizedSearch(text){return String(text??"").toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/ى/g,"ي").trim();}
-const catalog=Object.fromEntries(Object.entries(raw).map(([mode,groups])=>{
- const base=groups.map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics:[...topics.map((title,i)=>({id:id+"-"+(i+1),title})),...(additions[id]||[])]}));
- const extra=extraGroups[mode].map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics}));
- // Put the new individual life domains before the existing summary, keeping its ID.
- if(mode==="individual")base.splice(base.findIndex(g=>g.id==="summary"),0,...extra);else base.push(...extra);
- return [mode,base.map(g=>({...g,topics:g.topics.map(t=>({...t,title:traditionalTitles[t.id]||t.title}))}))];
-}));
 const names={individual:"كتاب المصير الفيدي الشامل",pair:"كتاب المصير العاطفي المشترك",forecast:"التوقعات الفيدية الشخصية"};
 const reportNames={charts:"الملف الحسابي الفيدي",birth:"الميلاد والجذور الأولى",identity:"أسرار الشخصية الفيدية",love:"أسرار الزواج والمصير العاطفي",karma:"كتاب الكارما والأجداد",dosha:"الدوشا واليوغات والعقبات",wealth:"كتاب المال والثروة",career:"كتاب المهنة والمكانة",family:"الجذور والعائلة والأبناء",spirit:"كتاب الروح والدارما",education:"المعرفة والمواهب",cycles:"دورات العمر والتحولات",summary:"خلاصة الخريطة",chemistry:"الانجذاب والحميمية",emotions:"التوافق العاطفي",commitment:"الزواج والاستمرارية",pairkarma:"التوافق الكرمي",traditional:"التوافق الزوجي التقليدي",pairtime:"تحولات العلاقة",annual:"القراءة السنوية",monthly:"القراءة الشهرية",saturn:"دورات زحل",social:"الأصدقاء والمجتمع",travel:"السفر والهجرة والانتقال",wellbeing:"العافية والتحولات",socialpair:"الصداقة والعائلة والشراكة المهنية",range:"توقعات الفترة المختارة"};
 // Each topic has the same stable editorial slots in the accordion and in print.
@@ -235,8 +228,66 @@ function presetTopics(mode,id){
 }
 const maps=[1,2,3,4,5,6,7,8,9,10,11,12,16,20,24,27,30,40,45,60,"moon","sun"];
 const chartNames={1:"الخريطة الميلادية الأساسية",2:"المال والموارد",3:"الإخوة والمبادرة",4:"السكن والممتلكات",5:"النفوذ والتأثير",6:"الضغوط والعقبات",7:"الأبناء والإبداع",8:"التحولات",9:"النافامشا والشراكة",10:"المهنة والمكانة",11:"المكاسب",12:"الوالدان والجذور",16:"الراحة والموارد",20:"الروحانية",24:"التعليم والمعرفة",27:"القوة والتحمل",30:"المحن والتحديات",40:"الموروث",45:"الموروث والاختيارات",60:"الأنماط العميقة",moon:"خريطة القمر",sun:"خريطة الشمس"};
+const chartArabic={1:"الراشي",2:"الهورا",3:"الدريكانا",4:"تشاتورثامشا",5:"بانتشامشا",6:"شاشتهامشا",7:"سابتامشا",8:"أشتامشا",9:"النافامشا",10:"الداشامشا",11:"إيكاداشامشا",12:"دفاداشامشا",16:"شوداشامشا",20:"فيمشامشا",24:"سيدهامشا",27:"بهامشا",30:"تريمشامشا",40:"خافيدامشا",45:"أكشافيدامشا",60:"شاشتيامشا",moon:"خريطة القمر",sun:"خريطة الشمس"};
+const visibleTopicNames={
+ "charts-1":"خريطة الميلاد: الراشي","charts-2":"خريطة القمر وخريطة الشمس","charts-3":"الخرائط التقسيمية حتى شاشتيامشا",
+ "charts-4":"مواضع الكواكب ودرجاتها","charts-5":"الناكشاترا وبادا: منازل القمر وأرباعها","charts-6":"البيوت وحكامها ونظرات الكواكب",
+ "charts-7":"شادبالا: القوى الست للكواكب","charts-8":"أشتاكافارغا: نقاط الأبراج","charts-10":"بانتشانغا: التقويم الفيدي",
+ "charts-11":"أرودها لاغنا","charts-12":"غراها أفاستها: حالات الكواكب",
+ "charts-bhava":"بهافا تشاليت والبيوت المتقدمة","charts-jaimini":"طرق جايميني: كاراكامشا، تشارا كاراكا وأوبابادا",
+ "charts-strengths":"بهافا بالا وفيمشوباكا بالا وإشتا وكاشتا","charts-special-lagnas":"الطوالع الخاصة والأوباغراها",
+ "birth-9":"جانما ناكشاترا: منزل القمر عند الميلاد","birth-10":"جانما تيثي: اليوم القمري عند الميلاد",
+ "identity-1":"لاغنا: الطالع وحاكمه","love-9":"النافامشا: خريطة الزواج والشراكة","love-10":"داراكاراكا وأوبابادا لاغنا",
+ "karma-1":"راهو وكيتو: العقدتان القمريتان","karma-2":"شاني: زحل في قراءة الكارما","karma-3":"أتماكاراكا: دالّ الذات",
+ "karma-4":"بيتري دوشا: مؤشرات الأجداد (فحص أولي)","karma-8":"شاشتيامشا: خريطة الأنماط العميقة",
+ "dosha-1":"مانجليك دوشا: دوشا المريخ (كوجا دوشا)","dosha-2":"بيتري دوشا (فحص أولي)","dosha-3":"كال ساربا يوغا",
+ "dosha-4":"غورو تشاندالا يوغا","dosha-5":"غراهان دوشا","dosha-6":"شرابيت يوغا","dosha-7":"كيمادرُما يوغا",
+ "wealth-1":"الهورا: خريطة المال والموارد","wealth-3":"دانا يوغا: تركيبات الثروة",
+ "career-1":"الداشامشا: خريطة المهنة والمكانة","spirit-1":"فيمشامشا: خريطة الروحانية","spirit-2":"الدارما","spirit-3":"الموكشا: التحرر",
+ "education-1":"سيدهامشا: خريطة التعليم",
+ "cycles-1":"ماها داشا: الفترة الكبرى","cycles-2":"أنتار داشا: الفترة الفرعية","cycles-3":"براتيانتر داشا: الفترة الدقيقة",
+ "cycles-5":"سادي ساتي","cycles-9":"تشارا داشا (مرجع فقط)","cycles-10":"يوغيني داشا (مرجع فقط)",
+ "traditional-1":"أشتاكوتا غونا ميلان: ٣٦ نقطة","traditional-2":"بوروتام: التوافق التاميلي","traditional-3":"مانجليك دوشا للطرفين",
+ "annual-1":"فارشافالا: العودة الشمسية الفيدية","annual-3":"غوتشار: العبور السنوي","annual-7":"مونثا","annual-8":"تاجيكا",
+ "annual-events":"غوتشار: انتقالات الكواكب ومحطات التراجع خلال السنة",
+ "monthly-2":"غوتشار: العبور الشهري","range-events":"غوتشار: انتقالات الكواكب ومحطات التراجع داخل الفترة"
+};
+const technicalArabicPairs=[
+ ["Pañca Mahāpuruṣa","بانتشا ماهابوروشا"],["Graha Avasthā","غراها أفاستها"],["Aṣṭakūṭa Guṇa Milan","أشتاكوتا غونا ميلان"],["Tamil Porutham","بوروتام التاميلي"],
+ ["Bhāva Chalit","بهافا تشاليت"],["Bhāva Bala","بهافا بالا"],["Viṃśopaka Bala","فيمشوباكا بالا"],["Iṣṭa / Kaṣṭa","إشتا وكاشتا"],["Ārūḍha Lagna","أرودها لاغنا"],
+ ["Graha Dṛṣṭi","غراها دريشتي"],["Rāśi Dṛṣṭi","راشي دريشتي"],["Chandra Lagna","طالع القمر"],["Sūrya Lagna","طالع الشمس"],["Lagna Lord","حاكم الطالع"],
+ ["Hora Lagna","هورا لاغنا"],["Ghati Lagna","غاتي لاغنا"],["Indu Lagna","إندو لاغنا"],["Upapada Lagna","أوبابادا لاغنا"],
+ ["Maṅgala / Kuja Doṣa (Manglik)","مانجليك دوشا (كوجا دوشا)"],["Maṅgala / Kuja Doṣa","مانجليك دوشا (كوجا دوشا)"],
+ ["Janma Nakṣatra","جانما ناكشاترا"],["Janma Tithi","جانما تيثي"],["Kāla Sarpa Yoga","كال ساربا يوغا"],["Guru Chāṇḍāla Yoga","غورو تشاندالا يوغا"],
+ ["Grahaṇa Doṣa","غراهان دوشا"],["Shrapit Yoga","شرابيت يوغا"],["Kemadruma Yoga","كيمادرُما يوغا"],["Pitṛ Doṣa","بيتري دوشا"],
+ ["Gaja Kesarī","غاجا كيساري"],["Budha Āditya","بودها أديتيا"],["Candra Maṅgala","تشاندرا مانغالا"],["Nīcabhaṅga","نيتشابهانغا"],
+ ["Dhana Yoga","دانا يوغا"],["Rāja Yoga","راجا يوغا"],["Pravrajyā Yoga (Sannyāsa)","برافراجيا يوغا (سانّياسا)"],
+ ["Viṃśottarī Daśā","فيمشوتاري داشا"],["Mahādaśā","ماها داشا"],["Antardaśā","أنتار داشا"],["Pratyantardaśā","براتيانتر داشا"],
+ ["Pratyantardasha","براتيانتر داشا"],["Antardasha","أنتار داشا"],["Mahadasha","ماها داشا"],["Vimshottari","فيمشوتاري"],
+ ["Yoginī","يوغيني"],["Aṣṭottarī","أشتوتّاري"],["Kālacakra","كالاتشاكرا"],["Cara","تشارا"],["Daśā","داشا"],
+ ["Shani Sade Sati","شاني سادي ساتي"],["Śani Sade Sati","شاني سادي ساتي"],["Trimśāṃśa","تريمشامشا"],["Sade Sati","سادي ساتي"],["Dārakāraka","داراكاراكا"],["Ātmakāraka","أتماكاراكا"],["Kārakāṃśa","كاراكامشا"],
+ ["Pañcāṅga","بانتشانغا"],["Aṣṭakavarga","أشتاكافارغا"],["Ṣaḍbala","شادبالا"],["Shadbala","شادبالا"],["Ashtakavarga","أشتاكافارغا"],
+ ["Vāra","فارا"],["Nakṣatra","ناكشاترا"],["Nakshatra","ناكشاترا"],["Pāda","بادا"],["Tithi","تيثي"],["Karaṇa","كارانا"],["Yoga","يوغا"],
+ ["Upagraha","أوباغراها"],["Parāśarī","باراشاري"],["Jaimini","جايميني"],["Argala","أرغالا"],["Rāśi","راشي"],["Bhāva","بهافا"],["Lagna","لاغنا"],
+ ["Graha","غراها"],["Vargas","فارغا"],["Grahas","غراها"],["Dharma","دارما"],["Mokṣa","موكشا"],["Moksha","موكشا"],
+ ["Rāhu","راهو"],["Ketu","كيتو"],["Śani","شاني"],["Maṅgala","مانغالا"],["Śukra","شوكرا"],["Budha","بودها"],["Guru","غورو"],
+ ["Chandra","القمر"],["Surya","الشمس"],["Moon","القمر"],["Mars","المريخ"],["Mercury","عطارد"],["Venus","الزهرة"],["Jupiter","المشتري"],["Saturn","زحل"],["Rahu","راهو"],
+ ["Nāḍī","نادي"],["Bhakūṭa","بهاكوتا"],["Varṣaphala","فارشافالا"],["Varshaphala","فارشافالا"],["Munthā","مونثا"],["Tājika","تاجيكا"],["Gochar","غوتشار"],
+ ["Muhūrta","موهورتا"],["Praśna","براشنا"],["Manglik","مانجليك دوشا"],["Ashtakoota","أشتاكوتا"],["Dasha","داشا"],["Dosha","دوشا"]
+];
+const arabicRenderPairs=[...Object.entries(classicCharts).map(([id,name])=>[name,chartArabic[id]]),...technicalArabicPairs].sort((a,b)=>b[0].length-a[0].length);
+function localizeTerm(value){let s=String(value??"");if(!/[a-z]/i.test(s))return s;for(const [roman,ar] of arabicRenderPairs)s=s.replaceAll(roman,ar);return s;}
+const catalog=Object.fromEntries(Object.entries(raw).map(([mode,groups])=>{
+ const base=groups.map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics:[...topics.map((title,i)=>({id:id+"-"+(i+1),title})),...(additions[id]||[])]}));
+ const extra=extraGroups[mode].map(([id,title,icon,sources,topics])=>({id,title,icon,sources,topics}));
+ // Put the new individual life domains before the existing summary, keeping its ID.
+ if(mode==="individual")base.splice(base.findIndex(g=>g.id==="summary"),0,...extra);else base.push(...extra);
+ return [mode,base.map(g=>({...g,topics:g.topics.map(t=>({...t,title:visibleTopicNames[t.id]||localizeTerm(traditionalTitles[t.id]||t.title),searchAliases:[t.title,traditionalTitles[t.id]||""]}))}))];
+}));
 const chapterMapIndex={charts:maps,birth:[1,12],identity:[1,"moon","sun"],love:[1,9],karma:[1,12,40,45,60],dosha:[1,9],wealth:[1,2,4,11],career:[1,10],family:[1,3,7,12],spirit:[1,9,20],education:[1,24],cycles:[1,9],summary:[1],social:[1,10,11],travel:[1,4,9],wellbeing:[1,6,8,30],chemistry:[1,9],emotions:[1,"moon"],commitment:[1,9],pairkarma:[1,9],traditional:[1,9],pairtime:[1,9],socialpair:[1,10],annual:[1],monthly:[1],saturn:[1,"moon"],range:[1]};
 const topicMapIndex={"range-love":[9],"range-work":[10],"range-money":[2],"annual-4":[2,10],"annual-5":[9]};
+const chapterLabels={charts:"الخرائط الفيدية",birth:"الميلاد والطفولة والجذور",identity:"الشخصية والهوية",love:"الزواج والمصير العاطفي",karma:"الكارما والأجداد",dosha:"الدوشا واليوغات والعقبات",wealth:"المال والموارد",career:"المهنة والعمل",family:"العائلة والأبناء",spirit:"الروحانية والدارما",education:"التعليم والمواهب",cycles:"دورات العمر والداشا",summary:"الخلاصة الميلادية",social:"الأصدقاء والمجتمع",travel:"السفر والسكن",wellbeing:"العافية والعادات",chemistry:"الانجذاب والحميمية",emotions:"التوافق العاطفي",commitment:"الزواج والاستمرارية",pairkarma:"أنماط العلاقة والكارما",traditional:"التوافق الفيدي التقليدي",pairtime:"توقيت العلاقة",socialpair:"الصداقة والعائلة والعمل",annual:"التوقعات السنوية",monthly:"التوقعات الشهرية",saturn:"سادي ساتي ودورات زحل",range:"التوقعات للفترة المختارة"};
+function chapterLabel(id){return chapterLabels[id]||"";}
 function chapterMaps(id,selected=null){
  if(id==="charts"&&selected){const ids=new Set(selected.map(t=>t.id));return ids.has("charts-3")?maps.slice():[...new Set([1,...(ids.has("charts-2")?["moon","sun"]:[])])];}
  const base=chapterMapIndex[id]||[1];
@@ -253,8 +304,13 @@ function chapterChartChoices(id){
  const available=[...chapterMaps(id),...(chapterDisplayExtras[id]||[]),...(group?.topics||[]).flatMap(t=>t.evidence?.charts||[])];
  return [...new Set([chapterPrimary[id],...available.filter(n=>maps.includes(n))])];
 }
-function chartControlLabel(n){return n==="return"?"العودة الشمسية":n==="moon"?"خريطة القمر":n==="sun"?"خريطة الشمس":"D"+n;}
-function chartLabel(id){return (typeof id==="number"?"D"+id:id==="moon"?"Chandra":"Surya")+" · "+chartNames[id]+(classicCharts[id]?" · "+classicCharts[id]:"");}
+function chartControlLabel(n){return n==="return"?"العودة الشمسية":chartArabic[n]||"";}
+function chartLabel(id){
+ if(id==="moon"||id==="sun")return chartArabic[id];
+ if(!chartArabic[id])return "";
+ const subjects={1:"خريطة الميلاد",2:"خريطة المال والموارد",9:"خريطة الزواج والشراكة",10:"خريطة المهنة والمكانة",12:"خريطة الوالدين والجذور",20:"خريطة الروحانية",24:"خريطة التعليم والمعرفة",60:"خريطة الأنماط العميقة"};
+ return chartArabic[id]+": "+(subjects[id]||chartNames[id])+" · D"+id;
+}
 const clone=x=>JSON.parse(JSON.stringify(x));
 function section(mode,id){return (catalog[mode]||[]).find(g=>g.id===id);}
 function select(mode,ids){const set=new Set(ids);return (catalog[mode]||[]).flatMap(g=>g.topics.filter(t=>set.has(t.id)).map(t=>({...t,group:g.id,groupTitle:g.title,sources:g.sources})));}
@@ -294,5 +350,5 @@ function fromNatal(engine,natal){
   if(ch.known!==input.ch.known)throw Error("حالة وقت الميلاد غير متطابقة");
   return createAdapter(engine,{ch,natal:input});
 }
-return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chapterChartChoices,chartControlLabel,chartLabel,methodRows,normalizedSearch,taxonomyRefs};
+return {catalog,names,reportNames,maps,section,select,capture,createAdapter,fromNatal,readingSlots,presets,presetTopics,chapterMaps,chapterChartChoices,chapterLabel,chartControlLabel,chartLabel,localizeTerm,methodRows,normalizedSearch,taxonomyRefs};
 });

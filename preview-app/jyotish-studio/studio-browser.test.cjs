@@ -70,7 +70,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    assert.equal(await page.locator('[data-action="print"]').isEnabled(),true);
    assert.doesNotMatch(await page.locator('.jBook').innerText(),/موضع النص|ملاحظات الخبير/);
    const reportMaps=await page.locator('.jBook figcaption').allTextContents();
-   assert.equal(reportMaps.length,2);assert.match(reportMaps[0],/^D1 /);assert.match(reportMaps[1],/^D2 /);
+   assert.equal(reportMaps.length,2);assert.match(reportMaps[0],/^الراشي/);assert.match(reportMaps[1],/^الهورا/);
    assert.match(await page.locator('.jBook').innerText(),/نص زمني تجريبي/);assert.match(await page.locator('.jBook').innerText(),/فترة مخصصة/);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"viewport overflow "+width);
    assert.deepEqual(errors,[]);

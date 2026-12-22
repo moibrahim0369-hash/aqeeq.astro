@@ -195,3 +195,29 @@ body{background:#f8f5ec}
 #jyotish .jLiveChapter .jSoloChart{grid-template-columns:minmax(0,1fr)}
 #jyotish .jLiveChapter .jChapterFigure svg{max-width:280px}
 #jyotish .jLiveChapter p:last-child{margin-bottom:0}
+
+/* Arabic-first reading: bigger controls and artwork, same quiet ivory palette. */
+@media screen{
+ #jyotish .jBrand{font-family:AqNatalCairo,Tahoma,sans-serif;font-size:13px;letter-spacing:0}
+ #jyotish .jTabs button{font-family:AqNatalCairo,Tahoma,sans-serif;font-size:16px;min-height:54px;padding:10px 5px;line-height:1.35;white-space:normal}
+ #jyotish .jSection>summary{min-height:75px;padding:14px 16px}
+ #jyotish .jSection>summary strong{font-size:22px;line-height:1.45;overflow-wrap:anywhere}
+ #jyotish .jSection>summary small{font-size:14px;line-height:1.55}
+ #jyotish .jChapterTopicsTitle{font:800 18px/1.55 AqNatalCairo,Tahoma,sans-serif;color:var(--wine);margin:14px 0 9px}
+ #jyotish .jTopic>summary{font-family:AqNatalCairo,Tahoma,sans-serif;font-size:17px;line-height:1.65;min-height:49px;padding:10px 12px}
+ #jyotish .jDetail{padding:14px}
+ #jyotish .jDetail h3{font-size:17px;line-height:1.55}
+ #jyotish .jFacts div{font-size:14px;line-height:1.65;padding:8px 10px}
+ #jyotish :is(.jMethods,.jSources)>summary{min-height:38px;display:flex;align-items:center;font-size:15px}
+ #jyotish .jLiveChapter{padding:12px;background:#fffdf8}
+ #jyotish .jLiveChapter h3{font-size:18px;line-height:1.55}
+ #jyotish .jLiveChapter .jChapterChips button{min-height:42px;font-size:14px;padding:5px 11px}
+ #jyotish .jLiveChapter .jChapterFigure svg{max-width:460px}
+ #jyotish .jLiveChapter .jChapterFigure figcaption{font:750 16px/1.6 AqNatalCairo,Tahoma,sans-serif;padding:9px 3px 2px;color:#684839}
+}
+@media screen and (max-width:420px){
+ #jyotish .jTabs button{font-size:14px}
+ #jyotish .jSection>summary{padding-inline:12px}
+ #jyotish .jSection>summary strong{font-size:20px}
+ #jyotish .jLiveChapter{padding-inline:8px}
+}

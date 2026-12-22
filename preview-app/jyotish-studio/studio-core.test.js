@@ -51,8 +51,8 @@ assert.match(refs("dosha","linked"),/kuja dosa/);
 assert.match(refs("charts","pending"),/pancanga/);
 assert.match(refs("range","pending"),/muhurta/);
 assert.equal(T.normalizedSearch("Ātmakāraka"),T.normalizedSearch("Atmakaraka"));
-assert.match(T.chartLabel(20),/^D20.*Viṃśāṃśa/);
-assert.match(T.section("individual","dosha").topics[0].title,/Kuja Doṣa/);
+assert.match(T.chartLabel(20),/^فيمشامشا.*D20$/);
+assert.match(T.section("individual","dosha").topics[0].title,/مانجليك دوشا/);
 assert.equal(T.taxonomyRefs.length,3);
 console.log('PASS: all 27 chapters have scoped terminology, bibliography and honest technique availability.');
 
@@ -67,3 +67,16 @@ assert.ok(T.chapterChartChoices('karma').includes(60));
 assert.ok(T.chapterChartChoices('career').includes(5));
 assert.deepEqual(T.chapterChartChoices('not-a-chapter'),[]);
 console.log('PASS: every chapter has an explicit default and only supported chart choices.');
+
+const latinWord=s=>/[a-z]/i.test(s.replace(/\bD\d+\b/g,''));
+for(const g of Object.values(T.catalog).flat()){
+ assert.ok(T.chapterLabel(g.id)&&!latinWord(T.chapterLabel(g.id)),g.id);
+ for(const t of g.topics)assert.ok(!latinWord(t.title),t.id+' '+t.title);
+ for(const m of T.methodRows(g.id))assert.ok(!latinWord(m.displayName),g.id+' '+m.displayName);
+ for(const n of T.chapterChartChoices(g.id))assert.ok(T.chartControlLabel(n)&&!latinWord(T.chartControlLabel(n)));
+}
+assert.match(T.chartLabel(10),/^الداشامشا: خريطة المهنة/);
+assert.match(T.chartLabel(12),/^دفاداشامشا: خريطة الوالدين/);
+assert.equal(T.chartLabel('moon'),'خريطة القمر');assert.equal(T.chartLabel('sun'),'خريطة الشمس');
+assert.ok(T.normalizedSearch(T.section('individual','karma').topics[2].searchAliases.join(' ')).includes('atmakaraka'));
+console.log('PASS: Arabic-visible chapter, technical and chart labels; Latin aliases remain searchable.');

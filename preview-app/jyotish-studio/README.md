@@ -72,3 +72,6 @@ Forecast event topics run the audited Lahiri engine in a same-origin classic wor
 
 ### Chapter charts on screen
 Opening a chapter shows one relevant chart through the existing renderer and adapter, rather than eagerly plotting all divisions. Related chart buttons show one division at a time (two figures for two people). Examples: D10 career, D2 money, D20 spirituality, D12 and optionally D60 for lineage/karma; the higher-division accuracy gate still applies. The year chapter reads the actual sidereal solar return from the existing Varshaphala computation, currently at birth city as disclosed in the form. Other forecasting chapters clearly mark their natal maps as references. Native disclosure summaries still open by click/tap/keyboard, without visual chevrons. No PDF styling, interpretation or authorization work is included.
+
+### Arabic-first visual labels
+The reading screen displays Arabic traditional names first (e.g. الداشامشا، الراشي، مانجليك دوشا). Division codes remain secondary identifiers, not translated calculations. Latin names remain search aliases, and the approved engine and evidence data are unchanged. Chapters label their charts and the topics directly beneath them. Changes to type and artwork sizing are screen-only; this was not a final PDF pass.
