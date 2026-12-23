@@ -1,0 +1,115 @@
+/* Life Path: keep the Matrix card component and remove only legacy layout
+   constraints on the two Life Path entry routes. No calculation or reading
+   content is changed. */
+@layer aq-calculator-opening {
+  html body #lifepath #lpform > .aq-life-data-title {
+    margin:0 0 15px!important;
+    color:#442f32!important;
+    text-align:center!important;
+    font:750 clamp(1.05rem,4.2vw,1.25rem)/1.55 Cairo,"IBM Plex Sans Arabic",sans-serif!important;
+  }
+  html body :is(#lifepath #lpform,#lifepath-compat #synastry-form) .field :is(input,select):not(.aq-ds-src,.aq-dsx-src) {
+    box-sizing:border-box!important;
+    min-width:0!important;
+    padding:9px 12px!important;
+    border:1px solid #c9a35a!important;
+    border-radius:13px!important;
+    background:#fff!important;
+    box-shadow:none!important;
+  }
+  html body :is(#lifepath #lpform,#lifepath-compat #synastry-form) :is(.aq-ds,.aq-dsx) {
+    gap:5px!important;
+    min-width:0!important;
+  }
+  html body #lifepath-compat #synastry-form .syn-person h3 {
+    font:750 1rem/1.55 Cairo,"IBM Plex Sans Arabic",sans-serif!important;
+    color:#602238!important;
+  }
+
+  /* One continuous reading column, including the guide under the tree.
+     Explicit gap on all rows (including after a group heading); the old
+     block layout only separated consecutive cards. */
+  html body #lifepath #lpresult [data-aq-life-inline],
+  html body #lifepath-compat #syn-result [data-aq-life-inline] {
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:clamp(13px,3.8vw,19px)!important;
+    width:100%!important;
+    max-width:680px!important;
+    margin:14px auto 0!important;
+    padding:0!important;
+  }
+  html body #lifepath #lpresult [data-aq-life-inline] > .aqm-acc-item,
+  html body #lifepath-compat #syn-result [data-aq-life-inline] > .aqm-acc-item {
+    margin:0!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+  html body :is(#lpresult,#syn-result) [data-aq-life-inline] > :is(.aqm-inline-hint,.lpg-hint,.lpg-h,.cpt-grp) {
+    margin:0!important;
+    min-width:0!important;
+  }
+  html body :is(#lpresult,#syn-result) [data-aq-life-inline] > :is(.lpg-h,.cpt-grp) {
+    padding:6px 0 0!important;
+  }
+  html body #lifepath #lpresult [data-aq-life-guide] {
+    width:100%!important;
+    max-width:680px!important;
+    margin:14px auto 0!important;
+  }
+  html body :is(#lpresult,#syn-result) :is([data-aq-life-inline],[data-aq-life-guide]) > .aqm-acc-item {
+    border:1px solid #c7a56d!important;
+    border-radius:16px!important;
+    background:#fff!important;
+    box-shadow:0 8px 15px -7px #5a283267,inset 0 1px 0 #fff!important;
+    overflow:hidden!important;
+  }
+  html body :is(#lpresult,#syn-result) :is([data-aq-life-inline],[data-aq-life-guide]) .aqm-acc-header {
+    min-height:84px!important;
+    margin:0!important;
+    border:0!important;
+    box-shadow:none!important;
+    background:#fff!important;
+  }
+  html body :is(#lpresult,#syn-result) :is([data-aq-life-inline],[data-aq-life-guide]) .aqm-acc-item.open > .aqm-acc-body {
+    position:static!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    background:#fff!important;
+    transform:none!important;
+  }
+  html body :is(#lpresult,#syn-result) :is([data-aq-life-inline],[data-aq-life-guide]) .aqm-inline-close {
+    min-height:44px!important;
+    width:100%!important;
+  }
+  @media(max-width:760px){
+    html body #lifepath #lpresult [data-aq-life-inline],
+    html body #lifepath-compat #syn-result [data-aq-life-inline],
+    html body #lifepath #lpresult [data-aq-life-guide] {
+      max-width:none!important;
+    }
+  }
+  @media(max-width:360px){
+    html body :is(#lifepath #lpform,#lifepath-compat #synastry-form) :is(.aq-ds,.aq-dsx) select {
+      padding-inline:4px!important;
+    }
+  }
+}
+/* These are the same quiet result profile and pair label used by Matrix.
+   Keep name/date rows white and the profile itself flat against the map. */
+html body :is(#lifepath,#lifepath-compat) .aq-result-banner[data-aqrb].aqrb-matrix-compact {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin:12px auto 9px!important;
+}
+html body :is(#lifepath,#lifepath-compat) .aqrb-matrix-profile {
+  background:#faf7f0!important;border:1px solid #e6d9bf!important;box-shadow:none!important;
+}
+html body :is(#lifepath,#lifepath-compat) .aqrb-matrix-row {
+  background:#fff!important;border:1px solid #e8dcc5!important;box-shadow:none!important;
+}
+html body #lifepath-compat .aqrb-matrix-person-title {
+  font:750 .9rem/1.5 Cairo,sans-serif;color:#6a2038;padding-block:6px 2px;
+}
