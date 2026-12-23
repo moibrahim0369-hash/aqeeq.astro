@@ -129,21 +129,24 @@
     var chosen = matches[i]; if (!chosen) return;
     if(chosen.kind==='country'){scope=chosen.country.code;version++;close();query.value='';query.placeholder='اختر مدينة في '+chosen.country.title;query.focus();process('',version);return;}
     var p = chosen.place;
-    var selected = local.find(function (x) {
-      return x.zone === p.zone && Math.abs(x.lat-p.lat)<.035 && Math.abs(x.lon-p.lon)<.035 && p.terms.includes(norm(x.name));
-    });
-    if (selected) {
-      selector.value = String(selected.index);
-      selector.dispatchEvent(new Event('change',{bubbles:true}));
-    } else if (!bridge.choose(p)) {
-      note.textContent = 'تعذّر عرض الخريطة لهذا الاختيار. جرّب مدينة أخرى.';
-      return;
+    /* A country-qualified label prevents the old bridge's approximate local-city
+       deduplication from substituting nearby coordinates. Disambiguate only
+       collisions, while keeping the label human-readable in normal use. */
+    var label=p.name+' — '+p.country.title;
+    if(bridge.list().some(function(x){return x.name===label&&x.zone===p.zone&&(x.lat!==p.lat||x.lon!==p.lon)&&Math.abs(x.lat-p.lat)<.035&&Math.abs(x.lon-p.lon)<.035}))label+=' · '+p.id;
+    if(!bridge.choose({name:label,lat:p.lat,lon:p.lon,zone:p.zone,id:p.id})){
+      note.textContent='تعذّر عرض الخريطة لهذا الاختيار. جرّب مدينة أخرى.';return;
     }
+    var exact=bridge.list().find(function(x){return x.index===Number(selector.value)});
+    if(!exact||exact.lat!==p.lat||exact.lon!==p.lon||exact.zone!==p.zone){
+      note.textContent='تعذّر التحقق من إحداثيات المدينة المختارة.';return;
+    }
+    selector.dataset.aqGeoNameId=String(p.id);
     version++;
     scope='';query.placeholder='القاهرة، Paris، أو +20';
     close();
     query.value = '';
-    note.textContent = 'تعرض الخريطة سماء ' + selector.options[selector.selectedIndex].textContent + ' (' + p.country.title + ').';
+    note.textContent = 'تعرض الخريطة سماء ' + selector.options[selector.selectedIndex].textContent + '.';
   }
   function process(raw,token) {
     if (!raw&&!scope) return;
