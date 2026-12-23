@@ -3,7 +3,7 @@
  * Do not activate any registry entry before protected coverage is verified. */
 (()=>{
  'use strict';
- const targets={compat:new Set(),child:new Set(['child-0/A','child-0/E','child-1/A2','child-1/balance','child-2/F','child-2/G','child-2/father','child-2/mother','child-3/B','child-3/B2','child-4/C','child-4/C2'])};
+ const targets={compat:new Set(),child:new Set(['child-0/A','child-0/E','child-1/A2','child-1/balance','child-2/F','child-2/G','child-2/father','child-2/mother','child-3/B','child-3/B2','child-4/C','child-4/C2','child-5/personal','child-5/social','child-5/spiritual','child-6/D','child-6/D2','child-6/D3','child-7/__year','child-7/__age'])};
  const rootIds={compat:'mxc-result',child:'mxk-result'};
  const records=new WeakMap(),observed=new WeakSet(),attempts=new WeakMap();
  const mk=(tag,cls,t)=>{const e=document.createElement(tag);e.className=cls||'';if(t!==undefined)e.textContent=t;return e};
