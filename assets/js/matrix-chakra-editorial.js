@@ -11,7 +11,7 @@
  const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
  const common=range(3,22),mp=[3,4,5,6,7,8,9,10,11,12,13,14,16,18,20,22];
  const allowed={sahasrara:[range(1,22),range(1,12),range(2,22)],ajna:[common,common,common],vishuddha:[common,common,common],anahata:[common,common,common],manipura:[mp,mp,[4,5,6,8,9,10,12,14,16,18,20,22]],svadhisthana:[common,[3,6,9,12,15,18,21],common],muladhara:[range(2,22),common,common]};
- const published=new Set(['sahasrara','ajna','vishuddha']); // activate only once exact protected role coverage verified
+ const published=new Set(keys); // activate only once exact protected role coverage verified
  const mounted=new WeakSet(),watched=new WeakSet();
  function valid(key,role,n){const i=roles.indexOf(role);return keys.includes(key)&&i>=0&&Number.isInteger(n)&&allowed[key][i].includes(n)&&published.has(key)}
  function path(key,role,n){return '/assets/data/matrix/editorial/individual/chakra_'+key+'_'+role+'-'+String(n).padStart(2,'0')+'.json?v=editorial-v1'}
