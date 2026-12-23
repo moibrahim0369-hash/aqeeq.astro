@@ -19,18 +19,19 @@ async function birthForm(path,ids,result){
  const form=page.locator('#'+ids[0]).locator('xpath=ancestor::form[1]');
  await form.waitFor({state:'visible',timeout:25000});
  for(const id of ids)await city(id);
- await form.evaluate(f=>{
- for(const e of f.querySelectorAll('input[type=date]')){e.value='1994-07-14';e.dispatchEvent(new Event('change',{bubbles:true}));}
- for(const e of f.querySelectorAll('input[type=time]')){e.value='10:35';e.dispatchEvent(new Event('change',{bubbles:true}));}
- for(const e of f.querySelectorAll('input[id*=name]')){e.value='اختبار تجريبي';e.dispatchEvent(new Event('input',{bubbles:true}));}
- });
+ for(const q of await form.getByLabel('اليوم',{exact:true}).all())await q.selectOption({label:'15'});
+ for(const q of await form.getByLabel('الشهر',{exact:true}).all())await q.selectOption({label:'مايو'});
+ for(const q of await form.getByLabel('السنة',{exact:true}).all())await q.selectOption({label:'1994'});
+ for(const q of await form.locator('input[type=checkbox][id*="unknown"]').all())await q.check();
+ for(const q of await form.locator('input[id*=name]').all())if(await q.isVisible())await q.fill('اختبار تجريبي');
+ await form.evaluate(f=>{for(const e of f.querySelectorAll('input[type=date]'))if(!e.value){e.value='1994-05-15';e.dispatchEvent(new Event('change',{bubbles:true}));}});
  const q=await city(ids[0]);await q.locator('input').fill('الغيوم');await q.getByRole('status').getByText(/لا توجد نتيجة/).waitFor();
  assert.equal(await page.locator('#'+ids[0]).inputValue(),'');const submit=form.locator('button[type=submit],input[type=submit]').first();await submit.click();
  await q.getByRole('status').getByText(/اختر مدينة/).waitFor();
  assert.equal(await page.locator('#'+ids[0]).inputValue(),'');
  await city(ids[0],'الفيوم');
  await q.getByRole('button',{name:/مسح/}).click();assert.equal(await page.locator('#'+ids[0]).inputValue(),'');
- await city(ids[0]);await submit.click();await page.locator(result).waitFor({state:'visible',timeout:30000});
+ await city(ids[0]);await submit.click();try{await page.locator(result).waitFor({state:'visible',timeout:15000})}catch(e){console.log('Form diagnostic',path,await form.evaluate(f=>[...f.querySelectorAll('input[id], select[id], [role=alert], .ferr')].map(n=>[n.id,n.type,n.type==='password'?'':n.value??n.textContent.trim()])));throw e}
  console.log(path,'valid calculation UI displayed');
 }
 try{
