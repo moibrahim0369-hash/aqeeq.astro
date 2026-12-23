@@ -106,6 +106,11 @@ async function test([route,formId,outId,title,wantsPlace]){
   if(outId==='tol-out'){
    const chart=page.locator('svg.aq-tol-tree');
    if(await chart.locator('[data-seph]').count()!==11||await chart.locator('[data-path]').count()!==22||await chart.locator('[data-tree-path]').count()!==22)throw Error('Missing Tree of Life geometry');
+   if(await chart.locator('pattern#tol-grid').count()!==1)throw Error('Missing golden grid');
+   const sections=page.locator('#tol-out [data-tol-organized] .aqm-acc-item');
+   if(await sections.count()!==15||await page.locator('#tol-out .tol-group-title').count()!==4)throw Error('Incomplete Tree details');
+   for(let i=0;i<15;i++){const item=sections.nth(i),header=item.locator('.aqm-acc-header'),body=item.locator('.aqm-acc-body');if(await body.isVisible())throw Error('Accordion starts expanded');await header.click();if(!await body.isVisible()||await header.getAttribute('aria-expanded')!=='true')throw Error('Accordion did not open inline');await item.locator('.tol-close-detail').click();if(await body.isVisible())throw Error('Accordion did not close');}
+   if(await page.locator('#tol-out [data-tol-path-row]').count()!==22)throw Error('Missing traditional path details');
    const box=await chart.boundingBox();
    if(!box||box.width>390||box.height<box.width*1.5)throw Error('Tree chart overflows the mobile viewport');
    const downloadPromise=page.waitForEvent('download',{timeout:20000});

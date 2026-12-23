@@ -17,6 +17,8 @@ function loadJs(list, done) {
   })();
 }
 function ensureCss() {
+  if (!document.getElementById('tol-premium-ui')) { var style=document.createElement('style');style.id='tol-premium-ui';style.textContent="html body #tol#tol #tol-out .aqm-canvas-wrap {background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}\nhtml body #tol#tol #tol-out .aqm-canvas-wrap > p {display:block!important;background:transparent!important;padding:0 8px!important;margin:0 0 10px!important;font:600 clamp(.87rem,3.2vw,1rem)/1.65 Cairo,sans-serif!important;text-align:center!important;color:#695b4d!important}\nhtml body #tol#tol #tol-out .aqm-accordion-container[data-tol-organized] {display:grid!important;gap:12px!important;padding:0!important}\nhtml body #tol#tol #tol-out .tol-group-title {font:800 clamp(1.15rem,4.5vw,1.5rem)/1.5 Cairo,sans-serif!important;color:#293d30!important;margin:16px 2px 0!important;padding:0 0 7px!important;border-bottom:1px solid #d4bc8d!important}\nhtml body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-item {background:#fff!important;border:1px solid #c7a56d!important;border-radius:16px!important;box-shadow:0 3px 9px #4834210a!important;margin:0!important;padding:0!important;overflow:hidden!important;min-width:0!important}\nhtml body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-header {grid-template-columns:36px minmax(0,1fr) max-content!important;grid-template-rows:auto auto!important;display:grid!important;gap:6px 8px!important;padding:12px 10px!important;background:white!important;min-height:86px!important;box-shadow:none!important;transform:none!important;transition:none!important;align-items:center!important;width:100%!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-acc-header-left {display:contents!important}\nhtml body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-icon {grid-area:1/1/3/2!important;width:34px!important;height:34px!important;min-width:34px!important;display:grid!important;place-items:center!important;border:1px solid #ddc69e!important;border-radius:50%!important;background:#fff!important;color:#602238!important;box-shadow:none!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-acc-title-group {grid-area:1/2!important;min-width:0!important;display:block!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-acc-title {font:800 clamp(.98rem,4.05vw,1.22rem)/1.5 Cairo,sans-serif!important;color:#602238!important;-webkit-text-fill-color:#602238!important;white-space:normal!important;overflow:visible!important;text-align:start!important;margin:0!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-acc-subtitle {display:block!important;font:600 clamp(.76rem,3.05vw,.9rem)/1.55 Cairo,sans-serif!important;color:#68594f!important;white-space:normal!important;margin:3px 0 0!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-acc-badges {grid-area:2/2!important;display:flex!important;flex-wrap:wrap!important;gap:4px!important;margin:0!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-badge-arcana {min-width:0!important;padding:2px 6px!important;font:750 .72rem/1.5 Cairo,sans-serif!important;display:inline-flex!important;gap:3px!important}\nhtml body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-chevron {display:none!important}\nhtml body #tol#tol #tol-out .tol-detail-cue {grid-area:1/3/3/4!important;display:flex;flex-direction:column;align-items:center;gap:5px;white-space:nowrap;padding:7px 6px;border:1px solid #cfb17e;border-radius:10px;background:#fcf8ef;color:#602238;font:750 clamp(.65rem,2.6vw,.85rem)/1.4 Cairo,sans-serif}\nhtml body #tol#tol #tol-out .tol-detail-cue i {width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}\nhtml body #tol#tol #tol-out .open .tol-detail-cue i {transform:rotate(225deg)}\nhtml body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-item > .aqm-acc-body {display:none!important}\nhtml body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-item.open > .aqm-acc-body {display:block!important;position:static!important;max-height:none!important;height:auto!important;overflow:visible!important;opacity:1!important;transform:none!important;animation:none!important;padding:14px 12px!important;border-top:1px solid #e6d9c4!important;background:#fff!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-acc-body :is(.aqm-content-grid,.aqm-slot) {display:block!important;min-width:0!important;max-height:none!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:none!important;padding:0!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-g-h2 {font:800 clamp(1rem,4.2vw,1.22rem)/1.65 Cairo,sans-serif!important;color:#602238!important;margin:18px 0 8px!important}\nhtml body #tol#tol #tol-out [data-tol-organized] .aqm-g-p {font:550 clamp(.97rem,4vw,1.12rem)/1.9 Cairo,sans-serif!important;color:#35261f!important;margin:0 0 12px!important;text-align:start!important}\nhtml body #tol#tol #tol-out .tol-close-detail {display:block!important;background:#f8f3e8!important;border:1px solid #d2b681!important;color:#602238!important;border-radius:10px!important;font:750 .9rem/1.5 Cairo,sans-serif!important;padding:9px 15px!important;margin:14px auto 0!important;cursor:pointer}\nhtml body #tol#tol #tol-out .tol-path-list {list-style:none!important;padding:0!important;display:grid;gap:6px;margin:12px 0!important}\nhtml body #tol#tol #tol-out .tol-path-row {display:flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid #e1d2b4;border-radius:10px;padding:10px 8px;color:#392b2c;font:650 .92rem/1.5 Cairo,sans-serif}\nhtml body #tol#tol #tol-out .tol-path-row.is-personal {background:#f9eff2;border-color:#ab7485}\nhtml body #tol#tol #tol-out .tol-path-number {flex:0 0 34px;height:34px;display:grid;place-items:center;border:1px solid #c9a56b;border-radius:50%;color:#602238;background:#fff}\nhtml body #tol#tol #tol-out .tol-path-row span {min-width:0}\nhtml body #tol#tol #tol-out .tol-path-row small {display:block;color:#665347;font-weight:550;margin-top:3px}\n@media(max-width:360px){html body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-header {grid-template-columns:30px minmax(0,1fr) max-content!important;padding:10px 7px!important;gap:5px!important}html body #tol#tol#tol#tol#tol#tol #tol-out [data-tol-organized] .aqm-acc-icon {width:28px!important;height:28px!important;min-width:28px!important}}\n";document.head.appendChild(style); }
+
   if (!document.querySelector('link[href*="assets/css/mx-clone.css"]')) {
     var m = document.createElement('link'); m.rel = 'stylesheet'; m.href = 'assets/css/mx-clone.css' + (window.AQ_RELEASE ? '?v=' + window.AQ_RELEASE : '');
     document.head.appendChild(m);
@@ -113,8 +115,9 @@ function trHTML(r, name, dv) {
   var tones = {kether:'#806b91',chokmah:'#507e81',binah:'#75566f',daat:'#6a4058',chesed:'#345f70',geburah:'#943d47',tiphareth:'#ad7c2c',netzach:'#51775c',hod:'#a36545',yesod:'#657c97',malkuth:'#786a51'};
   var ink = {strong:'#a77a32',mid:'#bfa16b',weak:'#a26c7c'};
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" class="aq-tol-tree" viewBox="0 0 550 925" width="100%" role="img" aria-label="شجرة الحياة الفلكية: الدوائر العشر والمعرفة الخفية ومساراتها" font-family="Cairo, Tahoma, Arial, sans-serif" style="display:block;max-width:590px;height:auto;margin:0 auto">'+
-    '<defs><linearGradient id="tol-paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#f8f3e9"/></linearGradient><linearGradient id="tol-glass" x1="0" y1="0" x2="0.75" y2="1"><stop stop-color="#ffffff"/><stop offset=".58" stop-color="#fffdf8"/><stop offset="1" stop-color="#f0e9db"/></linearGradient><linearGradient id="tol-solar" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff5d8"/><stop offset="1" stop-color="#dfbd75"/></linearGradient></defs>'+
+    '<defs><pattern id="tol-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#c2a36b" stroke-width=".8" stroke-opacity=".28"/><circle cx="0" cy="0" r="1.35" fill="#c2a36b" fill-opacity=".27"/></pattern><linearGradient id="tol-paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#f8f3e9"/></linearGradient><linearGradient id="tol-glass" x1="0" y1="0" x2="0.75" y2="1"><stop stop-color="#ffffff"/><stop offset=".58" stop-color="#fffdf8"/><stop offset="1" stop-color="#f0e9db"/></linearGradient><linearGradient id="tol-solar" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff5d8"/><stop offset="1" stop-color="#dfbd75"/></linearGradient></defs>'+
     '<rect x="4" y="4" width="542" height="917" rx="22" fill="url(#tol-paper)" stroke="#e2d3b5"/>'+
+    '<rect x="15" y="15" width="520" height="895" rx="15" fill="url(#tol-grid)"/>'+ 
     '<g fill="none" stroke="#c8ad75" stroke-opacity=".24"><rect x="15" y="15" width="520" height="895" rx="15"/><path d="M89 45V885M275 45V885M461 45V885" stroke-dasharray="2 7"/><circle cx="275" cy="464" r="202"/><circle cx="275" cy="464" r="220" stroke-dasharray="1 7"/></g>'+
     '<g text-anchor="middle" fill="#786646" font-size="15" font-weight="700"><text x="89" y="35" direction="rtl">الصرامة</text><text x="275" y="35" direction="rtl">التوازن</text><text x="461" y="35" direction="rtl">الرحمة</text></g>'+
     '<g stroke="#c0a068" stroke-width="2" stroke-linecap="round" fill="none">';
@@ -148,19 +151,48 @@ function trHTML(r, name, dv) {
   });
   svg += '<text x="275" y="916" text-anchor="middle" fill="#9b8152" font-size="10.5" letter-spacing="1.2" font-weight="600">AQEEQ ASTRO</text></svg>';
   var P = T.pillar, items = [], n = 0;
-  var sec = function (h, t) { return '<h6 class="aqm-g-h2">' + h + '</h6><p class="aqm-g-p">' + t + '</p>'; };
-  items.push({ id: 'tol-acc-pillar', ic: n++, title: P[r.dominantPillar].n + ' هو الأقوى عندك', sub: 'أعمدة الشجرة', badges: [], body: '<p class="aqm-g-p">' + P[r.dominantPillar].t + '</p>' + (window.AQ_TREEX && AQ_TREEX.pillar2 ? '<p class="aqm-g-p">' + AQ_TREEX.pillar2[r.dominantPillar] + '</p>' : '') });
+  var sec = function (h, t) { return '<h6 class="aqm-g-h2">' + esc(h) + '</h6><p class="aqm-g-p">' + t + '</p>'; };
+  var cols = ['severity','balance','mercy'];
+  var pillarBody = cols.map(function(k) {
+    var mark = k===r.dominantPillar?' · العمود الغالب':'';
+    return sec(P[k].n+' · '+r.pillars[k]+mark, P[k].t) +
+      (window.AQ_TREEX && AQ_TREEX.pillar2 && AQ_TREEX.pillar2[k] ? '<p class="aqm-g-p">'+AQ_TREEX.pillar2[k]+'</p>' : '');
+  }).join('');
+  items.push({ id:'tol-acc-pillar', ic:n++, title:'أعمدة شجرة الحياة الثلاثة', sub:P[r.dominantPillar].n+' هو الأقوى عندك', badges:cols.map(function(k){return {n:r.pillars[k],l:P[k].n};}), body:pillarBody });
+  var ranks={kether:1,chokmah:2,binah:3,chesed:4,geburah:5,tiphareth:6,netzach:7,hod:8,yesod:9,malkuth:10};
+  var energy={strong:'قوة',weak:'تحدٍّ',mid:'محايدة'};
   r.order.forEach(function (k) {
     var s = r.seph[k], x = T.seph[k], dx = window.AQ_TREEX && AQ_TREEX.seph ? AQ_TREEX.seph[k] : null;
-    var body = '<p class="aqm-g-p">' + x.t + '</p><p class="aqm-g-p">' + T.sign[k][s.sign] + '</p><p class="aqm-g-p">' + T.dignity[s.dig] + '</p>' +
+    var body = sec('معنى الدائرة',x.t) + sec('موضع الكوكب في برجك',T.sign[k][s.sign]) + sec('حالة الطاقة',T.dignity[s.dig]) +
       (dx ? sec('مشهد من يومك', dx.sc) + sec('كيف تستثمر هذه الدائرة', dx.use) + sec('ما تتجنبه', dx.av) : '');
-    items.push({ id: 'tol-acc-' + k, ic: n++, title: x.n, sub: x.mean + ' · ' + x.pl, badges: [{ n: Math.floor(s.deg) + '°', l: SG[s.sign] }], body: body });
+    items.push({ id:'tol-acc-'+k, ic:n++, title:(ranks[k]?ranks[k]+' · ':'')+x.n+' · '+x.mean, sub:x.pl+' · '+P[s.pillar].n, badges:[{n:Math.floor(s.deg)+'°',l:SG[s.sign]},{n:energy[s.dig],l:''}], body:body });
   });
-  var sp = T.path[r.seph.tiphareth.sign], ap = T.path[r.seph.malkuth.sign];
-  items.push({ id: 'tol-acc-sunpath', ic: n++, title: 'طريق الشمس: ' + sp.l, sub: 'الطريق ' + sp.p, badges: [], body: '<p class="aqm-g-p">' + sp.t + '</p>' });
-  items.push({ id: 'tol-acc-ascpath', ic: n++, title: 'طريق الطالع: ' + ap.l, sub: 'الطريق ' + ap.p, badges: [], body: '<p class="aqm-g-p">' + ap.t + '</p>' });
+  var sp=T.path[r.seph.tiphareth.sign], ap=T.path[r.seph.malkuth.sign];
+  function pathInfo(p) { var e=paths.find(function(t){return t[2]===p.p;});return e?T.seph[e[0]].n+' ↔ '+T.seph[e[1]].n:''; }
+  items.push({ id:'tol-acc-sunpath',ic:n++,title:'طريق الشمس · '+sp.p,sub:pathInfo(sp),badges:[{n:sp.l,l:SG[r.seph.tiphareth.sign]}],body:sec('دلالة طريق الشمس',sp.t) });
+  items.push({ id:'tol-acc-ascpath',ic:n++,title:'طريق الطالع · '+ap.p,sub:pathInfo(ap),badges:[{n:ap.l,l:SG[r.seph.malkuth.sign]}],body:sec('دلالة طريق الطالع',ap.t) });
+  var pathRows=paths.map(function(e){
+    var p=e[2], sym=e[3], mark=(p===sunPath?' · طريق الشمس':'')+(p===ascPath?' · طريق الطالع':'');
+    return '<li class="tol-path-row'+(mark?' is-personal':'')+'" data-tol-path-row="'+p+'"><b class="tol-path-number">'+p+'</b><span><strong>'+esc(T.seph[e[0]].n+' ↔ '+T.seph[e[1]].n)+'</strong><small>'+esc(typeof sym==='number'?SG[sym]:pathNames[sym])+esc(mark)+'</small></span></li>';
+  }).join('');
+  items.push({id:'tol-acc-allpaths',ic:n++,title:'الطرق الاثنان والعشرون',sub:'مواقع الطرق والرموز التقليدية · 11–32',badges:[{n:22,l:'طريقًا'}],body:'<p class="aqm-g-p">هذه مواضع الطرق التقليدية على الشجرة. الطريقان بالعنابي هما طريق الشمس وطريق الطالع في خريطتك.</p><ol class="tol-path-list">'+pathRows+'</ol>'});
   var sm = function (k, lab) { var s = r.seph[k], x = T.seph[k]; return { num: Math.floor(s.deg) + '°', label: lab, name: SG[s.sign], arch: x.n }; };
   return AQMX.result({ kicker: 'شجرة الحياة · كواكبك على الدوائر', name: name || 'شجرتك', pills: dv ? ['الميلاد: ' + dv] : [], summary: [sm('tiphareth', 'الشمس'), sm('yesod', 'القمر'), sm('malkuth', 'الطالع')], items: items, canvas: '<p class="aqm-g-p">الدوائر الكبيرة تعرض مواضع كواكبك والطالع. الدوائر الصغيرة هي الطرق التقليدية (11–32)، والعنابي يميز طريق الشمس والطالع في خريطتك.</p>' + svg });
+}
+function wireTreeResults(out) {
+  var list=out.querySelector('.aqm-accordion-container'); if(!list)return;
+  list.setAttribute('data-tol-organized','1');
+  var zones=[['tol-acc-pillar','الأعمدة الثلاثة'],['tol-acc-kether','الدوائر العشر والمعرفة الخفية'],['tol-acc-sunpath','مساراتك الشخصية'],['tol-acc-allpaths','دليل طرق الشجرة']];
+  zones.forEach(function(x){var card=out.querySelector('#'+x[0]);if(card){var h=document.createElement('h3');h.className='tol-group-title';h.textContent=x[1];card.before(h);}});
+  list.querySelectorAll('.aqm-acc-item').forEach(function(card){
+    var head=card.querySelector('.aqm-acc-header'),body=card.querySelector('.aqm-acc-body');
+    if(!head||!body)return;
+    card.classList.remove('open');head.setAttribute('aria-expanded','false');
+    var cue=document.createElement('span');cue.className='tol-detail-cue';cue.setAttribute('aria-hidden','true');cue.innerHTML='<span>عرض التفاصيل</span><i></i>';head.appendChild(cue);
+    var button=document.createElement('button');button.type='button';button.className='tol-close-detail';button.textContent='إغلاق التفاصيل';body.appendChild(button);
+    button.addEventListener('click',function(){if(card.classList.contains('open'))head.click();head.focus({preventScroll:true});head.scrollIntoView({block:'center',behavior:'smooth'});});
+    head.addEventListener('click',function(){requestAnimationFrame(function(){cue.firstElementChild.textContent=card.classList.contains('open')?'إغلاق التفاصيل':'عرض التفاصيل';});});
+  });
 }
 function err(m) { var e = $('tol-ferr'); e.textContent = m; e.hidden = !m; }
 function showResult(on) {
@@ -184,6 +216,7 @@ function submit(e) {
   var asc = AqeeqTree.ascendant(ms, c.lat, c.lon, Astronomy);
   var r = AqeeqTree.compute(L, asc);
   $('tol-out').innerHTML = trHTML(r, $('tol-f-name').value, dv);
+  wireTreeResults($('tol-out'));
   $('tol-out').querySelector('[data-mx-edit]').addEventListener('click', function () { showResult(false); });
   showResult(true);
   saveBirth({ date: dv, time: unknown ? '' : tv, noTime: unknown, city: c.n, name: $('tol-f-name').value || '', gender: $('tol-f-gender').value || '' });
