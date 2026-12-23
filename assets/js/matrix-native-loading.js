@@ -121,9 +121,9 @@
       section.append(status);
     }
     const job={section,out,button,status,formBusy:form.getAttribute('aria-busy'),
-      disabled:button?.disabled,buttonBusy:button?.getAttribute('aria-busy')??null,oldSvg:out.querySelector('svg.aqm-svg')};
+      disabled:button?.disabled,buttonBusy:button?.getAttribute('aria-busy')??null,oldSvg:out.querySelector('svg.aqm-svg'),armed:false};
     const check=()=>{
-      if(jobs.get(form)!==job)return;
+      if(jobs.get(form)!==job||!job.armed)return;
       if(nativeError(spec,out)){finish(form,true);return}
       const svg=out.querySelector('svg.aqm-svg');
       if(!out.hidden&&svg&&svg!==job.oldSvg&&!out.hasAttribute('data-aq-num-pending')){
@@ -145,15 +145,19 @@
     status.textContent=label;
     job.observer.observe(section,{subtree:true,childList:true,attributes:true,
       attributeFilter:['hidden','aria-hidden','data-aq-num-pending','data-aq-num-ready']});
-    queueMicrotask(()=>{
+    // A real click can have a microtask checkpoint between capture and the
+    // native target listener. Check in the next task, not in that checkpoint.
+    // This only arms readiness/error observation; it never delays calculation.
+    setTimeout(()=>{
       if(jobs.get(form)!==job)return;
+      job.armed=true;
       check();
       // The three native submit handlers render the SVG synchronously.
       // If they rejected or were not ready, never leave an inert button.
       if(jobs.get(form)===job&&(out.hidden||out.querySelector('svg.aqm-svg')===job.oldSvg)){
         finish(form,nativeError(spec,out));
       }
-    });
+    },0);
   }
   document.addEventListener('submit',e=>{
     const form=e.target,spec=specs[form?.id];
@@ -164,10 +168,12 @@
     if(e.defaultPrevented)return;
     if(!valid(form,spec)){
       // Let the original validation run and retain its precise message.
-      queueMicrotask(()=>{
+      // Native validation is synchronous, but can run after a capture-phase
+      // microtask checkpoint. Wait for that event dispatch to finish.
+      setTimeout(()=>{
         const section=by(spec.section),out=by(spec.out);
         if(section&&out&&nativeError(spec,out))clearFailedGate(out,section);
-      });
+      },0);
       return;
     }
     begin(form,spec,e);
