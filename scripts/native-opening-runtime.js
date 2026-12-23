@@ -28,6 +28,7 @@
     }
     if(host.querySelector(':scope > .aqhero-copy'))return true;
     var title=entry.special||(entry.form==='eam-form'?entry.title:host.querySelector('h1,h2').textContent.trim())||entry.title;
+    if(life)title=entry.target==='lifepath-compat'?'المسار العاطفي':'مسار الحياة';
     var block=el('div','aqhero-copy');var kicker=el('p','aqhero-kicker',entry.division?'عقيق أسترو · الخرائط الفيدية · D'+entry.division:'عقيق أسترو · '+title);kicker.dir='rtl';var rule=el('span','aqhero-rule');rule.setAttribute('aria-hidden','true');
     block.append(kicker,el('h2','aqhero-title',title),el('p','aqhero-hook',entry.copy[0]),rule,el('p','aqhero-lead',entry.copy[1]));
     if(matrix||life){
