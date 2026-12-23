@@ -271,6 +271,14 @@ def apply_unified_overlay(page, slug, root):
         # shared shell was later updated. Never duplicate it.
         if page.count(after) == 1:
             continue
+        # Symbol calculators are mounted in a separate deterministic builder
+        # after the generic native route has been generated. Its opening and
+        # CSS sentinels do not exist yet in that phase; the symbol builder
+        # validates and applies those two exact steps before writing.
+        if (slug in {"gene-keys", "tree-of-life"}
+                and (before.startswith('<div class="center mxp-head">') or before == "<!-- aq-symbol-css:start -->")
+                and page.count(before) == 0 and page.count(after) == 0):
+            continue
         if page.count(after) > 1 or page.count(before) != 1:
             raise ValueError(f"Native editorial overlay /{slug}/ anchor {i} changed; review before generating")
         page = page.replace(before, after, 1)

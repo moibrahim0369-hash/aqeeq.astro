@@ -1,0 +1,25 @@
+name: Unified calculator guide preview
+on:
+  pull_request:
+    paths:
+      - 'scripts/native-tool-unified/**'
+      - 'scripts/build-native-tool-pages.py'
+      - 'scripts/build-symbol-native-opening.mjs'
+      - 'tests/unified-tool-preview.mjs'
+      - '.github/workflows/unified-tool-preview.yml'
+  workflow_dispatch:
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify generated calculator titles and original guide placements
+        run: |
+          python3 -m http.server 8765 > /tmp/unified-tool-server.log 2>&1 &
+          node tests/unified-tool-preview.mjs
