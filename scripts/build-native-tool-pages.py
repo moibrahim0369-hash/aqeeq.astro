@@ -250,6 +250,33 @@ def project(shell, slug, item, guide_html=""):
     page=isolate_indexable_entry(page, target, True) if slug == "vedic-varga-charts" else page
     return numerology_first_paint(apply_native_shared_runtime(page), slug)
 
+def apply_unified_overlay(page, slug, root):
+    """Reapply explicitly reviewed route-local editorial changes after generation.
+
+    Each optional overlay lists unique exact source anchors in order. An anchor
+    mismatch must stop the build: quietly skipping it would remove approved
+    questions or guides when the shared shell changes.
+    """
+    file = root / "scripts" / "native-tool-unified" / (slug + ".json")
+    if not file.is_file():
+        return page
+    data = json.loads(file.read_text(encoding="utf-8"))
+    if data.get("slug") != slug or not isinstance(data.get("replacements"), list):
+        raise ValueError(f"Malformed native editorial overlay: {file}")
+    for i, entry in enumerate(data["replacements"], 1):
+        before, after = entry.get("before"), entry.get("after")
+        if not isinstance(before, str) or not before or not isinstance(after, str) or not after:
+            raise ValueError(f"Invalid native editorial overlay for /{slug}/ step {i}")
+        # A generated page may already include this exact addition if the
+        # shared shell was later updated. Never duplicate it.
+        if page.count(after) == 1:
+            continue
+        if page.count(after) > 1 or page.count(before) != 1:
+            raise ValueError(f"Native editorial overlay /{slug}/ anchor {i} changed; review before generating")
+        page = page.replace(before, after, 1)
+    return page
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -280,7 +307,7 @@ def main():
                 raise ValueError(f"Missing specialized Vedic guide for /{slug}/")
             guide_html = entry["html"]
 
-        content = project(shell, slug, item, guide_html)
+        content = apply_unified_overlay(project(shell, slug, item, guide_html), slug, root)
         if args.check:
             if not dest.is_file() or dest.read_text() != content:
                 parser.error(f"{dest} is stale; re-run build-native-tool-pages.py")
