@@ -531,6 +531,7 @@
       header.append(details);
       const end=el('div','aqm-inline-footer'),close=el('button','aqm-inline-close','إغلاق التبويب');
       close.type='button';close.setAttribute('data-aq-matrix-close','');end.append(close);body.append(end);
+      window.AqMatrixEditorial?.watch(item);
     }
   }
   function emphasizeMatrixReading(body){
@@ -737,6 +738,7 @@
   function prepareOpenReading(item){
     const body=qs(item,':scope > .aqm-acc-body');
     if(!body)return;
+    if(window.AqMatrixEditorial?.prepare(item))return;
     const pending=!!qs(body,'.aqm-xr-loading,.mxm-loading')||
       item.dataset.secState==='loading'||item.dataset.ktState==='loading';
     if(item.closest('#mresult,#mxc-result,#mxk-result')){

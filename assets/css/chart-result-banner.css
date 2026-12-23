@@ -288,19 +288,22 @@ html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .
   margin:0 0 5px;color:#625248;font:500 .9rem/1.65 Cairo,"IBM Plex Sans Arabic",sans-serif;
 }
 html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-profile {
-  background:linear-gradient(155deg,#fff 0%,#fffdf9 68%,#faf3e6 100%);
+  background:linear-gradient(145deg,#fff 0%,#fff 42%,#faf7f0 100%);
   border:1.5px solid #c9ab70;border-radius:16px;
-  padding:6px 12px 10px;box-shadow:inset 0 1px 0 #fff;min-width:0;text-align:start;
+  padding:10px 11px 11px;box-shadow:0 5px 15px rgba(94,59,39,.10),inset 0 1.5px 0 #fff;min-width:0;text-align:start;
   box-sizing:border-box;width:min(100%,620px);margin-inline:auto;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-details {margin:0}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-details {margin:0;display:grid;gap:6px}
 html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row {
-  display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;
-  min-height:44px;padding:3px 0;border-bottom:1px solid #e1d2b4;
+  display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;gap:6px;
+  min-height:44px;padding:3px 9px;border:1px solid #e0cba3;border-radius:10px;
   color:#442f32;font:600 .94rem/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif;
+  background:linear-gradient(160deg,#fff 0%,#fff 78%,#fdfbf6 100%);box-shadow:0 1px 3px rgba(110,78,43,.07),inset 0 1px 0 #fff;
 }
-html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row dt {color:#766457;flex:none;margin:0;font-size:.81rem}
-html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row dd {display:flex;align-items:center;gap:8px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:700}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row dt {color:#694738;flex:none;margin:0;font-size:.81rem;font-weight:800;white-space:nowrap}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row dt::after {content:" :";unicode-bidi:isolate}
+html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row dd {display:flex;align-items:center;gap:6px;min-width:0;margin:0;overflow-wrap:anywhere;font-weight:750}
+@media(max-width:360px){html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row{grid-template-columns:73px minmax(0,1fr);padding-inline:6px;gap:4px}}
 html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-row bdi {font-variant-numeric:tabular-nums;white-space:nowrap}
 html body :is(#matrix,#matrix-compat,#matrix-child,#lifepath,#lifepath-compat) .aqrb-matrix-profile .aqrb-actions {
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin-top:8px
