@@ -901,11 +901,11 @@
     if(titles[c.out])return titles[c.out];
     const maps={'solar-return':'خريطة العودة الشمسية','lunar-return':'خريطة العودة القمرية','planetary-returns':'خريطة عودة الكواكب','secondary-progressions':'خريطة التقدمات الثانوية','solar-arc':'خريطة القوس الشمسي','draconic-chart':'الخريطة الدراكونية','annual-profections':'خريطة التسيير السنوي','lunar-nodes':'خريطة العقد القمرية','transit':'خريطة العبور الفلكي','astrological-transit':'خريطة العبور الفلكي','eclipses':'خريطة الكسوف والخسوف','annual-return':'خريطتك السنوية','annual-chart':'خريطتك السنوية','vedic-chart':'خريطتك الفيدية','vedic-sade-sati':'خريطة سادي ساتي','vedic-nakshatra':'خريطة الناكشاترا'};
     if(c.out==='eam-result'){
-      const actual=text(qs(out,'.vh-cur'));
-      if(actual&&!/^(رجوع|عودة|الخلف|عرض التفاصيل)$/.test(actual))return actual;
+      const actual=text(qs(out,'.vh-cur')),usableActual=actual&&!/^(رجوع|عودة|الخلف|عرض التفاصيل|عرض كل الخرائط)$/.test(actual);
       const map=out.dataset.vh;
-      if(/^c:\d+$/.test(map||''))return 'خريطتك الفيدية D'+map.slice(2);
-      return maps[model.code]||maps[eamNames[sec.dataset.eamPage]]||'خريطتك الفلكية';
+      if(/^c:\d+$/.test(map||''))return usableActual?actual:'خريطتك الفيدية D'+map.slice(2);
+      const vedic={dasha:'خريطة فترات الداشا',ashtakavarga:'خريطة أشتاكافارغا',shadbala:'خريطة شادبالا',pratyantar:'خريطة البراتيانتار داشا',sade:'خريطة سادي ساتي',nak:'خريطة الناكشاترا',lunar:'خريطة الناكشاترا',varshaphala:'خريطة فارشافالا السنوية',year:'الخريطة الفيدية السنوية','c:moon':'خريطة القمر الفيدية','c:sun':'خريطة الشمس الفيدية',hub:'خريطتك الفيدية'};
+      return vedic[map]||maps[model.code]||(usableActual?actual:'')||maps[eamNames[sec.dataset.eamPage]]||'خريطتك الفلكية';
     }
     return c.title;
   }
@@ -1467,8 +1467,32 @@
     if(!old)return;
     n.style.setProperty('display',old[0],old[1]);legacyDisplay.delete(n);
   }
+  function syncIndependentReportProfiles(){
+    // These two paid-reading products have their own controls and delivery
+    // flows. Only make their existing result header/data legible; never
+    // call reveal(), exportCard() or install a second payment/report handler.
+    const tail=by('kt-result'),banner=qs(tail,'.kt-banner');
+    if(shown(tail)&&banner&&!banner.hasAttribute('data-aqrb-report-profile')){
+      banner.setAttribute('data-aqrb-report-profile','');
+      const heading=qs(banner,'.kt-bk'),name=qs(banner,'.kt-bn'),numbers=qs(banner,'.b3-kt-tri');
+      if(heading){heading.setAttribute('role','heading');heading.setAttribute('aria-level','2');}
+      if(name&&numbers){
+        const facts=el('dl','aqrb-report-facts');
+        const nr=el('div'),nameValue=el('dd');name.textContent=val('kt-name',true)||'بدون اسم';nameValue.append(name);nr.append(el('dt','','الاسم'),nameValue);
+        const dr=el('div'),dateValue=el('dd'),birth=el('bdi','',date('kt-date').split('-').reverse().join('-')||'—');birth.dir='ltr';dateValue.append(birth);dr.append(el('dt','','تاريخ الميلاد'),dateValue);
+        facts.append(nr,dr);numbers.before(facts);
+      }
+    }
+    const year=by('y27-result'),yearBanner=qs(year,'.y27-banner');
+    if(shown(year)&&yearBanner&&!yearBanner.hasAttribute('data-aqrb-report-profile')){
+      yearBanner.setAttribute('data-aqrb-report-profile','');
+      const labels=['تاريخ الميلاد','مكان الميلاد','وقت الميلاد'];
+      qa(yearBanner,'.y27b-m > span').forEach((n,i)=>{if(labels[i]){n.dataset.aqrbReportLabel=labels[i];n.setAttribute('aria-label',labels[i]+': '+text(n));}});
+    }
+  }
   function sync(){
     syncFormUI();
+    syncIndependentReportProfiles();
     const c=lookup();
     for(const pending of qa(document,'[data-aq-num-pending]')){
       if(pending.id!==c?.out&&pending.hidden){finishNumPaint(pending,pending.closest('section.sec,section[data-matrix-flow]')||pending.closest('section'));pending.removeAttribute('data-aq-num-ready')}
