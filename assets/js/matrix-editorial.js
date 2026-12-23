@@ -229,11 +229,43 @@
    const retry=mk('button','aqm-inline-close','إعادة المحاولة');retry.type='button';retry.addEventListener('click',()=>{tailRecords.delete(item);section.remove();prepareTail(item)});section.append(retry);
   }).finally(()=>clearTimeout(timeout));
  }
+ const missingPrograms=new Set(['6-6-18','18-9-9','11-17-6','7-19-12']);
+ const programKinds=[{id:'personal',label:'البرنامج الشخصي',keys:['personal_A','axis_left_mid','core'],context:'اقرأ هذه الطبقات في سياق صورتك الخارجية، وطريقة تعاملك مع الاختيارات الشخصية وما يستقر في جوهرك.'},{id:'spiritual',label:'البرنامج الروحي',keys:['talents_B','axis_top_mid','core'],context:'اقرأها في سياق الإلهام والتعلم والمعنى الذي تمنحه للخبرة، وما تحتاج إليه كي تنعكس في سلوكك.'},{id:'material',label:'البرنامج المادي',keys:['year_C','axis_right_mid','core'],context:'اقرأها في سياق مواردك وعملك والقرارات الواقعية التي تربط ما تنتجه بما يهمك.'}];
+ const programRecords=new WeakMap();
+ function compositeGroups(item){
+  const out=item?.closest('#mresult'),groups=new Map();if(!out)return [];
+  for(const kind of programKinds){const nums=kind.keys.map(key=>Number(q(out,'svg.aqm-svg [data-position='+key+']')?.getAttribute('data-arcana')));if(!nums.every(validNumber))return [];
+   const code=nums.join('-');if(!groups.has(code))groups.set(code,{code,nums,kinds:[]});groups.get(code).kinds.push(kind)}return [...groups.values()];
+ }
+ function validProgram(data,code){return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position==='composite_program'&&data.code===code&&typeof data.version==='string'&&typeof data.preview==='boolean'&&Array.isArray(data.blocks)&&data.blocks.length>0&&data.blocks.length<=100&&data.blocks.every(b=>b&&['h2','p'].includes(b.k)&&typeof b.t==='string'&&b.t.trim()&&b.t.length<18000)}
+ async function getProgramReading(code,{signal}={}){if(!missingPrograms.has(code))throw Error('invalid exact program');const r=await fetch('/assets/data/matrix/editorial/individual/program-'+code+'.json?v=editorial-v1',{credentials:'same-origin',signal});if(!r.ok)throw Error('unavailable');const data=await r.json();if(!validProgram(data,code))throw Error('invalid exact program');return data}
+ function renderProgramHead(card,g){const head=mk('h4','aqm-slot-title aqm-program-title',g.kinds.map(k=>k.label).join(' · ')+' · ');const code=mk('bdi','',g.code);code.dir='ltr';head.append(code);card.append(head);card.append(mk('p','aqm-g-p aqm-legacy-context','الرموز بالترتيب: '+g.nums.map(n=>name(n)||n).join('، ')+'؛ قراءة للتأمل في الأنماط لا وصف حتمي للواقع.'));
+  for(const k of g.kinds){const p=mk('p','aqm-g-p aqm-program-context');p.append(mk('strong','',k.label+': '),document.createTextNode(k.context));card.append(p)}
+ }
+ function renderLegacyProgram(card,entry){if(!entry||typeof entry.title!=='string'||!entry.title.trim()||typeof entry.summary!=='string'||!entry.summary.trim())return false;
+  card.append(mk('h5','aqm-g-h1',entry.title),mk('p','aqm-g-p aqm-sec-lead',entry.summary));const deep=entry.deep||{};
+  for(const [key,label] of [['pattern','تفاعل الطبقات'],['daily','في الحياة اليومية'],['remedy','خطوة عملية']])if(typeof deep[key]==='string'&&deep[key].trim())card.append(mk('h5','aqm-g-h1',label),mk('p','aqm-g-p',deep[key]));
+  if(typeof deep.reflection_question==='string'&&deep.reflection_question.trim())card.append(mk('p','aqm-g-p aqm-reflection',deep.reflection_question));return true;
+ }
+ function renderNewProgram(card,data){for(const b of data.blocks)card.append(mk(b.k==='h2'?'h5':'p',b.k==='h2'?'aqm-g-h1':'aqm-g-p',b.t));if(!data.preview&&typeof data.reflection_question==='string'&&data.reflection_question.trim())card.append(mk('p','aqm-g-p aqm-reflection',data.reflection_question));if(data.preview)card.append(mk('p','aqm-g-p aqm-pending-note','هذه قراءة مختصرة. سجّل الدخول لاستكمال القراءة وفق إتاحة حسابك.'));}
+ function prepareComposite(item){const groups=compositeGroups(item),body=q(item,':scope > .aqm-acc-body');if(!groups.length||!body)return;
+  const key=groups.map(g=>g.code+':'+g.kinds.map(k=>k.id).join(',')).join('|');let rec=programRecords.get(item);if(rec?.key===key&&rec.section.isConnected)return;if(rec)rec.controller.abort();q(body,':scope > .aqm-composite-editorial')?.remove();
+  const section=mk('section','aqm-editorial-unit aqm-composite-editorial');section.dir='rtl';section.append(mk('h4','aqm-slot-title','البرامج المركبة بترتيبها المحسوب'));const cards=groups.map(g=>{const card=mk('article','aqm-editorial-part aqm-ordered-program');card.dataset.programCode=g.code;card.dataset.programKinds=g.kinds.map(k=>k.id).join(',');renderProgramHead(card,g);card.append(mk('p','aqm-g-p aqm-pending-note','جارٍ تحميل تفسير التركيبة المطابقة…'));section.append(card);return card});
+  const footer=q(body,':scope > .aqm-inline-footer');if(footer)footer.before(section);else body.append(section);body.dataset.aqCompositeExact='true';
+  const controller=new AbortController();rec={key,section,controller};programRecords.set(item,rec);const timeout=setTimeout(()=>controller.abort(),15000);
+  const L=window.AqeeqMatrix,legacy=Promise.allSettled([L?.section('composite_programs'),L?.authoredCompletion()]);
+  groups.forEach((g,i)=>{const card=cards[i];const job=missingPrograms.has(g.code)?getProgramReading(g.code,{signal:controller.signal}).then(d=>({kind:'new',data:d})):legacy.then(([base,pack])=>{const a=base.status==='fulfilled'?base.value?.entries?.find(e=>e.code===g.code):null;const b=pack.status==='fulfilled'?window.AqeeqMatrixCompletion?.get(pack.value,'program',g.code):null;return {kind:'old',data:a||b}});
+   job.then(result=>{if(programRecords.get(item)!==rec||!card.isConnected)return;card.replaceChildren();renderProgramHead(card,g);if(result.kind==='new')renderNewProgram(card,result.data);else if(!renderLegacyProgram(card,result.data))card.append(mk('p','aqm-g-p aqm-pending-note','تفسير هذه التركيبة المطابقة غير متاح ضمن القراءة الحالية؛ لا نعرض تفسيرًا لتركيبة معكوسة.'))}).catch(()=>{if(programRecords.get(item)!==rec||!card.isConnected)return;card.replaceChildren();renderProgramHead(card,g);card.append(mk('p','aqm-g-p aqm-pending-note','تعذّر تحميل تفسير التركيبة المطابقة.'));
+    const retry=mk('button','aqm-inline-close','إعادة المحاولة');retry.type='button';retry.addEventListener('click',()=>{controller.abort();programRecords.delete(item);section.remove();prepareComposite(item)});card.append(retry)});
+  });
+  setTimeout(()=>clearTimeout(timeout),16000);
+ }
  function watch(item){
   if(!item?.closest('#mresult')||watched.has(item))return;
   setupForecastButtons(item.closest('#mresult'));
   const legacy=['aqm-sec-karmic_tail','aqm-sec-purposes','aqm-sec-money_line','aqm-sec-love_line'].includes(item.id);
-  if(!slots[item.id]&&!legacy)return;watched.add(item);
+  const composite=item.id==='aqm-sec-composite_programs';if(!slots[item.id]&&!legacy&&!composite)return;watched.add(item);
+  if(composite){const open=()=>{if(item.classList.contains('open'))prepareComposite(item)};new MutationObserver(open).observe(item,{attributes:true,attributeFilter:['class']});open();}
   if(item.id==='aqm-sec-karmic_tail'){canonicalTail(item);new MutationObserver(()=>{if(item.classList.contains('open'))prepareTail(item)}).observe(item,{attributes:true,attributeFilter:['class']});if(item.classList.contains('open'))prepareTail(item);}
   if(slots[item.id])new MutationObserver(()=>{if(item.classList.contains('open'))prepare(item)}).observe(item,{attributes:true,attributeFilter:['class']});
   if(legacy){const body=q(item,':scope > .aqm-acc-body');if(body){new MutationObserver(()=>repairLegacy(item)).observe(body,{childList:true,subtree:true});repairLegacy(item)}}
@@ -297,7 +329,7 @@
  }
  window.addEventListener('click',openForecastReading,true);
  window.addEventListener('click',openEditorialFromChart,true);window.addEventListener('keydown',openEditorialFromChart,true);
- window.AqMatrixEditorial={getReading,getTailReading,prepare,watch};
+ window.AqMatrixEditorial={getReading,getTailReading,getProgramReading,prepare,watch};
  const css=mk('style');css.id='aq-matrix-editorial-css';css.textContent=`
  @layer aq-calculator-opening {
  html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
@@ -305,6 +337,8 @@
  html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
  html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title,
  html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title ~ *{display:none!important}
+ html body #mresult #aqm-sec-composite_programs > .aqm-acc-body[data-aq-composite-exact=true] > .aqm-content-grid{display:none!important}
+ html body #mresult .aqm-composite-editorial{display:block;direction:rtl;text-align:right;min-width:0;overflow-wrap:break-word}
  html body #mresult .aqm-tail-editorial{display:block;direction:rtl;text-align:right;min-width:0;overflow-wrap:break-word}
  html body #mresult .aqm-editorial-unit .aqm-editorial-part+.aqm-editorial-part{border-top:1px solid #d6bd82;padding-top:1.2rem;margin-top:1.2rem}
  html body #mresult .aqm-forecast-editorial{list-style:none;grid-column:1/-1;min-width:0;background:#fff;border:1px solid #e6d9bf;border-radius:14px;padding:14px;direction:rtl;text-align:right;overflow-wrap:break-word}
