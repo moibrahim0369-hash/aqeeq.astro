@@ -5,7 +5,7 @@ const browser=await chromium.launch({args:['--no-sandbox']});
 let page;
 const picker=(id)=>page.locator('.aq-birth-picker').filter({has:page.locator('input.aq-birth-query')});
 async function city(id,query='Fayoum'){
- const q=page.locator('#'+id).locator('xpath=preceding-sibling::div[contains(@class,"aq-birth-picker")][1]'); try{await q.waitFor({state:'visible',timeout:12000})}catch(e){console.log('Picker ancestor diagnostic',id,await q.evaluate(el=>{const rows=[];for(let n=el;n;n=n.parentElement)rows.push([n.tagName,n.id,n.className,n.hasAttribute('hidden'),getComputedStyle(n).display,getComputedStyle(n).visibility,n.style.display]);return rows}));throw e}
+ const q=page.locator('[data-aq-city-id="'+id+'"]'); try{await q.waitFor({state:'visible',timeout:12000})}catch(e){console.log('Picker ancestor diagnostic',id,await q.evaluate(el=>{const rows=[];for(let n=el;n;n=n.parentElement)rows.push([n.tagName,n.id,n.className,n.hasAttribute('hidden'),getComputedStyle(n).display,getComputedStyle(n).visibility,n.style.display]);return rows}));throw e}
  await q.locator('input').fill('+20');await q.getByRole('button',{name:/مصر/}).first().waitFor();
  await q.getByRole('button',{name:/مصر/}).first().click();
  await q.locator('input').fill(query);
@@ -43,7 +43,7 @@ async function account(){
  await page.evaluate(()=>{window.profileSaves=0;window.firstRunSaves=0;document.querySelector('#profile').addEventListener('submit',e=>{e.preventDefault();window.profileSaves++});document.querySelector('#fr-save').addEventListener('click',()=>window.firstRunSaves++)});
  await page.addScriptTag({url:BASE+'/assets/js/public-birth-places.js'});
  for(const [id,button,counter] of [['profile-birth-city','#profile button[type=submit]','profileSaves'],['fr-city','#fr-save','firstRunSaves']]){
-  const q=page.locator('#'+id).locator('xpath=preceding-sibling::div[contains(@class,"aq-birth-picker")][1]');
+  const q=page.locator('[data-aq-city-id="'+id+'"]');
   await q.waitFor({state:'visible',timeout:20000});await q.getByRole('status').getByText(/تم التحقق من مكان الميلاد المحفوظ/).waitFor();await page.locator(button).click();assert.equal(await page.evaluate(k=>window[k],counter),1);await q.locator('input').fill('الكيوم');try{await q.getByRole('status').getByText(/لا توجد نتيجة/).waitFor()}catch(e){console.log('profile status',await q.getByRole('status').innerText(),await page.evaluate(()=>location.href));throw e}
   await page.locator(button).click();assert.equal(await page.evaluate(k=>window[k],counter),1);
   await q.locator('input').fill('+20');await q.getByRole('button',{name:/مصر/}).first().click();
