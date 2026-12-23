@@ -19,7 +19,7 @@ const legacySample={positions:{
    if(url.includes('/functions/v1/astro-content')&&r.request().method()==='POST'){
     const b=r.request().postDataJSON();const files={};
     for(const path of b?.paths||[]){
-     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|personal|money|money_material|channel_balance)-(\d+)\.json$/.exec(path);
+     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|personal|money|money_material|channel_balance)-(\d+)\.json$/.exec(path);
      if(m)files[path]=preview?{locked:true,hook:sample(m[1],Number(m[2]),true)}:sample(m[1],Number(m[2]));
      else if(/^matrix\/gemini\/pos-\d+\.json$/.test(path))files[path]={...legacySample,number:Number(path.match(/pos-(\d+)/)[1])};
      else if(path==='matrix/gemini/tails.json')files[path]={tails:[]};
@@ -28,7 +28,7 @@ const legacySample={positions:{
    }
    if(/\/assets\/data\/matrix\/gemini\/pos-\d+\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...legacySample,number:Number(url.match(/pos-(\d+)/)[1])})});
    if(/\/assets\/data\/matrix\/gemini\/tails\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({tails:[]})});
-   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|personal|money|money_material|channel_balance)-(\d+)\.json/.exec(url);
+   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|personal|money|money_material|channel_balance)-(\d+)\.json/.exec(url);
    if(m&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(sample(m[1],Number(m[2]),preview))});
    return url.startsWith(base)||/^(blob|data):/.test(url)?r.continue():r.abort();
   });
@@ -83,6 +83,15 @@ const legacySample={positions:{
   assert.equal(await day.getAttribute('aria-expanded'),'true');
   await forecast.getByRole('button',{name:'إغلاق القراءة'}).click();assert.equal(await forecast.count(),0);
   assert.equal(await day.getAttribute('aria-expanded'),'false');
+  const week=p.locator('.aqm-fc-c-week .aqm-fc-open'),wn=await week.getAttribute('data-fc-arcana');
+  await week.click();await forecast.locator('.aqm-g-h1').first().waitFor({state:'visible',timeout:15000});
+  assert.equal(await forecast.locator('.aqm-g-h1').first().textContent(),'عنوان تجريبي للموضع forecast_week');
+  assert.ok((await forecast.locator('.aqm-slot-title').textContent()).includes('الأركانا '+wn));
+  assert.equal(await week.getAttribute('aria-expanded'),'true');
+  await day.click();await forecast.locator('.aqm-g-h1').first().waitFor({state:'visible',timeout:15000});
+  assert.equal(await forecast.locator('.aqm-g-h1').first().textContent(),'عنوان تجريبي للموضع forecast_day');
+  assert.equal(await week.getAttribute('aria-expanded'),'false');
+  await forecast.getByRole('button',{name:'إغلاق القراءة'}).click();assert.equal(await forecast.count(),0);
   await p.locator('[data-aq-workspace-tab=read]').click();
   const tail=p.locator('#aqm-sec-karmic_tail');await tail.locator('.aqm-acc-header').click();
   await tail.getByText('كيف يظهر الذيل في اليوم العادي',{exact:true}).waitFor({state:'visible',timeout:15000});

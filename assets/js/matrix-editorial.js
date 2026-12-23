@@ -17,7 +17,7 @@
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','core_intimacy','forecast_day','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -162,7 +162,7 @@
  }
  // The forecast calculator already supplies the exact day number and date.
  // Route only the completed day period to its own reading (never a core trait).
- const forecastSlots=[{key:'forecast_day',selector:'.aqm-fc-c-day',label:'طاقة اليوم'}];
+ const forecastSlots=[{key:'forecast_day',selector:'.aqm-fc-c-day',label:'طاقة اليوم'},{key:'forecast_week',selector:'.aqm-fc-c-week',label:'طاقة الأسبوع'}];
  let forecastOpen=null;
  function forecastSpec(btn){return forecastSlots.find(x=>btn.closest(x.selector))}
  function setupForecastButtons(out){
@@ -175,7 +175,7 @@
  function closeForecast(focus=false){
   if(!forecastOpen)return;const {btn,panel,controller}=forecastOpen;
   forecastOpen=null;controller.abort();panel.remove();btn.setAttribute('aria-expanded','false');btn.removeAttribute('aria-controls');
-  if(focus&&btn.isConnected)btn.focus({preventScroll:true});
+  if(focus&&btn.isConnected){btn.focus({preventScroll:true});requestAnimationFrame(()=>{if(!btn.isConnected)return;const rect=btn.getBoundingClientRect(),clearance=(q(document,'body > header.aqh-header')?.getBoundingClientRect().bottom||116)+12;if(rect.top<clearance||rect.bottom>innerHeight)window.scrollBy({top:rect.top-clearance,behavior:'instant'})})}
  }
  function openForecastReading(ev){
   const btn=ev.target.closest?.('#mresult .aqm-fc-open[data-fc-arcana]');if(!btn)return;
