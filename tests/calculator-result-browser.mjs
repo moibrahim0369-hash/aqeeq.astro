@@ -103,6 +103,17 @@ async function test([route,formId,outId,title,wantsPlace]){
   // Confirm genuine rendered reading, not merely the new summary.
   const real=await page.locator('#'+outId).evaluate(n=>!!n.querySelector('svg,.aqm-shell,.sj-board,.kg-grid,.zw-grid,.nd-root,.lpt-svg,article,h2,h3'));
   if(!real)throw Error('No rendered native chart/reading');
+  if(outId==='tol-out'){
+   const chart=page.locator('svg.aq-tol-tree');
+   if(await chart.locator('[data-seph]').count()!==11||await chart.locator('[data-path]').count()!==22||await chart.locator('[data-tree-path]').count()!==22)throw Error('Missing Tree of Life geometry');
+   const box=await chart.boundingBox();
+   if(!box||box.width>390||box.height<box.width*1.5)throw Error('Tree chart overflows the mobile viewport');
+   const downloadPromise=page.waitForEvent('download',{timeout:20000});
+   await card.locator('[data-aqrb-action=download]').click();
+   const png=await downloadPromise;const bytes=fs.readFileSync(await png.path());
+   if(bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==1680||bytes.readUInt32BE(20)<2800)throw Error('Tree PNG missing or low-resolution');
+   console.log('PASS Tree vector, 11 placements, 22 paths, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
+  }
   if(['gk-out','tol-out','sj-result','kg-result','zw-result'].includes(outId)){
    await card.locator('[data-aqrb-action=edit]').first().click();
    await page.locator('#'+formId).waitFor({state:'visible',timeout:10000});

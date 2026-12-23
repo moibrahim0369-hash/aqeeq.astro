@@ -40,7 +40,7 @@
     kigaku:{...label('خريطة تسع النجوم','nine-star-ki'),form:'kg-form',out:'kg-result',names:['kg-name'],dates:['kg-date'],time:'kg-time',unknown:'kg-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.kg-grid'},
     ziwei:{...label('خريطة زي وي دو شو','zi-wei-dou-shu'),form:'zw-form',out:'zw-result',names:['zw-name'],dates:['zw-date'],time:'zw-time',unknown:'zw-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.zw-grid'},
     'gene-keys':{...label('خريطة مفاتيح الجينات','gene-keys'),form:'gk-form',out:'gk-out',names:['gk-f-name'],dates:['gk-f-date'],time:'gk-f-time',unknown:'gk-f-unknown',city:'gk-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',board:'.aqm-sum-list',metrics:'.aqm-sum-card'},
-    'tree-of-life':{...label('خريطة شجرة الحياة','tree-of-life'),form:'tol-form',out:'tol-out',names:['tol-f-name'],dates:['tol-f-date'],time:'tol-f-time',unknown:'tol-f-unknown',city:'tol-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',graphic:'svg[viewBox="0 0 300 380"]'}
+    'tree-of-life':{...label('خريطة شجرة الحياة','tree-of-life'),form:'tol-form',out:'tol-out',names:['tol-f-name'],dates:['tol-f-date'],time:'tol-f-time',unknown:'tol-f-unknown',city:'tol-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',graphic:'svg.aq-tol-tree,svg[viewBox="0 0 300 380"]'}
   };
   const savedFields=new WeakMap();
   const views=new WeakMap();
@@ -278,7 +278,9 @@
     });
     copy.removeAttribute('xmlns');
     copy.setAttributeNS('http://www.w3.org/2000/xmlns/','xmlns','http://www.w3.org/2000/svg');
-    copy.setAttribute('width',String(vb.width*2));copy.setAttribute('height',String(vb.height*2));
+    const scale=svg.matches('.aq-tol-tree')?4:2;
+    if(scale===4){copy.style.removeProperty('max-width');copy.style.removeProperty('height');copy.style.removeProperty('margin');}
+    copy.setAttribute('width',String(vb.width*scale));copy.setAttribute('height',String(vb.height*scale));
     copy.removeAttribute('hidden');
     const blob=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});
     return new Promise((ok,fail)=>{
@@ -358,9 +360,10 @@
     const metrics=original||board?[]:qa(out,(c.metrics||'')+(c.out==='eam-result'&&activeMap?', details[data-vh-g] .eam-acc-body p>b,details[data-vh-g] .eam-acc-body p>strong':'')).filter(isActiveGraphic).map(text).filter(Boolean).slice(0,7);
     if(!original&&!board&&!metrics.length&&!relationData)throw Error('لم يظهر رسم أو ملخّص صالح للبطاقة.');
     try{await Promise.race([document.fonts?.ready,new Promise(ok=>setTimeout(ok,600))]);}catch{}
-    const cv=document.createElement('canvas'),W=1320,pad=92,avail=W-2*pad;
+    const tallTree=!!svg?.matches('.aq-tol-tree');
+    const cv=document.createElement('canvas'),W=tallTree?1680:1320,pad=92,avail=W-2*pad;
     cv.width=W;
-    const bodyH=relationData?274:original?Math.min(1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
+    const bodyH=relationData?274:original?Math.min(tallTree?4200:1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
     const factH=matrixFacts.length?Math.ceil(matrixFacts.length/2)*126+86:0;
     cv.height=Math.round(390+bodyH+148+factH);
     const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,W,cv.height);grad.addColorStop(0,'#FFFDF9');grad.addColorStop(1,'#F5E9D1');ctx.fillStyle=grad;ctx.fillRect(0,0,W,cv.height);
