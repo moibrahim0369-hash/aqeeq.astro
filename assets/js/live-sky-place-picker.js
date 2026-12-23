@@ -18,11 +18,11 @@
   var query = box.querySelector('input');
   var results = box.querySelector('ul');
   var note = box.querySelector('p');
-  var dataset = null, request = null, matches = [], active = -1, timer = 0, version = 0;
+  var dataset = null, request = null, matches = [], active = -1, timer = 0, version = 0, scope = '';
   var local = bridge.list();
 
   function digits(s) {
-    return s.replace(/[٠-٩۰-۹]/g, function (d) { return String(d.charCodeAt(0) & 15); });
+    return s.replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
   }
   function norm(s) {
     return String(s || '').normalize('NFKD').replace(/\p{Mark}/gu,'').toLowerCase()
@@ -38,12 +38,12 @@
     }).then(function (data) {
       var countries = Object.entries(data.countries).map(function (entry) {
         var c = entry[1];
-        return { code: entry[0], title: c[0], names: [norm(c[0]),norm(c[1])], capital: norm(c[2]),
+        return { code: entry[0], title: c[0], en:c[1], names: [norm(c[0]),norm(c[1])], capital: norm(c[2]),
           dial: c[3].split(/[,;/]/).map(function (x) { return x.replace(/[^0-9]/g,''); }).filter(Boolean) };
       });
       var byCode = new Map(countries.map(function (c) { return [c.code,c]; }));
       var cities = data.cities.map(function (row) {
-        return { name: row[2] || row[1], en: row[1], terms: [row[1],row[2],row[3]].filter(Boolean).map(norm),
+        return { name: row[0]===361320?'الفيوم':(row[2]||row[1]), id:row[0], en:row[1], terms:[row[1],row[2],row[3]].concat(row[0]===361320?['الفيوم','فيوم','فايوم','Fayoum','Faiyum','Fayyum']:[]).filter(Boolean).map(norm),
           country: byCode.get(row[4]), lat: row[5], lon: row[6], zone: data.zones[row[7]], population:row[8], capital:row[9] };
       });
       dataset = { countries:countries, cities:cities };
@@ -68,13 +68,14 @@
             return n && (n === lookup || (lookup.length >= 3 && n.includes(lookup)));
           })) countries.add(c.code);
     });
+    if (!scope && !suffix && (dial || exactCountries.size)) return data.countries.filter(function(c){return countries.has(c.code)}).map(function(c){return {country:c,kind:'country'}});
     var found = [], seen = new Set();
     for (var i=0;i<data.cities.length;i++) {
       var place = data.cities[i], c = place.country;
-      if (!c || (exactCountries.size && !exactCountries.has(c.code)) || (suffix && !countries.has(c.code))) continue;
-      var cityRank = place.terms.some(function (s) { return s === q; }) ? 0 :
+      if (!c || (scope && c.code!==scope) || (exactCountries.size && !exactCountries.has(c.code)) || (suffix && !countries.has(c.code))) continue;
+      var cityRank = !q&&scope ? 1 : place.terms.some(function (s) { return s === q; }) ? 0 :
         place.terms.some(function (s) { return s.startsWith(q); }) ? 2 :
-        q.length >= 3 && place.terms.some(function (s) { return s.includes(q); }) ? 4 : 99;
+        99;
       var namedCountry = countries.has(c.code) && !suffix;
       var cap = place.capital || (c.capital && place.terms.includes(c.capital));
       var countryOnly = Boolean(dial || (exactCountries.size && !suffix));
@@ -83,12 +84,13 @@
       if (rankValue === 99) continue;
       found.push({place:place, rank:rankValue, cap:cap});
     }
+    if(dial){ const best=new Map();for(const f of found){const code=f.place.country.code,old=best.get(code);if(!old||f.rank<old.rank||(f.rank===old.rank&&f.place.population>old.place.population))best.set(code,f)}return [...best.values()].sort((a,b)=>a.place.country.title.localeCompare(b.place.country.title,'ar')); }
     found.sort(function (a,b) { return a.rank-b.rank || b.place.population-a.place.population; });
     return found.filter(function (item) {
       var p = item.place, key = p.en + '|' + p.country.code + '|' + p.lat.toFixed(1) + '|' + p.lon.toFixed(1);
       if (seen.has(key)) return false;
       seen.add(key); return true;
-    }).slice(0,10);
+    }).slice(0,dial?250:24);
   }
   function close() {
     matches = []; active = -1; results.hidden = true;
@@ -105,6 +107,7 @@
       li.dataset.index = String(i);
       li.setAttribute('role','option');
       li.setAttribute('aria-selected','false');
+      if(item.kind==='country'){b.textContent=item.country.title+' · '+item.country.en;small.textContent='اختر الدولة ثم المدينة '+item.country.dial.map(function(n){return '+'+n}).join(' / ');li.append(b,small);results.append(li);return;}
       b.textContent = item.place.name;
       small.textContent = item.place.country.title + (item.cap ? ' · العاصمة' : '');
       if (item.place.country.dial.length) {
@@ -120,28 +123,33 @@
     });
     results.hidden = !rows.length;
     query.setAttribute('aria-expanded',String(Boolean(rows.length)));
-    note.textContent = rows.length ? 'اختر المدينة التي تريد عرض السماء فوقها.' : 'لا توجد نتيجة. جرّب اسمًا آخر أو القائمة بالأسفل.';
+    note.textContent = rows.length ? 'اختر المدينة التي تريد عرض السماء فوقها.' : 'لا توجد نتيجة مطابقة؛ لم يتغير موقع السماء الحالي. اختر مدينة من النتائج.';
   }
   function select(i) {
     var chosen = matches[i]; if (!chosen) return;
+    if(chosen.kind==='country'){scope=chosen.country.code;version++;close();query.value='';query.placeholder='اختر مدينة في '+chosen.country.title;query.focus();process('',version);return;}
     var p = chosen.place;
-    var selected = local.find(function (x) {
-      return x.zone === p.zone && Math.abs(x.lat-p.lat)<.035 && Math.abs(x.lon-p.lon)<.035 && p.terms.includes(norm(x.name));
-    });
-    if (selected) {
-      selector.value = String(selected.index);
-      selector.dispatchEvent(new Event('change',{bubbles:true}));
-    } else if (!bridge.choose(p)) {
-      note.textContent = 'تعذّر عرض الخريطة لهذا الاختيار. جرّب مدينة أخرى.';
-      return;
+    /* A country-qualified label prevents the old bridge's approximate local-city
+       deduplication from substituting nearby coordinates. Disambiguate only
+       collisions, while keeping the label human-readable in normal use. */
+    var label=p.name+' — '+p.country.title;
+    if(bridge.list().some(function(x){return x.name===label&&x.zone===p.zone&&(x.lat!==p.lat||x.lon!==p.lon)&&Math.abs(x.lat-p.lat)<.035&&Math.abs(x.lon-p.lon)<.035}))label+=' · '+p.id;
+    if(!bridge.choose({name:label,lat:p.lat,lon:p.lon,zone:p.zone,id:p.id})){
+      note.textContent='تعذّر عرض الخريطة لهذا الاختيار. جرّب مدينة أخرى.';return;
     }
+    var exact=bridge.list().find(function(x){return x.index===Number(selector.value)});
+    if(!exact||exact.lat!==p.lat||exact.lon!==p.lon||exact.zone!==p.zone){
+      note.textContent='تعذّر التحقق من إحداثيات المدينة المختارة.';return;
+    }
+    selector.dataset.aqGeoNameId=String(p.id);
     version++;
+    scope='';query.placeholder='القاهرة، Paris، أو +20';
     close();
     query.value = '';
-    note.textContent = 'تعرض الخريطة سماء ' + selector.options[selector.selectedIndex].textContent + ' (' + p.country.title + ').';
+    note.textContent = 'تعرض الخريطة سماء ' + selector.options[selector.selectedIndex].textContent + '.';
   }
   function process(raw,token) {
-    if (!raw) return;
+    if (!raw&&!scope) return;
     note.textContent = dataset ? '' : 'جارٍ تحميل دليل الأماكن…';
     load().then(function (data) {
       if (token === version) render(rank(data,raw));
@@ -152,9 +160,10 @@
   query.addEventListener('input',function () {
     var token = ++version, raw = query.value.trim();
     close(); clearTimeout(timer);
-    if (raw.length < 2 && !/^[1-9]$/.test(digits(raw))) { note.textContent=''; return; }
+    if (raw.length < 2 && !/^[1-9]$/.test(digits(raw)) && !scope) { note.textContent=''; return; }
     timer = setTimeout(function () { process(raw,token); },120);
   });
+  query.addEventListener('aqeeq:place-clear',function(){scope='';query.placeholder='القاهرة، Paris، أو +20';version++;close();note.textContent='';});
   query.addEventListener('keydown',function (event) {
     if (event.key === 'Escape') { if (!results.hidden) { event.preventDefault(); version++; close(); } return; }
     if (event.key === 'Enter') { event.preventDefault(); if (active >= 0) select(active); return; }

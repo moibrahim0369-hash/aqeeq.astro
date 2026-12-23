@@ -1,0 +1,26 @@
+name: Verified birthplace UI
+on:
+  pull_request:
+    paths:
+      - 'assets/js/public-birth-places.js'
+      - 'assets/js/live-sky-place-picker.js'
+      - 'assets/js/aq-today.js'
+      - 'tests/public-birth-places*.**'
+      - '.github/workflows/public-birth-places.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/public-birth-places.test.cjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise city selection, rejection, clear and calculator UI
+        run: |
+          python3 -m http.server 8765 > /tmp/birthplace-server.log 2>&1 &
+          node tests/public-birth-places-browser.mjs
