@@ -17,7 +17,7 @@
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','core_intimacy','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','forecast_day','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -142,6 +142,7 @@
  }
  function watch(item){
   if(!item?.closest('#mresult')||watched.has(item))return;
+  setupForecastButtons(item.closest('#mresult'));
   const legacy=['aqm-sec-karmic_tail','aqm-sec-purposes','aqm-sec-money_line'].includes(item.id);
   if(!slots[item.id]&&!legacy)return;watched.add(item);
   if(slots[item.id])new MutationObserver(()=>{if(item.classList.contains('open'))prepare(item)}).observe(item,{attributes:true,attributeFilter:['class']});
@@ -159,6 +160,53 @@
   const tab=q(out,'[data-aq-workspace-tabs]'),extra=(getComputedStyle(tab||item).position==='sticky'?(tab?.getBoundingClientRect().height||0):0)+12;
   window.scrollBy({top:item.getBoundingClientRect().top-bottom-extra,behavior:'instant'});
  }
+ // The forecast calculator already supplies the exact day number and date.
+ // Route only the completed day period to its own reading (never a core trait).
+ const forecastSlots=[{key:'forecast_day',selector:'.aqm-fc-c-day',label:'طاقة اليوم'}];
+ let forecastOpen=null;
+ function forecastSpec(btn){return forecastSlots.find(x=>btn.closest(x.selector))}
+ function setupForecastButtons(out){
+  const section=q(out,'#aqm-forecast');if(!section||section.hasAttribute('data-aq-forecast-editorial-ready'))return;section.setAttribute('data-aq-forecast-editorial-ready','');
+  if(forecastOpen&&!forecastOpen.panel.isConnected)closeForecast();
+  for(const slot of forecastSlots)for(const btn of out.querySelectorAll(slot.selector+' .aqm-fc-open[data-fc-arcana]')){
+   btn.removeAttribute('aria-haspopup');btn.setAttribute('aria-expanded','false');
+  }
+ }
+ function closeForecast(focus=false){
+  if(!forecastOpen)return;const {btn,panel,controller}=forecastOpen;
+  forecastOpen=null;controller.abort();panel.remove();btn.setAttribute('aria-expanded','false');btn.removeAttribute('aria-controls');
+  if(focus&&btn.isConnected)btn.focus({preventScroll:true});
+ }
+ function openForecastReading(ev){
+  const btn=ev.target.closest?.('#mresult .aqm-fc-open[data-fc-arcana]');if(!btn)return;
+  const slot=forecastSpec(btn);if(!slot)return;
+  const number=Number(btn.dataset.fcArcana),card=btn.closest(slot.selector);if(!validNumber(number)||!card)return;
+  ev.preventDefault();ev.stopImmediatePropagation();
+  if(forecastOpen?.btn===btn){closeForecast(true);return}closeForecast();
+  const panel=mk('section','aqm-editorial-unit aqm-forecast-editorial');panel.dir='rtl';panel.id='aqm-forecast-editorial';
+  panel.setAttribute('aria-label',slot.label);panel.tabIndex=-1;
+  const range=q(card,'small')?.textContent?.trim()||'';
+  const heading=mk('h4','aqm-slot-title',slot.label+(range?' · '+range:'')+' · الأركانا '+number+(name(number)?' · '+name(number):''));
+  const note=mk('p','aqm-g-p aqm-pending-note','جارٍ تحميل تفسير الفترة…');note.setAttribute('role','status');
+  const body=mk('div','aqm-forecast-editorial-body');
+  const close=mk('button','aqm-inline-close','إغلاق القراءة');close.type='button';close.addEventListener('click',()=>closeForecast(true));
+  panel.append(heading,note,body,close);card.after(panel);
+  btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-controls',panel.id);
+  const controller=new AbortController(),rec={btn,panel,controller};forecastOpen=rec;
+  const timer=setTimeout(()=>controller.abort(),15000);
+  getReading(slot.key,number,{signal:controller.signal}).then(data=>{
+   if(forecastOpen!==rec||!panel.isConnected)return;note.remove();
+   for(const block of data.blocks)body.append(mk(block.k==='h2'?'h5':'p',block.k==='h2'?'aqm-g-h1':'aqm-g-p',block.t.trim()));
+   if(!data.preview&&data.reflection_question?.trim())body.append(mk('p','aqm-g-p aqm-reflection',data.reflection_question.trim()));
+   if(data.preview)body.append(mk('p','aqm-g-p aqm-pending-note','هذه قراءة مختصرة. سجّل الدخول لاستكمال القراءة وفق إتاحة حسابك.'));
+  }).catch(()=>{
+   if(forecastOpen!==rec||!panel.isConnected)return;
+   note.textContent='تعذّر تحميل تفسير الفترة الآن.';const retry=mk('button','aqm-inline-close','إعادة المحاولة');retry.type='button';
+   retry.addEventListener('click',()=>{closeForecast();btn.click()});body.append(retry);
+  }).finally(()=>clearTimeout(timer));
+  panel.focus({preventScroll:true});
+ }
+ window.addEventListener('click',openForecastReading,true);
  window.addEventListener('click',openEditorialFromChart,true);window.addEventListener('keydown',openEditorialFromChart,true);
  window.AqMatrixEditorial={getReading,prepare,watch};
  const css=mk('style');css.id='aq-matrix-editorial-css';css.textContent=`
@@ -167,6 +215,8 @@
  html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
  html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
  html body #mresult .aqm-editorial-unit .aqm-editorial-part+.aqm-editorial-part{border-top:1px solid #d6bd82;padding-top:1.2rem;margin-top:1.2rem}
+ html body #mresult .aqm-forecast-editorial{grid-column:1/-1;min-width:0;background:#fff;border:1px solid #e6d9bf;border-radius:14px;padding:14px;direction:rtl;text-align:right;overflow-wrap:break-word}
+ html body #mresult .aqm-forecast-editorial .aqm-inline-close{display:block;margin:16px auto 0}
  }
  `;
  document.head.append(css);
