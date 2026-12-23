@@ -271,9 +271,22 @@ def apply_unified_overlay(page, slug, root):
         # shared shell was later updated. Never duplicate it.
         if page.count(after) == 1:
             continue
+        # Symbol calculators are mounted in a separate deterministic builder
+        # after the generic native route has been generated. Its opening and
+        # CSS sentinels do not exist yet in that phase; the symbol builder
+        # validates and applies those two exact steps before writing.
+        if (slug in {"gene-keys", "tree-of-life"}
+                and (before.startswith('<div class="center mxp-head">') or before == "<!-- aq-symbol-css:start -->")
+                and page.count(before) == 0 and page.count(after) == 0):
+            continue
         if page.count(after) > 1 or page.count(before) != 1:
             raise ValueError(f"Native editorial overlay /{slug}/ anchor {i} changed; review before generating")
         page = page.replace(before, after, 1)
+    boot = "<style id=\"aq-unified-opening-guard\">html body section.sec[data-aq-unified-active] .aqhero-copy:has(>h2.aqhero-title):not(:has(>h1.aqhero-title)){display:none!important}</style><script defer src=\"/assets/js/unified-calculator-hero.js?v=20261224-1\"></script>"
+    if boot not in page:
+        if page.count("<head>") != 1:
+            raise ValueError(f"Missing unique native head for /{slug}/")
+        page = page.replace("<head>", "<head>" + boot, 1)
     return page
 
 
