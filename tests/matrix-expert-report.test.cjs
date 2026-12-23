@@ -1,0 +1,57 @@
+/* Offline integration test: actual native engine/UI and exact reader validators,
+ * synthetic fixture-only response bodies. No real client or production service. */
+const {chromium}=require('playwright');const assert=require('node:assert/strict');const path=require('node:path');const fs=require('node:fs');
+const here=__dirname,repo=process.env.AQEEQ_REPO||path.resolve(here,'..');
+const js=f=>path.join(repo,'assets/js',f);
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||process.env.CHROMIUM||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const page=await browser.newPage({viewport:{width:390,height:844}});const issues=[];page.on('pageerror',e=>issues.push(e.message));
+ await page.setContent('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>body{margin:0;font-family:Tahoma,Arial,sans-serif}svg.aqm-svg{max-width:100%}#mresult{width:100%}</style></head><body><div id="mresult"></div><div id="fixture-preview"></div></body></html>');
+ await page.addScriptTag({path:js('matrix-method-adapter.js')});
+ await page.addScriptTag({path:js('destiny-matrix-data.js')});
+ await page.evaluate(()=>{
+  const txt='نص اصطناعي لاختبار مسار التقرير فقط، بدون أي ادعاء عن شخص حقيقي. هذا نص من نموذج الاختبار، وليس قراءة منشورة.';
+  window.fixtureBlocks=(p,n)=>[{k:'h2',t:'اختبار العنوان '+p+' '+n},{k:'p',t:txt+' '+p+' '+n+' '+txt.repeat(3)}];
+  window.fixturePreview=false;window.fixtureDelay=0;window.fixtureOwner=true;window.fixtureRequests=[];
+  const payload=(position,n,code)=>({schemaVersion:1,mode:'individual',position,...(n?{number:n}:{code}),preview:window.fixturePreview,version:'fixture-v1',blocks:fixtureBlocks(position,n||code),reflection_question:'سؤال المراجعة التجريبي '+(n||code)});
+  window.fetch=async (url,opt)=>{
+    const name=String(url).match(/individual\/([^?]+)\.json/)?.[1];if(!name)throw Error('fixture path not expected '+url);window.fixtureRequests.push(name);if(window.fixtureDelay)await new Promise(r=>setTimeout(r,window.fixtureDelay));
+    let data;if(name.startsWith('karmic_tail-')){const code=name.slice(12);data={...payload('karmic_tail',0,code),legacy:{title:'أرشيف الذيل '+code,blocks:fixtureBlocks('قديم',code)}};}else if(name.startsWith('program-'))data=payload('composite_program',0,name.slice(8));else{const m=/^(.+)-(\d{2})$/.exec(name);data=payload(m[1],+m[2]);}return {ok:true,json:async()=>data};
+  };
+  function line(n){const deep={reflection_question:'سؤال الأصل '+n}; ['theme','potential','challenge','practice','questions','channel','gift','trap','roots','fallPatterns','path','stage','light','shadow','family','protocol','reflectiveQuestions'].forEach(k=>deep[k]='نص أصلي اصطناعي '+k+' '+n);return {id:n,summary:'ملخص الأصل '+n,deep,fromMother:{summary:'الأصل الأمومي '+n,deep},fromFather:{summary:'الأصل الأبوي '+n,deep}}}
+  const codes=[];for(let a=1;a<=22;a++)for(let b=1;b<=22;b++)for(let c=1;c<=22;c++){const code=[a,b,c].join('-');codes.push({code,title:'برنامج '+code,summary:'ملخص البرنامج '+code,deep:{pattern:'نمط '+code,daily:'يوم '+code,remedy:'توازن '+code,reflection_question:'سؤال '+code}})}
+  const arcs=Array.from({length:22},(_,i)=>line(i+1));
+  window.AqeeqMatrix={section:async id=>({schemaVersion:2,section:id,entries:id==='composite_programs'?codes:arcs}),gemini:async n=>({number:n,positions:Object.fromEntries(['core','money','love','mission','tail_entry'].map(p=>[p,{blocks:fixtureBlocks(p,n)}])),reference:{blocks:[]}}),geminiTails:async()=>({tails:[]}),karmicTail:async()=>null,arcana:async n=>({id:n,core:{psychology:'اختبار',gift:'اختبار',shadowTrap:'اختبار',growth:'اختبار'},chakras:{}}),chakraLower:async()=>({chakras:{},arcana:{}}),authoredCompletion:async()=>({})};
+  window.AqSession={known:true,user:{id:'fixture'},isAdmin:true};
+ });
+ await page.addScriptTag({path:js('numerology-matrix.js')});await page.addScriptTag({path:js('matrix-editorial.js')});await page.addScriptTag({path:js('matrix-chakra-editorial.js')});
+ await page.addScriptTag({path:path.join(here,'../assets/js/matrix-expert-report.js')});
+ await page.evaluate(()=>AqeeqMatrixUI.render(document.getElementById('mresult'),'2001-08-24','مستخدم الاختبار','male'));
+ await page.waitForTimeout(100);
+ const data=await page.evaluate(async()=>{const out=document.getElementById('mresult'),api=AqMatrixExpertReport;window.fixtureReport=await api.collectReport(out,null,{ownerCheck:async()=>window.fixtureOwner});return {name:fixtureReport.name,date:fixtureReport.date,chapters:fixtureReport.chapters.map(c=>({id:c.id,n:c.records.length,modern:c.records.filter(r=>!r.legacy).length,numbers:c.numbers,sources:c.records.map(r=>[r.sourcePath,r.sourceVersion,r.sourceBlocks?.length])})),summary:fixtureReport.summary,missingLegacy:fixtureReport.missingLegacy,chart:fixtureReport.chartSvg.slice(0,150)}});
+ assert.equal(data.chapters.length,17);assert.equal(data.date,'2001-08-24');assert.equal(data.name,'مستخدم الاختبار');
+ const find=id=>data.chapters.find(x=>x.id===id);for(const [id,count] of Object.entries({center:2,karmic_tail:1,purposes:3,personal:1,talents:5,father_line:3,mother_line:3,ancestral_programs:2,love_line:3,money_line:3,chakras:21,children_line:2,age_cycles:8,transformation_rx:3,forecast:15}))assert.equal(find(id).modern,count,id);
+ assert.ok(find('repetition').modern>0);assert.equal(find('composite_programs').n,3);assert.equal(find('karmic_tail').sources[0][2],2);assert.ok(find('forecast').sources.every(r=>r[0].includes('forecast_')));assert.ok(find('money_line').sources.some(r=>r[0].includes('gemini/')));
+ assert.ok(data.summary.find(([label])=>label==='الجوهر والمركز')[1]===7);assert.equal(data.missingLegacy.length,0);
+ // Owner gate, exact full-content gate, and stale result fail closed.
+ const denied=await page.evaluate(async()=>{try{await AqMatrixExpertReport.collectReport(mresult,['center'],{ownerCheck:async()=>false});return false}catch(e){return e.message.includes('صلاحية')}});assert.equal(denied,true);
+ const preview=await page.evaluate(async()=>{fixturePreview=true;try{await AqMatrixExpertReport.collectReport(mresult,['center'],{ownerCheck:async()=>true});return false}catch(e){return /القراءة الكاملة/.test(e.message)}finally{fixturePreview=false}});assert.equal(preview,true);
+ const stale=await page.evaluate(async()=>{fixtureDelay=20;const task=AqMatrixExpertReport.collectReport(mresult,['center'],{ownerCheck:async()=>true});setTimeout(()=>AqeeqMatrixUI.render(mresult,'1998-11-11','بيانات أخرى','female'),10);try{await task;return false}catch(e){return /تغيّرت/.test(e.message)}finally{fixtureDelay=0}});assert.equal(stale,true);
+ await page.evaluate(()=>AqeeqMatrixUI.render(mresult,'2016-09-25','اختبار طفل','female'));
+ const minor=await page.evaluate(async()=>{try{await AqMatrixExpertReport.collectReport(mresult,['karmic_tail'],{ownerCheck:async()=>true});return false}catch(e){return e.message}});console.log('MINOR',minor);assert.match(minor,/للبالغين/);
+ await page.evaluate(()=>AqeeqMatrixUI.render(mresult,'2001-08-24','مستخدم الاختبار','male'));await page.waitForTimeout(50);
+ await page.evaluate(async()=>{window.fixtureReport=await AqMatrixExpertReport.collectReport(mresult,['karmic_tail','center'],{ownerCheck:async()=>true});window.fixtureDispose=AqMatrixExpertReport.mountPreview(document.getElementById('fixture-preview'),fixtureReport,{ownerCheck:async()=>window.fixtureOwner,title:'تقرير اختباري · الذيل والجوهر'});});
+ assert.equal(await page.locator('#fixture-preview .aqxr-chapter').count(),2);assert.equal(await page.locator('#fixture-preview .aqxr-cover-client').textContent(),'مستخدم الاختبار');assert.equal(await page.locator('#fixture-preview .aqxr-chart svg').count(),1);
+ for(const width of [320,390,1366]){await page.setViewportSize({width,height:900});const overflow=await page.locator('#fixture-preview .aqxr-host').evaluate(e=>e.scrollWidth-e.clientWidth);assert.ok(overflow<=1,'preview overflow '+width+' '+overflow)}
+ await page.getByRole('button',{name:'تعديل هذا النص'}).first().click();assert.equal(await page.getByRole('button',{name:'طباعة / حفظ PDF'}).isDisabled(),true);await page.locator('.aqxr-editbox textarea').nth(1).fill('تعديل اختباري للفقرة فقط');await page.getByRole('button',{name:'حفظ تعديل النص'}).click();assert.equal(await page.getByRole('button',{name:'طباعة / حفظ PDF'}).isDisabled(),false);assert.ok(await page.getByText('تعديل اختباري للفقرة فقط',{exact:true}).count());
+ assert.equal(await page.evaluate(()=>fixtureReport.chapters[0].records[0].blocks[1].t==='تعديل اختباري للفقرة فقط'),false,'source unchanged');
+ await page.locator('#fixture-preview .aqxr-edit-note textarea').fill('ملاحظة اختبارية للعميل');
+ await page.evaluate(()=>{window.fixturePDFMarkup='';const observer=new MutationObserver(()=>{const frame=document.querySelector('.aqxr-print-frame');if(frame?.contentDocument?.querySelector('.aqxr-chapter'))window.fixturePDFMarkup=frame.contentDocument.documentElement.outerHTML});observer.observe(document.body,{childList:true,subtree:true});});
+ await page.getByRole('button',{name:'طباعة / حفظ PDF'}).click();await page.waitForTimeout(500);const markup=await page.evaluate(()=>window.fixturePDFMarkup);console.log('PRINT_STATUS',await page.locator('#fixture-preview [role=status]').first().textContent());assert.ok(markup,'print frame generated');const pdfPage=await browser.newPage();await pdfPage.setContent('<!doctype html>'+markup);assert.equal(await pdfPage.locator('.aqxr-chapter').count(),2);assert.equal(await pdfPage.getByText('تعديل اختباري للفقرة فقط',{exact:true}).count(),1);assert.equal(await pdfPage.getByText('ملاحظة اختبارية للعميل',{exact:true}).count(),1);assert.equal(await pdfPage.locator('button').count(),0);assert.equal(await pdfPage.locator('textarea').count(),0);await pdfPage.pdf({path:path.join(require('node:os').tmpdir(),'aq-matrix-fixture-report.pdf'),printBackground:true,preferCSSPageSize:true});await pdfPage.close();
+ // Direct-download adapter receives the edited draft, not the original record or a partial source.
+ await page.evaluate(()=>{window.AqMatrixExpertPDF={download:async (draft,title,opts)=>{window.fixtureDownload={name:draft.name,edit:draft.chapters[0].records[0].blocks[1].t,notes:opts.notes,valid:opts.isCurrent(),allowed:await opts.ownerCheck()};opts.onProgress('تم الاختبار');}}});
+ await page.getByRole('button',{name:'تنزيل PDF'}).click();await page.waitForTimeout(50);const dl=await page.evaluate(()=>fixtureDownload);assert.equal(dl.edit,'تعديل اختباري للفقرة فقط');assert.equal(dl.notes,'ملاحظة اختبارية للعميل');assert.equal(dl.valid,true);assert.equal(dl.allowed,true);
+ // Signout immediately removes the preview and printable copy.
+ await page.evaluate(()=>{AqSession.user=null;AqSession.isAdmin=false;document.dispatchEvent(new CustomEvent('aq:session'))});assert.equal(await page.locator('#fixture-preview .aqxr-host').count(),0);assert.equal(await page.locator('iframe.aqxr-print-frame').count(),0);
+ assert.equal(issues.length,0,issues.join('\n'));console.log(JSON.stringify({chapters:data.chapters.map(x=>[x.id,x.n]),checks:['source full','17 chapters','actual matrix numbers','ordered tail/program','all chakra roles','all forecast periods','owner denial','partial denial','stale result rejection','minor rejection','mobile/desktop preview','edit leaves source intact','notes/edited text in isolated print frame','signout wipes preview'],pdf:'fixture-report.pdf'},null,2));await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

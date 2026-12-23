@@ -1,5 +1,4 @@
-/* Aqeeq Matrix public workspace preview. Presentation only: no new calculations,
- * score, access override, server storage or paid interpretation extraction. */
+/* Aqeeq Matrix workspace. Public readings remain unchanged. Expert studio is owner-only and lazy-loaded. */
 (()=>{
  'use strict';
  const q=(n,s)=>n?.querySelector(s),qa=(n,s)=>n?[...n.querySelectorAll(s)]:[];
@@ -107,49 +106,48 @@
    d.addEventListener('toggle',()=>{if(d.open)load()});d.append(body);panel.append(d);
   }
  }
- const templates=[
-  ['التقرير الشامل لمصفوفة القدر','كل فصول المصفوفة في قراءة واحدة',null],
-  ['تقرير الذيل الكارمي','الطاقات الثلاث والأنماط المرتبطة بها',['karmic_tail']],
-  ['تقرير المال والعمل','خط المال والوفرة والاتجاه المهني',['money_line','talents','purposes']],
-  ['تقرير الحب والزواج','العلاقات والاحتياجات والأنماط العاطفية',['love_line','center','personal']],
-  ['تقرير الأجداد والسلالة','خط الأب وخط الأم والجذور العائلية',['father_line','mother_line','ancestral_programs']],
-  ['تقرير الشخصية والجوهر','الهوية والمركز والمواهب',['center','personal','talents']],
-  ['تقرير الغاية والمواهب','المهمة والطاقات التي تتصل بالقدرات',['purposes','talents']],
-  ['تقرير الشاكرات','مراكز الطاقة ودلالاتها في الخريطة',['chakras']],
-  ['تقرير البرامج المركبة','البرامج التي يجمعها نظام المصفوفة',['composite_programs']],
-  ['تقرير الأبناء والأسرة','الأبناء والجذور والأنماط الأسرية',['children_line','father_line','mother_line']],
-  ['تقرير دورات العمر','المراحل والطاقات الزمنية',['age_cycles']],
-  ['تقرير التحوّل','الجوهر والأنماط ومسارات المراجعة',['transformation_rx','center','karmic_tail']]
- ];
- function expertPanel(state,panel){
-  const sections=getSections(state.out);
-  panel.append(head('وضع الخبير','اختر قالب التقرير، وحدّد الفصول التي تريد تضمينها بناءً على بيانات الخريطة الحالية.'));
-  panel.append(note('معاينة عامة لهيكل القوالب فقط. التفسيرات الكاملة وتصدير PDF والحماية الخاصة بالخبير تُستكمل لاحقًا. اختيارات هذه المعاينة لا تُرسل إلى الخادم.'));
-  for(const [index,[title,desc,ids]] of templates.entries()){
-   const selected=ids?ids.map(id=>sections.find(s=>s.id===id)).filter(Boolean):sections;
-   if(!selected.length)continue;
-   const d=mk('details','aqmx-card aqmx-template'),summary=mk('summary','aqmx-card-title');
-   const h=mk('span');h.append(mk('strong','',title),mk('small','',desc+' · '+chapterCount(selected.length)));summary.append(h,mk('span','aqmx-more','عرض الفصول'));d.append(summary);
-   d.addEventListener('toggle',()=>{
-    if(!d.open||d.dataset.ready)return;d.dataset.ready='true';
-    const body=mk('div','aqmx-card-body'),choices=mk('div','aqmx-choices'),fields=[];
-    for(const s of selected){
-     const label=mk('label','aqmx-choice'),input=mk('input');input.type='checkbox';input.checked=true;
-     label.append(input,mk('span','',s.title));choices.append(label);fields.push([s,input]);
-    }
-    const toolbar=mk('div','aqmx-controls'),toggle=btn('إلغاء تحديد الكل',()=>{const flag=fields.some(([,n])=>!n.checked);for(const [,n] of fields)n.checked=flag;update()},'aqmx-outline');
-    const preview=mk('div','aqmx-draft');preview.hidden=true;
-    const generate=btn('معاينة هيكل التقرير',()=>{
-     const chosen=fields.filter(([,n])=>n.checked).map(([s])=>s);if(!chosen.length)return;
-     preview.replaceChildren(mk('p','aqmx-draft-mark','عقيق أسترو · مسودة'),mk('h4','',title),note('فهرس التقرير · '+chapterCount(chosen.length)));
-     const list=mk('ol','aqmx-index');
-     for(const s of chosen){const item=mk('li');item.append(mk('strong','',s.title));if(s.nums.length)item.append(mk('span','',s.nums.join(' · ')));list.append(item)}
-     preview.append(list,note('الملخص يعرض الطاقات من الخريطة الحالية، ولا يفتح المحتوى المدفوع أو يصدّر تقريرًا نهائيًا.'));preview.hidden=false;
-    });
-    function update(){const all=fields.every(([,n])=>n.checked);toggle.textContent=all?'إلغاء تحديد الكل':'تحديد الكل';generate.disabled=!fields.some(([,n])=>n.checked);preview.hidden=true}
-    choices.addEventListener('change',update);toolbar.append(toggle,generate);body.append(choices,toolbar,preview);d.append(body);
-   });
-   panel.append(d);
+ let studioLoad;
+ function expertVisible(state){
+  const button=state.buttons.get('expert'),panel=state.panels.get('expert');
+  if(!button||!panel)return;
+  const user=window.AqSession?.user?.id, admin=window.AqSession?.isAdmin===true&&!!user;
+  const generation=(state.expertVisibilityGeneration||0)+1;state.expertVisibilityGeneration=generation;
+  function hide(){
+   button.hidden=true;
+   panel.__aqExpertCleanup?.();panel.__aqExpertCleanup=null;
+   panel.replaceChildren();delete panel.dataset.aqWorkspaceBuilt;
+   if(state.active==='expert')setTab(state,'read');
+  }
+  if(!admin){hide();return}
+  if(state.expertUid!==user)hide();
+  Promise.resolve(window.aqeeqSupabase?.rpc('is_matrix_expert_owner')).then(res=>{
+   if(state.expertVisibilityGeneration!==generation||!button.isConnected||window.AqSession?.user?.id!==user)return;
+   if(!res?.error&&res?.data===true){state.expertUid=user;button.hidden=false;}
+   else {state.expertUid=null;hide();}
+  }).catch(()=>{if(state.expertVisibilityGeneration===generation)hide()});
+ }
+ async function expertPanel(state,panel){
+  panel.replaceChildren(note('جارٍ التحقق من صلاحية الخبير…'));
+  const sessionUser=window.AqSession?.user?.id;
+  if(!sessionUser||window.AqSession?.isAdmin!==true)return;
+  try{
+   const sb=window.aqeeqSupabase;
+   const result=await sb.rpc('is_matrix_expert_owner');
+   if(result.error||result.data!==true||window.AqSession?.user?.id!==sessionUser)throw Error('forbidden');
+   if(!panel.isConnected)return;
+   if(!studioLoad)studioLoad=Promise.all([
+    import('/assets/js/matrix-expert-report.js?v=studio-v1'),
+    import('/assets/js/matrix-expert-studio.js?v=studio-v1'),
+    import('/assets/js/matrix-expert-session.js?v=session-v1')
+   ]).catch(e=>{studioLoad=null;throw e;});
+   await studioLoad;
+   if(!panel.isConnected||window.AqSession?.user?.id!==sessionUser||!window.AqSession?.isAdmin)return;
+   panel.__aqExpertCleanup=await window.AqMatrixExpertSession.mount(panel,{out:state.out});
+  }catch{
+   if(panel.isConnected&&window.AqSession?.user?.id===sessionUser){
+    panel.replaceChildren(note('تعذّر فتح مكتب الخبير الآن. يمكنك المحاولة مرة أخرى.'));
+    panel.append(btn('إعادة المحاولة',()=>expertPanel(state,panel)));
+   }
   }
  }
  function maintainSelection(state){
@@ -161,7 +159,7 @@
   }
  }
  function setTab(state,key){
-  if(!state.panels.has(key))return;
+  if(!state.panels.has(key)||state.buttons.get(key)?.hidden)return;
   state.out.setAttribute('data-mtab',key);
   state.active=key;maintainSelection(state);
   for(const [k,panel] of state.panels)panel.hidden=k!==key;
@@ -194,9 +192,13 @@
    let tab=qa(row,'.aqm-tab').find(n=>clean(n.textContent)===label||(key==='lines'&&clean(n.textContent)==='الخريطة'));
    if(!tab){tab=mk('button','aqm-tab',label);tab.type='button'}else tab.textContent=label;
    tab.id='aqm-workspace-tab-'+key;tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panel.id);tab.dataset.aqWorkspaceTab=key;
-   panel.setAttribute('aria-labelledby',tab.id);state.buttons.set(key,tab);state.panels.set(key,panel);row.append(tab);
+   panel.setAttribute('aria-labelledby',tab.id);if(key==='expert')tab.hidden=true;state.buttons.set(key,tab);state.panels.set(key,panel);row.append(tab);
   }
   if(!q(out,'.aqm-cue')){const cue=btn('قراءتك بالأسفل',()=>scrollBelowHeader(row),'aqm-cue');cue.setAttribute('aria-label','انتقل إلى القراءة');cue.append(mk('span','','⌄'));row.before(cue)}
+  expertVisible(state);
+  const syncExpert=()=>{if(!row.isConnected){document.removeEventListener('aq:session',syncExpert);document.removeEventListener('aq:admin',syncExpert);return;}expertVisible(state);};
+  document.addEventListener('aq:session',syncExpert);
+  document.addEventListener('aq:admin',syncExpert);
   setTab(state,'read');
   // The legacy IntersectionObserver still highlights old anchor tabs during
   // scroll. Keep selection owned by this panel controller, before paint.
@@ -212,7 +214,7 @@
  window.addEventListener('keydown',e=>{
   const tab=e.target.closest?.('#mresult [data-aq-workspace-tab]');if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
   const state=states.get(tab.closest('.aqm-tabs'));if(!state)return;
-  const keys=[...state.buttons.keys()],i=keys.indexOf(tab.dataset.aqWorkspaceTab),next=e.key==='Home'?0:e.key==='End'?keys.length-1:(i+(e.key==='ArrowLeft'?1:-1)+keys.length)%keys.length;
+  const keys=[...state.buttons.keys()].filter(k=>!state.buttons.get(k).hidden),i=keys.indexOf(tab.dataset.aqWorkspaceTab),next=e.key==='Home'?0:e.key==='End'?keys.length-1:(i+(e.key==='ArrowLeft'?1:-1)+keys.length)%keys.length;
   e.preventDefault();setTab(state,keys[next]);state.buttons.get(keys[next]).focus({preventScroll:true});
  },true);
  window.AqMatrixWorkspace={prepare};
@@ -220,6 +222,7 @@
  @layer aq-calculator-opening {
  html body #mresult#mresult[data-aq-workspace] .aqm-tabs[data-aq-workspace-tabs]{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px!important;overflow-x:auto!important;scrollbar-width:thin!important;border-radius:16px!important;background:#fffdf9!important;border:1px solid #e4d7c2!important;box-shadow:inset 0 1px 5px #5e243014!important;max-width:100%!important;min-width:0!important;scroll-behavior:auto!important;scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))!important;top:128px!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab {flex:1 0 auto!important;min-width:44px!important;min-height:44px!important;height:auto!important;display:grid!important;place-items:center!important;padding:6px 3px!important;font:800 clamp(.69rem,2.8vw,.94rem)/1.35 Cairo,sans-serif!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-align:center!important;letter-spacing:normal!important;text-decoration:none!important;color:#684c49!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important;transform:none!important;animation:none!important;transition:none!important}
+ html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[hidden] {display:none!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[data-aq-workspace-tab=expert] {white-space:normal!important;flex-basis:50px!important;max-width:90px!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[data-aq-workspace-active] {color:#fff!important;background:#70263f!important;border-color:#c5a15e!important;box-shadow:0 2px 6px #6d26331a!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab:not([data-aq-workspace-active]) {color:#684c49!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
@@ -266,3 +269,4 @@
  `;
  document.head.append(css);
 })();
+

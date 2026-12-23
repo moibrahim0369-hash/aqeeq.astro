@@ -44,14 +44,9 @@ const base=process.env.BASE||'http://127.0.0.1:8816';
   });
   const repeated=await code.locator('details summary small').allTextContents();
   assert.deepEqual(repeated.map(x=>x==='موضعان'?2:Number(x.split(' ')[0])),actual);
-  const exp=await tab('expert'),templates=exp.locator('.aqmx-template');
-  assert.equal(await templates.count(),12);
-  await templates.first().locator('summary').click();
-  const inputs=templates.first().locator('input[type=checkbox]');await inputs.first().waitFor();
-  assert.equal(await inputs.count(),15);await inputs.nth(2).uncheck();
-  await templates.first().getByRole('button',{name:'معاينة هيكل التقرير'}).click();assert.equal(await templates.first().locator('.aqmx-draft li').count(),14);
-  const tail=templates.nth(1);await tail.locator('summary').click();await tail.locator('input').waitFor();
-  await tail.getByRole('button',{name:'معاينة هيكل التقرير'}).click();assert.equal(await tail.locator('.aqmx-draft li').count(),1);
+  // Studio is private; no public visitor can open the owner panel.
+  assert.equal(await row.locator('[data-aq-workspace-tab=expert]').isVisible(),false);
+  assert.equal(await p.locator('[data-aq-workspace-panel=expert]').textContent(),'');
   // A cue/scroll target stays below the actual sticky site navigation.
   await p.locator('#mresult .aqm-cue').evaluate(n=>n.click());await p.waitForTimeout(150);
   const clearance=await p.evaluate(()=>document.querySelector('[data-aq-workspace-tabs]').getBoundingClientRect().top-document.querySelector('body > header.aqh-header').getBoundingClientRect().bottom);
