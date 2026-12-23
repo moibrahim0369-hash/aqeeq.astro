@@ -18,6 +18,7 @@ async function birthForm(path,ids,result){
  await page.goto(BASE+path,{waitUntil:'domcontentloaded'});
  const form=page.locator('#'+ids[0]).locator('xpath=ancestor::form[1]');
  await form.waitFor({state:'visible',timeout:25000});
+ if(path==='/synastry/'){await form.locator('button[type=submit]').first().click();await page.locator('[data-aq-city-id="cp1-city"]').waitFor({state:'visible'});for(const summary of await form.locator('details.cp-more:not([open]) summary').all())await summary.click();}
  for(const id of ids)await city(id);
  for(const q of await form.getByLabel('اليوم',{exact:true}).all())if(await q.isVisible())await q.selectOption({label:'15'});
  for(const q of await form.getByLabel('الشهر',{exact:true}).all())if(await q.isVisible())await q.selectOption({label:'مايو'});
