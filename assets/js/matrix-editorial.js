@@ -17,7 +17,7 @@
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -160,9 +160,8 @@
   const tab=q(out,'[data-aq-workspace-tabs]'),extra=(getComputedStyle(tab||item).position==='sticky'?(tab?.getBoundingClientRect().height||0):0)+12;
   window.scrollBy({top:item.getBoundingClientRect().top-bottom-extra,behavior:'instant'});
  }
- // The forecast calculator already supplies the exact day number and date.
- // Route only the completed day period to its own reading (never a core trait).
- const forecastSlots=[{key:'forecast_day',selector:'.aqm-fc-c-day',label:'طاقة اليوم'},{key:'forecast_week',selector:'.aqm-fc-c-week',label:'طاقة الأسبوع'},{key:'forecast_month',selector:'.aqm-fc-c-month',label:'طاقة الشهر'},{key:'forecast_month',selector:'.aqm-fc-month',label:'طاقة الشهر'}];
+ // Route each native calculated period to the matching independent reading.
+ const forecastSlots=[{key:'forecast_day',selector:'.aqm-fc-c-day',label:'طاقة اليوم'},{key:'forecast_week',selector:'.aqm-fc-c-week',label:'طاقة الأسبوع'},{key:'forecast_month',selector:'.aqm-fc-c-month',label:'طاقة الشهر'},{key:'forecast_month',selector:'.aqm-fc-month',label:'طاقة الشهر'},{key:'forecast_year',selector:'.aqm-fc-c-year',label:'طاقة السنة'}];
  let forecastOpen=null;
  function forecastSpec(btn){return forecastSlots.find(x=>btn.closest(x.selector))}
  function setupForecastButtons(out){
