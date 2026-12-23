@@ -69,7 +69,7 @@ try{
  await page.locator('#td-city-q').fill('+20');await page.locator('#td-city-list button').filter({hasText:/مصر/}).first().click();await page.locator('#td-city-q').fill('Fayoum');await page.locator('#td-city-list button').filter({hasText:'الفيوم'}).first().click();assert.match(await page.locator('#td-city-btn').innerText(),/الفيوم/);
  });
  await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});await page.getByText('غيّر التاريخ أو الوقت أو المدينة',{exact:true}).first().click();const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('+20');await page.locator('#aq-sky-place-results li').filter({hasText:/مصر/}).first().click();await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
- assert.match(await page.locator('.aq-sky-place-note').innerText(),/الفيوم/);await loc.fill('الغيوم');await page.locator('.aq-sky-place-note').getByText(/لا توجد نتيجة/).waitFor();
+ assert.match(await page.locator('.aq-sky-place-note').innerText(),/الفيوم/);const selected=await page.locator('#swc-city').evaluate(sel=>({id:sel.dataset.aqGeoNameId,...window.AqeeqLiveSkyCities.list().find(v=>v.index===Number(sel.value))}));assert.equal(selected.id,'361320');assert.equal(selected.zone,'Africa/Cairo');assert.equal(selected.lat,29.30995);await loc.fill('الغيوم');await page.locator('.aq-sky-place-note').getByText(/لا توجد نتيجة/).waitFor();
  });
  if(failures.length)throw Error('Failed UI cases: '+failures.join(', '));
  console.log('Shared atlas UI and location validation smoke passed.');
