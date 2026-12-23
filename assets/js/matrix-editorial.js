@@ -57,16 +57,16 @@
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','talents_sky','talents_actualization','talents_extension','talents_mother','talents_father','father_line','father_upper','father_lower','father_combined','mother_line','mother_upper','mother_lower','mother_combined','ancestral_programs','ancestry_root','ancestry_common','money','love','love_entry','mission','mission_personal','mission_social','mission_spiritual','age_cycles','chakra','children_line','children_care','children_generation','transformation_rx','transformation_balance','transformation_sky','transformation_earth','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','talents_sky','talents_actualization','talents_extension','talents_mother','talents_father','father_line','father_upper','father_lower','father_combined','mother_line','mother_upper','mother_lower','mother_combined','ancestral_programs','ancestry_root','ancestry_common','money','love','love_entry','mission','mission_personal','mission_social','mission_spiritual','age_cycles','chakra','children_line','children_care','children_generation','transformation_rx','transformation_balance','transformation_sky','transformation_earth','composite_programs','repetition']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
    &&typeof data.version==='string'&&typeof data.preview==='boolean'&&Array.isArray(data.blocks)&&data.blocks.length>0&&data.blocks.length<=100
    &&data.blocks.every(x=>x&&['h2','p'].includes(x.k)&&typeof x.t==='string'&&x.t.trim()&&x.t.length<18000);
  }
- async function getReading(position,number,{signal}={}){
+ async function getReading(position,number,{signal,retry=0}={}){
   if(!allowed.has(position)||!validNumber(number))throw Error('invalid position');
-  const path='/assets/data/matrix/editorial/individual/'+position+'-'+String(number).padStart(2,'0')+'.json?v=editorial-v1';
+  const path='/assets/data/matrix/editorial/individual/'+position+'-'+String(number).padStart(2,'0')+'.json?v=editorial-v1'+(retry?'&retry='+retry:'');
   const r=await fetch(path,{credentials:'same-origin',signal});
   if(!r.ok)throw Error('unavailable');
   const data=await r.json();if(!valid(data,position,number))throw Error('invalid text');
