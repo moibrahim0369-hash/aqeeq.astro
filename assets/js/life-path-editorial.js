@@ -24,17 +24,17 @@
     parent.append(card);
   }
   function paint(item,area,p,signature){
-    const w=wrapper(area),token={signature,w};states.set(item,token);
+    const w=wrapper(area),token={signature,w,done:false};states.set(item,token);
     w.setAttribute('aria-busy','true');w.append(node('p','aq-life-reading-loading','جاري تحميل القراءة…'));
     const valid=()=>item.isConnected&&states.get(item)===token&&w.isConnected&&item.classList.contains('open');
     Promise.all(p.records.map(r=>load(r.key))).then(readings=>{
       if(!valid())return;
-      w.replaceChildren();w.setAttribute('aria-busy','false');
+      w.replaceChildren();token.done=true;w.setAttribute('aria-busy','false');
       for(let i=0;i<readings.length;i++)appendReading(w,p.records[i],readings[i]);
       for(const notice of p.notices||[])w.append(node('p','aq-life-reading-notice',notice));
       if(!w.children.length)w.append(node('p','aq-life-reading-notice','لا توجد قيمة محسوبة لهذا الموضع في خريطتك.'));
     }).catch(()=>{
-      if(!valid())return;w.replaceChildren(node('p','aq-life-reading-notice','تعذّر تحميل هذه القراءة. يمكنك إعادة المحاولة.'));
+      if(!valid())return;token.done=true;w.replaceChildren(node('p','aq-life-reading-notice','تعذّر تحميل هذه القراءة. يمكنك إعادة المحاولة.'));
       w.setAttribute('aria-busy','false');const b=node('button','aqm-inline-close aq-life-retry','إعادة المحاولة');b.type='button';b.addEventListener('click',()=>paint(item,area,p,signature),{once:true});w.append(b);
     });
   }
@@ -48,7 +48,7 @@
       if(!item.hasAttribute('data-aq-life-native-title'))item.setAttribute('data-aq-life-native-title',title.textContent.trim());
       const p=plan.collect(out,item);if(!p)continue;
       if(title.textContent!==p.title)title.textContent=p.title;
-      if(!item.classList.contains('open'))continue;
+      if(!item.classList.contains('open')){if(!states.get(item)?.done)states.delete(item);continue;}
       const area=q(item,'.aqm-life-sample');if(!area)continue;
       const signature=JSON.stringify([p.section,p.records,p.notices,p.title]);const prior=states.get(item);
       if(prior?.signature===signature&&prior.w.isConnected&&area.contains(prior.w))continue;
