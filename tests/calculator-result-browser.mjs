@@ -14,7 +14,7 @@ console.log('Native registry coverage:',Object.entries(registry).filter(([,d])=>
 const cases=[
  ['gene-keys','gk-form','gk-out','مفاتيح جيناتك',true],
  ['tree-of-life','tol-form','tol-out','شجرة حياتك',true],
- ['saju','sj-form','sj-result','الساجو',false],
+ ['saju','sj-form','sj-result','ساجو',false],
  ['nine-star-ki','kg-form','kg-result','نجومك',false],
  ['zi-wei-dou-shu','zw-form','zw-result','زي وي دو شو',false],
  ['name-numerology','lpform','lpresult','أرقام اسمك',false],
@@ -71,6 +71,15 @@ async function test([route,formId,outId,title,wantsPlace]){
     else if(options.some(o=>o.value==='manual')){set(n,'manual');const pre=n.id.slice(0,-5);set(document.getElementById(pre+'-lat'),'30.04');set(document.getElementById(pre+'-lon'),'31.23');set(document.getElementById(pre+'-off'),'2');}
    }
    for(const n of form.querySelectorAll('select[id$="-tz"]'))if([...n.options].some(o=>o.value==='2'))set(n,'2');
+   // A custom time picker can replace the original input's type or clear
+   // it when its unknown checkbox/city controls change. Populate the original
+   // field after those dependent controls, and sync any hour/minute selects.
+   for(const n of form.querySelectorAll('select')){
+    const hint=(n.id+' '+n.className+' '+(n.getAttribute('aria-label')||'')).toLowerCase();
+    let desired=/minute|دقيقة|aq-ts-m/.test(hint)?'15':/hour|ساعة|aq-ts-h/.test(hint)?'10':/period|am-pm|صباح|مساء/.test(hint)?'am':null;
+    if(desired){const option=[...n.options].find(o=>o.value===desired||o.value===desired.padStart(2,'0')||o.textContent.trim()===desired);if(option)set(n,option.value);}
+   }
+   for(const n of form.querySelectorAll('input[id$="-time"],input[type=time]'))if(!n.disabled){n.value='10:15';dispatch(n);if(n.value!=='10:15')n.value='10:15';}
    // Exercise the actual native event path with values in the original controls;
    // no synthetic result markup and no call to a private calculation API.
    const submit=form.querySelector('button[type=submit]');
