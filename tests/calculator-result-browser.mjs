@@ -2,6 +2,15 @@ import {createRequire} from 'node:module';
 const require=createRequire('/tmp/aq-result-browser/package.json');
 const {chromium}=require('playwright');
 const base=process.env.AQ_RESULT_TEST_ORIGIN||'http://127.0.0.1:8765';
+import fs from 'node:fs';
+const registry=JSON.parse(fs.readFileSync('scripts/native-tool-pages.json','utf8'));
+const groups=new Set(['chart','lifepath','matrix','astro-maps','saju','kigaku','ziwei','matrix-child','matrix-compat','lifepath-compat','compat','vedic-match','gk','tol']);
+const separate=new Set(['sky','karmic','year2027']);
+for(const [route,descriptor] of Object.entries(registry)){
+ const group=descriptor.hash.split('/')[0];
+ if(!groups.has(group)&&!separate.has(group))throw Error('Unmapped native result family: '+route);
+}
+console.log('Native registry coverage:',Object.entries(registry).filter(([,d])=>groups.has(d.hash.split('/')[0])).length,'shared-chart routes;',Object.entries(registry).filter(([,d])=>separate.has(d.hash.split('/')[0])).length,'separately owned routes');
 const cases=[
  ['gene-keys','gk-form','gk-out','مفاتيح جيناتك',true],
  ['tree-of-life','tol-form','tol-out','شجرة حياتك',true],
@@ -13,6 +22,21 @@ const cases=[
  ['composite-chart','cp-form','cp-out','المركّبة',true],
  ['vedic-marriage-match','vm-form','vm-out','الزواج الفيدي',true],
  ['vedic-chart','eam-form','eam-result','',true],
+ ['vedic-d9-navamsa','eam-form','eam-result','',true],
+ ['vedic-dasha','eam-form','eam-result','',true],
+ ['vedic-ashtakavarga','eam-form','eam-result','',true],
+ ['vedic-sade-sati','eam-form','eam-result','',true],
+ ['solar-return','eam-form','eam-result','العودة الشمسية',true],
+ ['lunar-return','eam-form','eam-result','العودة القمرية',true],
+ ['planetary-returns','eam-form','eam-result','عودة الكواكب',true],
+ ['secondary-progressions','eam-form','eam-result','التقدمات الثانوية',true],
+ ['solar-arc','eam-form','eam-result','القوس الشمسي',true],
+ ['draconic-chart','eam-form','eam-result','الدراكونية',true],
+ ['annual-profections','eam-form','eam-result','التسيير السنوي',true],
+ ['eclipses','eam-form','eam-result','الكسوف',true],
+ ['lunar-nodes','eam-form','eam-result','العقد القمرية',true],
+ ['astrological-transit','eam-form','eam-result','العبور',true],
+ ['annual-return','eam-form','eam-result','السنوية',true],
  ['natal-chart','cform','result','خريطتك الفلكية',true],
  ['life-path','lpform','lpresult','مسار حياتك',false],
  ['life-path-compatibility','synastry-form','syn-result','مسارات حياتكما',false],
@@ -81,5 +105,19 @@ async function test([route,formId,outId,title,wantsPlace]){
 }
 // Independent pages; limit concurrent browser contexts to keep the engine responsive.
 for(let i=0;i<cases.length;i+=3)await Promise.all(cases.slice(i,i+3).map(test));
+// Report landing owns its native save/edit buttons; calculate only the
+// public karmic preview, never enter checkout or call a payment endpoint.
+const karmic=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
+try{
+ await karmic.goto(base+'/karmic-tail/',{waitUntil:'domcontentloaded',timeout:40000});
+ await karmic.locator('#kt-form').waitFor({state:'visible',timeout:30000});
+ await karmic.evaluate(()=>{let form=document.getElementById('kt-form');for(const [id,value] of [['kt-name','اختبار'],['kt-date','1996-06-14']]){const n=document.getElementById(id);n.value=value;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));}form.requestSubmit(form.querySelector('button[type=submit]'));});
+ await karmic.locator('#kt-result .kt-banner[data-aqrb-report-profile]').waitFor({state:'visible',timeout:25000});
+ const text=await karmic.locator('#kt-result .aqrb-report-facts').innerText();
+ if(!text.includes('1996')||!text.includes('اختبار'))throw Error('Karmic birth details missing: '+text);
+ for(const selector of ['[data-kt-edit]','[data-kt-save]'])if(!await karmic.locator('#kt-result '+selector).isVisible())throw Error('Missing native report action '+selector);
+ console.log('PASS karmic-tail public preview');
+}catch(e){console.error('FAIL karmic-tail public preview',e.message);failures.push('karmic-tail');}
+finally{await karmic.close();}
 await browser.close();
 if(failures.length){console.error('Unverified:',failures.join(', '));process.exitCode=1;}
