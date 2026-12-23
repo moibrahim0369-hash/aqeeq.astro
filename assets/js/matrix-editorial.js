@@ -6,12 +6,18 @@
  const q=(n,s)=>n?.querySelector(s);
  const mk=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
  const records=new WeakMap(),watched=new WeakSet();
+ const supplement=new Set(['aqm-sec-money_line']);
  const slots={
-  'aqm-sec-center':{position:'core',key:'core',title:'الجوهر ومنطقة الراحة'},
-  'aqm-sec-personal':{position:'personal',key:'personal_A',title:'الشخصية والصورة الخارجية'}
+  'aqm-sec-center':[{position:'core',key:'core',title:'الجوهر ومنطقة الراحة',click:true}],
+  'aqm-sec-personal':[{position:'personal',key:'personal_A',title:'الشخصية والصورة الخارجية',click:true}],
+  'aqm-sec-money_line':[
+   {position:'money',key:'money',title:'نقطة المال والعمل',click:true},
+   {position:'money_material',key:'axis_right_mid',title:'مدخل المادة · C2',click:true},
+   {position:'channel_balance',key:'balance',title:'نقطة التوازن بين الحب والمال',click:false}
+  ]
  };
- const chartSelector=Object.values(slots).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','personal','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
+ const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
+ const allowed=new Set(['core','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -27,39 +33,42 @@
   return data;
  }
  function name(number){try{return (window.AqeeqMatrixMethodAdapter||window.MatrixMethodAdapter)?.getArcanaInfo(number)?.name||''}catch{return ''}}
- function render(body,number,data,slot){
+ function render(body,entries,numbers,data){
   q(body,':scope > .aqm-editorial-unit')?.remove();
   const reading=mk('section','aqm-editorial-unit');reading.dir='rtl';
-  const heading=mk('h4','aqm-slot-title',slot.title+' · الأركانا '+number+(name(number)?' · '+name(number):''));
-  reading.append(heading);
-  for(const block of data.blocks){
-   reading.append(mk(block.k==='h2'?'h5':'p',block.k==='h2'?'aqm-g-h1':'aqm-g-p',block.t.trim()));
-  }
-  if(!data.preview&&typeof data.reflection_question==='string'&&data.reflection_question.trim()){
-   const p=mk('p','aqm-g-p aqm-reflection',data.reflection_question.trim());reading.append(p);
-  }
-  if(data.preview)reading.append(mk('p','aqm-g-p aqm-pending-note','هذه قراءة مختصرة. سجّل الدخول لاستكمال القراءة وفق إتاحة حسابك.'));
+  if(body.dataset.aqEditorialMode==='supplement'){reading.append(mk('h4','aqm-slot-title aqm-editorial-overview','قراءة موسعة · التشريح النفسي والطاقي'));}
+  entries.forEach((entry,i)=>{
+   const number=numbers[i],record=data[i];
+   const part=mk('section','aqm-editorial-part');part.dataset.aqEditorialRole=entry.position;
+   const heading=mk('h4','aqm-slot-title',entry.title+' · الأركانا '+number+(name(number)?' · '+name(number):''));
+   part.append(heading);
+   for(const block of record.blocks)part.append(mk(block.k==='h2'?'h5':'p',block.k==='h2'?'aqm-g-h1':'aqm-g-p',block.t.trim()));
+   if(!record.preview&&typeof record.reflection_question==='string'&&record.reflection_question.trim())part.append(mk('p','aqm-g-p aqm-reflection',record.reflection_question.trim()));
+   if(record.preview)part.append(mk('p','aqm-g-p aqm-pending-note','هذه قراءة مختصرة. سجّل الدخول لاستكمال القراءة وفق إتاحة حسابك.'));
+   reading.append(part);
+  });
   const footer=q(body,':scope > .aqm-inline-footer');if(footer)footer.before(reading);else body.append(reading);
  }
  function prepare(item){
   // Only editorially completed individual slots are managed.
-  const slot=slots[item?.id];if(!slot||!item.closest('#mresult'))return false;
-  const out=item.closest('#mresult'),number=Number(q(out,'svg.aqm-svg [data-position='+slot.key+']')?.getAttribute('data-arcana'));
-  const body=q(item,':scope > .aqm-acc-body');if(!body||!validNumber(number))return false;
-  body.setAttribute('data-aq-editorial-managed','');
+  const entries=slots[item?.id];if(!entries||!item.closest('#mresult'))return false;
+  const out=item.closest('#mresult'),numbers=entries.map(e=>Number(q(out,'svg.aqm-svg [data-position='+e.key+']')?.getAttribute('data-arcana')));
+  const signature=numbers.join(',');
+  const body=q(item,':scope > .aqm-acc-body');if(!body||!numbers.every(validNumber))return false;
+  const augment=supplement.has(item.id);
+  body.setAttribute('data-aq-editorial-managed','');body.dataset.aqEditorialMode=augment?'supplement':'replace';
   let rec=records.get(item);
-  if(rec?.number===number){
-   if(rec.status==='pending'){body.setAttribute('data-aq-reading-pending','');return true}
-   if(rec.status==='ready'&&!q(body,':scope > .aqm-editorial-unit'))render(body,number,rec.data,slot);
-   // The old renderer may hydrate its grid later. It remains hidden; the new
-   // reading is a separate sibling and isn't affected by that update.
-   body.removeAttribute('data-aq-reading-pending');return true;
+  if(rec?.signature===signature){
+   if(rec.status==='pending'){if(!augment)body.setAttribute('data-aq-reading-pending','');return !augment}
+   if(rec.status==='ready'&&!q(body,':scope > .aqm-editorial-unit'))render(body,entries,numbers,rec.data);
+   // Keep the approved legacy money reading visible; new content is appended.
+   if(!augment)body.removeAttribute('data-aq-reading-pending');return !augment;
   }
-  rec={number,status:'pending'};records.set(item,rec);body.setAttribute('data-aq-reading-pending','');
+  rec={signature,status:'pending'};records.set(item,rec);if(!augment)body.setAttribute('data-aq-reading-pending','');
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
-  getReading(slot.position,number,{signal:controller.signal}).then(data=>{
+  Promise.all(entries.map((e,i)=>getReading(e.position,numbers[i],{signal:controller.signal}))).then(data=>{
    if(records.get(item)!==rec||!item.isConnected)return;
-   rec.status='ready';rec.data=data;render(body,number,data,slot);body.removeAttribute('data-aq-reading-pending');
+   rec.status='ready';rec.data=data;render(body,entries,numbers,data);if(!augment)body.removeAttribute('data-aq-reading-pending');
   }).catch(()=>{
    if(records.get(item)!==rec||!item.isConnected)return;
    rec.status='failed';
@@ -68,17 +77,52 @@
    const retry=mk('button','aqm-inline-close','إعادة المحاولة');retry.type='button';
    retry.addEventListener('click',()=>{records.delete(item);reading.remove();prepare(item)});
    reading.append(retry);const footer=q(body,':scope > .aqm-inline-footer');if(footer)footer.before(reading);else body.append(reading);
-   body.removeAttribute('data-aq-reading-pending');
+   if(!augment)body.removeAttribute('data-aq-reading-pending');
   }).finally(()=>clearTimeout(timeout));
-  return true;
+  return !augment;
+ }
+ // The imported legacy source has 44 headings that contain 3 complete
+ // sections separated by Markdown hashes. Split the exact original wording,
+ // without rewriting or discarding a paragraph.
+ function splitLegacyHeading(value,id){
+  const parts=value.split(/\s+#\s+/);if(parts.length!==3||value.length<150)return null;
+  let heads;
+  if(id==='aqm-sec-karmic_tail'){
+   const t0=/^كيف يظهر (?:هذا الذيل في الأيام العادية|هذا الذيل في التفاصيل|الذيل في الحياة اليومية|الذيل في تفاصيل اليوم|الذيل في حياة عادية|الذيل في اليوم العادي)/;
+   heads=[parts[0].match(t0)?.[0],parts[1].match(/^أثره على من حوله/)?.[0],parts[2].match(/^(?:ما الذي يحلّ العقدة بهدوء|ما يحل العقدة)/)?.[0]];
+  }else if(id==='aqm-sec-purposes'){
+   heads=[parts[0].match(/^(.+?) رسالة هذه الطاقة /)?.[1]||parts[0].match(/^كيف تتحول الرسالة إلى عمل يومي/)?.[0],
+    parts[1].match(/^(.+?) تتعطل الرسالة /)?.[1]||parts[1].match(/^(?:ما الذي يؤجل الرسالة|ما يعطّل هذه الرسالة)/)?.[0],
+    parts[2].match(/^(?:حين يلتقي الصوت بالناس|كيف تؤدَّى الرسالة في الواقع|كيف تبدو في الواقع|كيف تبدو في الحياة)/)?.[0]];
+  }else return null;
+  if(!heads.every((h,i)=>h&&parts[i].startsWith(h+' ')))return null;
+  return heads.map((h,i)=>[h,parts[i].slice(h.length).trim()]);
+ }
+ function repairLegacy(item){
+  const grid=q(item,':scope > .aqm-acc-body > .aqm-content-grid');if(!grid)return;
+  for(const heading of grid.querySelectorAll('h5.aqm-g-h1,h6.aqm-g-h2')){
+   const parts=splitLegacyHeading(heading.textContent,item.id);if(!parts)continue;
+   const frag=document.createDocumentFragment();
+   for(const [h,p] of parts){frag.append(mk(heading.tagName.toLowerCase(),heading.className,h),mk('p','aqm-g-p',p));}
+   heading.replaceWith(frag);
+  }
+  if(!['aqm-sec-karmic_tail','aqm-sec-money_line'].includes(item.id))return;
+  const legacy=q(grid,'[data-slot=gemini]');if(!legacy||!q(legacy,'.aqm-slot-title')||q(legacy,'.aqm-xr-loading')||q(legacy,'.aqm-legacy-context'))return;
+  const lead=item.id==='aqm-sec-karmic_tail'
+   ?'تعرض القراءة التالية أنماطًا محتملة ضمن منهج المصفوفة، وليست وقائع مؤكدة عن ماضيك أو عائلتك.'
+   :'تعرض القراءة التالية دلالات المال والعمل وفق منهج المصفوفة، ولا تعني ضمان الربح أو تحديد موعده.';
+  legacy.prepend(mk('p','aqm-g-p aqm-legacy-context',lead));
  }
  function watch(item){
-  if(!slots[item?.id]||!item.closest('#mresult')||watched.has(item))return;
-  watched.add(item);new MutationObserver(()=>{if(item.classList.contains('open'))prepare(item)}).observe(item,{attributes:true,attributeFilter:['class']});
+  if(!item?.closest('#mresult')||watched.has(item))return;
+  const legacy=['aqm-sec-karmic_tail','aqm-sec-purposes','aqm-sec-money_line'].includes(item.id);
+  if(!slots[item.id]&&!legacy)return;watched.add(item);
+  if(slots[item.id])new MutationObserver(()=>{if(item.classList.contains('open'))prepare(item)}).observe(item,{attributes:true,attributeFilter:['class']});
+  if(legacy){const body=q(item,':scope > .aqm-acc-body');if(body){new MutationObserver(()=>repairLegacy(item)).observe(body,{childList:true,subtree:true});repairLegacy(item)}}
  }
  function openEditorialFromChart(ev){
   const node=ev.target.closest?.(chartSelector);if(!node)return;
-  const id=Object.keys(slots).find(k=>slots[k].key===node.getAttribute('data-position'));if(!id)return;
+  const id=Object.keys(slots).find(k=>slots[k].some(e=>e.click&&e.key===node.getAttribute('data-position')));if(!id)return;
   if(ev.type==='keydown'&&!['Enter',' '].includes(ev.key))return;
   const out=node.closest('#mresult'),item=q(out,'#'+id),head=q(item,'.aqm-acc-header');if(!head)return;
   ev.preventDefault();ev.stopImmediatePropagation();
@@ -92,9 +136,10 @@
  window.AqMatrixEditorial={getReading,prepare,watch};
  const css=mk('style');css.id='aq-matrix-editorial-css';css.textContent=`
  @layer aq-calculator-opening {
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal) > .aqm-acc-body[data-aq-editorial-managed] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
+ html body #mresult .aqm-editorial-unit .aqm-editorial-part+.aqm-editorial-part{border-top:1px solid #d6bd82;padding-top:1.2rem;margin-top:1.2rem}
  }
  `;
  document.head.append(css);
