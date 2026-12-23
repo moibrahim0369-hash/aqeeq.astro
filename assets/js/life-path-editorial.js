@@ -26,14 +26,18 @@
   // Restore native long-form prose within the new reading card. The older
   // markup remains hidden; only text from the selected native reading enters.
   const legacyData=new Map(),legacyLoads=new Map();
-  const legacyKinds=new Set(['core','mirror','blockers','love','money','practice','childhood','pinnacle','challenge','karmic_debt','birthday','maturity','personal_year']);
-  let nativeNameData=null;
+  const legacyKinds=new Set(['core','mirror','blockers','love','money','practice','childhood','light','body','comparison','transformation','pinnacle','challenge','karmic_debt','birthday','maturity','personal_year']);
+  let nativeNameData=null,compatOmittedData=null,compatOmittedLoad=null;
   function fetchLegacy(p){
     const kinds=new Set(p.records.filter(r=>r.key.startsWith('individual/')).map(r=>r.key.split('/')[1]).filter(k=>legacyKinds.has(k)));
     for(const kind of kinds)if(!legacyLoads.has(kind)){
       legacyLoads.set(kind,fetch('/assets/data/life-path-editorial/v1/legacy-detail/'+kind+'.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('legacy detail unavailable');return r.json()}).then(d=>{if(d.version!=='life-path-legacy-v1'||!d.records)throw Error('legacy version mismatch');for(const [k,v] of Object.entries(d.records))legacyData.set(k,v)}).catch(()=>{legacyLoads.delete(kind)}));
     }
     const requests=[...kinds].map(k=>legacyLoads.get(k));
+    if(p.records.some(r=>r.key.startsWith('compat/'))){
+      if(!compatOmittedLoad)compatOmittedLoad=fetch('/assets/data/life-path-editorial/v1/legacy-detail/compat-omitted.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('supplement unavailable');return r.json()}).then(d=>{if(d.version==='life-path-legacy-compat-v1')compatOmittedData=d.records}).catch(()=>{compatOmittedLoad=null});
+      requests.push(compatOmittedLoad);
+    }
     if(p.records.some(r=>/^individual\/(?:name_|personal_|maturity\/)/.test(r.key))&&root.AqeqNameReadings?.loadData){requests.push(root.AqeqNameReadings.loadData().then(data=>{nativeNameData=data}).catch(()=>{}))}
     return Promise.all(requests);
   }
@@ -44,6 +48,11 @@
     .replace(/انتحار بطيء/g,'استنزاف شديد')
     .replace(/القلق المرضي/g,'القلق الشديد');
   const written=(s)=>cleanLegacy(s).replace(/^الروشتة\s*:?/,'خطوات عملية:');
+  const legacyHeading=(s)=>written(s)
+    .replace(/^ليه ممكن تفضلوا مع بعض؟$/,'ما الذي يدعم استمرار العلاقة؟')
+    .replace(/^إيه اللي الطرف الآخر يقدر (يقدمه|يعمله)؟$/,'كيف يستطيع الطرف الآخر المساندة؟')
+    .replace(/^الجملة المشتركة اللي تفتح باب الإصلاح$/,'العبارة المشتركة التي تفتح باب الإصلاح')
+    .replace(/^اللي بيفرق مع /,'ما يصنع الفرق لدى ');
   function extract(el,heading){
     if(!el)return [];
     let blocks=[],current={heading:heading||'',paragraphs:[]};
@@ -52,7 +61,7 @@
     function visit(e){
       if(e.nodeType===3){if(e.textContent.trim())add(e.textContent);return}
       if(e.nodeType!==1||e.matches('button,script,style,svg,summary,header,.aqeq-extra-card-head,.aqeq-card-index,.aqeq-name-kicker,.aqeq-pc-card-head,.aqeq-pc-period,[aria-hidden="true"]'))return;
-      if(e.matches('h2,h3,h4,h5,h6,.lpm-h')){const h=written(e.textContent);if(h){flush();current={heading:h,paragraphs:[]}}return}
+      if(e.matches('h2,h3,h4,h5,h6,.lpm-h')){const h=legacyHeading(e.textContent);if(h){flush();current={heading:h,paragraphs:[]}}return}
       if(e.matches('p,li,blockquote,td,th')){add(e.textContent);return}
       if(e.matches('ul,ol')){for(const c of e.children)visit(c);return}
       if(e.matches('table')){for(const tr of e.querySelectorAll('tr'))add([...tr.cells].map(c=>written(c.textContent)).filter(Boolean).join(' · '));return}
@@ -74,7 +83,7 @@
       const e=qa(out,'.panel .lp-sections > details')[mSelectors[kind]];
       blocks.push(...extract(q(e,'.lp-sec-body,.lpa-body')));
     }
-    if(kind in bSelectors){
+    if(curated?.blueprintBlocks){blocks.push(...curated.blueprintBlocks)}else if(kind in bSelectors){
       const e=qa(out,'.aq-lp-blueprint-summary details')[bSelectors[kind]];
       blocks.push(...extract(q(e,'.lp-sec-body,.lpa-body')||e));
     }
@@ -99,7 +108,19 @@
   }
   function collectLegacy(out,item,p){
     if(out.id==='syn-result'){
-      return [{index:0,blocks:extract(qa(out,'.cpt-src')[Number(item.dataset.aqLifeKey)]),questions:[]}];
+      const rows=p.records.map((r,index)=>({index,blocks:index===0?extract(qa(out,'.cpt-src')[Number(item.dataset.aqLifeKey)]):[],questions:[]}));
+      const mode=out.dataset.rel==='romantic'?'love':out.dataset.rel;
+      const add=(index,key)=>{const d=compatOmittedData?.[key],r=rows[index];if(d&&r){r.blocks.push(...d.blocks);r.questions.push(...(d.questions||[]));}};
+      const family=n=>n===9?'universal':[1,5,7].includes(n)?'mental':[2,3,6].includes(n)?'emotional':[4,8].includes(n)?'practical':null;
+      if(['personA','personB','person'].includes(p.section)){
+        p.records.forEach((r,i)=>{const n=r.value;add(i,'legacy/compat/hook/'+mode+'/'+n);add(i,'legacy/compat/path/'+n)});
+      }
+      if(p.section==='core'){
+        const a=family(plan.base(Number(out.dataset.p1))),b=family(plan.base(Number(out.dataset.p2))),order={mental:1,emotional:2,practical:3};
+        if(a&&b){const k=a==='universal'||b==='universal'?'universal':[a,b].sort((x,y)=>order[x]-order[y]).join('_');const i=p.records.findIndex(r=>r.key.includes('/core/'));if(i>=0)add(i,'legacy/compat/family_chemistry/'+k)}
+      }
+      if(p.section==='karmic'){const keys={13:'13_4',14:'14_5',16:'16_7',19:'19_1'};p.records.forEach((r,i)=>{if(keys[r.value])add(i,'legacy/compat/karmic_omitted/'+keys[r.value])})}
+      return rows;
     }
     const rows=p.records.map((r,index)=>({index,...recordLegacy(out,r)}));
     if(p.section==='reflection'){
@@ -121,7 +142,7 @@
       const seen=new Set(qa(parent,'p,li').map(x=>written(x.textContent)));
       for(const b of r.blocks){
         const s=node('section','aq-life-reading-part');let count=0;
-        if(b.heading)s.append(node('h5','aqm-g-h2',written(b.heading)));
+        if(b.heading)s.append(node('h5','aqm-g-h2',legacyHeading(b.heading)));
         for(const v of b.paragraphs||[]){const t=written(v);if(!t||seen.has(t))continue;seen.add(t);s.append(node('p','aqm-g-p',t));count++}
         if(count)detail.append(s);
       }
@@ -157,6 +178,10 @@
       if(!item.hasAttribute('data-aq-life-native-title'))item.setAttribute('data-aq-life-native-title',title.textContent.trim());
       const p=plan.collect(out,item);if(!p)continue;
       if(title.textContent!==p.title)title.textContent=p.title;
+      if(out.id==='syn-result'){
+        const captions={attraction:'بداية التقارب من منظور كل طرف',dynamics:'الدوافع والاحتياجات المتبادلة',clash:'المحفزات التي تثير الخلاف',fix:'خطوات صغيرة تعزز التفاهم',master:'إمكانات الأرقام الرئيسية داخل العلاقة',karmic:'أنماط متكررة وطرق التعامل معها'};
+        const caption=q(item,'.aqm-acc-subtitle');if(caption&&captions[p.section]&&caption.textContent!==captions[p.section])caption.textContent=captions[p.section];
+      }
       if(!item.classList.contains('open')){if(!states.get(item)?.done)states.delete(item);continue;}
       const area=q(item,'.aqm-life-sample');if(!area)continue;
       const signature=JSON.stringify([p.section,p.records,p.notices,p.title]);const prior=states.get(item);
@@ -167,6 +192,10 @@
   function init(){
     if(!/\/life-path(?:-compatibility)?\/?$/.test(root.location.pathname))return;
     doc.documentElement.setAttribute('data-aq-life-editorial','');
+    // Keep every guide in static HTML for indexing; place the selected
+    // relationship mode first within the three guide sections.
+    const arrangeGuide=()=>{const guide=q(doc,'.aq-life-compat-new-guide'),mode=q(doc,'#syn-type')?.value,sections=qa(guide,'[data-life-guide-mode]');const choice=sections.find(x=>x.dataset.lifeGuideMode===mode);if(choice&&choice!==sections[0])sections[0].before(choice);};
+    arrangeGuide();doc.addEventListener('change',e=>{if(e.target?.id==='syn-type')arrangeGuide()});
     for(const out of qa(doc,selector)){
       let pending=false;
       const run=()=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;scan(out)})};
