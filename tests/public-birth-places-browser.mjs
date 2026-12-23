@@ -66,9 +66,9 @@ try{
  await page.locator('#td-city-q').fill('+1');await page.locator('#td-city-list button').filter({hasText:'Canada'}).waitFor({state:'visible'});
  await page.locator('#td-city-list button').filter({hasText:/^الولايات المتحدة/}).first().waitFor({state:'visible'});
  await page.locator('#td-city-q').fill('الكيوم');await page.locator('#td-city-list').getByText(/لا توجد نتيجة/).waitFor();
- await page.locator('#td-city-q').fill('Fayoum');await page.locator('#td-city-list button').filter({hasText:'الفيوم'}).first().click();assert.match(await page.locator('#td-city-btn').innerText(),/الفيوم/);
+ await page.locator('#td-city-q').fill('+20');await page.locator('#td-city-list button').filter({hasText:/مصر/}).first().click();await page.locator('#td-city-q').fill('Fayoum');await page.locator('#td-city-list button').filter({hasText:'الفيوم'}).first().click();assert.match(await page.locator('#td-city-btn').innerText(),/الفيوم/);
  });
- await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});await page.getByText('غيّر التاريخ أو الوقت أو المدينة',{exact:true}).first().click();const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
+ await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});await page.getByText('غيّر التاريخ أو الوقت أو المدينة',{exact:true}).first().click();const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('+20');await page.locator('#aq-sky-place-results li').filter({hasText:/مصر/}).first().click();await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
  assert.match(await page.locator('.aq-sky-place-note').innerText(),/الفيوم/);await loc.fill('الغيوم');await page.locator('.aq-sky-place-note').getByText(/لا توجد نتيجة/).waitFor();
  });
  if(failures.length)throw Error('Failed UI cases: '+failures.join(', '));
