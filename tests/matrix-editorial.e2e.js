@@ -4,6 +4,11 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const base=process.env.BASE||'http://127.0.0.1:8816';
 const sample=(position,number,preview=false)=>({schemaVersion:1,mode:'individual',position,number,version:'test-only',preview,blocks:[{k:'h2',t:'عنوان تجريبي للموضع '+position},{k:'p',t:'هذه بيانات اختبار مصطنعة للتحقق من العرض فقط.'}],reflection_question:'سؤال تجريبي؟'});
+const legacySample={positions:{
+ money:{blocks:[{k:'h2',t:'بوابة المال: التدفق السلس'},{k:'p',t:'هذا النص القديم التجريبي يبقى ظاهراً إلى جانب القراءة الموسعة.'}],reflection_question:'سؤال قديم؟'},
+ tail_entry:{blocks:[{k:'h2',t:'كيف يظهر الذيل في اليوم العادي يظهر في هذا المثال التجريبي عند تكرار نمط في الحياة اليومية مع أسئلة متعددة. # أثره على من حوله هذه فقرة تجريبية منفصلة تحتوي على تفاصيل متعددة محفوظة. # ما يحل العقدة يحلها اختبار الفصل بين العنوان والنص في القراءة التجريبية.'}]},
+ mission:{blocks:[{k:'h2',t:'كيف تتحول الرسالة إلى عمل يومي الرسالة مثال تجريبي نحتاج إلى الحفاظ على كل كلمة فيه. # ما الذي يؤجل الرسالة أكثر ما يؤخرها مثال مستقل يوضح المشكلة. # حين يلتقي الصوت بالناس في العمل يمكن اختبار تنسيق هذه الفقرة الطويلة حتى لا تتحول إلى عنوان.'}]}
+},reference:{blocks:[]}};
 (async()=>{
  const browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']}:{});
  try {
@@ -14,12 +19,16 @@ const sample=(position,number,preview=false)=>({schemaVersion:1,mode:'individual
    if(url.includes('/functions/v1/astro-content')&&r.request().method()==='POST'){
     const b=r.request().postDataJSON();const files={};
     for(const path of b?.paths||[]){
-     const m=/^matrix\/editorial\/individual\/(core|personal)-(\d+)\.json$/.exec(path);
+     const m=/^matrix\/editorial\/individual\/(core|personal|money|money_material|channel_balance)-(\d+)\.json$/.exec(path);
      if(m)files[path]=preview?{locked:true,hook:sample(m[1],Number(m[2]),true)}:sample(m[1],Number(m[2]));
+     else if(/^matrix\/gemini\/pos-\d+\.json$/.test(path))files[path]={...legacySample,number:Number(path.match(/pos-(\d+)/)[1])};
+     else if(path==='matrix/gemini/tails.json')files[path]={tails:[]};
     }
     return r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({locked:preview,files})});
    }
-   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|personal)-(\d+)\.json/.exec(url);
+   if(/\/assets\/data\/matrix\/gemini\/pos-\d+\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...legacySample,number:Number(url.match(/pos-(\d+)/)[1])})});
+   if(/\/assets\/data\/matrix\/gemini\/tails\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({tails:[]})});
+   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|personal|money|money_material|channel_balance)-(\d+)\.json/.exec(url);
    if(m&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(sample(m[1],Number(m[2]),preview))});
    return url.startsWith(base)||/^(blob|data):/.test(url)?r.continue():r.abort();
   });
@@ -47,7 +56,27 @@ const sample=(position,number,preview=false)=>({schemaVersion:1,mode:'individual
    await section.locator('[data-aq-matrix-close]').click();assert.equal(await unit.isVisible(),false);
    return n;
   }
-  const old=await check();const oldPersonal=await check('personal');
+  async function moneyCheck(){
+   const section=p.locator('#aqm-sec-money_line');await section.locator('.aqm-acc-header').click();const unit=section.locator('.aqm-editorial-unit');await unit.waitFor({state:'visible',timeout:20000});
+   const keys={money:'money',money_material:'axis_right_mid',channel_balance:'balance'};
+   for(const [role,key] of Object.entries(keys)){
+    const n=await p.locator('#mresult svg.aqm-svg [data-position='+key+']').getAttribute('data-arcana');
+    const part=unit.locator('[data-aq-editorial-role='+role+']');
+    assert.ok((await part.locator('.aqm-slot-title').textContent()).includes('الأركانا '+n));
+    assert.equal(await part.locator('.aqm-g-h1').textContent(),'عنوان تجريبي للموضع '+role);
+    assert.equal(await part.locator('.aqm-reflection').count(),preview?0:1);
+   }
+   await section.getByText('بوابة المال: التدفق السلس',{exact:true}).waitFor({state:'visible',timeout:15000});
+   assert.equal(await section.locator('.aqm-content-grid').isVisible(),true,'approved original money content remains visible');
+   assert.equal(await unit.locator('.aqm-editorial-part').count(),3);
+   await section.locator('[data-aq-matrix-close]').click();
+  }
+  const old=await check();const oldPersonal=await check('personal');await moneyCheck();
+  const tail=p.locator('#aqm-sec-karmic_tail');await tail.locator('.aqm-acc-header').click();
+  await tail.getByText('كيف يظهر الذيل في اليوم العادي',{exact:true}).waitFor({state:'visible',timeout:15000});
+  assert.equal(await tail.locator('h6.aqm-g-h2').getByText('أثره على من حوله',{exact:true}).count(),1);
+  assert.ok((await tail.locator('.aqm-content-grid').innerText()).includes('هذه فقرة تجريبية منفصلة تحتوي على تفاصيل متعددة محفوظة.'));
+  await tail.locator('[data-aq-matrix-close]').click();
   await p.locator('[data-aq-workspace-tab=expert]').click();
   await p.locator('#mresult svg.aqm-svg [data-position=core]').evaluate(n=>n.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})));
   assert.equal(await p.locator('[data-aq-workspace-tab=read]').getAttribute('aria-selected'),'true');
@@ -60,9 +89,15 @@ const sample=(position,number,preview=false)=>({schemaVersion:1,mode:'individual
   await p.locator('#aqm-sec-personal .aqm-editorial-unit').waitFor({state:'visible'});
   assert.equal(await p.locator('#aqm-sec-personal .aqm-g-h1').textContent(),'عنوان تجريبي للموضع personal');
   await p.locator('#aqm-sec-personal [data-aq-matrix-close]').click();
+  await p.locator('[data-aq-workspace-tab=expert]').click();
+  await p.locator('#mresult svg.aqm-svg [data-position=axis_right_mid]').evaluate(n=>n.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})));
+  assert.equal(await p.locator('[data-aq-workspace-tab=read]').getAttribute('aria-selected'),'true');
+  await p.locator('#aqm-sec-money_line .aqm-editorial-unit').waitFor({state:'visible'});
+  assert.equal(await p.locator('#aqm-sec-money_line [data-aq-editorial-role=money_material] .aqm-g-h1').textContent(),'عنوان تجريبي للموضع money_material');
+  await p.locator('#aqm-sec-money_line [data-aq-matrix-close]').click();
   await p.locator('[data-aqrb-action=new]:visible').click();await calc(8,7,1994);
-  const updated=await check();assert.notEqual(old,updated);const updatedPersonal=await check('personal');assert.notEqual(oldPersonal,updatedPersonal);
-  assert.deepEqual(errors,[]);console.log('PASS editorial center and personal',width,preview?'guest preview':'full',old,updated);
+  const updated=await check();assert.notEqual(old,updated);const updatedPersonal=await check('personal');assert.notEqual(oldPersonal,updatedPersonal);await moneyCheck();
+  assert.deepEqual(errors,[]);console.log('PASS editorial center, personal and money',width,preview?'guest preview':'full',old,updated);
   await ctx.close();
  }
  }finally{await browser.close()}
