@@ -3435,25 +3435,27 @@
     panel.hidden = true;
     if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.focus({preventScroll:true}); }
   }
+  var atlasScope='', atlasEpoch=0;
   function fillList(query) {
-    var list = document.getElementById('td-city-list');
-    if (!list) return;
-    var nq = normAr(query), hits = [], i, c, hay;
-    for (i = 0; i < CITIES.length; i++) {
-      c = CITIES[i];
-      if (!nq) { hits.push(i); continue; }
-      hay = normAr(c.name) + ' | ' + normAr(c.country) + ' | ' + normAr(c.en) + ' | ' + normAr(c.alias || '');
-      if (hay.indexOf(nq) >= 0) hits.push(i);
-    }
-    hits.sort(function (x, y) { return (CITIES[y].pop || 0) - (CITIES[x].pop || 0); });
-    var cur = state && state.city;
-    list.innerHTML = hits.slice(0, 80).map(function (k) {
-      var x = CITIES[k], on = cur && x.name === cur.name && x.country === cur.country && x.lat === cur.lat;
-      return '<button type="button" class="td-li' + (on ? ' on' : '') + '" role="option" aria-selected="' + (on ? 'true' : '') + '" data-k="' + k + '"><b>' + esc(x.name) + '</b><span>' + esc(x.country) + '</span></button>';
-    }).join('') || '<p class="td-empty">لا توجد مدينة بهذا الاسم. جرّب اسم الدولة.</p>';
-    Array.prototype.forEach.call(list.querySelectorAll('.td-li'), function (btn) {
-      btn.addEventListener('click', function () { choose(+btn.getAttribute('data-k')); });
-    });
+    const list=document.getElementById('td-city-list'), q=document.getElementById('td-city-q');
+    if(!list)return; const epoch=++atlasEpoch;
+    if(!window.AqBirthAtlas?.load){list.textContent='جارٍ تحميل البحث…';return}
+    if(!query&&!atlasScope){list.textContent='اكتب اسم مدينة أو دولة أو مفتاح اتصال مثل +20.';return}
+    list.textContent='جارٍ تحميل الأماكن…';
+    window.AqBirthAtlas.load().then(data=>{
+      if(epoch!==atlasEpoch)return;
+      const rows=window.AqBirthAtlas.search(data,query,atlasScope);list.replaceChildren();
+      if(!rows.length){list.textContent='لا توجد نتيجة مطابقة؛ لم تتغير المدينة المستخدمة في التقويم.';return}
+      rows.forEach(r=>{
+        const b=document.createElement('button');b.type='button';b.className='td-li';b.setAttribute('role','option');
+        const title=document.createElement('b'),sub=document.createElement('span');const x=r.kind==='country'?r.country:r.place;title.textContent=x.name+' · '+x.en;sub.textContent=r.kind==='country'?'اختر الدولة ثم المدينة · '+x.dial.map(n=>'+'+n).join(' / '):x.country.name+' · '+x.zone;b.append(title,sub);
+        b.addEventListener('click',()=>{
+          if(r.kind==='country'){atlasScope=r.country.code;q.value='';q.placeholder='اختر مدينة في '+r.country.name;fillList('');return}
+          const p=r.place;manualPicked=true;const c={name:p.name,country:p.country.name,en:p.en,lat:p.lat,lon:p.lon,tz:p.zone,pop:p.pop,aqGeoNameId:p.id};
+          const i=CITIES.findIndex(v=>v.aqGeoNameId===p.id);if(i<0)CITIES.push(c);atlasScope='';q.placeholder='ابحث باسم المدينة أو الدولة';choose(i<0?CITIES.length-1:i)
+        });list.append(b)
+      })
+    }).catch(()=>{if(epoch===atlasEpoch)list.textContent='تعذر تحميل الأماكن. أعد البحث.'})
   }
   function bindPicker() {
     var panel = document.getElementById('td-city-panel'), q = document.getElementById('td-city-q');
