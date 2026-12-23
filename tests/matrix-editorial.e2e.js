@@ -21,7 +21,7 @@ const legacySample={positions:{
    if(url.includes('/functions/v1/astro-content')&&r.request().method()==='POST'){
     const b=r.request().postDataJSON();const files={};
     for(const path of b?.paths||[]){
-     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance)-(\d+)\.json$/.exec(path);
+     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance|talents_sky|talents_actualization|talents_extension|talents_mother|talents_father)-(\d+)\.json$/.exec(path);
      if(m)files[path]=preview?{locked:true,hook:sample(m[1],Number(m[2]),true)}:sample(m[1],Number(m[2]));
      else if(/^matrix\/editorial\/individual\/karmic_tail-\d+-\d+-\d+\.json$/.test(path)){const c=path.match(/karmic_tail-(\d+-\d+-\d+)/)[1];files[path]=preview?{locked:true,hook:tailSample(c,true)}:tailSample(c);}
      else if(/^matrix\/gemini\/pos-\d+\.json$/.test(path))files[path]={...legacySample,number:Number(path.match(/pos-(\d+)/)[1])};
@@ -33,7 +33,7 @@ const legacySample={positions:{
    if(/\/assets\/data\/matrix\/gemini\/tails\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({tails:[]})});
    const tailMatch=/\/assets\/data\/matrix\/editorial\/individual\/karmic_tail-(\d+-\d+-\d+)\.json/.exec(url);
    if(tailMatch&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(tailSample(tailMatch[1],preview))});
-   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance)-(\d+)\.json/.exec(url);
+   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance|talents_sky|talents_actualization|talents_extension|talents_mother|talents_father)-(\d+)\.json/.exec(url);
    if(m&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(sample(m[1],Number(m[2]),preview))});
    return url.startsWith(base)||/^(blob|data):/.test(url)?r.continue():r.abort();
   });
@@ -94,7 +94,18 @@ const legacySample={positions:{
    await section.getByText('قراءة الحب الأصلية',{exact:true}).waitFor({state:'visible',timeout:15000});
    await section.locator('[data-aq-matrix-close]').click();
   }
-  const old=await check();const oldPersonal=await check('personal');await moneyCheck();await loveCheck();
+  async function talentCheck(){
+   const section=p.locator('#aqm-sec-talents');await section.locator('.aqm-acc-header').click();const unit=section.locator('.aqm-editorial-unit');await unit.waitFor({state:'visible',timeout:20000});
+   const keys={talents_sky:'talents_B',talents_actualization:'axis_top_mid',talents_extension:'axis_top_outer',talents_mother:'mother_top',talents_father:'father_top'};
+   for(const [role,key] of Object.entries(keys)){
+    const n=await p.locator('#mresult svg.aqm-svg [data-position='+key+']').getAttribute('data-arcana');
+    const part=unit.locator('[data-aq-editorial-role='+role+']');assert.ok((await part.locator('.aqm-slot-title').textContent()).includes('الأركانا '+n));
+    assert.equal(await part.locator('.aqm-g-h1').textContent(),'عنوان تجريبي للموضع '+role);
+   }
+   assert.equal(await unit.locator('.aqm-editorial-part').count(),5);assert.equal(await section.locator('.aqm-content-grid').isVisible(),true);
+   await section.locator('[data-aq-matrix-close]').click();
+  }
+  const old=await check();const oldPersonal=await check('personal');await moneyCheck();await loveCheck();await talentCheck();
   await p.locator('[data-aq-workspace-tab=fc]').click();
   const day=p.locator('.aqm-fc-c-day .aqm-fc-open');
   const dn=await day.getAttribute('data-fc-arcana');
