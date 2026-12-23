@@ -113,3 +113,11 @@ html body :is(#lifepath,#lifepath-compat) .aqrb-matrix-row {
 html body #lifepath-compat .aqrb-matrix-person-title {
   font:750 .9rem/1.5 Cairo,sans-serif;color:#6a2038;padding-block:6px 2px;
 }
+
+/* The legacy individual renderer forces inline display:block!important.
+   Keep its layout contract but apply the exact Matrix spacing physically. */
+@layer aq-calculator-opening {
+  html body #lifepath #lpresult [data-aq-life-inline] > :is(.aqm-acc-item,.lpg-h,.lpg-hint,.aqm-inline-hint) + :is(.aqm-acc-item,.lpg-h,.lpg-hint,.aqm-inline-hint) {
+    margin-block-start:clamp(13px,3.8vw,19px)!important;
+  }
+}
