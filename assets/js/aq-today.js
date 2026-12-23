@@ -3354,6 +3354,7 @@
     showTab();
     if (focus) document.getElementById('td-tab-' + tab)?.focus();
   }
+  document.addEventListener('aqeeq:place-clear',function(e){if(e.target.id==='td-city-q'){atlasScope='';e.target.placeholder='ابحث باسم المدينة أو الدولة';fillList('')}});
   function bindToday() {
     var host = document.getElementById('aq-today');
     if (!host) return;
@@ -3427,7 +3428,7 @@
     if (!panel) return;
     panel.hidden = false;
     if (btn) btn.setAttribute('aria-expanded', 'true');
-    if (q) { q.value = ''; fillList(''); setTimeout(function () { try { q.focus(); } catch (e) {} }, 30); }
+    if (q) { atlasScope='';q.placeholder='ابحث باسم المدينة أو الدولة';q.value = ''; fillList(''); setTimeout(function () { try { q.focus(); } catch (e) {} }, 30); }
   }
   function closePicker() {
     var panel = document.getElementById('td-city-panel'), btn = document.getElementById('td-city-btn');
