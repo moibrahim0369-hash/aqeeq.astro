@@ -23,14 +23,123 @@
     if(reading.questions.length){const box=node('section','aq-life-reading-questions');box.append(node('h5','aqm-g-h2','أسئلة تكشف النمط'));const ul=node('ul','aq-life-question-list');for(const question of reading.questions)if(typeof question==='string'&&question.trim())ul.append(node('li','aqm-g-li',question));box.append(ul);card.append(box)}
     parent.append(card);
   }
+  // Restore native long-form prose within the new reading card. The older
+  // markup remains hidden; only text from the selected native reading enters.
+  const legacyData=new Map(),legacyLoads=new Map();
+  const legacyKinds=new Set(['core','mirror','blockers','love','money','practice','childhood','pinnacle','challenge','karmic_debt','birthday','maturity','personal_year']);
+  let nativeNameData=null;
+  function fetchLegacy(p){
+    const kinds=new Set(p.records.filter(r=>r.key.startsWith('individual/')).map(r=>r.key.split('/')[1]).filter(k=>legacyKinds.has(k)));
+    for(const kind of kinds)if(!legacyLoads.has(kind)){
+      legacyLoads.set(kind,fetch('/assets/data/life-path-editorial/v1/legacy-detail/'+kind+'.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('legacy detail unavailable');return r.json()}).then(d=>{if(d.version!=='life-path-legacy-v1'||!d.records)throw Error('legacy version mismatch');for(const [k,v] of Object.entries(d.records))legacyData.set(k,v)}).catch(()=>{legacyLoads.delete(kind)}));
+    }
+    const requests=[...kinds].map(k=>legacyLoads.get(k));
+    if(p.records.some(r=>/^individual\/(?:name_|personal_|maturity\/)/.test(r.key))&&root.AqeqNameReadings?.loadData){requests.push(root.AqeqNameReadings.loadData().then(data=>{nativeNameData=data}).catch(()=>{}))}
+    return Promise.all(requests);
+  }
+  const cleanLegacy=(s)=>String(s||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^\(لمن مجموع تاريخ ميلاده الكامل[^)]*\)\s*/,'')
+    .replace(/^لو (?:كان )?مسار حياتك (?:هو )?الرقم\s*\(?\d+\)?[،,:]?\s*(?:فاعرف إنك\s*)?/,'')
+    .replace(/^في مسار الحياة رقم\s*\(?\d+\)?[،,:]?\s*/,'')
+    .replace(/انتحار بطيء/g,'استنزاف شديد')
+    .replace(/القلق المرضي/g,'القلق الشديد');
+  const written=(s)=>cleanLegacy(s).replace(/^الروشتة\s*:?/,'خطوات عملية:');
+  function extract(el,heading){
+    if(!el)return [];
+    let blocks=[],current={heading:heading||'',paragraphs:[]};
+    const flush=()=>{if(current.paragraphs.length)blocks.push(current)};
+    function add(s){s=written(s);if(s&&!/^\(لمن مجموع تاريخ ميلاده/.test(s)&&!current.paragraphs.includes(s))current.paragraphs.push(s)}
+    function visit(e){
+      if(e.nodeType===3){if(e.textContent.trim())add(e.textContent);return}
+      if(e.nodeType!==1||e.matches('button,script,style,svg,summary,header,.aqeq-extra-card-head,.aqeq-card-index,.aqeq-name-kicker,.aqeq-pc-card-head,.aqeq-pc-period,[aria-hidden="true"]'))return;
+      if(e.matches('h2,h3,h4,h5,h6,.lpm-h')){const h=written(e.textContent);if(h){flush();current={heading:h,paragraphs:[]}}return}
+      if(e.matches('p,li,blockquote,td,th')){add(e.textContent);return}
+      if(e.matches('ul,ol')){for(const c of e.children)visit(c);return}
+      if(e.matches('table')){for(const tr of e.querySelectorAll('tr'))add([...tr.cells].map(c=>written(c.textContent)).filter(Boolean).join(' · '));return}
+      if(e.children.length===0){add(e.textContent);return}
+      for(const c of e.childNodes)visit(c);
+    }
+    for(const c of el.childNodes)visit(c);flush();return blocks;
+  }
+  const bSelectors={core:0,light:1,blockers:2,body:3,comparison:4,transformation:5};
+  const mSelectors={core:0,mirror:1,blockers:2,love:3,money:4,practice:5,childhood:6};
+  const extraSelectors={personal_year:'.aqeq-personal-year:not(.aqeq-personal-month):not(.aqeq-personal-day)',personal_month:'.aqeq-personal-month',personal_day:'.aqeq-personal-day',birthday:'.aqeq-extra-birthday',maturity:'.aqeq-extra-maturity'};
+  const groupFor=t=>/رغبة/.test(t)?'name_soul_urge':/الشخصية/.test(t)?'name_personality':/التعبير|القدر/.test(t)?'name_expression':'';
+  function recordLegacy(out,record){
+    const [,kind,value]=record.key.split('/'),v=Number(value),curated=nativeNameData?.life_legacy_fusha?.[record.key]||legacyData.get(record.key);let blocks=[],questions=[];
+    if(curated){blocks.push(...curated.blocks);questions.push(...(curated.questions||[]))}
+    // The blueprint adds distinct short sections not included in the
+    // seven long source chapters, so do not hide them when curated exists.
+    if(kind in mSelectors&&!curated){
+      const e=qa(out,'.panel .lp-sections > details')[mSelectors[kind]];
+      blocks.push(...extract(q(e,'.lp-sec-body,.lpa-body')));
+    }
+    if(kind in bSelectors){
+      const e=qa(out,'.aq-lp-blueprint-summary details')[bSelectors[kind]];
+      blocks.push(...extract(q(e,'.lp-sec-body,.lpa-body')||e));
+    }
+    if(kind.startsWith('name_')&&!curated){
+      const g=qa(out,'.aqeq-name-group').find(el=>groupFor(q(el,'h4')?.textContent||'')===kind&&plan.num(q(el,'.aqeq-name-number')?.textContent)===v);
+      for(const c of qa(g,'.aqeq-reading-card'))blocks.push(...extract(q(c,'.aqeq-reading-content'),written(q(c,'h5')?.textContent)));
+      if(!blocks.length){const key={name_soul_urge:'soul_urge',name_personality:'personality',name_expression:'expression'}[kind];const entry=nativeNameData?.groups?.[key]?.numbers?.[String(v)];for(const c of entry?.cards||[]){const paras=String(c.content||'').split(/\n{2,}/).map(written).filter(Boolean);if(paras.length)blocks.push({heading:written(c.title),paragraphs:paras})}}
+    }
+    if(kind in extraSelectors&&!curated){
+      const el=q(out,extraSelectors[kind]);
+      if(plan.num(q(el,'.aqeq-extra-number')?.textContent)===v)blocks.push(...extract(el));
+      if(!blocks.length){const group={personal_year:'personal_years',personal_month:'personal_months',personal_day:'personal_days',maturity:'maturity_extra'}[kind];const entry=nativeNameData?.[group]?.numbers?.[String(v)];for(const part of entry?.sections||[]){const paras=String(part.content||'').split(/\n{2,}/).map(written).filter(Boolean);if(paras.length)blocks.push({heading:written(part.title),paragraphs:paras})}}
+    }
+    if(!curated&&['pinnacle','challenge','karmic_debt'].includes(kind)){
+      const n=root.AqeqPinnaclesChallenges;
+      const getter={pinnacle:'getPinnacleReading',challenge:'getChallengeReading',karmic_debt:'getKarmicDebtReading'}[kind];
+      const r=n?.[getter]?.(v);
+      const titles={essence:'المعنى الجوهري',energy:'طاقة القمة والفرص',psyche:'النبض النفسي والعاطفي',invest:'طريقة الاستثمار والعمل',shadow:'الظل الطاقي',light:'قطب النور',reallife:'في حياتك اليومية',root:'جذر التحدي',lesson:'الدرس النفسي والروحي',skills:'المهارات التي تحتاج إلى بناء',practice:'خطوات تجاوز التحدي',origin:'أصل الدرس الكرمي',pattern:'نمط التكرار',release:'مسار التحرر'};
+      if(r){for(const [k,h] of Object.entries(titles))if(r[k])blocks.push({heading:h,paragraphs:[written(r[k])]});if(r.reflection)questions.push(written(r.reflection));}
+    }
+    return {blocks,questions};
+  }
+  function collectLegacy(out,item,p){
+    if(out.id==='syn-result'){
+      return [{index:0,blocks:extract(qa(out,'.cpt-src')[Number(item.dataset.aqLifeKey)]),questions:[]}];
+    }
+    const rows=p.records.map((r,index)=>({index,...recordLegacy(out,r)}));
+    if(p.section==='reflection'){
+      const a=extract(q(out,'.lpj-bottom .lpj-reflect'));
+      if(rows.length)rows[0].blocks.push(...a);
+    }
+    return rows;
+  }
+  function applyLegacy(out,item,p,token){
+    if(!token.done||!token.w.isConnected)return;
+    const rows=collectLegacy(out,item,p),signature=JSON.stringify(rows);
+    if(signature===token.legacySignature)return;token.legacySignature=signature;
+    const cards=qa(token.w,':scope > .aq-life-reading-block');
+    for(const card of cards)q(card,':scope > .aq-life-legacy-detail')?.remove();
+    for(const r of rows){
+      const parent=cards[r.index];if(!parent||(!r.blocks.length&&!r.questions.length))continue;
+      const detail=node('section','aq-life-legacy-detail');
+      detail.append(node('h5','aqm-g-h2','أبعاد أعمق للقراءة'));
+      const seen=new Set(qa(parent,'p,li').map(x=>written(x.textContent)));
+      for(const b of r.blocks){
+        const s=node('section','aq-life-reading-part');let count=0;
+        if(b.heading)s.append(node('h5','aqm-g-h2',written(b.heading)));
+        for(const v of b.paragraphs||[]){const t=written(v);if(!t||seen.has(t))continue;seen.add(t);s.append(node('p','aqm-g-p',t));count++}
+        if(count)detail.append(s);
+      }
+      const qs=(r.questions||[]).filter(t=>t&&!seen.has(written(t)));
+      if(qs.length){const s=node('section','aq-life-reading-questions');s.append(node('h5','aqm-g-h2','أسئلة للتأمل'));const ul=node('ul','aq-life-question-list');for(const t of qs)ul.append(node('li','aqm-g-li',written(t)));s.append(ul);detail.append(s)}
+      if(detail.children.length>1)parent.append(detail);
+    }
+  }
+
   function paint(item,area,p,signature){
     const w=wrapper(area),token={signature,w,done:false};states.set(item,token);
     w.setAttribute('aria-busy','true');w.append(node('p','aq-life-reading-loading','جاري تحميل القراءة…'));
     const valid=()=>item.isConnected&&states.get(item)===token&&w.isConnected&&item.classList.contains('open');
-    Promise.all(p.records.map(r=>load(r.key))).then(readings=>{
+    Promise.all([Promise.all(p.records.map(r=>load(r.key))),fetchLegacy(p)]).then(([readings])=>{
       if(!valid())return;
       w.replaceChildren();token.done=true;w.setAttribute('aria-busy','false');
       for(let i=0;i<readings.length;i++)appendReading(w,p.records[i],readings[i]);
+      const out=item.closest(selector);if(out)applyLegacy(out,item,p,token)
       for(const notice of p.notices||[])w.append(node('p','aq-life-reading-notice',notice));
       if(!w.children.length)w.append(node('p','aq-life-reading-notice','لا توجد قيمة محسوبة لهذا الموضع في خريطتك.'));
     }).catch(()=>{
@@ -51,7 +160,7 @@
       if(!item.classList.contains('open')){if(!states.get(item)?.done)states.delete(item);continue;}
       const area=q(item,'.aqm-life-sample');if(!area)continue;
       const signature=JSON.stringify([p.section,p.records,p.notices,p.title]);const prior=states.get(item);
-      if(prior?.signature===signature&&prior.w.isConnected&&area.contains(prior.w))continue;
+      if(prior?.signature===signature&&prior.w.isConnected&&area.contains(prior.w)){if(prior.done)applyLegacy(out,item,p,prior);continue;}
       paint(item,area,p,signature);
     }
   }
