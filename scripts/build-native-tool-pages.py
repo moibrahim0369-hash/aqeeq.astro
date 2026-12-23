@@ -6,6 +6,7 @@ forms and assets remain intact. Fragment initialization is same-document history
 not a new document request. Slash form matches the Pages directory URL.
 """
 import argparse
+import hashlib
 import json
 import re
 from html import escape
@@ -78,6 +79,20 @@ def substitute(pattern, replacement, src):
     if matched != 1:
         raise ValueError(f"Shell format changed; cannot find {pattern}")
     return src
+
+NUMEROLOGY_FIRST_PAINT = {"destiny-matrix", "destiny-matrix-child", "destiny-matrix-compatibility", "life-path", "life-path-compatibility"}
+
+def numerology_first_paint(page, slug):
+    if slug not in NUMEROLOGY_FIRST_PAINT:
+        return page
+    def version(name):
+        return hashlib.sha256((ROOT / "assets/js" / name).read_bytes()).hexdigest()[:16]
+    prefix = '<link id="aqrb-early-css" rel="stylesheet" href="/assets/css/chart-result-banner.css?v=20261214-layout-lock">' + '<script src="/assets/js/native-opening.js?v=sha256-' + version("native-opening.js") + '"></script>'
+    suffix = '<script id="aq-num-first-paint-entry">document.getElementById("aqrb-early-css").id="aqrb-css";</script><script defer src="/assets/js/chart-result-banner.js?v=sha256-' + version("chart-result-banner.js") + '"></script>'
+    result, count = re.subn(r'<script src="[^"]*web-navigation\.js(?:\?[^"]*)?"></script>', lambda m: prefix + m[0] + suffix, page, count=1)
+    if count != 1:
+        raise ValueError("Missing numerology navigation entry: " + slug)
+    return result
 
 def project(shell, slug, item, guide_html=""):
     # Callers (including the route contract tests) may pass the Home source directly.
@@ -231,7 +246,7 @@ def project(shell, slug, item, guide_html=""):
         page = page.replace('<html dir="rtl" lang="ar">','<html dir="rtl" lang="ar" data-aq-native-performance>',1)
         return isolate_indexable_entry(page,target)
     page=isolate_indexable_entry(page, target, True) if slug == "vedic-varga-charts" else page
-    return apply_native_shared_runtime(page)
+    return numerology_first_paint(apply_native_shared_runtime(page), slug)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
