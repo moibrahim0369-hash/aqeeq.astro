@@ -281,6 +281,28 @@
     if(!list.length)return null;
     return {list,columns:board.matches('.zw-grid')?4:board.matches('.kg-grid')?3:board.matches('.sj-board')?Math.min(list.length,4):2};
   }
+  // Read only the positions already rendered by the Matrix engine. This
+  // supports individual, partnership and child diagrams without recalculating
+  // any arcana or guessing from visual coordinates.
+  function matrixExportFacts(svg,c) {
+    if(!svg||!isMatrix(c))return [];
+    const val=key=>{const n=qs(svg,'[data-position="'+key+'"]');const v=n?.getAttribute('data-arcana');return /^\d+$/.test(v||'')?v:''};
+    const fact=(label,keys)=>({label,value:keys.map(val).filter(Boolean).join(' · ')});
+    const result=[
+      fact('المركز',['core']),fact('الشخصية',['personal_A']),
+      fact('المواهب',['talents_B']),fact('الذيل الكارمي',['tail_D2','tail_D3','tail_entry']),
+      fact('خط الحب',['love']),fact('خط المال',['money']),fact('نقطة التوازن',['balance']),
+      fact('خط الأب',['father_top','father_diag_F_outer','father_diag_F_inner','core','father_diag_H_inner','father_diag_H_outer','father_bottom']),
+      fact('خط الأم',['mother_top','mother_diag_G_outer','mother_diag_G_inner','core','mother_diag_I_inner','mother_diag_I_outer','mother_bottom'])
+    ];
+    // The individual card has always included the existing Life Path result.
+    if(c.out==='mxc-result')result.splice(1,0,fact('طاقة المادة',['year_C']));
+    if(c.out==='mresult'||c.out==='mxk-result'){
+      const d=date(c.dates[0]);const lp=window.AqeqLifePathCore?.fromISO?.(d);
+      if(/^\d+$/.test(String(lp??'')))result.splice(1,0,{label:'رقم مسار الحياة',value:String(lp)});
+    }
+    return result.filter(f=>f.value);
+  }
   async function exportCard(c,out,model) {
     const chartSelector=model.code==='composite-chart'?'#cp-composite-wheel svg':c.graphic;
     const activeMap=out.dataset.vh==='hub'?'c:1':out.dataset.vh;
@@ -295,6 +317,7 @@
     const isActiveGraphic=n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')&&
       (!groupFor(n)||!activeMap||groupFor(n).dataset.vhG.split(' ').includes(activeMap));
     const svg=qa(out,chartSelector).filter(n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')).sort((a,b)=>{if(!activeMap?.startsWith('c:'))return 0;return Number(!!b.closest('.vc-card,.vc-chart,.vc-map'))-Number(!!a.closest('.vc-card,.vc-chart,.vc-map'));}).find(n=>n.viewBox?.baseVal?.width&&n.viewBox?.baseVal?.width>50&&(n.children.length>8||(n.matches("svg.vc-svg")&&n.querySelectorAll(".vc-house").length===12))&&isActiveGraphic(n));
+    const matrixFacts=matrixExportFacts(svg,c);
     const original=svg?await Promise.race([svgImage(svg),new Promise((_,fail)=>setTimeout(()=>fail(Error('تعذّر تجهيز رسم الخريطة الآن.')),4500))]):null;
     const fallback=c.out==='eam-result'
       ?qa(out,'details.eam-acc[data-vh-g] .eam-acc-body').find(n=>isActiveGraphic(n)&&qs(n,'table,ol,ul'))
@@ -314,13 +337,16 @@
     const cv=document.createElement('canvas'),W=1320,pad=92,avail=W-2*pad;
     cv.width=W;
     const bodyH=relationData?274:original?Math.min(1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
-    cv.height=Math.round(390+bodyH+148);
+    const factH=matrixFacts.length?Math.ceil(matrixFacts.length/2)*126+86:0;
+    cv.height=Math.round(390+bodyH+148+factH);
     const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,W,cv.height);grad.addColorStop(0,'#FFFDF9');grad.addColorStop(1,'#F5E9D1');ctx.fillStyle=grad;ctx.fillRect(0,0,W,cv.height);
     ctx.strokeStyle='#D3B883';ctx.lineWidth=4;ctx.strokeRect(38,38,W-76,cv.height-76);
     ctx.direction='rtl'; ctx.textAlign='center';ctx.fillStyle='#6A2038';ctx.font='700 63px Amiri, Arial';
     wrap(ctx,model.name||model.type,avail-20).slice(0,2).forEach((l,i)=>ctx.fillText(l,W/2,120+i*60,avail));
     if(model.name){ctx.font='600 35px Cairo, Arial';ctx.fillText(model.type,W/2,251,avail)}
-    ctx.font='600 29px Cairo,Arial';ctx.fillStyle='#50353c';ctx.fillText(model.items.map(([k,v])=>k+': '+v).join('  ·  '),W/2,308,avail);
+    ctx.font='600 29px Cairo,Arial';ctx.fillStyle='#50353c';
+    const meta=matrixFacts.length?c.dates.map((id,i)=>'الميلاد'+(c.dates.length>1?' '+(i+1):'')+': '+ '\u2066'+date(id).split('-').reverse().join('-')+'\u2069').join('  ·  '):model.items.map(([k,v])=>k+': '+v).join('  ·  ');
+    ctx.fillText(meta,W/2,308,avail);
     const y=368;
     if(original){
       const w=Math.min(avail,bodyH*original.naturalWidth/original.naturalHeight);ctx.drawImage(original,(W-w)/2,y,w,bodyH);
@@ -349,6 +375,16 @@
         block(ctx,x,by,tile,rowH-g,bg,'#D3B883');
         ctx.fillStyle='#2e1f26';ctx.font='700 '+(cols>2?25:33)+'px Cairo,Arial';const lines=wrap(ctx,cell.txt,tile-22).slice(0,4);
         lines.forEach((line,j)=>ctx.fillText(line,x+tile/2,by+(rowH-lines.length*31)/2+23+j*31,tile-18));
+      });
+    }
+    if(matrixFacts.length){
+      const fy=y+bodyH+36,gap=14,tile=(avail-gap)/2;
+      ctx.fillStyle='#6A2038';ctx.font='800 34px Cairo,Arial';ctx.fillText('أهم أرقام الخريطة',W/2,fy,avail);
+      matrixFacts.forEach((f,i)=>{
+        const x=pad+(1-i%2)*(tile+gap),top=fy+26+Math.floor(i/2)*126;
+        block(ctx,x,top,tile,112,'#FFFDF9','#D3B883');
+        ctx.fillStyle='#6A2038';ctx.font='700 26px Cairo,Arial';ctx.fillText(f.label,x+tile/2,top+38,tile-24);
+        ctx.save();ctx.direction='ltr';ctx.font='800 '+(f.value.length>16?33:42)+'px Cairo,Arial';ctx.fillText(f.value,x+tile/2,top+88,tile-26);ctx.restore();
       });
     }
     if(!original){ctx.save();ctx.globalAlpha=.08;ctx.translate(W/2,y+bodyH/2);ctx.rotate(-Math.PI/7);ctx.fillStyle='#6A2038';ctx.font='700 115px Amiri,Arial';ctx.fillText('عقيق أسترو',0,0);ctx.restore();}
@@ -702,7 +738,10 @@
     const btn=action('download','استخراج بطاقة '+model.type,async()=>{
       if(btn.disabled)return;
       const native=qs(out,c.nativeExport);
-      if(native){native.click();return}
+      // All three Matrix downloads now use the same high-resolution renderer
+      // and the same factual summary. Keep the native fallback for a missing
+      // individual graphic, and preserve the specialized Life Path PNG.
+      if(native&&!(c.out==='mresult'&&qs(out,'svg.aqm-svg'))){native.click();return}
       btn.disabled=true;status.textContent='جارٍ تجهيز البطاقة…';
       try{await exportCard(c,out,model);status.textContent='تم تنزيل البطاقة.'}catch(e){status.textContent=e.message||'تعذّر تنزيل البطاقة.'}
       finally{btn.disabled=false}

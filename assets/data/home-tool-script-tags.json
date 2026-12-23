@@ -9,7 +9,7 @@
   "vedic-kaalsarp-types.js": "<script src=\"assets/js/vedic-kaalsarp-types.js?v=sha256-abe49a888c3f4278\" defer></script>",
   "vedic-match-texts.js": "<script src=\"assets/js/vedic-match-texts.js?v=sha256-f2bfe689688dd0ef\" defer></script>",
   "vedic-match.js": "<script src=\"assets/js/vedic-match.js?v=sha256-9a7b06d536fb641c\" defer></script>",
-  "lifepath-tree.js": "<script defer src=\"lifepath-tree.js?v=sha256-a3c8c553fbe4c7d7\"></script>",
+  "lifepath-tree.js": "<script defer src=\"lifepath-tree.js?v=sha256-222f55ecf6465dfb\"></script>",
   "year2027-map.js": "<script defer src=\"assets/js/year2027-map.js?v=sha256-588a87f5a07450d4\"></script>",
   "year2027-calendar-corrections.js": "<script defer src=\"assets/js/year2027-calendar-corrections.js?v=sha256-c1466f02dc989bf3\"></script>",
   "year2027-export.js": "<script defer src=\"assets/js/year2027-export.js?v=sha256-eca38916383c40d7\"></script>",

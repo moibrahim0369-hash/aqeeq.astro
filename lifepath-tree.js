@@ -651,19 +651,24 @@
 
     var tw = 900, th = Math.round(tw * VB.h / VB.w);
     ctx.drawImage(img, (W - tw) / 2, 372, tw, th);
+    // Faint mark is part of the PNG, not a removable on-page overlay.
+    ctx.save(); ctx.translate(W / 2, 372 + th / 2); ctx.rotate(-Math.PI / 7);
+    ctx.globalAlpha = .075; ctx.fillStyle = '#69253e';
+    ctx.font = '800 116px Cairo, Arial, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('عقيق أسترو', 0, 0); ctx.restore();
 
     var yTop = 372 + th + 30;
     ctx.strokeStyle = 'rgba(197,164,109,.45)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(120, yTop); ctx.lineTo(W - 120, yTop); ctx.stroke();
 
     var rows = [];
-    if (d.lp) rows.push('الجذع: رقم مسار الحياة ' + d.lp);
+    if (d.lp) rows.push('رقم مسار حياتك: ' + d.lp);
     if (d.peaks.length) {
-      rows.push('الفروع: القمم الأربع ' + d.peaks.map(function (p) {
+      rows.push('أرقام القمم الأربع: ' + d.peaks.map(function (p) {
         return '\u2066' + p.v + (p.age ? ' (' + p.age + ')' : '') + '\u2069';
       }).join(' · '));
     }
-    if (d.chal.length) rows.push('الجذور: التحديات الأربع ' + d.chal.map(function (c) { return c.v; }).join(' · '));
+    if (d.chal.length) rows.push('أرقام التحديات الأربع: ' + d.chal.map(function (c) { return '\u2066' + c.v + (c.age ? ' (' + c.age + ')' : '') + '\u2069'; }).join(' · '));
     if (d.name.length) rows.push('بصمة الاسم: ' + d.name.map(function (n) { return n.n; }).join(' · '));
 
     ctx.direction = 'rtl';
