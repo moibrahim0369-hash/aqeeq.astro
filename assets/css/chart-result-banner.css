@@ -660,3 +660,21 @@ html body .aq-result-banner[data-aqrb].aqrb-unified-compact .aqrb-matrix-person-
 html body .aq-result-banner[data-aqrb].aqrb-unified-compact .aqrb-matrix-person-title dd{display:none}
 
 html body .aq-result-banner[data-aqrb].aqrb-unified-compact{scroll-margin-top:clamp(120px,20vw,172px)}
+
+/* Keep the two independent report products' real buttons and report
+   content. Their profile is styled, not replaced by the chart adapter. */
+html body #karmic .kt-banner[data-aqrb-report-profile],
+html body #year2027 .y27-banner[data-aqrb-report-profile]{
+ background:#fffdf9!important;border:1px solid #e6d9bf!important;border-radius:16px!important;box-shadow:none!important;
+ color:#442f32!important;padding:12px!important;max-width:100%;box-sizing:border-box
+}
+html body #karmic .kt-banner[data-aqrb-report-profile] .kt-bk,
+html body #year2027 .y27-rintro h2{font:800 clamp(1.35rem,5vw,1.9rem)/1.45 Cairo,"IBM Plex Sans Arabic",sans-serif!important;color:#542337!important;-webkit-text-fill-color:#542337!important}
+html body #karmic .aqrb-report-facts{display:grid;gap:6px;margin:8px 0;width:100%;box-sizing:border-box;text-align:start}
+html body #karmic .aqrb-report-facts>div{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:6px;padding:6px 9px;min-height:40px;border:1px solid #e8dcc5;border-radius:10px;background:#fff}
+html body #karmic .aqrb-report-facts :is(dt,dd){margin:0;color:#442f32!important;font:650 .9rem/1.5 Cairo,sans-serif}
+html body #karmic .aqrb-report-facts dt{font-weight:800}
+html body #karmic .aqrb-report-facts .kt-bn{font:700 .94rem/1.5 Cairo,sans-serif!important;color:#442f32!important;overflow-wrap:anywhere}
+html body #year2027 .y27-banner[data-aqrb-report-profile] .y27b-m{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px;text-align:start}
+html body #year2027 .y27-banner[data-aqrb-report-profile] .y27b-m span[data-aqrb-report-label]{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;border:1px solid #e8dcc5;border-radius:10px;background:#fff;color:#442f32;padding:6px 9px;box-sizing:border-box;overflow-wrap:anywhere}
+html body #year2027 .y27-banner[data-aqrb-report-profile] .y27b-m span[data-aqrb-report-label]::before{content:attr(data-aqrb-report-label) " :";font-weight:800;flex:none}
