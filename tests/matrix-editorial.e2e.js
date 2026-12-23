@@ -6,6 +6,7 @@ const base=process.env.BASE||'http://127.0.0.1:8816';
 const sample=(position,number,preview=false)=>({schemaVersion:1,mode:'individual',position,number,version:'test-only',preview,blocks:[{k:'h2',t:'عنوان تجريبي للموضع '+position},{k:'p',t:'هذه بيانات اختبار مصطنعة للتحقق من العرض فقط.'}],reflection_question:'سؤال تجريبي؟'});
 const legacySample={positions:{
  money:{blocks:[{k:'h2',t:'بوابة المال: التدفق السلس'},{k:'p',t:'هذا النص القديم التجريبي يبقى ظاهراً إلى جانب القراءة الموسعة.'}],reflection_question:'سؤال قديم؟'},
+ love:{blocks:[{k:'h2',t:'قراءة الحب الأصلية'},{k:'p',t:'نص أصلي تجريبي يبقى بجانب القراءة الموسعة.'}]},
  tail_entry:{blocks:[{k:'h2',t:'كيف يظهر الذيل في اليوم العادي يظهر في هذا المثال التجريبي عند تكرار نمط في الحياة اليومية مع أسئلة متعددة. # أثره على من حوله هذه فقرة تجريبية منفصلة تحتوي على تفاصيل متعددة محفوظة. # ما يحل العقدة يحلها اختبار الفصل بين العنوان والنص في القراءة التجريبية.'}]},
  mission:{blocks:[{k:'h2',t:'كيف تتحول الرسالة إلى عمل يومي الرسالة مثال تجريبي نحتاج إلى الحفاظ على كل كلمة فيه. # ما الذي يؤجل الرسالة أكثر ما يؤخرها مثال مستقل يوضح المشكلة. # حين يلتقي الصوت بالناس في العمل يمكن اختبار تنسيق هذه الفقرة الطويلة حتى لا تتحول إلى عنوان.'}]}
 },reference:{blocks:[]}};
@@ -19,7 +20,7 @@ const legacySample={positions:{
    if(url.includes('/functions/v1/astro-content')&&r.request().method()==='POST'){
     const b=r.request().postDataJSON();const files={};
     for(const path of b?.paths||[]){
-     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|channel_balance)-(\d+)\.json$/.exec(path);
+     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance)-(\d+)\.json$/.exec(path);
      if(m)files[path]=preview?{locked:true,hook:sample(m[1],Number(m[2]),true)}:sample(m[1],Number(m[2]));
      else if(/^matrix\/gemini\/pos-\d+\.json$/.test(path))files[path]={...legacySample,number:Number(path.match(/pos-(\d+)/)[1])};
      else if(path==='matrix/gemini/tails.json')files[path]={tails:[]};
@@ -28,7 +29,7 @@ const legacySample={positions:{
    }
    if(/\/assets\/data\/matrix\/gemini\/pos-\d+\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...legacySample,number:Number(url.match(/pos-(\d+)/)[1])})});
    if(/\/assets\/data\/matrix\/gemini\/tails\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({tails:[]})});
-   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|channel_balance)-(\d+)\.json/.exec(url);
+   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance)-(\d+)\.json/.exec(url);
    if(m&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(sample(m[1],Number(m[2]),preview))});
    return url.startsWith(base)||/^(blob|data):/.test(url)?r.continue():r.abort();
   });
@@ -73,7 +74,23 @@ const legacySample={positions:{
    assert.equal(await unit.locator('.aqm-editorial-part').count(),3);
    await section.locator('[data-aq-matrix-close]').click();
   }
-  const old=await check();const oldPersonal=await check('personal');await moneyCheck();
+  async function loveCheck(adult=true){
+   const section=p.locator('#aqm-sec-love_line');await section.locator('.aqm-acc-header').click();
+   const unit=section.locator('.aqm-editorial-unit');
+   if(adult){
+    await unit.waitFor({state:'visible',timeout:20000});
+    for(const [role,key] of Object.entries({love:'love',love_entry:'tail_D2',channel_balance:'balance'})){
+     const n=await p.locator('#mresult svg.aqm-svg [data-position='+key+']').getAttribute('data-arcana');
+     const part=unit.locator('[data-aq-editorial-role='+role+']');
+     assert.ok((await part.locator('.aqm-slot-title').textContent()).includes('الأركانا '+n));
+     assert.equal(await part.locator('.aqm-g-h1').textContent(),'عنوان تجريبي للموضع '+role);
+    }
+    assert.equal(await unit.locator('.aqm-editorial-part').count(),3);
+   }else {await section.getByText('قراءة الحب الأصلية',{exact:true}).waitFor({state:'visible'});assert.equal(await unit.count(),0);}
+   await section.getByText('قراءة الحب الأصلية',{exact:true}).waitFor({state:'visible',timeout:15000});
+   await section.locator('[data-aq-matrix-close]').click();
+  }
+  const old=await check();const oldPersonal=await check('personal');await moneyCheck();await loveCheck();
   await p.locator('[data-aq-workspace-tab=fc]').click();
   const day=p.locator('.aqm-fc-c-day .aqm-fc-open');
   const dn=await day.getAttribute('data-fc-arcana');
@@ -134,7 +151,7 @@ const legacySample={positions:{
   await p.locator('#aqm-sec-money_line [data-aq-matrix-close]').click();
   await p.locator('[data-aqrb-action=new]:visible').click();await calc(8,7,1994);
   const updated=await check();assert.notEqual(old,updated);const updatedPersonal=await check('personal');assert.notEqual(oldPersonal,updatedPersonal);await moneyCheck();
-  await p.locator('[data-aqrb-action=new]:visible').click();await calc(6,7,2022);await check('core',false);
+  await p.locator('[data-aqrb-action=new]:visible').click();await calc(6,7,2022);await check('core',false);await loveCheck(false);
   assert.deepEqual(errors,[]);console.log('PASS editorial center, personal and money',width,preview?'guest preview':'full',old,updated);
   await ctx.close();
  }

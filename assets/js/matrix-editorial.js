@@ -6,7 +6,7 @@
  const q=(n,s)=>n?.querySelector(s);
  const mk=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
  const records=new WeakMap(),watched=new WeakSet();
- const supplement=new Set(['aqm-sec-money_line']);
+ const supplement=new Set(['aqm-sec-money_line','aqm-sec-love_line']);
  const slots={
   'aqm-sec-center':[{position:'core',key:'core',title:'الجوهر ومنطقة الراحة',click:true},{position:'core_intimacy',key:'core',title:'الجسد والرغبة والحميمية لدى البالغين',adultOnly:true,click:false}],
   'aqm-sec-personal':[{position:'personal',key:'personal_A',title:'الشخصية والصورة الخارجية',click:true}],
@@ -14,10 +14,15 @@
    {position:'money',key:'money',title:'نقطة المال والعمل',click:true},
    {position:'money_material',key:'axis_right_mid',title:'مدخل المادة · C2',click:true},
    {position:'channel_balance',key:'balance',title:'نقطة التوازن بين الحب والمال',click:false}
+  ],
+  'aqm-sec-love_line':[
+   {position:'love',key:'love',title:'نقطة القلب والعلاقات',click:true,adultOnly:true},
+   {position:'love_entry',key:'tail_D2',title:'مدخل القلب · D2',click:false,adultOnly:true},
+   {position:'channel_balance',key:'balance',title:'نقطة التوازن بين الحب والمال',click:false,adultOnly:true}
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','love_entry','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -81,7 +86,7 @@
   const allEntries=slots[item?.id];if(!allEntries||!item.closest('#mresult'))return false;
   const out=item.closest('#mresult'),entries=allEntries.filter(e=>!e.adultOnly||adultChart(out)),numbers=entries.map(e=>Number(q(out,'svg.aqm-svg [data-position='+e.key+']')?.getAttribute('data-arcana')));
   const signature=numbers.join(',');
-  const body=q(item,':scope > .aqm-acc-body');if(!body||!numbers.every(validNumber))return false;
+  const body=q(item,':scope > .aqm-acc-body');if(!body||!entries.length||!numbers.every(validNumber))return false;
   const augment=supplement.has(item.id);
   body.setAttribute('data-aq-editorial-managed','');body.dataset.aqEditorialMode=augment?'supplement':'replace';
   let rec=records.get(item);
@@ -133,17 +138,17 @@
    for(const [h,p] of parts){frag.append(mk(heading.tagName.toLowerCase(),heading.className,h),mk('p','aqm-g-p',p));}
    heading.replaceWith(frag);
   }
-  if(!['aqm-sec-karmic_tail','aqm-sec-money_line'].includes(item.id))return;
+  if(!['aqm-sec-karmic_tail','aqm-sec-money_line','aqm-sec-love_line'].includes(item.id))return;
   const legacy=q(grid,'[data-slot=gemini]');if(!legacy||!q(legacy,'.aqm-slot-title')||q(legacy,'.aqm-xr-loading')||q(legacy,'.aqm-legacy-context'))return;
   const lead=item.id==='aqm-sec-karmic_tail'
    ?'تعرض القراءة التالية أنماطًا محتملة ضمن منهج المصفوفة، وليست وقائع مؤكدة عن ماضيك أو عائلتك.'
-   :'تعرض القراءة التالية دلالات المال والعمل وفق منهج المصفوفة، ولا تعني ضمان الربح أو تحديد موعده.';
+   :item.id==='aqm-sec-love_line'?'تعرض القراءة التالية أنماطًا محتملة في العلاقات، ولا تحدد رغباتك أو اختياراتك الشخصية من الرقم وحده.':'تعرض القراءة التالية دلالات المال والعمل وفق منهج المصفوفة، ولا تعني ضمان الربح أو تحديد موعده.';
   legacy.prepend(mk('p','aqm-g-p aqm-legacy-context',lead));
  }
  function watch(item){
   if(!item?.closest('#mresult')||watched.has(item))return;
   setupForecastButtons(item.closest('#mresult'));
-  const legacy=['aqm-sec-karmic_tail','aqm-sec-purposes','aqm-sec-money_line'].includes(item.id);
+  const legacy=['aqm-sec-karmic_tail','aqm-sec-purposes','aqm-sec-money_line','aqm-sec-love_line'].includes(item.id);
   if(!slots[item.id]&&!legacy)return;watched.add(item);
   if(slots[item.id])new MutationObserver(()=>{if(item.classList.contains('open'))prepare(item)}).observe(item,{attributes:true,attributeFilter:['class']});
   if(legacy){const body=q(item,':scope > .aqm-acc-body');if(body){new MutationObserver(()=>repairLegacy(item)).observe(body,{childList:true,subtree:true});repairLegacy(item)}}
@@ -210,9 +215,9 @@
  window.AqMatrixEditorial={getReading,prepare,watch};
  const css=mk('style');css.id='aq-matrix-editorial-css';css.textContent=`
  @layer aq-calculator-opening {
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
  html body #mresult .aqm-editorial-unit .aqm-editorial-part+.aqm-editorial-part{border-top:1px solid #d6bd82;padding-top:1.2rem;margin-top:1.2rem}
  html body #mresult .aqm-forecast-editorial{list-style:none;grid-column:1/-1;min-width:0;background:#fff;border:1px solid #e6d9bf;border-radius:14px;padding:14px;direction:rtl;text-align:right;overflow-wrap:break-word}
  html body #mresult .aqm-forecast-editorial .aqm-inline-close{display:block;margin:16px auto 0}
