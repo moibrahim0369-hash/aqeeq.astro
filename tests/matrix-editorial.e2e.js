@@ -21,7 +21,7 @@ const legacySample={positions:{
    if(url.includes('/functions/v1/astro-content')&&r.request().method()==='POST'){
     const b=r.request().postDataJSON();const files={};
     for(const path of b?.paths||[]){
-     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance|talents_sky|talents_actualization|talents_extension|talents_mother|talents_father|father_upper|father_lower|father_combined|mother_upper|mother_lower|mother_combined|ancestry_root|ancestry_common)-(\d+)\.json$/.exec(path);
+     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance|talents_sky|talents_actualization|talents_extension|talents_mother|talents_father|father_upper|father_lower|father_combined|mother_upper|mother_lower|mother_combined|ancestry_root|ancestry_common|mission_personal|mission_social|mission_spiritual)-(\d+)\.json$/.exec(path);
      if(m)files[path]=preview?{locked:true,hook:sample(m[1],Number(m[2]),true)}:sample(m[1],Number(m[2]));
      else if(/^matrix\/editorial\/individual\/karmic_tail-\d+-\d+-\d+\.json$/.test(path)){const c=path.match(/karmic_tail-(\d+-\d+-\d+)/)[1];files[path]=preview?{locked:true,hook:tailSample(c,true)}:tailSample(c);}
      else if(/^matrix\/gemini\/pos-\d+\.json$/.test(path))files[path]={...legacySample,number:Number(path.match(/pos-(\d+)/)[1])};
@@ -33,7 +33,7 @@ const legacySample={positions:{
    if(/\/assets\/data\/matrix\/gemini\/tails\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({tails:[]})});
    const tailMatch=/\/assets\/data\/matrix\/editorial\/individual\/karmic_tail-(\d+-\d+-\d+)\.json/.exec(url);
    if(tailMatch&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(tailSample(tailMatch[1],preview))});
-   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance|talents_sky|talents_actualization|talents_extension|talents_mother|talents_father|father_upper|father_lower|father_combined|mother_upper|mother_lower|mother_combined|ancestry_root|ancestry_common)-(\d+)\.json/.exec(url);
+   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|forecast_day|forecast_week|forecast_month|forecast_year|personal|money|money_material|love|love_entry|channel_balance|talents_sky|talents_actualization|talents_extension|talents_mother|talents_father|father_upper|father_lower|father_combined|mother_upper|mother_lower|mother_combined|ancestry_root|ancestry_common|mission_personal|mission_social|mission_spiritual)-(\d+)\.json/.exec(url);
    if(m&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(sample(m[1],Number(m[2]),preview))});
    return url.startsWith(base)||/^(blob|data):/.test(url)?r.continue():r.abort();
   });
@@ -130,7 +130,13 @@ const legacySample={positions:{
    }
    assert.equal(await unit.locator('.aqm-editorial-part').count(),2);assert.equal(await section.locator('.aqm-content-grid').isVisible(),true);await section.locator('[data-aq-matrix-close]').click();
   }
-  const old=await check();const oldPersonal=await check('personal');await moneyCheck();await loveCheck();await talentCheck();await fatherCheck();await motherCheck();await ancestryCheck();
+  async function missionCheck(){
+   const section=p.locator('#aqm-sec-purposes');await section.locator('.aqm-acc-header').click();const unit=section.locator('.aqm-editorial-unit');await unit.waitFor({state:'visible',timeout:20000});
+   const P=require('../assets/js/matrix-method-adapter.js').calculateDestinyMatrix('1999-05-06');const roles=['mission_personal','mission_social','mission_spiritual'];const values=[P.purposes.personal,P.purposes.social,P.purposes.spiritual];
+   for(let i=0;i<3;i++){const n=Number(await section.locator('.aqm-acc-badges .aqm-bn').nth(i).textContent());assert.equal(n,values[i]);const part=unit.locator('[data-aq-editorial-role='+roles[i]+']');assert.ok((await part.locator('.aqm-slot-title').textContent()).includes('الأركانا '+n));assert.equal(await part.locator('.aqm-g-h1').textContent(),'عنوان تجريبي للموضع '+roles[i]);}
+   assert.equal(await unit.locator('.aqm-editorial-part').count(),3);assert.equal(await section.locator('.aqm-content-grid').isVisible(),true);await section.locator('[data-aq-matrix-close]').click();
+  }
+  const old=await check();const oldPersonal=await check('personal');await moneyCheck();await loveCheck();await talentCheck();await fatherCheck();await motherCheck();await ancestryCheck();await missionCheck();
   await p.locator('[data-aq-workspace-tab=fc]').click();
   const day=p.locator('.aqm-fc-c-day .aqm-fc-open');
   const dn=await day.getAttribute('data-fc-arcana');
