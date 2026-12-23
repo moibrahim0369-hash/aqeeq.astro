@@ -34,7 +34,24 @@ async function birthForm(path,ids,result){
  await city(ids[0]);await submit.click();try{await page.locator(result).waitFor({state:'visible',timeout:15000})}catch(e){console.log('Form diagnostic',path,await form.evaluate(f=>[...f.querySelectorAll('input[id], select[id], [role=alert], .ferr')].map(n=>[n.id,n.type,n.type==='password'?'':n.value??n.textContent.trim()])));throw e}
  console.log(path,'valid calculation UI displayed');
 }
+async function account(){
+ await page.goto(BASE+'/404.html',{waitUntil:'domcontentloaded'});
+ await page.setContent('<form id="profile"><input id="profile-name" value="Synthetic"><select id="profile-birth-country"><option value="مصر">مصر</option></select><select id="profile-birth-city"><option value="القاهرة">القاهرة</option></select><button type="submit">حفظ</button></form><div id="first-run"><input id="fr-first" value="Synthetic"><input id="fr-last" value="Test"><select id="fr-country"><option value="مصر">مصر</option></select><select id="fr-city"><option value="القاهرة">القاهرة</option></select><button id="fr-save" type="button">حفظ</button></div>');
+ await page.evaluate(()=>{window.profileSaves=0;window.firstRunSaves=0;document.querySelector('#profile').addEventListener('submit',e=>{e.preventDefault();window.profileSaves++});document.querySelector('#fr-save').addEventListener('click',()=>window.firstRunSaves++)});
+ await page.addScriptTag({url:BASE+'/assets/js/public-birth-places.js'});
+ for(const [id,button,counter] of [['profile-birth-city','#profile button[type=submit]','profileSaves'],['fr-city','#fr-save','firstRunSaves']]){
+  const q=page.locator('#'+id).locator('xpath=preceding-sibling::div[contains(@class,"aq-birth-picker")][1]');
+  await q.waitFor({state:'visible',timeout:20000});await q.locator('input').fill('الكيوم');await q.getByRole('status').getByText(/لا توجد نتيجة/).waitFor();
+  await page.locator(button).click();assert.equal(await page.evaluate(k=>window[k],counter),0);
+  await q.locator('input').fill('+20');await q.getByRole('button',{name:/مصر/}).first().click();
+  await q.locator('input').fill('Fayoum');await q.getByRole('button',{name:/الفيوم/}).first().click();
+  assert.equal(await page.locator('#'+id).inputValue(),'الفيوم');assert.equal(await page.locator('#'+id.replace('-city','-country')).inputValue(),'مصر');
+  await page.locator(button).click();assert.equal(await page.evaluate(k=>window[k],counter),1);
+ }
+ console.log('Synthetic account and onboarding country/city validation passed (no real account access).');
+}
 try{
+ await account();
  await birthForm('/natal-chart/',['f-city'],'#result');
  await birthForm('/gene-keys/',['gk-f-city'],'#gk-out');
  await birthForm('/vedic-chart/',['eam-b-city'],'#eam-content .eam-chart, #eam-content svg');
