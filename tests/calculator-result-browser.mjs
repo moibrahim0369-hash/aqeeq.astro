@@ -84,9 +84,26 @@ async function test([route,formId,outId,title,wantsPlace]){
    // no synthetic result markup and no call to a private calculation API.
    const submit=form.querySelector('button[type=submit]');
    const ids=[...form.querySelectorAll('input,select')].map(n=>[n.id,n.value]).filter(x=>x[0]);
-   form.requestSubmit(submit);
    return ids;
   },formId);
+  // The unified place atlas now requires an actual listed city selection.
+  // Use the public chooser just as a visitor would rather than setting the hidden select.
+  if(wantsPlace){
+   const form=page.locator('#'+formId);
+   for(const summary of await form.locator('details.cp-more:not([open]) summary').all())if(await summary.isVisible())await summary.click();
+   const cityIds=await form.locator('select[id$="-city"]').evaluateAll(nodes=>nodes.map(n=>n.id));
+   if(!cityIds.length)throw Error('Missing birth place selector for '+route);
+   for(const id of cityIds){
+    const q=form.locator('[data-aq-city-id="'+id+'"]');
+    await q.waitFor({state:'visible',timeout:15000});
+    await q.locator('input').fill('+20');
+    await q.getByRole('button',{name:/مصر/}).first().click();
+    await q.locator('input').fill('Fayoum');
+    await q.getByRole('button',{name:/الفيوم/}).first().click();
+    if(!await form.locator('#'+id).inputValue())throw Error('Place selection did not persist: '+id);
+   }
+  }
+  await page.locator('#'+formId).evaluate(f=>f.requestSubmit(f.querySelector('button[type=submit]')));
   await page.locator('#'+outId+':not([hidden])').waitFor({state:'visible',timeout:25000});
   const card=page.locator('.aq-result-banner[data-aqrb="'+outId+'"]');
   await card.waitFor({state:'visible',timeout:20000});
