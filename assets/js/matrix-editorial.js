@@ -6,7 +6,7 @@
  const q=(n,s)=>n?.querySelector(s);
  const mk=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
  const records=new WeakMap(),watched=new WeakSet();
- const supplement=new Set(['aqm-sec-money_line','aqm-sec-love_line','aqm-sec-talents']);
+ const supplement=new Set(['aqm-sec-money_line','aqm-sec-love_line','aqm-sec-talents','aqm-sec-father_line']);
  const slots={
   'aqm-sec-center':[{position:'core',key:'core',title:'الجوهر ومنطقة الراحة',click:true},{position:'core_intimacy',key:'core',title:'الجسد والرغبة والحميمية لدى البالغين',adultOnly:true,click:false}],
   'aqm-sec-personal':[{position:'personal',key:'personal_A',title:'الشخصية والصورة الخارجية',click:true}],
@@ -26,10 +26,15 @@
    {position:'talents_extension',key:'axis_top_outer',title:'امتداد الموهبة · B2',click:true},
    {position:'talents_mother',key:'mother_top',title:'هبات الخط الأمومي · G',click:false},
    {position:'talents_father',key:'father_top',title:'هبات الخط الأبوي · F',click:false}
+  ],
+  'aqm-sec-father_line':[
+   {position:'father_upper',key:'father_top',title:'الجذر الروحي لخط الأب · F',click:true},
+   {position:'father_lower',key:'father_bottom',title:'الجذر المادي والسلوكي لخط الأب · H',click:true},
+   {position:'father_combined',badgeIndex:2,title:'محصلة خط الأب',click:false}
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','talents_sky','talents_actualization','talents_extension','talents_mother','talents_father','father_line','mother_line','ancestral_programs','money','love','love_entry','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','talents_sky','talents_actualization','talents_extension','talents_mother','talents_father','father_line','father_upper','father_lower','father_combined','mother_line','ancestral_programs','money','love','love_entry','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -91,7 +96,7 @@
  function prepare(item){
   // Only editorially completed individual slots are managed.
   const allEntries=slots[item?.id];if(!allEntries||!item.closest('#mresult'))return false;
-  const out=item.closest('#mresult'),entries=allEntries.filter(e=>!e.adultOnly||adultChart(out)),numbers=entries.map(e=>Number(q(out,'svg.aqm-svg [data-position='+e.key+']')?.getAttribute('data-arcana')));
+  const out=item.closest('#mresult'),entries=allEntries.filter(e=>!e.adultOnly||adultChart(out)),numbers=entries.map(e=>Number(e.key?q(out,'svg.aqm-svg [data-position='+e.key+']')?.getAttribute('data-arcana'):item.querySelectorAll('.aqm-acc-badges .aqm-bn')[e.badgeIndex]?.textContent));
   const signature=numbers.join(',');
   const body=q(item,':scope > .aqm-acc-body');if(!body||!entries.length||!numbers.every(validNumber))return false;
   const augment=supplement.has(item.id);
@@ -281,9 +286,9 @@
  window.AqMatrixEditorial={getReading,getTailReading,prepare,watch};
  const css=mk('style');css.id='aq-matrix-editorial-css';css.textContent=`
  @layer aq-calculator-opening {
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
  html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title,
  html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title ~ *{display:none!important}
  html body #mresult .aqm-tail-editorial{display:block;direction:rtl;text-align:right;min-width:0;overflow-wrap:break-word}
