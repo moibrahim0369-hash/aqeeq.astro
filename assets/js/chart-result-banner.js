@@ -1442,7 +1442,7 @@
       if(out.dataset.vh==='expert'){mount?.card.remove();views.delete(out);return;}
     }
     if(compactNumerology(c)&&!out.hasAttribute('data-aq-num-ready')&&!numPaint.has(out))beginNumPaint(out,sec);
-    if(isMatrix(c))prepareMatrixReadings(out);
+    if(isMatrix(c)){prepareMatrixReadings(out);if(c.out==='mresult')window.AqMatrixWorkspace?.prepare(out);}
     if(isLifePath(c))prepareLifeReadings(out);
     const model=data(c,out,sec,f),key=JSON.stringify(model);
     let card=mount?.card;
