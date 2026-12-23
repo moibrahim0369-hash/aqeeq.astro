@@ -19,10 +19,10 @@ async function birthForm(path,ids,result){
  const form=page.locator('#'+ids[0]).locator('xpath=ancestor::form[1]');
  await form.waitFor({state:'visible',timeout:25000});
  for(const id of ids)await city(id);
- for(const q of await form.getByLabel('اليوم',{exact:true}).all())await q.selectOption({label:'15'});
- for(const q of await form.getByLabel('الشهر',{exact:true}).all())await q.selectOption({label:'مايو'});
- for(const q of await form.getByLabel('السنة',{exact:true}).all())await q.selectOption({label:'1994'});
- for(const q of await form.locator('input[type=checkbox][id*="unknown"]').all())await q.check();
+ for(const q of await form.getByLabel('اليوم',{exact:true}).all())if(await q.isVisible())await q.selectOption({label:'15'});
+ for(const q of await form.getByLabel('الشهر',{exact:true}).all())if(await q.isVisible())await q.selectOption({label:'مايو'});
+ for(const q of await form.getByLabel('السنة',{exact:true}).all())if(await q.isVisible())await q.selectOption({label:'1994'});
+ for(const q of await form.locator('input[type=checkbox][id*="unknown"]').all())if(await q.isVisible())await q.check();
  for(const q of await form.locator('input[id*=name]').all())if(await q.isVisible())await q.fill('اختبار تجريبي');
  await form.evaluate(f=>{for(const e of f.querySelectorAll('input[type=date]'))if(!e.value){e.value='1994-05-15';e.dispatchEvent(new Event('change',{bubbles:true}));}});
  const q=await city(ids[0]);await q.locator('input').fill('الغيوم');await q.getByRole('status').getByText(/لا توجد نتيجة/).waitFor();
@@ -35,7 +35,7 @@ async function birthForm(path,ids,result){
  console.log(path,'valid calculation UI displayed');
 }
 async function account(){
- await page.goto(BASE+'/404.html',{waitUntil:'domcontentloaded'});
+ await page.route(BASE+'/synthetic-profile-test',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body></body></html>'}));await page.goto(BASE+'/synthetic-profile-test');
  await page.setContent('<form id="profile"><input id="profile-name" value="Synthetic"><select id="profile-birth-country"><option value="مصر">مصر</option></select><select id="profile-birth-city"><option value="القاهرة">القاهرة</option></select><button type="submit">حفظ</button></form><div id="first-run"><input id="fr-first" value="Synthetic"><input id="fr-last" value="Test"><select id="fr-country"><option value="مصر">مصر</option></select><select id="fr-city"><option value="القاهرة">القاهرة</option></select><button id="fr-save" type="button">حفظ</button></div>');
  await page.evaluate(()=>{window.profileSaves=0;window.firstRunSaves=0;document.querySelector('#profile').addEventListener('submit',e=>{e.preventDefault();window.profileSaves++});document.querySelector('#fr-save').addEventListener('click',()=>window.firstRunSaves++)});
  await page.addScriptTag({url:BASE+'/assets/js/public-birth-places.js'});
