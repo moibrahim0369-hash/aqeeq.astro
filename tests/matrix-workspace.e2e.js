@@ -16,14 +16,24 @@ const base=process.env.BASE||'http://127.0.0.1:8816';
   await pick.nth(0).selectOption('6');await pick.nth(1).selectOption('5');await pick.nth(2).selectOption('1999');
   await p.locator('#mform button[type=submit]').click();
   await p.locator('#mresult[data-aq-num-ready]').waitFor({state:'visible',timeout:30000});
-  const row=p.locator('#mresult [data-aq-workspace-tabs]');assert.equal(await row.locator('[role=tab]').count(),7);
+  const row=p.locator('#mresult [data-aq-workspace-tabs]');assert.equal(await row.locator('[role=tab]').count(),6);
   async function tab(k){
    await row.locator('[data-aq-workspace-tab='+k+']').click();
    const panel=p.locator('[data-aq-workspace-panel='+k+']');
    assert.equal(await panel.isVisible(),true);assert.equal(await p.locator('#mresult [data-aq-workspace-panel]:visible').count(),1);
+   await p.waitForTimeout(150);
+   const selected=row.locator('[data-aq-workspace-active]');assert.equal(await selected.count(),1);
+   assert.equal(await selected.getAttribute('data-aq-workspace-tab'),k);
+   assert.equal(await selected.evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(112, 38, 63)');
+   assert.equal(await row.locator('[aria-selected=true]').count(),1);
+   assert.equal(await row.locator('[aria-selected=true]').getAttribute('data-aq-workspace-tab'),k);
    return panel;
   }
+  assert.equal(await row.locator('[data-aq-workspace-tab=quiz]').count(),0);
   for(const k of ['chak','lines','fc','read'])await tab(k);
+  // Simulate the legacy scroll observer selecting the wrong anchor.
+  await row.evaluate(n=>{for(const t of n.querySelectorAll('.aqm-tab')){t.classList.remove('is-active');t.setAttribute('aria-selected','false')}n.querySelector('[data-aq-workspace-tab=chak]').classList.add('is-active');n.querySelector('[data-aq-workspace-tab=chak]').setAttribute('aria-selected','true')});
+  await p.waitForTimeout(100);assert.equal(await row.locator('[aria-selected=true]').getAttribute('data-aq-workspace-tab'),'read');
   const code=await tab('code');
   const actual=await p.evaluate(()=>{
    const seen=new Set(),m={};
@@ -34,12 +44,6 @@ const base=process.env.BASE||'http://127.0.0.1:8816';
   });
   const repeated=await code.locator('details summary small').allTextContents();
   assert.deepEqual(repeated.map(x=>x==='موضعان'?2:Number(x.split(' ')[0])),actual);
-  const quiz=await tab('quiz');
-  for(let i=0;i<5;i++){
-   await quiz.locator('.aqmx-option').nth(i%3).click();
-   await quiz.getByRole('button',{name:i===4?'عرض المقارنة':'التالي',exact:true}).click();
-  }
-  assert.equal(await quiz.locator('.aqmx-quiz-result').count(),5);
   const exp=await tab('expert'),templates=exp.locator('.aqmx-template');
   assert.equal(await templates.count(),12);
   await templates.first().locator('summary').click();
