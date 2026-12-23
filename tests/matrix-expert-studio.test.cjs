@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const studio=require('../assets/js/matrix-expert-studio.js');
+(async()=>{
+  assert.equal(studio.products.length,15);
+  assert.equal(new Set(studio.products.map(p=>p.id)).size,15);
+  assert.equal(studio.priceMinor('1200.50'),120050);
+  assert.equal(studio.priceMinor('0'),0);
+  assert.equal(studio.priceMinor(''),null);
+  for(const x of ['-2','abc','1.999','2e6','5,000','12345678'])assert.throws(()=>studio.priceMinor(x));
+  const catalog=[{id:'center'},{id:'money_line'},{id:'talents'},{id:'purposes'}];
+  assert.deepEqual(studio.selectChapters(studio.products[0],catalog),catalog.map(x=>x.id));
+  assert.deepEqual(studio.selectChapters(studio.products.find(x=>x.id==='money'),catalog),['money_line','talents','purposes']);
+  assert.deepEqual(studio.selectChapters(studio.products.find(x=>x.id==='custom'),catalog),[]);
+  const r={sourcePath:'matrix/editorial/individual/core-07.json',sourceVersion:'v1',blocks:[{k:'h2',t:'عنوان'},{k:'p',t:'النص الأصلي'}]};
+  const digest=crypto.createHash('sha256').update(studio.canonicalBlocks(r.blocks)).digest('hex');
+  const payload={schemaVersion:1,locale:'ar-EG',status:'approved',sourcePath:r.sourcePath,sourceVersion:r.sourceVersion,sourceSha256:digest,blocks:[{k:'h2',t:'عنوان'},{k:'p',t:'النص بالمصري'}]};
+  const row={source_path:r.sourcePath,source_version:r.sourceVersion,source_sha256:digest,payload};
+  assert.equal(await studio.matchingDialect(r,[row]),payload);
+  assert.equal(await studio.matchingDialect(r,[{...row,payload:{...payload,status:'draft'}}]),null);
+  assert.equal(await studio.matchingDialect({...r,sourceVersion:'v2'},[row]),null);
+  assert.equal(await studio.matchingDialect({...r,blocks:[{k:'h2',t:'عنوان جديد'},r.blocks[1]]},[row]),null);
+  assert.equal(await studio.matchingDialect(r,[{...row,payload:{...payload,blocks:payload.blocks.slice(0,1)}}]),null);
+  assert.equal(await studio.matchingDialect({...r,sourcePath:'matrix/../core-07.json'},[row]),null);
+  console.log('PASS independent templates, separate prices, exact-version and content-fingerprint checks');
+})().catch(e=>{console.error(e);process.exitCode=1});
