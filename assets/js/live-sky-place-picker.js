@@ -22,7 +22,7 @@
   var local = bridge.list();
 
   function digits(s) {
-    return s.replace(/[٠-٩۰-۹]/g, function (d) { return String(d.charCodeAt(0) & 15); });
+    return s.replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
   }
   function norm(s) {
     return String(s || '').normalize('NFKD').replace(/\p{Mark}/gu,'').toLowerCase()
@@ -43,7 +43,7 @@
       });
       var byCode = new Map(countries.map(function (c) { return [c.code,c]; }));
       var cities = data.cities.map(function (row) {
-        return { name: row[2] || row[1], en: row[1], terms: [row[1],row[2],row[3]].filter(Boolean).map(norm),
+        return { name: row[0]===361320?'الفيوم':(row[2]||row[1]), id:row[0], en:row[1], terms:[row[1],row[2],row[3]].concat(row[0]===361320?['الفيوم','فيوم','فايوم','Fayoum','Faiyum','Fayyum']:[]).filter(Boolean).map(norm),
           country: byCode.get(row[4]), lat: row[5], lon: row[6], zone: data.zones[row[7]], population:row[8], capital:row[9] };
       });
       dataset = { countries:countries, cities:cities };
@@ -74,7 +74,7 @@
       if (!c || (exactCountries.size && !exactCountries.has(c.code)) || (suffix && !countries.has(c.code))) continue;
       var cityRank = place.terms.some(function (s) { return s === q; }) ? 0 :
         place.terms.some(function (s) { return s.startsWith(q); }) ? 2 :
-        q.length >= 3 && place.terms.some(function (s) { return s.includes(q); }) ? 4 : 99;
+        99;
       var namedCountry = countries.has(c.code) && !suffix;
       var cap = place.capital || (c.capital && place.terms.includes(c.capital));
       var countryOnly = Boolean(dial || (exactCountries.size && !suffix));
@@ -83,12 +83,13 @@
       if (rankValue === 99) continue;
       found.push({place:place, rank:rankValue, cap:cap});
     }
+    if(dial){ const best=new Map();for(const f of found){const code=f.place.country.code,old=best.get(code);if(!old||f.rank<old.rank||(f.rank===old.rank&&f.place.population>old.place.population))best.set(code,f)}return [...best.values()].sort((a,b)=>a.place.country.title.localeCompare(b.place.country.title,'ar')); }
     found.sort(function (a,b) { return a.rank-b.rank || b.place.population-a.place.population; });
     return found.filter(function (item) {
       var p = item.place, key = p.en + '|' + p.country.code + '|' + p.lat.toFixed(1) + '|' + p.lon.toFixed(1);
       if (seen.has(key)) return false;
       seen.add(key); return true;
-    }).slice(0,10);
+    }).slice(0,dial?250:24);
   }
   function close() {
     matches = []; active = -1; results.hidden = true;
@@ -120,7 +121,7 @@
     });
     results.hidden = !rows.length;
     query.setAttribute('aria-expanded',String(Boolean(rows.length)));
-    note.textContent = rows.length ? 'اختر المدينة التي تريد عرض السماء فوقها.' : 'لا توجد نتيجة. جرّب اسمًا آخر أو القائمة بالأسفل.';
+    note.textContent = rows.length ? 'اختر المدينة التي تريد عرض السماء فوقها.' : 'لا توجد نتيجة مطابقة؛ لم يتغير موقع السماء الحالي. اختر مدينة من النتائج.';
   }
   function select(i) {
     var chosen = matches[i]; if (!chosen) return;
