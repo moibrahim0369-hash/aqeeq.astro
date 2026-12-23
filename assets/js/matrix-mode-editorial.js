@@ -3,13 +3,15 @@
  * Do not activate any registry entry before protected coverage is verified. */
 (()=>{
  'use strict';
- const targets={compat:new Set(),child:new Set(['child-0/A','child-0/E','child-1/A2','child-1/balance'])};
+ const targets={compat:new Set(),child:new Set(['child-0/A','child-0/E','child-1/A2','child-1/balance','child-2/F','child-2/G','child-2/father','child-2/mother','child-4/C','child-4/C2'])};
  const rootIds={compat:'mxc-result',child:'mxk-result'};
  const records=new WeakMap(),observed=new WeakSet(),attempts=new WeakMap();
  const mk=(tag,cls,t)=>{const e=document.createElement(tag);e.className=cls||'';if(t!==undefined)e.textContent=t;return e};
  const validN=n=>Number.isInteger(n)&&n>=1&&n<=22;
- const childCenters=new Set([3,4,5,6,7,8,9,10,11,12,13,14,16,18,20,22]);
- const eligible=(mode,sec,key,n)=>targets[mode]?.has(sec+'/'+key)&&validN(n)&&(mode!=='compat'||sec!=='pair-0'||n>=3)&&(mode!=='child'||key!=='E'||childCenters.has(n))&&(mode!=='child'||sec!=='child-1'||n>=3);
+ const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),common=range(3,22);
+ const childAllowed={'child-0/A':range(1,22),'child-0/E':[3,4,5,6,7,8,9,10,11,12,13,14,16,18,20,22],'child-1/A2':common,'child-1/balance':common,'child-2/F':range(2,22),'child-2/G':common,'child-2/father':common,'child-2/mother':common,'child-3/B':range(1,12),'child-3/B2':common,'child-4/C':range(2,22),'child-4/C2':common,'child-5/personal':common,'child-5/social':common.filter(n=>n!==13),'child-5/spiritual':[3,6,9,12,15,18,21],'child-6/D':common,'child-6/D2':[3,6,9,12,15,18,21],'child-6/D3':[3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,22],'child-7/__year':common,'child-7/__age':range(1,22)};
+ const eligible=(mode,sec,key,n)=>targets[mode]?.has(sec+'/'+key)&&validN(n)&&(mode!=='compat'||sec!=='pair-0'||n>=3)&&(mode!=='child'||childAllowed[sec+'/'+key]?.includes(n));
+ const familyLens={F:'موضع جهة الأب في الخريطة، ونقرأه من خلال التفاعل المباشر بين الطفل ومن يرعاه، أيًا كان القائم بهذا الدور.',G:'موضع جهة الأم في الخريطة، ونقرأه من خلال التنسيق بين القائمين بالرعاية، دون حصر هذا الدور في الأم.',father:'منظور خط الأب مجتمعًا: الاتفاقات والعادات التي يتلقاها الطفل من بيئته، دون افتراض تاريخ أو صفات للأب.',mother:'منظور خط الأم مجتمعًا: ما يختبره الطفل في الرعاية العاطفية اليومية، دون افتراض تاريخ أو صفات للأم.'};
  function validate(data,mode,sec,key,n){return data&&data.schemaVersion===1&&data.mode===mode&&data.section===sec&&data.key===key&&data.number===n&&typeof data.preview==='boolean'&&typeof data.version==='string'&&Array.isArray(data.blocks)&&data.blocks.length>0&&data.blocks.length<=100&&data.blocks.every(b=>b&&['h2','p'].includes(b.k)&&typeof b.t==='string'&&b.t.trim()&&b.t.length<18000)}
  async function getModeReading(mode,sec,key,n,{signal,retry=0}={}){
   if(!eligible(mode,sec,key,n))throw Error('invalid mode slot');
@@ -18,6 +20,7 @@
   const r=await fetch(path,{credentials:'same-origin',signal});if(!r.ok)throw Error('unavailable');const d=await r.json();if(!validate(d,mode,sec,key,n))throw Error('invalid record');return d;
  }
  function render(panel,d){panel.replaceChildren(mk('h4','aqm-slot-title','قراءة موسعة · التشريح النفسي والطاقي'));
+  if(d.mode==='child'&&d.section==='child-2'&&familyLens[d.key])panel.append(mk('p','aqm-g-p aqm-pending-note',familyLens[d.key]));
   for(const b of d.blocks)panel.append(mk(b.k==='h2'?'h5':'p',b.k==='h2'?'aqm-g-h1':'aqm-g-p',b.t));
   if(!d.preview&&typeof d.reflection_question==='string'&&d.reflection_question.trim())panel.append(mk('p','aqm-g-p aqm-reflection',d.reflection_question));
   if(d.preview)panel.append(mk('p','aqm-g-p aqm-pending-note','هذه قراءة مختصرة وفق إتاحة حسابك.'));
