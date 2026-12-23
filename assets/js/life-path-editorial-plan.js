@@ -84,9 +84,9 @@
     const role=(number,label,topic)=>add(records,stem+'roles/'+number+'/'+topic,label,number);
     const roles=topic=>{role(p1,combined||a,topic);if(!same)role(p2,b,topic)};
     const bridges=new Set([0,1,2,3,4,5,6,7,8]);
-    if(section==='attraction'){const pair=[base(p1),base(p2)].sort((x,y)=>x-y).join('_');records.push(record(stem+'pairs/'+pair,'ما يحدث بينكما',pair));roles('attraction')}
+    if(section==='attraction'){const pair=[base(p1),base(p2)].sort((x,y)=>x-y).join('_');records.push(record(stem+'pairs/'+pair,'ما يحدث بينكما',pair.replace('_',' · ')));roles('attraction')}
     if(section==='core'){
-      if(!qa(out,'.cpt-src').some(x=>x.dataset?.id==='attraction')){const pair=[base(p1),base(p2)].sort((x,y)=>x-y).join('_');records.push(record(stem+'pairs/'+pair,'الصورة المشتركة بينكما',pair));roles('attraction');}
+      if(!qa(out,'.cpt-src').some(x=>x.dataset?.id==='attraction')){const pair=[base(p1),base(p2)].sort((x,y)=>x-y).join('_');records.push(record(stem+'pairs/'+pair,'الصورة المشتركة بينكما',pair.replace('_',' · ')));roles('attraction');}
       add(records,stem+'core/'+c,title,c,bridges);
     }
     if(section==='daily')add(records,stem+'daily/'+d,title,d,bridges);
