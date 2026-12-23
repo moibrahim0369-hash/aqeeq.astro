@@ -1,0 +1,33 @@
+name: Calculator result browser smoke
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/js/chart-result-banner.js'
+      - 'assets/css/chart-result-banner.css'
+      - 'tests/calculator-result-browser.mjs'
+      - '.github/workflows/calculator-result-browser.yml'
+permissions:
+  contents: read
+jobs:
+  actual-native-results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium test runner
+        run: |
+          npm install --prefix /tmp/aq-result-browser playwright@1.51.1
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Open native pages and calculate results
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/aq-result-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break || sleep 1; done
+          node tests/calculator-result-browser.mjs
