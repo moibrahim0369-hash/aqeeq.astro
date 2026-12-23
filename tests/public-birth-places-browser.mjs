@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const BASE=process.env.AQ_TEST_BASE||'http://127.0.0.1:8765';
 const browser=await chromium.launch({args:['--no-sandbox']});
-const page=await browser.newPage({viewport:{width:390,height:844}});
+let page;
 const picker=(id)=>page.locator('.aq-birth-picker').filter({has:page.locator('input.aq-birth-query')});
 async function city(id,query='Fayoum'){
  const q=page.locator('#'+id).locator('xpath=preceding-sibling::div[contains(@class,"aq-birth-picker")][1]'); await q.waitFor({state:'visible',timeout:25000});
@@ -31,7 +31,7 @@ async function birthForm(path,ids,result){
  assert.equal(await page.locator('#'+ids[0]).inputValue(),'');
  await city(ids[0],'الفيوم');
  await q.getByRole('button',{name:/مسح/}).click();assert.equal(await page.locator('#'+ids[0]).inputValue(),'');
- await city(ids[0]);await submit.click();try{await page.locator(result).waitFor({state:'visible',timeout:15000})}catch(e){console.log('Form diagnostic',path,await form.evaluate(f=>[...f.querySelectorAll('input[id], select[id], [role=alert], .ferr')].map(n=>[n.id,n.type,n.type==='password'?'':n.value??n.textContent.trim()])));throw e}
+ await city(ids[0]);await submit.click();try{await page.locator(result).first().waitFor({state:'visible',timeout:15000})}catch(e){console.log('Form diagnostic',path,await form.evaluate(f=>[...f.querySelectorAll('input[id], select[id], [role=alert], .ferr')].map(n=>[n.id,n.type,n.type==='password'?'':n.value??n.textContent.trim()])));throw e}
  console.log(path,'valid calculation UI displayed');
 }
 async function account(){
@@ -41,7 +41,7 @@ async function account(){
  await page.addScriptTag({url:BASE+'/assets/js/public-birth-places.js'});
  for(const [id,button,counter] of [['profile-birth-city','#profile button[type=submit]','profileSaves'],['fr-city','#fr-save','firstRunSaves']]){
   const q=page.locator('#'+id).locator('xpath=preceding-sibling::div[contains(@class,"aq-birth-picker")][1]');
-  await q.waitFor({state:'visible',timeout:20000});await q.locator('input').fill('الكيوم');await q.getByRole('status').getByText(/لا توجد نتيجة/).waitFor();
+  await q.waitFor({state:'visible',timeout:20000});await q.locator('input').fill('الكيوم');try{await q.getByRole('status').getByText(/لا توجد نتيجة/).waitFor()}catch(e){console.log('profile status',await q.getByRole('status').innerText(),await page.evaluate(()=>location.href));throw e}
   await page.locator(button).click();assert.equal(await page.evaluate(k=>window[k],counter),0);
   await q.locator('input').fill('+20');await q.getByRole('button',{name:/مصر/}).first().click();
   await q.locator('input').fill('Fayoum');await q.getByRole('button',{name:/الفيوم/}).first().click();
@@ -51,22 +51,21 @@ async function account(){
  console.log('Synthetic account and onboarding country/city validation passed (no real account access).');
 }
 const failures=[];
-async function run(label,fn){try{await fn()}catch(e){failures.push(label);console.error('FAIL',label,String(e?.message||e).slice(0,2000))}}
-page.setDefaultTimeout(12000);
+async function run(label,fn){page=await browser.newPage({viewport:{width:390,height:844}});page.setDefaultTimeout(12000);try{await fn()}catch(e){failures.push(label);console.error('FAIL',label,String(e?.message||e).slice(0,2000))}finally{await page.close()}}
 try{
  await run('profile',account);
  await run('natal',()=>birthForm('/natal-chart/',['f-city'],'#result'));
  await run('gene-keys',()=>birthForm('/gene-keys/',['gk-f-city'],'#gk-out'));
- await run('vedic',()=>birthForm('/vedic-chart/',['eam-b-city'],'#eam-content .eam-chart, #eam-content svg'));
+ await run('vedic',()=>birthForm('/vedic-chart/',['eam-b-city'],'#eam-content svg.vc-svg'));
  await run('synastry',()=>birthForm('/synastry/',['cp1-city','cp2-city'],'#cp-out'));
  await run('today',async()=>{
  await page.goto(BASE+'/today/',{waitUntil:'domcontentloaded'});await page.locator('#td-city-btn').click();
  await page.locator('#td-city-q').fill('+1');await page.locator('#td-city-list button').filter({hasText:'Canada'}).waitFor({state:'visible'});
- await page.locator('#td-city-list button').filter({hasText:'United States'}).waitFor({state:'visible'});
+ await page.locator('#td-city-list button').filter({hasText:/United States$/}).first().waitFor({state:'visible'});
  await page.locator('#td-city-q').fill('الكيوم');await page.locator('#td-city-list').getByText(/لا توجد نتيجة/).waitFor();
  await page.locator('#td-city-q').fill('Fayoum');await page.locator('#td-city-list button').filter({hasText:'الفيوم'}).first().click();assert.match(await page.locator('#td-city-btn').innerText(),/الفيوم/);
  });
- await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
+ await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});await page.getByText('غيّر التاريخ أو الوقت أو المدينة',{exact:true}).first().click();const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
  assert.match(await page.locator('.aq-sky-place-note').innerText(),/الفيوم/);await loc.fill('الغيوم');await page.locator('.aq-sky-place-note').getByText(/لا توجد نتيجة/).waitFor();
  });
  if(failures.length)throw Error('Failed UI cases: '+failures.join(', '));
