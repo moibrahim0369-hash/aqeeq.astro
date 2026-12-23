@@ -49,8 +49,8 @@
   }
   function readRows(box, panel) {
     return Array.from(box.querySelectorAll('[data-nd-panel="'+panel+'"] .nd-row'))
-      .filter(row => row.children.length===4)
-      .map(row => Array.from(row.children).slice(1).map(cell=>cell.textContent.trim().replace(/\s+/g,' ')));
+      .filter(row => row.children.length>=4)
+      .map(row => Array.from(row.children).slice(1,4).map(cell=>cell.textContent.trim().replace(/\s+/g,' ')));
   }
   function docFor(box, s) {
     const doc = make('article','nr-doc-content');
@@ -450,6 +450,125 @@
     sheet.classList.add('nr-reading-sheet');
     if(via)titleNode.focus({preventScroll:true});
   }
+  const inlineAllowed=()=>/^\/natal-chart(?:\/(?:index\.html)?)?$/.test(location.pathname)||(/^\/(?:index\.html)?$/.test(location.pathname)&&/^#chart(?:$|[?\/])/.test(location.hash));
+  const inlinePlanets = {
+    'الشمس': 'جوهر الهوية والإرادة الواعية؛ ما تسعى إلى أن تكونه وتُعرَف به.',
+    'القمر': 'عالمك العاطفي وحاجتك إلى الأمان؛ طريقتك في الشعور والاستجابة.',
+    'عطارد': 'العقل واللغة؛ كيف تفكر وتتعلم وتنقل أفكارك إلى الآخرين.',
+    'الزهرة': 'القيمة والحب والجمال؛ ما تنجذب إليه وكيف تحب وتُقدّر.',
+    'المريخ': 'الدافع والطاقة والمبادرة؛ كيف تسعى إلى ما تريد وتدافع عن نفسك.',
+    'المشتري': 'التوسع والمعنى والحظ الواعي؛ أين تنمو وتتفاءل وتبحث عن الحكمة.',
+    'زحل': 'البنية والمسؤولية والحدود؛ الدروس التي تنضج بالصبر والانضباط.',
+    'أورانوس': 'التجديد والاستقلال والتغيير المفاجئ؛ ما يدفعك إلى كسر المألوف.',
+    'نبتون': 'الخيال والحدس والروحانية؛ ما يذيب الحدود ويحتاج إلى وضوح.',
+    'بلوتو': 'التحول العميق والقوة الخفية؛ ما يُهدم ليُبنى من جديد.'
+  };
+  const inlineAspects = {
+    'اتصال': ['دمج الطاقتين', 'تمتزج الطاقتان في نقطة واحدة فتتضاعف قوتهما، وقد تحتاج إلى وعي بحدّتهما معًا.'],
+    'اقتران': ['دمج الطاقتين', 'تمتزج الطاقتان في نقطة واحدة فتتضاعف قوتهما، وقد تحتاج إلى وعي بحدّتهما معًا.'],
+    'تثليث': ['اتصال متناغم', 'تتدفق الطاقتان بانسجام وسهولة، وتعطيان موهبة فطرية تحتاج إلى استخدام واعٍ.'],
+    'سداسي': ['اتصال داعم', 'فرصة مفتوحة بين الطاقتين، تثمر حين تبادر إلى استثمارها.'],
+    'تسديس': ['اتصال داعم', 'فرصة مفتوحة بين الطاقتين، تثمر حين تبادر إلى استثمارها.'],
+    'تربيع': ['اتصال ضاغط', 'توتر محرّك بين الطاقتين يدفعك إلى الفعل والتطور عبر الاحتكاك الداخلي.'],
+    'مقابلة': ['اتصال مواجهة', 'قطبان يطلبان التوازن؛ تتعلم عبرهما أن تجمع بين الجانبين بدل الاختيار بينهما.']
+  };
+  let inlineState=null,inlineSequence=0;
+  function decorateInlineRows(box){
+    if(!inlineAllowed())return;
+    page.setAttribute('data-nr-inline-enabled','');
+    for(const row of box.querySelectorAll('.nd-list .nd-row')){
+      const key=row.closest('[data-nd-panel]')?.dataset.ndPanel,cell=row.children[2];
+      if(!sheetSpec[key]||!cell||row.closest('.il-reference-list'))continue;
+      if(!row.hasAttribute('aria-expanded'))row.setAttribute('aria-expanded','false');
+      if(!row.hasAttribute('role'))row.setAttribute('role','button');
+      if(!row.hasAttribute('tabindex'))row.tabIndex=0;
+      if(!['houses','planets'].includes(key)||cell.dataset.nrDecorated)continue;
+      const raw=cell.textContent,match=raw.match(/\d+(?:[.٫]\d+)?\s*°(?:\s*\d+\s*[′’'″])?/u);
+      if(!match)continue;
+      cell.dataset.nrDecorated='1';
+      const text=raw.slice(0,match.index),rest=raw.slice(match.index+match[0].length);
+      const sign=make('span','nr-row-sign',text),deg=make('bdi','nr-row-degree',match[0]);deg.dir='ltr';
+      cell.replaceChildren(sign,document.createTextNode(' '),deg,document.createTextNode(rest));
+    }
+  }
+  function closeInline(focus=false){
+    const state=inlineState;if(!state)return;inlineState=null;inlineSequence++;
+    state.panelNode.remove();state.row.setAttribute('aria-expanded','false');state.row.removeAttribute('aria-controls');state.row.classList.remove('nr-row-picked');
+    if(focus&&state.row.isConnected){
+      state.row.focus({preventScroll:true});
+      const rect=state.row.getBoundingClientRect(),clearance=(document.querySelector('body > header.aqh-header')?.getBoundingClientRect().bottom||116)+12;
+      if(rect.top<clearance||rect.bottom>innerHeight)alignNatal(state.row);
+    }
+  }
+  function fillInline(state){
+    const {row,body,key}=state,epoch=++inlineSequence;
+    const template=row.querySelector('template.il-content');state.template=template;body.replaceChildren();
+    if(template)body.append(template.content.cloneNode(true));
+    body.querySelectorAll('.il-slot,.ndr-soon').forEach(n=>n.remove());pruneMedicalBlocks(body);
+    const original=textOf(row.children[1]),position=textOf(row.children[2]),topic=textOf(row.children[3]);
+    const houseRaw=key==='houses'?simpleNumber(original):key==='planets'&&/البيت/.test(topic)?simpleNumber(topic):'';
+    const house=Number(houseRaw)>=1&&Number(houseRaw)<=12?houseRaw:'';
+    const exact=body.querySelector('.ce-reading')?true:arrangeReading(body,key,topic);
+    const primary=exact||!!body.querySelector('.ce-reading,.il-text:not(:empty)');
+    if(primary)return;
+    const sourceSlug=articleFor(key,original,position,topic,house);
+    if(sourceSlug){
+      const article=make('section','nr-article-reading'),pending=make('p','nr-reading-note','جارٍ تحميل القراءة من مكتبة عقيق…');
+      article.setAttribute('aria-busy','true');article.append(pending);body.append(article);
+      if(!articleCache.has(sourceSlug)){
+        articleCache.set(sourceSlug,fetch('/assets/data/articles-west/'+sourceSlug+'.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(v=>{if(v.slug!==sourceSlug||!Array.isArray(v.body))throw Error('unavailable');return v.body}).catch(()=>{articleCache.delete(sourceSlug);return null}));
+      }
+      articleCache.get(sourceSlug).then(parts=>{
+        if(inlineState!==state||epoch!==inlineSequence||!article.isConnected)return;
+        article.removeAttribute('aria-busy');
+        const p=parts?.find(z=>z.t==='p'&&typeof z.x==='string'&&z.x.trim().length>30&&!medicalHeading.test(tidyReadingText(z.x))&&!medicalClaim.test(tidyReadingText(z.x)));
+        if(!p){pending.textContent='لم تتوفر القراءة لهذا الموضع الآن.';return}
+        const link=make('a','','اقرأ المقال الكامل');link.href='/articles/'+sourceSlug+'/';article.replaceChildren(make('p','nr-reading-source','من مكتبة عقيق'),make('p','',p.x),link);
+      });return;
+    }
+    const awaiting=!template&&['houses','planets','aspects'].includes(key);
+    const fallback=key==='planets'?inlinePlanets[strippedName(original)]:key==='aspects'?inlineAspects[position]?.[1]:'';
+    if(fallback)body.append(make('p','nr-reading-note',fallback));
+    const note=make('p','nr-reading-note',awaiting?'جارٍ تجهيز القراءة…':'لا يوجد تفسير خاص بهذا الموضع ضمن النصوص المنشورة حاليًا.');
+    if(awaiting){note.setAttribute('role','status');setTimeout(()=>{if(inlineState===state&&epoch===inlineSequence&&note.isConnected)note.textContent='لم تكتمل قراءة هذا الموضع الآن.'},12000)}
+    body.append(note);
+  }
+  function refreshInline(box){
+    decorateInlineRows(box);
+    const state=inlineState;if(!state||state.box!==box)return;
+    if(!state.row.isConnected){
+      const pnl=box.querySelector('[data-nd-panel="'+state.key+'"]');
+      const replacement=[...pnl?.querySelectorAll('.nd-row')||[]].find(r=>readingIdentity(r,state.key)===state.id);
+      if(!replacement){closeInline();return}
+      state.row=replacement;replacement.after(state.panelNode);replacement.setAttribute('aria-expanded','true');replacement.setAttribute('aria-controls',state.panelNode.id);replacement.classList.add('nr-row-picked');
+    }
+    if(state.row.querySelector('template.il-content')!==state.template)fillInline(state);
+  }
+  function openInline(row){
+    if(inlineState?.row===row){closeInline(true);return}
+    closeInline();
+    const key=row.closest('[data-nd-panel]')?.dataset.ndPanel,box=row.closest('.nr-reworked');
+    const panelNode=make('section','nr-inline-reading');panelNode.dir='rtl';panelNode.id='nr-inline-reading';
+    panelNode.setAttribute('role','region');panelNode.setAttribute('aria-label','تفسير '+textOf(row.children[1]));
+    const header=make('h4','nr-inline-title',textOf(row.children[1])),facts=make('div','nr-inline-facts'),body=make('div','nr-inline-body');
+    const original=textOf(row.children[1]),position=textOf(row.children[2]),topic=textOf(row.children[3]);
+    if(position)facts.append(make('span','nr-inline-fact',position));if(topic&&topic!=='—')facts.append(make('span','nr-inline-fact',topic));
+    const close=button('إغلاق التبويب','close','nr-inline-close');close.addEventListener('click',()=>closeInline(true));
+    panelNode.append(header,facts,body,close);row.after(panelNode);row.setAttribute('aria-expanded','true');row.setAttribute('aria-controls',panelNode.id);row.classList.add('nr-row-picked');
+    inlineState={row,key,id:readingIdentity(row,key),box,panelNode,body,template:null};fillInline(inlineState);
+  }
+  window.addEventListener('click',event=>{
+    if(!inlineAllowed())return;
+    const row=event.target.closest?.('#chart #result .nr-reworked .nd-list .nd-row');
+    if(!row||row.closest('.il-reference-list')||!sheetSpec[row.closest('[data-nd-panel]')?.dataset.ndPanel])return;
+    event.preventDefault();event.stopImmediatePropagation();openInline(row);
+  },true);
+  window.addEventListener('keydown',event=>{
+    if(!inlineAllowed()||!['Enter',' '].includes(event.key))return;
+    const row=event.target.closest?.('#chart #result .nr-reworked .nd-list .nd-row');
+    if(!row||event.target!==row||!sheetSpec[row.closest('[data-nd-panel]')?.dataset.ndPanel])return;
+    event.preventDefault();event.stopImmediatePropagation();openInline(row);
+  },true);
   if(root){
     root.addEventListener('keydown',e=>{
       const row=e.target.closest?.(':is(.nr-reworked,.pd-root) .nd-list .nd-row');
@@ -530,7 +649,7 @@
         tab.setAttribute('aria-controls',panel.id);
       }
       bar.append(tab);
-      tab.addEventListener('click',sync);
+      tab.addEventListener('click',()=>{if(inlineAllowed())closeInline();sync()});
     }
     tabs[0].click();
     sync();
@@ -566,6 +685,7 @@
     activeCard?.remove();
     mountOverviewAxes(box);
     organizeTabs(box);
+    if(inlineAllowed()){closeInline();page.setAttribute('data-nr-inline-enabled','');}
     const s=current;
     const houseLabel=box.querySelector('.nd-wcard header small');
     if(houseLabel && (!s.ch.known || s.ch.cusps?.length!==12)){
@@ -627,11 +747,12 @@
     page.classList.add('aq-has-pcard');
     box.querySelectorAll(':scope > .nd-chips, :scope > .nd-title').forEach(n=>n.remove());
     box.classList.add('nr-reworked');
+    decorateInlineRows(box);
     root.classList.remove('nd-busy');
     if(waitingForFull)showResultLayout();
     if(submitBusy)stopSubmit();
     removeInternalReferences();
-    new MutationObserver(()=>{removeInternalReferences();refreshOpenReading(box);}).observe(box,{childList:true,subtree:true});
+    new MutationObserver(()=>{removeInternalReferences();refreshOpenReading(box);if(inlineAllowed())refreshInline(box);}).observe(box,{childList:true,subtree:true});
     alignNatal(card);
   }
   window.addEventListener('aqeeq:chart-rendered',e=>{

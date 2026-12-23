@@ -452,3 +452,58 @@ html body .ndr-sheet.nr-reading-sheet .aqm-sheet-head{
   border-radius:12px!important;
   flex-shrink:0!important;
 }
+
+/* Western natal result: the same quiet flat editorial vocabulary as Matrix. */
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-wcard{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;max-width:100%!important
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-wslot{
+  width:100%!important;max-width:min(100%,650px)!important;margin-inline:auto!important
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-rows{gap:13px!important}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row{
+  background:#fff!important;border:1px solid #e3d2b1!important;
+  box-shadow:0 3px 9px rgba(109,76,45,.075)!important;border-radius:15px!important;
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row b{
+  color:#542337!important;
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row .nr-row-sign,
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row .nr-row-degree{
+  display:inline-block;vertical-align:baseline;line-height:1.55;border-radius:7px;max-width:100%;margin-block:2px;
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row .nr-row-sign{
+  color:#672b3c!important;background:#f8f2f3;padding-inline:5px;font-weight:650;
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row .nr-row-degree{
+  color:#76552a!important;background:#f8f1df;padding-inline:5px;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row::after{
+  color:#68283d!important;background-color:#f8f2f3!important;border-color:#e1cdd2!important;box-shadow:none!important
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-reworked .nd-list .nd-row[aria-expanded=true]::after{content:"إغلاق التفاصيل"}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-reading{
+  background:#fff!important;border:1px solid #e3d2b1!important;border-radius:14px!important;
+  box-sizing:border-box;min-width:0;width:100%;grid-column:1/-1;
+  padding:clamp(12px,3.8vw,22px);margin-top:-7px;direction:rtl;text-align:right;overflow-wrap:anywhere;box-shadow:none
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-reading .nr-inline-title{
+  font:800 clamp(1.05rem,3.5vw,1.3rem)/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif!important;
+  color:#542337!important;margin:0 0 7px!important
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-fact{
+  background:#faf6ec;border:1px solid #eadbc1;border-radius:8px;padding:4px 8px;color:#664b34;font-size:.81rem
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-body :is(p,li,.il-text,.il-sum){
+  color:#362d29!important;font:500 1rem/1.9 Cairo,"IBM Plex Sans Arabic",sans-serif!important;text-align:right!important
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-body :is(h3,h4,h5,.il-h,.il-entry-title){
+  font:750 1.05rem/1.65 Cairo,"IBM Plex Sans Arabic",sans-serif!important;color:#542337!important;text-align:right!important
+}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-body .il{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body main section#chart.ntx[data-nr-inline-enabled] #result .nr-inline-close{
+  display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1px solid #e0cba3;border-radius:9px;
+  color:#68283d!important;background:#fff!important;font:700 .88rem/1.5 Cairo,"IBM Plex Sans Arabic",sans-serif!important;box-shadow:none!important
+}

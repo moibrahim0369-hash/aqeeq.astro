@@ -891,14 +891,15 @@
       try{await exportCard(c,out,model);status.textContent='تم تنزيل البطاقة.'}catch(e){status.textContent=e.message||'تعذّر تنزيل البطاقة.'}
       finally{btn.disabled=false}
     });
-    if(compactNumerology(c)){
-      // Compact Matrix-only presentation. Keep the existing action handlers and
+    const natalCompact=c.form==='cform'&&c.out==='result';
+    if(compactNumerology(c)||natalCompact){
+      // Compact result presentation; natal keeps its native form and calculation. Keep the existing action handlers and
       // complete model for the native image export; the chart engine is untouched.
       card.classList.add('aqrb-matrix-compact');
-      heading.textContent=c.out==='mresult'?'مصفوفة قدرك':c.out==='mxc-result'?'مصفوفة توافقكما':c.out==='mxk-result'?'مصفوفة طفلك':c.out==='lpresult'?'خريطة مسار حياتك':'توافق مسارات حياتكما';
+      heading.textContent=natalCompact?'خريطتك الفلكية':c.out==='mresult'?'مصفوفة قدرك':c.out==='mxc-result'?'مصفوفة توافقكما':c.out==='mxk-result'?'مصفوفة طفلك':c.out==='lpresult'?'خريطة مسار حياتك':'توافق مسارات حياتكما';
       heading.dir='rtl';
       heading.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
-      const intro=el('p','aqrb-matrix-intro',c.out==='mxc-result'?'تعرّفا على معاني الأرقام في خريطتكما المشتركة، واستكشفا تفسيراتها في الأقسام التالية.':c.out==='mxk-result'?'تعرّف على معاني الأرقام في خريطة طفلك، واستكشف تفسيراتها في الأقسام التالية.':c.out==='lpresult'?'تعرّف على رقم مسارك ومراحله، واستكشف معاني القمم والتحديات في الأقسام التالية.':c.out==='syn-result'?'تعرّفا على مسار كل منكما، واستكشفا دلالات الانسجام والاختلاف في الأقسام التالية.':'تعرّف على معاني الأرقام في خريطتك، واستكشف تفسيراتها بالتفصيل في الأقسام التالية.');
+      const intro=el('p','aqrb-matrix-intro',natalCompact?'تعرّف على مواقع الكواكب والبيوت والزوايا في خريطة ميلادك، واستكشف تفسيراتها في الأقسام التالية.':c.out==='mxc-result'?'تعرّفا على معاني الأرقام في خريطتكما المشتركة، واستكشفا تفسيراتها في الأقسام التالية.':c.out==='mxk-result'?'تعرّف على معاني الأرقام في خريطة طفلك، واستكشف تفسيراتها في الأقسام التالية.':c.out==='lpresult'?'تعرّف على رقم مسارك ومراحله، واستكشف معاني القمم والتحديات في الأقسام التالية.':c.out==='syn-result'?'تعرّفا على مسار كل منكما، واستكشفا دلالات الانسجام والاختلاف في الأقسام التالية.':'تعرّف على معاني الأرقام في خريطتك، واستكشف تفسيراتها بالتفصيل في الأقسام التالية.');
       const profile=el('div','aqrb-matrix-profile'), details=el('dl','aqrb-matrix-details');
       const edit=qs(ctrl,'[data-aqrb-action="edit"]'), fresh=qs(ctrl,'[data-aqrb-action="new"]');
       function icon(button,label,path){
@@ -923,6 +924,14 @@
         editPerson.setAttribute('aria-label',c.names.length>1?'تعديل بيانات '+(i===0?'الطرف الأول':'الطرف الثاني'):'تعديل بيانات الميلاد');
         value.append(birth,editPerson);birthday.append(el('dt','','تاريخ الميلاد'),value);
         details.append(nameRow,birthday);
+        if(natalCompact){
+          const info=window.AqeeqChartContext?.getNatal?.();
+          const birthTime=by(c.unknown)?.checked?'غير محدد':val(c.time)||'غير محدد';
+          const place=info?.placeName||val(c.city,true)||'غير محدد';
+          for(const [label,value] of [['وقت الميلاد',birthTime],['مكان الميلاد',place]]){
+            const row=el('div','aqrb-matrix-row'),dd=el('dd');dd.dir='rtl';const v=el('bdi','',value);v.dir=label==='وقت الميلاد'&&/^\d/.test(value)?'ltr':'auto';dd.append(v);row.append(el('dt','',label),dd);details.append(row);
+          }
+        }
       });
       profile.append(details,ctrl,status);
       card.append(intro,profile);
