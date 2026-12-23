@@ -1,157 +1,27 @@
 /* عقيق أسترو — شجرة مسار الحياة
-   Adds a gold tree above the life-path result accordions. Numbers are read from
+   Adds the botanical DNA tree above the life-path result accordions. Numbers are read from
    the rendered result itself; nothing is recalculated or invented here. */
 (function () {
   'use strict';
   var ROOT_ID = 'lptree-root';
-  var VB = { x: 140, y: 100, w: 620, h: 600 };
-
-  /* ---------- seeded random ---------- */
-  function makeRng(seed) {
-    return function () {
-      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
+  var VB = { x: 0, y: 0, w: 440, h: 670 };
+  var ART_URL = "/assets/art/life-path-botanical.svg?v=sha256-1834e07ad4100d10";
+  var artPromise = null;
+  function loadArtwork() {
+    if (!artPromise) artPromise = fetch(ART_URL).then(function (r) {
+      if (!r.ok) throw new Error('tree artwork unavailable');
+      return r.text();
+    }).then(function (svg) {
+      if (!/^<svg\b/.test(svg)) throw new Error('invalid tree artwork');
+      return svg.trim();
+    }).catch(function (err) { artPromise = null; throw err; });
+    return artPromise;
   }
-
-  /* ---------- geometry ---------- */
-  function catmull(pts, steps) {
-    var p = [pts[0]].concat(pts, [pts[pts.length - 1]]);
-    var out = [], i, s, t, t2, t3, p0, p1, p2, p3;
-    for (i = 0; i < p.length - 3; i++) {
-      p0 = p[i]; p1 = p[i + 1]; p2 = p[i + 2]; p3 = p[i + 3];
-      for (s = 0; s < steps; s++) {
-        t = s / steps; t2 = t * t; t3 = t2 * t;
-        out.push([
-          0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
-          0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
-        ]);
-      }
-    }
-    out.push(pts[pts.length - 1]);
-    return out;
-  }
-
-  function taper(pts, w0, w1, pow) {
-    var sm = catmull(pts, 10), left = [], right = [], i, dx, dy, L, nx, ny, t, w, a, b;
-    pow = pow || 0.85;
-    for (i = 0; i < sm.length; i++) {
-      a = sm[i];
-      if (i === 0) { b = sm[1]; dx = b[0] - a[0]; dy = b[1] - a[1]; }
-      else if (i === sm.length - 1) { b = sm[i - 1]; dx = a[0] - b[0]; dy = a[1] - b[1]; }
-      else { dx = sm[i + 1][0] - sm[i - 1][0]; dy = sm[i + 1][1] - sm[i - 1][1]; }
-      L = Math.sqrt(dx * dx + dy * dy) || 1;
-      nx = -dy / L; ny = dx / L;
-      t = i / (sm.length - 1);
-      w = (w0 + (w1 - w0) * Math.pow(t, pow)) / 2;
-      left.push([a[0] + nx * w, a[1] + ny * w]);
-      right.push([a[0] - nx * w, a[1] - ny * w]);
-    }
-    var poly = left.concat(right.reverse()), d = 'M';
-    for (i = 0; i < poly.length; i++) d += poly[i][0].toFixed(1) + ' ' + poly[i][1].toFixed(1) + (i === poly.length - 1 ? 'Z' : 'L');
-    return d;
-  }
-
-  /* ---------- the tree ---------- */
+  /* The approved illustration is independent of the calculated badges. The
+     artwork is downloaded once, only when this chart is viewed/exported. */
   function buildTree() {
-    var rand = makeRng(11);
-    var GROUND = 540, CX = 450;
-    var wood = [], leaves = '', i, k, a, d, x, y, s, rot, cos, sin, j;
-
-    wood.push(taper([[450, 560], [450, 480], [450, 400], [450, 336], [450, 300]], 74, 30, 0.8));
-    [
-      [[450, 528], [392, 568], [322, 590], [250, 598], 30, 4],
-      [[450, 528], [508, 568], [578, 590], [650, 598], 30, 4],
-      [[450, 528], [432, 590], [408, 624], [390, 652], 22, 3],
-      [[450, 528], [470, 590], [494, 624], [512, 652], 22, 3],
-      [[450, 528], [376, 556], [300, 562], [236, 556], 16, 3],
-      [[450, 528], [524, 556], [600, 562], [664, 556], 16, 3]
-    ].forEach(function (r) { wood.push(taper([[r[0][0], r[0][1]], [r[1][0], r[1][1]], [r[2][0], r[2][1]], [r[3][0], r[3][1]]], r[4], r[5])); });
-
-    [
-      [[450, 452], [372, 428], [306, 402], [250, 386], 30, 8],
-      [[450, 430], [532, 406], [600, 386], [656, 374], 30, 8],
-      [[450, 372], [386, 332], [330, 298], [292, 266], 26, 7],
-      [[450, 356], [516, 320], [564, 290], [602, 262], 26, 7],
-      [[450, 322], [428, 272], [416, 228], [410, 196], 22, 7],
-      [[450, 318], [474, 268], [486, 226], [492, 192], 22, 7],
-      [[450, 344], [394, 304], [356, 256], 18, 5],
-      [[450, 334], [506, 296], [546, 252], 18, 5]
-    ].forEach(function (l) {
-      var pts = [], p;
-      for (p = 0; p < l.length - 2; p++) pts.push([l[p][0], l[p][1]]);
-      wood.push(taper(pts, l[l.length - 2], l[l.length - 1]));
-    });
-
-    var clusters = [
-      [250, 386, 78, 64, 134], [656, 374, 78, 64, 134],
-      [292, 266, 88, 70, 150], [602, 262, 88, 70, 150],
-      [444, 176, 96, 78, 166], [356, 256, 60, 48, 80],
-      [546, 252, 60, 48, 80], [400, 210, 68, 52, 96],
-      [500, 212, 68, 52, 96], [450, 250, 74, 56, 96],
-      [330, 320, 56, 44, 72], [570, 318, 56, 44, 72],
-      [450, 330, 42, 32, 38], [410, 196, 46, 36, 54],
-      [492, 192, 46, 36, 54], [450, 232, 48, 36, 54],
-      [366, 226, 54, 42, 64], [534, 224, 54, 42, 64],
-      [310, 350, 52, 42, 60], [592, 344, 52, 42, 60]
-    ];
-
-    for (k = 0; k < clusters.length; k++) {
-      var c = clusters[k], n = c[4];
-      for (i = 0; i < n; i++) {
-        a = rand() * Math.PI * 2;
-        d = Math.sqrt(rand());
-        x = c[0] + Math.cos(a) * d * c[2];
-        y = c[1] + Math.sin(a) * d * c[3];
-        s = (0.42 + rand() * 0.44) * (1 - 0.18 * d);
-        rot = rand() * 360;
-        cos = Math.cos(rot * Math.PI / 180); sin = Math.sin(rot * Math.PI / 180);
-        // leaf outline in local coords, rotated + scaled, appended as a subpath
-        var pts = [[0, -6.5], [3.6, -2.2], [3.6, 2.2], [0, 6.5], [-3.6, 2.2], [-3.6, -2.2]];
-        leaves += 'M';
-        for (j = 0; j < pts.length; j++) {
-          var lx = pts[j][0] * s, ly = pts[j][1] * s;
-          leaves += (x + lx * cos - ly * sin).toFixed(1) + ' ' + (y + lx * sin + ly * cos).toFixed(1) + (j === pts.length - 1 ? 'Z' : 'L');
-        }
-      }
-    }
-
-    var woodPath = '', w;
-    for (w = 0; w < wood.length; w++) woodPath += wood[w];
-
-    return '<svg class="lpt-svg" viewBox="' + VB.x + ' ' + VB.y + ' ' + VB.w + ' ' + VB.h + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<defs>' +
-      '<linearGradient id="lptWood" gradientUnits="userSpaceOnUse" x1="250" y1="650" x2="600" y2="120">' +
-      '<stop offset="0%" stop-color="#9C7439"/><stop offset="45%" stop-color="#CBA66C"/><stop offset="100%" stop-color="#B08A4A"/></linearGradient>' +
-      '<radialGradient id="lptCanopy"><stop offset="0%" stop-color="rgba(217,185,121,.22)"/><stop offset="70%" stop-color="rgba(217,185,121,.08)"/><stop offset="100%" stop-color="rgba(217,185,121,0)"/></radialGradient>' +
-      '<filter id="lptBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>' +
-      '</defs>' +
-      '<ellipse cx="450" cy="248" rx="352" ry="232" fill="url(#lptCanopy)"/>' +
-      '<ellipse cx="450" cy="548" rx="250" ry="26" fill="rgba(183,138,82,.10)"/>' +
-      '<path d="M130 540 Q450 524 770 540" stroke="rgba(183,138,82,.34)" stroke-width="1.6" fill="none" stroke-dasharray="8 9"/>' +
-      '<path d="' + woodPath + '" fill="url(#lptWood)"/>' +
-      '<path d="M434 540 C434 470 434 400 434 320 C434 300 434 285 434 272" stroke="rgba(255,255,255,.30)" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-      '<g stroke="rgba(126,90,42,.20)" stroke-width="2.2" fill="none" stroke-linecap="round">' +
-      '<path d="M432 534 C437 470 439 408 441 348"/><path d="M462 530 C463 474 465 416 466 354"/>' +
-      '<path d="M447 498 C449 468 449 438 450 408"/><path d="M418 512 C424 486 430 466 438 448"/>' +
-      '<path d="M478 510 C474 484 468 464 460 446"/></g>' +
-      '<g filter="url(#lptBlur)" fill="rgba(217,185,121,.20)">' +
-      '<ellipse cx="444" cy="200" rx="120" ry="86"/><ellipse cx="330" cy="280" rx="105" ry="80"/>' +
-      '<ellipse cx="576" cy="272" rx="105" ry="80"/><ellipse cx="262" cy="378" rx="92" ry="70"/>' +
-      '<ellipse cx="646" cy="366" rx="92" ry="70"/><ellipse cx="450" cy="286" rx="120" ry="80"/>' +
-      '</g>' +
-      '<path d="' + leaves + '" fill="#9C7A3B" opacity=".26" transform="translate(-7,7)"/>' +
-      '<path d="' + leaves + '" fill="#C9A469" opacity=".88"/>' +
-      '<g class="lpt-lbls" font-family="Cairo,system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle">' +
-      [['الأوراق',450,140,61],['الفروع',700,300,58],['الجذع',356,470,53],['الأرض',706,566,59],['الجذور',450,676,60]].map(function (L) {
-        var w = L[3];
-        return '<rect x="' + (L[1] - w / 2) + '" y="' + (L[2] - 16) + '" width="' + w + '" height="22" rx="11" fill="#fff" fill-opacity=".92" stroke="rgba(183,138,82,.45)" stroke-width=".9"/>' +
-          '<text x="' + L[1] + '" y="' + L[2] + '" fill="#7A5320">' + L[0] + '</text>';
-      }).join('') +
-      '</g>' +
-      '</svg>';
+    return '<svg class="lpt-svg" viewBox="0 0 440 670" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<image href="' + ART_URL + '" width="440" height="670"/></svg>';
   }
 
   /* ---------- helpers ---------- */
@@ -193,14 +63,14 @@
   function pct(x, y) {
     return { l: ((x - VB.x) / VB.w * 100).toFixed(2) + '%', t: ((y - VB.y) / VB.h * 100).toFixed(2) + '%' };
   }
-  var PEAK_POS = [[238, 392], [668, 378], [276, 256], [618, 252]];
-  var CHAL_POS = [[250, 600], [650, 600], [390, 654], [512, 654]];
+  var PEAK_POS = [[57.2, 234.5], [382.8, 234.5], [123.2, 154.1], [316.8, 154.1]];
+  var CHAL_POS = [[57.2, 536], [110, 609.7], [330, 609.7], [382.8, 536]];
 
-  function badge(pos, val, label, cls, name) {
+  function badge(pos, val, label, cls, name, index, active) {
     var p = pct(pos[0], pos[1]);
-    return '<div class="lpt-bdg ' + cls + '" style="left:' + p.l + ';top:' + p.t + '">' +
-      (name ? '<span class="lpt-nm">' + name + '</span>' : '') +
-      '<span class="lpt-n">' + val + '</span>' + (label ? '<span class="lpt-lb" dir="ltr">' + label + '</span>' : '') + '</div>';
+    return '<button type="button" class="lpt-bdg ' + cls + '" data-lpt-stage="' + index + '" aria-pressed="' + (active ? 'true' : 'false') + '" style="left:' + p.l + ';top:' + p.t + ';background:#fff!important;background-image:linear-gradient(145deg,#fff 60%,#f7f5f0)!important;color:#69253e!important">' +
+      (name ? '<span class="lpt-nm" style="color:#69253e!important">' + name + '</span>' : '') +
+      '<span class="lpt-n" style="color:#69253e!important">' + val + '</span>' + (label ? '<span class="lpt-lb" dir="ltr">' + label + '</span>' : '') + '</button>';
   }
 
   /* ---------- tree card: banner + zoom + details ---------- */
@@ -253,11 +123,11 @@
     });
     out += detailBlock({
       ic: ICON.leaf, k: 'الأوراق', t: 'ما يظهر من العمل',
-      body: 'الأوراق هي النتيجة الظاهرة: ما يراه الناس من جهدك بعد أن يمر الماء من الجذور إلى الجذع ثم الفروع. كثافتها في الرسم تدل على اتساع ما تُخرجه من عملك.'
+      body: 'الأوراق هي النتيجة الظاهرة: ما يراه الناس من جهدك بعد أن يمر الماء من الجذور إلى الجذع ثم الفروع. وهي جزء من الرسم، وليست رقمًا حسابيًا مستقلًا.'
     });
     out += detailBlock({
       ic: ICON.ground, k: 'الأرض', t: 'السياق والبدايات',
-      body: 'الأرض هي ما نشأت فيه: البيت والبيئة والبداية التي منها انطلقت الشجرة. الخط المتقطّع تحتها هو حدّ الأرض: ما ورثته يقف عنده، وما بعده تبنيه أنت.'
+      body: 'الأرض هي ما نشأت فيه: البيت والبيئة والبداية التي منها انطلقت الشجرة. الجذور في الرسم تمتدّ أسفل الجذع وتحيط بزهرة اللوتس: ما ورثته يبدأ من هنا، وما بعده تبنيه أنت.'
     });
     out += detailBlock({
       ic: ICON.summit, k: 'القمم والتحديات', t: 'كيف تُقرأ معًا',
@@ -296,7 +166,32 @@
       dl.setAttribute('data-lpt-dl', '1');
       dl.addEventListener('click', function (e) { e.preventDefault(); downloadTreeCard(); });
     }
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-lpt-stage]');
+      if (!btn || !root.contains(btn)) return;
+      var index = Number(btn.getAttribute('data-lpt-stage'));
+      var d = readData();
+      var panel = root.querySelector('.lpt-stage-info');
+      if (!panel || index < 0 || index > 3 || (!d.peaks[index] && !d.chal[index])) return;
+      Array.prototype.forEach.call(root.querySelectorAll('[data-lpt-stage]'), function (b) {
+        b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-lpt-stage')) === index));
+      });
+      panel.innerHTML = stageInfo(d, index);
+    });
     applyZoom(root);
+  }
+
+  function currentStage(d) {
+    for (var i = 0; i < d.peaks.length && i < 4; i++) if (d.peaks[i].current) return i;
+    return -1;
+  }
+  function stageInfo(d, index) {
+    var p = d.peaks[index], c = d.chal[index];
+    var names = ['الأولى','الثانية','الثالثة','الرابعة'];
+    return '<h4>المرحلة ' + names[index] + (p && p.current ? ' · أنت هنا' : '') + '</h4>' +
+      '<div class="lpt-stage-facts"><span>العمر <b dir="ltr">' + esc((p && p.age) || (c && c.age) || '—') + '</b></span>' +
+      '<span>القمة <b>' + esc(p ? p.v : '—') + '</b></span>' +
+      '<span>التحدي <b>' + esc(c ? c.v : '—') + '</b></span></div>';
   }
 
   function buildCard(d) {
@@ -311,20 +206,21 @@
       '<button type="button" class="lpt-zbtn" data-lpt-zoom="reset" aria-label="إعادة الضبط">⟲</button>' +
       '</div><div class="lpt-scroll"><div class="lpt-tree">' + buildTree();
     if (d.lp) {
-      var tp = pct(450, 430);
+      var tp = pct(220, 395.3);
       html += '<div class="lpt-bdg lpt-trunk" style="left:' + tp.l + ';top:' + tp.t + '"><span class="lpt-n">' + d.lp + '</span><span class="lpt-lb">مسار الحياة</span></div>';
     }
-    var i, cur = -1;
+    var i, cur = currentStage(d), active = cur < 0 ? 0 : cur;
     for (i = 0; i < d.peaks.length && i < 4; i++) {
-      html += badge(PEAK_POS[i], d.peaks[i].v, d.peaks[i].age, 'lpt-p', 'قمة ' + (i + 1));
+      html += badge(PEAK_POS[i], d.peaks[i].v, d.peaks[i].age, 'lpt-p', 'قمة ' + (i + 1), i, i === active);
       if (d.peaks[i].current) cur = i;
     }
-    for (i = 0; i < d.chal.length && i < 4; i++) html += badge(CHAL_POS[i], d.chal[i].v, '', 'lpt-c', 'تحدي ' + (i + 1));
+    for (i = 0; i < d.chal.length && i < 4; i++) html += badge(CHAL_POS[i], d.chal[i].v, d.chal[i].age || (d.peaks[i] && d.peaks[i].age), 'lpt-c', 'تحدي ' + (i + 1), i, i === active);
     if (cur >= 0) {
-      var hp = pct(PEAK_POS[cur][0], PEAK_POS[cur][1] + 52);
+      var hp = pct(PEAK_POS[cur][0], PEAK_POS[cur][1] + 44);
       html += '<div class="lpt-here" style="left:' + hp.l + ';top:' + hp.t + '"><i></i>أنت هنا</div>';
     }
     html += '</div></div></div>';
+    if (d.peaks.length || d.chal.length) html += '<section class="lpt-stage-info" aria-live="polite">' + stageInfo(d, active) + '</section>';
 
     html += '<div class="lpt-foot">';
     html += '<p class="lpt-key"><span class="lpt-dot d1"></span>الجذع: رقم مسار الحياة<span class="lpt-dot d2"></span>الأفرع: القمم الأربع وأعمارها<span class="lpt-dot d3"></span>الجذور: التحديات الأربع</p>';
@@ -381,22 +277,30 @@
     '#lpresult .lpt-zbtn{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(197,164,109,.45);background:#fff;color:#6A4A22;font:700 15px/1 Cairo,sans-serif;cursor:pointer}',
     '#lpresult .lpt-zbtn:hover{background:#FBF4E4}',
     '#lpresult .lpt-zbtn:disabled{opacity:.35;cursor:default}',
-    '#lpresult .lpt-tree{position:relative;width:calc(100% * var(--lpt-z,1));max-width:calc(560px * var(--lpt-z,1));margin:0 auto;padding:6px 0;border-radius:18px;background:radial-gradient(120% 82% at 50% 14%,#FFFFFF 0%,#FBFBF9 62%,#F6F6F3 100%)}',
-    '#lpresult .lpt-svg{display:block;width:100%;height:auto}',
-    '#lpresult .lpt-bdg{overflow:visible !important;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:999px;background:#fff;border:1.4px solid rgba(183,138,82,.65);box-shadow:0 8px 18px -10px rgba(53,27,40,.45),0 0 0 5px rgba(255,255,255,.75);color:#8A6435;font:700 20px/1 Amiri,serif;font-variant-numeric:lining-nums}',
-    '#lpresult .lpt-bdg .lpt-nm{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font:700 10px/1.5 Cairo,sans-serif;color:#6B4A1E;background:rgba(255,255,255,.92);border:1px solid rgba(210,174,108,.55);border-radius:7px;padding:0 5px;white-space:nowrap;letter-spacing:.02em}',
-    '#lpresult .lpt-c .lpt-nm{top:-13px;font-size:9px;padding:0 5px}',
-    '#lpresult .lpt-bdg .lpt-lb{font:500 9.5px/1.2 Cairo,sans-serif;color:#8d7a6a;margin-top:2px;letter-spacing:.02em}',
-    '#lpresult .lpt-p{width:54px;height:54px}',
-    '#lpresult .lpt-c{width:28px;height:28px;font-size:14px;color:#642B3C;border-color:rgba(100,43,60,.42)}',
-    '#lpresult .lpt-trunk{width:70px;height:70px;font-size:31px;color:#642B3C;border-color:rgba(183,138,82,.8);background:linear-gradient(160deg,#FFFDF8,#FBF3E4);box-shadow:0 12px 26px -14px rgba(53,27,40,.5),0 0 0 6px rgba(255,255,255,.82),0 0 30px rgba(217,185,121,.42)}',
-    '#lpresult .lpt-trunk .lpt-lb{font-size:9px;color:#8d7a6a}',
-    '#lpresult .lpt-here{position:absolute;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 8px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(100,43,60,.22);color:#642B3C;font:700 10.5px/1.5 Cairo,sans-serif;white-space:nowrap}',
-    '#lpresult .lpt-here i{width:6px;height:6px;border-radius:50%;background:#642B3C;box-shadow:0 0 0 3px rgba(100,43,60,.14)}',
+    '#lpresult .lpt-tree{position:relative;width:min(100%,560px);margin:0 auto;padding:0;border-radius:18px;background:#fff;container-type:inline-size;direction:ltr}',
+    '#lpresult .lpt-svg{display:block;width:100%;height:auto;aspect-ratio:440/670}',
+    '#lpresult .lpt-bdg{box-sizing:border-box;overflow:visible!important;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#fff 68%,#f3f0e9 100%);border:1px solid #c9b58e;box-shadow:inset 0 2px 0 #fff,0 5px 12px #35202a25;color:#69253e;font:900 clamp(18px,5.6cqw,29px)/1 Cairo,system-ui,sans-serif;font-variant-numeric:lining-nums;gap:1px;padding:1px;direction:rtl}',
+    '#lpresult button.lpt-bdg{cursor:pointer;min-height:0;min-width:0}',
+    '#lpresult .lpt-bdg .lpt-nm{position:static;transform:none;font:750 clamp(9px,2.8cqw,13px)/1.15 Cairo,sans-serif;color:#69253e;background:transparent;border:0;padding:0;white-space:nowrap;letter-spacing:0}',
+    '#lpresult .lpt-bdg .lpt-lb{font:750 clamp(9px,2.8cqw,13px)/1.15 Cairo,sans-serif;color:#62554d;margin:1px 0 0;white-space:nowrap;letter-spacing:0}',
+    '#lpresult .lpt-p{width:18%;height:auto}',
+    '#lpresult .lpt-c{width:17.5%;height:auto}',
+    '#lpresult .lpt-bdg[aria-pressed=true]{border:2px solid #52765c;box-shadow:0 0 0 3px #a0b6a94d,0 5px 12px #263e3628}',
+    '#lpresult .lpt-c[aria-pressed=true]{border-color:#9c4a67;box-shadow:0 0 0 3px #d1a1b244}',
+    '#lpresult .lpt-bdg:focus-visible{outline:2px solid #69253e;outline-offset:3px}',
+    '#lpresult .lpt-trunk{width:20%;height:auto;font-size:clamp(25px,7cqw,39px);border:1.5px solid #b89664;background:radial-gradient(circle at 50% 37%,#fff 0%,#fffffff2 43%,#eef1e8ca 78%,#e8dbc4b8 100%);box-shadow:0 0 0 4px #ffffff9e,inset 0 3px 4px #fff,0 5px 14px #36433c30}',
+    '#lpresult .lpt-trunk .lpt-lb{font:800 clamp(9px,2.8cqw,13px)/1.1 Cairo,sans-serif;color:#69253e}',
+    '#lpresult .lpt-here{position:absolute;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;background:#f0f7f1;border:1px solid #99b5a4;color:#365d47;font:800 clamp(9px,2.7cqw,12px)/1.4 Cairo,sans-serif;white-space:nowrap;direction:rtl}',
+    '#lpresult .lpt-here i{width:5px;height:5px;border-radius:50%;background:#365d47}',
+    '#lpresult .lpt-stage-info{max-width:560px;margin:6px auto 14px;padding:10px 12px;border:1px solid #d6c3a2;border-radius:14px;background:#fff;color:#69253e}',
+    '#lpresult .lpt-stage-info h4{font:800 14px/1.6 Cairo,sans-serif;margin:0 0 5px;color:#69253e}',
+    '#lpresult .lpt-stage-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}',
+    '#lpresult .lpt-stage-facts span{display:grid;gap:2px;padding:4px 2px;border:1px solid #e8dcc5;border-radius:9px;background:#f8f7f3;font:700 11px/1.4 Cairo,sans-serif;color:#62554d}',
+    '#lpresult .lpt-stage-facts b{font:900 17px/1.4 Cairo,sans-serif;color:#69253e}',
     '#lpresult .lpt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:4px}',
     '#lpresult .lpt-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0;font:500 11.5px/1.7 Cairo,sans-serif;color:#7a5f50}',
     '#lpresult .lpt-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px}',
-    '#lpresult .lpt-dot.d1{background:#8A6435}#lpresult .lpt-dot.d2{background:#D9B979}#lpresult .lpt-dot.d3{background:#642B3C}',
+    '#lpresult .lpt-dot.d1{background:#B39461}#lpresult .lpt-dot.d2{background:#78998b}#lpresult .lpt-dot.d3{background:#642B3C}',
     '#lpresult .lpt-fp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 12px;border-radius:16px;background:linear-gradient(160deg,#FFFDF8,#FBF4E4);border:1px solid rgba(210,174,108,.45)}',
     '#lpresult .lpt-fpk{font:700 11px/1.6 Cairo,sans-serif;color:#9a7435;letter-spacing:.04em}',
     '#lpresult .lpt-fpi{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid rgba(210,174,108,.7)}',
@@ -432,7 +336,7 @@
     'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button{padding:9px 4px !important;border-radius:11px !important;font:700 13.44px/1.9 "IBM Plex Sans Arabic",sans-serif !important}',
     'html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button[aria-selected="true"],html.lpr-on body #lifepath.lpx #lpresult .lpd-tabs button.is-on{background:linear-gradient(135deg,#8A3350,#6A2038 55%,#4A1224) !important;color:#FFF3D6 !important;border-color:transparent !important;box-shadow:0 3px 10px rgba(74,18,36,.25) !important}',
 
-    '@media(max-width:820px){#lpresult .lpt-card{padding:12px 8px 10px;border-radius:20px}#lpresult .lpt-p{width:44px;height:44px;font-size:17px}#lpresult .lpt-p .lpt-lb{font-size:8px}#lpresult .lpt-trunk{width:58px;height:58px;font-size:26px}#lpresult .lpt-c{width:24px;height:24px;font-size:12px}#lpresult .lpt-h{font-size:1.14rem}#lpresult .lpt-dgrid{grid-template-columns:1fr}#lpresult .lpt-banner{padding:44px 8px 10px}}'
+    '@media(max-width:820px){#lpresult .lpt-card{padding:12px 8px 10px;border-radius:20px}#lpresult .lpt-h{font-size:1.14rem}#lpresult .lpt-dgrid{grid-template-columns:1fr}#lpresult .lpt-banner{padding:44px 8px 10px}}'
   ].join('\n');
   function ensureStyle() {
     var s = document.getElementById('lptree-css');
@@ -658,20 +562,24 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function exportTreeSvg(d) {
-    var out = '';
-    var HALO = ' paint-order="stroke" stroke="#FFFDF8" stroke-width="5" stroke-linejoin="round"';
-    function node(x, y, r, num, label, sub) {
-      out += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#FFFFFF" stroke="#B78A52" stroke-width="1.8"/>';
-      out += '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-family="Amiri,Georgia,serif" font-weight="700" font-size="' + Math.round(r * 0.95) + '" fill="#642B3C">' + esc(num) + '</text>';
-      if (label) out += '<text x="' + x + '" y="' + (y - r - 10) + '" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="700" font-size="15" fill="#6B4A1E"' + HALO + '>' + esc(label) + '</text>';
-      if (sub) out += '<text x="' + x + '" y="' + (y + r + 22) + '" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="700" font-size="14" fill="#8D7A6A"' + HALO + '>' + esc(sub) + '</text>';
+  function exportTreeSvg(d, art) {
+    var out = '<g font-family="Cairo,Arial,sans-serif" text-anchor="middle" fill="#69253e">';
+    function node(x,y,r,num,label,sub,core,active) {
+      out += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" fill-opacity="' + (core ? '.95' : '1') + '" stroke="' + (active ? '#52765c' : '#c9b58e') + '" stroke-width="' + (active ? '2' : '1.2') + '"/>';
+      var size = core ? 32 : 23;
+      if (label) out += '<text x="' + x + '" y="' + (y-r+17) + '" font-weight="750" font-size="12">' + esc(label) + '</text>';
+      out += '<text x="' + x + '" y="' + (core ? y-2 : y+4) + '" dominant-baseline="central" font-weight="900" font-size="' + size + '">' + esc(num) + '</text>';
+      if (sub) out += '<text x="' + x + '" y="' + (y+r-10) + '" font-weight="750" font-size="' + (core ? 12 : 11) + '" fill="' + (core ? '#69253e' : '#62554d') + '">' + esc(sub) + '</text>';
     }
-    if (d.lp) node(450, 430, 34, d.lp, 'مسار الحياة', '');
-    var i;
-    for (i = 0; i < d.peaks.length && i < 4; i++) node(PEAK_POS[i][0], PEAK_POS[i][1], 26, d.peaks[i].v, 'قمة ' + (i + 1), d.peaks[i].age || '');
-    for (i = 0; i < d.chal.length && i < 4; i++) node(CHAL_POS[i][0], CHAL_POS[i][1], 17, d.chal[i].v, 'تحدي ' + (i + 1), '');
-    return buildTree().replace('</svg>', out + '</svg>');
+    var i, cur=currentStage(d);
+    if (d.lp) node(220,395.3,44,d.lp,'','مسار الحياة',true,false);
+    for (i=0;i<d.peaks.length && i<4;i++) node(PEAK_POS[i][0],PEAK_POS[i][1],39.6,d.peaks[i].v,'قمة '+(i+1),d.peaks[i].age,false,i===cur);
+    for (i=0;i<d.chal.length && i<4;i++) node(CHAL_POS[i][0],CHAL_POS[i][1],38.5,d.chal[i].v,'تحدي '+(i+1),d.chal[i].age || (d.peaks[i] && d.peaks[i].age),false,i===cur);
+    if (cur>=0) {
+      var p=PEAK_POS[cur];
+      out+='<rect x="'+(p[0]-27)+'" y="'+(p[1]+44)+'" width="54" height="19" rx="9" fill="#f0f7f1" stroke="#99b5a4"/><text x="'+p[0]+'" y="'+(p[1]+57)+'" font-size="11" font-weight="750" fill="#365d47">أنت هنا</text>';
+    }
+    return art.replace('</svg>',out+'</g></svg>');
   }
 
   function rrect(ctx, x, y, w, h, r) {
@@ -697,7 +605,7 @@
   }
 
   function drawCard(img, d) {
-    var W = 1080, H = 1560;
+    var W = 1080, H = 2100;
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
@@ -743,19 +651,24 @@
 
     var tw = 900, th = Math.round(tw * VB.h / VB.w);
     ctx.drawImage(img, (W - tw) / 2, 372, tw, th);
+    // Faint mark is part of the PNG, not a removable on-page overlay.
+    ctx.save(); ctx.translate(W / 2, 372 + th / 2); ctx.rotate(-Math.PI / 7);
+    ctx.globalAlpha = .075; ctx.fillStyle = '#69253e';
+    ctx.font = '800 116px Cairo, Arial, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('عقيق أسترو', 0, 0); ctx.restore();
 
     var yTop = 372 + th + 30;
     ctx.strokeStyle = 'rgba(197,164,109,.45)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(120, yTop); ctx.lineTo(W - 120, yTop); ctx.stroke();
 
     var rows = [];
-    if (d.lp) rows.push('الجذع: رقم مسار الحياة ' + d.lp);
+    if (d.lp) rows.push('رقم مسار حياتك: ' + d.lp);
     if (d.peaks.length) {
-      rows.push('الفروع: القمم الأربع ' + d.peaks.map(function (p) {
-        return p.v + (p.age ? ' (' + p.age + ')' : '');
+      rows.push('أرقام القمم الأربع: ' + d.peaks.map(function (p) {
+        return '\u2066' + p.v + (p.age ? ' (' + p.age + ')' : '') + '\u2069';
       }).join(' · '));
     }
-    if (d.chal.length) rows.push('الجذور: التحديات الأربع ' + d.chal.map(function (c) { return c.v; }).join(' · '));
+    if (d.chal.length) rows.push('أرقام التحديات الأربع: ' + d.chal.map(function (c) { return '\u2066' + c.v + (c.age ? ' (' + c.age + ')' : '') + '\u2069'; }).join(' · '));
     if (d.name.length) rows.push('بصمة الاسم: ' + d.name.map(function (n) { return n.n; }).join(' · '));
 
     ctx.direction = 'rtl';
@@ -780,8 +693,8 @@
   }
 
   function buildExportCanvas(d) {
-    return new Promise(function (resolve, reject) {
-      var svgStr = exportTreeSvg(d);
+    return loadArtwork().then(function (art) { return new Promise(function (resolve, reject) {
+      var svgStr = exportTreeSvg(d, art);
       var url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
       var img = new Image();
       var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
@@ -791,7 +704,7 @@
       };
       img.onerror = function () { reject(new Error('svg render failed')); };
       ready.then(function () { img.src = url; }, function () { img.src = url; });
-    });
+    }); });
   }
 
   function cardData() {
@@ -870,8 +783,8 @@
     if (card) card.style.setProperty('display', 'none', 'important');
     var d = readData();
     if (!d.lp) return;
-    var sig = d.lp + '|' + d.peaks.map(function (p) { return p.v + p.age; }).join(',') + '|' +
-      d.chal.map(function (c) { return c.v; }).join(',') + '|' + d.name.map(function (n) { return n.n; }).join(',');
+    var sig = d.lp + '|' + d.peaks.map(function (p) { return p.v + p.age + p.current; }).join(',') + '|' +
+      d.chal.map(function (c) { return c.v + c.age; }).join(',') + '|' + d.name.map(function (n) { return n.n; }).join(',');
     var existing = host.querySelector('.' + ROOT_ID);
     if (existing && existing.getAttribute('data-sig') === sig) { bindZoom(existing); return; }
     var node = document.createElement('div');
