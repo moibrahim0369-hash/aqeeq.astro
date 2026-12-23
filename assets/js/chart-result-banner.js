@@ -301,12 +301,19 @@
       :null;
     const specialized={dasha:'.vh-tm-dash,.eam-table-wrap',year:'.vh-tm-dash',shadbala:'.vad-signs,.vsb-parts',ashtakavarga:'.vad-signs,.vad-scroll',pratyantar:'.vpd-list',sade:'.vh-sade-facts,.vh-steps',lunar:'.eam-table-wrap,.vh-steps',nak:'.eam-table-wrap,.vh-steps'}[activeMap];
     const board=original?null:htmlChart(qa(out,specialized).find(isActiveGraphic)||qa(out,c.board).find(isActiveGraphic)||fallback);
+    // The compatibility result is structured in the actual engine dataset;
+    // concatenating textContent from the three mixed elements joins digits
+    // directly to names. Preserve each fact independently in the download.
+    const relationData=c.out==='syn-result'&&out.dataset.p1&&out.dataset.p2&&out.dataset.score!==undefined ? {
+      p1:out.dataset.p1,p2:out.dataset.p2,na:out.dataset.na||'الطرف الأول',
+      nb:out.dataset.nb||'الطرف الثاني',score:out.dataset.score,label:out.dataset.label||'الانسجام'
+    }:null;
     const metrics=original||board?[]:qa(out,(c.metrics||'')+(c.out==='eam-result'&&activeMap?', details[data-vh-g] .eam-acc-body p>b,details[data-vh-g] .eam-acc-body p>strong':'')).filter(isActiveGraphic).map(text).filter(Boolean).slice(0,7);
-    if(!original&&!board&&!metrics.length)throw Error('لم يظهر رسم أو ملخّص صالح للبطاقة.');
+    if(!original&&!board&&!metrics.length&&!relationData)throw Error('لم يظهر رسم أو ملخّص صالح للبطاقة.');
     try{await Promise.race([document.fonts?.ready,new Promise(ok=>setTimeout(ok,600))]);}catch{}
     const cv=document.createElement('canvas'),W=1320,pad=92,avail=W-2*pad;
     cv.width=W;
-    const bodyH=original?Math.min(1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
+    const bodyH=relationData?274:original?Math.min(1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
     cv.height=Math.round(390+bodyH+148);
     const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,W,cv.height);grad.addColorStop(0,'#FFFDF9');grad.addColorStop(1,'#F5E9D1');ctx.fillStyle=grad;ctx.fillRect(0,0,W,cv.height);
     ctx.strokeStyle='#D3B883';ctx.lineWidth=4;ctx.strokeRect(38,38,W-76,cv.height-76);
@@ -319,6 +326,21 @@
       const w=Math.min(avail,bodyH*original.naturalWidth/original.naturalHeight);ctx.drawImage(original,(W-w)/2,y,w,bodyH);
       ctx.save();ctx.translate(W/2,y+bodyH/2);ctx.rotate(-Math.PI/7);
       ctx.globalAlpha=.085;ctx.fillStyle='#6A2038';ctx.font='700 136px Amiri,Arial';ctx.fillText('عقيق أسترو',0,0);ctx.restore();
+    }else if(relationData){
+      const gap=14,tile=(avail-2*gap)/3;
+      const cells=[{name:relationData.nb,n:relationData.p2,caption:'رقم المسار'},
+        {name:'درجة الانسجام',n:relationData.score+'%',caption:relationData.label,mid:true},
+        {name:relationData.na,n:relationData.p1,caption:'رقم المسار'}];
+      cells.forEach((v,i)=>{
+        const x=pad+i*(tile+gap),cx=x+tile/2;
+        block(ctx,x,y,tile,bodyH-10,v.mid?'#F3EEE3':'#FFFDF9','#D3B883');
+        ctx.fillStyle='#6A2038';ctx.font='700 31px Cairo,Arial';
+        const names=wrap(ctx,v.name,tile-28).slice(0,2);
+        names.forEach((l,j)=>ctx.fillText(l,cx,y+54+j*32,tile-28));
+        ctx.font='900 72px Cairo,Arial';ctx.fillText(v.n,cx,y+156,tile-24);
+        ctx.font='700 29px Cairo,Arial';ctx.fillStyle='#50353c';
+        wrap(ctx,v.caption,tile-28).slice(0,2).forEach((l,j)=>ctx.fillText(l,cx,y+218+j*32,tile-28));
+      });
     }else{
       const data=board?.list||metrics.map(txt=>({txt})), cols=board?.columns||2, g=12, tile=(avail-(cols-1)*g)/cols, rowH=board?170:148;
       data.forEach((cell,i)=>{
