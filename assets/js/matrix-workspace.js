@@ -23,7 +23,7 @@
   ancestral_center:'مركز الأجداد',common_center:'المركز المشترك'
  };
  const states=new WeakMap();
- const tabs=[['read','التفسيرات'],['chak','الشاكرات'],['lines','الخطوط'],['fc','التوقعات'],['code','الشفرة'],['quiz','الاختبار'],['expert','وضع الخبير']];
+ const tabs=[['read','التفسيرات'],['chak','الشاكرات'],['lines','الخطوط'],['fc','التوقعات'],['code','الشفرة'],['expert','وضع الخبير']];
  const originals={read:'#aqm-readings',chak:'#aqm-chakras',lines:'.aqm-lines',fc:'#aqm-forecast'};
  function arcana(n){try{return (window.AqeeqMatrixMethodAdapter||window.MatrixMethodAdapter)?.getArcanaInfo(n)?.name||''}catch{return ''}}
  function chartPositions(out){
@@ -80,42 +80,6 @@
    body.append(note('تكرار الرقم يربط هذه المواضع في الرسم؛ لا يعني أن لها التفسير نفسه.'));d.append(body);panel.append(d);
   }
  }
- const questions=[
-  {key:'core',section:'center',title:'القرارات',question:'حين تتعقّد الأمور، ما الذي تفعله غالبًا؟',options:['أتحرّك وأحسم الموقف','أحتاج إلى وقت حتى أفهم ما أشعر به','أبحث عن رأي شخص أثق به']},
-  {key:'love',section:'love_line',title:'العاطفة',question:'عند الاختلاف مع شخص مقرّب، ما الذي تحتاجه أكثر؟',options:['حديثًا واضحًا ومباشرًا','مساحة أهدأ فيها قبل الكلام','تطمينًا وشعورًا بالاهتمام']},
-  {key:'money',section:'money_line',title:'المال والعمل',question:'ما الذي يحمّسك أكثر في العمل؟',options:['حرية المبادرة واتخاذ القرار','الأمان والاستقرار في الدخل','التعلم وتجربة فرص مختلفة']},
-  {key:'talents_B',section:'talents',title:'المواهب',question:'حين تتعلم شيئًا جديدًا، أي طريقة تشبهك؟',options:['أجرّبه بنفسي حتى أتقنه','أفهم التفاصيل قبل البدء','أتعلّم بالحوار وتبادل الخبرة']},
-  {key:'balance',section:'love_line',title:'التوازن',question:'حين تتزاحم مسؤولياتك، ما الذي تحتاج إلى مراجعته؟',options:['الحدود بين العمل والحياة الشخصية','ترتيب الأولويات والاستراحة','طريقة طلب المساعدة من الآخرين']}
- ];
- function quizPanel(state,panel){
-  panel.append(head('اختبر نفسك','اختر الإجابة الأقرب لطريقتك في الحياة، ثم قارن اختياراتك بالمواضع المقابلة في خريطتك.'));
-  const stage=mk('div','aqmx-card aqmx-quiz'),answers=[];let i=0;
-  panel.append(stage);
-  function paint(){
-   stage.replaceChildren();
-   if(i===questions.length){
-    stage.append(mk('h4','','مرآة اختياراتك'),note('هذه مقارنة للتأمل في اختياراتك، وليست درجة أو اختبار شخصية علميًا.'));
-    const positions=chartPositions(state.out);
-    questions.forEach((question,j)=>{
-     const p=positions.find(x=>x.key===question.key),item=mk('div','aqmx-quiz-result');
-     item.append(mk('h5','',question.title),mk('p','','اختيارك: '+question.options[answers[j]]));
-     if(p)item.append(mk('p','','موضع الخريطة: '+p.label+' · '+p.n+(p.name?' '+p.name:'')));
-     item.append(btn('قراءة الموضع',()=>openReading(state,question.section),'aqmx-link'));stage.append(item);
-    });
-    stage.append(btn('إعادة الاختبار',()=>{answers.length=0;i=0;paint()}));return;
-   }
-   const question=questions[i],progress=mk('p','aqmx-progress','السؤال '+(i+1)+' من '+questions.length);
-   const bar=mk('progress','aqmx-progressbar');bar.max=questions.length;bar.value=i+1;bar.setAttribute('aria-label','تقدم الاختبار');
-   stage.append(progress,bar,mk('h4','',question.question));
-   const opts=mk('div','aqmx-options');opts.setAttribute('role','group');opts.setAttribute('aria-label','خيارات السؤال');
-   question.options.forEach((a,j)=>{const b=btn(a,()=>{answers[i]=j;for(const [k,n] of [...opts.children].entries())n.setAttribute('aria-pressed',String(k===j));next.disabled=false},'aqmx-option');b.setAttribute('aria-pressed',String(answers[i]===j));opts.append(b)});
-   stage.append(opts);
-   const controls=mk('div','aqmx-controls');
-   const prev=btn('السابق',()=>{i--;paint()},'aqmx-outline');prev.disabled=i===0;
-   const next=btn(i===questions.length-1?'عرض المقارنة':'التالي',()=>{if(answers[i]!=null){i++;paint()}});
-   next.disabled=answers[i]==null;controls.append(prev,next);stage.append(controls);
-  }paint();
- }
  const templates=[
   ['التقرير الشامل لمصفوفة القدر','كل فصول المصفوفة في قراءة واحدة',null],
   ['تقرير الذيل الكارمي','الطاقات الثلاث والأنماط المرتبطة بها',['karmic_tail']],
@@ -161,17 +125,25 @@
    panel.append(d);
   }
  }
+ function maintainSelection(state){
+  for(const [k,tab] of state.buttons){const active=k===state.active;
+   if(tab.classList.contains('is-active')!==active)tab.classList.toggle('is-active',active);
+   if(tab.getAttribute('aria-selected')!==String(active))tab.setAttribute('aria-selected',String(active));
+   if(tab.hasAttribute('data-aq-workspace-active')!==active)tab.toggleAttribute('data-aq-workspace-active',active);
+   if(tab.tabIndex!==(active?0:-1))tab.tabIndex=active?0:-1;
+  }
+ }
  function setTab(state,key){
   if(!state.panels.has(key))return;
   state.out.setAttribute('data-mtab',key);
-  for(const [k,tab] of state.buttons){const active=k===key;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1}
+  state.active=key;maintainSelection(state);
   for(const [k,panel] of state.panels)panel.hidden=k!==key;
   const activeTab=state.buttons.get(key),a=activeTab.getBoundingClientRect(),r=state.row.getBoundingClientRect();
   if(a.left<r.left)state.row.scrollBy({left:a.left-r.left-5,behavior:'instant'});else if(a.right>r.right)state.row.scrollBy({left:a.right-r.right+5,behavior:'instant'});
   const panel=state.panels.get(key);
-  if(!panel.dataset.aqWorkspaceBuilt&&['code','quiz','expert'].includes(key)){
+  if(!panel.dataset.aqWorkspaceBuilt&&['code','expert'].includes(key)){
    panel.dataset.aqWorkspaceBuilt='true';
-   ({code:codePanel,quiz:quizPanel,expert:expertPanel})[key](state,panel);
+   ({code:codePanel,expert:expertPanel})[key](state,panel);
   }
  }
  function prepare(out){
@@ -199,6 +171,9 @@
   }
   if(!q(out,'.aqm-cue')){const cue=btn('قراءتك بالأسفل',()=>scrollBelowHeader(row),'aqm-cue');cue.setAttribute('aria-label','انتقل إلى القراءة');cue.append(mk('span','','⌄'));row.before(cue)}
   setTab(state,'read');
+  // The legacy IntersectionObserver still highlights old anchor tabs during
+  // scroll. Keep selection owned by this panel controller, before paint.
+  new MutationObserver(()=>maintainSelection(state)).observe(row,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
  }
  window.addEventListener('click',e=>{
   const cue=e.target.closest?.('#mresult[data-aq-workspace] .aqm-cue');
@@ -217,9 +192,10 @@
  const css=mk('style');css.id='aq-matrix-workspace-css';css.textContent=`
  @layer aq-calculator-opening {
  html body #mresult#mresult[data-aq-workspace] .aqm-tabs[data-aq-workspace-tabs]{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px!important;overflow-x:auto!important;scrollbar-width:thin!important;border-radius:16px!important;background:#fffdf9!important;border:1px solid #e4d7c2!important;box-shadow:inset 0 1px 5px #5e243014!important;max-width:100%!important;min-width:0!important;scroll-behavior:auto!important;scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))!important;top:128px!important}
- html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab {flex:1 0 auto!important;min-width:45px!important;min-height:44px!important;height:auto!important;display:grid!important;place-items:center!important;padding:5px 7px!important;font:750 clamp(.65rem,2.4vw,.9rem)/1.35 Cairo,sans-serif!important;white-space:normal!important;text-align:center!important;letter-spacing:normal!important;text-decoration:none!important;color:#684c49!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important;transform:none!important;animation:none!important;transition:none!important}
- html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab.is-active {color:#fff!important;background:#70263f!important;border-color:#c5a15e!important;box-shadow:0 2px 6px #6d26331a!important}
- html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab:not(.is-active) {color:#684c49!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+ html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab {flex:1 0 auto!important;min-width:44px!important;min-height:44px!important;height:auto!important;display:grid!important;place-items:center!important;padding:6px 3px!important;font:800 clamp(.69rem,2.8vw,.94rem)/1.35 Cairo,sans-serif!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-align:center!important;letter-spacing:normal!important;text-decoration:none!important;color:#684c49!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important;transform:none!important;animation:none!important;transition:none!important}
+ html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[data-aq-workspace-tab=expert] {white-space:normal!important;flex-basis:50px!important;max-width:90px!important}
+ html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[data-aq-workspace-active] {color:#fff!important;background:#70263f!important;border-color:#c5a15e!important;box-shadow:0 2px 6px #6d26331a!important}
+ html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab:not([data-aq-workspace-active]) {color:#684c49!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
  html body #mresult#mresult[data-aq-workspace] [data-aq-workspace-panel][hidden]{display:none!important}
  html body #mresult#mresult[data-aq-workspace] [data-aq-workspace-panel]:not([hidden]){display:block!important;animation:none!important;transition:none!important;min-width:0!important}
  html body #mresult[data-aq-workspace] .aqm-acc-item{scroll-margin-top:195px!important}
@@ -245,16 +221,9 @@
  html body #mresult .aqmx-outline,html body #mresult .aqmx-option,html body #mresult .aqmx-link{background:#fff}
  html body #mresult .aqmx-link{min-height:32px;padding:4px 8px!important;font-size:.73rem}
  html body #mresult .aqmx-btn:disabled,html body #mresult .aqmx-outline:disabled{opacity:.45;cursor:default}
- html body #mresult .aqmx-quiz{padding:15px!important}
- html body #mresult .aqmx-quiz h4,html body #mresult .aqmx-draft h4{font:850 1.13rem/1.6 Cairo,sans-serif;color:#602238;margin:10px 0}
- html body #mresult .aqmx-progress{font:700 .85rem/1.5 Cairo,sans-serif;color:#896a30;margin:0 0 6px}
- html body #mresult .aqmx-progressbar{width:100%;height:7px;accent-color:#b9954e}
- html body #mresult .aqmx-options,html body #mresult .aqmx-choices{display:grid;gap:9px;margin:12px 0}
- html body #mresult .aqmx-option[aria-pressed="true"]{background:#742b43;color:white;border-color:#742b43}
+ html body #mresult .aqmx-draft h4{font:850 1.13rem/1.6 Cairo,sans-serif;color:#602238;margin:10px 0}
+ html body #mresult .aqmx-choices{display:grid;gap:9px;margin:12px 0}
  html body #mresult .aqmx-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 0}
- html body #mresult .aqmx-quiz-result{padding:12px 0;border-bottom:1px solid #e7d5b3}
- html body #mresult .aqmx-quiz-result h5{font:800 .95rem/1.5 Cairo,sans-serif;color:#70243c;margin:0}
- html body #mresult .aqmx-quiz-result p{font:600 .85rem/1.8 Cairo,sans-serif;margin:6px 0}
  html body #mresult .aqmx-choice{display:flex;align-items:center;gap:10px;background:#fffaf0;border:1px solid #e4d3b1;border-radius:9px;padding:9px;color:#643344;font:700 .86rem/1.6 Cairo,sans-serif;cursor:pointer}
  html body #mresult .aqmx-choice input{width:18px!important;height:18px!important;min-height:18px!important;accent-color:#742a42;margin:0!important;padding:0!important}
  html body #mresult .aqmx-draft[hidden]{display:none!important}
