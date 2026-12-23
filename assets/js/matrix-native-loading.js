@@ -44,16 +44,42 @@
   `;
   document.head.append(style);
   function active(spec){return location.hash==='#'+spec.section}
-  function valid(form,spec){
-    const values=spec.dates.map(id=>by(id)?.value||'');
-    // Mirror the existing calculator's actual preflight only. Its own
-    // handler still validates, calculates and presents errors.
-    if(form.id==='mform'){
-      if(!values[0])return false;
-      const [y,m,d]=values[0].split('-').map(Number);
-      return y>=1900&&y<=2100&&new Date(y,m-1,d)<=new Date();
+  function digits(value){
+    return String(value||'').replace(/[٠-٩]/g,n=>String(n.charCodeAt(0)-0x660))
+      .replace(/[۰-۹]/g,n=>String(n.charCodeAt(0)-0x6f0))
+      .replace(/[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim();
+  }
+  function dateValue(id){
+    const source=by(id);
+    let raw=digits(source?.value);
+    // The native picker clears its source for an incomplete/future-invalid
+    // selection. Never infer a valid submission from those visible fields.
+    if(!raw)return '';
+    let parts=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw)?.slice(1);
+    if(!parts){
+      const display=/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/.exec(raw);
+      if(display)parts=[display[3],display[2],display[1]];
     }
-    return values.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d));
+    if(!parts){
+      // Match the visible date picker contract in the existing result banner.
+      const group=source?.parentElement,read=selector=>digits(group?.querySelector(selector)?.value);
+      parts=[read('.aq-ds-y,.aq-dsx-y'),read('.aq-ds-m,.aq-dsx-m'),read('.aq-ds-d,.aq-dsx-d')];
+      if(parts.some(n=>!/^\d+$/.test(n)))return '';
+    }
+    const [y,m,d]=parts.map(Number),date=new Date(y,m-1,d);
+    if(y<1900||y>2100||date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return '';
+    return [String(y),String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+  }
+  function valid(form,spec){
+    const values=spec.dates.map(dateValue);
+    // Read the same values as the calculator's native preflight, without
+    // changing the fields. Its handler still validates and computes.
+    if(values.some(v=>!v))return false;
+    if(form.id==='mform'){
+      const [y,m,d]=values[0].split('-').map(Number);
+      return new Date(y,m-1,d)<=new Date();
+    }
+    return true;
   }
   const restore=(node,name,value)=>{if(value===null)node.removeAttribute(name);else node.setAttribute(name,value)};
   function nativeError(spec,out){
