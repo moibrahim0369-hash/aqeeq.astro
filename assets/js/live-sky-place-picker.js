@@ -18,7 +18,7 @@
   var query = box.querySelector('input');
   var results = box.querySelector('ul');
   var note = box.querySelector('p');
-  var dataset = null, request = null, matches = [], active = -1, timer = 0, version = 0;
+  var dataset = null, request = null, matches = [], active = -1, timer = 0, version = 0, scope = '';
   var local = bridge.list();
 
   function digits(s) {
@@ -38,7 +38,7 @@
     }).then(function (data) {
       var countries = Object.entries(data.countries).map(function (entry) {
         var c = entry[1];
-        return { code: entry[0], title: c[0], names: [norm(c[0]),norm(c[1])], capital: norm(c[2]),
+        return { code: entry[0], title: c[0], en:c[1], names: [norm(c[0]),norm(c[1])], capital: norm(c[2]),
           dial: c[3].split(/[,;/]/).map(function (x) { return x.replace(/[^0-9]/g,''); }).filter(Boolean) };
       });
       var byCode = new Map(countries.map(function (c) { return [c.code,c]; }));
@@ -68,11 +68,12 @@
             return n && (n === lookup || (lookup.length >= 3 && n.includes(lookup)));
           })) countries.add(c.code);
     });
+    if (!scope && !suffix && (dial || exactCountries.size)) return data.countries.filter(function(c){return countries.has(c.code)}).map(function(c){return {country:c,kind:'country'}});
     var found = [], seen = new Set();
     for (var i=0;i<data.cities.length;i++) {
       var place = data.cities[i], c = place.country;
-      if (!c || (exactCountries.size && !exactCountries.has(c.code)) || (suffix && !countries.has(c.code))) continue;
-      var cityRank = place.terms.some(function (s) { return s === q; }) ? 0 :
+      if (!c || (scope && c.code!==scope) || (exactCountries.size && !exactCountries.has(c.code)) || (suffix && !countries.has(c.code))) continue;
+      var cityRank = !q&&scope ? 1 : place.terms.some(function (s) { return s === q; }) ? 0 :
         place.terms.some(function (s) { return s.startsWith(q); }) ? 2 :
         99;
       var namedCountry = countries.has(c.code) && !suffix;
@@ -106,6 +107,7 @@
       li.dataset.index = String(i);
       li.setAttribute('role','option');
       li.setAttribute('aria-selected','false');
+      if(item.kind==='country'){b.textContent=item.country.title+' · '+item.country.en;small.textContent='اختر الدولة ثم المدينة '+item.country.dial.map(function(n){return '+'+n}).join(' / ');li.append(b,small);results.append(li);return;}
       b.textContent = item.place.name;
       small.textContent = item.place.country.title + (item.cap ? ' · العاصمة' : '');
       if (item.place.country.dial.length) {
@@ -125,6 +127,7 @@
   }
   function select(i) {
     var chosen = matches[i]; if (!chosen) return;
+    if(chosen.kind==='country'){scope=chosen.country.code;version++;close();query.value='';query.placeholder='اختر مدينة في '+chosen.country.title;query.focus();process('',version);return;}
     var p = chosen.place;
     var selected = local.find(function (x) {
       return x.zone === p.zone && Math.abs(x.lat-p.lat)<.035 && Math.abs(x.lon-p.lon)<.035 && p.terms.includes(norm(x.name));
@@ -137,12 +140,13 @@
       return;
     }
     version++;
+    scope='';query.placeholder='القاهرة، Paris، أو +20';
     close();
     query.value = '';
     note.textContent = 'تعرض الخريطة سماء ' + selector.options[selector.selectedIndex].textContent + ' (' + p.country.title + ').';
   }
   function process(raw,token) {
-    if (!raw) return;
+    if (!raw&&!scope) return;
     note.textContent = dataset ? '' : 'جارٍ تحميل دليل الأماكن…';
     load().then(function (data) {
       if (token === version) render(rank(data,raw));
@@ -153,9 +157,10 @@
   query.addEventListener('input',function () {
     var token = ++version, raw = query.value.trim();
     close(); clearTimeout(timer);
-    if (raw.length < 2 && !/^[1-9]$/.test(digits(raw))) { note.textContent=''; return; }
+    if (raw.length < 2 && !/^[1-9]$/.test(digits(raw)) && !scope) { note.textContent=''; return; }
     timer = setTimeout(function () { process(raw,token); },120);
   });
+  query.addEventListener('aqeeq:place-clear',function(){scope='';query.placeholder='القاهرة، Paris، أو +20';version++;close();note.textContent='';});
   query.addEventListener('keydown',function (event) {
     if (event.key === 'Escape') { if (!results.hidden) { event.preventDefault(); version++; close(); } return; }
     if (event.key === 'Enter') { event.preventDefault(); if (active >= 0) select(active); return; }
