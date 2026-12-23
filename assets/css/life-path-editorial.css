@@ -1,0 +1,12 @@
+/* Scoped to Life Path result cards. Legacy excerpts are suppressed only
+   after the editorial adapter is initialized, before its async load. */
+html[data-aq-life-editorial] body :is(#lpresult,#syn-result) .aqm-life-sample > :not(.aq-life-public-content){display:none!important}
+html[data-aq-life-editorial] body :is(#lpresult,#syn-result) .aq-life-public-content{min-width:0;display:block;overflow-wrap:anywhere}
+html body :is(#lpresult,#syn-result) .aq-life-reading-block + .aq-life-reading-block{margin-top:20px;padding-top:20px;border-top:1px solid #e6d9c4}
+html body :is(#lpresult,#syn-result) .aq-life-reading-label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#f8f4e9;border:1px solid #e5d4b6;border-radius:10px;font:750 .9rem/1.6 Cairo,sans-serif!important}
+html body :is(#lpresult,#syn-result) .aq-life-reading-number{display:inline-grid;place-items:center;min-width:30px;min-height:30px;border-radius:50%;background:#fff;border:1px solid #d5bb87;font-variant-numeric:tabular-nums}
+html body :is(#lpresult,#syn-result) .aq-life-reading-part{margin-block:16px}
+html body :is(#lpresult,#syn-result) .aq-life-reading-part p{margin:0 0 10px!important}
+html body :is(#lpresult,#syn-result) .aq-life-reading-questions{background:#f8f3e7;border-right:3px solid #c6a66b;border-radius:12px;padding:13px;margin-top:20px}
+html body :is(#lpresult,#syn-result) .aq-life-question-list{padding-inline-start:20px;margin:0}
+html body :is(#lpresult,#syn-result) .aq-life-reading-notice,html body :is(#lpresult,#syn-result) .aq-life-reading-loading{color:#6b5950;font:700 .9rem/1.75 Cairo,sans-serif!important}
