@@ -325,3 +325,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* Position restoration for native pages sharing this header. */
 (function(){function add(){if(window.__aqReaderPosition||document.querySelector('script[src*="reader-position.js"]'))return;var s=document.createElement('script');s.src='/assets/js/reader-position.js?v=sha256-6fc8e7605db4c44a';document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add();})();
+
+/* Shared strict location selection for calculator forms. */
+(function(){if(window.top!==window||document.querySelector('script[src*="public-birth-places.js"]'))return;const s=document.createElement('script');s.src='/assets/js/public-birth-places.js?v=1';s.defer=true;document.head.append(s);})();
