@@ -3,13 +3,13 @@
  * Do not activate any registry entry before protected coverage is verified. */
 (()=>{
  'use strict';
- const targets={compat:new Set(),child:new Set(['child-0/A','child-0/E'])};
+ const targets={compat:new Set(),child:new Set(['child-0/A','child-0/E','child-1/A2','child-1/balance'])};
  const rootIds={compat:'mxc-result',child:'mxk-result'};
  const records=new WeakMap(),observed=new WeakSet(),attempts=new WeakMap();
  const mk=(tag,cls,t)=>{const e=document.createElement(tag);e.className=cls||'';if(t!==undefined)e.textContent=t;return e};
  const validN=n=>Number.isInteger(n)&&n>=1&&n<=22;
  const childCenters=new Set([3,4,5,6,7,8,9,10,11,12,13,14,16,18,20,22]);
- const eligible=(mode,sec,key,n)=>targets[mode]?.has(sec+'/'+key)&&validN(n)&&(mode!=='compat'||sec!=='pair-0'||n>=3)&&(mode!=='child'||key!=='E'||childCenters.has(n));
+ const eligible=(mode,sec,key,n)=>targets[mode]?.has(sec+'/'+key)&&validN(n)&&(mode!=='compat'||sec!=='pair-0'||n>=3)&&(mode!=='child'||key!=='E'||childCenters.has(n))&&(mode!=='child'||sec!=='child-1'||n>=3);
  function validate(data,mode,sec,key,n){return data&&data.schemaVersion===1&&data.mode===mode&&data.section===sec&&data.key===key&&data.number===n&&typeof data.preview==='boolean'&&typeof data.version==='string'&&Array.isArray(data.blocks)&&data.blocks.length>0&&data.blocks.length<=100&&data.blocks.every(b=>b&&['h2','p'].includes(b.k)&&typeof b.t==='string'&&b.t.trim()&&b.t.length<18000)}
  async function getModeReading(mode,sec,key,n,{signal,retry=0}={}){
   if(!eligible(mode,sec,key,n))throw Error('invalid mode slot');
