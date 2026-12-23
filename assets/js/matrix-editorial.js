@@ -145,11 +145,70 @@
    :item.id==='aqm-sec-love_line'?'تعرض القراءة التالية أنماطًا محتملة في العلاقات، ولا تحدد رغباتك أو اختياراتك الشخصية من الرقم وحده.':'تعرض القراءة التالية دلالات المال والعمل وفق منهج المصفوفة، ولا تعني ضمان الربح أو تحديد موعده.';
   legacy.prepend(mk('p','aqm-g-p aqm-legacy-context',lead));
  }
+ const tailCodes=new Set('3-7-22,3-13-10,3-22-19,6-5-17,6-8-20,6-14-8,6-17-11,6-20-14,9-3-21,9-9-18,9-12-3,9-15-6,9-18-9,12-16-4,12-19-7,15-5-8,15-8-11,15-20-5,18-3-12,18-6-6,18-6-15,18-9-9,21-4-10,21-7-13,21-10-7,21-10-16'.split(','));
+ const tailRecords=new WeakMap();
+ function tailCode(item){
+  const out=item?.closest('#mresult');if(!out)return '';
+  const nums=['tail_D2','tail_D3','tail_entry'].map(k=>Number(q(out,'svg.aqm-svg [data-position='+k+']')?.getAttribute('data-arcana')));
+  return nums.every(validNumber)&&tailCodes.has(nums.join('-'))?nums.join('-'):'';
+ }
+ function canonicalTail(item){
+  const code=tailCode(item);if(!code)return '';
+  const values=code.split('-').map(Number),badges=item.querySelectorAll('.aqm-acc-badges .aqm-badge-arcana');
+  if(badges.length===3)values.forEach((v,i)=>{const n=q(badges[i],'.aqm-bn'),label=q(badges[i],'.aqm-bl');if(n&&n.textContent!==String(v))n.textContent=String(v);const title=name(v);if(label&&title&&label.textContent!==title)label.textContent=title});
+  item.removeAttribute('data-kt-redirect');item.dataset.aqTailCode=code;
+  q(item,':scope > .aqm-acc-body')?.setAttribute('data-aq-tail-exact','');return code;
+ }
+ function validTail(data,code){
+  const block=(b,types)=>!!b&&types.includes(b.k)&&typeof b.t==='string'&&b.t.trim()&&b.t.length<18000;
+  return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position==='karmic_tail'&&data.code===code&&typeof data.version==='string'&&typeof data.preview==='boolean'&&data.legacy&&typeof data.legacy.title==='string'&&Array.isArray(data.legacy.blocks)&&data.legacy.blocks.length<=100&&data.legacy.blocks.every(b=>block(b,['h2','p','li','c','q']))&&Array.isArray(data.blocks)&&data.blocks.length>0&&data.blocks.length<=100&&data.blocks.every(b=>block(b,['h2','p']));
+ }
+ async function getTailReading(code,{signal}={}){
+  if(!tailCodes.has(code))throw Error('invalid ordered tail');
+  const r=await fetch('/assets/data/matrix/editorial/individual/karmic_tail-'+code+'.json?v=editorial-v1',{credentials:'same-origin',signal});
+  if(!r.ok)throw Error('unavailable');const data=await r.json();if(!validTail(data,code))throw Error('invalid exact tail');return data;
+ }
+ function renderTailLegacy(dest,blocks){
+  let list=null,li=null;
+  blocks.forEach(b=>{
+   if(b.k==='li'){if(!list){list=mk('ul','aqm-g-ul');dest.append(list)}li=mk('li','aqm-g-li d0',b.t);list.append(li);return}
+   if(b.k==='c'&&li){li.append(mk('p','aqm-g-c',b.t));return}
+   list=null;li=null;
+   if(b.k==='q'){const quote=mk('blockquote','aqm-g-q');quote.append(mk('p','aqm-g-p',b.t));dest.append(quote)}
+   else dest.append(mk(b.k==='h2'?'h5':'p',b.k==='h2'?'aqm-g-h1':'aqm-g-p',b.t));
+  });
+ }
+ function makeTailTitle(code){const head=mk('h4','aqm-slot-title aqm-exact-tail-title','الذيل الكارمي · ');const ordered=mk('bdi','',code);ordered.dir='ltr';head.append(ordered,document.createTextNode(' · '+code.split('-').map(v=>name(Number(v))).filter(Boolean).join('، ')));return head;}
+ function renderExactTail(section,code,data){
+  section.replaceChildren(makeTailTitle(code));if(data.legacy.label?.trim())section.append(mk('h4','aqm-slot-title aqm-tail-archive-name','الاسم الأرشيفي · '+data.legacy.label.trim()));section.append(mk('p','aqm-g-p aqm-legacy-context','تُقرأ هذه التركيبة من الأعلى إلى الأسفل؛ وهي قراءة تأملية لاحتمالات السلوك، لا إثبات لأحداث أو تجارب سابقة.'));
+  if(data.legacy.blocks.length){const prior=mk('section','aqm-editorial-part aqm-tail-original');prior.append(mk('h4','aqm-slot-title','القراءة الأصلية'),mk('p','aqm-g-p aqm-tail-source-title',data.legacy.title.replace(/^عقيق أسترو \|\s*/,'')));renderTailLegacy(prior,data.legacy.blocks);section.append(prior)}
+  const part=mk('section','aqm-editorial-part aqm-tail-extension');part.append(mk('h4','aqm-slot-title','القراءة الموسعة · التشريح النفسي والطاقي الكرمي'));
+  for(const b of data.blocks)part.append(mk(b.k==='h2'?'h5':'p',b.k==='h2'?'aqm-g-h1':'aqm-g-p',b.t));
+  if(!data.preview&&typeof data.reflection_question==='string'&&data.reflection_question.trim())part.append(mk('p','aqm-g-p aqm-reflection',data.reflection_question.trim()));
+  if(data.preview)part.append(mk('p','aqm-g-p aqm-pending-note','هذه قراءة مختصرة. سجّل الدخول لاستكمال القراءة وفق إتاحة حسابك.'));
+  section.append(part);
+ }
+ function prepareTail(item){
+  const code=canonicalTail(item),body=q(item,':scope > .aqm-acc-body');if(!code||!body)return;
+  let rec=tailRecords.get(item);if(rec?.code===code&&rec.section.isConnected)return;
+  if(rec)rec.controller.abort();q(body,':scope > .aqm-tail-editorial')?.remove();
+  const section=mk('section','aqm-editorial-unit aqm-tail-editorial');section.dir='rtl';section.dataset.aqTailCode=code;
+  section.append(makeTailTitle(code),mk('p','aqm-g-p aqm-pending-note','جارٍ تحميل تفسير التركيبة المطابقة…'));
+  const footer=q(body,':scope > .aqm-inline-footer');if(footer)footer.before(section);else body.append(section);
+  const controller=new AbortController();rec={code,section,controller};tailRecords.set(item,rec);
+  if(!adultChart(item.closest('#mresult'))){section.replaceChildren(makeTailTitle(code),mk('p','aqm-g-p','هذه القراءة الموسعة مخصصة للبالغين. لقراءة تناسب مرحلة الطفولة وتدعم النمو، استخدم مصفوفة الطفل.'));const link=mk('a','aqm-inline-close','مصفوفة الطفل');link.href='/destiny-matrix-child/';section.append(link);return}
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  getTailReading(code,{signal:controller.signal}).then(data=>{if(tailRecords.get(item)===rec&&section.isConnected)renderExactTail(section,code,data)}).catch(()=>{
+   if(tailRecords.get(item)!==rec||!section.isConnected)return;section.replaceChildren(makeTailTitle(code),mk('p','aqm-g-p aqm-pending-note','تعذّر تحميل تفسير التركيبة المطابقة الآن. لا نعرض تفسيرًا لتركيبة أخرى.'));
+   const retry=mk('button','aqm-inline-close','إعادة المحاولة');retry.type='button';retry.addEventListener('click',()=>{tailRecords.delete(item);section.remove();prepareTail(item)});section.append(retry);
+  }).finally(()=>clearTimeout(timeout));
+ }
  function watch(item){
   if(!item?.closest('#mresult')||watched.has(item))return;
   setupForecastButtons(item.closest('#mresult'));
   const legacy=['aqm-sec-karmic_tail','aqm-sec-purposes','aqm-sec-money_line','aqm-sec-love_line'].includes(item.id);
   if(!slots[item.id]&&!legacy)return;watched.add(item);
+  if(item.id==='aqm-sec-karmic_tail'){canonicalTail(item);new MutationObserver(()=>{if(item.classList.contains('open'))prepareTail(item)}).observe(item,{attributes:true,attributeFilter:['class']});if(item.classList.contains('open'))prepareTail(item);}
   if(slots[item.id])new MutationObserver(()=>{if(item.classList.contains('open'))prepare(item)}).observe(item,{attributes:true,attributeFilter:['class']});
   if(legacy){const body=q(item,':scope > .aqm-acc-body');if(body){new MutationObserver(()=>repairLegacy(item)).observe(body,{childList:true,subtree:true});repairLegacy(item)}}
  }
@@ -212,12 +271,15 @@
  }
  window.addEventListener('click',openForecastReading,true);
  window.addEventListener('click',openEditorialFromChart,true);window.addEventListener('keydown',openEditorialFromChart,true);
- window.AqMatrixEditorial={getReading,prepare,watch};
+ window.AqMatrixEditorial={getReading,getTailReading,prepare,watch};
  const css=mk('style');css.id='aq-matrix-editorial-css';css.textContent=`
  @layer aq-calculator-opening {
  html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
  html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
  html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
+ html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title,
+ html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title ~ *{display:none!important}
+ html body #mresult .aqm-tail-editorial{display:block;direction:rtl;text-align:right;min-width:0;overflow-wrap:break-word}
  html body #mresult .aqm-editorial-unit .aqm-editorial-part+.aqm-editorial-part{border-top:1px solid #d6bd82;padding-top:1.2rem;margin-top:1.2rem}
  html body #mresult .aqm-forecast-editorial{list-style:none;grid-column:1/-1;min-width:0;background:#fff;border:1px solid #e6d9bf;border-radius:14px;padding:14px;direction:rtl;text-align:right;overflow-wrap:break-word}
  html body #mresult .aqm-forecast-editorial .aqm-inline-close{display:block;margin:16px auto 0}
