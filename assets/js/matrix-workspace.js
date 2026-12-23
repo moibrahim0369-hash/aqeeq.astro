@@ -137,11 +137,12 @@
    if(!panel.isConnected)return;
    if(!studioLoad)studioLoad=Promise.all([
     import('/assets/js/matrix-expert-report.js?v=studio-v1'),
-    import('/assets/js/matrix-expert-studio.js?v=studio-v1')
+    import('/assets/js/matrix-expert-studio.js?v=studio-v1'),
+    import('/assets/js/matrix-expert-session.js?v=session-v1')
    ]).catch(e=>{studioLoad=null;throw e;});
    await studioLoad;
    if(!panel.isConnected||window.AqSession?.user?.id!==sessionUser||!window.AqSession?.isAdmin)return;
-   panel.__aqExpertCleanup=await window.AqMatrixExpertStudio.mount(panel,{out:state.out});
+   panel.__aqExpertCleanup=await window.AqMatrixExpertSession.mount(panel,{out:state.out});
   }catch{
    if(panel.isConnected&&window.AqSession?.user?.id===sessionUser){
     panel.replaceChildren(note('تعذّر فتح مكتب الخبير الآن. يمكنك المحاولة مرة أخرى.'));
