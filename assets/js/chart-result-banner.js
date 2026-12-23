@@ -34,13 +34,13 @@
     lifepath:{...label('مسار الحياة','life-path'),form:'lpform',out:'lpresult',names:['lp-name'],dates:['lp-date'],legacy:'.lpr-head,.chart-summary-card,.lpa-navbar,.aq-reading-action-bar, .aq-lp-edit, [data-lpj-edit], .lpt-dl',intro:'#lp-start,.center,.lpx-head',nativeExport:'.lpt-dl',graphic:'svg.lpt-svg',metrics:'.lph-n,.chart-summary-badge,.lpd-kpi'},
     synastry:{...label('توافق مسارات الحياة','life-path-compatibility'),form:'synastry-form',out:'syn-result',names:['syn-name-a','syn-name-b'],dates:['syn-date-a','syn-date-b'],legacy:'.cph,.mxc-head,.syn-result-header,.syn-headline',edit:'[data-cph=edit]',fresh:'[data-cph=new]',metrics:'.cph-sc,.cph-p'},
     compat:{...label('التوافق الفلكي الغربي','western-compatibility'),form:'cp-form',out:'cp-out',names:['cp1-name','cp2-name'],dates:['cp1-date','cp2-date'],legacy:'.cp-result-head,.cp-out-head,.cp-result-top,.chart-summary-card,.aq-pcard,.result-top-bar',edit:'.btn-edit-cp',intro:'.center',graphic:'#cp-bi-wheel svg,.aq-wheel-host svg,svg.nd-wheel,svg.cw',metrics:'.cp-indicators article'},
-    'vedic-match':{...label('توافق الزواج الفيدي','vedic-marriage-match'),form:'vm-form',out:'vm-out',names:['vm1-name','vm2-name','vm-a-name','vm-b-name'],dates:['vm1-date','vm2-date','vm-a-date','vm-b-date'],legacy:'.aqm-header,.vc-head,.aq-reading-action-bar',edit:'#vm-again',metrics:'.aqm-sum-card .aqm-sum-num,.aqm-sum-name'},
+    'vedic-match':{...label('توافق الزواج الفيدي','vedic-marriage-match'),form:'vm-form',out:'vm-out',names:['vm1-name','vm2-name','vm-a-name','vm-b-name'],dates:['vm1-date','vm2-date','vm-a-date','vm-b-date'],legacy:'.aqm-header,.vc-head,.aq-reading-action-bar,.aqm-page-title',edit:'#vm-again',metrics:'.aqm-sum-card .aqm-sum-num,.aqm-sum-name'},
     'astro-maps':{...label('الخريطة الفلكية','astrology-chart'),form:'eam-form',out:'eam-result',names:['eam-b-name'],dates:['eam-b-date'],time:'eam-b-time',city:'eam-b-city',unknown:'eam-b-unknown',legacy:'.aq-pcard,.eam-backbar',edit:'.eam-back',graphic:'.nd-wslot svg,.eam-wheel svg,.aq-wheel svg,.vh-diag svg,.vc-card svg,.vc-map svg,.eam-varga svg,svg.nd-wheel,svg.cw,svg[viewBox]',board:'.vc-chart,.vh-chart,.eam-event-list,.eam-table-wrap,.eam-aspects,.ashtaka-grid,.shadbala-chart,.ds-results,.vx-cards,.vh-sade-facts,.vh-steps',metrics:'.eam-summary .eam-pill,.eam-result-head .eam-pill,.eam-result-head h3,.vx-top h4,.vh-sade-now'},
-    saju:{...label('خريطة الساجو','saju'),form:'sj-form',out:'sj-result',names:['sj-name'],dates:['sj-date'],time:'sj-time',unknown:'sj-notime',legacy:'.sj-header,.sj-name,.sj-tools',edit:'[data-sj-edit]',board:'.sj-board'},
+    saju:{...label('خريطة الساجو','saju'),form:'sj-form',out:'sj-result',names:['sj-name'],dates:['sj-date'],time:'sj-time',unknown:'sj-notime',legacy:'.sj-header,.sj-name,.sj-tools,.aq-reading-action-bar,.aqm-header',edit:'[data-sj-edit]',board:'.sj-board'},
     kigaku:{...label('خريطة تسع النجوم','nine-star-ki'),form:'kg-form',out:'kg-result',names:['kg-name'],dates:['kg-date'],time:'kg-time',unknown:'kg-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.kg-grid'},
     ziwei:{...label('خريطة زي وي دو شو','zi-wei-dou-shu'),form:'zw-form',out:'zw-result',names:['zw-name'],dates:['zw-date'],time:'zw-time',unknown:'zw-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.zw-grid'},
-    'gene-keys':{...label('خريطة مفاتيح الجينات','gene-keys'),form:'gk-form',out:'gk-out',names:['gk-f-name'],dates:['gk-f-date'],time:'gk-f-time',unknown:'gk-f-unknown',city:'gk-f-city-search',legacy:'.aqm-header',edit:'[data-mx-edit]',board:'.aqm-sum-list',metrics:'.aqm-sum-card'},
-    'tree-of-life':{...label('خريطة شجرة الحياة','tree-of-life'),form:'tol-form',out:'tol-out',names:['tol-f-name'],dates:['tol-f-date'],time:'tol-f-time',unknown:'tol-f-unknown',city:'tol-f-city-search',legacy:'.aqm-header',edit:'[data-mx-edit]',graphic:'svg[viewBox="0 0 300 380"]'}
+    'gene-keys':{...label('خريطة مفاتيح الجينات','gene-keys'),form:'gk-form',out:'gk-out',names:['gk-f-name'],dates:['gk-f-date'],time:'gk-f-time',unknown:'gk-f-unknown',city:'gk-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',board:'.aqm-sum-list',metrics:'.aqm-sum-card'},
+    'tree-of-life':{...label('خريطة شجرة الحياة','tree-of-life'),form:'tol-form',out:'tol-out',names:['tol-f-name'],dates:['tol-f-date'],time:'tol-f-time',unknown:'tol-f-unknown',city:'tol-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',graphic:'svg[viewBox="0 0 300 380"]'}
   };
   const savedFields=new WeakMap();
   const views=new WeakMap();
@@ -205,6 +205,17 @@
     const report=reportFields.find(([id])=>id===e.target.id);
     if(report)submittedReports.set(e.target,{gender:val(report[2]),name:val(report[3],true)});
   },true);
+  function birthProfile(fields){
+    const placeNode=by(fields.citySelect)||by(fields.city);
+    const selected=placeNode?.matches('select')&&placeNode.value&&placeNode.value!=='manual'?val(placeNode.id,true):'';
+    const search=fields.citySearch?val(fields.citySearch,true):fields.city?.endsWith('-search')?val(fields.city,true):'';
+    const city=selected||search||(!placeNode?.matches('select')?val(fields.city,true):'');
+    const lat=fields.lat&&val(fields.lat),lon=fields.lon&&val(fields.lon);
+    const place=city?city.split('|')[0]:(placeNode?.value==='manual'&&lat&&lon?lat+'°, '+lon+'°':'');
+    const time=fields.time?(by(fields.unknown)?.checked?'غير محدد':val(fields.time)||'غير محدد'):'';
+    return {part:fields.part||'',name:val(fields.name,true)||'بدون اسم',date:date(fields.birth).split('-').reverse().join('-')||'—',
+      time,place,gender:fields.gender?labelsGender[val(fields.gender)]||'':''};
+  }
   function data(c,out,sec,f){
     const persons=names(...c.names);
     let list=c.dates.map(date).filter(Boolean);
@@ -233,8 +244,20 @@
       else code=eamNames[hint]||(/^[a-z0-9-]+$/.test(path)?path:code);
     }else if(c.out==='lpresult'&&/name-numerology/.test(location.pathname)){type='أرقام الاسم';code='name-numerology'}
     else if(c.out==='cp-out'&&(/composite/.test(location.pathname)||/(تركيب|مركّبة|مركبة)/.test(text(qs(out,'h2,h3'))))){type='الخريطة المركّبة';code='composite-chart'}
+    if(c.out==='eam-result'&&(!type||/^(رجوع|عودة|الخلف|عرض التفاصيل)$/.test(type)))type=unifiedResultTitle(c,sec,out,{code});
     const pair=participantRows(f);
-    return {name:persons.join(' + '),type,code,pair,items:items.slice(0,4)};
+    // Build the compact result profile from the actual submitted form fields,
+    // never from inferred values or hidden controls belonging to another route.
+    const profile=c.out==='cp-out'||c.out==='vm-out'
+      ? (c.out==='cp-out'?['cp1','cp2']:['vm1','vm2']).map((prefix,i)=>birthProfile({
+          part:i===0?'الطرف الأول':'الطرف الثاني', name:prefix+'-name', birth:prefix+'-date',
+          time:prefix+'-time', unknown:prefix+'-unknown', city:prefix+'-city', citySearch:prefix+'-city-search',
+          gender:prefix+'-gender', lat:prefix+'-lat', lon:prefix+'-lon'
+        }))
+      : [birthProfile({name:c.names.find(id=>f.contains(by(id)))||c.names[0],birth:c.dates.find(id=>f.contains(by(id)))||c.dates[0],
+          time:c.time,unknown:c.unknown,city:c.city,citySelect:c.city?.replace(/-search$/,''),
+          lat:c.city?.replace(/-city(?:-search)?$/,'-lat'),lon:c.city?.replace(/-city(?:-search)?$/,'-lon')})];
+    return {name:persons.join(' + '),type,code,pair,items:items.slice(0,4),profile};
   }
   const svgProps=['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-dasharray','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','opacity','text-anchor','dominant-baseline','letter-spacing'];
   function svgImage(svg) {
@@ -871,6 +894,21 @@
     });
     dialog.showModal();title.focus({preventScroll:true});
   }
+  function unifiedResultTitle(c,sec,out,model){
+    if(c.out==='lpresult'&&model.code==='name-numerology')return 'خريطة أرقام اسمك';
+    if(c.out==='cp-out')return model.code==='composite-chart'?'خريطتكما المركّبة':'خريطة توافقكما الفلكي';
+    const titles={'vm-out':'خريطة توافق الزواج الفيدي','sj-result':'خريطتك للساجو','kg-result':'خريطة تسع نجومك','zw-result':'خريطتك زي وي دو شو','gk-out':'خريطة مفاتيح جيناتك','tol-out':'خريطة شجرة حياتك'};
+    if(titles[c.out])return titles[c.out];
+    const maps={'solar-return':'خريطة العودة الشمسية','lunar-return':'خريطة العودة القمرية','planetary-returns':'خريطة عودة الكواكب','secondary-progressions':'خريطة التقدمات الثانوية','solar-arc':'خريطة القوس الشمسي','draconic-chart':'الخريطة الدراكونية','annual-profections':'خريطة التسيير السنوي','lunar-nodes':'خريطة العقد القمرية','transit':'خريطة العبور الفلكي','astrological-transit':'خريطة العبور الفلكي','eclipses':'خريطة الكسوف والخسوف','annual-return':'خريطتك السنوية','annual-chart':'خريطتك السنوية','vedic-chart':'خريطتك الفيدية','vedic-sade-sati':'خريطة سادي ساتي','vedic-nakshatra':'خريطة الناكشاترا'};
+    if(c.out==='eam-result'){
+      const actual=text(qs(out,'.vh-cur')),usableActual=actual&&!/^(رجوع|عودة|الخلف|عرض التفاصيل|عرض كل الخرائط)$/.test(actual);
+      const map=out.dataset.vh;
+      if(/^c:\d+$/.test(map||''))return usableActual?actual:'خريطتك الفيدية D'+map.slice(2);
+      const vedic={dasha:'خريطة فترات الداشا',ashtakavarga:'خريطة أشتاكافارغا',shadbala:'خريطة شادبالا',pratyantar:'خريطة البراتيانتار داشا',sade:'خريطة سادي ساتي',nak:'خريطة الناكشاترا',lunar:'خريطة الناكشاترا',varshaphala:'خريطة فارشافالا السنوية',year:'الخريطة الفيدية السنوية','c:moon':'خريطة القمر الفيدية','c:sun':'خريطة الشمس الفيدية',hub:'خريطتك الفيدية'};
+      return vedic[map]||maps[model.code]||(usableActual?actual:'')||maps[eamNames[sec.dataset.eamPage]]||'خريطتك الفلكية';
+    }
+    return c.title;
+  }
   function build(c,form,out,sec,model){
     const card=el('header','aq-result-banner');card.dataset.aqrb=c.out;
     const heading=el('h2','',model.name||model.type);heading.dir='auto';card.append(heading);
@@ -946,18 +984,38 @@
       }
       return card;
     }
-    if(model.pair.length){
-      const pairs=el('div','aqrb-people');
-      for(const person of model.pair){
-        const p=el('div','aqrb-person'), title=el('strong','',person.part);
-        p.append(title);
-        if(person.name){const name=el('span','',person.name);name.dir='auto';p.append(name)}
-        const detail=el('span','aqrb-person-detail'), d=el('bdi','',person.date);
-        d.dir='ltr';if(person.date)detail.append(d,document.createTextNode(' · '));
-        detail.append(document.createTextNode(person.gender));p.append(detail);pairs.append(p);
-      }
-      card.append(pairs,ctrl,status);
-    }else card.append(facts,ctrl,status);
+    // All other chart families use the same flat profile as Matrix. Keep
+    // native edit/reveal and export handlers, especially paired chart forms.
+    card.classList.add('aqrb-matrix-compact','aqrb-unified-compact');
+    heading.textContent=unifiedResultTitle(c,sec,out,model);
+    heading.dir='rtl';
+    heading.style.setProperty('font-family','Cairo, IBM Plex Sans Arabic, sans-serif','important');
+    const intro=el('p','aqrb-matrix-intro',c.out==='cp-out'||c.out==='vm-out'?'تعرّفا على بيانات خريطتيكما، واستكشفا المعاني والتفاصيل في الأقسام التالية.':'تعرّف على تفاصيل خريطتك وقراءة كل قسم من الأقسام التالية.');
+    const profile=el('div','aqrb-matrix-profile'),details=el('dl','aqrb-matrix-details');
+    const edit=qs(ctrl,'[data-aqrb-action="edit"]'),fresh=qs(ctrl,'[data-aqrb-action="new"]');
+    const icon=(button,label,path)=>{
+      button.textContent='';
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      for(const [k,v] of Object.entries({viewBox:'0 0 24 24','aria-hidden':'true',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round'}))svg.setAttribute(k,v);
+      const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);svg.append(line);button.append(svg,el('span','',label));
+    };
+    icon(fresh,'إضافة خريطة جديدة','M12 5v14M5 12h14');
+    icon(btn,'حفظ الخريطة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
+    icon(edit,'تعديل','M14 5l5 5M4 20l4-1 12-12a2.1 2.1 0 0 0-3-3L5 16l-1 4Z');
+    edit.setAttribute('aria-label','تعديل بيانات الميلاد');
+    function row(label,value,button){
+      const r=el('div','aqrb-matrix-row'),dd=el('dd'),v=el('bdi','',value);v.dir=/^(تاريخ الميلاد|وقت الميلاد)$/.test(label)&&/^\d/.test(value)?'ltr':'auto';
+      dd.append(v);if(button)dd.append(button);r.append(el('dt','',label),dd);details.append(r);
+    }
+    for(const [i,p] of model.profile.entries()){
+      if(p.part){const group=el('div','aqrb-matrix-person-title');group.append(el('dt','',p.part),el('dd','',''));details.append(group);}
+      row('الاسم',p.name);
+      row('تاريخ الميلاد',p.date,i===0?edit:null);
+      if(p.time)row('وقت الميلاد',p.time);
+      if(p.place)row('مكان الميلاد',p.place);
+      if(p.gender)row('الجنس',p.gender);
+    }
+    profile.append(details,ctrl,status);card.append(intro,profile);
     return card;
   }
   // Existing native-page copy is the source of truth. This registry mirrors
@@ -1399,8 +1457,7 @@
   const legacyDisplay=new WeakMap();
   function suppressLegacy(n,c){
     n.setAttribute('data-aqrb-legacy','');
-    if(!((c.out==='mresult'&&n.matches('.aqm-header:has(#aqm-btn-story)'))||
-         (c.out==='lpresult'&&n.matches('.aq-lp-edit,[data-lpj-edit],.lpt-dl'))))return;
+    // Inline important wins over older per-tool !important skins. Restore the exact display value on returning to the form.
     if(!legacyDisplay.has(n))legacyDisplay.set(n,[n.style.display,n.style.getPropertyPriority('display')]);
     if(n.style.display!=='none'||n.style.getPropertyPriority('display')!=='important')n.style.setProperty('display','none','important');
   }
@@ -1410,8 +1467,32 @@
     if(!old)return;
     n.style.setProperty('display',old[0],old[1]);legacyDisplay.delete(n);
   }
+  function syncIndependentReportProfiles(){
+    // These two paid-reading products have their own controls and delivery
+    // flows. Only make their existing result header/data legible; never
+    // call reveal(), exportCard() or install a second payment/report handler.
+    const tail=by('kt-result'),banner=qs(tail,'.kt-banner');
+    if(shown(tail)&&banner&&!banner.hasAttribute('data-aqrb-report-profile')){
+      banner.setAttribute('data-aqrb-report-profile','');
+      const heading=qs(banner,'.kt-bk'),name=qs(banner,'.kt-bn'),numbers=qs(banner,'.b3-kt-tri');
+      if(heading){heading.setAttribute('role','heading');heading.setAttribute('aria-level','2');}
+      if(name&&numbers){
+        const facts=el('dl','aqrb-report-facts');
+        const nr=el('div'),nameValue=el('dd');name.textContent=val('kt-name',true)||'بدون اسم';nameValue.append(name);nr.append(el('dt','','الاسم'),nameValue);
+        const dr=el('div'),dateValue=el('dd'),birth=el('bdi','',date('kt-date').split('-').reverse().join('-')||'—');birth.dir='ltr';dateValue.append(birth);dr.append(el('dt','','تاريخ الميلاد'),dateValue);
+        facts.append(nr,dr);numbers.before(facts);
+      }
+    }
+    const year=by('y27-result'),yearBanner=qs(year,'.y27-banner');
+    if(shown(year)&&yearBanner&&!yearBanner.hasAttribute('data-aqrb-report-profile')){
+      yearBanner.setAttribute('data-aqrb-report-profile','');
+      const labels=['تاريخ الميلاد','مكان الميلاد','وقت الميلاد'];
+      qa(yearBanner,'.y27b-m > span').forEach((n,i)=>{if(labels[i]){n.dataset.aqrbReportLabel=labels[i];n.setAttribute('aria-label',labels[i]+': '+text(n));}});
+    }
+  }
   function sync(){
     syncFormUI();
+    syncIndependentReportProfiles();
     const c=lookup();
     for(const pending of qa(document,'[data-aq-num-pending]')){
       if(pending.id!==c?.out&&pending.hidden){finishNumPaint(pending,pending.closest('section.sec,section[data-matrix-flow]')||pending.closest('section'));pending.removeAttribute('data-aq-num-ready')}
@@ -1457,7 +1538,14 @@
     if(isLifePath(c))prepareLifeReadings(out);
     const model=data(c,out,sec,f),key=JSON.stringify(model);
     let card=mount?.card;
-    if(!card?.isConnected||mount.key!==key||(isMatrix(c)&&matrixMap(out)&&!matrixMap(out).hasAttribute('data-aqrb-matrix-flat'))){card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});}
+    if(!card?.isConnected||mount.key!==key||(isMatrix(c)&&matrixMap(out)&&!matrixMap(out).hasAttribute('data-aqrb-matrix-flat'))){
+      card?.remove();card=build(c,f,out,sec,model);out.before(card);views.set(out,{key,card});
+      // The native calculator scrolls to its result before the adapter inserts
+      // the summary. Reveal the new heading once, not on later reading changes.
+      if(!mount&&card.classList.contains('aqrb-unified-compact'))requestAnimationFrame(()=>{
+        if(card.isConnected&&shown(out)&&views.get(out)?.card===card)card.scrollIntoView({block:'start',behavior:'instant'});
+      });
+    }
     for(const x of qa(sec,c.legacy)){
       // Existing controls retain their handlers for the legacy form and native image export.
       if(x!==card&&!x.contains(card))suppressLegacy(x,c);
