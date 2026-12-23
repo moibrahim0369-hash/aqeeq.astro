@@ -58,6 +58,17 @@ async function worker(){
     assert(await h.isVisible(),'guide title hidden');
     const section=page.locator('#'+c.target);
     assert(await section.locator('form').count()>=1,'calculator form missing');
+    if(c.slug==='saju'&&c.width===390){
+     await page.getByLabel('اليوم',{exact:true}).selectOption({label:'15'});
+     await page.getByLabel('الشهر',{exact:true}).selectOption({label:'مايو'});
+     await page.getByLabel('السنة',{exact:true}).selectOption({label:'1994'});
+     await page.getByLabel('لا أعرف وقت ميلادي').check();
+     await page.getByRole('button',{name:'احسب أعمدتي'}).click();
+     await page.locator('#sj-result').waitFor({state:'visible',timeout:15000});
+     await page.locator('#saju h1.aqhero-title').waitFor({state:'hidden',timeout:5000});
+     assert((await page.locator('#sj-result').innerText()).includes('1994/05/15'),'test result date');
+     console.log('PASS saju result view (authored introduction hidden)');
+    }
     console.log('PASS',c.slug,c.width,state.title);
    }catch(e){const reason=String(e?.message||e).slice(0,1400);failures.push([c.slug,c.width,reason]);console.error('FAIL',c.slug,c.width,reason);}
   }
