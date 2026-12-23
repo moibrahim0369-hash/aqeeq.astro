@@ -86,9 +86,9 @@ def numerology_first_paint(page, slug):
     if slug not in NUMEROLOGY_FIRST_PAINT:
         return page
     def version(name):
-        return hashlib.sha256((ROOT / "assets/js" / name).read_bytes()).hexdigest()[:16]
-    prefix = '<link id="aqrb-early-css" rel="stylesheet" href="/assets/css/chart-result-banner.css?v=20261214-layout-lock">' + '<script src="/assets/js/native-opening.js?v=sha256-' + version("native-opening.js") + '"></script>'
-    suffix = '<script id="aq-num-first-paint-entry">document.getElementById("aqrb-early-css").id="aqrb-css";</script><script defer src="/assets/js/chart-result-banner.js?v=sha256-' + version("chart-result-banner.js") + '"></script>'
+        return hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:16]
+    prefix = '<link id="aqrb-early-css" rel="stylesheet" href="/assets/css/chart-result-banner.css?v=sha256-' + version("css/chart-result-banner.css") + '">' + '<script src="/assets/js/native-opening.js?v=sha256-' + version("js/native-opening.js") + '"></script>'
+    suffix = '<script id="aq-num-first-paint-entry">document.getElementById("aqrb-early-css").id="aqrb-css";</script><script defer src="/assets/js/chart-result-banner.js?v=sha256-' + version("js/chart-result-banner.js") + '"></script>'
     result, count = re.subn(r'<script src="[^"]*web-navigation\.js(?:\?[^"]*)?"></script>', lambda m: prefix + m[0] + suffix, page, count=1)
     if count != 1:
         raise ValueError("Missing numerology navigation entry: " + slug)
