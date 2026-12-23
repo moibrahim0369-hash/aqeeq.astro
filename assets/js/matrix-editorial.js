@@ -6,7 +6,7 @@
  const q=(n,s)=>n?.querySelector(s);
  const mk=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
  const records=new WeakMap(),watched=new WeakSet();
- const supplement=new Set(['aqm-sec-money_line','aqm-sec-love_line','aqm-sec-talents','aqm-sec-father_line','aqm-sec-mother_line','aqm-sec-ancestral_programs','aqm-sec-purposes','aqm-sec-children_line']);
+ const supplement=new Set(['aqm-sec-money_line','aqm-sec-love_line','aqm-sec-talents','aqm-sec-father_line','aqm-sec-mother_line','aqm-sec-ancestral_programs','aqm-sec-purposes','aqm-sec-children_line','aqm-sec-transformation_rx']);
  const slots={
   'aqm-sec-center':[{position:'core',key:'core',title:'الجوهر ومنطقة الراحة',click:true},{position:'core_intimacy',key:'core',title:'الجسد والرغبة والحميمية لدى البالغين',adultOnly:true,click:false}],
   'aqm-sec-personal':[{position:'personal',key:'personal_A',title:'الشخصية والصورة الخارجية',click:true}],
@@ -45,6 +45,11 @@
    {position:'children_care',badgeIndex:0,title:'طاقة الأبناء والرعاية',click:false},
    {position:'children_generation',badgeIndex:1,title:'مفتاح التواصل بين الأجيال',click:false}
   ],
+  'aqm-sec-transformation_rx':[
+   {position:'transformation_balance',badgeIndex:0,title:'التوازن بين العلاقات والموارد',click:false},
+   {position:'transformation_sky',badgeIndex:1,title:'محور السماء · القيم والاتجاه الداخلي',click:false},
+   {position:'transformation_earth',badgeIndex:2,title:'محور الأرض · التنفيذ في الواقع',click:false}
+  ],
   'aqm-sec-purposes':[
    {position:'mission_personal',badgeIndex:0,title:'الرسالة الشخصية · 20–40 عامًا',click:false},
    {position:'mission_social',badgeIndex:1,title:'الرسالة الاجتماعية · 40–60 عامًا',click:false},
@@ -52,7 +57,7 @@
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','talents_sky','talents_actualization','talents_extension','talents_mother','talents_father','father_line','father_upper','father_lower','father_combined','mother_line','mother_upper','mother_lower','mother_combined','ancestral_programs','ancestry_root','ancestry_common','money','love','love_entry','mission','mission_personal','mission_social','mission_spiritual','age_cycles','chakra','children_line','children_care','children_generation','transformation_rx','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','forecast_day','forecast_week','forecast_month','forecast_year','personal','money_material','channel_balance','talents','talents_sky','talents_actualization','talents_extension','talents_mother','talents_father','father_line','father_upper','father_lower','father_combined','mother_line','mother_upper','mother_lower','mother_combined','ancestral_programs','ancestry_root','ancestry_common','money','love','love_entry','mission','mission_personal','mission_social','mission_spiritual','age_cycles','chakra','children_line','children_care','children_generation','transformation_rx','transformation_balance','transformation_sky','transformation_earth','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -336,9 +341,9 @@
  window.AqMatrixEditorial={getReading,getTailReading,getProgramReading,prepare,watch};
  const css=mk('style');css.id='aq-matrix-editorial-css';css.textContent=`
  @layer aq-calculator-opening {
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes,#aqm-sec-children_line) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes,#aqm-sec-children_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
- html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes,#aqm-sec-children_line) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes,#aqm-sec-children_line,#aqm-sec-transformation_rx) > .aqm-acc-body[data-aq-editorial-mode=replace] > :not(.aqm-editorial-unit,.aqm-inline-footer){display:none!important}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes,#aqm-sec-children_line,#aqm-sec-transformation_rx) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit{display:block;direction:rtl;text-align:right;min-width:0}
+ html body #mresult :is(#aqm-sec-center,#aqm-sec-personal,#aqm-sec-money_line,#aqm-sec-love_line,#aqm-sec-talents,#aqm-sec-father_line,#aqm-sec-mother_line,#aqm-sec-ancestral_programs,#aqm-sec-purposes,#aqm-sec-children_line,#aqm-sec-transformation_rx) > .aqm-acc-body[data-aq-editorial-managed] .aqm-editorial-unit .aqm-g-p{white-space:normal;overflow-wrap:break-word}
  html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title,
  html body #mresult #aqm-sec-karmic_tail > .aqm-acc-body[data-aq-tail-exact] .aqm-g-tail-title ~ *{display:none!important}
  html body #mresult #aqm-sec-composite_programs > .aqm-acc-body[data-aq-composite-exact=true] > .aqm-content-grid{display:none!important}
