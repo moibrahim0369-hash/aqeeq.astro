@@ -19,7 +19,7 @@ const legacySample={positions:{
    if(url.includes('/functions/v1/astro-content')&&r.request().method()==='POST'){
     const b=r.request().postDataJSON();const files={};
     for(const path of b?.paths||[]){
-     const m=/^matrix\/editorial\/individual\/(core|personal|money|money_material|channel_balance)-(\d+)\.json$/.exec(path);
+     const m=/^matrix\/editorial\/individual\/(core|core_intimacy|personal|money|money_material|channel_balance)-(\d+)\.json$/.exec(path);
      if(m)files[path]=preview?{locked:true,hook:sample(m[1],Number(m[2]),true)}:sample(m[1],Number(m[2]));
      else if(/^matrix\/gemini\/pos-\d+\.json$/.test(path))files[path]={...legacySample,number:Number(path.match(/pos-(\d+)/)[1])};
      else if(path==='matrix/gemini/tails.json')files[path]={tails:[]};
@@ -28,7 +28,7 @@ const legacySample={positions:{
    }
    if(/\/assets\/data\/matrix\/gemini\/pos-\d+\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...legacySample,number:Number(url.match(/pos-(\d+)/)[1])})});
    if(/\/assets\/data\/matrix\/gemini\/tails\.json/.test(url)&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({tails:[]})});
-   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|personal|money|money_material|channel_balance)-(\d+)\.json/.exec(url);
+   const m=/\/assets\/data\/matrix\/editorial\/individual\/(core|core_intimacy|personal|money|money_material|channel_balance)-(\d+)\.json/.exec(url);
    if(m&&url.startsWith(base))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(sample(m[1],Number(m[2]),preview))});
    return url.startsWith(base)||/^(blob|data):/.test(url)?r.continue():r.abort();
   });
@@ -43,16 +43,18 @@ const legacySample={positions:{
    await p.locator('#mresult[data-aq-num-ready]').waitFor({state:'visible',timeout:30000});
   }
   await calc(6,5,1999);
-  async function check(position='core'){
+  async function check(position='core',adult=true){
    const key=position==='core'?'core':'personal_A';
    const id=position==='core'?'center':'personal';
    const n=await p.locator('#mresult svg.aqm-svg [data-position='+key+']').getAttribute('data-arcana');
    const section=p.locator('#aqm-sec-'+id);await section.locator('.aqm-acc-header').click();
    const unit=section.locator('.aqm-editorial-unit');await unit.waitFor({state:'visible',timeout:20000});
-   assert.ok((await unit.locator('.aqm-slot-title').textContent()).includes('الأركانا '+n));
-   assert.equal(await unit.locator('.aqm-g-h1').textContent(),'عنوان تجريبي للموضع '+position);
+   const part=unit.locator('[data-aq-editorial-role='+position+']');
+   assert.ok((await part.locator('.aqm-slot-title').textContent()).includes('الأركانا '+n));
+   assert.equal(await part.locator('.aqm-g-h1').textContent(),'عنوان تجريبي للموضع '+position);
+   if(position==='core'){const sex=unit.locator('[data-aq-editorial-role=core_intimacy]');assert.equal(await sex.count(),adult?1:0,'adult-only companion');if(adult)assert.equal(await sex.locator('.aqm-g-h1').textContent(),'عنوان تجريبي للموضع core_intimacy');}
    assert.equal(await section.locator('.aqm-content-grid').isVisible(),false,'legacy grid must be hidden');
-   assert.equal(await unit.locator('.aqm-reflection').count(),preview?0:1);
+   assert.equal(await part.locator('.aqm-reflection').count(),preview?0:1);
    await section.locator('[data-aq-matrix-close]').click();assert.equal(await unit.isVisible(),false);
    return n;
   }
@@ -97,6 +99,7 @@ const legacySample={positions:{
   await p.locator('#aqm-sec-money_line [data-aq-matrix-close]').click();
   await p.locator('[data-aqrb-action=new]:visible').click();await calc(8,7,1994);
   const updated=await check();assert.notEqual(old,updated);const updatedPersonal=await check('personal');assert.notEqual(oldPersonal,updatedPersonal);await moneyCheck();
+  await p.locator('[data-aqrb-action=new]:visible').click();await calc(6,7,2022);await check('core',false);
   assert.deepEqual(errors,[]);console.log('PASS editorial center, personal and money',width,preview?'guest preview':'full',old,updated);
   await ctx.close();
  }

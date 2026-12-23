@@ -8,7 +8,7 @@
  const records=new WeakMap(),watched=new WeakSet();
  const supplement=new Set(['aqm-sec-money_line']);
  const slots={
-  'aqm-sec-center':[{position:'core',key:'core',title:'الجوهر ومنطقة الراحة',click:true}],
+  'aqm-sec-center':[{position:'core',key:'core',title:'الجوهر ومنطقة الراحة',click:true},{position:'core_intimacy',key:'core',title:'الجسد والرغبة والحميمية لدى البالغين',adultOnly:true,click:false}],
   'aqm-sec-personal':[{position:'personal',key:'personal_A',title:'الشخصية والصورة الخارجية',click:true}],
   'aqm-sec-money_line':[
    {position:'money',key:'money',title:'نقطة المال والعمل',click:true},
@@ -17,7 +17,7 @@
   ]
  };
  const chartSelector=Object.values(slots).flat().filter(x=>x.click).map(x=>'#mresult svg.aqm-svg [data-position='+x.key+']').join(',');
- const allowed=new Set(['core','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
+ const allowed=new Set(['core','core_intimacy','personal','money_material','channel_balance','talents','father_line','mother_line','ancestral_programs','money','love','mission','age_cycles','chakra','children_line','transformation_rx','composite_programs']);
  const validNumber=n=>Number.isInteger(n)&&n>=1&&n<=22;
  function valid(data,position,number){
   return data&&data.schemaVersion===1&&data.mode==='individual'&&data.position===position&&data.number===number
@@ -33,6 +33,33 @@
   return data;
  }
  function name(number){try{return (window.AqeeqMatrixMethodAdapter||window.MatrixMethodAdapter)?.getArcanaInfo(number)?.name||''}catch{return ''}}
+ // The original engine has no dedicated sexual-energy calculation. This
+ // editorial companion uses the same core number, only for adult birth dates.
+ function adultChart(out){
+  const marks=[...out.querySelectorAll('.aqm-meta-pill')];
+  let b=marks.map(n=>n.textContent.match(/(?:^|\s)(\d{4})-(\d{2})-(\d{2})(?:$|\s)/)).find(Boolean);
+  if(!b)return false;
+  const [y,m,d]=b.slice(1).map(Number),now=new Date();
+  const age=now.getFullYear()-y-((now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d))?1:0);
+  return Number.isInteger(age)&&age>=18&&m>=1&&m<=12&&d>=1&&d<=31;
+ }
+ const poles={
+  8:['النور في العدالة ليس مجرد صواب','لماذا يصعب الاعتراف بخطأ صغير أحيانًا؟'],
+  9:['قوة المسافة حين تختارها بوعي','حين تحميك الإجابة من أن تخوض التجربة'],
+  10:['عجلة الحظ: السكينة داخل الحركة','هل تنتظر الفرصة أم تعفي نفسك من القرار؟'],
+  11:['القوة التي ترتاح إليها حين لا يقف شيء في طريقك','متى صار التحمل إثباتًا لقيمتك؟'],
+  12:['موهبة المعلّق: رؤية ما غاب عن الآخرين','منح الخدمة ثمنًا للحب'],
+  13:['التجدد بوصفه موهبة لا عقوبة','السكوت ثم القطع دفعة واحدة'],
+  14:['الاعتدال: الانسجام من غير محو الاختلاف','متى تدفع من صدقك مقابل هدوء الغرفة؟'],
+  19:['في منطقة النور: حين يكون الدفء متاحًا دون مقابل','حين يتحول الضوء إلى منافسة']
+ };
+ function editorialHeading(entry,number,title){
+  if(entry.position!=='core')return title;
+  const pair=poles[number]||[];
+  if(/^(?:قطب )?النور(?:[ |:]|$)/.test(title)||title===pair[0])return 'في الموجب (+) · '+title;
+  if(/^(?:قطب )?الظل(?:[ |:]|$)/.test(title)||title===pair[1])return 'في السالب (−) · '+title;
+  return title;
+ }
  function render(body,entries,numbers,data){
   q(body,':scope > .aqm-editorial-unit')?.remove();
   const reading=mk('section','aqm-editorial-unit');reading.dir='rtl';
@@ -42,7 +69,7 @@
    const part=mk('section','aqm-editorial-part');part.dataset.aqEditorialRole=entry.position;
    const heading=mk('h4','aqm-slot-title',entry.title+' · الأركانا '+number+(name(number)?' · '+name(number):''));
    part.append(heading);
-   for(const block of record.blocks)part.append(mk(block.k==='h2'?'h5':'p',block.k==='h2'?'aqm-g-h1':'aqm-g-p',block.t.trim()));
+   for(const block of record.blocks)part.append(mk(block.k==='h2'?'h5':'p',block.k==='h2'?'aqm-g-h1':'aqm-g-p',block.k==='h2'?editorialHeading(entry,number,block.t.trim()):block.t.trim()));
    if(!record.preview&&typeof record.reflection_question==='string'&&record.reflection_question.trim())part.append(mk('p','aqm-g-p aqm-reflection',record.reflection_question.trim()));
    if(record.preview)part.append(mk('p','aqm-g-p aqm-pending-note','هذه قراءة مختصرة. سجّل الدخول لاستكمال القراءة وفق إتاحة حسابك.'));
    reading.append(part);
@@ -51,8 +78,8 @@
  }
  function prepare(item){
   // Only editorially completed individual slots are managed.
-  const entries=slots[item?.id];if(!entries||!item.closest('#mresult'))return false;
-  const out=item.closest('#mresult'),numbers=entries.map(e=>Number(q(out,'svg.aqm-svg [data-position='+e.key+']')?.getAttribute('data-arcana')));
+  const allEntries=slots[item?.id];if(!allEntries||!item.closest('#mresult'))return false;
+  const out=item.closest('#mresult'),entries=allEntries.filter(e=>!e.adultOnly||adultChart(out)),numbers=entries.map(e=>Number(q(out,'svg.aqm-svg [data-position='+e.key+']')?.getAttribute('data-arcana')));
   const signature=numbers.join(',');
   const body=q(item,':scope > .aqm-acc-body');if(!body||!numbers.every(validNumber))return false;
   const augment=supplement.has(item.id);
