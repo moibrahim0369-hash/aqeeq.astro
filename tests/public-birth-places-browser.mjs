@@ -50,18 +50,25 @@ async function account(){
  }
  console.log('Synthetic account and onboarding country/city validation passed (no real account access).');
 }
+const failures=[];
+async function run(label,fn){try{await fn()}catch(e){failures.push(label);console.error('FAIL',label,String(e?.message||e).slice(0,2000))}}
+page.setDefaultTimeout(12000);
 try{
- await account();
- await birthForm('/natal-chart/',['f-city'],'#result');
- await birthForm('/gene-keys/',['gk-f-city'],'#gk-out');
- await birthForm('/vedic-chart/',['eam-b-city'],'#eam-content .eam-chart, #eam-content svg');
- await birthForm('/synastry/',['cp1-city','cp2-city'],'#cp-out');
+ await run('profile',account);
+ await run('natal',()=>birthForm('/natal-chart/',['f-city'],'#result'));
+ await run('gene-keys',()=>birthForm('/gene-keys/',['gk-f-city'],'#gk-out'));
+ await run('vedic',()=>birthForm('/vedic-chart/',['eam-b-city'],'#eam-content .eam-chart, #eam-content svg'));
+ await run('synastry',()=>birthForm('/synastry/',['cp1-city','cp2-city'],'#cp-out'));
+ await run('today',async()=>{
  await page.goto(BASE+'/today/',{waitUntil:'domcontentloaded'});await page.locator('#td-city-btn').click();
  await page.locator('#td-city-q').fill('+1');await page.locator('#td-city-list button').filter({hasText:'Canada'}).waitFor({state:'visible'});
  await page.locator('#td-city-list button').filter({hasText:'United States'}).waitFor({state:'visible'});
  await page.locator('#td-city-q').fill('الكيوم');await page.locator('#td-city-list').getByText(/لا توجد نتيجة/).waitFor();
  await page.locator('#td-city-q').fill('Fayoum');await page.locator('#td-city-list button').filter({hasText:'الفيوم'}).first().click();assert.match(await page.locator('#td-city-btn').innerText(),/الفيوم/);
- await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
+ });
+ await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
  assert.match(await page.locator('.aq-sky-place-note').innerText(),/الفيوم/);await loc.fill('الغيوم');await page.locator('.aq-sky-place-note').getByText(/لا توجد نتيجة/).waitFor();
+ });
+ if(failures.length)throw Error('Failed UI cases: '+failures.join(', '));
  console.log('Shared atlas UI and location validation smoke passed.');
 } finally {await browser.close()}
