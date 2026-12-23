@@ -282,7 +282,7 @@ def apply_unified_overlay(page, slug, root):
         if page.count(after) > 1 or page.count(before) != 1:
             raise ValueError(f"Native editorial overlay /{slug}/ anchor {i} changed; review before generating")
         page = page.replace(before, after, 1)
-    boot = "<style id=\"aq-unified-opening-guard\">html body section.sec[data-aq-unified-active] .aqhero-copy:has(>h2.aqhero-title):not(:has(>h1.aqhero-title)){display:none!important}</style><script defer src=\"/assets/js/unified-calculator-hero.js?v=20261224-2\"></script>"
+    boot = "<link rel=\"stylesheet\" href=\"/assets/css/unified-editorial-reading.css?v=20261224-green1\"><style id=\"aq-unified-opening-guard\">html body section.sec[data-aq-unified-active] .aqhero-copy:has(>h2.aqhero-title):not(:has(>h1.aqhero-title)){display:none!important}</style><script defer src=\"/assets/js/unified-calculator-hero.js?v=20261224-2\"></script>"
     if boot not in page:
         if page.count("<head>") != 1:
             raise ValueError(f"Missing unique native head for /{slug}/")
