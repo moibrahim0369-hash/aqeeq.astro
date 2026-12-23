@@ -5,7 +5,7 @@ const browser=await chromium.launch({args:['--no-sandbox']});
 let page;
 const picker=(id)=>page.locator('.aq-birth-picker').filter({has:page.locator('input.aq-birth-query')});
 async function city(id,query='Fayoum'){
- const q=page.locator('#'+id).locator('xpath=preceding-sibling::div[contains(@class,"aq-birth-picker")][1]'); await q.waitFor({state:'visible',timeout:25000});
+ const q=page.locator('#'+id).locator('xpath=preceding-sibling::div[contains(@class,"aq-birth-picker")][1]'); try{await q.waitFor({state:'visible',timeout:12000})}catch(e){console.log('Picker ancestor diagnostic',id,await q.evaluate(el=>{const rows=[];for(let n=el;n;n=n.parentElement)rows.push([n.tagName,n.id,n.className,n.hasAttribute('hidden'),getComputedStyle(n).display,getComputedStyle(n).visibility,n.style.display]);return rows}));throw e}
  await q.locator('input').fill('+20');await q.getByRole('button',{name:/مصر/}).first().waitFor();
  await q.getByRole('button',{name:/مصر/}).first().click();
  await q.locator('input').fill(query);
@@ -38,7 +38,7 @@ async function birthForm(path,ids,result){
  }
 }
 async function account(){
- await page.route(BASE+'/synthetic-profile-test',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html><body></body></html>'}));await page.goto(BASE+'/synthetic-profile-test');
+ await page.route(BASE+'/synthetic-profile-test',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>'}));await page.goto(BASE+'/synthetic-profile-test');
  await page.setContent('<form id="profile"><input id="profile-name" value="Synthetic"><select id="profile-birth-country"><option value="مصر">مصر</option></select><select id="profile-birth-city"><option value="الفيوم">الفيوم</option></select><button type="submit">حفظ</button></form><div id="first-run"><input id="fr-first" value="Synthetic"><input id="fr-last" value="Test"><select id="fr-country"><option value="مصر">مصر</option></select><select id="fr-city"><option value="الفيوم">الفيوم</option></select><button id="fr-save" type="button">حفظ</button></div>');
  await page.evaluate(()=>{window.profileSaves=0;window.firstRunSaves=0;document.querySelector('#profile').addEventListener('submit',e=>{e.preventDefault();window.profileSaves++});document.querySelector('#fr-save').addEventListener('click',()=>window.firstRunSaves++)});
  await page.addScriptTag({url:BASE+'/assets/js/public-birth-places.js'});
@@ -64,7 +64,7 @@ try{
  await run('today',async()=>{
  await page.goto(BASE+'/today/',{waitUntil:'domcontentloaded'});await page.locator('#td-city-btn').click();
  await page.locator('#td-city-q').fill('+1');await page.locator('#td-city-list button').filter({hasText:'Canada'}).waitFor({state:'visible'});
- await page.locator('#td-city-list button').filter({hasText:/United States$/}).first().waitFor({state:'visible'});
+ await page.locator('#td-city-list button').filter({hasText:/^الولايات المتحدة/}).first().waitFor({state:'visible'});
  await page.locator('#td-city-q').fill('الكيوم');await page.locator('#td-city-list').getByText(/لا توجد نتيجة/).waitFor();
  await page.locator('#td-city-q').fill('Fayoum');await page.locator('#td-city-list button').filter({hasText:'الفيوم'}).first().click();assert.match(await page.locator('#td-city-btn').innerText(),/الفيوم/);
  });
