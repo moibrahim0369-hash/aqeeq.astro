@@ -77,7 +77,34 @@
     const row=mk('div','aqmx-position');row.append(mk('span','',p.label),badge(p));
     if(p.section&&q(state.out,'#aqm-sec-'+p.section))row.append(btn('قراءة الموضع',()=>openReading(state,p.section),'aqmx-link'));body.append(row);
    }
-   body.append(note('تكرار الرقم يربط هذه المواضع في الرسم؛ لا يعني أن لها التفسير نفسه.'));d.append(body);panel.append(d);
+   body.append(note('تكرار الرقم يربط هذه المواضع في الرسم؛ لا يعني أن لها التفسير نفسه.'));
+   d.dataset.repetitionNumber=String(n);
+   const expanded=mk('section','aqmx-repeat-reading');expanded.dir='rtl';body.append(expanded);
+   let status='idle',attempt=0;
+   async function load(){
+    if(status==='pending'||status==='ready'||!d.isConnected)return;
+    status='pending';expanded.replaceChildren(note('جارٍ تحميل قراءة شفرة التكرار…'));
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+    try{
+     if(!window.AqMatrixEditorial?.getReading)throw Error('unavailable');
+     const data=await window.AqMatrixEditorial.getReading('repetition',n,{signal:controller.signal,retry:attempt});
+     if(!d.isConnected)return;
+     status='ready';
+     expanded.replaceChildren(mk('h4','aqm-slot-title','قراءة شفرة التكرار · الطاقة '+n));
+     for(const block of data.blocks)expanded.append(mk(block.k==='h2'?'h5':'p',block.k==='h2'?'aqm-g-h1':'aqm-g-p',block.t.trim()));
+     const contexts=new Map();
+     for(const p of places){
+      const k=p.key;
+      const theme=k==='core'||k.startsWith('personal')||k.startsWith('axis_left')?'الهوية والاختيارات':k.startsWith('father')||k.startsWith('mother')||k==='ancestral_center'||k==='common_center'?'العائلة والسلالة':k==='money'||k==='year_C'||k.startsWith('axis_right')?'الموارد والعمل':k==='love'||k==='balance'?'العلاقات والتوازن':k.startsWith('tail')?'الأنماط والتجارب المتكررة':k.startsWith('talents')||k.startsWith('axis_top')?'المواهب والاتجاه الداخلي':'مواضع أخرى';
+      if(!contexts.has(theme))contexts.set(theme,[]);contexts.get(theme).push(p.label);
+     }
+     if(contexts.size>1){expanded.append(mk('h5','aqm-g-h1','أين تقارن هذه الطاقة في خريطتك؟'));for(const [theme,labels] of contexts)expanded.append(note(theme+' · '+labels.join('، ')));}
+     if(!data.preview&&typeof data.reflection_question==='string'&&data.reflection_question.trim())expanded.append(mk('p','aqm-reflection',data.reflection_question));
+     if(data.preview)expanded.append(note('هذه قراءة مختصرة وفق إتاحة حسابك.'));
+    }catch{if(!d.isConnected)return;status='failed';expanded.replaceChildren(note('تعذّر تحميل الإضافة. تبقى مواضع الخريطة متاحة أعلاه.'),btn('إعادة محاولة تحميل القراءة',()=>{attempt++;load()},'aqmx-outline'));}
+    finally{clearTimeout(timeout)}
+   }
+   d.addEventListener('toggle',()=>{if(d.open)load()});d.append(body);panel.append(d);
   }
  }
  const templates=[
@@ -215,6 +242,9 @@
  html body #mresult .aqmx-card-title small{display:block;color:#796b60;font:600 .75rem/1.7 Cairo,sans-serif}
  html body #mresult .aqmx-more{flex:none;color:#783047;background:#f8edf0;border:1px solid #e3c9cf;border-radius:8px;padding:6px 8px;font:750 .7rem/1.65 Cairo,sans-serif}
  html body #mresult .aqmx-card-body{border-top:1px solid #e1cfad;padding:12px}
+ html body #mresult .aqmx-repeat-reading{border-top:1px solid #d6bd82;margin-top:1rem;padding-top:1rem;text-align:right;min-width:0} 
+ html body #mresult .aqmx-repeat-reading .aqm-g-p{white-space:normal;overflow-wrap:break-word;line-height:1.9} 
+ html body #mresult .aqmx-repeat-reading .aqm-g-h1{color:#682136;margin-top:1rem;font-weight:700}
  html body #mresult .aqmx-position{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;padding:10px 0;border-bottom:1px solid #efdfc3;font:700 .85rem/1.6 Cairo,sans-serif;color:#593d36}
  html body #mresult .aqmx-badge{display:inline-block;background:#faf4e5;border:1px solid #dec79a;border-radius:12px;color:#743549;padding:3px 8px;font:750 .73rem/1.5 Cairo,sans-serif}
  html body #mresult .aqmx-btn,html body #mresult .aqmx-outline,html body #mresult .aqmx-option,html body #mresult .aqmx-link{min-height:44px;font:750 .86rem/1.5 Cairo,sans-serif;cursor:pointer;border:1px solid #c6a363;border-radius:11px;padding:8px 12px!important;background:#f5e7c7;color:#65273b;box-shadow:none!important;transform:none!important;transition:none!important;white-space:normal;text-align:center}
