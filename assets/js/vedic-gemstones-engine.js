@@ -77,6 +77,9 @@ function compute({Astro,utcMs,lat,lon,nowMs=Date.now(),known=true}){
  const ascLongitude=norm(chart.asc-natal.ayanamsa),asc=sign(ascLongitude);
  return {known:true,utcMs,nowMs,asc,ascLongitude,moon:sign(natal.values.moon),ayanamsa:natal.ayanamsa,revision:natal.revision,dasha:dasha(natal.values.moon,utcMs,nowMs),planets:KEYS.map(key=>evaluate(key,natal.values[key],asc,transit.values[key],natal.values.moon))};
 }
+/* Classical whole-sign graha drishti; nodes vary by tradition and are excluded. */
+function aspectHouses(key){return key==='mars'?[4,7,8]:key==='jupiter'?[5,7,9]:key==='saturn'?[3,7,10]:key==='rahu'||key==='ketu'?[]:[7];}
+function aspectsTo(planets,target){return planets.filter(p=>p.key!==target.key&&aspectHouses(p.key).includes(house(target.sign,p.sign))).map(p=>({key:p.key,house:house(target.sign,p.sign)}));}
 function compare(a,b){
  if(!a||!b||a.key===b.key)return {kind:'invalid'};
  const ab=relation(a.key,b.key),ba=relation(b.key,a.key);
@@ -84,5 +87,5 @@ function compare(a,b){
  const kind=ab==='uncertain'||ba==='uncertain'?'uncertain':ab==='enemy'||ba==='enemy'?'review':!supported(a)||!supported(b)?'roleReview':ab==='friend'&&ba==='friend'?'conditional':'review';
  return {ab,ba,kind,conjunction:a.sign===b.sign,opposition:(a.sign-b.sign+12)%12===6};
 }
-return {KEYS,PLANETS,SIGNS,RULERS,RELATIONS,DIGNITY,role,dignity,evaluate,compute,compare,relation,house,dasha};
+return {KEYS,PLANETS,SIGNS,RULERS,RELATIONS,DIGNITY,role,dignity,evaluate,compute,compare,relation,house,dasha,aspectHouses,aspectsTo};
 });
