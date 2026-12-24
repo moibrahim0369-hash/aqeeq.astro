@@ -23,12 +23,16 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  await page.locator('.ni-candidate-latin').first().fill('AQEEQ');
  await page.locator('details.ni-option').filter({has:page.locator('#ni-asof')}).locator('summary').click();
  await page.locator('#ni-asof').fill('2026-12-24');
+ await fs.mkdir('artifacts/name-identity',{recursive:true});
+ await page.screenshot({path:'artifacts/name-identity/mobile-form.png',fullPage:true});
  await page.locator('#ni-submit').click();
  await page.locator('#ni-result').waitFor({state:'visible'}).catch(async e=>{throw Error('Identity result hidden; form message: '+await page.locator('#ni-error').textContent()+'; page errors: '+errors.join(' | ')+'; '+e.message)});
  assert.equal(await page.locator('#ni-form').isVisible(),false);
  const svg=page.locator('#ni-chart svg');assert.equal(await svg.count(),1);
+ await svg.screenshot({path:'artifacts/name-identity/mobile-chart.png'});
+ await page.screenshot({path:'artifacts/name-identity/mobile-result.png',fullPage:true});
  const label=await svg.textContent();assert(label.includes('9')&&label.includes('نور')&&label.includes('أحمد'));
- assert(await page.locator('#ni-accordions details').count()>=10);
+ assert(await page.locator('#ni-accordions details').count()>=10);assert.equal(await page.locator('#ni-purpose').count(),1);
  const actual=await page.evaluate(()=>AqeeqIdentityEngine.analyze({birthDate:'1996-06-14',birthName:'أحمد علي حسن',latinBirthName:'AHMAD ALI HASAN',currentName:'أحمد حسن',latinCurrentName:'AHMAD HASAN',aliasName:'نور',latinAliasName:'NOUR',asOf:'2026-12-24',purpose:'personal'}));
  assert.equal(actual.birth.lifePath.value,9);assert.equal(actual.names.birth.latin.expression.value,11);assert.equal(actual.names.alias.latin.expression.value,5);assert.equal(actual.names.alias.abjad.total,256);
  await svg.locator('[data-ni-target="original"]').click();await page.locator('#ni-original[open]').waitFor({state:'visible'});assert((await page.locator('#ni-original').textContent()).includes('AHMAD ALI HASAN'));assert((await page.locator('#ni-original').textContent()).includes('النضج بالطريقة العربية القديمة'));await page.locator('#ni-original .ni-close').click();assert.equal(await page.locator('#ni-original[open]').count(),0);
