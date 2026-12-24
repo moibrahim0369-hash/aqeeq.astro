@@ -122,6 +122,32 @@ async function test([route,formId,outId,title,wantsPlace]){
   // Confirm genuine rendered reading, not merely the new summary.
   const real=await page.locator('#'+outId).evaluate(n=>!!n.querySelector('svg,.aqm-shell,.sj-board,.kg-grid,.zw-grid,.nd-root,.lpt-svg,article,h2,h3'));
   if(!real)throw Error('No rendered native chart/reading');
+  if(outId==='sj-result'){
+   const chart=page.locator('svg.aq-saju-profile');
+   const values=await chart.evaluate(svg=>({pillars:[...svg.querySelectorAll('[data-sj-pillar]')].map(n=>({k:n.dataset.sjPillar,stem:n.dataset.sjStem,branch:n.dataset.sjBranch,hidden:n.dataset.sjHidden})),elements:[...svg.querySelectorAll('[data-sj-count]')].map(n=>+n.dataset.sjCount),total:+svg.dataset.sjTotal,master:svg.dataset.sjDayMaster,wallet:svg.dataset.sjWallet}));
+   const expected=await page.evaluate(()=>AqSaju.compute(Astronomy,{year:1996,month:6,day:14,hour:10,minute:15,utcOffset:Number(document.getElementById('sj-tz').value)}));
+   if(values.pillars.length!==4||values.total!==8||values.pillars.some(p=>p.stem!==expected.pillars[p.k].stemInfo.han||p.branch!==expected.pillars[p.k].branchInfo.han||!p.hidden)||JSON.stringify(values.elements)!==JSON.stringify(expected.elements))throw Error('Incorrect Saju vector values '+JSON.stringify(values));
+   const wallets=['أخضر داكن','أحمر داكن','بني جملي','أبيض أو فضي','أزرق داكن'];
+   if(values.master!==expected.dayMaster.ar||values.wallet!==wallets[expected.dayMaster.el])throw Error('Wrong fixed wallet color');
+   const sections=page.locator('#sj-result .sj-acc');
+   if(await sections.count()<9)throw Error('Missing Saju interpretations');
+   for(const a of await sections.all()){const head=a.locator('summary'),body=a.locator('.sj-acc-body');if(await body.isVisible())throw Error('Saju section starts open');await head.click();await body.waitFor({state:'visible',timeout:5000});await a.locator('.sj-close-detail').click();await body.waitFor({state:'hidden',timeout:5000});}
+   const box=await chart.boundingBox();if(!box||box.width>390||box.height<box.width*1.5)throw Error('Saju chart mobile overflow');
+   await chart.locator('[data-sj-pillar="day"]').click();await page.locator('[data-sj-reading="pillars"][open]').waitFor({state:'visible'});
+   await chart.locator('[data-sj-target="wallet"]').focus();await page.keyboard.press('Enter');await page.locator('[data-sj-reading="wallet"][open]').waitFor({state:'visible'});
+   await page.evaluate(()=>{window.__sjExportLabels=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(txt,...args){window.__sjExportLabels.push(String(txt));return fill.call(this,txt,...args)}});
+   const downloadPromise=page.waitForEvent('download',{timeout:20000});await card.locator('[data-aqrb-action=download]').click();
+   const png=await downloadPromise;const bytes=fs.readFileSync(await png.path());
+   if(bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==1920||bytes.readUInt32BE(20)<3200)throw Error('Saju PNG missing or low resolution');
+   const labels=await page.evaluate(()=>window.__sjExportLabels);
+   for(const label of ['ملخص خريطة الساجو','سيد يوم الميلاد','لون المحفظة المقترح',values.wallet,'عقيق أسترو'])if(!labels.includes(label))throw Error('Missing exported Saju fact '+label);
+   await card.locator('[data-aqrb-action=edit]').first().click();await page.locator('#sj-form').waitFor({state:'visible'});
+   await page.locator('#sj-notime').check();
+   await page.locator('#sj-form').evaluate(f=>f.requestSubmit(f.querySelector('button[type=submit]')));
+   await chart.waitFor({state:'visible',timeout:15000});
+   if(await chart.getAttribute('data-sj-total')!=='6'||await chart.locator('[data-sj-pillar="hour"][data-sj-missing="1"]').count()!==1)throw Error('Unknown time incorrectly generates hour pillar');
+   console.log('PASS Saju vector 4 pillars, hidden stems, 5 elements, fixed wallet, unknown time, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
+  }
   if(outId==='gk-out'){
    const chart=page.locator('svg.aq-gk-profile');
    const values=await chart.evaluate(svg=>({wheel:[...svg.querySelectorAll('[data-gk-gate]')].map(n=>+n.dataset.gkGate),spheres:[...svg.querySelectorAll('[data-gk-sphere]')].map(n=>({key:n.dataset.gkSphere,value:n.dataset.gkValue,label:n.dataset.gkLabel})),paths:svg.querySelectorAll('[data-gk-path]').length,highlight:[...svg.querySelectorAll('[data-gk-highlight]')].map(n=>+n.dataset.gkGate)}));
