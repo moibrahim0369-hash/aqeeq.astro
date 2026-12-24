@@ -1,0 +1,32 @@
+name: Vedic gemstone calculator
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'vedic-gemstones/**'
+      - 'assets/js/vedic-gemstones-*.js'
+      - 'assets/css/vedic-gemstones.css'
+      - 'tests/vedic-gemstones.test.mjs'
+      - '.github/workflows/vedic-gemstones-browser.yml'
+permissions:
+  contents: read
+jobs:
+  gemstones:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          npm install --prefix /tmp/aq-result-browser playwright@1.51.1
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 & 
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break || sleep 1; done
+          node tests/vedic-gemstones.test.mjs
