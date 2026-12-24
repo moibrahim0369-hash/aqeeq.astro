@@ -1,0 +1,35 @@
+name: Asian editorial readings browser
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'saju/**'
+      - 'nine-star-ki/**'
+      - 'zi-wei-dou-shu/**'
+      - 'assets/js/*editorial-library.js'
+      - 'tests/asian-editorial-browser.test.mjs'
+      - '.github/workflows/asian-editorial-browser.yml'
+permissions:
+  contents: read
+jobs:
+  asian-editorial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium test runner
+        run: |
+          npm install --prefix /tmp/aq-result-browser playwright@1.51.1
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Assess actual Asian tool entry points
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/aq-result-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break || sleep 1; done
+          node tests/asian-editorial-browser.test.mjs
