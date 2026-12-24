@@ -9,6 +9,21 @@ const START = '<!-- aq-public-shell:start -->', END = '<!-- aq-public-shell:end 
 const CSS = '<link rel="stylesheet" href="/assets/css/public-reading-shell.css?v=20261216-public-reader">';
 const assetVersion = p => 'sha256-'+createHash('sha256').update(readFileSync(new URL('../..'+p,import.meta.url))).digest('hex').slice(0,16);
 export const PUBLIC_HEADER_ASSETS = '<link rel="stylesheet" href="/assets/css/public-forecast-header.css?v='+assetVersion('/assets/css/public-forecast-header.css')+'"><script defer src="/assets/js/public-forecast-header.js?v='+assetVersion('/assets/js/public-forecast-header.js')+'"></script>';
+// Shared public header assets are intentionally network-validated by sw.js.
+// The previous deployed pair remains compatible: its exact legacy HTML label
+// is updated by the shared runtime, while all original content and URLs remain
+// byte-identical. Newly generated pages still receive the latest fingerprints.
+const LEGACY_PUBLIC_HEADER_ASSETS = '<link rel="stylesheet" href="/assets/css/public-forecast-header.css?v=sha256-a6019c875442cadb"><script defer src="/assets/js/public-forecast-header.js?v=sha256-f39e821a2b385797"></script>';
+export function hasCompatiblePublicHeaderAssets(html){
+  const versions=html.match(/<link rel="stylesheet" href="\/assets\/css\/public-forecast-header\.css\?[^"]+">|<script defer src="\/assets\/js\/public-forecast-header\.js\?[^"]+"><\/script>/g)||[];
+  return versions.length===2 && [PUBLIC_HEADER_ASSETS,LEGACY_PUBLIC_HEADER_ASSETS].includes(versions.join(''));
+}
+export function normalizeLegacyPublicHeader(html){
+  if(!hasCompatiblePublicHeaderAssets(html)||!html.includes(LEGACY_PUBLIC_HEADER_ASSETS))return html;
+  // Only the known historical asset pair and exact link label may differ.
+  return html.replace(LEGACY_PUBLIC_HEADER_ASSETS,PUBLIC_HEADER_ASSETS)
+    .replace(/<!-- aq-public-shell:start -->[\s\S]*?<!-- aq-public-shell:end -->/,header=>header.replace('<span data-i18n-ar="انضم الآن" data-i18n-en="Join now">انضم الآن</span>','<span data-i18n-ar="دخول" data-i18n-en="Sign in">دخول</span>'));
+}
 export function publicHeaderAssets(html){return html.replace(/<link rel="stylesheet" href="\/assets\/css\/public-forecast-header\.css\?[^"]+">/g,'').replace(/<script defer src="\/assets\/js\/public-forecast-header\.js\?[^"]+"><\/script>/g,'').replace('</head>',PUBLIC_HEADER_ASSETS+'</head>');}
 function need(s,re,label) { const m=s.match(re); if(!m) throw Error('Missing '+label); return m[0]; }
 function absolute(fragment) {
