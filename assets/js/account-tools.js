@@ -25,7 +25,7 @@ const forms=[
 ];
 const byForm=new Map(forms.map(s=>[s[0],s]));
 let owner=null, profile=null, currentPlace=null, generation=0, started=false, scheduled=false, restored=false, loading=false, rows=[], libraryState='idle';
-const autoPlaces=new Set();
+const autoPlaces=new Map();
 const touched=new WeakSet(), fresh=new WeakSet(), automatic=new WeakMap(), submitted=new WeakMap(),pending=new WeakMap();
 const placeHooks=new Map();
 let prefOwner=null,prefs=null,prefTimer=null;
@@ -47,7 +47,7 @@ function setOwner(id){
  if(owner===id)return;
  generation++;owner=id;profile=null;prefOwner=null;prefs=null;clearTimeout(prefTimer);currentPlace=null;restored=false;rows=[];loading=false;libraryState='idle';
  // Clear only fields filled by this module, without resetting visitor-entered values.
- for(const spec of forms){const f=$(spec[0]);if(!f)continue;for(const e of f.querySelectorAll('input,select'))if(automatic.has(e)&&!touched.has(e)&&value(e)===automatic.get(e)){assign(e,e.type==='checkbox'?false:'');automatic.delete(e);}if(spec[6]&&autoPlaces.has(spec[6])){root.AqBirthAtlas?.clearSaved?.(spec[6]);placeHooks.get(spec[6])?.clear?.();autoPlaces.delete(spec[6]);}}
+ for(const spec of forms){const f=$(spec[0]);if(!f)continue;for(const e of f.querySelectorAll('input,select'))if(automatic.has(e)&&!touched.has(e)&&value(e)===automatic.get(e)){assign(e,e.type==='checkbox'?false:'');automatic.delete(e);}if(spec[6])clearAutoPlace(spec[6]);}
  renderLibrary();
 }
 function put(id,v,force=false){
@@ -77,6 +77,12 @@ function setPlace(id,p,force=false){
  if(hook)return hook.set(p,force);
  return !!root.AqBirthAtlas?.selectSaved?.(id,p,force);
 }
+function readPlace(id){return placeHooks.get(id)?.read?.()||root.AqBirthAtlas?.getSaved?.(id);}
+function clearAutoPlace(id){
+ const old=autoPlaces.get(id);if(!old)return;
+ if(!touched.has($(id))&&readPlace(id)?.id===old){const hook=placeHooks.get(id);if(hook)hook.clear?.();else root.AqBirthAtlas?.clearSaved?.(id);}
+ autoPlaces.delete(id);
+}
 function fill(spec){
  if(!profileOwner()||!profile?.date||new URLSearchParams(location.search).has('saved_chart'))return;
  const [fid,,d,n,t,u,c,z,child]=spec,f=$(fid);if(!f||!shown(f)||child||fresh.has(f))return;
@@ -87,13 +93,13 @@ function fill(spec){
  if(n)put(n, fid==='ni-form' ? [profile.firstName,profile.lastName].filter(Boolean).join(' ') : profile.name||'');
  if(u&&$(u)&&!touched.has($(u))){put(u,!!profile.noTime);}
  if(t&&!profile.noTime&&profile.time)put(t,profile.time);else if(t&&profile.noTime&&automatic.has($(t)))put(t,'');
- if(c&&currentPlace&&!touched.has($(c))){const existing=placeHooks.get(c)?.read?.()||root.AqBirthAtlas?.getSaved?.(c);if(existing?.id===currentPlace.id||setPlace(c,currentPlace))autoPlaces.add(c);}
+ if(c&&currentPlace&&!touched.has($(c))){const existing=readPlace(c);if(existing?.id===currentPlace.id||setPlace(c,currentPlace,!!existing&&autoPlaces.get(c)===existing.id))autoPlaces.set(c,currentPlace.id);}
  if(z&&currentPlace){const e=$(z),v=offset(profile,currentPlace);if(e&&v!==null&&!touched.has(e)){if(![...e.options].some(o=>o.value===String(v)))e.add(new Option(currentPlace.name+' ('+(v>=0?'+':'')+v+')',String(v)));put(z,String(v),true);}}
 }
 async function update(p,id){
  if(!id||!p?.date){if(id&&owner!==id)setOwner(id);profile=null;currentPlace=null;return}
- setOwner(id);profile={...p};schedule();const g=generation,place=await resolvePlace(p);if(g!==generation||profile?.date!==p.date||profile?.birthCity!==p.birthCity||profile?.country!==p.country)return;
- currentPlace=place;schedule();
+ setOwner(id);const changed=profile?.birthCity!==p.birthCity||profile?.country!==p.country;if(changed)currentPlace=null;profile={...p};schedule();const g=generation,place=await resolvePlace(p);if(g!==generation||profile?.date!==p.date||profile?.birthCity!==p.birthCity||profile?.country!==p.country)return;
+ currentPlace=place;if(!place&&changed)for(const id of autoPlaces.keys())clearAutoPlace(id);schedule();
 }
 function snapshot(){
  for(const spec of forms)fill(spec);
