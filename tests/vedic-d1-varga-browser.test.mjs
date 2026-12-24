@@ -136,32 +136,91 @@ async function d1(page,route,opts={}){
  console.log('PASS',route,opts.unknown?'unknown time':divisions.length+' divisions',page.viewportSize().width);
  return signatures;
 }
+// Every dedicated numbered Varga plus the two reference charts uses the
+// same intentional flat result wrapper. Check all actual route entry points.
+const standaloneRoutes=[
+ [2,'vedic-d2-hora'],[3,'vedic-d3-drekkana'],[4,'vedic-d4-chaturthamsha'],
+ [5,'vedic-d5-panchamsha'],[6,'vedic-d6-shashthamsha'],[7,'vedic-d7-saptamsha'],
+ [8,'vedic-d8-ashtamsha'],[9,'vedic-d9-navamsa'],[10,'vedic-d10-dashamsha'],
+ [11,'vedic-d11-ekadashamsha'],[12,'vedic-d12-dvadashamsha'],[16,'vedic-d16-shodashamsha'],
+ [20,'vedic-d20-vimshamsha'],[24,'vedic-d24-siddhamsha'],[27,'vedic-d27-bhamsha'],
+ [30,'vedic-d30-trimshamsha'],[40,'vedic-d40-khavedamsha'],[45,'vedic-d45-akshavedamsha'],
+ [60,'vedic-d60-shashtiamsha'],['moon','vedic-moon-chart'],['sun','vedic-sun-chart']
+];
+async function independent(page,n,route,primary,options={}){
+ await calculate(page,route,options);
+ const selector='#eam-result details[data-vh-g="c:'+n+'"].vc-detail-flat svg.vc-svg';
+ const panel=page.locator('#eam-result details[data-vh-g="c:'+n+'"].vc-detail-flat');
+ const chart=page.locator(selector);
+ await chart.waitFor({state:'visible',timeout:20000});
+ assert.equal(await panel.evaluate(p=>p.open),true,'Flat result wrapper must stay open');
+ assert.equal(await panel.evaluate(p=>p.closest('#eam-result').dataset.vh),'c:'+n,'Correct standalone chart selected');
+ const signature=await actual(page,selector);
+ assert.deepEqual(signature,await expected(page,n),'Independent chart vs existing engine '+n);
+ assert.equal(await chart.locator('.vc-house').count(),12);
+ const rect=await chart.boundingBox();
+ assert.ok(rect&&rect.width<=page.viewportSize().width&&rect.height>100,'Visible responsive chart '+n);
+ if(primary&&typeof n==='number')assert.deepEqual(signature,primary[n],'Independent/D1 result parity D'+n);
+ assert.equal(await page.locator('.aq-d1-vargas').count(),0,'Standalone must remain standalone');
+ const narrative=panel.locator('.vn-reading');
+ await narrative.locator('.vn-head').waitFor({state:'visible',timeout:20000});
+ if(options.unknown && typeof n==='number'){
+  await narrative.locator('.vn-limit').waitFor({state:'visible'});
+  assert.equal(await narrative.locator('.vn-house').count(),0,'Unknown time must not create personal house readings');
+ }else if([27,30,40,45,60].includes(n)){
+  assert.ok(await narrative.locator('.vn-precision-accept').isDisabled(),'Sensitive reading must wait for a timing margin');
+  assert.equal(await narrative.locator('.vn-house').count(),0);
+ }else{
+  assert.ok(await narrative.locator('.vn-house').count()>0,'Original house reading persists');
+ }
+ // Actual position disclosure still opens/closes, while its parent chart stays open.
+ if([2,9,10,60,'moon','sun'].includes(n)){
+  const positions=panel.locator('.vc-positions');
+  const summary=positions.locator('summary');
+  const wasOpen=await positions.evaluate(e=>e.open);
+  if(!wasOpen)await summary.click();
+  await positions.locator('.vc-rows').waitFor({state:'visible'});
+  assert.equal(await positions.locator('.vc-r').count(),9);
+  await summary.click();
+  await positions.locator('.vc-rows').waitFor({state:'hidden'});
+  assert.equal(await panel.evaluate(e=>e.open),true,'Nested close must not hide flat chart');
+  // Both original geometries retain the calculated placements.
+  const url=page.url();
+  await panel.locator('button[data-s="s"]').click();
+  await panel.locator('svg.vc-south').waitFor({state:'visible'});
+  assert.deepEqual(await actual(page,selector),signature);
+  await panel.locator('button[data-s="n"]').click();
+  await panel.locator('svg.vc-north').waitFor({state:'visible'});
+  assert.deepEqual(await actual(page,selector),signature);
+  assert.equal(page.url(),url);
+ }
+ console.log('PASS standalone visible and exact',route,options.unknown?'unknown time':page.viewportSize().width);
+}
 try{
  const mobile=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
  const primary=await d1(mobile,'vedic-chart');
- for(const [n,route] of [[2,'vedic-d2-hora'],[9,'vedic-d9-navamsa'],[10,'vedic-d10-dashamsha'],[60,'vedic-d60-shashtiamsha']]){
-  const other=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
-  await calculate(other,route);
-  const selector='#eam-result details[data-vh-g="c:'+n+'"] svg.vc-svg';
-  // This PR deliberately leaves separate Varga routes alone. Their current
-  // native disclosure may be hidden by pre-existing styles; compare the actual
-  // independently generated SVG data, and report whether it is visible.
-  const panel=other.locator('#eam-result details[data-vh-g="c:'+n+'"]');
-  await panel.waitFor({state:'attached',timeout:15000});
-  await other.locator(selector).waitFor({state:'attached',timeout:15000});
-  const active=await panel.evaluate(p=>p.closest('#eam-result').dataset.vh);
-  assert.equal(active,'c:'+n,'Independent route selected a different chart');
-  console.log('Standalone generated chart',route,'visible:',await other.locator(selector).isVisible());
-  assert.deepEqual(await actual(other,selector),primary[n],'Independent route equivalence D'+n);
-  assert.equal(await other.locator('.aq-d1-vargas').count(),0);
-  await other.close();
-  console.log('PASS standalone parity',route);
- }
  await mobile.close();
+ let cursor=0;
+ async function mobileWorker(){
+  for(;;){
+   const item=standaloneRoutes[cursor++];if(!item)return;
+   const other=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
+   try{await independent(other,item[0],item[1],primary);}
+   finally{await other.close();}
+  }
+ }
+ // Isolated browser contexts ensure independent fresh route data and storage.
+ await Promise.all([mobileWorker(),mobileWorker(),mobileWorker()]);
  const desktop=await browser.newPage({viewport:{width:1280,height:900},locale:'ar-EG'});
  await d1(desktop,'vedic-d1-rashi',{date:'1995-12-25',subset:[2,9,10,60]});
  await desktop.close();
+ const desktopStandalone=await browser.newPage({viewport:{width:1280,height:900},locale:'ar-EG'});
+ await independent(desktopStandalone,10,'vedic-d10-dashamsha',null,{date:'1995-12-25'});
+ await desktopStandalone.close();
  const unknown=await browser.newPage({viewport:{width:320,height:780},locale:'ar-EG'});
  await d1(unknown,'vedic-chart',{unknown:true});
  await unknown.close();
+ const unknownStandalone=await browser.newPage({viewport:{width:320,height:780},locale:'ar-EG'});
+ await independent(unknownStandalone,60,'vedic-d60-shashtiamsha',null,{unknown:true});
+ await unknownStandalone.close();
 }finally{await browser.close()}
