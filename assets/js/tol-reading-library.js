@@ -97,6 +97,9 @@
         const core=lib.cores[key], extra=lib.supplement[key];
         title(f,core.h); core.p.forEach(p=>para(f,p));
         title(f,'كيف يظهر هذا المعنى مع '+lib.signs[idx]+'؟'); para(f,lib.placements[key][idx]);
+        const stateText=card.querySelectorAll('.aqm-bn')[1]?.textContent.trim()||'';
+        const state=stateText==='قوة'?'strong':stateText.startsWith('تحد')?'weak':stateText==='محايدة'?'mid':null;
+        if(state && lib.conditions[key][state]) { title(f,key==='malkuth'?'لماذا يظهر الطالع محايدًا؟':'كيف تفهم الحالة الظاهرة في خريطتك؟'); para(f,lib.conditions[key][state]); }
         title(f,extra.h); para(f,extra.p);
         const peer=getNodeSign(chart,core.neighbor,lib);
         para(f,core.link+(peer>=0?' في خريطتك يظهر '+names[core.neighbor]+' في '+lib.signs[peer]+'؛ راجع قراءته عند مقارنة المعنيين.':''));

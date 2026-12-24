@@ -14,6 +14,7 @@ for (const k of keys) {
  assert.ok(lib.cores[k].p.join(' ').length>1000);
  for (const p of lib.placements[k]) { assert.ok(p.length>250); distinct.add(p); }
  assert.ok(lib.supplement[k].p.length>300);
+ assert.ok(lib.conditions[k].mid.length>400);
 }
 assert.equal(distinct.size,132);
 for(let p=11;p<=32;p++)assert.ok(lib.paths[p].length>300);
@@ -103,6 +104,9 @@ try {
      const idx=lib.signs.findIndex(s=>position.startsWith(s+' '));
      const reading=lib.placements[key][idx].split(/\n\n/)[0];
      assert.ok((await added.innerText()).includes(reading));
+     const stateText=(await card.locator('.aqm-bn').nth(1).innerText()).trim();
+     const state=stateText==='قوة'?'strong':stateText.startsWith('تحد')?'weak':'mid';
+     assert.ok((await added.innerText()).includes(lib.conditions[key][state]));
      assert.ok((await card.locator('.aqm-acc-body').innerText()).includes('موضع الكوكب في برجك'));
     }
     await card.locator('.tol-close-detail').click();
