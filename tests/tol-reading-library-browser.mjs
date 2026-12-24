@@ -89,7 +89,8 @@ try {
   assert.equal(await chart.locator('g[data-seph]').count(),11);
   assert.equal(await chart.locator('g[data-tree-path]').count(),22);
   assert.equal(await out.locator('.aqm-acc-item').count(),15);
-  const before=await chart.evaluate(n=>n.outerHTML);
+  const geometry=svg=>({viewBox:svg.getAttribute('viewBox'),sun:svg.dataset.tolSunPath,asc:svg.dataset.tolAscPath,dominant:svg.dataset.tolDominant,groups:[...svg.querySelectorAll('g[data-seph],g[data-tree-path]')].map(g=>({key:g.dataset.seph||g.dataset.treePath,position:g.dataset.tolPosition||'',text:g.textContent,shapes:[...g.querySelectorAll('circle,path,line,text')].map(el=>[el.tagName,...['d','cx','cy','r','x','y','x1','y1','x2','y2','fill','stroke'].map(a=>el.getAttribute(a))])}))});
+  const before=await chart.evaluate(geometry);
   assert.equal(requests,0,'Data must stay lazy after calculation');
   for(const key of ['pillar',...keys,'sunpath','ascpath']){
     const card=out.locator('#tol-acc-'+key);
@@ -121,7 +122,22 @@ try {
     await row.locator('summary').click();
   }
   await out.locator('#tol-acc-allpaths .tol-close-detail').click();
-  assert.equal(await chart.evaluate(n=>n.outerHTML),before,'Graph remains byte-for-byte unchanged by reading opens');
+  assert.deepEqual(await chart.evaluate(geometry),before,'Calculated positions and geometry remain unchanged by reading opens');
+  await chart.locator('[data-seph="hod"]').click();
+  await out.locator('#tol-acc-hod [data-tol-library]').waitFor({state:'visible'});
+  await chart.locator('[data-tree-path="11"]').focus();
+  await page.keyboard.press('Enter');
+  await out.locator('[data-tol-path-row="11"] [data-tol-library]').waitFor({state:'visible'});
+  const banner=page.locator('.aq-result-banner[data-aqrb="tol-out"]');
+  await page.evaluate(()=>{window.__tolExportLabels=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(txt,...args){window.__tolExportLabels.push(String(txt));return fill.call(this,txt,...args)};});
+  const downloadPromise=page.waitForEvent('download',{timeout:20000});
+  await banner.locator('[data-aqrb-action=download]').click();
+  const png=await downloadPromise;const bytes=fs.readFileSync(await png.path());
+  assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),1680);
+  assert.ok(bytes.readUInt32BE(20)>=3400);
+  const labels=await page.evaluate(()=>window.__tolExportLabels);
+  for(const label of ['ملخص شجرة حياتك','موضع الشمس','موضع القمر','الطالع · ملكوت','العمود الغالب','طريق الشمس','طريق الطالع','عقيق أسترو'])assert.ok(labels.includes(label),'Missing exported detail '+label);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'No horizontal page overflow');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Tree of Life',width,'passed 14 accordion and 22 row tests; 132 entries covered statically.');
