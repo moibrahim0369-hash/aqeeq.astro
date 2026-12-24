@@ -207,4 +207,32 @@ check('invalid inputs throw; no silent noon estimate or unsupported node fallbac
   assert.throws(()=>H.buildGraph([65],[]));
   assert.throws(()=>H.lonOf('Chiron',Date.UTC(2000,0,1)));
 });
+check('26 exact published substructures, 26 computed through tone, 24 through base, Variable PRR DRR',()=>{
+  const F=[["personality","Sun",30,16,31,32.8528200784683,[2,4,3,6,4]],["personality","Earth",210,16,31,32.8528200785195,[1,4,3,6,4]],["personality","Moon",330,14,17,58.26223738507,[63,4,1,5,2]],["personality","NorthNode",60,25,50,18.6121802577363,[12,4,3,4,2]],["personality","SouthNode",240,25,50,18.6121802577873,[11,4,3,4,2]],["personality","Mercury",30,24,7,6.94357474711353,[23,6,4,4,2]],["personality","Venus",60,27,58,53.8264273291488,[12,6,5,2,4]],["personality","Mars",30,23,24,56.8228071020974,[23,5,6,1,2]],["personality","Jupiter",240,8,30,48.1953592208015,[9,3,6,5,1]],["personality","Saturn",180,29,56,19.4802519418568,[50,4,5,5,5]],["personality","Uranus",240,7,58,0.490317341423179,[9,3,3,2,1]],["personality","Neptune",240,28,53,12.6291506676534,[10,1,5,1,3]],["personality","Pluto",180,27,37,24.3674009667689,[50,2,2,6,5]],["design","Sun",300,18,31,32.8528214493781,[13,6,4,5,3]],["design","Earth",120,18,31,32.8528214493781,[7,6,4,5,3]],["design","Moon",240,22,53,31.1942797480651,[11,1,2,5,2]],["design","NorthNode",90,3,30,3.99094526314911,[15,6,4,4,4]],["design","SouthNode",270,3,30,3.99094526314911,[10,6,4,4,4]],["design","Mercury",270,22,50,16.1302475436287,[61,3,2,3,1]],["design","Venus",330,11,23,36.4352669180516,[63,1,1,1,4]],["design","Mars",330,16,42,16.1736899000562,[63,6,5,1,4]],["design","Jupiter",240,7,31,38.158848915125,[9,2,6,3,2]],["design","Saturn",210,4,25,6.33336160927911,[28,3,4,3,5]],["design","Uranus",240,8,34,34.9304602149095,[9,4,1,1,3]],["design","Neptune",240,28,29,41.735911006399,[10,1,2,4,3]],["design","Pluto",180,29,30,59.4793504638915,[50,4,3,1,4]]];
+  const c=H.compute(Date.UTC(1983,4,7,16)), errors=[];
+  const digits=a=>[a.gate,a.line,a.color,a.tone,a.base];
+  for(const [side,body,sign,d,min,s,want] of F){
+    assert.deepEqual(digits(H.substructure(sign+d+min/60+s/3600)),want);
+    const a=c[side].find(x=>x.body===body);
+    assert.deepEqual(digits(a).slice(0,4),want.slice(0,4));
+    if(a.base!==want[4])errors.push(side+':'+body);
+    assert.equal(a.precision,'base-approximate');
+  }
+  assert.deepEqual(errors,['personality:Neptune','design:Neptune']);
+  assert.equal(c.variables.code,'PRR DRR');
+  for(const [key,color,tone] of [['determination',4,5],['environment',4,4],['motivation',3,6],['perspective',3,4]]){
+    assert.equal(c.variables[key].color,color);
+    assert.equal(c.variables[key].tone,tone);
+    assert.equal(c.variables[key].orientation,'right');
+  }
+});
+check('all 69,120 substructure midpoint bins, gate/line equivalence',()=>{
+  for(let i=0;i<69120;i++){
+    let x=302+(i+0.5)/192, a=H.substructure(x),b=H.gateLine(x);
+    assert.equal(a.gate,b.gate);assert.equal(a.line,b.line);
+    assert.equal(a.color,Math.floor(i/30)%6+1);
+    assert.equal(a.tone,Math.floor(i/5)%6+1);
+    assert.equal(a.base,i%5+1);
+  }
+});
 console.log('Human Design: '+checks+' test groups passed.');
