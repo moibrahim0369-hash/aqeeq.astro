@@ -11,6 +11,7 @@
  *   6. مزامنة فورية مع حاسبات خريطة الميلاد، مسار الحياة، ومصفوفة القدر
  */
 (function () {
+  window.AQ_AUTO_WELCOME=false;
   var AVATAR_BUCKET = 'avatars';
   var PROFILE_COLS = 'id, first_name, last_name, birth_date, birth_time, birth_time_unknown, birth_city, birth_country, avatar_path, profile_completed_at';
   var DISMISS_KEY = 'aqeeq_profile_prompt_dismissed_v1';
@@ -21,6 +22,95 @@
   var selectedAvatarFile = null;
   var isEditingProfile = false;
   var profileSavePending = false;
+  var journey = null, journeyPromise = null, profileLoadGeneration = 0, loadedOwner = null, loadingOwner = null;
+  var verifiedPlace = null, openingJourney = false;
+  var JOURNEY_DISMISS_PREFIX = 'aqeeq_profile_journey_v2_seen:';
+  var ownCache = null;
+  var PROFILE_CACHE_OWNER = "aqeeq_profile_cache_owner_v2";
+  // The signed-in account is the authoritative birth-data source, never a calculator or an unsaved edit.
+  window.AqeeqProfileSnapshot = function () {
+    if (currentUser || window.AqSession?.user) return currentProfile?.birth_date && ownCache ? { ...ownCache } : null;
+    return undefined;
+  };
+  function hasDate(p) { return !!(p && p.birth_date); }
+  function displayName(p,u) {
+    var meta = u && u.user_metadata || {};
+    return (meta.preferred_name || [p && p.first_name,p && p.last_name].filter(Boolean).join(' ') || meta.full_name || meta.name || '').trim();
+  }
+  function seenKey(u) { return JOURNEY_DISMISS_PREFIX + u.id; }
+  function markSeen(u) { if (!u) return; try { localStorage.setItem(seenKey(u),'1'); } catch (_) {} }
+  function hasSeen(u) { try { return localStorage.getItem(seenKey(u)) === '1'; } catch (_) { return false; } }
+  function goDashboard() {
+    if (location.pathname === '/' || location.pathname === '/index.html') location.hash = '#for-you';
+    else location.assign('/#for-you');
+  }
+  function restoreOwnedCache() {
+    if(!currentUser)return;
+    try{if(ownCache&&currentProfile?.birth_date)localStorage.setItem(LOCAL_CACHE_KEY,JSON.stringify(ownCache));else localStorage.removeItem(LOCAL_CACHE_KEY);}catch(_){}
+  }
+  function securePersonalChart() {
+    const context=window.AqeeqChartContext;
+    if(!context||context.__aqProfileOwnerGuard||typeof context.getMine!=='function')return;
+    const original=context.getMine;
+    context.getMine=function(){
+      if(currentUser||window.AqSession?.user){
+        if(!ownCache?.date||!verifiedPlace||ownCache.noTime)return null;
+        restoreOwnedCache();
+      }
+      return original.apply(this,arguments);
+    };
+    context.__aqProfileOwnerGuard=true;
+  }
+  function refreshJourneyDashboard() { if (journey && currentUser) { restoreOwnedCache();securePersonalChart();journey.renderDashboard(currentProfile,currentUser); } }
+  function getJourney() {
+    if (!journeyPromise) journeyPromise = import('/assets/js/account-journey-v2.js?v=sha256-e23f9bfc8f4296c3').then(function(m){
+      journey=m.createJourney({getUser:function(){return currentUser},getProfile:function(){return currentProfile},displayName:displayName,
+        hasVerifiedPlace:function(){return !!verifiedPlace},onEdit:function(){openProfileJourney(true)},
+        onSkip:function(edit){markSeen(currentUser);isEditingProfile=false;updateViewMode();if(!edit)goDashboard();},
+        openTool:function(tool,url){openPersonalTool(tool,url)}});
+      return journey;
+    }).catch(function(e){journeyPromise=null;throw e;});
+    return journeyPromise;
+  }
+  async function openProfileJourney(edit) {
+    if(!currentUser||openingJourney||profileSavePending)return;
+    var u=currentUser, form=$('profile-completion-form');if(!form)return;openingJourney=true;
+    try {
+      var j=await getJourney();if(!currentUser||currentUser.id!==u.id)return;
+      isEditingProfile=!!edit; fillProfileForm(currentProfile,u);syncDateControlsFromValue();
+      j.open(form,!!edit);
+    } catch(e) { if(currentUser&&currentUser.id===u.id){location.hash='#account';var wrap=$('profile-form-wrapper');if(wrap)wrap.hidden=false;showProfileMsg('تعذر فتح شاشة الترحيب. يمكنك تعديل بياناتك هنا.');} }
+    finally{openingJourney=false;}
+  }
+  function openPersonalTool(tool,url) {
+    // Explicit personal launch: scope the pending request to this user and exact tool.
+    if(currentUser)try{sessionStorage.setItem('aqeeq-profile-open-tool-v2',JSON.stringify({owner:currentUser.id,tool:tool}));}catch(_){}
+    location.assign(url);
+  }
+  function clearProfileCache() {
+    try { localStorage.removeItem(LOCAL_CACHE_KEY);localStorage.removeItem('aqeeq_precalc_v1');localStorage.removeItem(PROFILE_CACHE_OWNER); } catch (_) {}
+    ownCache=null;verifiedPlace=null;
+  }
+  function syncDateControlsFromValue() {
+    var date=$('profile-birth-date'),u=$('profile-date-unknown');if(!date||!u)return;
+    var v=date.value.split('-');['day','month','year'].forEach(function(k,i){var e=$('aqpj-date-'+k);if(e){var n=v[2-i];e.value=n?String(Number(n)):'';e.disabled=u.checked;}});
+  }
+  function enhanceDateControls() {
+    var date=$('profile-birth-date');if(!date||$('aqpj-date-day'))return;
+    var f=date.closest('.field'),grid=document.createElement('div');grid.className='aqpj-dategrid';
+    var labels=['اليوم','الشهر','السنة'],months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    ['day','month','year'].forEach(function(k,i){var e=document.createElement('select');e.id='aqpj-date-'+k;e.setAttribute('aria-label',labels[i]);e.add(new Option(labels[i],''));var max=i===0?31:i===1?12:new Date().getFullYear(),min=i===2?1900:1;for(var n=i===2?max:min;i===2?n>=min:n<=max;i===2?n--:n++)e.add(new Option(i===1?months[n-1]:String(n),String(n)));grid.appendChild(e);});
+    date.hidden=true;date.required=false;date.__aqds=true;date.before(grid);
+    var label=document.createElement('label');label.className='aqpj-check';label.innerHTML='<input id="profile-date-unknown" type="checkbox"> لا أعرف تاريخ ميلادي';grid.after(label);
+    var unknown=$('profile-date-unknown');
+    grid.addEventListener('change',function(){var d=+$('aqpj-date-day').value,m=+$('aqpj-date-month').value,y=+$('aqpj-date-year').value;
+      var t=new Date(Date.UTC(y,m-1,d));date.value=d&&m&&y&&t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d&&t.getTime()<=Date.now()?String(y)+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'):'';
+      date.dispatchEvent(new Event('input',{bubbles:true}));showProfileMsg('');});
+    date.addEventListener('change',syncDateControlsFromValue);
+    unknown.addEventListener('change',function(){if(unknown.checked)date.value='';syncDateControlsFromValue();showProfileMsg('');});
+    syncDateControlsFromValue();
+  }
+
 
   function $(id) { return document.getElementById(id); }
 
@@ -58,7 +148,7 @@
   }
 
   function syncWithPlatformCache(profile, prefName) {
-    if (!profile || !profile.birth_date) return;
+    if (!profile || !profile.birth_date) { clearProfileCache(); refreshJourneyDashboard(); return; }
     var fullName = (prefName || [profile.first_name, profile.last_name].filter(Boolean).join(' ')).trim();
     var cachePayload = {
       name: fullName,
@@ -66,13 +156,15 @@
       lastName: profile.last_name || '',
       preferredName: prefName || '',
       date: profile.birth_date,
-      time: profile.birth_time ? String(profile.birth_time).slice(0, 5) : '12:00',
-      noTime: Boolean(profile.birth_time_unknown),
-      city: profile.birth_city || '',
+      time: profile.birth_time && !profile.birth_time_unknown ? String(profile.birth_time).slice(0, 5) : '',
+      noTime: Boolean(profile.birth_time_unknown || !profile.birth_time),
+      city: verifiedPlace ? verifiedPlace.alias : '',
+      birthCity: profile.birth_city || '',
       country: profile.birth_country || ''
     };
     try {
-      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(cachePayload));
+      ownCache=cachePayload; localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(cachePayload));
+      if(currentUser)localStorage.setItem(PROFILE_CACHE_OWNER,currentUser.id);
       if (prefName !== undefined) {
         localStorage.setItem(PREF_NAME_KEY, prefName);
       }
@@ -90,13 +182,11 @@
         fTime.value = String(profile.birth_time).slice(0, 5);
         fTime.dispatchEvent(new Event('change', { bubbles: true }));
       }
-      if (fUnk) {
-        fUnk.checked = Boolean(profile.birth_time_unknown);
+      if (fUnk && !fTime?.value) {
+        fUnk.checked = Boolean(profile.birth_time_unknown || !profile.birth_time);
         fUnk.dispatchEvent(new Event('change', { bubbles: true }));
       }
-      if (window.AqeeqChartContext && window.AqeeqChartContext.applyProfileCity) {
-        window.AqeeqChartContext.applyProfileCity(cachePayload);
-      }
+      if (verifiedPlace && window.AqBirthAtlas?.selectSaved) window.AqBirthAtlas.selectSaved('f-city',verifiedPlace.place,false);
     }
 
     var lpName = $('lp-name');
@@ -112,6 +202,51 @@
     if (window.AqeeqPlatform && typeof window.AqeeqPlatform.syncProfileToPlatform === 'function') {
       window.AqeeqPlatform.syncProfileToPlatform();
     }
+    restoreOwnedCache();securePersonalChart();refreshJourneyDashboard();
+  }
+  async function resolveProfilePlace(profile,user) {
+    verifiedPlace=null;if(!profile?.birth_city||!profile?.birth_country||!user)return;
+    try{
+      // The global atlas may load after the account module; wait briefly without blocking the form.
+      for(var i=0;i<60&&!window.AqBirthAtlas?.load;i++)await new Promise(r=>setTimeout(r,100));
+      const atlas=window.AqBirthAtlas;if(!atlas?.load){forgetIncompleteToolPlace(user);return;}
+      const d=await atlas.load(),norm=atlas.norm,cs=d.countries.filter(x=>x.terms.includes(norm(profile.birth_country)));
+      if(cs.length!==1){forgetIncompleteToolPlace(user);return;}
+      const found=d.cities.filter(x=>x.country.code===cs[0].code&&x.terms.includes(norm(profile.birth_city)));
+      if(found.length!==1){forgetIncompleteToolPlace(user);return;} // Ambiguous saved names are never guessed.
+      if(!currentUser||currentUser.id!==user.id||currentProfile!==profile)return;
+      const place=found[0],alias=place.name+' — '+place.country.name,C=window.__aqCITIES?.();
+      if(Array.isArray(C)&&!C.some(c=>c.__aqProfileAlias===place.id))C.push({n:alias,g:place.country.name,lat:place.lat,lon:place.lon,tz:place.zone,__aqGeoNameId:place.id,__aqProfileAlias:place.id});
+      verifiedPlace={place,alias};
+      syncWithPlatformCache(profile,displayName(profile,user));applyPersonalTool();
+      document.dispatchEvent(new CustomEvent('aqeeq:profile-ready',{detail:{userId:user.id}}));
+    }catch(_){if(currentProfile===profile)forgetIncompleteToolPlace(user);}
+  }
+  function forgetIncompleteToolPlace(user) {
+    if(!currentUser||currentUser.id!==user.id)return;
+    try{const p=JSON.parse(sessionStorage.getItem('aqeeq-profile-open-tool-v2')||'null');if(p?.owner===user.id){const id=p.tool==='natal'?'f-city':p.tool==='genes'?'gk-f-city':null;if(id)window.AqBirthAtlas?.clearSaved?.(id);sessionStorage.removeItem('aqeeq-profile-open-tool-v2');}}catch(_){}
+  }
+  function applyPersonalTool() {
+    if(!currentUser)return;
+    let pending=null;try{pending=JSON.parse(sessionStorage.getItem('aqeeq-profile-open-tool-v2')||'null')}catch(_){}
+    const paths={'/natal-chart/':'natal','/life-path/':'life','/destiny-matrix/':'matrix','/gene-keys/':'genes'};
+    const tool=paths[location.pathname];if(!tool)return;
+    const requested=pending&&pending.owner===currentUser.id&&pending.tool===tool;
+    if(!currentProfile?.birth_date){if(requested)try{sessionStorage.removeItem('aqeeq-profile-open-tool-v2')}catch(_){}return;}
+    const formIds={natal:['f-name','f-date','f-time','f-unknown','f-city'],life:['lp-name','lp-date'],matrix:['m-name','m-date'],genes:['gk-f-name','gk-f-date','gk-f-time','gk-f-unknown','gk-f-city']};
+    const ids=formIds[tool];if(!ids||!$(ids[1]))return;
+    const set=(id,value)=>{var e=$(id);if(!e||!value||(!requested&&e.value))return;e.value=value;e.dispatchEvent(new Event('change',{bubbles:true}));};
+    set(ids[0],displayName(currentProfile,currentUser));set(ids[1],currentProfile.birth_date);
+    if(ids[2]&&requested){var time=$(ids[2]),unknown=$(ids[3]);if(time){time.value=currentProfile.birth_time&&!currentProfile.birth_time_unknown?String(currentProfile.birth_time).slice(0,5):'';time.dispatchEvent(new Event('change',{bubbles:true}));}if(unknown){unknown.checked=!currentProfile.birth_time||currentProfile.birth_time_unknown;unknown.dispatchEvent(new Event('change',{bubbles:true}));}}
+    let placeOK=!ids[4];
+    if(ids[4]&&verifiedPlace&&window.AqBirthAtlas?.selectSaved)placeOK=window.AqBirthAtlas.selectSaved(ids[4],verifiedPlace.place,requested);
+    else if(ids[4]&&requested&&!currentProfile.birth_city&&window.AqBirthAtlas?.clearSaved)placeOK=window.AqBirthAtlas.clearSaved(ids[4]);
+    if(requested&&placeOK){try{sessionStorage.removeItem('aqeeq-profile-open-tool-v2')}catch(_){}}
+  }
+  function retryPersonalTool(user) {
+    // Gene Keys creates its city selector lazily. Retry only while the same
+    // account owns an explicit shortcut, and never after manual input.
+    for(const delay of [350,1000,2500,5000,8500,12000])setTimeout(function(){if(currentUser?.id===user.id&&sessionStorage.getItem('aqeeq-profile-open-tool-v2'))applyPersonalTool();},delay);
   }
 
   function fillCountries() {
@@ -151,6 +286,7 @@
   function setPlaceValues(city, country) {
     var cs = $('profile-birth-country');
     if (!cs) return;
+    window.AqBirthAtlas?.resetSaved?.('profile-birth-city');
     if (country && !Array.prototype.some.call(cs.options, function (o) { return o.value === country; })) {
       var o = document.createElement('option');
       o.value = country; o.textContent = country;
@@ -161,6 +297,7 @@
   }
 
   function dismissProfilePrompt() {
+    markSeen(currentUser);
     try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch (_) {}
     location.hash = '#home';
   }
@@ -240,46 +377,46 @@
 
           '<div class="profile-form-grid">' +
             '<div class="field">' +
-              '<label for="profile-first-name">الاسم الأول *</label>' +
-              '<input id="profile-first-name" type="text" maxlength="80" autocomplete="given-name" placeholder="مثال: سارة" required />' +
+              '<label for="profile-first-name">الاسم الأول (اختياري)</label>' +
+              '<input id="profile-first-name" type="text" maxlength="80" autocomplete="given-name" placeholder="اسمك الأول" />' +
             '</div>' +
             '<div class="field">' +
-              '<label for="profile-last-name">اسم العائلة *</label>' +
-              '<input id="profile-last-name" type="text" maxlength="80" autocomplete="family-name" placeholder="مثال: المنصور" required />' +
+              '<label for="profile-last-name">اسم العائلة (اختياري)</label>' +
+              '<input id="profile-last-name" type="text" maxlength="80" autocomplete="family-name" placeholder="اسم العائلة" />' +
             '</div>' +
             '<div class="field field-full">' +
-              '<label for="profile-preferred-name">الاسم المفضّل للعرض في تقاريرك (اختياري)</label>' +
+              '<label for="profile-preferred-name">الاسم الذي تحب أن نخاطبك به (اختياري)</label>' +
               '<input id="profile-preferred-name" type="text" maxlength="80" placeholder="كيف تحب أن نخاطبك داخل المنصة؟" />' +
             '</div>' +
             '<div class="field">' +
-              '<label for="profile-birth-date">تاريخ الميلاد *</label>' +
-              '<input id="profile-birth-date" type="date" dir="ltr" required />' +
+              '<label for="profile-birth-date">تاريخ الميلاد</label>' +
+              '<input id="profile-birth-date" type="hidden" dir="ltr" />' +
             '</div>' +
             '<div class="field">' +
               '<label for="profile-birth-time">وقت الميلاد (للطالع والبيوت)</label>' +
-              '<input id="profile-birth-time" type="time" dir="ltr" />' +
+              '<input id="profile-birth-time" type="hidden" dir="ltr" />' +
               '<label class="profile-checkbox-row" for="profile-time-unknown">' +
                 '<input id="profile-time-unknown" type="checkbox" />' +
-                '<span>لا أعرف وقت ميلادي بدقة (حساب خريطة شمسية)</span>' +
+                '<span>لا أعرف وقت ميلادي بدقة</span>' +
               '</label>' +
             '</div>' +
             '<div class="field">' +
-              '<label for="profile-birth-country">دولة الميلاد *</label>' +
-              '<select id="profile-birth-country" required><option value="">اختر الدولة</option></select>' +
+              '<label for="profile-birth-country">دولة الميلاد (اختياري)</label>' +
+              '<select id="profile-birth-country"><option value="">اختر الدولة</option></select>' +
             '</div>' +
             '<div class="field">' +
-              '<label for="profile-birth-city">المحافظة / الولاية / المدينة *</label>' +
-              '<select id="profile-birth-city" required disabled><option value="">اختر الدولة أولًا</option></select>' +
+              '<label for="profile-birth-city">دولة ومدينة الميلاد (اختياري)</label>' +
+              '<select id="profile-birth-city" disabled><option value="">اختر الدولة أولًا</option></select>' +
             '</div>' +
           '</div>' +
 
           '<div class="profile-privacy-note">' +
-            'بيانات ميلادك محفوظة بخصوصية تامة في حسابك الشخصي فقط، وتُستخدم لتعبئة حاسباتك الفلكية وتخصيص تقاريرك دون الحاجة لإعادة إدخالها في كل مرة.' +
+            'تُستخدم البيانات المحفوظة لتعبئة أدواتك، ويمكنك تعديلها من حسابك.' +
           '</div>' +
 
           '<p id="profile-msg" class="ferr" role="alert" hidden></p>' +
           '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">' +
-            '<button id="profile-save" class="btn" type="submit" style="flex:1;">حفظ البيانات وتحديث هويتي الفلكية</button>' +
+            '<button id="profile-save" class="btn" type="submit" style="flex:1;">حفظ بياناتي والبدء</button>' +
             '<button id="profile-cancel-edit" class="btn ghost" type="button" hidden>إلغاء التعديل</button>' +
           '</div>' +
         '</form>' +
@@ -293,18 +430,22 @@
     }
 
     fillCountries();
+    enhanceDateControls();
+    enhanceTimeControls();
+    // Optional account photo and display-name controls stay in an explicit editing area.
+    var extras=document.createElement('details');extras.className='aqpj-profile-extra';extras.innerHTML='<summary>خيارات الاسم والصورة (اختياري)</summary>';
+    var nativeForm=$('profile-completion-form'),photo=nativeForm.querySelector('.profile-photo-row'),pref=$('profile-preferred-name').closest('.field');
+    nativeForm.querySelector('.profile-form-grid').after(extras);extras.append(photo,pref);
     $('profile-birth-country').addEventListener('change', function () { fillRegions(this.value, ''); });
     $('profile-close-btn').addEventListener('click', dismissProfilePrompt);
     $('profile-time-unknown').addEventListener('change', syncBirthTimeUnknownState);
     ($('profile-avatar-file') || $('profile-avatar')).addEventListener('change', onAvatarChanged);
     $('profile-completion-form').addEventListener('submit', onProfileSubmit);
     $('profile-edit-btn').addEventListener('click', function () {
-      isEditingProfile = true;
-      updateViewMode();
+      openProfileJourney(true);
     });
     $('profile-cancel-edit').addEventListener('click', function () {
-      isEditingProfile = false;
-      updateViewMode();
+      if(journey)journey.close();isEditingProfile=false;updateViewMode();
     });
 
     // أزرار الانتقال السريع للحاسبات مع التعبئة التلقائية
@@ -336,9 +477,20 @@
     var btn = $('profile-save');
     if (!btn) return;
     btn.disabled = loading;
-    btn.textContent = loading ? 'جارٍ حفظ بياناتك الفلكية...' : 'حفظ البيانات وتحديث هويتي الفلكية';
+    btn.textContent = loading ? 'جارٍ حفظ بياناتك الفلكية...' : 'حفظ بياناتي والبدء';
   }
 
+  function syncTimeControlsFromValue() {
+    var v=$('profile-birth-time'),u=$('profile-time-unknown');if(!v||!u)return;
+    var m=/^(\d{1,2}):(\d{2})/.exec(v.value||'');var h=$('aqpj-time-hour'),mi=$('aqpj-time-minute'),ap=$('aqpj-time-ap');
+    if(!h||!mi||!ap)return;h.value=m?String(+m[1]%12||12):'';mi.value=m?String(+m[2]):'';ap.value=m?(+m[1]>=12?'pm':'am'):'';[h,mi,ap].forEach(e=>e.disabled=u.checked);
+  }
+  function enhanceTimeControls() {
+    var v=$('profile-birth-time');if(!v||$('aqpj-time-hour'))return;v.hidden=true;v.__aqds=true;
+    var grid=document.createElement('div');grid.className='aqpj-dategrid aqpj-timegrid';
+    ['hour','minute','ap'].forEach(function(k,i){var e=document.createElement('select');e.id='aqpj-time-'+k;e.setAttribute('aria-label',['الساعة','الدقيقة','صباحًا أو مساءً'][i]);e.add(new Option(['الساعة','الدقيقة','ص / م'][i],''));if(i===2){e.add(new Option('صباحًا','am'));e.add(new Option('مساءً','pm'));}else for(var n=i===0?1:0;n<=(i===0?12:59);n++)e.add(new Option(i===0?String(n):String(n).padStart(2,'0'),String(n)));grid.append(e)});
+    v.before(grid);grid.addEventListener('change',function(){var h=+$('aqpj-time-hour').value,m=+$('aqpj-time-minute').value,ap=$('aqpj-time-ap').value;v.value=h&&ap?String(h%12+(ap==='pm'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0'):'';showProfileMsg('');});v.addEventListener('change',syncTimeControlsFromValue);syncTimeControlsFromValue();
+  }
   function syncBirthTimeUnknownState() {
     var unknown = $('profile-time-unknown');
     var birthTime = $('profile-birth-time');
@@ -349,6 +501,7 @@
     } else {
       birthTime.disabled = false;
     }
+    syncTimeControlsFromValue();
   }
 
   function setAvatarPreview(url, initialsText) {
@@ -421,26 +574,10 @@
   }
 
   function updateViewMode() {
-    var summaryCard = $('profile-summary-card');
-    var formWrapper = $('profile-form-wrapper');
-    var cancelBtn = $('profile-cancel-edit');
-    var bannerTitle = $('profile-banner-title');
-    if (!summaryCard || !formWrapper) return;
-
-    var complete = isProfileComplete(currentProfile);
-    if (complete && !isEditingProfile) {
-      summaryCard.hidden = false;
-      formWrapper.hidden = true;
-    } else {
-      summaryCard.hidden = true;
-      formWrapper.hidden = false;
-      if (cancelBtn) cancelBtn.hidden = !complete;
-      if (bannerTitle) {
-        bannerTitle.textContent = complete
-          ? 'تعديل بياناتك الشخصية والفلكية'
-          : 'أهلاً بك في عقيق أسترو · استكمال ملفك الفلكي';
-      }
-    }
+    var summaryCard=$('profile-summary-card'),formWrapper=$('profile-form-wrapper');
+    if(!summaryCard||!formWrapper)return;
+    summaryCard.hidden=false;formWrapper.hidden=true;
+    var btn=$('profile-edit-btn');if(btn)btn.disabled=profileSavePending;
   }
 
   function fillProfileForm(profile, user) {
@@ -457,6 +594,8 @@
     $('profile-last-name').value = last;
     if ($('profile-preferred-name')) $('profile-preferred-name').value = pref;
     $('profile-birth-date').value = (profile && profile.birth_date) || '';
+    if($('profile-date-unknown'))$('profile-date-unknown').checked=false;
+    syncDateControlsFromValue();
     $('profile-birth-time').value = (profile && profile.birth_time ? String(profile.birth_time).slice(0, 5) : '');
     $('profile-time-unknown').checked = Boolean(profile && profile.birth_time_unknown);
     setPlaceValues(profile && profile.birth_city, profile && profile.birth_country);
@@ -480,9 +619,7 @@
       $('profile-summary-place').textContent = placeStr || 'غير محدد';
     }
 
-    if (profile && profile.birth_date) {
-      syncWithPlatformCache(profile, pref);
-    }
+    syncWithPlatformCache(profile,pref);
   }
 
   /* تنسيق تاريخ ووقت الميلاد زي باقي الموقع: أرقام عربية وأسماء شهور عربية. */
@@ -598,22 +735,13 @@
     var birthCity = $('profile-birth-city').value.trim();
     var birthCountry = $('profile-birth-country').value.trim();
 
-    if (!firstName || !lastName) {
-      showProfileMsg('يرجى كتابة الاسم الأول واسم العائلة.');
-      return;
+    var dateUnknown=!!$('profile-date-unknown')?.checked;
+    if(!birthDate&&!dateUnknown){
+      showProfileMsg('اختر تاريخ ميلاد صحيحًا، أو حدد «لا أعرف تاريخ ميلادي»، أو تخطَّ هذه الخطوة.');return;
     }
-    if (!birthDate) {
-      showProfileMsg('يرجى اختيار تاريخ الميلاد لحساب هويتك الفلكية.');
-      return;
-    }
-    if (!birthTimeUnknown && !birthTime) {
-      showProfileMsg('يرجى إدخال وقت الميلاد أو تفعيل خيار «لا أعرف وقت ميلادي بدقة».');
-      return;
-    }
-    if (!birthCity || !birthCountry) {
-      showProfileMsg('يرجى اختيار دولة الميلاد ثم المحافظة أو المدينة.');
-      return;
-    }
+    if(birthDate){var dt=new Date(birthDate+'T00:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||!Number.isFinite(dt.getTime())||dt.toISOString().slice(0,10)!==birthDate||dt.getTime()>Date.now()){showProfileMsg('اختر تاريخ ميلاد صحيحًا.');return;}}
+    if(!birthTime)birthTimeUnknown=true;
+    if((birthCity&&!birthCountry)||(!birthCity&&birthCountry)){showProfileMsg('اختر مدينة ودولة من دليل الأماكن، أو اتركهما فارغتين.');return;}
 
     profileSavePending = true;
     var saveUser = currentUser;
@@ -624,7 +752,7 @@
       var timeUnknown = birthTimeUnknown;
       var res = await window.aqeeqSupabase
         .from('profiles')
-        .upsert({ id: saveUser.id, first_name: firstName, last_name: lastName, birth_date: birthDate, birth_time: birthTime, birth_time_unknown: timeUnknown, birth_city: birthCity, birth_country: birthCountry, avatar_path: avatarUrl, profile_completed_at: new Date().toISOString(), updated_at: new Date().toISOString() }, { onConflict: 'id' })
+        .upsert({ id: saveUser.id, first_name: firstName || null, last_name: lastName || null, birth_date: birthDate || null, birth_time: birthTime, birth_time_unknown: timeUnknown, birth_city: birthCity || null, birth_country: birthCountry || null, avatar_path: avatarUrl, profile_completed_at: (firstName && lastName && birthDate && birthCity && birthCountry && (timeUnknown || birthTime)) ? new Date().toISOString() : (currentProfile?.profile_completed_at || null), updated_at: new Date().toISOString() }, { onConflict: 'id' })
         .select(PROFILE_COLS)
         .single();
 
@@ -641,12 +769,14 @@
       } catch (_) {}
 
       currentProfile = normalizeProfile(res.data);
-      selectedAvatarFile = null;
-      isEditingProfile = false;
+      verifiedPlace=null;selectedAvatarFile = null;
+      var wasEdit=isEditingProfile;isEditingProfile = false;markSeen(saveUser);
       fillProfileForm(currentProfile, currentUser);
       applyCompletionGate(currentProfile);
       showProfileMsg('تم حفظ ملفك الشخصي وتحديث هويتك الفلكية بنجاح.', true);
       document.dispatchEvent(new CustomEvent('aqeeq:profile-saved', { detail: { userId: saveUser.id } }));
+      resolveProfilePlace(currentProfile,saveUser);
+      if(journey&&journey.isOpen()){journey.close();refreshJourneyDashboard();if(!wasEdit)goDashboard();}
     } catch (err) {
       console.error('Profile completion save failed:', err);
       if (currentUser && currentUser.id === saveUser.id) {
@@ -661,45 +791,35 @@
 
   async function handleUserSession(session) {
     ensureProfileElements();
-    var section = $('account-profile-completion');
-    if (!section) return;
-
-    var user = session && session.user ? session.user : null;
-    currentUser = user;
-    selectedAvatarFile = null;
-
-    if (!user) {
-      currentProfile = null;
-      section.hidden = true;
-      return;
-    }
-
-    section.hidden = false;
-    showProfileMsg('');
-    try {
-      var fetched = await fetchOrCreateProfile(user);
-      if (!currentUser || currentUser.id !== user.id) return;
-      currentProfile = fetched;
-      isEditingProfile = !isProfileComplete(currentProfile);
-      fillProfileForm(currentProfile, user);
-      applyCompletionGate(currentProfile);
-
-      var dismissed = false;
-      try { dismissed = sessionStorage.getItem(DISMISS_KEY) === '1'; } catch (_) {}
-      if (!isProfileComplete(currentProfile) && !dismissed && location.hash !== '#account') {
-        location.hash = '#account';
-      }
-    } catch (err) {
-      console.error('Failed to load profile completion state:', err);
-      fillProfileForm(null, user);
-      applyCompletionGate(null);
-      showProfileMsg('تعذر تحميل بيانات الملف الشخصي. يرجى المحاولة مرة أخرى.');
-    }
+    var section=$('account-profile-completion');if(!section)return;
+    var user=session&&session.user||null;
+    if(!user){profileLoadGeneration++;try{localStorage.removeItem(PREF_NAME_KEY)}catch(_){}var hadAccount=!!(currentUser||loadedOwner||ownCache);try{hadAccount=hadAccount||!!localStorage.getItem(PROFILE_CACHE_OWNER)}catch(_){}currentUser=null;currentProfile=null;loadedOwner=null;loadingOwner=null;selectedAvatarFile=null;if(hadAccount)clearProfileCache();section.hidden=true;if(journey)journey.reset();return;}
+    if(currentUser&&currentUser.id!==user.id){profileLoadGeneration++;try{localStorage.removeItem(PREF_NAME_KEY)}catch(_){}currentProfile=null;loadedOwner=null;loadingOwner=null;clearProfileCache();if(journey)journey.reset();}
+    currentUser=user;
+    if(loadedOwner===user.id||loadingOwner===user.id)return;
+    var generation=++profileLoadGeneration;loadingOwner=user.id;selectedAvatarFile=null;section.hidden=false;showProfileMsg('');
+    try{
+      var fetched=await fetchOrCreateProfile(user);
+      if(generation!==profileLoadGeneration||!currentUser||currentUser.id!==user.id)return;
+      currentProfile=fetched;loadedOwner=user.id;verifiedPlace=null;isEditingProfile=false;
+      fillProfileForm(currentProfile,user);applyCompletionGate(currentProfile);applyPersonalTool();retryPersonalTool(user);
+      var j=await getJourney();if(generation!==profileLoadGeneration||!currentUser||currentUser.id!==user.id)return;
+      refreshJourneyDashboard();
+      setTimeout(function(){if(currentUser?.id===user.id)refreshJourneyDashboard()},1000);
+      resolveProfilePlace(currentProfile,user);
+      // One optional invitation, only after authentication; existing profiles with any saved date never see it.
+      if(!hasDate(currentProfile)&&!hasSeen(user)&&!/[?&]code=/.test(location.search)&&!location.hash.includes('recovery'))openProfileJourney(false);
+    }catch(err){
+      if(generation!==profileLoadGeneration||!currentUser||currentUser.id!==user.id)return;
+      console.error('Failed to load profile completion state:',err);showProfileMsg('تعذر تحميل بيانات الملف الشخصي. يرجى المحاولة مرة أخرى.');
+    }finally{if(generation===profileLoadGeneration)loadingOwner=null;}
   }
-
-  document.addEventListener('aqeeq:cities-ready', function () {
-    if (!natalEdited && currentProfile && window.AqeeqChartContext && window.AqeeqChartContext.applyProfileCity) window.AqeeqChartContext.applyProfileCity(currentProfile);
-  });
+  // Old "أدخل بيانات ميلادك" links should always open the same server-backed form.
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ob]');if(!a||!currentUser)return;e.preventDefault();e.stopImmediatePropagation();openProfileJourney(true);},true);
+  document.addEventListener('aqeeq:cities-ready',function(){if(currentProfile&&currentUser&&!verifiedPlace)resolveProfilePlace(currentProfile,currentUser);else applyPersonalTool();});
+  document.addEventListener('aqeeq:natal-ready',refreshJourneyDashboard);
+  window.addEventListener('load',function(){applyPersonalTool();securePersonalChart();},{once:true});
+  document.addEventListener('input',function(e){if(e.isTrusted&&e.target.closest?.('#cform,#mform,#lpform,#gk-form,#gkform'))try{sessionStorage.removeItem('aqeeq-profile-open-tool-v2')}catch(_){}},true);
 
   function initProfileCompletion() {
     if (!window.aqeeqSupabase) return;
