@@ -328,3 +328,44 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* Shared strict location selection for calculator forms. */
 (function(){if(window.top!==window||document.querySelector('script[src*="public-birth-places.js"]'))return;const s=document.createElement('script');s.src='/assets/js/public-birth-places.js?v=1';s.defer=true;document.head.append(s);})();
+
+
+/* aq-centered-masthead-label-v1 */
+(function(){
+  var hint='aqeeq_header_signed_in_hint_v1', known=null, link=null, label=null;
+  function update() {
+    link=document.querySelector('header.aqh-header .aqh-join');label=link&&link.querySelector('span');
+    if(!label)return;
+    var current=window.AqSession;
+    if(current&&current.known)known=!!current.user;
+    var ar=document.documentElement.dir!=='ltr';
+    var value=known===true?'حسابي':known===false?'دخول':label.textContent.trim()==='حسابي'?'حسابي':'دخول';
+    if(!ar)value=known===true||value==='حسابي'?'My account':'Sign in';
+    label.removeAttribute('data-i18n-ar');label.removeAttribute('data-i18n-en');
+    if(label.textContent!==value)label.textContent=value;
+  }
+  function confirmed(e){
+    known=!!(e.detail&&e.detail.user);
+    try{if(known)localStorage.setItem(hint,'1');else localStorage.removeItem(hint);}catch(_){}
+    queueMicrotask(update);
+  }
+  document.addEventListener('aq:session',confirmed);
+  function init(){update();if(label)new MutationObserver(update).observe(label,{childList:true,characterData:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+/* Aqeeq notification v2: the shared native header owns the bell before legacy target handlers. */
+(function(){'use strict';if(window.__aqDailyBellBound)return;window.__aqDailyBellBound=true;
+var bell=null,panel=null,feed=null,pending=null,observer=null;var selector='#aq-bell';
+function seed(b){if(!b)return;var d=new Date(),key='forecast:'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),seen={};try{seen=JSON.parse(localStorage.getItem('aq_bell_seen_general_v2')||'{}')||{};}catch(_){}b.textContent='1';b.hidden=!!seen[key];}
+function ensureBadge(btn){if(!btn)return null;var old=btn.querySelector('.aq-n-badge:not([data-bell-v2])');if(!old){old=document.createElement('i');old.className='aq-n-badge';old.hidden=true;btn.prepend(old);}old.style.setProperty('display','none','important');var b=btn.querySelector('[data-bell-v2]');if(!b){b=document.createElement('i');b.className='aq-n-badge';b.setAttribute('data-bell-v2','');b.hidden=true;btn.append(b);seed(b);}return b;}
+function sync(){var b=document.querySelector(selector);if(!b)return;if(bell&&bell!==b){close();panel?.remove();panel=null;feed=null;}bell=b;ensureBadge(b);if(!observer){var h=b.closest('header')||b.parentElement;if(h){observer=new MutationObserver(sync);observer.observe(h,{childList:true,subtree:true});}}}
+function close(){if(!panel||panel.hidden)return;panel.hidden=true;bell?.setAttribute('aria-expanded','false');feed?.close();}
+function ensurePanel(){if(panel)return;document.querySelectorAll('.aq-notif:not([data-bell-v2])').forEach(function(p){if(p.hidden)p.remove();});panel=document.createElement('div');panel.className='aq-notif';panel.dataset.bellV2='1';panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','الإشعارات');document.body.append(panel);}
+function fallback(error){if(!panel||panel.hidden)return;panel.replaceChildren();var h=document.createElement('div');h.className='aq-n-h';var name=document.createElement('b');name.textContent='الإشعارات';var x=document.createElement('button');x.type='button';x.textContent='إغلاق';x.addEventListener('click',close);h.append(name,x);var p=document.createElement('p');p.className='aq-n-empty';p.setAttribute('role','status');p.textContent=error?'تعذر تحميل الإشعارات؛ أعد فتح الجرس للمحاولة مرة أخرى.':'جارٍ تحميل إشعارات السماء…';panel.append(h,p);if(error){[['العبورات والزوايا الفلكية','/live-sky/transits/'],['توقعات الأبراج','/daily-horoscope/']].forEach(function(pair){var a=document.createElement('a');a.className='aq-n-all';a.textContent=pair[0];a.href=pair[1];panel.append(a);});}}
+function open(){ensurePanel();panel.hidden=false;bell.setAttribute('aria-expanded','true');if(feed){feed.open();return;}fallback(false);if(pending)return;var load=window.AqeeqBellFeed?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='/assets/js/bell-notifications.js?v=sha256-80bd395bf3576d50';s.async=true;s.onload=ok;s.onerror=no;document.head.append(s);});pending=load.then(function(){if(!window.AqeeqBellFeed)throw Error('feed unavailable');feed=window.AqeeqBellFeed.attach({host:panel,badgeEl:ensureBadge(bell),isOpen:function(){return !panel.hidden;},legacy:true,onClose:close});if(!panel.hidden)feed.open();}).catch(function(){fallback(true);}).finally(function(){pending=null;});}
+document.addEventListener('click',function(e){var target=e.target.closest?.(selector);if(target){e.preventDefault();e.stopImmediatePropagation();sync();if(panel&&!panel.hidden)close();else open();return;}if(panel&&!panel.hidden&&!panel.contains(e.target))close();},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});window.addEventListener('hashchange',close);window.addEventListener('popstate',close);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){sync();if(feed)feed.badge();else seed(ensureBadge(bell));}});document.addEventListener('aq:session',function(e){sync();feed?.setUser(e.detail?.user||null);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();setTimeout(sync,800);setTimeout(sync,2500);
+})();

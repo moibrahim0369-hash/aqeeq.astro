@@ -6,7 +6,7 @@
    الصور هنا بتتخدم من الكاش فورًا وبتتحدّث في الخلفية (stale-while-revalidate) — نفس الصورة لو اتغيّر
    محتواها بنفس الاسم بتوصل في الزيارة اللي بعدها. */
 var IMG = 'aq-sw-img-1', IMG_MAX = 400;
-var STATIC = 'aq-sw-static-2', STATIC_MAX = 220;
+var STATIC = 'aq-sw-static-3', STATIC_MAX = 220;
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) {
@@ -49,7 +49,7 @@ function unavailable() {
    Otherwise a fresh HTML page may pair with cached CSS/JS from an older deployment.
    Content-fingerprinted assets are fast cache-first, after verifying the bytes.
    Never cache HTML, API data, or a private/no-store response. */
-function assetFingerprint(url){var parsed=new URL(url);/* The shared bootstrap is referenced by historical generated pages, so always network-validate it. */if(parsed.pathname==='/assets/js/web-navigation.js'||parsed.pathname==='/assets/js/public-birth-places.js'||parsed.pathname==='/assets/js/chart-result-banner.js'||parsed.pathname==='/assets/js/saju-ui.js'||parsed.pathname==='/assets/dist/aq-bundle-js2-bdeaca2ae4.js'||/^\/assets\/js\/aq-bundle-10-(?:e3d3d5254c|a568bf5f1e)\.js$/.test(parsed.pathname))return null;var v=parsed.searchParams.get('v')||'';var m=/^sha256-([a-f0-9]{16})$/.exec(v);return m?m[1]:null;}
+function assetFingerprint(url){var parsed=new URL(url);/* The shared bootstrap is referenced by historical generated pages, so always network-validate it. */if(['/assets/css/web-navigation.css','/assets/css/public-forecast-header.css','/assets/js/public-forecast-header.js'].includes(parsed.pathname)||parsed.pathname==='/assets/js/web-navigation.js'||parsed.pathname==='/assets/js/public-birth-places.js'||parsed.pathname==='/assets/js/chart-result-banner.js'||parsed.pathname==='/assets/js/saju-ui.js'||parsed.pathname==='/assets/dist/aq-bundle-js2-bdeaca2ae4.js'||/^\/assets\/js\/aq-bundle-10-(?:e3d3d5254c|a568bf5f1e)\.js$/.test(parsed.pathname))return null;var v=parsed.searchParams.get('v')||'';var m=/^sha256-([a-f0-9]{16})$/.exec(v);return m?m[1]:null;}
 function validFingerprint(response,expected){
   if(!expected)return Promise.resolve(true);
   if(!self.crypto||!self.crypto.subtle)return Promise.resolve(false);
