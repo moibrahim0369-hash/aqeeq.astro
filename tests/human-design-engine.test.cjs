@@ -235,4 +235,13 @@ check('all 69,120 substructure midpoint bins, gate/line equivalence',()=>{
     assert.equal(a.base,i%5+1);
   }
 });
+check('all 36 channels uniquely assigned to traditional 7 circuit families; four integration channels',()=>{
+  const ids=Object.values(H.CIRCUITS).flat();
+  assert.equal(ids.length,36);assert.equal(new Set(ids).size,36);
+  assert.deepEqual(new Set(ids),new Set(H.CHANNELS.map(c=>c.id)));
+  assert.deepEqual(H.CIRCUITS.integration,['10-20','10-57','20-34','34-57']);
+  assert.equal(H.CHANNELS.find(c=>c.id==='20-57').circuit,'knowing');
+  assert.equal(H.CHANNELS.find(c=>c.id==='10-34').circuit,'centering');
+  for(const ch of H.CHANNELS){const g=H.buildGraph(ch.gates,[]);assert.deepEqual(g.circuits.find(c=>c.id===ch.circuit).channels,[ch.id]);}
+});
 console.log('Human Design: '+checks+' test groups passed.');
