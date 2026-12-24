@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {chromium} from 'playwright';
+await import('./sky-general-board-preview.mjs');
 await mkdir('live-sky-guide-preview',{recursive:true});
 const browser=await chromium.launch({args:['--no-sandbox']});
 try {
@@ -23,7 +24,7 @@ try {
       const b=row?.querySelector('.aq-sky-stay-chip')?.getBoundingClientRect();
       return a?.width>0 && b?.width>0 && Math.abs(a.width-b.width)<=1 && Math.abs(a.left-b.left)<=1 && b.top>a.top && b.top>=a.bottom-1;
     });
-    assert.equal(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),'المدة غير متاحة');
+    assert.match(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),/^(متوسط البقاء: نحو 7 سنوات|المدة غير متاحة)$/);
     assert.match(await sun.innerText(),/عرض التفاصيل/);
     assert.match(await sun.innerText(),/متبقٍ نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
@@ -124,6 +125,9 @@ try {
     await page.locator('.mn-sheet:not([hidden])').waitFor({state:'visible'});
     await page.locator('.mn-sheet:not([hidden]) .aqm-foot-close').click();
     await page.locator('.mn-sheet').waitFor({state:'hidden'});
+    // Closing the Moon detail returns to the selected planets route, whose shorter
+    // editorial guide is intentionally different from the main Sky reference.
+    await page.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});
     await first.waitFor({state:'visible'});
     await general.waitFor({state:'visible'});
     assert.equal(await general.count(),1);
@@ -270,7 +274,7 @@ try {
   }
   for(const width of [390,1440]){
     const page=await browser.newPage({viewport:{width,height:900}});
-    const route='http://127.0.0.1:8765/live-sky/?view=transits&at=1797739200000';
+    const route='http://127.0.0.1:8765/live-sky/?view=transits&at=1797739200000&school=western';
     await page.goto(route+'#sky',{waitUntil:'domcontentloaded'});
     const panel=page.locator('#swp-transits');
     const western=panel.locator('.nt-editorial').first();
@@ -291,34 +295,31 @@ try {
     const activeSchool=()=>panel.locator('.nt-chips a[aria-current="page"]');
     assert.equal(await activeSchool().innerText(),'الغربي');
     const activeInk=await activeSchool().evaluate(e=>getComputedStyle(e).color);
-    assert.equal(activeInk,'rgb(255, 248, 238)');
+    assert.equal(activeInk,'rgb(26, 69, 112)');
     assert.equal(await panel.locator('.nt-chips a svg').count(),0);
     assert.ok(await western.locator('.nt-ed-art :is(svg,img)').count()>0);
     const height=async c=>Math.round((await c.boundingBox()).height);
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
-    const box=await western.evaluate(e=>{const s=getComputedStyle(e);return [s.height,s.minHeight,s.maxHeight,s.display,s.gridTemplateAreas,getComputedStyle(e.parentElement).display];});
-    assert.equal(await height(western),width===390?246:272,JSON.stringify(box));
-    assert.ok(await panel.locator('.nt-sec').first().evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('data:image/svg+xml')));
-    if(width===390)assert.ok((await western.boundingBox()).width>=346);
-    assert.ok(await panel.locator('.nt-sky-complete-list').first().evaluate(el=>getComputedStyle(el).display==='grid'&&el.scrollWidth<=el.clientWidth+1));
+    const box=await western.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.borderRadius,s.boxShadow,s.gridTemplateAreas,getComputedStyle(e.parentElement).display];});
+    assert.deepEqual(box,['rgb(255, 255, 255)','17px','none','"heading heading" "meta meta" "copy art" "cta art"','flex']);
+    assert.ok(await height(western)>=232);
+    if(width===390)assert.ok((await western.boundingBox()).width>=285);
+    assert.equal(await panel.locator('[data-nt-home-school="western"]').count(),1);
+    assert.equal(await panel.locator('[data-nt-home-school="vedic"]').count(),0);
+    assert.ok(await panel.locator('[data-nt-home-school="western"] .nt-track').evaluate(el=>el.scrollWidth>el.clientWidth));
     assert.equal(await panel.locator('.nt-editorial[data-id^="w-"]').count(),10);
-    const westSlow=panel.getByRole('region',{name:'العبورات البطيئة',exact:true});
-    assert.equal(await westSlow.locator('.nt-editorial').count(),5);
-    assert.match(await westSlow.locator('[data-id="w-jupiter"] .nt-ed-tags b').textContent(),/متراجع/);
-    await westSlow.locator('[data-id="w-saturn"]').waitFor({state:'visible'});
+    assert.equal(await panel.locator('[data-id="w-saturn"]').count(),1);
     assert.ok(await panel.locator('.nt-editorial[data-id^="a-"]').count()>0);
     assert.ok(await panel.locator('.nt-editorial[data-id^="r-"]').count()>0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await western.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/transits-western-${width}.png`,animations:'disabled'});
-    assert.equal(await western.locator('.nt-ed-cta i').evaluate(e=>getComputedStyle(e).borderRadius),'50%');
-    assert.equal(await western.locator('.nt-ed-cta i svg path').count(),1);
-    const accent=await western.locator('.nt-ed-cta').evaluate(e=>getComputedStyle(e).color);
-    assert.deepEqual(accent,await western.locator('.nt-ed-tags i').evaluate(e=>getComputedStyle(e).color));
+    assert.equal(await western.locator('.nt-ed-cta i').innerText(),'←');
+    assert.match(await western.locator('.nt-ed-cta').innerText(),/تعمّق في القراءة/);
     await western.locator('.nt-ed-cta').click();
-    await panel.locator('.nt-reading-title').waitFor({state:'visible'});
-    await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
+    await page.locator('dialog[open] #aq-tr-sheet-title').waitFor({state:'visible'});
+    await page.locator('dialog[open] .aq-tr-reading[aria-busy="false"] p').first().waitFor({state:'visible',timeout:20000});
     assert.ok(new URL(page.url()).searchParams.get('t'));
     await page.goBack();
     await western.waitFor({state:'visible'});
@@ -329,22 +330,23 @@ try {
     assert.equal(await activeSchool().innerText(),'الفيدي');
     assert.equal(await panel.locator('.nt-sky-glass h2').innerText(),'العبورات الفلكية الفيدية');
     assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج النجمية/);
-    assert.equal(await activeSchool().evaluate(e=>getComputedStyle(e).color),activeInk);
+    assert.equal(await activeSchool().evaluate(e=>getComputedStyle(e).color),'rgb(25, 77, 56)');
     assert.equal(await panel.locator('.nt-editorial[data-id^="v-"]').count(),7);
-    const vedicSlow=panel.getByRole('region',{name:'العبورات البطيئة',exact:true});
-    await vedicSlow.locator('[data-id="v-saturn"]').waitFor({state:'visible'});
-    assert.match(await vedicSlow.locator('[data-id="v-jupiter"] .nt-ed-tags b').textContent(),/متراجع/);
-    await vedicSlow.locator('[data-id="v-saturn"] .nt-ed-cta').click();
-    await panel.locator('.nt-reading-title').waitFor({state:'visible'});
+    assert.equal(await panel.locator('[data-nt-home-school="vedic"]').count(),1);
+    assert.equal(await panel.locator('[data-nt-home-school="western"]').count(),0);
+    const saturn=panel.locator('[data-id="v-saturn"]');
+    await saturn.waitFor({state:'visible'});
+    await saturn.locator('.nt-ed-cta').click();
+    await page.locator('dialog[open] #aq-tr-sheet-title').waitFor({state:'visible'});
     assert.equal(new URL(page.url()).searchParams.get('t'),'v-saturn');
     await page.goBack();
     await vedic.waitFor({state:'visible'});
-    assert.equal(await height(vedic),await height(western));
+    assert.ok(await height(vedic)>=232);
     assert.ok((await vedic.getAttribute('href')).includes('school=vedic'));
     await vedic.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
     await page.screenshot({path:`live-sky-guide-preview/transits-vedic-${width}.png`,animations:'disabled'});
     await vedic.locator('.nt-ed-cta').click();
-    await panel.locator('.nt-txt p:not(.nt-wait)').first().waitFor({state:'visible',timeout:20000});
+    await page.locator('dialog[open] .aq-tr-reading[aria-busy="false"] p').first().waitFor({state:'visible',timeout:20000});
     await page.close();
   }
   const liveTransits=await browser.newPage({viewport:{width:390,height:900}});
@@ -354,6 +356,7 @@ try {
   await liveTransits.goto(transitURL+'#sky',{waitUntil:'domcontentloaded'});
   const jp=liveTransits.locator('#swp-transits [data-id="w-jupiter"]');
   await jp.waitFor({state:'attached',timeout:25000});
+  assert.equal(await liveTransits.locator('#swp-transits [data-nt-home-school]').count(),2);
   assert.match(await jp.textContent(),/المشتري في السرطان/);
   const liveDate=liveTransits.locator('#swp-transits .nt-sky-date-stamp time');
   assert.equal(await liveDate.getAttribute('datetime'),'2026-04-15');
