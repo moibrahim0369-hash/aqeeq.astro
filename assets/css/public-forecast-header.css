@@ -45,3 +45,41 @@ html body[data-aq-public-reading="forecast"] [data-aq-forecast-way] .af-period-n
 
 body[data-aq-public-reading="transit"] .aq-public-forecast-header .aq-strip a[href="/live-sky/"]{color:#6a263b!important}
 body[data-aq-public-reading="transit"] .aq-public-forecast-header .aq-strip a[href="/live-sky/"]::after{content:"";position:absolute;inset:auto 2px 3px;height:2px;border-radius:2px;background:#9b6c44}
+
+
+/* aq-centered-masthead-v1 */
+@layer aqCenteredMasthead {
+  @media(max-width:1099px){
+    header.aqh-header{display:block!important;height:auto!important;min-height:0!important}
+    header.aqh-header .aqh-header-in{position:relative!important;display:block!important;height:58px!important;min-height:58px!important;max-height:58px!important;block-size:58px!important;min-block-size:58px!important;max-block-size:58px!important;padding:0 10px!important}
+    header.aqh-header .aqh-header-in .aqh-tools{display:contents!important}
+    header.aqh-header .aqh-header-in .aqh-brand{position:absolute!important;inset-inline:auto!important;left:calc(50% + clamp(24px,8vw,34px))!important;right:auto!important;transform:translateX(-50%)!important;top:0!important;height:58px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:max-content!important;max-width:48vw!important;margin:0!important;padding:0!important}
+    header.aqh-header .aqh-brand .aqh-brand-wordmark span[lang="ar"]{font-size:16px!important;white-space:nowrap!important}
+    header.aqh-header .aqh-brand .aqh-emblem{width:37px!important;height:37px!important;object-fit:contain!important;flex:none!important}
+    header.aqh-header .aqh-header-in :is(.aqh-burger,.aq-public-menu){position:absolute!important;top:7px!important;inset-inline:auto!important;right:10px!important;left:auto!important;margin:0!important;width:44px!important;height:44px!important}
+    header.aqh-header .aqh-header-in .aqh-burger{border:1px solid #e5ded2!important;border-radius:12px!important;background:#fffdfa!important;box-shadow:none!important;display:grid!important;align-content:center!important;justify-content:center!important;gap:5px!important}
+    header.aqh-header .aqh-header-in .aqh-burger span{width:19px!important;height:2px!important;margin:0!important;border-radius:1px!important}
+    header.aqh-header .aqh-header-in .aqh-join{position:absolute!important;left:10px!important;right:auto!important;top:9px!important;bottom:auto!important;inset-inline-start:auto!important;inset-inline-end:10px!important;width:64px!important;min-width:64px!important;max-width:64px!important;inline-size:64px!important;min-inline-size:64px!important;max-inline-size:64px!important;min-height:40px!important;height:40px!important;block-size:40px!important;padding:0 8px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;transform:none!important}
+    header.aqh-header .aqh-header-in .aqh-join-ic{display:none!important}
+    header.aqh-header .aqh-header-in :is(#aq-bell,.aq-public-bell){position:absolute!important;inset-inline:auto!important;left:76px!important;right:auto!important;top:7px!important;width:44px!important;height:44px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+    header.aqh-header .aqh-header-in #aq-bell svg{width:21px!important;height:21px!important}
+    header.aqh-header .aqh-header-in .aq-public-menu nav{right:0!important;left:auto!important}
+    header.aqh-header .aqh-header-in .aq-public-bell-panel{left:0!important;right:auto!important}
+    header.aqh-header .aq-strip-shell{position:relative!important;inset:auto!important;display:block!important;margin-top:0!important;transform:none!important;height:auto!important}
+    header.aqh-header .aq-strip{position:relative!important;inset:auto!important;transform:none!important}
+    html[dir=ltr] header.aqh-header .aqh-header-in .aqh-brand{left:calc(50% - clamp(24px,8vw,34px))!important}
+    html[dir=ltr] header.aqh-header .aqh-header-in :is(.aqh-burger,.aq-public-menu){left:10px!important;right:auto!important}
+    html[dir=ltr] header.aqh-header .aqh-header-in .aqh-join{right:10px!important;left:auto!important;inset-inline-start:auto!important;inset-inline-end:10px!important}
+    html[dir=ltr] header.aqh-header .aqh-header-in :is(#aq-bell,.aq-public-bell){right:76px!important;left:auto!important}
+  }
+  @media(max-width:350px){
+    header.aqh-header .aqh-brand .aqh-brand-wordmark span[lang="ar"]{font-size:14px!important}
+    header.aqh-header .aqh-brand .aqh-emblem{width:30px!important;height:30px!important}
+    header.aqh-header .aqh-header-in .aqh-join{width:49px!important;min-width:49px!important;max-width:49px!important;inline-size:49px!important;min-inline-size:49px!important;max-inline-size:49px!important;left:5px!important;inset-inline-end:5px!important;padding:0 5px!important}
+    header.aqh-header .aqh-header-in :is(#aq-bell,.aq-public-bell){left:55px!important;width:40px!important}
+    header.aqh-header .aqh-header-in :is(.aqh-burger,.aq-public-menu){right:7px!important}
+    html[dir=ltr] header.aqh-header .aqh-header-in .aqh-join{right:5px!important;left:auto!important}
+    html[dir=ltr] header.aqh-header .aqh-header-in :is(#aq-bell,.aq-public-bell){right:55px!important;left:auto!important}
+    html[dir=ltr] header.aqh-header .aqh-header-in :is(.aqh-burger,.aq-public-menu){left:7px!important;right:auto!important}
+  }
+}
