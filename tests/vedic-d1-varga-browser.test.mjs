@@ -143,6 +143,10 @@ try{
   const other=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
   await calculate(other,route);
   const selector='#eam-result details[data-vh-g="c:'+n+'"] svg.vc-svg';
+  const panel=other.locator('#eam-result details[data-vh-g="c:'+n+'"]');
+  await panel.waitFor({state:'visible',timeout:15000});
+  console.log('Standalone panel',route,await panel.evaluate(p=>({open:p.open,group:p.closest('#eam-result').dataset.vh,display:getComputedStyle(p).display,summary:!!p.querySelector('summary')})));
+  if(!await other.locator(selector).isVisible()) await panel.locator(':scope > summary').click();
   await other.locator(selector).waitFor({state:'visible',timeout:15000});
   assert.deepEqual(await actual(other,selector),primary[n],'Independent route equivalence D'+n);
   assert.equal(await other.locator('.aq-d1-vargas').count(),0);
