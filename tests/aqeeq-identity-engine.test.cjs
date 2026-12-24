@@ -1,4 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
+const vm=require('node:vm'),fs=require('node:fs'),ctx={window:{}};vm.runInNewContext(fs.readFileSync(require.resolve('../name_readings.js'),'utf8'),ctx);const R=ctx.window.AqeqNameReadings;
 const E=require('../assets/js/aqeeq-identity-engine.js'),N=require('../name_engine.js'),L=require('../assets/js/aqeeq-lifepath-core.js'),P=require('../pinnacles_challenges.js');
 test('synthetic full chart values and distinct spellings',()=>{
  const a=E.analyze({birthDate:'1996-06-14',birthName:'أحمد علي حسن',latinBirthName:'AHMAD ALI HASAN',currentName:'أحمد حسن',latinCurrentName:'AHMAD HASAN',aliasName:'نور',latinAliasName:'NOUR',asOf:'2026-12-24',purpose:'professional'});
@@ -54,7 +55,7 @@ test('birth grid follows both layouts with separate axes and zero excluded',()=>
  const b=E.birthProfile('1996-06-14','2026-12-24');assert.deepEqual(b.birthGrid.loShu.layout,[[4,9,2],[3,5,7],[8,1,6]]);
  assert.deepEqual(b.birthGrid.phillips.layout,[[3,6,9],[2,5,8],[1,4,7]]);assert.deepEqual(b.birthGrid.digitCounts,{1:2,2:0,3:0,4:1,5:0,6:2,7:0,8:0,9:2});assert.equal(b.birthGrid.loShu.axes.length,8);assert.equal(b.birthGrid.phillips.axes.length,8);assert.deepEqual(b.birthGrid.phillips.planes.map(p=>p.plane),['mental','emotional','practical']);
  assert.ok(b.birthGrid.phillips.axes.some(a=>a.status==='empty'));assert.ok(b.birthGrid.digits.every(x=>x!==0));
- const f=E.birthProfile('2000-01-01','2026-12-24');assert.equal(f.birthGrid.zeros,5);assert.equal(f.birthGrid.digitCounts[1],2);
+ const f=E.birthProfile('2000-01-01','2026-12-24');assert.equal(f.birthGrid.zeros,3);assert.equal(f.birthGrid.digitCounts[1],2);
 });
 test('date sweep exact original output and gap-free three periods',()=>{
  for(let y=1901;y<=2099;y+=4)for(let m=1;m<=12;m++)for(let d of [1,11,22,28]){
@@ -67,4 +68,12 @@ test('date sweep exact original output and gap-free three periods',()=>{
 test('candidate comparison is factual and original name unaffected',()=>{
  const x=E.compare({birthDate:'1996-06-14',birthName:'أحمد علي حسن',latinBirthName:'AHMAD ALI HASAN',candidates:[{name:'نور',latinName:'NOUR'},{name:'عقيق'}],asOf:'2026-12-24',purpose:'child'});
  assert.equal(x.candidates.length,2);assert.equal(x.base.names.birth.abjad.total,281);assert.equal(x.candidates[0].profile.abjad.total,256);assert.equal(x.candidates[0].contrast.abjadDifference,-25);assert.equal(x.candidates[1].contrast.fields.length,0);assert.equal(x.candidates[1].contrast.legacyComparable,true);assert.equal(x.candidates[1].contrast.legacyFields.length,3);assert.equal(x.candidates[0].contrast.purpose,'child');assert.equal('score' in x.candidates[0].contrast,false);
+});
+test('personal cycles exactly match the pre-existing Aqeeq year/month/day master policy',()=>{
+ for(let y=2024;y<=2029;y++)for(let m=1;m<=12;m++)for(let d of [1,10,11,22,28])for(const b of ['1996-06-14','2000-01-01','1988-11-29','1999-09-25']){
+  const when=[y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-'),actual=E.birthProfile(b,when).personalCycles,parts=b.split('-').map(Number),dt=new Date(y,m-1,d,12);
+  for(const [k,result] of Object.entries({year:R.calculatePersonalYear(parts[2],parts[1],y),month:R.calculatePersonalMonth(parts[2],parts[1],y,dt),day:R.calculatePersonalDay(parts[2],parts[1],y,dt)})){
+   assert.equal(actual[k].value,result.value);assert.equal(actual[k].rawTotal,result.rawTotal);
+  }
+ }
 });

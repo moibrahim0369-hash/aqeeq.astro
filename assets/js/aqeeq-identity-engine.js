@@ -21,7 +21,7 @@
     attitude:'month-plus-day-single-digit',
     periodCycles:'birth-month/day/year separately reduced with master; completed ages start inclusive/end exclusive; first boundary 36 minus life-path root, second 27 years',
     birthday:'original day and reduced value retained',
-    birthGrid:'Gregorian birth-date digits, zero excluded; Lo Shu positions and Phillips birth-grid positions separated',
+    birthGrid:'Gregorian actual date digits, padding and zero excluded; Lo Shu positions and Phillips birth-grid positions separated',
     balance:'sum of first letters of all written name words, single-digit',
     bridges:'absolute difference between reduced roots, zero allowed',
     transits:'birth name only; first/middle/last letter cycles from completed age 0; periods are birthday to birthday; two-part names last serves mental and spiritual; explicit nameParts supported',
@@ -32,10 +32,10 @@
     latinSpelling:'user-supplied Latin name or original Latin input; no inferred transliteration; diacritics removed from equivalent A-Z only',
     yVowels:'default Y consonant (legacy); explicit zero-based index within normalized letter array overrides individual Y',
     abjadNormalization:'أ/إ/آ/ٱ→ا; ى/ئ→ي; ؤ→و; ة→ه; standalone ء ignored; written diacritics and tatweel omitted',
-    forecast:'calendar years, months and days; independent of birthday-based essence',
+    forecast:'Aqeeq existing calendar year (1–9), month and day (retain 11/22); independent of birthday-based essence',
   });
   function digitsum(n){return String(n).split('').reduce((s,d)=>s+Number(d),0);}
-  function reduced(n,master=true){if(!Number.isSafeInteger(n)||n<0)throw RangeError('رقم غير صالح.');let v=n,steps=[n];while(v>9&&!(master&&MASTERS.includes(v))){v=digitsum(v);steps.push(v)}let isMaster=MASTERS.includes(v)&&master,root=isMaster?digitsum(v):v;return {rawTotal:n,value:v,root,isMaster,steps,compoundTotals:steps.filter(x=>x>9)};}
+  function reduced(n,master=true){if(!Number.isSafeInteger(n)||n<0)throw RangeError('رقم غير صالح.');const allowed=Array.isArray(master)?master:master?MASTERS:[];let v=n,steps=[n];while(v>9&&!allowed.includes(v)){v=digitsum(v);steps.push(v)}let isMaster=allowed.includes(v),root=isMaster?digitsum(v):v;return {rawTotal:n,value:v,root,isMaster,steps,compoundTotals:steps.filter(x=>x>9)};}
   function invalidNumber(){return {rawTotal:null,value:null,root:null,isMaster:false,steps:[],status:'not_available'};}
   function isoParts(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)throw RangeError('أدخل التاريخ بصيغة سنة-شهر-يوم.');const y=+m[1],mo=+m[2],d=+m[3];const leap=y%4===0&&(y%100!==0||y%400===0);if(y<1||mo<1||mo>12||d<1||d>[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][mo-1])throw RangeError('التاريخ غير صالح.');return {year:y,month:mo,day:d,iso:s};}
   function currentISO(){const d=new Date();return [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
@@ -50,11 +50,12 @@
     const birthday={...reduced(b.day),day:b.day},attitude=reduced(b.month+b.day,false);
     const cut=36-lifePath.root,values=[reduced(b.month),reduced(b.day),reduced(b.year)];
     const periodCycles=values.map((n,i)=>{let start=[0,cut,cut+27][i],end=[cut,cut+27,null][i];return {...n,index:i+1,source:['month','day','year'][i],startAge:start,endAgeExclusive:end,endAge:end===null?null:end-1,period:{startAge:start,endAge:end===null?null:end-1},isCurrent:age!==null&&age>=start&&(end===null||age<end)};});
-    let digits=Array.from(b.iso.replace(/-/g,''),Number),counts=Object.fromEntries(DIGITS.map(n=>[n,digits.filter(d=>d===n).length]));
+    let digits=Array.from(String(b.year)+String(b.month)+String(b.day),Number),counts=Object.fromEntries(DIGITS.map(n=>[n,digits.filter(d=>d===n).length]));
     const birthGrid={digits:digits.filter(Boolean),zeros:digits.filter(n=>!n).length,digitCounts:counts,loShu:gridFor(LO_SHU,counts,'chinese-lo-shu-layout'),phillips:gridFor(PHILLIPS,counts,'david-phillips-birth-digit-grid')};
     birthGrid.phillips.planes=birthGrid.phillips.axes.slice(0,3).map((x,i)=>({...x,plane:['mental','emotional','practical'][i]}));
     const pc=P.calculatePinnaclesChallenges(b.day,b.month,b.year,lifePath.value);
-    const cycles={year:reduced(b.day+b.month+a.year,false),month:reduced(b.day+b.month+a.year+a.month,false),day:reduced(b.day+b.month+a.year+a.month+a.day,false)};
+    const py=reduced(b.day+b.month+digitsum(a.year),false),pm=reduced(py.value+a.month,[11,22]),pd=reduced(pm.value+a.day,[11,22]);
+    const cycles={year:{...py,year:a.year},month:{...pm,calendarMonth:a.month,year:a.year,personalYear:py.value},day:{...pd,calendarDay:a.day,personalMonth:pm.value,year:a.year}};
     return {birthDate:b.iso,asOf:a.iso,age,lifePath,birthday,attitude,periodCycles,birthGrid,pinnacles:pc.pinnacles,challenges:pc.challenges,personalCycles:cycles,flags:{futureBirthDate:age===null}};
   }
   function normalizeLatin(value){
