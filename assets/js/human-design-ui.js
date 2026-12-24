@@ -7,7 +7,7 @@ const T={generator:'المولّد','manifesting-generator':'المولّد ال
 const S={'wait-to-respond':'انتظار الاستجابة','wait-for-invitation':'انتظار الدعوة','inform-before-acting':'الإخبار قبل المبادرة','wait-lunar-cycle':'انتظار دورة قمرية'};
 const A={emotional:'عاطفية',sacral:'عجزية',splenic:'حدسية (الطحال)','ego-manifested':'الإرادة المُجسِّدة','ego-projected':'الإرادة المُوجِّهة','self-projected':'الهوية الذاتية',mental:'ذهنية (استماع خارجي)',lunar:'قمرية (دورة قمرية)'};
 const D={none:'بلا تعريف',single:'تعريف مفرد',split:'تعريف منقسم','triple-split':'تعريف ثلاثي الانقسام','quadruple-split':'تعريف رباعي الانقسام'};
-const C={head:'الرأس',ajna:'الأجنا',throat:'الحلق',g:'الهوية (G)',heart:'القلب / الإرادة',spleen:'الطحال',solarPlexus:'الضفيرة الشمسية',sacral:'العجز',root:'الجذر'};
+const C={head:'الرأس',ajna:'الأجنا',throat:'الحلق',g:'الهوية (G)',heart:'القلب / الإرادة',spleen:'الطحال',solarPlexus:'الضفيرة الشمسية',sacral:'المركز العجزي',root:'الجذر'};
 const B={Sun:'الشمس',Earth:'الأرض',Moon:'القمر',NorthNode:'العقدة الشمالية',SouthNode:'العقدة الجنوبية',Mercury:'عطارد',Venus:'الزهرة',Mars:'المريخ',Jupiter:'المشتري',Saturn:'زحل',Uranus:'أورانوس',Neptune:'نبتون',Pluto:'بلوتو'};
 const L={1:'الباحث',2:'المنعزل',3:'المجرِّب',4:'صاحب العلاقات',5:'المصلح',6:'القدوة'};
 const CIR={knowing:'المعرفة الفردية',centering:'التمركز',integration:'التكامل',logic:'المنطق',sensing:'التجربة والإحساس',ego:'الإرادة القبلية',defense:'الدفاع القبلي'};
@@ -57,6 +57,9 @@ function jumps(key){const [kind,id]=key.split(':');let target=$(kind==='activati
  let p=target;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}
  target.scrollIntoView({block:'start',behavior:'auto'});target.querySelector('summary')?.focus({preventScroll:true});}
 function table(acts,side){return '<div class="hd-table-wrap"><table class="hd-table"><thead><tr><th>الجرم</th><th>البوابة</th><th>الخط</th><th>اللون</th><th>النغمة</th><th>الأساس*</th></tr></thead><tbody>'+acts.map(a=>'<tr><td class="hd-'+(side==='design'?'d':'p')+'">'+esc(B[a.body])+'</td><td><button class="hd-chip" data-hd-jump="gate:'+a.gate+'" type="button">'+a.gate+'</button></td><td>'+a.line+'</td><td>'+a.color+(a.nearColorBoundary?'†':'')+'</td><td>'+a.tone+(a.nearToneBoundary?'†':'')+'</td><td>'+a.base+'</td></tr>').join('')+'</tbody></table></div><p>* الأساس تقديري؛ † بالقرب من أحد الحدود الدقيقة. قد تتغير هذه النتائج مع اختلاف وقت الميلاد أو محرك الحساب.</p>'}
+let readingPromise=null;
+function loadReadings(){if(window.AqeeqHDReadings)return Promise.resolve(window.AqeeqHDReadings);if(!readingPromise)readingPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/js/human-design-readings.js?v=2';s.async=true;s.onload=()=>window.AqeeqHDReadings?resolve(window.AqeeqHDReadings):reject(Error('readings'));s.onerror=()=>{s.remove();reject(Error('readings'));};document.head.append(s);}).catch(e=>{readingPromise=null;throw e;});return readingPromise;}
+function showReadings(c){loadReadings().then(lib=>{if(chart===c){const root=$('hd-accordions');root.querySelector('.hd-reading-retry')?.remove();lib.mount(root,c);}}).catch(()=>{if(chart!==c)return;const root=$('hd-accordions');if(root.querySelector('.hd-reading-retry'))return;const b=document.createElement('button');b.type='button';b.className='hd-reading-retry';b.textContent='تعذر تحميل النصوص. اضغط لإعادة المحاولة';b.addEventListener('click',()=>showReadings(c));root.prepend(b);});}
 function render(c,m){
  $('hd-summary').innerHTML='<p class="hd-meta">'+esc([m.name,m.date,m.time,m.place].filter(Boolean).join(' · '))+'</p><div class="hd-summary-grid">'+fact('النوع',T[c.type])+fact('الاستراتيجية',S[c.strategy])+fact('السلطة',A[c.authority])+fact('الملف',c.profile)+fact('التعريف',D[c.definition])+fact('المراكز المحددة',c.definedCenters.length+' / 9')+fact('القنوات المكتملة',c.definedChannels.length+' / 36')+fact('البوابات المفعّلة',c.activeGates.length+' / 64')+'</div>';
  $('hd-chart-desktop').innerHTML=AqeeqHumanDesignSVG.render(c,{idPrefix:'hd-desktop'});
@@ -93,7 +96,7 @@ form.addEventListener('submit',async e=>{
  const utc=window.Astro.localToUtcMs(y,mo,d,hh,mm,selected.zone,'reject');
  chart=window.AqeeqHumanDesign.compute(utc,{nodeMode:$('hd-node-mode').value});
  meta={name:name.value.trim(),date,time,place:selected.name+'، '+selected.country.name,zone:selected.zone};
- render(chart,meta);form.hidden=true;$('hd-result').hidden=false;$('hd-guide-title').closest('article').hidden=true;
+ render(chart,meta);showReadings(chart);form.hidden=true;$('hd-result').hidden=false;$('hd-guide-title').closest('article').hidden=true;
  $('hd-result-title').scrollIntoView({block:'start'});$('hd-result-title').focus({preventScroll:true});
  }catch(ex){err(ex?.code==='AMBIGUOUS_LOCAL_TIME'?'تكرر هذا الوقت بسبب تغيير الساعة. لا يمكن تحديد الميلاد الدقيق دون معرفة فرق التوقيت الفعلي.':ex?.message||'تعذر حساب الخريطة. راجع البيانات وحاول مرة أخرى.');}
  finally{btn.disabled=false;btn.textContent='احسب خريطتك';}
