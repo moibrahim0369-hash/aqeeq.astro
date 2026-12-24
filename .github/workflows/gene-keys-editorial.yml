@@ -13,11 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Verify generated route
-        run: python3 scripts/build-native-tool-pages.py --check gene-keys
+        run: node scripts/build-symbol-native-opening.mjs --check
       - name: Verify full editorial corpus
         run: node tests/gene-keys-editorial-coverage.mjs
       - name: Set up browser

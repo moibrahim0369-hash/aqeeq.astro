@@ -6,4 +6,4 @@ Original Aqeeq Arabic authorship: 64 extended key texts, 11 sphere readings, 6 l
 
 Method reference (terminology and structure only): [spheres, keys and lines](https://genekeys.com/docs/what-is-a-sphere-gene-key-or-line/), [line keynotes in the Venus and Pearl sequences](https://genekeys.com/docs/why-do-i-have-different-line-keynotes-in-my-venus-or-pearl-sequence/). Expanded prose is independent original reflection, not a translation of proprietary readings. It avoids claiming medical, genomic, financial or biographical facts from the calculation.
 
-`python3 scripts/build-native-tool-pages.py --check gene-keys`; `node tests/gene-keys-editorial-coverage.mjs`; serve the actual project root and run `node tests/gene-keys-editorial-browser.mjs` with the browser setup in the workflow.
+`node scripts/build-symbol-native-opening.mjs --check`; `node tests/gene-keys-editorial-coverage.mjs`; serve the actual project root and run `node tests/gene-keys-editorial-browser.mjs` with the browser setup in the workflow.
