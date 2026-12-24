@@ -21,6 +21,7 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  await page.locator('[data-ni-mode="compare"]').click();
  await page.locator('.ni-candidate-name').first().fill('عقيق');
  await page.locator('.ni-candidate-latin').first().fill('AQEEQ');
+ await page.locator('details.ni-option').filter({has:page.locator('#ni-asof')}).locator('summary').click();
  await page.locator('#ni-asof').fill('2026-12-24');
  await page.locator('#ni-submit').click();
  await page.locator('#ni-result').waitFor({state:'visible'});
@@ -30,7 +31,7 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  assert(await page.locator('#ni-accordions details').count()>=10);
  const actual=await page.evaluate(()=>AqeeqIdentityEngine.analyze({birthDate:'1996-06-14',birthName:'أحمد علي حسن',latinBirthName:'AHMAD ALI HASAN',currentName:'أحمد حسن',latinCurrentName:'AHMAD HASAN',aliasName:'نور',latinAliasName:'NOUR',asOf:'2026-12-24',purpose:'personal'}));
  assert.equal(actual.birth.lifePath.value,9);assert.equal(actual.names.birth.latin.expression.value,11);assert.equal(actual.names.alias.latin.expression.value,5);assert.equal(actual.names.alias.abjad.total,256);
- await svg.locator('[data-ni-target="original"]').click();await page.locator('#ni-original[open]').waitFor({state:'visible'});assert((await page.locator('#ni-original').textContent()).includes('AHMAD ALI HASAN'));await page.locator('#ni-original .ni-close').click();assert.equal(await page.locator('#ni-original[open]').count(),0);
+ await svg.locator('[data-ni-target="original"]').click();await page.locator('#ni-original[open]').waitFor({state:'visible'});assert((await page.locator('#ni-original').textContent()).includes('AHMAD ALI HASAN'));assert((await page.locator('#ni-original').textContent()).includes('النضج بالطريقة العربية القديمة'));await page.locator('#ni-original .ni-close').click();assert.equal(await page.locator('#ni-original[open]').count(),0);
  await svg.locator('[data-ni-target="selected"]').focus();await page.keyboard.press('Enter');await page.locator('#ni-selected[open]').waitFor({state:'visible'});
  await page.locator('#ni-compare summary').click();assert((await page.locator('#ni-compare').textContent()).includes('عقيق'));
  await page.locator('#ni-timing summary').click();assert((await page.locator('#ni-timing').textContent()).includes('الجوهر السنوي'));

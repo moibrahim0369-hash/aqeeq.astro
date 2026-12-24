@@ -131,7 +131,7 @@ async function test([route,formId,outId,title,wantsPlace]){
    if(await extended.locator('[data-lpi-section="periods"] [data-period]').count()!==3)throw Error('Three periods missing');
    if(await extended.locator('[data-lpi-section="grid"] .aq-lpi-square').count()!==18||await extended.locator('[data-lpi-section="grid"] [data-axis]').count()!==16)throw Error('Birth grids or axes missing');
    if(route==='life-path'){
-    for(const item of await extended.locator('[data-lpi-section]').all()){const body=item.locator(':scope > .aq-lpi-body');if(await body.isVisible())throw Error('Extended reading starts open');await item.locator(':scope > summary').click();await body.waitFor({state:'visible',timeout:5000});await item.locator('.aq-lpi-close').click();await body.waitFor({state:'hidden',timeout:5000});}
+    for(const item of await extended.locator('[data-lpi-section]').all()){const body=item.locator(':scope > .aq-lpi-body');if(await body.isVisible())throw Error('Extended reading starts open');await item.locator(':scope > summary').click();try{await body.waitFor({state:'visible',timeout:5000});}catch(e){throw Error('Extended accordion '+await item.getAttribute('data-lpi-section')+' open='+await item.getAttribute('open')+' '+e.message)}await item.locator('.aq-lpi-close').click();await body.waitFor({state:'hidden',timeout:5000});}
     if(!(await extended.locator('[data-lpi-section="passion"] summary small').innerText()).includes('غير متاح'))throw Error('Arabic name invented Latin profile');
     await extended.locator('#aq-lpi-latin-result').fill('IKHTIBAR');await extended.locator('[data-lpi-latin-apply]').click();
     await page.waitForFunction(()=>document.querySelector('#aq-lpi-results [data-lpi-section="passion"] summary small').textContent!=='غير متاح');
@@ -139,7 +139,7 @@ async function test([route,formId,outId,title,wantsPlace]){
     if((await extended.locator('[data-lpi-section="passion"] summary small').innerText())!==expected.hiddenPassion.join(' / '))throw Error('Hidden Passion differs from shared engine');
     if((await extended.locator('[data-lpi-section="self"] summary small').innerText())!==String(expected.subconsciousSelf))throw Error('Subconscious self differs from shared engine');
     if(await page.locator('#lpresult .aq-lpi-quick').count()>1)throw Error('Duplicate compact tree facts');
-    await card.locator('[data-aqrb-action="edit"]').click();const dialog=page.locator('#aqrb-matrix-edit');await dialog.waitFor({state:'visible',timeout:10000});await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden',timeout:10000});
+    await card.locator('[data-aqrb-action="edit"]').click();const dialog=page.locator('#aqrb-matrix-edit');await dialog.waitFor({state:'visible',timeout:10000});await dialog.getByRole('button',{name:'إلغاء'}).click();await dialog.waitFor({state:'hidden',timeout:10000});
     if((await extended.locator('#aq-lpi-latin-result').inputValue())!=='IKHTIBAR')throw Error('Cancel edit lost Latin spelling');
     await card.locator('[data-aqrb-action="new"]').click();await page.locator('#lpform').waitFor({state:'visible',timeout:10000});
     await extended.waitFor({state:'hidden',timeout:10000});

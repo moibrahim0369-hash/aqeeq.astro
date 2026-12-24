@@ -42,7 +42,7 @@
  #lpresult .aq-lpi-reading[open]>summary .aq-lpi-show i{display:inline-block;transform:rotate(180deg)}
  #lpresult .aq-lpi-reading>summary .aq-lpi-sum{display:flex;flex-direction:column;gap:2px;min-width:0}
  #lpresult .aq-lpi-reading>summary .aq-lpi-sum small{font-size:11px;color:#75634c;font-weight:400}
- #lpresult .aq-lpi-body{padding:0 12px 15px}
+ #lpresult .aq-lpi-body{padding:0 12px 15px}#lpresult .aq-lpi-reading:not([open])>.aq-lpi-body{display:none!important}#lpresult .aq-lpi-reading[open]>.aq-lpi-body{display:block!important;visibility:visible!important}
  #lpresult .aq-lpi-close,#lpresult .aq-lpi-apply{font:inherit;border:1px solid #c4a46a;color:#63253b;padding:8px 13px;background:white;border-radius:8px;cursor:pointer;display:block;margin:12px auto 0;font-size:13px;font-weight:650}
  #lpresult .aq-lpi-apply{background:#f5ead1}
  #lpresult .aq-lpi-panel{border:1px solid #e4d8be;padding:12px;border-radius:13px;background:#fffdf8;margin:10px 0}
@@ -124,7 +124,10 @@
   }catch(ex){lastKey='';console.warn('Life Path extended details:',ex.message);}
  }
  function schedule(){clearTimeout(timer);timer=setTimeout(run,90);}
- function boot(){css();host=$('#lpresult');if(!host)return;observer=new MutationObserver(schedule);observer.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});document.addEventListener('submit',e=>{if(e.target.id==='lpform'){asOf='';lastKey='';schedule();}},true);
+ function boot(){css();host=$('#lpresult');if(!host)return;
+  // The old Life Path presentation has delegated accordion/sheet handlers.
+  // Own only our own details events at window capture, never the old content.
+  window.addEventListener('click',e=>{const summary=e.target.closest?.('#aq-lpi-results .aq-lpi-reading > summary');if(!summary)return;const item=summary.parentElement;e.preventDefault();e.stopImmediatePropagation();item.open=!item.open;},true);observer=new MutationObserver(schedule);observer.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});document.addEventListener('submit',e=>{if(e.target.id==='lpform'){asOf='';lastKey='';schedule();}},true);
   document.addEventListener('click',e=>{if(e.target.closest('#lpresult [data-aqrb-action="new"],#lpresult [data-lph="new"]')){formName='';formSpell='';asOf='';selectedY=[];lastKey='';}},true);
   window.addEventListener('hashchange',schedule);schedule();
  }
