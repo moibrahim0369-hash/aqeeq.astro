@@ -135,7 +135,7 @@
     });
     all.forEach(function(c){
       var label='قناة '+c.id+' · '+(c.defined?'محدَّدة':'غير محدَّدة');
-      svg+='<g data-hd-channel="'+c.id+'" data-defined="'+String(c.defined)+'" role="img" aria-label="'+esc(label)+'"><title>'+esc(label)+'</title>';
+      svg+='<g data-hd-channel="'+c.id+'" data-defined="'+String(c.defined)+'" role="img" aria-label="'+esc(label)+'"><title>'+esc(label)+'</title><path d="'+path(c.points)+'" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke"/>';
       [c.first,c.second].forEach(function(halves,i){
         if(c.sources[i]!=='none')
           svg+='<path data-hd-channel-half="'+c.gates[i]+'" data-source="'+c.sources[i]+'" d="'+path(halves)+'" fill="none" stroke="'+color(c.sources[i],prefix)+'" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="butt"/>';
@@ -155,6 +155,23 @@
         '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="10.7" fill="'+color(g.source,prefix)+'" stroke="'+(g.active?'#fdf9f2':'#c6b69c')+'" stroke-width="'+(g.active?1.3:1)+'"/>'+
         t(q[0],q[1]+4.2,g.gate,11.5,g.active?700:550,g.active?'#fffdf8':'#432f2c','font-family="Cairo, Arial, sans-serif" direction="ltr"')+'</g>';
     });
+    // Conventional Variable placement: Design on visual left, Personality
+    // on visual right; Sun-derived arrows above Node-derived arrows.
+    if(chart.variables){
+      var positions=[['determination',333,219,'الاستيعاب',COL.design],
+        ['environment',333,304,'البيئة',COL.design],
+        ['motivation',667,219,'الدافع',COL.personality],
+        ['perspective',667,304,'المنظور',COL.personality]];
+      positions.forEach(function(p){
+        var a=chart.variables[p[0]],x=p[1],y=p[2],dir=a.orientation==='left'?-1:1,
+            end=x+dir*21,tip=end-dir*8,label=p[3]+' · '+a.color+'/'+a.tone+' · '+(dir<0?'يسار':'يمين');
+        svg+='<g data-hd-variable="'+p[0]+'" data-direction="'+a.orientation+'" role="img" aria-label="'+esc(label)+'"><title>'+esc(label)+'</title>'+
+          '<rect x="'+(x-40)+'" y="'+(y-27)+'" width="80" height="63" rx="10" fill="#fff" stroke="#e5d2ac" stroke-width=".8"/>'+
+          t(x,y-11,p[3],10.5,650,COL.muted,'direction="rtl"')+
+          '<path d="M'+(x-dir*20)+','+y+'H'+end+' M'+tip+','+(y-8)+'L'+end+','+y+'L'+tip+','+(y+8)+'" fill="none" stroke="'+p[4]+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+
+          t(x,y+23,a.color+' · '+a.tone,11.5,700,p[4],'direction="ltr"')+'</g>';
+      });
+    }
     return svg;
   }
   function panel(chart,side,x,prefix){
