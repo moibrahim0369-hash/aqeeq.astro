@@ -1,0 +1,26 @@
+name: Account journey and saved profile
+on:
+  pull_request:
+    paths:
+      - 'account-profile.js'
+      - 'assets/js/account-journey-v2.js'
+      - 'assets/css/account-journey-v2.css'
+      - 'assets/js/public-birth-places.js'
+      - 'tests/account-journey-v2-browser.mjs'
+      - '.github/workflows/account-journey-v2.yml'
+  workflow_dispatch:
+jobs:
+  account-journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/account-profile-contract.test.js
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 > /tmp/profile-server.log 2>&1 &
+          node tests/account-journey-v2-browser.mjs
