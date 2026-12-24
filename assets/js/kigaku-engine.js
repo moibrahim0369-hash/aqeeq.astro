@@ -1,8 +1,8 @@
 /* عقيق أسترو · محرك تسع النجوم اليابانية (كيو سي كيغاكو) — حساب فعلي من تاريخ الميلاد.
    - سنة النجوم تبدأ عند ليتشون (الشمس عند 315°)، وشهرها يتبع المصطلحات الشمسية الاثني عشر (كل 30°).
    - بدون وقت ميلاد يُحسب آخر اليوم، فيدخل يوم التحول في الشهر الجديد كما في الجداول اليابانية (حسب التاريخ).
-   - النجمة الأساسية (هونمي): مجموع أرقام السنة يُختزل إلى رقم واحد r. الرجل: 11 - r، والمرأة: r + 4، ثم يُطوى إلى 1..9 (الطريقة اليابانية التقليدية).
-   - نجمة الشهر (غتسوميي) تُحسب من نجمة السنة العامة (التي تدور في مركز لوح السنة) ولا تتبع الجنس:
+   - النجمة الأساسية (هونمي): مجموع أرقام السنة يُختزل إلى رقم واحد r. 11 - r ثم يُطوى إلى 1..9 للجميع (هونمي سي، نجمة سنة الميلاد).
+   - نجمة الشهر (غتسوميي) تُحسب من النجمة الأساسية (نجمة السنة التي تدور في مركز لوح السنة):
      سنة 1/4/7 يبدأ شهرها الأول (فبراير) بالرقم 8، و2/5/8 بالرقم 2، و3/6/9 بالرقم 5، ثم تنقص نجمة كل شهر بواحد. */
 (function (root) {
   "use strict";
@@ -10,7 +10,7 @@
   function red(n) { n = Math.abs(n); while (n > 9) { var s = 0; String(n).split("").forEach(function (c) { s += +c; }); n = s; } return n; }
   function fold(n) { n = mod(n - 1, 9) + 1; return n; }
   function universalYearStar(y) { return fold(11 - red(y)); }
-  function principal(y, female) { return fold(female ? red(y) + 4 : 11 - red(y)); }
+  function principal(y, female) { return universalYearStar(y); }
   function monthStar(yearUniv, mIdx) { var base = [8, 2, 5][(yearUniv - 1) % 3]; return fold(base - mIdx); }
   function sunLon(astro, d) { return astro.SunPosition(d).elon; }
   function termTime(astro, lon, year) { var t = astro.SearchSunLongitude(lon, new Date(Date.UTC(year, 0, 1)), 400); return t ? t.date : null; }
@@ -19,7 +19,7 @@
   /* palace of star X in a board whose center holds star C: flight order center, NW, W, NE, S, N, SW, E, SE */
   var FLIGHT = ["center", "NW", "W", "NE", "S", "N", "SW", "E", "SE"];
   function palaceOf(x, c) { return FLIGHT[mod(x - c, 9)]; }
-  /* o: year, month, day, hour|null, minute, utcOffset, female(bool); now: Date for the current-year board */
+  /* o: year, month, day, hour|null, minute, utcOffset, female(bool، وسيط قديم للتوافق مع الاستدعاءات السابقة فقط) */
   function compute(astro, o) {
     var hasTime = o.hour != null && !isNaN(o.hour);
     var h = hasTime ? o.hour : 23, mi = hasTime ? (o.minute || 0) : 59, off = o.utcOffset == null ? 0 : o.utcOffset;
@@ -31,7 +31,7 @@
   }
   /* لوح السنة: النجمة التي في المركز في سنة ki معينة وموضع نجمة الشخص فيها */
   function yearBoard(y, star) { var c = universalYearStar(y); return { year: y, center: c, palace: palaceOf(star, c) }; }
-  var api = { compute: compute, universalYearStar: universalYearStar, principal: principal, monthStar: monthStar, yearBoard: yearBoard, palaceOf: palaceOf, red: red };
+  var api = { compute: compute, universalYearStar: universalYearStar, principal: principal, monthStar: monthStar, yearBoard: yearBoard, palaceOf: palaceOf, red: red, kiYear: kiYear };
   root.AqKigaku = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
