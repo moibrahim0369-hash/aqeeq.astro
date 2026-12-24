@@ -61,6 +61,10 @@ Primary definitions / original school:
 
 Fixture sources are linked inline in the test file: Maia Mechanics (Jovian Archive software), Born Blueprint's fictional example, NewSunWare published numerical output, and Zen Human Design published output. The true node was specifically chosen because it agrees with the Maia chart's node lines in cases where the mean node does not.
 
+## Unpublished visual preview
+
+An original Aqeeq-style vector draft is available in `docs/previews/human-design-preview.svg` and `docs/previews/human-design-preview.html`, computed from the fictional Jordan fixture (1991-05-14 13:40 UTC). The HTML uses a responsive graph-only viewport below 690 px and stacks the activation tables below it, preserving the nine centers and 64 gate labels. Wide layout includes the two 13-activation panels. `assets/js/human-design-svg.js` exposes `render(chart,{demo:true,idPrefix:'unique'})`, with `graphOnly:true` for a central graph crop; its topology comes from `chart.channels`, not the drawing. A striped red/dark fill denotes both sides of an activated gate/channel half. `node tests/human-design-svg.test.cjs` checks all 36 routes/endpoints, geometric half splitting, 64 unique gate labels, 9 centers, 26 correct activation entries and source colors. Wide and mobile graph-only SVG raster previews were inspected; full native page interaction and the responsive HTML browser layout still require integration testing.
+
 ## Remaining before public launch
 
 - User-approved original BodyGraph design / native mobile rendering, own Arabic interpretation library, full result interaction, export, deep links and SEO.
