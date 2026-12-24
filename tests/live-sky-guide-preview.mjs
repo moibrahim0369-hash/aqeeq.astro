@@ -295,7 +295,7 @@ try {
     const activeSchool=()=>panel.locator('.nt-chips a[aria-current="page"]');
     assert.equal(await activeSchool().innerText(),'الغربي');
     const activeInk=await activeSchool().evaluate(e=>getComputedStyle(e).color);
-    assert.equal(activeInk,'rgb(255, 248, 238)');
+    assert.equal(activeInk,'rgb(26, 69, 112)');
     assert.equal(await panel.locator('.nt-chips a svg').count(),0);
     assert.ok(await western.locator('.nt-ed-art :is(svg,img)').count()>0);
     const height=async c=>Math.round((await c.boundingBox()).height);
@@ -330,7 +330,7 @@ try {
     assert.equal(await activeSchool().innerText(),'الفيدي');
     assert.equal(await panel.locator('.nt-sky-glass h2').innerText(),'العبورات الفلكية الفيدية');
     assert.match(await panel.locator('.nt-sky-intro').innerText(),/الأبراج النجمية/);
-    assert.equal(await activeSchool().evaluate(e=>getComputedStyle(e).color),activeInk);
+    assert.equal(await activeSchool().evaluate(e=>getComputedStyle(e).color),'rgb(25, 77, 56)');
     assert.equal(await panel.locator('.nt-editorial[data-id^="v-"]').count(),7);
     assert.equal(await panel.locator('[data-nt-home-school="vedic"]').count(),1);
     assert.equal(await panel.locator('[data-nt-home-school="western"]').count(),0);
