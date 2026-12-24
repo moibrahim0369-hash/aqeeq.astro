@@ -65,9 +65,31 @@ Fixture sources are linked inline in the test file: Maia Mechanics (Jovian Archi
 
 An original Aqeeq-style vector draft is available in `docs/previews/human-design-preview.svg` and `docs/previews/human-design-preview.html`, computed from the fictional Jordan fixture (1991-05-14 13:40 UTC). The HTML uses a responsive graph-only viewport below 690 px and stacks the activation tables below it, preserving the nine centers and 64 gate labels. Wide layout includes the two 13-activation panels. `assets/js/human-design-svg.js` exposes `render(chart,{demo:true,idPrefix:'unique'})`, with `graphOnly:true` for a central graph crop; its topology comes from `chart.channels`, not the drawing. A striped red/dark fill denotes both sides of an activated gate/channel half. `node tests/human-design-svg.test.cjs` checks all 36 routes/endpoints, geometric half splitting, 64 unique gate labels, 9 centers, 26 correct activation entries and source colors. Wide and mobile graph-only SVG raster previews were inspected; full native page interaction and the responsive HTML browser layout still require integration testing.
 
-## Remaining before public launch
+## Advanced layers (v2)
+Each line is partitioned into six Colors, each Color into six Tones, each Tone into five Bases (69,120 base bins, each 18.75 arcseconds). Numeric Color, Tone and Base are now returned with each activation. Test all 69,120 bin midpoints and 26 published Maia Mechanics five-part activation values, all exact from the reference positions. From the actual 1983-05-07 16:00 UTC timestamp the engine agrees on all 26 through Tone; 24 of 26 match Base, only Neptune differs (roughly 11 arcseconds ephemeris discrepancy). Accordingly Base is labelled approximate throughout, not silently presented as exact. Color/Tone within 15 arcseconds of a boundary are flagged as a geometric sensitivity heuristic, not a proven accuracy bound.
 
-- User-approved original BodyGraph design / native mobile rendering, own Arabic interpretation library, full result interaction, export, deep links and SEO.
-- Validate future UI state, timezone ambiguity behavior through actual form, exact data binding and downloads on mobile and desktop. Do not call this engine-only branch a public calculator.
-- No full cross names, color/tone/base, Variable/PHS, partnership composite, transits, or timing products until independently specified, implemented and verified. The 13-body chart does not silently treat Chiron as a standard 14th activating point.
-- Confirm naming and licensing before using another company's trademarks, branding or visual materials. This branch does not reproduce the proprietary BodyGraph artwork or texts.
+Four Variable arrows derive from Design Sun/Earth (Determination), Design Nodes (Environment), Personality Sun/Earth (Motivation) and Personality Nodes (Perspective). Tones 1–3 orient left, 4–6 right; Color identifies a traditional family. The cited Maia report verifies PRR DRR and all four Color/Tone pairs. This is not a nutritional prescription and does not prescribe food, medicine, or diagnosis. The 36 channels are assigned uniquely to seven families within three traditional groups; Integration is grouped with the Individual circuit. The 192 cross names are not imported or inferred; the actual four-gate tuple and profile angle are displayed.
+
+Additional primary sources:
+- https://jovianarchive.com/blogs/deeper-mechanics-system-theory/an-introduction-to-hexagram-line-substructure-color
+- https://jovianarchive.com/pages/the-basics-of-substructure-in-human-design
+- https://jovianarchive.com/pages/human-design-dictionary
+- https://jovianarchive.com/blogs/deeper-mechanics-system-theory/variable-the-blueprint-of-brain-body-and-mind
+- https://jovianarchive.com/blogs/deeper-mechanics-system-theory/leftness-rightness-and-variable-in-human-design
+- https://jovianarchive.com/pages/finding-your-place-understanding-environment-in-human-design
+- https://jovianarchive.com/pages/seeing-through-your-unique-perspective-understanding-view-in-human-design
+- https://jovianarchive.com/pages/the-gift-of-awareness-understanding-motivation-in-human-design
+- https://jovianarchive.com/pages/nourishing-your-body-through-dietary-regimen-the-foundation-of-alignment (conventional family names only)
+- https://jovianarchive.com/pages/what-is-circuitry-in-human-design
+- https://jovianarchive.com/blogs/chart-interpretations-components/keynoting-stephen-kings-design-part-2 (distinguishes 10–34 Centering and 20–57 Knowing from four Integration channels)
+- https://hd.uwyn.com/learn/channels (independent complete circuit classification comparison).
+
+## Native calculator on isolated branch
+/human-design/ uses the existing public site shell and footer, validated same-origin AqBirthAtlas search, and Astro.localToUtcMs(...,'reject') historical timezone conversion. It requires a selected city and an exact known time for adult charts from 1900 onward, rejects ambiguous/nonexistent times, and never substitutes noon. Birth inputs remain in browser memory; no external reading API, account requirement or persistence. The page presents all 9 centers, 64 gates, 36 channels, 26 activations, the type/strategy/authority/profile/definition/signature, seven circuit families, numeric incarnation cross and four variables. Clicking on chart geometry opens corresponding accordion; detailed interpretation copy is intentionally deferred on user request. Download is a client-generated 2160×2630 PNG with chart and brand watermark. No shared directory/menu/nav/sitemap changed; coordinate with maintainer before those changes.
+
+Run:
+- node tests/human-design-engine.test.cjs (16 groups, all pass locally)
+- node tests/human-design-svg.test.cjs
+- node tests/human-design-browser.test.cjs (Playwright Chromium installed; PR workflow verifies actual native UI, not just unit tests).
+
+The local environment was missing Chromium, so runtime browser verification is required in PR CI before publication. The broad interpretation library, named cross catalogue, advanced exact subtypes, composites, transits, timing products, richer expert mode and PDF reports are not included. The astronomical calculation is distinct from the traditional interpretation system.
