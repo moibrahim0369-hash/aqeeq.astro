@@ -26,6 +26,12 @@
   var verifiedPlace = null, openingJourney = false;
   var JOURNEY_DISMISS_PREFIX = 'aqeeq_profile_journey_v2_seen:';
   var ownCache = null;
+  var PROFILE_CACHE_OWNER = "aqeeq_profile_cache_owner_v2";
+  // The signed-in account is the authoritative birth-data source, never a calculator or an unsaved edit.
+  window.AqeeqProfileSnapshot = function () {
+    if (currentUser || window.AqSession?.user) return currentProfile?.birth_date && ownCache ? { ...ownCache } : null;
+    return undefined;
+  };
   function hasDate(p) { return !!(p && p.birth_date); }
   function displayName(p,u) {
     var meta = u && u.user_metadata || {};
@@ -38,9 +44,26 @@
     if (location.pathname === '/' || location.pathname === '/index.html') location.hash = '#for-you';
     else location.assign('/#for-you');
   }
-  function refreshJourneyDashboard() { if (journey && currentUser) journey.renderDashboard(currentProfile,currentUser); }
+  function restoreOwnedCache() {
+    if(!currentUser)return;
+    try{if(ownCache&&currentProfile?.birth_date)localStorage.setItem(LOCAL_CACHE_KEY,JSON.stringify(ownCache));else localStorage.removeItem(LOCAL_CACHE_KEY);}catch(_){}
+  }
+  function securePersonalChart() {
+    const context=window.AqeeqChartContext;
+    if(!context||context.__aqProfileOwnerGuard||typeof context.getMine!=='function')return;
+    const original=context.getMine;
+    context.getMine=function(){
+      if(currentUser||window.AqSession?.user){
+        if(!ownCache?.date||!verifiedPlace||ownCache.noTime)return null;
+        restoreOwnedCache();
+      }
+      return original.apply(this,arguments);
+    };
+    context.__aqProfileOwnerGuard=true;
+  }
+  function refreshJourneyDashboard() { if (journey && currentUser) { restoreOwnedCache();securePersonalChart();journey.renderDashboard(currentProfile,currentUser); } }
   function getJourney() {
-    if (!journeyPromise) journeyPromise = import('/assets/js/account-journey-v2.js?v=sha256-760c7f827be5b435').then(function(m){
+    if (!journeyPromise) journeyPromise = import('/assets/js/account-journey-v2.js?v=sha256-e23f9bfc8f4296c3').then(function(m){
       journey=m.createJourney({getUser:function(){return currentUser},getProfile:function(){return currentProfile},displayName:displayName,
         hasVerifiedPlace:function(){return !!verifiedPlace},onEdit:function(){openProfileJourney(true)},
         onSkip:function(edit){markSeen(currentUser);isEditingProfile=false;updateViewMode();if(!edit)goDashboard();},
@@ -65,7 +88,7 @@
     location.assign(url);
   }
   function clearProfileCache() {
-    try { localStorage.removeItem(LOCAL_CACHE_KEY);localStorage.removeItem('aqeeq_precalc_v1'); } catch (_) {}
+    try { localStorage.removeItem(LOCAL_CACHE_KEY);localStorage.removeItem('aqeeq_precalc_v1');localStorage.removeItem(PROFILE_CACHE_OWNER); } catch (_) {}
     ownCache=null;verifiedPlace=null;
   }
   function syncDateControlsFromValue() {
@@ -141,6 +164,7 @@
     };
     try {
       ownCache=cachePayload; localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(cachePayload));
+      if(currentUser)localStorage.setItem(PROFILE_CACHE_OWNER,currentUser.id);
       if (prefName !== undefined) {
         localStorage.setItem(PREF_NAME_KEY, prefName);
       }
@@ -178,7 +202,7 @@
     if (window.AqeeqPlatform && typeof window.AqeeqPlatform.syncProfileToPlatform === 'function') {
       window.AqeeqPlatform.syncProfileToPlatform();
     }
-    refreshJourneyDashboard();
+    restoreOwnedCache();securePersonalChart();refreshJourneyDashboard();
   }
   async function resolveProfilePlace(profile,user) {
     verifiedPlace=null;if(!profile?.birth_city||!profile?.birth_country||!user)return;
@@ -218,6 +242,11 @@
     if(ids[4]&&verifiedPlace&&window.AqBirthAtlas?.selectSaved)placeOK=window.AqBirthAtlas.selectSaved(ids[4],verifiedPlace.place,requested);
     else if(ids[4]&&requested&&!currentProfile.birth_city&&window.AqBirthAtlas?.clearSaved)placeOK=window.AqBirthAtlas.clearSaved(ids[4]);
     if(requested&&placeOK){try{sessionStorage.removeItem('aqeeq-profile-open-tool-v2')}catch(_){}}
+  }
+  function retryPersonalTool(user) {
+    // Gene Keys creates its city selector lazily. Retry only while the same
+    // account owns an explicit shortcut, and never after manual input.
+    for(const delay of [350,1000,2500,5000,8500,12000])setTimeout(function(){if(currentUser?.id===user.id&&sessionStorage.getItem('aqeeq-profile-open-tool-v2'))applyPersonalTool();},delay);
   }
 
   function fillCountries() {
@@ -764,7 +793,7 @@
     ensureProfileElements();
     var section=$('account-profile-completion');if(!section)return;
     var user=session&&session.user||null;
-    if(!user){profileLoadGeneration++;try{localStorage.removeItem(PREF_NAME_KEY)}catch(_){}currentUser=null;currentProfile=null;loadedOwner=null;loadingOwner=null;selectedAvatarFile=null;clearProfileCache();section.hidden=true;if(journey)journey.reset();return;}
+    if(!user){profileLoadGeneration++;try{localStorage.removeItem(PREF_NAME_KEY)}catch(_){}var hadAccount=!!(currentUser||loadedOwner||ownCache);try{hadAccount=hadAccount||!!localStorage.getItem(PROFILE_CACHE_OWNER)}catch(_){}currentUser=null;currentProfile=null;loadedOwner=null;loadingOwner=null;selectedAvatarFile=null;if(hadAccount)clearProfileCache();section.hidden=true;if(journey)journey.reset();return;}
     if(currentUser&&currentUser.id!==user.id){profileLoadGeneration++;try{localStorage.removeItem(PREF_NAME_KEY)}catch(_){}currentProfile=null;loadedOwner=null;loadingOwner=null;clearProfileCache();if(journey)journey.reset();}
     currentUser=user;
     if(loadedOwner===user.id||loadingOwner===user.id)return;
@@ -773,9 +802,9 @@
       var fetched=await fetchOrCreateProfile(user);
       if(generation!==profileLoadGeneration||!currentUser||currentUser.id!==user.id)return;
       currentProfile=fetched;loadedOwner=user.id;verifiedPlace=null;isEditingProfile=false;
-      fillProfileForm(currentProfile,user);applyCompletionGate(currentProfile);applyPersonalTool();
+      fillProfileForm(currentProfile,user);applyCompletionGate(currentProfile);applyPersonalTool();retryPersonalTool(user);
       var j=await getJourney();if(generation!==profileLoadGeneration||!currentUser||currentUser.id!==user.id)return;
-      j.renderDashboard(currentProfile,user);
+      refreshJourneyDashboard();
       setTimeout(function(){if(currentUser?.id===user.id)refreshJourneyDashboard()},1000);
       resolveProfilePlace(currentProfile,user);
       // One optional invitation, only after authentication; existing profiles with any saved date never see it.
@@ -789,7 +818,8 @@
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ob]');if(!a||!currentUser)return;e.preventDefault();e.stopImmediatePropagation();openProfileJourney(true);},true);
   document.addEventListener('aqeeq:cities-ready',function(){if(currentProfile&&currentUser&&!verifiedPlace)resolveProfilePlace(currentProfile,currentUser);else applyPersonalTool();});
   document.addEventListener('aqeeq:natal-ready',refreshJourneyDashboard);
-  window.addEventListener('load',applyPersonalTool,{once:true});
+  window.addEventListener('load',function(){applyPersonalTool();securePersonalChart();},{once:true});
+  document.addEventListener('input',function(e){if(e.isTrusted&&e.target.closest?.('#cform,#mform,#lpform,#gk-form,#gkform'))try{sessionStorage.removeItem('aqeeq-profile-open-tool-v2')}catch(_){}},true);
 
   function initProfileCompletion() {
     if (!window.aqeeqSupabase) return;

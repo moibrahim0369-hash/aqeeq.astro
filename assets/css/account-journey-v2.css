@@ -223,3 +223,5 @@ html:has(#for-you.aqpj-overview-active:not(.aqpj-deep):target) #aqn-bnav{display
 #aqpj-overlay .aqpj-native-form .profile-checkbox-row,#aqpj-overlay .aqpj-native-form .aqpj-check{flex-direction:row!important;justify-content:flex-start!important;text-align:right!important;align-items:center!important;padding:5px 0!important;min-height:36px!important;gap:8px!important}
 #aqpj-overlay .aqpj-native-form .profile-checkbox-row input,#aqpj-overlay .aqpj-native-form .aqpj-check input{flex:0 0 19px!important;margin:0!important;min-height:0!important;padding:0!important}
 #aqpj-overlay .aqpj-native-form .field:has(>#profile-birth-country.aq-birth-legacy){display:none!important}
+
+@layer aqProfileJourney{#aqpj-overlay .aqpj-native-form .field:has(#profile-birth-country.aq-birth-legacy){display:none!important}}

@@ -11,7 +11,7 @@ window.supabase={createClient(){return {auth:{getSession:async()=>({data:{sessio
 })();
 `;
 async function page(initial,w=390,h=844) {
- const p=await b.newPage({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600,ignoreHTTPSErrors:true,deviceScaleFactor:1});
+ const p=await b.newPage({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600,ignoreHTTPSErrors:true,deviceScaleFactor:1,serviceWorkers:"block"});
  let errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname.endsWith('supabase.co'))return r.abort();if(u.pathname.endsWith('/supabase-client.js'))return r.fulfill({status:200,contentType:'application/javascript',body:stub(initial)+'\nexport const supabase=window.supabase.createClient(); window.aqeeqSupabase=supabase; export async function handleDailyStreak(){return null;}'});return r.continue()});
  await p.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:85000});return {p,errs};
@@ -36,4 +36,18 @@ try{
  const z=await page(existing,1280,900);
  await z.p.waitForFunction(()=>localStorage.getItem('aqeeq_profile_cache_v1')?.includes('2001-04-18'),{},{timeout:45000});
  assert.ok(!(await z.p.locator('#aqpj-overlay').count()));assert.equal(await z.p.evaluate(()=>window.__profileMock.writes.length),0);await z.p.evaluate(()=>location.hash='#for-you');await z.p.waitForSelector('#aqpj-overview:not([hidden])');assert.deepEqual(z.errs,[]);console.log('PASS existing date, no forced prompt and no overwrite + desktop',z.errs);await z.p.close();
+ {
+ const exact={id:'synthetic-profile-test',first_name:'نور',last_name:'الاختبار',birth_date:'2001-04-18',birth_time:'09:00',birth_time_unknown:false,birth_city:'الفيوم',birth_country:'مصر',avatar_path:null,profile_completed_at:'2026-01-01'};
+ const exactContext=await page(exact);const p=exactContext.p,errs=exactContext.errs;
+ await p.waitForFunction(()=>window.AqeeqProfileSnapshot?.()?.city==='الفيوم — مصر',{},{timeout:45000});await p.evaluate(()=>{localStorage.setItem('aqeeq_profile_cache_v1',JSON.stringify({name:'Other person',date:'1999-01-01',time:'01:00',city:'القاهرة'}));});const safeMine=await p.evaluate(()=>{const m=window.AqeeqChartContext?.getMine();return {cache:window.AqeeqProfileSnapshot(),mine:m&&{name:m.name,y:m.y,m:m.m,d:m.d,lat:m.lat,lon:m.lon}}});console.log('safeMine personal profile',safeMine);assert.equal(safeMine.mine?.y,2001);assert.equal(safeMine.mine?.d,18);assert.equal(safeMine.cache.date,'2001-04-18');
+ for (const [tool,route,id] of [['life','/life-path/','lp-date'],['matrix','/destiny-matrix/','m-date'],['natal','/natal-chart/','f-date'],['genes','/gene-keys/','gk-f-date']]) {
+   await p.evaluate(t=>{sessionStorage.setItem('aqeeq-profile-open-tool-v2',JSON.stringify({owner:'synthetic-profile-test',tool:t}))},tool);
+   await p.goto('http://127.0.0.1:8765'+route,{waitUntil:'domcontentloaded',timeout:85000});
+   await p.waitForFunction(id=>document.getElementById(id)?.value==='2001-04-18',id,{timeout:35000});
+   if(tool==='natal'||tool==='genes'){const prefix=tool==='natal'?'f':'gk-f';await p.waitForFunction(prefix=>document.getElementById(prefix+'-time')?.value==='09:00'&&document.querySelector('[data-aq-city-id="'+prefix+'-city"] .aq-birth-query')?.value.includes('الفيوم'),prefix,{timeout:35000});}
+   console.log('PASS saved profile prefilled',tool);
+ }
+ console.log('errors',errs);
+ assert.deepEqual(errs,[]);await p.close();
+ }
 }catch(e){console.error(e);process.exitCode=1}finally{await b.close()}

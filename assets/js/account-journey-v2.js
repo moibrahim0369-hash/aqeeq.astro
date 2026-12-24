@@ -12,7 +12,7 @@ const AR_SIGNS=['الحمل','الثور','الجوزاء','السرطان','ا�
 export function createJourney(options){
  let overlay=null,form=null,formHome=null,step='welcome',editing=false,overview=null,deep=false,previousFocus=null,owner=null;
  const current=()=>options.getUser();
- function loadCSS(){if(document.getElementById('aqpj-style'))return;const l=document.createElement('link');l.id='aqpj-style';l.rel='stylesheet';l.href='/assets/css/account-journey-v2.css?v=sha256-a11149aa1426fbc3';document.head.append(l);}
+ function loadCSS(){if(document.getElementById('aqpj-style'))return;const l=document.createElement('link');l.id='aqpj-style';l.rel='stylesheet';l.href='/assets/css/account-journey-v2.css?v=sha256-1006cfd179dd5cf7';document.head.append(l);}
  loadCSS();
  function screen(next){const order=['welcome','benefits','birth'];const back=order.indexOf(next)<order.indexOf(step);step=next;for(const k of order){const el=$(k);el.hidden=k!==next;el.classList.toggle('backwards',k===next&&back);}const ctrl=$('head-action');ctrl.textContent=next==='birth'?'السابق':'تخطي الآن';ctrl.dataset.action=next==='birth'?'back':'skip';overlay.scrollTop=0;const head=$(next).querySelector('h1');if(head){head.tabIndex=-1;head.focus({preventScroll:true});}}
  function close(){if(form&&formHome&&formHome.isConnected)formHome.append(form);form=null;formHome=null;if(overlay)overlay.remove();overlay=null;owner=null;document.documentElement.classList.remove('aqpj-lock');if(previousFocus&&previousFocus.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null;}
@@ -25,7 +25,7 @@ export function createJourney(options){
  }
  function text(id,value){const e=$(id);if(e)e.textContent=value}
  function plainDate(date){return date?String(date).slice(0,10).split('-').reverse().join(' / '):''}
- function lifePath(date){const v=document.getElementById('aq-id-lp');const m=v&&v.textContent.match(/(?:^|\s)(\d{1,2})$/);if(m)return m[1];return null;} // Existing platform engine supplies this metric; no replacement calculation.
+ function lifePath(date){return window.AqeqLifePathCore?.fromISO(date)||null;} // Existing authoritative core.
  function openDeep(kind){const sec=document.getElementById('for-you');if(!sec)return;deep=true;sec.classList.add('aqpj-deep');if(overview)overview.hidden=true;const back=document.getElementById('aqpj-back-deep');if(back)back.hidden=false;
    requestAnimationFrame(()=>{const selector=kind==='library'?'#fy-body [data-sv]':'#fy-body [data-tab="pattern"]';const target=document.querySelector(selector);if(target)target.click();if(back)back.scrollIntoView({block:'start'});});}
  function renderDashboard(p,u){const sec=document.getElementById('for-you'),host=document.getElementById('fy-body');if(!sec||!host||!u){if(overview)overview.remove();overview=null;if(sec)sec.classList.remove('aqpj-overview-active','aqpj-deep');return;}
@@ -39,7 +39,6 @@ export function createJourney(options){
    let mine=null;try{if(exact&&window.AqeeqChartContext)mine=window.AqeeqChartContext.getMine()}catch(_){}
    const sun=mine?.ch?.bodies?.find(b=>b.key==='sun');let sunLabel='بعد حساب الخريطة';
    if(sun&&Number.isFinite(sun.lon))sunLabel=AR_SIGNS[Math.floor(((sun.lon%360)+360)%360/30)];
-   else if(saved){const day=Number(String(p.birth_date).slice(8,10));const legacy=document.getElementById('aq-id-sun')?.textContent||'';if(day<=16||day>=25){const sign=AR_SIGNS.find(x=>legacy.endsWith(x));if(sign)sunLabel=sign;}}
    text('solar-output',sunLabel);text('asc-output',mine?.ch?.known&&Number.isFinite(mine.ch.asc)?AR_SIGNS[Math.floor(((mine.ch.asc%360)+360)%360/30)]:'يحتاج وقتًا ومكانًا');
    for(const [id,ready,word] of [['life',saved,'جاهز للقراءة'],['matrix',saved,'جاهزة للقراءة'],['natal',exact,'جاهزة للقراءة'],['genes',exact,'جاهزة للقراءة']]){text(id+'-open',ready?word:id==='life'||id==='matrix'?'احسب الآن':'أضف البيانات عند الاستخدام');const el=overview.querySelector('[data-tool="'+id+'"]');el?.classList.toggle('ready',ready);}
    let count=0;try{count=(window.AqeeqPlatform?.getSavedReadings?.()||[]).length}catch(_){}text('archive-count',count?count+' قراءة محفوظة على هذا المتصفح.':'لا توجد قراءات محفوظة بعد.');$('reminder').hidden=exact;text('reminder-title',saved?'أضف وقت ومكان ميلادك لاحقًا':'أكمل بياناتك عندما تكون مستعدًا');text('reminder-desc',saved?'لفتح الخرائط التي تحتاج إلى هذه المعلومات.':'ستظل الأدوات متاحة لك حتى دون بيانات محفوظة.');
