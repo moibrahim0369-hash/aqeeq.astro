@@ -40,6 +40,8 @@ jobs:
         run: node --test tests/native-forecast-ingress-worker.test.js
       - name: Nine Star Ki Japanese calendar regression
         run: node --test tests/kigaku-engine.test.cjs
+      - name: Extended identity and numerology calculations
+        run: node --test tests/aqeeq-identity-engine.test.cjs
       - name: Atlas regression
         run: node tests/arab-atlas.test.js
       - name: House-system structural checks
