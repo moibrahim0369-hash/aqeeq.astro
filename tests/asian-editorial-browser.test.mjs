@@ -1,4 +1,22 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const root=new URL('../',import.meta.url);
+const source=f=>readFileSync(new URL(f,root),'utf8');
+const data=(f,pattern)=>JSON.parse(source(f).match(pattern)[1]);
+const sj=data('assets/js/saju-editorial-library.js',/window\.AQ_SJ = ([\s\S]*?);\n\(function\(\)/);
+const kg=data('assets/js/kigaku-editorial-library.js',/window\.AQ_KG = ([\s\S]*?);\n\(function\(\)/);
+const zw=data('assets/js/ziwei-editorial-library.js',/var D=([\s\S]*?);\n  window\.AQ_ZW/);
+const unique=(values,n)=>{assert.equal(values.length,n);assert.equal(new Set(values).size,n);assert.ok(values.every(x=>typeof x==='string'&&x.length>10));};
+for(const [keys,n] of [['dm',10],['elStrong',5],['elWeak',5],['elMid',5],['animal',12],['yearEl',5],['god',10],['color',5],['wallet',5],['star',3],['starNone',3],['sumDm',10],['sumEl',5],['sumAni',12]])unique(sj[keys],n);
+unique(Object.values(sj.compat),12);
+for(const key of ['out','in','work','love','need','elem','elemUse','harmony','harmonyUse','yearStar','yearPalace','directory'])unique(Object.values(kg[key]),9);
+unique(Object.values(kg.pair),81);
+for(let p=1;p<=9;p++)for(let c=1;c<=9;c++)assert.ok(kg.pair[p+'-'+c]);
+unique(Object.values(zw.pal),12);unique(Object.values(zw.empty),12);assert.equal(Object.keys(zw.star).length,14);assert.equal(Object.keys(zw.minor).length,14);
+unique(Object.values(zw.hua),4);unique(Object.values(zw.year),12);unique(Object.values(zw.dec),12);
+for(const id of Object.keys(zw.star)){assert.deepEqual(Object.keys(zw.context[id]).sort(),Object.keys(zw.pal).sort());unique(Object.values(zw.context[id]),12);}
+console.log('Static key coverage: Saju, Ki 81 pair readings and 9×9 context keys, Zi Wei 168 placements, 14 minor, 12 empty and four Hua passed.');
+
 import {createRequire} from 'node:module';
 const require=createRequire('/tmp/aq-result-browser/package.json');
 const {chromium}=require('playwright');
@@ -37,7 +55,7 @@ for(const [route,prefix,proof] of specs){
   try{await result.locator(proof).first().waitFor({state:'attached',timeout:30000});}catch(e){console.log(route,width,unknown,await page.locator('#'+prefix+'-err').textContent(),await result.textContent(),failures);throw e;}
   if(prefix==='sj'){
    assert.ok(await page.evaluate(()=>window.AQ_SJ.dm.every(x=>x.split(/\s+/).length>=200)));
-   assert.ok(await result.locator('[data-sj-pillar-reading][data-aq-editorial]').count()>=3);if(unknown)assert.equal(await result.locator('[data-sj-pillar-reading="hour"]').count(),0);
+   assert.ok(await result.locator('[data-sj-pillar-reading][data-aq-editorial]').count()>=3);assert.ok(await result.locator('.sj-acc-body[data-aq-editorial]').count()>=1);if(unknown)assert.equal(await result.locator('[data-sj-pillar-reading="hour"]').count(),0);
    const txt=await result.textContent();assert.ok(txt.includes('يبقى لون المحفظة هنا مرتبطًا بعنصر سيد اليوم'));
    assert.equal(await page.evaluate(()=>window.AQ_SJ.god.length),10);
   }else if(prefix==='kg'){
