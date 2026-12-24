@@ -18,7 +18,7 @@
     else {
       back.hidden = true; set(forgot, 'نسيت كلمة المرور؟');
       if (m === 'signup') { set(title, 'رحلتك تبدأ من هنا'); set(sub, 'خذ الخطوة الأولى إلى ذاتك.'); set(swQ, 'لديك حساب بالفعل؟'); set(swBtn, 'تسجيل الدخول'); }
-      else { set(title, 'خرائطك ومسارات حياتك، أقرب بضغطة'); set(sub, 'ابدأ رحلتك لفهم نفسك بصورة أعمق.'); set(swQ, 'ليس لديك حساب؟'); set(swBtn, 'إنشاء حساب جديد'); }
+      else { set(title, 'مرحبًا بك في عقيق أسترو'); set(sub, 'ابدأ رحلتك لفهم نفسك بصورة أعمق.'); set(swQ, 'ليس لديك حساب؟'); set(swBtn, 'إنشاء حساب جديد'); }
     }
     if (submit && submit.textContent.trim() === 'دخول') set(submit, 'تسجيل الدخول');
   }

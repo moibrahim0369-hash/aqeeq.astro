@@ -442,3 +442,17 @@ function init() {
 }
 
 init();
+
+/* Account copy only. Older bundled auth-ui variants still render the legacy welcome.
+   Keep their existing signup/reset/account headings and auth operations unchanged. */
+(function syncWelcomeCopy() {
+  const heading = document.getElementById('acx-title');
+  if (!heading) return;
+  const normalize = () => {
+    if (['خرائطك ومسارات حياتك، أقرب بضغطة', 'مرحبًا بك في عالمك'].includes(heading.textContent.trim())) {
+      heading.textContent = 'مرحبًا بك في عقيق أسترو';
+    }
+  };
+  normalize();
+  new MutationObserver(normalize).observe(heading, { childList: true, characterData: true, subtree: true });
+})();
