@@ -3,7 +3,7 @@ const rq=createRequire('/tmp/aq-result-browser/package.json'),{chromium}=rq('pla
 const G=createRequire(import.meta.url)('../assets/js/vedic-gemstones-engine.js');
 const expectedYoga={1:'saturn',3:'mars',4:'mars',6:'saturn',9:'venus',10:'venus'};
 for(let asc=0;asc<12;asc++){const roles=G.KEYS.map(key=>[key,G.role(key,asc)]);assert.equal(roles.flatMap(x=>x[1].owned).sort((a,b)=>a-b).join(','),'1,2,3,4,5,6,7,8,9,10,11,12');assert.deepEqual(roles.filter(x=>x[1].yoga).map(x=>x[0]),expectedYoga[asc]?[expectedYoga[asc]]:[]);for(const [key,r] of roles){let p=G.evaluate(key,0,asc,180,0);assert.equal(p.house,G.house(0,asc));if(['mixed','caution','node'].includes(r.type))assert.notEqual(p.status,'consider');}}
-assert.equal(G.dignity('sun',0),'exalted');assert.equal(G.dignity('sun',6),'debilitated');assert.equal(G.dignity('ketu',0),'uncertain');assert.equal(G.relation('moon','mercury'),'friend');assert.equal(G.relation('mercury','moon'),'enemy');
+assert.deepEqual(G.aspectHouses('mars'),[4,7,8]);assert.deepEqual(G.aspectHouses('jupiter'),[5,7,9]);assert.deepEqual(G.aspectHouses('saturn'),[3,7,10]);assert.deepEqual(G.aspectHouses('rahu'),[]);assert.equal(G.dignity('sun',0),'exalted');assert.equal(G.dignity('sun',6),'debilitated');assert.equal(G.dignity('ketu',0),'uncertain');assert.equal(G.relation('moon','mercury'),'friend');assert.equal(G.relation('mercury','moon'),'enemy');
 assert.equal(G.compute({known:false}).planets.length,9);
 const native=fs.readFileSync(new URL('../assets/js/aq-native-runtime-7.min.js',import.meta.url),'utf8');
 const raw=native.slice(native.indexOf('function dashas(moonLon,birthMs)'),native.indexOf('function table(head,rows)',native.indexOf('function dashas(moonLon,birthMs)')));
