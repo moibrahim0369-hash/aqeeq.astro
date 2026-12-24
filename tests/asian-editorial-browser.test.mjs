@@ -5,7 +5,7 @@ const source=f=>readFileSync(new URL(f,root),'utf8');
 const data=(f,pattern)=>JSON.parse(source(f).match(pattern)[1]);
 const sj=data('assets/js/saju-editorial-library.js',/window\.AQ_SJ = ([\s\S]*?);\n\(function\(\)/);
 const kg=data('assets/js/kigaku-editorial-library.js',/window\.AQ_KG = ([\s\S]*?);\n\(function\(\)/);
-const zw=data('assets/js/ziwei-editorial-library.js',/var D=([\s\S]*?);\n  window\.AQ_ZW/);
+const zw=data('assets/js/ziwei-editorial-library.js',/var D=([\s\S]*?);\n  var nativePalaces=/);
 const unique=(values,n)=>{assert.equal(values.length,n);assert.equal(new Set(values).size,n);assert.ok(values.every(x=>typeof x==='string'&&x.length>10));};
 for(const [keys,n] of [['dm',10],['elStrong',5],['elWeak',5],['elMid',5],['animal',12],['yearEl',5],['god',10],['color',5],['wallet',5],['star',3],['starNone',3],['sumDm',10],['sumEl',5],['sumAni',12]])unique(sj[keys],n);
 unique(Object.values(sj.compat),12);unique(Object.values(sj.pillarDeep),4);unique(sj.trio,4);unique(sj.six,6);unique(sj.opposite,6);assert.ok(sj.dm.every(x=>x.split(/\s+/).length>=600));
