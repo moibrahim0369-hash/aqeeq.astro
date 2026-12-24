@@ -1,0 +1,34 @@
+name: Gene Keys editorial coverage
+on:
+  pull_request:
+    paths:
+      - 'gene-keys/**'
+      - 'assets/data/gk-editorial-expanded.v1.json'
+      - 'assets/js/gk-editorial-expanded.js'
+      - 'scripts/native-tool-unified/gene-keys.json'
+      - 'tests/gene-keys-editorial*.mjs'
+      - '.github/workflows/gene-keys-editorial.yml'
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify generated route
+        run: node scripts/build-symbol-native-opening.mjs --check
+      - name: Verify full editorial corpus
+        run: node tests/gene-keys-editorial-coverage.mjs
+      - name: Set up browser
+        run: |
+          mkdir -p /tmp/aq-result-browser
+          npm install --prefix /tmp/aq-result-browser playwright
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check native route in mobile and desktop browser
+        run: |
+          python3 -m http.server 8765 > /tmp/gk-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/gene-keys/ >/dev/null && break || sleep 1; done
+          node tests/gene-keys-editorial-browser.mjs
