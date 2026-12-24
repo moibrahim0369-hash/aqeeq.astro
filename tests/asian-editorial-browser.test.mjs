@@ -79,7 +79,7 @@ for(const [route,prefix,proof] of specs){
   const words=key=>statistics.find(x=>x.title.includes(key))?.words||0;
   if(prefix==='sj'){assert.ok(words('سيد اليوم')>=600);assert.ok(words('لون محفظتك')>=450);assert.ok(words('أبواب شخصيتك')>=600);if(!unknown)assert.ok(words('أعمدتك الأربعة')>=850);}
   if(prefix==='kg'){assert.ok(words('نجمتك الأساسية')>=550);assert.ok(words('نجمة شخصيتك')>=450);assert.ok(words('الجمع بين النجمتين')>=270);assert.ok(words('سنتك الحالية')>=500);}
-  if(prefix==='zw'&&!unknown){const houses=statistics.filter(x=>x.title.startsWith('بيت '));assert.equal(houses.length,12);assert.ok(houses.every(x=>x.words>=500));assert.ok(words('التحولات الأربعة')>=600);}
+  if(prefix==='zw'&&!unknown){assert.ok((await result.locator('#zw-reading-year').textContent()).includes('طابع السنة:'));assert.ok((await result.locator('#zw-reading-decades').textContent()).includes('دورتك الحالية:'));assert.equal(await result.locator('[data-aq-cycle-editorial="flow"]').count(),4);assert.ok(await result.locator('[data-aq-cycle-editorial="decade"]').count()>=8);assert.ok(words('سنتك الحالية')>=450);assert.ok(words('دورات عمرك')>=900);const houses=statistics.filter(x=>x.title.startsWith('بيت '));assert.equal(houses.length,12);assert.ok(houses.every(x=>x.words>=500));assert.ok(words('التحولات الأربعة')>=600);}
 
   await page.close();
  }

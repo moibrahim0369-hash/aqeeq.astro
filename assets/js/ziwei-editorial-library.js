@@ -434,10 +434,18 @@
       "الراحة الداخلية": "راجع سؤالًا تحمله معك في وقت الراحة بدل أن يظل بابًا مفتوحًا لا ينتهي. يمكن أن يكون هناك وقت مناسب للتفكير ووقت آخر لا تعمل فيه على حله.",
       "الوالدان": "قد يعيدك تعليق من صاحب سلطة إلى شعور قديم لا يتعلق بالموقف الآن. اسأل ما الذي طُلب منك فعلاً وكيف تستطيع توضيح حدودك في السياق الحالي."
     }
+  },
+  "flow": {
+    "禄": "في سياق السنة، راجع المورد المذكور في هذا المجال بصورة عملية: إذا كانت الفائدة معرفة أو وقتًا أو دعمًا من شخص، اختر طريقة لاستعمالها لا تجعل صاحبها مسؤولًا عن كل ما تحتاجه. وإذا كانت هناك فرصة مالية فعلية، افهم شروطها ومدى إمكان الاستفادة منها دون أن تتعهد بمبلغ لا تملكه. ضع تاريخًا لمراجعة النتائج خلال الفترة نفسها بدل بناء خطة كاملة على احتمال ظهر في البداية.",
+    "权": "في هذا العام، يمكن أن يظهر سؤال الصلاحيات في المجال المحدد. اكتب ما تقبل تحمله من مسؤولية وما تحتاج إليه من معلومات أو قرار قبل الموافقة. في شراكة، راجع من يحدد كل جهة من الاتفاق واحرص على ألا تحل دورًا محل طرف آخر. قد يكون أفضل أثر لمراجعتك أن يدير كل طرف ما يخصه بدل أن تستنزف القدرة المتاحة لأحدهما.",
+    "科": "خلال الفترة المعروضة يمكنك اختبار ما إذا كان تنظيم المعلومة يزيد قدرتك على الوصول إلى نتيجة. اختر ما يحتاج إلى توثيق أو شرح واضح في المجال الذي يشير إليه التحول. اطلب رأيًا محددًا ممن يفهم الموضوع، ثم قارن ما تغير في النتيجة بعد استعماله. لا تجعل المعرفة المضافة مجرد مصدر لمزيد من التقييم؛ اجعلها خطوة عملية يمكن مراجعتها.",
+    "忌": "عند مراجعة السنة، اختر مسألة تحتاج تحديدًا للوقت أو حدًا يمنع تكرار الجهد في الموضوع نفسه. إذا كنت تنتظر ردًا من طرف آخر، اسأله عن موعد يمكن الالتزام به واترك ما لا تستطيع التحكم فيه له. وإن كان الموضوع ماليًا أو مهنيًا، احسب ما يمكن إصلاحه في الواقع قبل إهدار وقت إضافي بسبب إحساسك بخسارة سابقة. لا تتعامل مع التحول كعلامة على أن السنة ستأتي بصعوبة محتومة."
   }
 };
+  var nativePalaces=["命宫","兄弟","夫妻","子女","财帛","疾厄","迁移","仆役","官禄","田宅","福德","父母"], displayPalaces=Object.keys(D.pal);
+  function nativeKeys(source){return Object.fromEntries(nativePalaces.map(function(x,i){return [x,source[displayPalaces[i]]];}));}
   window.AQ_ZW=Object.assign({},window.AQ_ZW||{},{
-    year:D.year,dec:D.dec,huaUse:D.hua
+    year:nativeKeys(D.year),dec:nativeKeys(D.dec),huaUse:D.hua
   });
   function add(){
     var root=document.querySelector("#zw-result");if(!root)return;
@@ -448,6 +456,27 @@
       if(title){var b=document.createElement("strong");b.textContent=title+": ";p.append(b);}
       p.append(document.createTextNode(text));body.insertBefore(p,anchor||null);
     }
+    [ "year", "decades" ].forEach(function(id){
+      var detail=root.querySelector("#zw-reading-"+id),body=detail&&detail.querySelector(".zw-reading-body");
+      if(!body||body.dataset.aqCycleEditorial)return;body.dataset.aqCycleEditorial="1";
+      var anchor=body.querySelector(".zw-close");
+      if(!known){append(body,"مواضع السنة والدورات العمرية هنا مبنية على ساعة افتراضية؛ لا تعتمدها كتفسير شخصي قبل إدخال وقت الميلاد.",anchor);return;}
+      var paragraphs=[].slice.call(body.querySelectorAll("p.sj-p"));
+      if(id==="year"){
+        var titles={"禄":"الوفرة","权":"السلطة","科":"الوضوح","忌":"التعلّق"};
+        Object.keys(titles).forEach(function(key){
+          var row=paragraphs.find(function(x){return x.textContent.includes(titles[key]+" هذه السنة:");});
+          if(!row)return;
+          var p=document.createElement("p");p.className="sj-p";p.dataset.aqCycleEditorial="flow";p.textContent=D.flow[key];row.after(p);
+        });
+      }else{
+        paragraphs.forEach(function(row){
+          var text=row.textContent, name=displayPalaces.find(function(x){return text.includes(": بيت "+x+" (");});
+          if(!name||text.includes("◄ الآن:")||!text.includes("من "))return;
+          var p=document.createElement("p");p.className="sj-p";p.dataset.aqCycleEditorial="decade";p.textContent=D.dec[name];row.after(p);
+        });
+      }
+    });
     houses.forEach(function(g){
       var name=(g.getAttribute("aria-label")||"").replace(/^بيت /,""),p=D.pal[name];
       var detail=root.querySelector("#zw-reading-"+g.dataset.zwReading),body=detail&&detail.querySelector(".zw-reading-body");
