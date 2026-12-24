@@ -61,6 +61,7 @@ function render(c,m){
  $('hd-summary').innerHTML='<p class="hd-meta">'+esc([m.name,m.date,m.time,m.place].filter(Boolean).join(' · '))+'</p><div class="hd-summary-grid">'+fact('النوع',T[c.type])+fact('الاستراتيجية',S[c.strategy])+fact('السلطة',A[c.authority])+fact('الملف',c.profile)+fact('التعريف',D[c.definition])+fact('المراكز المحددة',c.definedCenters.length+' / 9')+fact('القنوات المكتملة',c.definedChannels.length+' / 36')+fact('البوابات المفعّلة',c.activeGates.length+' / 64')+'</div>';
  $('hd-chart-desktop').innerHTML=AqeeqHumanDesignSVG.render(c,{idPrefix:'hd-desktop'});
  $('hd-chart-mobile').innerHTML=AqeeqHumanDesignSVG.render(c,{idPrefix:'hd-mobile',graphOnly:true});
+ for(const svg of document.querySelectorAll('.hd-chart-shell svg'))svg.setAttribute('role','group');
  for(const el of document.querySelectorAll('#hd-result svg [data-hd-gate], #hd-result svg [data-hd-center], #hd-result svg [data-hd-channel], #hd-result svg [data-hd-activation]')){
    const kind=['gate','center','channel','activation'].find(x=>el.hasAttribute('data-hd-'+x));
    const raw=el.getAttribute('data-hd-'+kind);const key=kind+':'+(kind==='activation'?raw.split(':')[0]:raw);
