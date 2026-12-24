@@ -46,8 +46,26 @@
     [20,57],[21,45],[23,43],[24,61],[25,51],[26,44],[27,50],[28,38],[29,46],
     [30,41],[32,54],[34,57],[35,36],[37,40],[39,55],[42,53],[47,64]
   ].map(Object.freeze));
+  // Traditional individual, collective and tribal groups and their subcircuits.
+  var CIRCUITS=Object.freeze({
+    knowing:['1-8','2-14','3-60','12-22','20-57','23-43','24-61','28-38','39-55'],
+    centering:['10-34','25-51'],
+    integration:['10-20','10-57','20-34','34-57'],
+    logic:['4-63','5-15','7-31','9-52','16-48','17-62','18-58'],
+    sensing:['11-56','13-33','29-46','30-41','35-36','42-53','47-64'],
+    ego:['19-49','21-45','26-44','32-54','37-40'],
+    defense:['6-59','27-50']
+  });
+  var CIRCUIT_GROUP={knowing:'individual',centering:'individual',integration:'individual',
+    logic:'collective',sensing:'collective',ego:'tribal',defense:'tribal'};
+  var CIRCUIT_BY_CHANNEL={};
+  Object.keys(CIRCUITS).forEach(function(k){CIRCUITS[k].forEach(function(id){
+    if(CIRCUIT_BY_CHANNEL[id])throw new Error('Duplicate circuit channel');
+    CIRCUIT_BY_CHANNEL[id]=k;
+  });Object.freeze(CIRCUITS[k]);});
+  Object.freeze(CIRCUIT_BY_CHANNEL);
   var CHANNELS = Object.freeze(CHANNEL_PAIRS.map(function(pair){
-    return Object.freeze({id:pair.join('-'),gates:pair,centers:Object.freeze(pair.map(function(g){return CENTER_BY_GATE[g];}))});
+    return Object.freeze({id:pair.join('-'),circuit:CIRCUIT_BY_CHANNEL[pair.join('-')],group:CIRCUIT_GROUP[CIRCUIT_BY_CHANNEL[pair.join('-')]],gates:pair,centers:Object.freeze(pair.map(function(g){return CENTER_BY_GATE[g];}))});
   }));
   var STRATEGY = Object.freeze({
     generator:'wait-to-respond',
@@ -197,7 +215,7 @@
         adj[c.centers[0]].add(c.centers[1]); adj[c.centers[1]].add(c.centers[0]);
         a.defined=true; b.defined=true;
       }
-      return {id:c.id,gates:c.gates.slice(),centers:c.centers.slice(),defined:on,
+      return {id:c.id,circuit:c.circuit,group:c.group,gates:c.gates.slice(),centers:c.centers.slice(),defined:on,
         sources:[a.source,b.source]};
     });
     var found=new Set();
@@ -236,6 +254,7 @@
       definedCenters:centers.filter(function(c){return c.defined;}).map(function(c){return c.id;}),
       undefinedCenters:centers.filter(function(c){return !c.defined;}).map(function(c){return c.id;}),
       definedChannels:channels.filter(function(c){return c.defined;}).map(function(c){return c.id;}),
+      circuits:Object.keys(CIRCUITS).map(function(key){return {id:key,group:CIRCUIT_GROUP[key],channels:channels.filter(function(c){return c.defined&&c.circuit===key;}).map(function(c){return c.id;})};}),
       hangingGates:gates.filter(function(g){return g.active&&!g.defined;}).map(function(g){return g.gate;})
     };
   }
@@ -263,6 +282,6 @@
     },g);
   }
   return Object.freeze({VERSION:VERSION,WHEEL:WHEEL,BODIES:BODIES,CENTERS:CENTERS,
-    CENTER_GATES:CENTER_GATES,CENTER_BY_GATE:CENTER_BY_GATE,CHANNELS:CHANNELS,MOTORS:MOTORS,
+    CENTER_GATES:CENTER_GATES,CENTER_BY_GATE:CENTER_BY_GATE,CHANNELS:CHANNELS,MOTORS:MOTORS,CIRCUITS:CIRCUITS,
     gateLine:gateLine,substructure:substructure,lonOf:lonOf,designMs:designMs,buildGraph:buildGraph,compute:compute});
 });
