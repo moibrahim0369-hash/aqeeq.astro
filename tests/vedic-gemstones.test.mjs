@@ -11,13 +11,14 @@ const core=new Function('var YRS=[7,20,6,10,7,18,16,19,17],DAY=365.25*864e5;'+ra
 const birth=Date.UTC(1999,8,25),now=Date.UTC(2026,11,24);
 for(let longitude=0;longitude<360;longitude+=3.1){let a=G.dasha(longitude,birth,now),m=core.current(core.dashas(longitude,birth),now),t=core.current(core.antars(m),now);assert.equal(a.maha.lord,keys[m.lord]);assert.equal(a.antara.lord,keys[t.lord]);assert.equal(a.antara.e,t.e);}
 assert.equal(G.evaluate('sun',0,5,0,0).status,'caution');
-assert.notEqual(G.evaluate('jupiter',90,10,0,0).status,'consider');
+assert.equal(G.evaluate('jupiter',90,8,0,0).status,'review');
 const browser=await chromium.launch({headless:true}),base='http://127.0.0.1:8765';
 try{
 for(const width of [320,390,1280]){
  const page=await browser.newPage({viewport:{width,height:850}}),errors=[],personal=[];page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>{if(/PERS_TEST|1999-09-25/.test(r.url()+' '+(r.postData()||'')))personal.push(r.url());});
  await page.goto(base+'/vedic-gemstones/',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.AqVedicGems&&window.Astro&&window.AqBirthAtlas);
+ if(width===390){const actual=await page.evaluate(()=>{const seen={};const base=Date.UTC(1999,8,25),norm=x=>(x%360+360)%360,keys=window.AqVedicGems.KEYS;for(let i=0;i<48;i++){const utc=base+i*1800000,sky=Astro.vedicSky(utc),a=Astro.lahiriAyanamsa(sky.jde),refAsc=Math.floor(norm(Astro.chart({utcMs:utc,lat:30.06263,lon:31.24967,hs:'whole',known:true}).asc-a)/30);if(seen[refAsc]!==undefined)continue;const ch=AqVedicGems.compute({Astro,utcMs:utc,lat:30.06263,lon:31.24967,nowMs:Date.UTC(2026,11,24)});const ref=Object.fromEntries(sky.bodies.map(b=>[b.key,norm(b.lon-a)]));ref.rahu=ref.node;ref.ketu=norm(ref.rahu+180);seen[refAsc]=ch.asc===refAsc&&ch.planets.every(p=>Math.abs(p.longitude-ref[p.key])<1e-9&&p.house===(p.sign-refAsc+12)%12+1);if(Object.keys(seen).length===12)break;}return seen;});assert.equal(Object.keys(actual).length,12);assert.ok(Object.values(actual).every(Boolean));}
  await page.locator('#vg-name').fill('PERS_TEST');await page.locator('#vg-date').fill('1999-09-25');
  await page.locator('#vg-time').fill('07:16');await page.locator('#vg-place').fill('+20');
  await page.locator('#vg-place-list button').filter({hasText:/مصر/}).first().click();
