@@ -16,6 +16,8 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  await page.locator('#ni-date').fill('1996-06-14');
  await page.locator('#ni-birth-name').fill('أحمد علي حسن');
  await page.locator('#ni-birth-latin').fill('AHMAD ALI HASAN');
+ const clearLayout=await page.locator('#ni-birth-latin').evaluate(n=>({direction:getComputedStyle(n).direction,paddingLeft:parseFloat(getComputedStyle(n).paddingLeft),paddingRight:parseFloat(getComputedStyle(n).paddingRight),inputLeft:n.getBoundingClientRect().left,buttonRight:n.parentElement.querySelector('button').getBoundingClientRect().right,headerFont:getComputedStyle(document.getElementById('ni-title')).fontFamily}));
+ assert.equal(clearLayout.direction,'ltr');assert(clearLayout.paddingLeft>=44&&clearLayout.paddingRight>=12);assert(clearLayout.inputLeft+clearLayout.paddingLeft>clearLayout.buttonRight);assert(clearLayout.headerFont.includes('Cairo')&&clearLayout.headerFont.includes('IBM Plex Sans Arabic'));
  await page.locator('#ni-current-name').fill('أحمد حسن');await page.locator('#ni-current-latin').fill('AHMAD HASAN');
  await page.locator('#ni-alias-name').fill('نور');await page.locator('#ni-alias-latin').fill('NOUR');
  await page.locator('[data-ni-mode="compare"]').click();
