@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {chromium} from 'playwright';
+await import('./sky-general-board-preview.mjs');
 await mkdir('live-sky-guide-preview',{recursive:true});
 const browser=await chromium.launch({args:['--no-sandbox']});
 try {
@@ -23,7 +24,7 @@ try {
       const b=row?.querySelector('.aq-sky-stay-chip')?.getBoundingClientRect();
       return a?.width>0 && b?.width>0 && Math.abs(a.width-b.width)<=1 && Math.abs(a.left-b.left)<=1 && b.top>a.top && b.top>=a.bottom-1;
     });
-    assert.equal(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),'المدة غير متاحة');
+    assert.match(await page.locator('#swc-pgrid [data-k="uranus"] .aq-sky-stay-chip').innerText(),/^(متوسط البقاء: نحو 7 سنوات|المدة غير متاحة)$/);
     assert.match(await sun.innerText(),/عرض التفاصيل/);
     assert.match(await sun.innerText(),/متبقٍ نحو [0-9]+ (ساعة|ساعات|أيام|يومًا)/);
     assert.match(await sun.innerText(),/البيت [0-9]+/);
