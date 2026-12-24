@@ -72,7 +72,7 @@
 function readingLibrary(){
  if(window.AqeeqIdentityReadings)return Promise.resolve(window.AqeeqIdentityReadings);
  if(!window.__aqeeqIdentityReadingsPromise)window.__aqeeqIdentityReadingsPromise=new Promise((resolve,reject)=>{
-  const s=document.createElement('script');s.src='/assets/js/aqeeq-identity-readings.js?v=20261224';
+  const s=document.createElement('script');s.src='/assets/js/aqeeq-identity-readings.js?v=20261224-depth2';
   s.onload=()=>window.AqeeqIdentityReadings?resolve(window.AqeeqIdentityReadings):reject(Error('reading library'));
   s.onerror=()=>{window.__aqeeqIdentityReadingsPromise=null;s.remove();reject(Error('reading library'));};document.head.append(s);
  });
