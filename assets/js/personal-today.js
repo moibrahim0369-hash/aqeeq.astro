@@ -1,0 +1,222 @@
+/* Account-personalized daily feed. No profile persisted or read from a previous browser user's cache. */
+(function(root){
+'use strict';
+const preview=new URLSearchParams(location.search).get('aq_design_preview')==='1';
+if(!preview)return;
+// The legacy #today overlay only clones a general card; the preview opens one canonical personal feed.
+if((location.pathname==='/'||location.pathname==='/index.html')&&location.hash.toLowerCase().startsWith('#today')){location.replace('/today/?aq_design_preview=1');return;}
+const SIGN=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
+const Z=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const P={sun:['الشمس','☉','هويتك وحضورك','كيف ترى نفسك عندما لا يصفّق لك أحد؟'],moon:['القمر','☽','احتياجاتك العاطفية','ما الذي يجعلك تشعر بالأمان دون أن تنتظر إذنًا من الآخرين؟'],mercury:['عطارد','☿','تفكيرك وحديثك','لاحظ الفرق بين ما تفكر فيه وما تقوله بالفعل.'],venus:['الزهرة','♀','العلاقات والقيمة','تأمل ما تعطيه بدافع الحب وما تعطيه حتى لا تخسر شخصًا.'],mars:['المريخ','♂','المبادرة والحدود','اسأل نفسك هل تتحرك نحو رغبتك أم تردّ على استفزاز؟'],jupiter:['المشتري','♃','التوسع والتعلّم','فرّق بين فرصة حقيقية ورغبة في التوسع بأي ثمن.'],saturn:['زحل','♄','المسؤولية والحدود','ما الالتزام الذي يستحق وقتك، وما الذي تحمله لمجرد الاعتياد؟'],uranus:['أورانوس','♅','الاستقلال والتغيير','هل التغيير الذي تريده يؤسس لحياة أوسع أم يقطع ما تحتاج إليه؟'],neptune:['نبتون','♆','الخيال والحدس','أعطِ إحساسك مساحة، ثم قارن ما تتخيله بما تعرفه فعلًا.'],pluto:['بلوتو','♇','التحول والقوة','تأمل أين تحاول السيطرة لأنك تخاف فقدان الأمان.']};
+const H=[
+ ['أعد النظر في صورتك عن نفسك','قد يزداد انتباهك لطريقة حضورك أمام الآخرين. خذ مساحة لتفهم ما تريده قبل أن تستجيب لتوقعاتهم، واحرص على ألا يتحول كل اختلاف إلى امتحان لقيمتك.','اختر تصرفًا صغيرًا يعبّر عن رغبتك الحقيقية، لا عن رد فعلك على الآخرين.'],
+ ['قيمتك أبعد من ممتلكاتك','قد تتجه أفكارك نحو المال والموارد والإحساس بالأمان. راقب ما تنفقه وكيف تقيّم وقتك، خصوصًا إذا راودك شعور أنك بحاجة إلى شراء شيء لتتعافى من موقف مزعج.','راجع نفقة واحدة أو اتفاقًا ماليًا بهدوء بدل الاستعجال.'],
+ ['كلمة واحدة قد تغيّر مسار الحديث','قد تلتفت إلى رسائل أو أحاديث أو مواعيد صغيرة طال تأجيلها. لا تفترض أن كل صمت يعني رفضًا؛ أحيانًا تحتاج المحادثة إلى سؤال أوضح فقط.','ابدأ الحديث بعبارة تحدد ما تحتاج إليه دون اتهام.'],
+ ['مكان للراحة بعيدًا عن توقعات الناس','قد يشدك البيت والأهل والذكريات اليوم. ربما يظهر احتياج قديم للاطمئنان لا علاقة له بالخلاف الحالي؛ امنح نفسك وقتًا لتحديد ما تحتاجه فعلًا.','رتّب مساحة خاصة أو خصص وقتًا هادئًا مع من ترتاح إليه.'],
+ ['امنح رغبتك مساحة حقيقية','قد ترغب في شيء ممتع أو إبداعي أو في التواصل مع شخص تحبه. لا تجعل اهتمام الآخرين المقياس الوحيد لجمال اللحظة، ولا تؤجل كل متعتك حتى تنتهي المسؤوليات.','خصص وقتًا قصيرًا لعمل تحبه بلا اختبار أو مقارنة.'],
+ ['أعد ترتيب يومك بدل جلد نفسك','قد تصبح التفاصيل اليومية والعادات والعمل المتراكم أكثر وضوحًا. ما تحتاجه ليس إنجاز كل شيء في ساعة، بل ترتيب ما يستحق مجهودك أولًا.','أنهِ مهمة صغيرة واحدة قبل الانتقال إلى التالية.'],
+ ['العلاقة ليست سباقًا لإرضاء الطرف الآخر','قد تبرز الشراكة والاتفاقات وحدود الأخذ والعطاء. لاحظ إن كنت تتنازل حتى لا يحدث خلاف، أو تفسر طلب الآخر على أنه مطالبة بأكثر مما تستطيع.','ناقش احتياجًا واحدًا بوضوح واترك للشريك حق الرد.'],
+ ['ما الذي تخشى أن تكشفه؟','قد تلتفت إلى الثقة والخصوصية والموارد المشتركة. إن استيقظ قلق قديم، فرّق بين ما يحدث أمامك بالفعل وما تتوقعه بسبب تجربة سابقة.','لا تختبر وفاء أحد بالتخمين؛ اسأل عن الموقف المحدد.'],
+ ['وسّع منظورك قبل أن تحسم رأيك','قد تزداد رغبتك في معرفة أو تجربة جديدة، أو إعادة تقييم فكرة كنت تعتبرها مسلّمة. لا تحتاج إلى قلب حياتك كلها حتى تتعلم شيئًا مختلفًا.','اقرأ أو اسأل عن فكرة لم تكن تنظر إليها من هذه الزاوية.'],
+ ['النجاح ليس مطلوبًا في كل لحظة','قد تنشغل بالمهنة والمكانة والمسؤوليات وبما يراه الآخرون من تقدمك. انتبه للفرق بين طموحك الحقيقي ومحاولة إثبات أنك لا تخيب ظن أحد.','حدد هدفًا عمليًا يمكنك إنجازه اليوم دون تحميل نفسك مستقبلًا كاملًا.'],
+ ['اختر دائرة تدعم ما تريد بناءه','يركز هذا العبور على الصداقات والمجموعات والخطط طويلة الأمد. لاحظ العلاقة التي تمدك بفكرة جديدة وتلك التي يستهلك فيها الانضمام كل طاقتك.','تواصل مع شخص يجعلك أكثر صدقًا مع أهدافك.'],
+ ['لا تجعل الراحة مكافأة مؤجلة','قد تحتاج إلى تقليل الضوضاء أو فهم أمر لم تجد له وقتًا من قبل. لا تفسر الحاجة للعزلة باعتبارها فشلًا أو تراجعًا، ولا تغلق باب التواصل إن كنت تحتاج دعمًا.','امنح نفسك وقتًا بلا مشتتات وسجّل سؤالًا واحدًا تريد فهمه.']
+];
+const AS=[{deg:0,g:'☌',name:'اقتران',phrase:'يقترب الموضوعان من بعضهما؛ قد يكون من المفيد أن تميز بين رغبتك الفعلية ورد فعلك الآني.'},{deg:60,g:'⚹',name:'تسديس',phrase:'تتلاقى الدلالتان في اتصال سلس نسبيًا؛ يمكنك تجربة خطوة صغيرة بدل انتظار اللحظة المثالية.'},{deg:90,g:'□',name:'تربيع',phrase:'تظهر هنا حاجة للتوفيق بين دلالتين قد تتزاحمان. لا تتعامل مع التوتر باعتباره دليلًا على حتمية حدوث خلاف.'},{deg:120,g:'△',name:'تثليث',phrase:'يدعو هذا الاتصال إلى استثمار سهولة تدفق الأفكار أو المشاعر، من دون الإفراط في الثقة أو تجاهل التفاصيل.'},{deg:180,g:'☍',name:'مقابلة',phrase:'تأمل التوازن بين احتياجين أو وجهتي نظر، بدل أن تحسم كل شيء لصالح أحدهما.'}];
+const PERSONAL=['ابدأ بخطوة تملكها','امنح الحوار وقتًا','عبّر بلا مبالغة','رتب التفاصيل','اترك مساحة للتغيير','أعطِ دون استنزاف','استمع لصمتك','احمِ وقتك وقيمتك','أغلق ما انتهى'];
+const ARTICLE=[
+ ['am-i-intimidating','حين يصمت الناس حولك: فجوة النية والأثر','https://aqeeqastro.com/articles/am-i-intimidating/'],
+ ['always-paying-in-group','لما تبقى أنت اللي بتدفع دايمًا في القعدة','https://aqeeqastro.com/articles/always-paying-in-group/'],
+ ['afraid-to-say-i-am-hurt-so-you-say-i-am-tired','بتخاف تقول «أنا زعلان» فبتقول «أنا تعبان»','https://aqeeqastro.com/articles/afraid-to-say-i-am-hurt-so-you-say-i-am-tired/'],
+ ['after-fight-repair-not-erasure','اتصالحنا، لكن ماذا تغيّر بعد الخناقة؟','https://aqeeqastro.com/articles/after-fight-repair-not-erasure/'],
+ ['ambition-never-enough','الطموح الذي لا يشبع','https://aqeeqastro.com/articles/ambition-never-enough/'],
+ ['asking-for-raise','لماذا لا تطلب الزيادة التي تستحقها؟','https://aqeeqastro.com/articles/asking-for-raise/']
+];
+const KEYS=Object.keys(P),SLOW=['jupiter','saturn','uranus','neptune','pluto'];
+const dateFmt=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtNum=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2});
+const norm=x=>((x%360)+360)%360;
+const dist=(a,b)=>Math.min(norm(a-b),norm(b-a));
+const body=(ch,k)=>ch?.bodies?.find(b=>b.key===k);
+const glyph=(k)=>P[k]?.[1]||'';
+const planet=(k)=>P[k]?.[0]||k;
+const sign=(b)=>SIGN[b.sign]||SIGN[Math.floor(norm(b.lon)/30)];
+const z=(b)=>Z[b.sign]||Z[Math.floor(norm(b.lon)/30)];
+const dateOnly=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+const reduce=n=>1+((n-1)%9+9)%9;
+const personalDay=(birth,d)=>{const a=String(birth||'').split('-').map(Number);return a.length===3&&a.every(Number.isFinite)&&a[1]>0&&a[2]>0?reduce(a[1]+a[2]+d.getFullYear()+d.getMonth()+1+d.getDate()):null};
+const orb=(k,a)=>k==='moon'?(a.deg===0||a.deg===180?4:3):SLOW.includes(k)?(a.deg===0||a.deg===180?2:1.5):2.5;
+function aspects(natal,transit,keys){
+ let out=[];for(const t of transit.bodies.filter(b=>keys.includes(b.key)))for(const n of natal.bodies.filter(b=>KEYS.includes(b.key))){
+   for(const a of AS){const delta=Math.abs(dist(t.lon,n.lon)-a.deg),limit=orb(t.key,a);if(delta<=limit)out.push({t,n,a,delta,limit,score:delta/limit});}
+ }return out.sort((x,y)=>x.score-y.score||x.delta-y.delta||x.t.key.localeCompare(y.t.key)||x.n.key.localeCompare(y.n.key));
+}
+function natalPattern(ch, target,idx){
+ let a=[];const list=ch.bodies.filter(b=>KEYS.includes(b.key));
+ for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+  const x=list[i],y=list[j];for(const v of AS){const delta=Math.abs(dist(x.lon,y.lon)-v.deg);if(delta<=3.5)a.push({x,y,a:v,delta});}
+ }
+ a.sort((a,b)=>a.delta-b.delta);const preferred=a.filter(v=>v.x.key===target||v.y.key===target);
+ return preferred[idx%Math.max(1,preferred.length)]||a[idx%Math.max(1,a.length)]||null;
+}
+function positionAt(profile,place){
+ if(!profile.birth_date||profile.birth_time_unknown||!profile.birth_time||!place)return null;
+ const [y,m,d]=profile.birth_date.split('-').map(Number),[h,mi]=profile.birth_time.split(':').map(Number);
+ try{const utcMs=root.Astro.localToUtcMs(y,m,d,h,mi,place.zone,'reject');const ch=root.Astro.chart({utcMs,lat:place.lat,lon:place.lon,hs:'placidus',known:true});return ch.cusps?.length===12&&ch.cusps.every(Number.isFinite)?ch:null;}catch(_){return null;}
+}
+function compose(profile,place,now=new Date()){
+ const natal=positionAt(profile,place),days=[],seenPatterns=new Set();
+ // Today's card is calculated at the current time. Earlier days use local noon, not fabricated stored readings.
+ for(let offset=0;offset<7;offset++){
+  const date=offset===0?new Date(now):new Date(now.getFullYear(),now.getMonth(),now.getDate()-offset,12,0);
+  const label=dateFmt.format(date),cards=[];const pd=personalDay(profile.birth_date,date);
+  const sky=natal?root.Astro.chart({utcMs:date.getTime(),lat:place.lat,lon:place.lon,known:false}):null;
+  if(natal&&sky){
+    const moon=body(sky,'moon'),house=root.Astro.houseOf(moon.lon,natal.cusps),h=H[house-1];
+    cards.push({kind:'day',label:'رسالة يومك',title:h[0],body:h[1],action:h[2],glyph:z(moon)+' '+glyph('moon')+' · '+house,
+     source:'القمر العابر في '+sign(moon)+' · البيت '+house+' من خريطتك الميلادية',detail:'نقيس موضع القمر الاستوائي عند '+(offset?'منتصف ذلك اليوم بالتوقيت المحلي':'وقت عرض القراءة')+' داخل حدود بيوتك الميلادية '+(natal.hs==='whole-fallback'?'(البيوت الكاملة عند تعذر بلاسيدوس).':'(بلاسيدوس).'),day:label});
+    const fast=aspects(natal,sky,['moon','sun','mercury','venus','mars'])[0];
+    const slow=aspects(natal,sky,SLOW)[0];
+    const addAspect=(c,slowFlag,ended=false,started=false)=>{
+      if(!c)return;const kind=slowFlag?'cycle':'transit';
+      const title=ended?'انتهى نطاق الاتصال: '+P[c.n.key][2]:started?'دخل نطاق الاتصال: '+P[c.n.key][2]:P[c.n.key][2]+' تحت تأثير '+planet(c.t.key);
+      const source=planet(c.t.key)+' '+c.a.name+' '+planet(c.n.key)+' الميلادي · '+sign(c.n)+'، البيت '+c.n.house;
+      cards.push({kind,label:ended?'خروج من نطاق عبور':started?'بداية نطاق عبور':slowFlag?'دورة تمر بها':'تأثير فلكي قريب',title,body:(ended?'خرج هذا الاتصال من نطاق الزاوية الذي نستخدمه في القراءة؛ يمكنك مراجعة ما تعلّمته في موضوع '+P[c.n.key][2]+'.':planet(c.t.key)+' العابر يتصل ب'+planet(c.n.key)+' في خريطتك، في سياق '+P[c.n.key][2]+'. '+c.a.phrase),
+      action:P[c.n.key][3],glyph:z(c.n)+' '+glyph(c.n.key)+' '+c.a.g+' '+glyph(c.t.key),source,detail:(ended?'ظهر الاتصال داخل النطاق عند منتصف اليوم السابق ولم يعد نشطًا عند وقت قراءة اليوم. ': 'الفارق عن الزاوية الدقيقة '+fmtNum.format(c.delta)+'° من نطاق '+fmtNum.format(c.limit)+'°. ')+(started?'دخل نطاق الزاوية مقارنة بمنتصف اليوم السابق. ':'')+'هذه قراءة لاتصال محسوب، وليست وعدًا بواقعة محددة.',day:label});
+    };
+    if(fast&&(offset===0||fast.score<=0.55))addAspect(fast,false);
+    const prev=new Date(date.getFullYear(),date.getMonth(),date.getDate()-1,12);
+    const oldSky=root.Astro.chart({utcMs:prev.getTime(),lat:place.lat,lon:place.lon,known:false});
+    const oldSlow=aspects(natal,oldSky,SLOW),currentSlow=aspects(natal,sky,SLOW);
+    const id=c=>c.t.key+'|'+c.n.key+'|'+c.a.deg;
+    const entering=currentSlow.find(x=>!oldSlow.some(y=>id(y)===id(x))),exiting=oldSlow.find(x=>!currentSlow.some(y=>id(y)===id(x)));
+    if(entering)addAspect(entering,true,false,true);
+    else if(exiting)addAspect(exiting,true,true);
+    else if(offset===0&&slow)addAspect(slow,true);
+    if(offset===0||offset%2===0){
+      const pattern=natalPattern(natal,fast?.n.key||slow?.n.key,offset);
+      if(pattern){
+        const x=pattern.x,y=pattern.y,a=pattern.a,patternId=x.key+'|'+y.key+'|'+a.deg;
+        if(!seenPatterns.has(patternId)){seenPatterns.add(patternId);cards.push({kind:'pattern',label:'تذكير بنمطك',title:(a.deg===90?'حين يتزاحم ':a.deg===180?'التوازن بين ':a.deg===120?'مساحة قوة في ':a.deg===60?'انسجام بين ':'حين يلتقي ')+P[x.key][2]+' و'+P[y.key][2],body:'في خريطتك الميلادية اتصال بين '+planet(x.key)+' و'+planet(y.key)+'. '+a.phrase+' تذكّر أن هذا النمط ثابت من الميلاد، لكن طريقة تعاملك معه تتغير مع الخبرة.',action:P[y.key][3],glyph:z(x)+' '+glyph(x.key)+' '+a.g+' '+glyph(y.key),source:planet(x.key)+' في '+sign(x)+' '+a.name+' '+planet(y.key)+' في '+sign(y),detail:'زاوية ميلادية ثابتة: '+fmtNum.format(dist(x.lon,y.lon))+'°، والفارق عن '+a.deg+'° هو '+fmtNum.format(pattern.delta)+'°.',day:label});}
+      }else{
+        const b=body(natal,fast?.n.key||'moon')||body(natal,'sun');
+        cards.push({kind:'pattern',label:'تذكير بنمطك',title:P[b.key][2],body:planet(b.key)+' الميلادي في '+sign(b)+'، في البيت '+b.house+'. قد تظهر دلالته من خلال '+H[b.house-1][0]+'.',action:P[b.key][3],glyph:z(b)+' '+glyph(b.key),source:planet(b.key)+' · '+sign(b)+' · البيت '+b.house,detail:'موضع ثابت في خريطة ميلادك؛ ليس عبورًا يوميًا.',day:label});
+      }
+    }
+    // One real existing editorial article, clearly separate from computed readings.
+    if(offset===0||offset===4){
+     const map=[0,1,2,3,3,4,3,2,4,5,1,2],a=ARTICLE[map[(house-1+offset)%12]];
+     cards.push({kind:'article',label:'من مكتبة عقيق',title:a[1],body:'قراءة مختارة للتأمل في موضوع '+h[0]+'؛ المقال عام ويمكنك قراءته بصورة مستقلة عن خريطتك.',link:a[2],day:label});
+    }
+  }
+  if(pd&&(offset===0||!natal))cards.push({kind:'number',label:'رقم يومك الشخصي',title:PERSONAL[pd-1],body:'رقم يومك '+pd+' في مدرسة الأرقام. هذه دعوة للتأمل في إيقاع اليوم بصورة مستقلة عن حسابات الكواكب.',glyph:String(pd),source:'من تاريخ ميلادك وتاريخ هذا اليوم',action:'اسأل نفسك: ما خطوة واحدة واقعية تخدم هذا الموضوع اليوم؟',detail:'اختزال مجموع يوم وشهر ميلادك مع سنة وشهر ويوم التاريخ المعروض إلى رقم من ١ إلى ٩.',day:label});
+  if(cards.length)days.push({date:dateOnly(date),label,cards,archive:offset>0});
+ }
+ return {days,complete:!!natal};
+}
+root.AqPersonalToday={compose,personalDay,aspects,natalPattern};
+const css=`
+ #aq-personal-today{direction:rtl;max-width:760px;width:100%;margin:0 auto 28px;color:#29282a;font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important;box-sizing:border-box;padding:12px 14px 30px}
+ #aq-personal-today *{box-sizing:border-box}#aq-personal-today h1,#aq-personal-today h2,#aq-personal-today h3,#aq-personal-today p,#aq-personal-today summary{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important}
+ #aq-personal-today .pt-head{text-align:right;padding:15px 7px 19px}#aq-personal-today .pt-kicker{font-size:12px;font-weight:800;color:#70263f}
+ #aq-personal-today .pt-head h1{font-size:32px!important;font-weight:850!important;line-height:1.45!important;color:#28252a!important;margin:5px 0 4px!important}#aq-personal-today .pt-head p{font:500 13px/1.8 Cairo,sans-serif!important;margin:0;color:#6c625c!important}
+ #aq-personal-today .pt-day{margin:16px 0 26px}#aq-personal-today .pt-day-head{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 5px;font-weight:800;font-size:13px;color:#6c625c}#aq-personal-today .pt-day-head small{font-size:10px;font-weight:600;color:#776c63}
+ #aq-personal-today .pt-card{display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:min(610px,70svh);border-radius:22px;padding:23px 21px;margin:0 0 14px;border:1px solid #dfd5c5;background:#f8f4ec;isolation:isolate;box-shadow:0 5px 17px #604d2b0b}
+ #aq-personal-today .pt-daycard{background:linear-gradient(150deg,#f9f4e9,#eae3d3)}#aq-personal-today .pt-transit,#aq-personal-today .pt-cycle{background:linear-gradient(155deg,#eef5ef,#c7ded0);border-color:#ccdbce}
+ #aq-personal-today .pt-pattern{background:linear-gradient(150deg,#fff,#f0e8e4);border-color:#e4d8d3}#aq-personal-today .pt-number{background:linear-gradient(155deg,#f8f2dc,#e9dbb2)}
+ #aq-personal-today .pt-article{color:#fff;background:radial-gradient(ellipse at 12% 2%,#c0936b38,transparent 45%),radial-gradient(ellipse at 99% 84%,#b66c4c45,transparent 48%),linear-gradient(145deg,#48182b,#752a42);border-color:#70263f}
+ #aq-personal-today .pt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-align:right}#aq-personal-today .pt-label{font-size:13px;font-weight:800;letter-spacing:.01em;color:inherit}#aq-personal-today .pt-symbol{font:500 23px/1.45 "Noto Sans Symbols 2","DejaVu Sans",sans-serif!important;direction:ltr;unicode-bidi:isolate;color:#285a42;white-space:nowrap;flex:none}#aq-personal-today .pt-article .pt-symbol{color:white}
+ #aq-personal-today .pt-content{margin:auto 0;position:relative;padding:34px 0 30px}#aq-personal-today .pt-date{display:block;font-size:12px;color:inherit;opacity:.75;font-weight:800;margin:0 0 10px}
+ #aq-personal-today .pt-card h2{font-size:clamp(24px,6.3vw,34px)!important;font-weight:850!important;color:inherit!important;line-height:1.42!important;letter-spacing:normal!important;text-align:right!important;margin:0 0 14px!important}
+ #aq-personal-today .pt-source{font:700 12px/1.9 Cairo,sans-serif!important;display:block;color:#315b45;background:#ffffffa8;padding:7px 10px;border:1px solid #d9dfd2;border-radius:9px;margin:0 0 14px}
+ #aq-personal-today .pt-body{font:600 15px/1.95 Cairo,sans-serif!important;color:inherit!important;text-align:right!important;margin:0 0 15px!important}
+ #aq-personal-today .pt-more{display:block;border:1px solid currentColor;border-radius:999px;text-align:center;color:inherit!important;padding:10px 16px;font:750 14px/1.7 Cairo,sans-serif!important;text-decoration:none!important;cursor:pointer;margin:15px auto 0;min-height:44px;max-width:290px}
+ #aq-personal-today details>summary{list-style:none}#aq-personal-today details>summary::-webkit-details-marker{display:none}#aq-personal-today details[open] summary{margin-bottom:13px}
+ #aq-personal-today .pt-detail{border-top:1px solid #b7a89466;padding-top:13px}#aq-personal-today .pt-detail p{font:500 13px/1.9 Cairo,sans-serif!important;color:inherit!important;margin:0 0 10px!important}
+ #aq-personal-today .pt-invite{margin:10px 0 20px;background:white;border:1px solid #e3d6c2;border-radius:20px;padding:24px 20px}
+ #aq-personal-today .pt-invite h2{font-size:24px!important;color:#34282a!important;margin:0 0 12px!important}#aq-personal-today .pt-invite p{font:500 14px/1.9 Cairo,sans-serif!important;color:#60554d!important}
+ #aq-personal-today .pt-action{display:block;text-decoration:none!important;background:#28573f;color:white!important;border:1px solid #28573f;border-radius:11px;text-align:center;font:750 14px/1.7 Cairo,sans-serif!important;padding:13px;margin:10px 0}
+ #aq-personal-today .pt-secondary{background:white;color:#70263f!important;border-color:#c9b68f}
+ #aq-personal-today .pt-notice{background:#fff;border:1px solid #e9dfce;border-radius:12px;padding:10px 14px;color:#665947;font:500 12px/1.85 Cairo,sans-serif!important;margin-bottom:14px}
+ #aqn-today[data-pt-on="1"]{overflow-y:auto!important;align-items:stretch!important;justify-content:flex-start!important;background:white!important}
+ #aqn-today[data-pt-on="1"] #aq-personal-today{flex:0 0 auto;margin-inline:auto}
+ @media(min-width:850px){#aq-personal-today .pt-card{padding:32px 38px;min-height:430px}}
+ `;
+const create=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const link=(txt,url,cls='pt-action')=>{const e=create('a',cls,txt);e.href=url;return e};
+let host=null,owner=null,generation=0,profile=null,place=null,loading=false,client=null,sessionBound=false,loaded=false,stamp='',timer=null;
+const onRoot=()=>location.pathname==='/'||location.pathname==='/index.html';
+const active=()=>!onRoot()||location.hash.toLowerCase().startsWith('#today');
+const accountUrl=()=>onRoot()?'#account':'/#account';
+const generalUrl=()=>onRoot()?'/today/':'#aq-today';
+function mount(){
+ if(!active())return null;
+ const target=onRoot()?document.getElementById('aqn-today'):document.querySelector('main.aqt');
+ if(!target)return null;
+ if(!document.getElementById('pt-css')){const s=create('style');s.id='pt-css';s.textContent=css;document.head.append(s);}
+ if(!host||!host.isConnected){host=create('section');host.id='aq-personal-today';host.setAttribute('aria-label','يومك الشخصي');if(onRoot()){target.replaceChildren(host);target.dataset.ptOn='1';target.dataset.filled='1';}else target.prepend(host);}
+ return host;
+}
+function header(){const h=create('header','pt-head');h.append(create('span','pt-kicker','عقيق أسترو · يومك'),create('h1','', 'حكايتك اليوم'),create('p','', 'قراءات من خريطة ميلادك والسماء، ثم قراءات الأيام السبعة الأخيرة.'));return h}
+function invite(title,text,cta='انضم أو سجّل الدخول'){
+ const h=mount();if(!h)return;h.replaceChildren(header());const c=create('article','pt-invite');c.append(create('h2','',title),create('p','',text),link(cta,accountUrl()),link('تقويم السماء العام',generalUrl(),'pt-action pt-secondary'));h.append(c);
+}
+function buildCard(c){
+ const type=c.kind==='day'?'daycard':c.kind,el=create('article','pt-card pt-'+type);
+ el.dataset.readingType=c.kind;const top=create('div','pt-top');top.append(create('span','pt-label',c.label));if(c.glyph){const gl=create('span','pt-symbol',c.glyph);gl.setAttribute('aria-label',c.source||c.label);top.append(gl);}
+ const content=create('div','pt-content');content.append(create('time','pt-date',c.day),create('h2','',c.title));if(c.source)content.append(create('span','pt-source',c.source));content.append(create('p','pt-body',c.body));
+ if(c.link)content.append(link('اقرأ المقال',c.link,'pt-more'));else {const d=create('details');d.append(create('summary','pt-more','تعمّق أكثر'));const detail=create('div','pt-detail');detail.append(create('p','',c.action),create('p','',c.detail));d.append(detail);content.append(d);}
+ el.append(top,content);return el;
+}
+function draw(now=new Date()){
+ const h=mount();if(!h||!profile)return;
+ const result=compose(profile,place,now);h.replaceChildren(header());
+ if(!result.complete){const n=create('div','pt-notice','أضف تاريخ الميلاد ووقت الميلاد ومدينة الميلاد الصحيحة لتظهر البيوت والعبورات الشخصية. لا نفترض وقتًا أو مكانًا بدل بياناتك.');n.append(link('استكمال البيانات',accountUrl(),'pt-action pt-secondary'));h.append(n);}
+ for(const day of result.days){const sec=create('section','pt-day');sec.dataset.date=day.date;const row=create('div','pt-day-head');row.append(create('span','',day.label),create('small','',day.archive?'قراءة لمنتصف اليوم':'الآن · قراءة شخصية'));sec.append(row,...day.cards.map(buildCard));h.append(sec);}
+ const note=create('p','pt-notice','القراءات الماضية محسوبة عند منتصف كل يوم بتوقيت جهازك، وليست سجلًا لنص سبق عرضه. مواضع الكواكب محسوبة وفق الفلك الاستوائي؛ تُقرأ الدلالات للتأمل.');
+ h.append(note,link('تقويم اليوم العام والساعات الفلكية',generalUrl(),'pt-action pt-secondary'));
+}
+async function resolvePlace(p){
+ if(!p.birth_city||!p.birth_country)return null;
+ for(let i=0;i<60&&!root.AqBirthAtlas?.load;i++)await new Promise(r=>setTimeout(r,100));
+ if(!root.AqBirthAtlas?.load)return null;try{const a=await root.AqBirthAtlas.load(),norm=root.AqBirthAtlas.norm,c=a.countries.filter(x=>x.terms.includes(norm(p.birth_country)));if(c.length!==1)return null;const v=a.cities.filter(x=>x.country.code===c[0].code&&x.terms.includes(norm(p.birth_city)));return v.length===1?v[0]:null;}catch(_){return null}
+}
+function updatePublicHeader(signed){
+ if(onRoot())return;const a=document.querySelector('header .aqh-join');if(!a)return;const span=a.querySelector('span');if(!span)return;
+ a.href=signed?'/?aq_design_preview=1#for-you':'/#account';span.textContent=signed?'أنت':'انضم الآن';span.setAttribute('data-i18n-ar',span.textContent);span.setAttribute('data-i18n-en',signed?'You':'Join now');a.setAttribute('aria-label',signed?'صفحة أنت':'انضم الآن');
+}
+async function applySession(session,force=false){
+ const next=session?.user?.id||null,g=++generation;if(next!==owner){owner=next;profile=null;place=null;stamp='';loaded=false;}
+ if(!active())return;updatePublicHeader(!!next);
+ if(!next){loaded=true;invite('يومك يبدأ من خريطتك','سجّل الدخول لتظهر لك رسالتك اليومية، تذكير بنمطك، والعبورات التي تخصك مع قراءات الأيام الماضية. ويمكنك تصفح تقويم السماء العام بدون حساب.');return;}
+ if(!force&&loaded&&profile){draw();return;}
+ invite('جارٍ إعداد يومك','نستعيد بيانات الميلاد المحفوظة في حسابك.','تعديل بياناتي');
+ try{
+ const r=await client.from('profiles').select('id,first_name,birth_date,birth_time,birth_time_unknown,birth_city,birth_country').eq('id',next).maybeSingle();
+ if(g!==generation||owner!==next||!active())return;if(r.error)throw r.error;if(!r.data||r.data.id!==next||!r.data.birth_date){loaded=true;invite('أكمل بيانات ميلادك','نحتاج إلى بياناتك حتى لا تظهر لك قراءة عامة باعتبارها شخصية.','استكمال بياناتي');return;}
+ const p=r.data,loc=await resolvePlace(p);for(let i=0;i<60&&!root.Astro?.chart;i++)await new Promise(r=>setTimeout(r,100));
+ if(g!==generation||owner!==next||!active())return;profile=p;place=loc;loaded=true;if(!root.Astro?.chart)throw Error('engine');draw();
+ }catch(_){if(g===generation&&owner===next){profile=null;place=null;loaded=false;invite('تعذر تجهيز القراءة','أعد فتح الصفحة عند توفر الاتصال. لم نعرض بيانات غير مؤكدة.','فتح حسابي');}}
+}
+async function getClient(){
+ if(root.aqeeqSupabase)return root.aqeeqSupabase;
+ if(onRoot())for(let i=0;i<55&&!root.aqeeqSupabase;i++)await new Promise(r=>setTimeout(r,100));
+ if(root.aqeeqSupabase)return root.aqeeqSupabase;
+ if(!root.supabase?.createClient)await new Promise((ok,no)=>{const s=create('script');s.src='/assets/js/vendor/supabase-umd.js';s.onload=ok;s.onerror=no;document.head.append(s);});
+ return (await import('/supabase-client.js')).supabase;
+}
+async function start(force=false){
+ if(!active()||loading)return;const h=mount();if(!h)return;loading=true;
+ try{
+ client=client||await getClient();if(!sessionBound){sessionBound=true;client.auth.onAuthStateChange((_,s)=>setTimeout(()=>applySession(s,true),0));}
+ const r=await client.auth.getSession();if(r.error)throw r.error;await applySession(r.data?.session,force);
+ }catch(_){invite('يومك يبدأ من خريطتك','تعذر التأكد من تسجيل الدخول. تستطيع فتح حسابك أو متابعة تقويم السماء العام.');}
+ finally{loading=false;}
+}
+function open(){if(!active())return;let count=0;const attempt=()=>{if(mount())start(true);else if(count++<30)setTimeout(attempt,150);};attempt();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',open);else open();
+window.addEventListener('hashchange',open);document.addEventListener('aqeeq:profile-saved',()=>start(true));
+document.addEventListener('aq:session',()=>{if(active())start(true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active()&&profile)draw()});
+timer=setInterval(()=>{if(active()&&profile){const now=new Date(),s=dateOnly(now)+'|'+now.getHours()+'|'+Math.floor(now.getMinutes()/15);if(s!==stamp){stamp=s;draw(now);}}},60000);
+})(window);
