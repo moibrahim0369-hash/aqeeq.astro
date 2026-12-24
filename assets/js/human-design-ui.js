@@ -57,6 +57,9 @@ function jumps(key){const [kind,id]=key.split(':');let target=$(kind==='activati
  let p=target;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}
  target.scrollIntoView({block:'start',behavior:'auto'});target.querySelector('summary')?.focus({preventScroll:true});}
 function table(acts,side){return '<div class="hd-table-wrap"><table class="hd-table"><thead><tr><th>الجرم</th><th>البوابة</th><th>الخط</th><th>اللون</th><th>النغمة</th><th>الأساس*</th></tr></thead><tbody>'+acts.map(a=>'<tr><td class="hd-'+(side==='design'?'d':'p')+'">'+esc(B[a.body])+'</td><td><button class="hd-chip" data-hd-jump="gate:'+a.gate+'" type="button">'+a.gate+'</button></td><td>'+a.line+'</td><td>'+a.color+(a.nearColorBoundary?'†':'')+'</td><td>'+a.tone+(a.nearToneBoundary?'†':'')+'</td><td>'+a.base+'</td></tr>').join('')+'</tbody></table></div><p>* الأساس تقديري؛ † بالقرب من أحد الحدود الدقيقة. قد تتغير هذه النتائج مع اختلاف وقت الميلاد أو محرك الحساب.</p>'}
+let readingPromise=null;
+function loadReadings(){if(window.AqeeqHDReadings)return Promise.resolve(window.AqeeqHDReadings);if(!readingPromise)readingPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/js/human-design-readings.js?v=1';s.async=true;s.onload=()=>window.AqeeqHDReadings?resolve(window.AqeeqHDReadings):reject(Error('readings'));s.onerror=()=>{s.remove();reject(Error('readings'));};document.head.append(s);}).catch(e=>{readingPromise=null;throw e;});return readingPromise;}
+function showReadings(c){loadReadings().then(lib=>{if(chart===c){const root=$('hd-accordions');root.querySelector('.hd-reading-retry')?.remove();lib.mount(root,c);}}).catch(()=>{if(chart!==c)return;const root=$('hd-accordions');if(root.querySelector('.hd-reading-retry'))return;const b=document.createElement('button');b.type='button';b.className='hd-close hd-reading-retry';b.textContent='تعذر تحميل النصوص. اضغط لإعادة المحاولة';b.addEventListener('click',()=>showReadings(c));root.prepend(b);});}
 function render(c,m){
  $('hd-summary').innerHTML='<p class="hd-meta">'+esc([m.name,m.date,m.time,m.place].filter(Boolean).join(' · '))+'</p><div class="hd-summary-grid">'+fact('النوع',T[c.type])+fact('الاستراتيجية',S[c.strategy])+fact('السلطة',A[c.authority])+fact('الملف',c.profile)+fact('التعريف',D[c.definition])+fact('المراكز المحددة',c.definedCenters.length+' / 9')+fact('القنوات المكتملة',c.definedChannels.length+' / 36')+fact('البوابات المفعّلة',c.activeGates.length+' / 64')+'</div>';
  $('hd-chart-desktop').innerHTML=AqeeqHumanDesignSVG.render(c,{idPrefix:'hd-desktop'});
@@ -93,7 +96,7 @@ form.addEventListener('submit',async e=>{
  const utc=window.Astro.localToUtcMs(y,mo,d,hh,mm,selected.zone,'reject');
  chart=window.AqeeqHumanDesign.compute(utc,{nodeMode:$('hd-node-mode').value});
  meta={name:name.value.trim(),date,time,place:selected.name+'، '+selected.country.name,zone:selected.zone};
- render(chart,meta);form.hidden=true;$('hd-result').hidden=false;$('hd-guide-title').closest('article').hidden=true;
+ render(chart,meta);showReadings(chart);form.hidden=true;$('hd-result').hidden=false;$('hd-guide-title').closest('article').hidden=true;
  $('hd-result-title').scrollIntoView({block:'start'});$('hd-result-title').focus({preventScroll:true});
  }catch(ex){err(ex?.code==='AMBIGUOUS_LOCAL_TIME'?'تكرر هذا الوقت بسبب تغيير الساعة. لا يمكن تحديد الميلاد الدقيق دون معرفة فرق التوقيت الفعلي.':ex?.message||'تعذر حساب الخريطة. راجع البيانات وحاول مرة أخرى.');}
  finally{btn.disabled=false;btn.textContent='احسب خريطتك';}
