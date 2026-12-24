@@ -1,0 +1,35 @@
+name: Human Design browser and engine verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'human-design/**'
+      - 'assets/js/human-design-*.js'
+      - 'assets/css/human-design.css'
+      - 'tests/human-design-*.cjs'
+      - '.github/workflows/human-design-browser.yml'
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test calculation and vector rendering
+        run: |
+          node tests/human-design-engine.test.cjs
+          node tests/human-design-svg.test.cjs
+      - name: Install Chromium test runner
+        run: |
+          npm install --prefix /tmp/aq-result-browser playwright@1.51.1
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run standalone native interaction tests
+        env:
+          NODE_PATH: /tmp/aq-result-browser/node_modules
+        run: node tests/human-design-browser.test.cjs
