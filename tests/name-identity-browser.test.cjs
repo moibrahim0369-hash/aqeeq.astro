@@ -6,10 +6,17 @@ const base='http://127.0.0.1:8765';
 const server=spawn('python3',['-m','http.server','8765'],{stdio:'ignore'});
 async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/name-identity/');if(r.ok)return}catch{}await new Promise(r=>setTimeout(r,250))}throw Error('server did not start')}
 (async()=>{let browser;try{
+ const directory=await fs.readFile('all-pages/index.html','utf8'),sitemap=await fs.readFile('sitemap.xml','utf8'),route=await fs.readFile('name-identity/index.html','utf8');
+ assert.equal((directory.match(/href="\/name-identity\/"/g)||[]).length,1,'one identity directory link');
+ assert.equal((directory.match(/href="\/human-design\/"/g)||[]).length,1,'preserve one Human Design link');
+ assert.equal((sitemap.match(/<loc>https:\/\/aqeeqastro\.com\/name-identity\/<\/loc>/g)||[]).length,1,'one identity canonical');
+ assert.equal((sitemap.match(/<loc>https:\/\/aqeeqastro\.com\/human-design\/<\/loc>/g)||[]).length,1,'preserve Human Design canonical');
+ assert(route.includes('<link rel="canonical" href="https://aqeeqastro.com/name-identity/">'));
+ console.log('PASS single direct identity directory link and canonical sitemap; Human Design preserved');
  await waitServer();browser=await chromium.launch({headless:true});
  const page=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG',acceptDownloads:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'/name-identity/',{waitUntil:'domcontentloaded'});
+ await page.goto(base+'/all-pages/',{waitUntil:'domcontentloaded'});await page.locator('a[href="/name-identity/"]').click();await page.waitForURL('**/name-identity/');
  await page.waitForFunction(()=>!!window.AqeeqIdentityEngine);
  assert.equal(await page.locator('[data-ni-mode]').count(),5);
  assert.equal(await page.locator('.ni-main-tabs a').count(),3);
