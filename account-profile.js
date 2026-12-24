@@ -27,7 +27,7 @@
   var verifiedPlace = null, openingJourney = false;
   var JOURNEY_DISMISS_PREFIX = 'aqeeq_profile_journey_v2_seen:';
   var ownCache = null;
-  var accountToolsPromise=import('/assets/js/account-tools.js?v=sha256-a7d9191986655624').catch(function(){return null;});
+  var accountToolsPromise=import('/assets/js/account-tools.js?v=sha256-3492132c2669d3d5').catch(function(){return null;});
   function syncAccountTools(){accountToolsPromise.then(function(){var u=currentUser; if(u){window.AqAccountTools?.authSession(u.id);window.AqAccountTools?.update(ownCache,u.id);}else window.AqAccountTools?.authSession(null);});}
   var PROFILE_CACHE_OWNER = "aqeeq_profile_cache_owner_v2";
   // The signed-in account is the authoritative birth-data source, never a calculator or an unsaved edit.
