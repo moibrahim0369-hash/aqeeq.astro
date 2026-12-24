@@ -3,7 +3,7 @@ import {chromium} from 'playwright';
 import fs from 'node:fs';
 const BASE=process.env.AQ_TEST_BASE||'http://127.0.0.1:8765';
 const registry=JSON.parse(fs.readFileSync('scripts/native-tool-pages.json','utf8'));
-const nav='b567407053b69197', cssAsset='/assets/css/aq-calculator-emerald.css?v=sha256-b826fc7e4d30d8a9';
+const nav='2c5452dcc5671722', cssAsset='/assets/css/aq-calculator-emerald.css?v=sha256-df334c0beb64a8db';
 for(const [route,{hash}] of Object.entries(registry)){
  if(hash.split('/')[0]==='sky')continue;
  const html=fs.readFileSync(route.replace(/^\/|\/$/g,'')+'/index.html','utf8');
@@ -21,7 +21,7 @@ const cases=[
  ['gene-keys','gk-form'],['tree-of-life','tol-form'],['human-design','hd-form'],
  ['vedic-gemstones','vg-form'],['name-identity','ni-form']
 ];
-const emerald='rgb(40, 100, 77)',sage='rgb(120, 148, 131)',focus='rgb(49, 120, 87)',ring='rgb(111, 156, 130)';
+const emerald='rgb(54, 120, 84)',gold='rgb(184, 154, 93)',focus='rgb(148, 115, 55)',ring='rgb(197, 172, 114)';
 const b=await chromium.launch({headless:true,args:['--no-sandbox']});
 const errors=[];
 async function assess(route,id,width){
@@ -35,6 +35,7 @@ async function assess(route,id,width){
   const style=await button.evaluate(el=>({bg:getComputedStyle(el).backgroundImage,color:getComputedStyle(el).color,border:getComputedStyle(el).borderTopColor}));
   assert(style.bg.includes(emerald),route+' '+width+' CTA gradient '+JSON.stringify(style));
   assert.equal(style.color,'rgb(255, 255, 255)',route+' CTA text');
+  assert(style.bg.includes('rgb(21, 59, 44)'),route+' smooth dark emerald finish');
   assert.equal(style.border,'rgb(185, 155, 82)',route+' CTA thin gold edge');
   assert.equal(await form.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)',route+' white form');
   // Native date adapters leave a 1px, offscreen ISO input in the DOM. Playwright's
@@ -49,9 +50,11 @@ async function assess(route,id,width){
    const meta=await field.evaluate(e=>({label:e.id||e.getAttribute('aria-label')||e.name||e.tagName,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,disabled:e.disabled,invalid:e.getAttribute('aria-invalid')==='true'}));
    if(meta.width<20||meta.height<20)continue;
    const fieldLabel=route+' '+meta.label;
-   if(meta.disabled){assert.equal(await field.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(210, 222, 211)',fieldLabel+' disabled sage outline');continue;}
-   const resting=meta.invalid?'rgb(161, 55, 75)':sage;
+   if(meta.disabled){assert.equal(await field.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(222, 214, 200)',fieldLabel+' disabled gold outline');continue;}
+   const resting=meta.invalid?'rgb(161, 55, 75)':gold;
    assert.equal(await field.evaluate(e=>getComputedStyle(e).borderTopColor),resting,fieldLabel+' field outline');
+   assert.equal(await field.evaluate(e=>getComputedStyle(e).color),'rgb(48, 39, 33)',fieldLabel+' dark readable ink');
+   assert.notEqual(await field.evaluate(e=>getComputedStyle(e).boxShadow),'none',fieldLabel+' subtle depth');
    await field.focus();
    // Existing native forms transition border-color for .2s. Wait for the settled
    // computed color and focus ring, rather than sampling the first animation frame.
@@ -73,7 +76,7 @@ async function assess(route,id,width){
    await clear.click();assert.equal(await p.locator('#'+suffix+'-name').inputValue(),'');
   }
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' horizontal overflow');
-  console.log('PASS',route,width,'emerald form, focus and scoped submit');
+  console.log('PASS',route,width,'white/gold form, focus and emerald submit');
  }catch(e){errors.push(route+' '+width);console.error('FAIL',route,width,e.message)}finally{await p.close()}
 }
 try{
