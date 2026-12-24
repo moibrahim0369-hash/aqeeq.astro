@@ -122,6 +122,31 @@ async function test([route,formId,outId,title,wantsPlace]){
   // Confirm genuine rendered reading, not merely the new summary.
   const real=await page.locator('#'+outId).evaluate(n=>!!n.querySelector('svg,.aqm-shell,.sj-board,.kg-grid,.zw-grid,.nd-root,.lpt-svg,article,h2,h3'));
   if(!real)throw Error('No rendered native chart/reading');
+  if(outId==='gk-out'){
+   const chart=page.locator('svg.aq-gk-profile');
+   const values=await chart.evaluate(svg=>({wheel:[...svg.querySelectorAll('[data-gk-gate]')].map(n=>+n.dataset.gkGate),spheres:[...svg.querySelectorAll('[data-gk-sphere]')].map(n=>({key:n.dataset.gkSphere,value:n.dataset.gkValue,label:n.dataset.gkLabel})),paths:svg.querySelectorAll('[data-gk-path]').length,highlight:[...svg.querySelectorAll('[data-gk-highlight]')].map(n=>+n.dataset.gkGate)}));
+   const expectedWheel=await page.evaluate(()=>AqeeqGeneKeys.WHEEL.slice());
+   if(values.wheel.length!==64||new Set(values.wheel).size!==64||values.wheel.some((v,i)=>v!==expectedWheel[i]))throw Error('Incomplete Gene Keys wheel');
+   if(values.spheres.length!==11||values.paths!==11||new Set(values.highlight).size!==new Set(values.spheres.map(s=>+s.value.split('.')[0])).size||values.spheres.some(s=>!values.highlight.includes(+s.value.split('.')[0])))throw Error('Incorrect Gene Keys placements or highlights');
+   const sections=page.locator('#gk-out [data-gk-organized] .aqm-acc-item');
+   if(await sections.count()!==11||await page.locator('#gk-out .gk-group-title').count()!==3)throw Error('Missing Gene Keys details');
+   for(const sphere of values.spheres){
+    const item=page.locator('#gk-acc-'+sphere.key),header=item.locator('.aqm-acc-header'),body=item.locator('.aqm-acc-body');
+    if(await body.isVisible()||!(await header.textContent()).includes(sphere.value))throw Error('Incorrect Gene Keys reading '+sphere.key);
+    await header.click();await body.waitFor({state:'visible',timeout:5000});
+    await item.locator('.gk-close-detail').click();await body.waitFor({state:'hidden',timeout:5000});
+   }
+   const box=await chart.boundingBox();if(!box||box.width>390||box.height<box.width*1.1)throw Error('Gene Keys chart overflows mobile viewport');
+   await chart.locator('[data-gk-sphere="pearl"]').click();await page.locator('#gk-acc-pearl .aqm-acc-body').waitFor({state:'visible'});
+   await chart.locator('[data-gk-sphere="iq"]').focus();await page.keyboard.press('Enter');await page.locator('#gk-acc-iq .aqm-acc-body').waitFor({state:'visible'});
+   await page.evaluate(()=>{window.__gkExportLabels=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(txt,...args){window.__gkExportLabels.push(String(txt));return fill.call(this,txt,...args)}});
+   const downloadPromise=page.waitForEvent('download',{timeout:20000});await card.locator('[data-aqrb-action=download]').click();
+   const png=await downloadPromise;const bytes=fs.readFileSync(await png.path());
+   if(bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==1920||bytes.readUInt32BE(20)<3000)throw Error('Gene Keys PNG missing or low-resolution');
+   const labels=await page.evaluate(()=>window.__gkExportLabels);
+   for(const label of ['مفاتيح خريطتك الشخصية','عقيق أسترو',...values.spheres.flatMap(s=>[s.label,s.value])])if(!labels.includes(label))throw Error('Missing Gene Keys exported detail '+label);
+   console.log('PASS Gene Keys vector, 64 keys, 11 spheres, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
+  }
   if(outId==='tol-out'){
    const chart=page.locator('svg.aq-tol-tree');
    if(await chart.locator('[data-seph]').count()!==11||await chart.locator('[data-path]').count()!==22||await chart.locator('[data-tree-path]').count()!==22)throw Error('Missing Tree of Life geometry');
