@@ -116,7 +116,7 @@
   }
   function defs(prefix){
     return '<defs><linearGradient id="'+prefix+'-paper" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>'+
-      '<pattern id="'+prefix+'-grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" fill="none" stroke="#bd9c68" stroke-width=".45" opacity=".16"/></pattern>'+
+      '<pattern id="'+prefix+'-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#bb9250" stroke-width=".75" opacity=".37"/></pattern>'+
       '<pattern id="'+prefix+'-both" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="'+COL.personality+'"/><rect width="3.5" height="7" fill="'+COL.design+'"/></pattern></defs>';
   }
   function color(source,prefix){
@@ -211,7 +211,7 @@
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1163" width="1000" height="1163" role="img" aria-label="خريطة التصميم البشري" font-family="Cairo, Noto Sans Arabic, sans-serif">'+defs(prefix)+
       '<rect x="5" y="5" width="990" height="1153" rx="25" fill="url(#'+prefix+'-paper)" stroke="'+COL.border+'" stroke-width="1.35"/>'+
-      '<rect x="16" y="16" width="968" height="1131" rx="19" fill="url(#'+prefix+'-grid)" stroke="#e6d9c3" stroke-width=".8"/>'+
+      '<rect x="16" y="16" width="968" height="1131" rx="19" fill="none" stroke="#e6d9c3" stroke-width=".8"/><rect x="190" y="169" width="620" height="870" rx="18" fill="url(#'+prefix+'-grid)"/>'+
       t(500,51,'خريطة التصميم البشري',34,800,COL.burgundy,'direction="rtl"')+
       t(500,77,options.demo?'HUMAN DESIGN · معاينة بحساب تجريبي':'HUMAN DESIGN',13,550,COL.gold,'letter-spacing="1.5"')+
       facts(chart)+panel(chart,'design',24,prefix)+panel(chart,'personality',814,prefix)+graphMarkup(chart,prefix)+legend(prefix,chart)+'</svg>';
