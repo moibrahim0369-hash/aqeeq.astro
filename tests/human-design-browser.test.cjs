@@ -2,6 +2,20 @@
  * Requires Playwright + Chromium installed. Route fixture is local repo only; no external calls.
  */
 const {chromium}=require('playwright'), fs=require('fs'), path=require('path'), assert=require('assert/strict');const root=path.resolve(__dirname,'..');
+/* Permanent direct discovery entry, route-local overlay persistence and canonical sitemap. */
+for(const slug of ['all-pages','gene-keys','tree-of-life']){
+  const doc=fs.readFileSync(path.join(root,slug,'index.html'),'utf8');
+  assert.equal((doc.match(/href="\/human-design\/"/g)||[]).length,1,slug+' direct Human Design link');
+  if(slug!=='all-pages'){
+    const overlay=JSON.parse(fs.readFileSync(path.join(root,'scripts/native-tool-unified',slug+'.json'),'utf8'));
+    assert.ok(overlay.replacements.some(r=>r.after.includes('href="/human-design/"')&&doc.includes(r.after)),slug+' generated overlay exact match');
+  }
+}
+const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+assert.equal((sitemap.match(/<loc>https:\/\/aqeeqastro\.com\/human-design\/<\/loc>/g)||[]).length,1);
+assert.ok(fs.readFileSync(path.join(root,'sitemap-index.xml'),'utf8').includes('<loc>https://aqeeqastro.com/sitemap.xml</loc>'));
+assert.ok(fs.readFileSync(path.join(root,'human-design/index.html'),'utf8').includes('<link rel="canonical" href="https://aqeeqastro.com/human-design/">'));
+console.log('PASS Human Design direct links, exact persistent guide overlays, canonical sitemap entry');
 (async()=>{const browser=await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}),headless:true,args:['--no-sandbox']});try{const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});let errors=[];
 page.on('pageerror',e=>errors.push(String(e))); const atlas=JSON.parse(fs.readFileSync(path.join(root,'assets/data/live-sky-places.v1.json'),'utf8'));
 await page.route('**/*',async route=>{const u=new URL(route.request().url()),p=u.pathname;let c=p==='/human-design/'?fs.readFileSync(path.join(root,'human-design/index.html'),'utf8'):undefined;if(p==='/assets/data/live-sky-places.v1.json')return route.fulfill({body:JSON.stringify(atlas),contentType:'application/json'});if(c!==undefined)return route.fulfill({body:c,contentType:p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':'text/html'});let local=path.join(root,p);if(fs.existsSync(local)&&fs.statSync(local).isFile())return route.fulfill({path:local});return route.fulfill({status:404,body:'missing'});});
