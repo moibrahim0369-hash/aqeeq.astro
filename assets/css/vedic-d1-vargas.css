@@ -1,0 +1,31 @@
+/* D1-only inline Varga charts. All sizing and chrome remain scoped to these new cards. */
+#astro-maps .aq-d1-vargas{max-width:100%;min-width:0;margin:26px 0 10px;color:#332025;font-family:AqCairo,Cairo,"IBM Plex Sans Arabic",sans-serif}
+#astro-maps .aq-d1-vargas-title{margin:0 0 8px;font-size:clamp(1.25rem,4.5vw,1.8rem);font-weight:850;color:#5a2033;text-align:start}
+#astro-maps .aq-d1-vargas-lead,#astro-maps .aq-d1-varga-group-note{margin:0 0 12px;color:#62554b;line-height:1.9;font-size:.92rem;text-align:start}
+#astro-maps .aq-d1-varga-group{margin:20px 0 26px;min-width:0}
+#astro-maps .aq-d1-varga-group>h4{margin:0 0 6px;font-weight:800;font-size:1.1rem;color:#5a2033;text-align:start}
+#astro-maps .aq-d1-varga{min-width:0;margin:0 0 12px;border:1px solid #dcc8a1;border-radius:18px;box-shadow:0 4px 15px rgba(68,35,24,.035);background:#fff;overflow:clip}
+#astro-maps .aq-d1-varga-summary{min-height:76px;box-sizing:border-box;padding:14px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;cursor:pointer;list-style:none}
+#astro-maps .aq-d1-varga-summary::-webkit-details-marker{display:none}
+#astro-maps .aq-d1-varga-summary::marker{content:""}
+#astro-maps .aq-d1-varga-summary:focus-visible,#astro-maps .aq-d1-varga-close:focus-visible{outline:2px solid #7b4c25;outline-offset:-3px}
+#astro-maps .aq-d1-varga-code{display:grid;place-items:center;width:44px;height:44px;font:800 14px/1.2 Arial,sans-serif;letter-spacing:.015em;border:1px solid #c9a771;border-radius:12px;background:#fcf4e4;color:#67253a}
+#astro-maps .aq-d1-varga-label{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start}
+#astro-maps .aq-d1-varga-label strong{font-weight:800;color:#542035;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+#astro-maps .aq-d1-varga-label small{color:#62554b;font-size:.83rem;line-height:1.6;overflow-wrap:anywhere}
+#astro-maps .aq-d1-varga-action{display:flex;gap:6px;align-items:center;font-weight:750;font-size:.74rem;color:#66431b;white-space:nowrap}
+#astro-maps .aq-d1-varga-less{display:none}
+#astro-maps .aq-d1-varga[open] .aq-d1-varga-more{display:none}
+#astro-maps .aq-d1-varga[open] .aq-d1-varga-less{display:inline}
+#astro-maps .aq-d1-varga-chevron{font-size:1.3rem;line-height:1;transform-origin:center}
+#astro-maps .aq-d1-varga[open] .aq-d1-varga-chevron{transform:rotate(180deg)}
+#astro-maps .aq-d1-varga-body{padding:12px 14px 16px;border-top:1px solid #e7dac7;min-width:0}
+#astro-maps .aq-d1-varga-description{margin:0 0 12px;font-size:.92rem;line-height:1.9;color:#55483e;text-align:start}
+#astro-maps .aq-d1-vargas .aq-d1-varga-chart{min-width:0;width:100%;box-sizing:border-box;background:#fff;box-shadow:none;border:0;border-radius:0;padding:0}
+#astro-maps .aq-d1-vargas .vc-chartwrap{width:min(100%,620px);min-width:0;box-sizing:border-box}
+#astro-maps .aq-d1-vargas .vc-svg{display:block;width:100%;height:auto;max-width:100%}
+#astro-maps .aq-d1-vargas .vc-caption,#astro-maps .aq-d1-vargas .vc-intro{display:none}
+#astro-maps .aq-d1-vargas .vc-key{display:none}
+#astro-maps .aq-d1-varga-limit{border:1px solid #e2cca7;border-radius:12px;background:#fff8ed;color:#694f30;padding:10px 12px;line-height:1.85;font-size:.88rem;margin:0 0 12px;text-align:start}
+#astro-maps .aq-d1-varga-close{display:block;margin:14px auto 0;min-height:44px;padding:8px 22px;border:1px solid #c9aa71;border-radius:12px;background:#fdf7eb;color:#64283a;font:750 .9rem/1.5 AqCairo,Cairo,sans-serif;cursor:pointer}
+@media(max-width:380px){#astro-maps .aq-d1-varga-summary{padding:11px;gap:7px;grid-template-columns:38px minmax(0,1fr) auto}#astro-maps .aq-d1-varga-code{width:36px;height:40px;font-size:12px}#astro-maps .aq-d1-varga-label strong{font-size:.9rem}#astro-maps .aq-d1-varga-label small{font-size:.77rem}#astro-maps .aq-d1-varga-action{font-size:.67rem;gap:3px}#astro-maps .aq-d1-varga-body{padding:10px 8px 14px}}
