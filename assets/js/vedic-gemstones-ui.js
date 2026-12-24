@@ -22,7 +22,9 @@ async function search(){
  showList(rows.length>0);placeNote.textContent=rows.length?'اختر النتيجة المطابقة لمكان الميلاد.':'لا توجد نتائج مطابقة. تحقّق من الاسم أو ابحث بالدولة.';
  }catch(e){if(token===searchSerial)placeNote.textContent='تعذر تحميل دليل المدن. تحقق من اتصالك وأعد البحث.';}
 }
-place.addEventListener('input',()=>{clearSelection();$('vg-clear-place').hidden=!place.value;search();});
+function registerAccountPlace(){if(!window.AqAccountTools)return;window.AqAccountTools.registerPlace('vg-place',{read:()=>selected,set:(p,force)=>{if(place.value.trim()&&!force)return false;if(selected&&!force)return false;choose({kind:'city',place:p});return true;},clear:()=>{if(selected){$('vg-clear-place').click();}}});}
+ document.addEventListener('aq:account-tools-ready',registerAccountPlace);registerAccountPlace();
+ place.addEventListener('input',()=>{clearSelection();$('vg-clear-place').hidden=!place.value;search();});
 place.addEventListener('focus',()=>{if(!selected)search();});
 place.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!list.hidden){e.preventDefault();list.querySelector('button')?.focus();}else if(e.key==='Escape')showList(false);else if(e.key==='Enter'&&!selected){e.preventDefault();search();}});
 list.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();showList(false);place.focus();}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const buttons=[...list.querySelectorAll('button')],i=buttons.indexOf(document.activeElement);buttons[(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus();}});
