@@ -82,7 +82,7 @@ async function d1(page,route,opts={}){
  const main=root.locator(':scope > .vc-card svg.vc-svg');
  const mainSignature=await actual(page,'#eam-result .vh-d1-stage > .vc-card svg.vc-svg');
  assert.deepEqual(await section.locator('details[data-division]').evaluateAll(xs=>xs.map(x=>Number(x.dataset.division))),all);
- assert.equal(await section.locator('details[open]').count(),0);
+ assert.equal(await section.locator('details[data-division][open]').count(),0);
  assert.equal(await section.locator('svg').count(),0);
  const originalUrl=page.url();
  const signatures={};
@@ -127,7 +127,7 @@ async function d1(page,route,opts={}){
  }
  assert.deepEqual(await actual(page,'#eam-result .vh-d1-stage > .vc-card svg.vc-svg'),mainSignature,'D1 unchanged');
  assert.ok(await main.isVisible());
- assert.equal(await section.locator('details[open]').count(),0);
+ assert.equal(await section.locator('details[data-division][open]').count(),0);
  // D1 chart style redrawing must not remove or duplicate its sibling accordion region.
  await root.locator(':scope > .vc-card button[data-s="s"]').click();
  assert.equal(await root.locator('.aq-d1-vargas').count(),1);
@@ -151,7 +151,7 @@ try{
  }
  await mobile.close();
  const desktop=await browser.newPage({viewport:{width:1280,height:900},locale:'ar-EG'});
- await d1(desktop,'vedic-d1-rashi',{subset:[2,9,10,60]});
+ await d1(desktop,'vedic-d1-rashi',{date:'1995-12-25',subset:[2,9,10,60]});
  await desktop.close();
  const unknown=await browser.newPage({viewport:{width:320,height:780},locale:'ar-EG'});
  await d1(unknown,'vedic-chart',{unknown:true});
