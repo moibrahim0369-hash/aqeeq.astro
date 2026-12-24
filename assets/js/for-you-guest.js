@@ -9,7 +9,7 @@
            'radial-gradient(620px 380px at 96% 12%,rgba(139,90,63,.08),rgba(139,90,63,0) 72%),' +
            'linear-gradient(180deg,#FDFBF6 0%,#F6EEE0 52%,#FBF7EF 100%)';
 
-  var preview = new URLSearchParams(location.search).get('aq_design_preview') === '1';
+  var preview = true; // Approved guest layout; signed-in dashboard stays separate.
   var icons = {
     moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.2A9.2 9.2 0 0 1 8.8 3.3a9.2 9.2 0 1 0 11.9 11.9Z"/></svg>',
     pattern:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg>',
