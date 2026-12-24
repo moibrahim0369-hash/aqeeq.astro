@@ -40,7 +40,7 @@
     kigaku:{...label('خريطة تسع النجوم','nine-star-ki'),form:'kg-form',out:'kg-result',names:['kg-name'],dates:['kg-date'],time:'kg-time',unknown:'kg-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.kg-grid'},
     ziwei:{...label('خريطة زي وي دو شو','zi-wei-dou-shu'),form:'zw-form',out:'zw-result',names:['zw-name'],dates:['zw-date'],time:'zw-time',unknown:'zw-notime',legacy:'.aqm-header,.sj-name,.aq-reading-action-bar',board:'.zw-grid'},
     'gene-keys':{...label('خريطة مفاتيح الجينات','gene-keys'),form:'gk-form',out:'gk-out',names:['gk-f-name'],dates:['gk-f-date'],time:'gk-f-time',unknown:'gk-f-unknown',city:'gk-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',board:'.aqm-sum-list',metrics:'.aqm-sum-card'},
-    'tree-of-life':{...label('خريطة شجرة الحياة','tree-of-life'),form:'tol-form',out:'tol-out',names:['tol-f-name'],dates:['tol-f-date'],time:'tol-f-time',unknown:'tol-f-unknown',city:'tol-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',graphic:'svg[viewBox="0 0 300 380"]'}
+    'tree-of-life':{...label('خريطة شجرة الحياة','tree-of-life'),form:'tol-form',out:'tol-out',names:['tol-f-name'],dates:['tol-f-date'],time:'tol-f-time',unknown:'tol-f-unknown',city:'tol-f-city-search',legacy:'.aqm-header,.aq-reading-action-bar,.aqm-page-title',edit:'[data-mx-edit]',graphic:'svg.aq-tol-tree,svg[viewBox="0 0 300 380"]'}
   };
   const savedFields=new WeakMap();
   const views=new WeakMap();
@@ -278,7 +278,9 @@
     });
     copy.removeAttribute('xmlns');
     copy.setAttributeNS('http://www.w3.org/2000/xmlns/','xmlns','http://www.w3.org/2000/svg');
-    copy.setAttribute('width',String(vb.width*2));copy.setAttribute('height',String(vb.height*2));
+    const scale=svg.matches('.aq-tol-tree')?4:2;
+    if(scale===4){copy.style.removeProperty('max-width');copy.style.removeProperty('height');copy.style.removeProperty('margin');}
+    copy.setAttribute('width',String(vb.width*scale));copy.setAttribute('height',String(vb.height*scale));
     copy.removeAttribute('hidden');
     const blob=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});
     return new Promise((ok,fail)=>{
@@ -327,6 +329,19 @@
     }
     return result.filter(f=>f.value);
   }
+  function treeExportFacts(svg) {
+    if(!svg?.matches('.aq-tol-tree'))return [];
+    const pos=key=>qs(svg,'[data-seph="'+key+'"]')?.dataset.tolPosition||'';
+    const safePath=v=>/^\d+$/.test(v||'')?v:'';
+    return [
+      {label:'موضع الشمس',value:pos('tiphareth')},
+      {label:'موضع القمر',value:pos('yesod')},
+      {label:'الطالع · ملكوت',value:pos('malkuth')},
+      {label:'العمود الغالب',value:svg.dataset.tolDominant||''},
+      {label:'طريق الشمس',value:safePath(svg.dataset.tolSunPath)},
+      {label:'طريق الطالع',value:safePath(svg.dataset.tolAscPath)}
+    ].filter(f=>f.value);
+  }
   async function exportCard(c,out,model) {
     const chartSelector=model.code==='composite-chart'?'#cp-composite-wheel svg':c.graphic;
     const activeMap=out.dataset.vh==='hub'?'c:1':out.dataset.vh;
@@ -341,7 +356,7 @@
     const isActiveGraphic=n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')&&
       (!groupFor(n)||!activeMap||groupFor(n).dataset.vhG.split(' ').includes(activeMap));
     const svg=qa(out,chartSelector).filter(n=>!n.closest('[data-admin],.vh-ex,.vh-ex-acc,[data-vh-g=expert]')).sort((a,b)=>{if(!activeMap?.startsWith('c:'))return 0;return Number(!!b.closest('.vc-card,.vc-chart,.vc-map'))-Number(!!a.closest('.vc-card,.vc-chart,.vc-map'));}).find(n=>n.viewBox?.baseVal?.width&&n.viewBox?.baseVal?.width>50&&(n.children.length>8||(n.matches("svg.vc-svg")&&n.querySelectorAll(".vc-house").length===12))&&isActiveGraphic(n));
-    const matrixFacts=matrixExportFacts(svg,c);
+    const matrixFacts=matrixExportFacts(svg,c),treeFacts=treeExportFacts(svg),exportFacts=matrixFacts.length?matrixFacts:treeFacts;
     const original=svg?await Promise.race([svgImage(svg),new Promise((_,fail)=>setTimeout(()=>fail(Error('تعذّر تجهيز رسم الخريطة الآن.')),4500))]):null;
     const fallback=c.out==='eam-result'
       ?qa(out,'details.eam-acc[data-vh-g] .eam-acc-body').find(n=>isActiveGraphic(n)&&qs(n,'table,ol,ul'))
@@ -358,10 +373,11 @@
     const metrics=original||board?[]:qa(out,(c.metrics||'')+(c.out==='eam-result'&&activeMap?', details[data-vh-g] .eam-acc-body p>b,details[data-vh-g] .eam-acc-body p>strong':'')).filter(isActiveGraphic).map(text).filter(Boolean).slice(0,7);
     if(!original&&!board&&!metrics.length&&!relationData)throw Error('لم يظهر رسم أو ملخّص صالح للبطاقة.');
     try{await Promise.race([document.fonts?.ready,new Promise(ok=>setTimeout(ok,600))]);}catch{}
-    const cv=document.createElement('canvas'),W=1320,pad=92,avail=W-2*pad;
+    const tallTree=!!svg?.matches('.aq-tol-tree');
+    const cv=document.createElement('canvas'),W=tallTree?1680:1320,pad=92,avail=W-2*pad;
     cv.width=W;
-    const bodyH=relationData?274:original?Math.min(1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
-    const factH=matrixFacts.length?Math.ceil(matrixFacts.length/2)*126+86:0;
+    const bodyH=relationData?274:original?Math.min(tallTree?4200:1100,avail*original.naturalHeight/original.naturalWidth):board?Math.ceil(board.list.length/board.columns)*170:Math.max(170,Math.ceil(metrics.length/2)*148);
+    const factH=exportFacts.length?Math.ceil(exportFacts.length/2)*126+86:0;
     cv.height=Math.round(390+bodyH+148+factH);
     const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,W,cv.height);grad.addColorStop(0,'#FFFDF9');grad.addColorStop(1,'#F5E9D1');ctx.fillStyle=grad;ctx.fillRect(0,0,W,cv.height);
     ctx.strokeStyle='#D3B883';ctx.lineWidth=4;ctx.strokeRect(38,38,W-76,cv.height-76);
@@ -401,14 +417,14 @@
         lines.forEach((line,j)=>ctx.fillText(line,x+tile/2,by+(rowH-lines.length*31)/2+23+j*31,tile-18));
       });
     }
-    if(matrixFacts.length){
+    if(exportFacts.length){
       const fy=y+bodyH+36,gap=14,tile=(avail-gap)/2;
-      ctx.fillStyle='#6A2038';ctx.font='800 34px Cairo,Arial';ctx.fillText('أهم أرقام الخريطة',W/2,fy,avail);
-      matrixFacts.forEach((f,i)=>{
+      ctx.fillStyle='#6A2038';ctx.font='800 34px Cairo,Arial';ctx.fillText(treeFacts.length?'ملخص شجرة حياتك':'أهم أرقام الخريطة',W/2,fy,avail);
+      exportFacts.forEach((f,i)=>{
         const x=pad+(1-i%2)*(tile+gap),top=fy+26+Math.floor(i/2)*126;
         block(ctx,x,top,tile,112,'#FFFDF9','#D3B883');
         ctx.fillStyle='#6A2038';ctx.font='700 26px Cairo,Arial';ctx.fillText(f.label,x+tile/2,top+38,tile-24);
-        ctx.save();ctx.direction='ltr';ctx.font='800 '+(f.value.length>16?33:42)+'px Cairo,Arial';ctx.fillText(f.value,x+tile/2,top+88,tile-26);ctx.restore();
+        ctx.save();ctx.direction=treeFacts.length?'rtl':'ltr';ctx.font='800 '+(f.value.length>16?33:42)+'px Cairo,Arial';ctx.fillText(f.value,x+tile/2,top+88,tile-26);ctx.restore();
       });
     }
     if(!original){ctx.save();ctx.globalAlpha=.08;ctx.translate(W/2,y+bodyH/2);ctx.rotate(-Math.PI/7);ctx.fillStyle='#6A2038';ctx.font='700 115px Amiri,Arial';ctx.fillText('عقيق أسترو',0,0);ctx.restore();}

@@ -84,9 +84,28 @@ async function test([route,formId,outId,title,wantsPlace]){
    // no synthetic result markup and no call to a private calculation API.
    const submit=form.querySelector('button[type=submit]');
    const ids=[...form.querySelectorAll('input,select')].map(n=>[n.id,n.value]).filter(x=>x[0]);
-   form.requestSubmit(submit);
    return ids;
   },formId);
+  // The unified place atlas now requires an actual listed city selection.
+  // Use the public chooser just as a visitor would rather than setting the hidden select.
+  if(wantsPlace){
+   const form=page.locator('#'+formId);
+   for(const summary of await form.locator('details.cp-more:not([open]) summary').all())if(await summary.isVisible())await summary.click();
+   const cityIds=await form.locator('select[id$="-city"]').evaluateAll(nodes=>nodes.map(n=>n.id));
+   if(!cityIds.length)throw Error('Missing birth place selector for '+route);
+   for(const id of cityIds){
+    const q=form.locator('[data-aq-city-id="'+id+'"]');
+    await q.waitFor({state:'attached',timeout:15000});
+    await q.evaluate(n=>{for(let p=n.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+    await q.waitFor({state:'visible',timeout:15000});
+    await q.locator('input').fill('+20');
+    await q.getByRole('button',{name:/مصر/}).first().click();
+    await q.locator('input').fill('Fayoum');
+    await q.getByRole('button',{name:/الفيوم/}).first().click();
+    if(!await form.locator('#'+id).inputValue())throw Error('Place selection did not persist: '+id);
+   }
+  }
+  await page.locator('#'+formId).evaluate(f=>f.requestSubmit(f.querySelector('button[type=submit]')));
   await page.locator('#'+outId+':not([hidden])').waitFor({state:'visible',timeout:25000});
   const card=page.locator('.aq-result-banner[data-aqrb="'+outId+'"]');
   await card.waitFor({state:'visible',timeout:20000});
@@ -103,6 +122,35 @@ async function test([route,formId,outId,title,wantsPlace]){
   // Confirm genuine rendered reading, not merely the new summary.
   const real=await page.locator('#'+outId).evaluate(n=>!!n.querySelector('svg,.aqm-shell,.sj-board,.kg-grid,.zw-grid,.nd-root,.lpt-svg,article,h2,h3'));
   if(!real)throw Error('No rendered native chart/reading');
+  if(outId==='tol-out'){
+   const chart=page.locator('svg.aq-tol-tree');
+   if(await chart.locator('[data-seph]').count()!==11||await chart.locator('[data-path]').count()!==22||await chart.locator('[data-tree-path]').count()!==22)throw Error('Missing Tree of Life geometry');
+   if(await chart.locator('pattern#tol-grid').count()!==1)throw Error('Missing golden grid');
+   const sections=page.locator('#tol-out [data-tol-organized] .aqm-acc-item');
+   if(await sections.count()!==15||await page.locator('#tol-out .tol-group-title').count()!==4)throw Error('Incomplete Tree details');
+   for(let i=0;i<15;i++){const item=sections.nth(i),header=item.locator('.aqm-acc-header'),body=item.locator('.aqm-acc-body');if(await body.isVisible())throw Error('Accordion starts expanded');await header.click();await body.waitFor({state:'visible',timeout:5000});if(await header.getAttribute('aria-expanded')!=='true')throw Error('Accordion did not open inline: '+await item.getAttribute('id'));await item.locator('.tol-close-detail').click();await body.waitFor({state:'hidden',timeout:5000});}
+   if(await page.locator('#tol-out [data-tol-path-row]').count()!==22)throw Error('Missing traditional path details');
+   const box=await chart.boundingBox();
+   if(!box||box.width>390||box.height<box.width*1.5)throw Error('Tree chart overflows the mobile viewport');
+   await chart.locator('[data-seph="hod"]').click();
+   await page.locator('#tol-acc-hod .aqm-acc-body').waitFor({state:'visible'});
+   await chart.locator('[data-seph="tiphareth"] [fill="#392b2c"]').first().click();
+   await page.locator('#tol-acc-tiphareth .aqm-acc-body').waitFor({state:'visible'});
+   await chart.locator('[data-tree-path="11"]').focus();
+   await page.keyboard.press('Enter');
+   await page.locator('#tol-out [data-tol-path-row="11"] details[open]').waitFor({state:'visible'});
+   const sun=await chart.getAttribute('data-tol-sun-path');
+   await chart.locator('[data-tree-path="'+sun+'"]').click();
+   await page.locator('#tol-acc-sunpath .aqm-acc-body').waitFor({state:'visible'});
+   await page.evaluate(()=>{window.__tolExportLabels=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(txt,...args){window.__tolExportLabels.push(String(txt));return fill.call(this,txt,...args)};});
+   const downloadPromise=page.waitForEvent('download',{timeout:20000});
+   await card.locator('[data-aqrb-action=download]').click();
+   const png=await downloadPromise;const bytes=fs.readFileSync(await png.path());
+   if(bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==1680||bytes.readUInt32BE(20)<3400)throw Error('Tree PNG missing or low-resolution');
+   const labels=await page.evaluate(()=>window.__tolExportLabels);
+   for(const label of ['ملخص شجرة حياتك','موضع الشمس','موضع القمر','الطالع · ملكوت','العمود الغالب','طريق الشمس','طريق الطالع','عقيق أسترو'])if(!labels.includes(label))throw Error('Missing exported detail '+label);
+   console.log('PASS Tree vector, 11 placements, 22 paths, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
+  }
   if(['gk-out','tol-out','sj-result','kg-result','zw-result'].includes(outId)){
    await card.locator('[data-aqrb-action=edit]').first().click();
    await page.locator('#'+formId).waitFor({state:'visible',timeout:10000});

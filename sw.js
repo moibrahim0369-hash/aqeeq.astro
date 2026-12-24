@@ -49,7 +49,7 @@ function unavailable() {
    Otherwise a fresh HTML page may pair with cached CSS/JS from an older deployment.
    Content-fingerprinted assets are fast cache-first, after verifying the bytes.
    Never cache HTML, API data, or a private/no-store response. */
-function assetFingerprint(url){var parsed=new URL(url);/* The shared bootstrap is referenced by historical generated pages, so always network-validate it. */if(parsed.pathname==='/assets/js/web-navigation.js'||parsed.pathname==='/assets/js/public-birth-places.js')return null;var v=parsed.searchParams.get('v')||'';var m=/^sha256-([a-f0-9]{16})$/.exec(v);return m?m[1]:null;}
+function assetFingerprint(url){var parsed=new URL(url);/* The shared bootstrap is referenced by historical generated pages, so always network-validate it. */if(parsed.pathname==='/assets/js/web-navigation.js'||parsed.pathname==='/assets/js/public-birth-places.js'||parsed.pathname==='/assets/js/chart-result-banner.js'||/^\/assets\/js\/aq-bundle-10-(?:e3d3d5254c|a568bf5f1e)\.js$/.test(parsed.pathname))return null;var v=parsed.searchParams.get('v')||'';var m=/^sha256-([a-f0-9]{16})$/.exec(v);return m?m[1]:null;}
 function validFingerprint(response,expected){
   if(!expected)return Promise.resolve(true);
   if(!self.crypto||!self.crypto.subtle)return Promise.resolve(false);
