@@ -125,6 +125,9 @@ try {
     await page.locator('.mn-sheet:not([hidden])').waitFor({state:'visible'});
     await page.locator('.mn-sheet:not([hidden]) .aqm-foot-close').click();
     await page.locator('.mn-sheet').waitFor({state:'hidden'});
+    // Closing the Moon detail returns to the selected planets route, whose shorter
+    // editorial guide is intentionally different from the main Sky reference.
+    await page.goto('http://127.0.0.1:8765/live-sky/',{waitUntil:'domcontentloaded'});
     await first.waitFor({state:'visible'});
     await general.waitFor({state:'visible'});
     assert.equal(await general.count(),1);
