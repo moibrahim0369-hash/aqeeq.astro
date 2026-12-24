@@ -1,10 +1,17 @@
-import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
 const rq=createRequire('/tmp/aq-result-browser/package.json'),{chromium}=rq('playwright');
 const G=createRequire(import.meta.url)('../assets/js/vedic-gemstones-engine.js');
 const expectedYoga={1:'saturn',3:'mars',4:'mars',6:'saturn',9:'venus',10:'venus'};
 for(let asc=0;asc<12;asc++){const roles=G.KEYS.map(key=>[key,G.role(key,asc)]);assert.equal(roles.flatMap(x=>x[1].owned).sort((a,b)=>a-b).join(','),'1,2,3,4,5,6,7,8,9,10,11,12');assert.deepEqual(roles.filter(x=>x[1].yoga).map(x=>x[0]),expectedYoga[asc]?[expectedYoga[asc]]:[]);for(const [key,r] of roles){let p=G.evaluate(key,0,asc,180,0);assert.equal(p.house,G.house(0,asc));if(['mixed','caution','node'].includes(r.type))assert.notEqual(p.status,'consider');}}
 assert.equal(G.dignity('sun',0),'exalted');assert.equal(G.dignity('sun',6),'debilitated');assert.equal(G.dignity('ketu',0),'uncertain');assert.equal(G.relation('moon','mercury'),'friend');assert.equal(G.relation('mercury','moon'),'enemy');
 assert.equal(G.compute({known:false}).planets.length,9);
+const native=fs.readFileSync(new URL('../assets/js/aq-native-runtime-7.min.js',import.meta.url),'utf8');
+const raw=native.slice(native.indexOf('function dashas(moonLon,birthMs)'),native.indexOf('function table(head,rows)',native.indexOf('function dashas(moonLon,birthMs)')));
+const core=new Function('var YRS=[7,20,6,10,7,18,16,19,17],DAY=365.25*864e5;'+raw+';return {dashas,antars,current:cur};')(),keys=['ketu','venus','sun','moon','mars','rahu','jupiter','saturn','mercury'];
+const birth=Date.UTC(1999,8,25),now=Date.UTC(2026,11,24);
+for(let longitude=0;longitude<360;longitude+=3.1){let a=G.dasha(longitude,birth,now),m=core.current(core.dashas(longitude,birth),now),t=core.current(core.antars(m),now);assert.equal(a.maha.lord,keys[m.lord]);assert.equal(a.antara.lord,keys[t.lord]);assert.equal(a.antara.e,t.e);}
+assert.equal(G.evaluate('sun',0,5,0,0).status,'caution');
+assert.notEqual(G.evaluate('jupiter',90,10,0,0).status,'consider');
 const browser=await chromium.launch({headless:true}),base='http://127.0.0.1:8765';
 try{
 for(const width of [320,390,1280]){
