@@ -102,7 +102,7 @@
     font-family:Cairo,AqAccount,"IBM Plex Sans Arabic",sans-serif!important;
     font-weight:800!important; font-size:clamp(25px,6.6vw,31px)!important;
     line-height:1.45!important; color:var(--entry-ink)!important; margin:0 0 9px!important;
-    text-shadow:none!important; letter-spacing:normal!important; max-width:19ch!important; text-wrap:balance;
+    text-shadow:none!important; letter-spacing:normal!important; max-width:25ch!important; text-wrap:balance;
   }
   html[data-aqr="account"] #account:not(:has(#acct-user:not([hidden]))) #acx-sub {
     font-family:inherit!important; font-size:14px!important; font-weight:400!important; line-height:1.9!important;
