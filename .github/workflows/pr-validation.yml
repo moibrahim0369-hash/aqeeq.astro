@@ -38,6 +38,8 @@ jobs:
         run: node --test tests/reader-position-startup.test.mjs tests/public-reader-navigation.test.mjs tests/legacy-library-route.test.mjs
       - name: Native forecast worker contract
         run: node --test tests/native-forecast-ingress-worker.test.js
+      - name: Nine Star Ki Japanese calendar regression
+        run: node --test tests/kigaku-engine.test.cjs
       - name: Atlas regression
         run: node tests/arab-atlas.test.js
       - name: House-system structural checks
