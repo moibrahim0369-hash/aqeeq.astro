@@ -69,6 +69,19 @@
  function card(id,title,val,body){return '<section class="aq-lpi-reading" data-lpi-section="'+id+'" data-open="false"><button type="button" class="aq-lpi-header" aria-expanded="false" aria-controls="aq-lpi-body-'+id+'"><span class="aq-lpi-sum">'+esc(title)+'<small>'+esc(val)+'</small></span><span class="aq-lpi-show">عرض التفاصيل <i aria-hidden="true">⌄</i></span></button><div class="aq-lpi-body" id="aq-lpi-body-'+id+'" hidden><p>'+esc(desc[id])+'</p>'+body+'<button type="button" class="aq-lpi-close">إغلاق التبويب</button></div></section>';}
  const unavailable='<p class="aq-lpi-warning">تحتاج هذه القراءة إلى تهجئة اسم الميلاد باللاتينية. لا نُخمّنها من الكتابة العربية.</p>';
  function grid(x,label){return '<h4>'+esc(label)+'</h4><div class="aq-lpi-squares" role="group" aria-label="'+esc(label)+'">'+x.cells.map(c=>'<div class="aq-lpi-square" data-count="'+c.count+'" data-number="'+c.number+'"><b>'+c.number+'</b><small>'+ (c.count?c.count+' مرة':'فارغة')+'</small></div>').join('')+'</div><p>المحاور:</p>'+x.axes.map(a=>'<div class="aq-lpi-axis" data-axis="'+a.id+'"><bdi dir="ltr">'+a.numbers.join(' · ')+'</bdi><span>'+({full:'مكتمل',empty:'فارغ',partial:'جزئي'}[a.status])+' · '+a.represented+'/3</span></div>').join('');}
+function readingLibrary(){
+ if(window.AqeeqIdentityReadings)return Promise.resolve(window.AqeeqIdentityReadings);
+ if(!window.__aqeeqIdentityReadingsPromise)window.__aqeeqIdentityReadingsPromise=new Promise((resolve,reject)=>{
+  const s=document.createElement('script');s.src='/assets/js/aqeeq-identity-readings.js?v=20261224';
+  s.onload=()=>window.AqeeqIdentityReadings?resolve(window.AqeeqIdentityReadings):reject(Error('reading library'));
+  s.onerror=()=>{window.__aqeeqIdentityReadingsPromise=null;s.remove();reject(Error('reading library'));};document.head.append(s);
+ });
+ return window.__aqeeqIdentityReadingsPromise;
+}
+ function readLifePath(item){
+  const section=item.closest('#aq-lpi-results');if(!section?.__aqIdentityProfile||!item.isConnected||item.dataset.deepReading)return;
+  item.dataset.deepReading='loading';readingLibrary().then(r=>{if(!item.isConnected)return;const list=r.forLifePath(item.dataset.lpiSection,section.__aqIdentityProfile);if(list.length){const s=document.createElement('section');s.className='aq-identity-reading';s.setAttribute('aria-label','قراءة موسعة');s.innerHTML=r.html(list);item.querySelector('.aq-lpi-close').before(s);}item.dataset.deepReading='ready';}).catch(()=>{delete item.dataset.deepReading;});
+ }
  function mk(a,err='',opened=[]){
   const b=a.birth,profile=a.names.birth,n=profile&&profile.latin,time=a.timing,bridge=a.bridges,period=b.periodCycles,cur=period.find(x=>x.isCurrent),asof=b.asOf;
   let out='<h3>الأرقام المكملة لخريطة مسارك</h3><p>تفاصيل مستقلة من تاريخ الميلاد واسم الميلاد، بجانب القراءات الأساسية دون استبدالها.</p>';
@@ -96,13 +109,13 @@
   out+=card('pathbridge','جسر مسار الحياة والتعبير',bridge.lifePathExpression?number(bridge.lifePathExpression):'غير متاح',bridge.lifePathExpression?tiles(['مسار الحياة (الجذر)',b.lifePath.root],['التعبير (الجذر)',n.expression.root],['رقم الجسر',bridge.lifePathExpression.value]):unavailable);
   out+=card('soulbridge','جسر رغبة الروح والشخصية',bridge.soulPersonality?number(bridge.soulPersonality):'غير متاح',bridge.soulPersonality?tiles(['رغبة الروح (الجذر)',n.soulUrge.root],['الشخصية (الجذر)',n.personality.root],['رقم الجسر',bridge.soulPersonality.value]):n?'<p>يلزم وجود حروف متحركة وساكنة في التهجئة المكتوبة.</p>':unavailable);
   out+='<a class="aq-lpi-link" href="/name-identity/">هندسة الاسم والهوية: مقارنة الاسم الأصلي والحالي والأسماء المقترحة</a>';
-  const section=document.createElement('section');section.id='aq-lpi-results';section.className='aq-lpi';section.innerHTML=out;
+  const section=document.createElement('section');section.id='aq-lpi-results';section.className='aq-lpi';section.innerHTML=out;section.__aqIdentityProfile=a;
   qsa('[data-lpi-section]',section).forEach(el=>{if(opened.includes(el.dataset.lpiSection))setOpen(el,true)});
   return section;
  }
  function yChoices(section){const input=$('#aq-lpi-latin-result',section),target=$('.aq-lpi-y',section);if(!input||!target)return;const chars=input.value.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z]/g,'').split('');target.replaceChildren();chars.forEach((ch,i)=>{if(ch!=='Y')return;const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=i;c.checked=selectedY.includes(i);l.append(c,document.createTextNode('Y في الحرف '+(i+1)+' متحرك'));target.append(l);});}
- function setOpen(item,open){item.dataset.open=String(open);item.querySelector('.aq-lpi-header').setAttribute('aria-expanded',String(open));item.querySelector('.aq-lpi-body').hidden=!open;}
- function wire(section){yChoices(section);const input=$('#aq-lpi-latin-result',section);if(input)input.addEventListener('input',()=>{selectedY=[];yChoices(section)});
+ function setOpen(item,open){item.dataset.open=String(open);item.querySelector('.aq-lpi-header').setAttribute('aria-expanded',String(open));item.querySelector('.aq-lpi-body').hidden=!open;if(open)readLifePath(item);}
+ function wire(section){qsa('[data-lpi-section][data-open="true"]',section).forEach(readLifePath);yChoices(section);const input=$('#aq-lpi-latin-result',section);if(input)input.addEventListener('input',()=>{selectedY=[];yChoices(section)});
   section.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.matches('.aq-lpi-close')){const d=b.closest('[data-lpi-section]');setOpen(d,false);d.querySelector('.aq-lpi-header').focus({preventScroll:true});return;}
    if(b.matches('[data-lpi-latin-apply]')){formSpell=$('#aq-lpi-latin-result',section).value.trim();selectedY=qsa('.aq-lpi-y input:checked',section).map(x=>Number(x.value));lastKey='';schedule();}
    if(b.matches('[data-lpi-timing-apply]')){asOf=$('#aq-lpi-asof',section).value||'';lastKey='';schedule();}

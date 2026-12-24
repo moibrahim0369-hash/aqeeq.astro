@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Verify expanded reading coverage
+        run: node --test tests/name-identity-readings.test.cjs
       - name: Install Chromium test runner
         run: |
           npm install --prefix /tmp/aq-result-browser playwright@1.51.1
