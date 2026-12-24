@@ -1,0 +1,29 @@
+name: Account tool coverage and saved charts
+on:
+  pull_request:
+    paths:
+      - 'account-profile.js'
+      - 'assets/js/account-tools.js'
+      - 'assets/js/account-reading-rails.js'
+      - 'assets/js/account-journey-v2.js'
+      - 'assets/css/account-journey-v2.css'
+      - 'tests/account-tools-*-browser.mjs'
+      - '.github/workflows/account-tools-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  account-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 > /tmp/account-tools-server.log 2>&1 &
+          node tests/account-tools-prefill-browser.mjs
+          node tests/account-tools-storage-browser.mjs

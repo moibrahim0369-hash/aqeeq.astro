@@ -200,7 +200,7 @@ html.aqpj-lock{overflow:hidden!important}
 #aqpj-overlay .aqpj-native-form .aq-birth-legacy,#aqpj-overlay .aqpj-native-form [hidden],#aqpj-overlay [hidden],#aqpj-overview [hidden]{display:none!important}
 #aqpj-overlay .aqpj-native-form .aq-birth-note{color:#6d6664!important;font-size:12px!important}
 #for-you.aqpj-overview-active:not(.aqpj-deep) #fy-body,#for-you.aqpj-overview-active:not(.aqpj-deep) > .wrap > .center,#for-you.aqpj-overview-active:not(.aqpj-deep) > .wrap > .aq-section-topbar,#for-you.aqpj-overview-active:not(.aqpj-deep) > .wrap > .sheet-x{display:none!important}
-#for-you.aqpj-overview-active:not(.aqpj-deep){background:#fff!important;overflow:visible!important}
+#for-you.aqpj-overview-active:not(.aqpj-deep){background:#fff!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;max-height:100dvh!important;-webkit-overflow-scrolling:touch}
 #for-you.aqpj-overview-active:not(.aqpj-deep) > .wrap{padding:0!important;margin:0 auto!important;max-width:none!important;width:100%!important}
 #aqpj-overview{background:#fff!important;width:100%!important;min-width:0!important}
 #aqpj-overview .app{max-width:540px!important;margin:0 auto!important}
