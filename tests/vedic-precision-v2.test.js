@@ -133,7 +133,7 @@ test('native and direct Vedic routes load versioned shared scripts without stale
  }
  for(const f of ['vedic-compat-core','vedic-compat-data','vedic-compat-ui','vedic-match','vedic-match-texts'])assert.ok(allowed.has('assets/js/'+f+'.js'));
  assert.ok(allowed.has('assets/dist/aq-bundle-js2-bdeaca2ae4.js'));
- const dirs=fs.readdirSync(path.join(__dirname,'..'),{withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&fs.existsSync(path.join(__dirname,'..',p)));
+ const dirs=fs.readdirSync(path.join(__dirname,'..'),{withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&p!=='vedic-gemstones/index.html'&&fs.existsSync(path.join(__dirname,'..',p)));
  assert.ok(dirs.length>=30);
  for(const f of [legacy,...dirs.map(read)]){
    const matches=[...f.matchAll(re)];assert.ok(matches.length>0,'missing native runtime');
@@ -142,6 +142,24 @@ test('native and direct Vedic routes load versioned shared scripts without stale
    assert.equal(counts.get('assets/dist/aq-bundle-js2-bdeaca2ae4.js'),1,'duplicate or missing core');
    assert.equal((counts.get('assets/js/aq-bundle-7-7c0095ea3d.js')||0)+(counts.get('assets/js/aq-native-runtime-7.min.js')||0),1,'duplicate or missing shared runtime');
  }
+ // The dedicated gemstone route is a standalone calculator, not a native shell.
+ // Check the same shared-engine fingerprint contract and its explicit dependency
+ // order without forcing the large native rendering bundle into this route.
+ const gem=read('vedic-gemstones/index.html');
+ const shared=[...gem.matchAll(re)];
+ assert.equal(shared.length,1,'gemstone calculator must load only its standalone shared ephemeris core');
+ assert.equal(shared[0][1],'assets/js/astro-engine.js');
+ verify(shared[0][1],shared[0][2],'gemstone standalone');
+ const gems=['assets/css/vedic-gemstones.css','assets/js/vedic-gemstones-engine.js','assets/js/vedic-gemstones-ui.js'];
+ for(const file of gems){
+   const marker='/'+file+'?v=sha256-',offset=gem.indexOf(marker);
+   assert.ok(offset>=0,'missing standalone fingerprint '+file);
+   assert.equal(gem.indexOf(marker,offset+marker.length),-1,'duplicate standalone asset '+file);
+   verify(file,'sha256-'+gem.slice(offset+marker.length,offset+marker.length+16),'gemstone standalone');
+ }
+ const dependencies=['/assets/js/public-birth-places.js','/astronomy.min.js','/assets/js/astro-engine.js','/assets/js/vedic-gemstones-engine.js','/assets/js/vedic-gemstones-ui.js'];
+ const positions=dependencies.map(d=>gem.indexOf('src="'+d));
+ assert.ok(positions.every((p,i)=>p>=0&&(i===0||p>positions[i-1])),'gemstone dependency order');
  const loadCalls=[...loader.matchAll(re)].filter(m=>m[2]);
  assert.equal(loadCalls.length,2,'fallback must load exactly the core and runtime');
  assert.match(loadCalls[0][1],/aq-bundle-js2/);assert.match(loadCalls[1][1],/aq-bundle-7/);
