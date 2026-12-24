@@ -56,6 +56,34 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  await page.locator('#ni-edit').click();await page.locator('#ni-system').selectOption('abjad');await page.locator('#ni-submit').click();await page.locator('#ni-result').waitFor({state:'visible'});assert((await svg.textContent()).includes('281')&&(await svg.textContent()).includes('256'));
  await page.locator('#ni-new').click();assert.equal(await page.locator('#ni-birth-name').inputValue(),'');assert.equal(await page.locator('#ni-date').inputValue(),'');await page.locator('[data-ni-mode="birth"]').click();await page.locator('#ni-date').fill('1996-06-14');await page.locator('#ni-birth-name').fill('أحمد علي حسن');await page.locator('#ni-submit').click();await page.locator('#ni-result').waitFor({state:'visible'});assert((await svg.textContent()).includes('حساب الجُمّل العربي'));assert((await svg.textContent()).includes('281'));
  await page.locator('#ni-edit').click();await page.locator('#ni-date').fill('2100-01-01');await page.locator('#ni-submit').click();assert.equal(await page.locator('#ni-error').isVisible(),true);assert.equal(await page.locator('#ni-result').isVisible(),false);
+
+ // Exercise five service routes including the two previously not submitted, at desktop width.
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto(base+'/name-identity/',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>!!window.AqeeqIdentityEngine);
+ for(const mode of ['birth','alias','compatibility','compare','suggest']){
+  let modeButton=page.locator('[data-ni-mode="'+mode+'"]');if(!await modeButton.count()){if(mode==='compatibility')modeButton=page.locator('[data-ni-mode="compat"]');}
+  assert.equal(await modeButton.count(),1,'Service '+mode);
+  await modeButton.click();
+  await page.locator('#ni-date').fill('1996-06-14');await page.locator('#ni-birth-name').fill('أحمد علي حسن');await page.locator('#ni-birth-latin').fill('AHMAD ALI HASAN');
+  if(mode==='alias'||mode==='compare'){await page.locator('#ni-alias-name').fill('نور');await page.locator('#ni-alias-latin').fill('NOUR');}
+  if(mode==='compare'){await page.locator('.ni-candidate-name').first().fill('عقيق');await page.locator('.ni-candidate-latin').first().fill('AQEEQ');}
+  await page.locator('#ni-submit').click();await page.locator('#ni-result').waitFor({state:'visible'});
+  await page.locator('#ni-original summary').click();await page.locator('#ni-original .aq-identity-reading').waitFor({state:'visible'});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.locator('#ni-new').click();await page.locator('#ni-form').waitFor({state:'visible'});
+ }
+ // Native Life Path entry and the ten additive indicators, with explicit Latin spelling.
+ await page.goto(base+'/life-path/',{waitUntil:'domcontentloaded'});
+ await page.waitForSelector('#lpform');
+ await page.evaluate(()=>{const form=document.getElementById('lpform'),n=document.getElementById('lp-name'),d=document.getElementById('lp-date');n.value='اختبار';d.value='1996-06-14';for(const el of [n,d]){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}form.requestSubmit(form.querySelector('button[type=submit]'));});
+ const lp=page.locator('#aq-lpi-results');await lp.waitFor({state:'visible',timeout:25000});
+ await lp.locator('#aq-lpi-latin-result').fill('AHMAD ALI HASAN');
+ await lp.locator('[data-lpi-latin-apply]').click();
+ await page.waitForFunction(()=>document.querySelector('#aq-lpi-results [data-lpi-section="passion"] .aq-lpi-header small').textContent!=='غير متاح');
+ assert.equal(await lp.locator('[data-lpi-section]').count(),10);
+ for(const width of [1280,390]){await page.setViewportSize({width,height:900});for(const item of await lp.locator('[data-lpi-section]').all()){await item.locator('.aq-lpi-header').click();await item.locator('.aq-identity-reading').waitFor({state:'visible'});await item.locator('.aq-lpi-close').click();}assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));}
+ console.log('PASS all five services at desktop width and ten native Life Path extended readings at desktop/mobile widths.');
  assert.deepEqual(errors,[]);
  console.log('PASS identity native routes, 5 services, original vs alias, actual Pythagorean and Abjad, candidate suggestions, interactive accordions, correct PNG, edit/reset, future birth rejected.');
  }finally{await browser?.close();server.kill()}})().catch(err=>{console.error(err);process.exitCode=1});
