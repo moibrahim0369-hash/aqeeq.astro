@@ -101,8 +101,8 @@ async function test(width){const [route,formId,outId,title,wantsPlace]=['gene-ke
     if(await extended.count()!==1||await extended.getAttribute('data-gk-editorial')!==sphere.value||await extended.getAttribute('data-gk-editorial-sphere')!==sphere.key)throw Error('Incorrect key reading binding '+sphere.key);
     const [gate,line]=sphere.value.split('.').map(Number), content=await extended.locator('p').allTextContents();
     for(const p of [...data.keys[gate],...data.spheres[sphere.key],...data.lines[line],data.positionLines[sphere.key][line-1],data.connections[sphere.key].text])if(!content.includes(p))throw Error('Missing expanded paragraph '+sphere.key);
-    const original=await body.locator(':scope > h6').allTextContents();const originalTerms=await page.evaluate(g=>[AQ_GK[g].s[0],AQ_GK[g].g[0],AQ_GK[g].i[0]],gate);
-    if(!originalTerms.every(t=>original.some(h=>h.includes(t))))throw Error('Legacy spectrum lost '+sphere.key);
+    const original=await body.evaluate(n=>{const copy=n.cloneNode(true);copy.querySelector('[data-gk-editorial]')?.remove();return copy.textContent;});const originalTerms=await page.evaluate(g=>[...AQ_GK[g].s,...AQ_GK[g].g,...AQ_GK[g].i,AQ_GKX[g].sc,AQ_GKX[g].use,AQ_GKX[g].av],gate);
+    if(!originalTerms.every(t=>original.includes(t)))throw Error('Legacy spectrum or prose lost '+sphere.key);
     if((await body.textContent()).trim().split(/\s+/).length<800)throw Error('Reading too short '+sphere.key);
     if(editorialRequests!==1)throw Error('Expected one lazy fetch, got '+editorialRequests);
     await item.locator('.gk-close-detail').click();await body.waitFor({state:'hidden',timeout:5000});
