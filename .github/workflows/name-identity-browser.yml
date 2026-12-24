@@ -1,0 +1,41 @@
+name: Name identity browser verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'name-identity/**'
+      - 'assets/js/aqeeq-identity-*.js'
+      - 'assets/js/name-identity-*.js'
+      - 'assets/css/name-identity.css'
+      - 'tests/name-identity-*.cjs'
+      - '.github/workflows/name-identity-browser.yml'
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium test runner
+        run: |
+          npm install --prefix /tmp/aq-result-browser playwright@1.51.1
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify identity calculations and native interactions
+        env:
+          NODE_PATH: /tmp/aq-result-browser/node_modules
+        run: node tests/name-identity-browser.test.cjs
+
+      - name: Preserve synthetic mobile preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: name-identity-mobile-preview
+          path: artifacts/name-identity/*.png
+          if-no-files-found: ignore
+          retention-days: 2
