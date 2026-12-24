@@ -36,13 +36,13 @@
  #lpresult .aq-lpi-tile b{display:block;color:#6b263d;font-size:20px;line-height:1.5}
  #lpresult .aq-lpi-tile small{display:block;color:#65594d;font-size:11px}
  #lpresult .aq-lpi-reading{background:white;border:1px solid #d9c4a0;border-radius:14px;margin:13px 0;scroll-margin-top:130px;box-shadow:0 2px 9px #7f65310d;overflow:hidden}
- #lpresult .aq-lpi-reading>summary{display:flex;align-items:center;justify-content:space-between;gap:7px;cursor:pointer;padding:14px 12px;font-weight:700;color:#542336;list-style:none;line-height:1.6;font-size:14px}
- #lpresult .aq-lpi-reading>summary::-webkit-details-marker{display:none}
- #lpresult .aq-lpi-reading>summary .aq-lpi-show{color:#87622f;border:1px solid #d8bf8b;border-radius:8px;padding:5px 8px;font-size:11px;white-space:nowrap;font-weight:650}
- #lpresult .aq-lpi-reading[open]>summary .aq-lpi-show i{display:inline-block;transform:rotate(180deg)}
- #lpresult .aq-lpi-reading>summary .aq-lpi-sum{display:flex;flex-direction:column;gap:2px;min-width:0}
- #lpresult .aq-lpi-reading>summary .aq-lpi-sum small{font-size:11px;color:#75634c;font-weight:400}
- #lpresult .aq-lpi-body{padding:0 12px 15px}#lpresult .aq-lpi-reading:not([open])>.aq-lpi-body{display:none!important}#lpresult .aq-lpi-reading[open]>.aq-lpi-body{display:block!important;visibility:visible!important}
+ #lpresult .aq-lpi-reading>.aq-lpi-header{display:flex;align-items:center;justify-content:space-between;gap:7px;cursor:pointer;padding:14px 12px;font-weight:700;color:#542336;list-style:none;line-height:1.6;font-size:14px;width:100%;border:0;background:none;font-family:inherit;text-align:right;box-sizing:border-box}
+ 
+ #lpresult .aq-lpi-reading>.aq-lpi-header .aq-lpi-show{color:#87622f;border:1px solid #d8bf8b;border-radius:8px;padding:5px 8px;font-size:11px;white-space:nowrap;font-weight:650}
+ #lpresult .aq-lpi-reading[data-open=true]>.aq-lpi-header .aq-lpi-show i{display:inline-block;transform:rotate(180deg)}
+ #lpresult .aq-lpi-reading>.aq-lpi-header .aq-lpi-sum{display:flex;flex-direction:column;gap:2px;min-width:0}
+ #lpresult .aq-lpi-reading>.aq-lpi-header .aq-lpi-sum small{font-size:11px;color:#75634c;font-weight:400}
+ #lpresult .aq-lpi-body{padding:0 12px 15px}#lpresult .aq-lpi-body[hidden]{display:none!important}#lpresult .aq-lpi-body:not([hidden]){display:block!important;visibility:visible!important}
  #lpresult .aq-lpi-close,#lpresult .aq-lpi-apply{font:inherit;border:1px solid #c4a46a;color:#63253b;padding:8px 13px;background:white;border-radius:8px;cursor:pointer;display:block;margin:12px auto 0;font-size:13px;font-weight:650}
  #lpresult .aq-lpi-apply{background:#f5ead1}
  #lpresult .aq-lpi-panel{border:1px solid #e4d8be;padding:12px;border-radius:13px;background:#fffdf8;margin:10px 0}
@@ -66,7 +66,7 @@
  `;document.head.append(x);}
  const tile=(label,value,sub='')=>'<div class="aq-lpi-tile"><b>'+esc(value)+'</b><span>'+esc(label)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>';
  const tiles=(...rows)=>'<div class="aq-lpi-grid">'+rows.map(r=>tile(...r)).join('')+'</div>';
- function card(id,title,val,body){return '<details class="aq-lpi-reading" data-lpi-section="'+id+'"><summary><span class="aq-lpi-sum">'+esc(title)+'<small>'+esc(val)+'</small></span><span class="aq-lpi-show">عرض التفاصيل <i aria-hidden="true">⌄</i></span></summary><div class="aq-lpi-body"><p>'+esc(desc[id])+'</p>'+body+'<button type="button" class="aq-lpi-close">إغلاق التبويب</button></div></details>';}
+ function card(id,title,val,body){return '<section class="aq-lpi-reading" data-lpi-section="'+id+'" data-open="false"><button type="button" class="aq-lpi-header" aria-expanded="false" aria-controls="aq-lpi-body-'+id+'"><span class="aq-lpi-sum">'+esc(title)+'<small>'+esc(val)+'</small></span><span class="aq-lpi-show">عرض التفاصيل <i aria-hidden="true">⌄</i></span></button><div class="aq-lpi-body" id="aq-lpi-body-'+id+'" hidden><p>'+esc(desc[id])+'</p>'+body+'<button type="button" class="aq-lpi-close">إغلاق التبويب</button></div></section>';}
  const unavailable='<p class="aq-lpi-warning">تحتاج هذه القراءة إلى تهجئة اسم الميلاد باللاتينية. لا نُخمّنها من الكتابة العربية.</p>';
  function grid(x,label){return '<h4>'+esc(label)+'</h4><div class="aq-lpi-squares" role="group" aria-label="'+esc(label)+'">'+x.cells.map(c=>'<div class="aq-lpi-square" data-count="'+c.count+'" data-number="'+c.number+'"><b>'+c.number+'</b><small>'+ (c.count?c.count+' مرة':'فارغة')+'</small></div>').join('')+'</div><p>المحاور:</p>'+x.axes.map(a=>'<div class="aq-lpi-axis" data-axis="'+a.id+'"><bdi dir="ltr">'+a.numbers.join(' · ')+'</bdi><span>'+({full:'مكتمل',empty:'فارغ',partial:'جزئي'}[a.status])+' · '+a.represented+'/3</span></div>').join('');}
  function mk(a,err='',opened=[]){
@@ -97,12 +97,13 @@
   out+=card('soulbridge','جسر رغبة الروح والشخصية',bridge.soulPersonality?number(bridge.soulPersonality):'غير متاح',bridge.soulPersonality?tiles(['رغبة الروح (الجذر)',n.soulUrge.root],['الشخصية (الجذر)',n.personality.root],['رقم الجسر',bridge.soulPersonality.value]):n?'<p>يلزم وجود حروف متحركة وساكنة في التهجئة المكتوبة.</p>':unavailable);
   out+='<a class="aq-lpi-link" href="/name-identity/">هندسة الاسم والهوية: مقارنة الاسم الأصلي والحالي والأسماء المقترحة</a>';
   const section=document.createElement('section');section.id='aq-lpi-results';section.className='aq-lpi';section.innerHTML=out;
-  qsa('details[data-lpi-section]',section).forEach(el=>{if(opened.includes(el.dataset.lpiSection))el.open=true});
+  qsa('[data-lpi-section]',section).forEach(el=>{if(opened.includes(el.dataset.lpiSection))setOpen(el,true)});
   return section;
  }
  function yChoices(section){const input=$('#aq-lpi-latin-result',section),target=$('.aq-lpi-y',section);if(!input||!target)return;const chars=input.value.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z]/g,'').split('');target.replaceChildren();chars.forEach((ch,i)=>{if(ch!=='Y')return;const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=i;c.checked=selectedY.includes(i);l.append(c,document.createTextNode('Y في الحرف '+(i+1)+' متحرك'));target.append(l);});}
+ function setOpen(item,open){item.dataset.open=String(open);item.querySelector('.aq-lpi-header').setAttribute('aria-expanded',String(open));item.querySelector('.aq-lpi-body').hidden=!open;}
  function wire(section){yChoices(section);const input=$('#aq-lpi-latin-result',section);if(input)input.addEventListener('input',()=>{selectedY=[];yChoices(section)});
-  section.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.matches('.aq-lpi-close')){const d=b.closest('details');d.open=false;d.querySelector('summary').focus({preventScroll:true});return;}
+  section.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.matches('.aq-lpi-close')){const d=b.closest('[data-lpi-section]');setOpen(d,false);d.querySelector('.aq-lpi-header').focus({preventScroll:true});return;}
    if(b.matches('[data-lpi-latin-apply]')){formSpell=$('#aq-lpi-latin-result',section).value.trim();selectedY=qsa('.aq-lpi-y input:checked',section).map(x=>Number(x.value));lastKey='';schedule();}
    if(b.matches('[data-lpi-timing-apply]')){asOf=$('#aq-lpi-asof',section).value||'';lastKey='';schedule();}
   });
@@ -119,7 +120,7 @@
   try{
    const E=await engine();if(token!==renderToken||host.hidden||$('#lp-date')?.value!==dob||($('#lp-name')?.value.trim()||'')!==name)return;
    let a,err='';try{a=E.analyze({birthDate:dob,birthName:name,latinBirthName:formSpell,yVowels:selectedY,asOf:asOf||undefined});}catch(ex){err=ex.message;try{a=E.analyze({birthDate:dob,asOf:asOf||undefined});}catch{asOf='';a=E.analyze({birthDate:dob});}if(name){try{a.names.birth=E.nameProfile({name});}catch{}}}
-   if(!a.birth)return;const oldNow=$('#aq-lpi-results',host),opened=oldNow?qsa('details[open][data-lpi-section]',oldNow).map(x=>x.dataset.lpiSection):[];
+   if(!a.birth)return;const oldNow=$('#aq-lpi-results',host),opened=oldNow?qsa('[data-lpi-section][data-open="true"]',oldNow).map(x=>x.dataset.lpiSection):[];
    const section=mk(a,err,opened);if(oldNow)oldNow.replaceWith(section);else host.append(section);wire(section);quick(a);
   }catch(ex){lastKey='';console.warn('Life Path extended details:',ex.message);}
  }
@@ -127,7 +128,7 @@
  function boot(){css();host=$('#lpresult');if(!host)return;
   // The old Life Path presentation has delegated accordion/sheet handlers.
   // Own only our own details events at window capture, never the old content.
-  window.addEventListener('click',e=>{const summary=e.target.closest?.('#aq-lpi-results .aq-lpi-reading > summary');if(!summary)return;const item=summary.parentElement;e.preventDefault();e.stopImmediatePropagation();item.open=!item.open;},true);observer=new MutationObserver(schedule);observer.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});document.addEventListener('submit',e=>{if(e.target.id==='lpform'){asOf='';lastKey='';schedule();}},true);
+  window.addEventListener('click',e=>{const btn=e.target.closest?.('#aq-lpi-results .aq-lpi-header,#aq-lpi-results .aq-lpi-close');if(!btn)return;const item=btn.closest('[data-lpi-section]');e.preventDefault();e.stopImmediatePropagation();const open=btn.classList.contains('aq-lpi-header')&&item.dataset.open!=='true';setOpen(item,open);if(!open)item.querySelector('.aq-lpi-header').focus({preventScroll:true});},true);observer=new MutationObserver(schedule);observer.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});document.addEventListener('submit',e=>{if(e.target.id==='lpform'){asOf='';lastKey='';schedule();}},true);
   document.addEventListener('click',e=>{if(e.target.closest('#lpresult [data-aqrb-action="new"],#lpresult [data-lph="new"]')){formName='';formSpell='';asOf='';selectedY=[];lastKey='';}},true);
   window.addEventListener('hashchange',schedule);schedule();
  }

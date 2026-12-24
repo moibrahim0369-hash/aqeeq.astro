@@ -24,7 +24,7 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  await page.locator('details.ni-option').filter({has:page.locator('#ni-asof')}).locator('summary').click();
  await page.locator('#ni-asof').fill('2026-12-24');
  await page.locator('#ni-submit').click();
- await page.locator('#ni-result').waitFor({state:'visible'});
+ await page.locator('#ni-result').waitFor({state:'visible'}).catch(async e=>{throw Error('Identity result hidden; form message: '+await page.locator('#ni-error').textContent()+'; page errors: '+errors.join(' | ')+'; '+e.message)});
  assert.equal(await page.locator('#ni-form').isVisible(),false);
  const svg=page.locator('#ni-chart svg');assert.equal(await svg.count(),1);
  const label=await svg.textContent();assert(label.includes('9')&&label.includes('نور')&&label.includes('أحمد'));
