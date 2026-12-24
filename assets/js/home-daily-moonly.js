@@ -1619,7 +1619,7 @@
       '<g class="aq-z-star d"><circle cx="12" cy="75" r="4.2"/><path d="M12 72v6m-3-3h6"/></g></svg>';
   }
   // The transit rail shares the home forecast illustrations, not the forecast calculations.
-  if(shortHome || /^\/live-sky(?:\/(?:index\.html)?)?$/.test(location.pathname)) window.AqHomeTransitArt = function(points, degree, phase) {
+  if(shortHome || /^\/live-sky(?:\/|$)/.test(location.pathname)) window.AqHomeTransitArt = function(points, degree, phase) {
     var p=points[0];
     if(!p || p[0]<0 || p[0]>=homeZodiacFigures.length)return '';
     if(degree!=null)return homeSkyArt(points,degree,'angle','');

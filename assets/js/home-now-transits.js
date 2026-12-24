@@ -358,18 +358,19 @@
       });
     });
   }
-  function renderHome(items, at) {
-    HOME.innerHTML = Object.keys(HOME_SCHOOLS).map(function(school){
+  function generalBoard(items, at, selected) {
+    return Object.keys(HOME_SCHOOLS).filter(function(school){return !selected||school===selected;}).map(function(school){
       var group=homeSchoolItems(items,school);
       if(!group.length)return '';
       var headingId='aq-general-school-'+school;
       return '<section class="nt-home-school" data-nt-home-school="'+school+'" aria-labelledby="'+headingId+'">'+
         '<header class="aq-general-school-head"><h2 id="'+headingId+'">'+HOME_SCHOOLS[school]+'</h2>'+
-        '<a class="aq-general-school-all" href="'+esc(skyURL(new URLSearchParams({school:school})))+'" aria-label="عرض كل '+HOME_SCHOOLS[school]+' في صفحة السماء">عرض الكل</a></header>'+
+        '<a class="aq-general-school-all" href="'+esc(selected !== undefined && parsedDate(new URLSearchParams(location.search))!=null ? pageURL(null,school,at) : skyURL(new URLSearchParams({school:school})))+'" aria-label="عرض كل '+HOME_SCHOOLS[school]+' في صفحة السماء">عرض الكل</a></header>'+
         '<div class="nt-track" tabindex="0" role="group" aria-label="بطاقات العبورات">'+
         group.map(function(it){return homeCard(it,school,at);}).join('')+'</div></section>';
     }).join('');
   }
+  function renderHome(items, at) { HOME.innerHTML=generalBoard(items,at); }
   function pushH() { try { history.pushState({ nt: 1 }, ''); pushed++; } catch (e) { } }
   function closeTop() {
     if (SHEET) { var s = SHEET; SHEET = null; s.classList.add('nt-out'); setTimeout(function () { s.remove(); }, 220); }
@@ -558,6 +559,8 @@
   }
   function mount() {
     var rootHome=/^\/(?:index\.html)?$/.test(location.pathname);
+    // General readings now belong to Sky; the Home sign forecast stays in place.
+    if(rootHome)return true;
     var forecast=rootHome?document.querySelector('#home #dfx'):null;
     var ts=forecast||document.getElementById('dfx-tr');
     if (!ts || !window.Astro || !T() || document.getElementById('nowtr')) return false;
@@ -632,7 +635,7 @@
     var school = ''; try { school = (new URLSearchParams(location.search)).get('school') || ''; } catch (e) { }
     var embedded = root.hasAttribute('data-sky-transits');
     if (embedded && skySchool) school = skySchool;
-    if (school !== 'western' && school !== 'vedic') school = embedded ? 'western' : '';
+    if (school !== 'western' && school !== 'vedic') school = '';
     var visible = ITEMS.filter(function (i) { return !school || i.school === (school === 'western' ? 'غربي' : 'فيدي'); });
     var slow = embedded?visible.filter(function(i){return i.kind==='slow'||(i.kind==='vedic'&&SLOW[i.p]);}):[];
     var now = visible.filter(function (i) {
@@ -647,14 +650,14 @@
     var cardList = function (label) {
       return embedded?'<div class="nt-track nt-sky-editorial-track nt-sky-complete-list" role="region" aria-label="'+esc(label)+'">':'<div class="nt-list">';
     };
-    var schools = embedded ? [['western','الغربي'],['vedic','الفيدي']] : [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
+    var schools = [['','الكل'],['western','الغربي'],['vedic','الفيدي']];
     var readingMoment=new Date(nowMs());
     var dateHeading = readingMoment.toLocaleDateString('ar-EG', {day:'numeric',month:'long',year:'numeric'});
     var today = readingMoment.toDateString() === new Date().toDateString();
     var h = '<div class="nt-pg">';
     if (embedded) {
-      var heading=school==='vedic'?'العبورات الفلكية الفيدية':'العبورات الفلكية الغربية';
-      var intro=school==='vedic'
+      var heading=school==='vedic'?'العبورات الفلكية الفيدية':school==='western'?'العبورات الفلكية الغربية':'العبورات والزوايا الفلكية العامة';
+      var intro=!school?'تابع العبورات والزوايا الفلكية العامة في النظامين الغربي والفيدي، وفق التاريخ المختار.':school==='vedic'
         ? 'تابع مواقع الكواكب وانتقالاتها في الأبراج النجمية حسب الحساب الفيدي. قد يختلف موضع الكوكب عن القراءة الغربية لأن مرجع الحساب مختلف.'
         : 'تعرّف إلى مواقع الكواكب في الأبراج الاستوائية، وتابع انتقالاتها والزوايا بينها والكواكب المتراجعة في التاريخ المختار.';
       var moment = pickedSkyMoment(), zone = moment?.zone;
@@ -672,10 +675,17 @@
     h += '<nav class="nt-chips" aria-label="اختيار نظام العبور"'+(embedded?' id="nt-sky-school-options" aria-describedby="nt-sky-school-hint"':'')+'>' + schools.map(function (entry) {
       return '<a href="' + esc(schoolURL(entry[0])) + '"' + (school === entry[0] ? ' class="on" aria-current="page"' : '') + '>' + entry[1] + '</a>';
     }).join('') + '</nav><div class="nt-body">';
+    if (embedded) {
+      h += '<div class="nt-general-board">'+generalBoard(ITEMS,nowMs(),school)+'</div>';
+      var boardIds=new Set(homeSchoolItems(ITEMS,'western').concat(homeSchoolItems(ITEMS,'vedic')).map(function(it){return it.id;}));
+      var extra=visible.filter(function(it){return !boardIds.has(it.id);});
+      if(extra.length)h += '<section class="nt-home-school"><header class="aq-general-school-head"><h2>بقية العبورات</h2></header><div class="nt-track" tabindex="0" role="group" aria-label="بقية العبورات">'+extra.map(function(it){return homeCard(it,it.school==='فيدي'?'vedic':'western',nowMs());}).join('')+'</div></section>';
+    } else {
     var listTitle = embedded && school === 'vedic' ? 'العبورات الفيدية' : (today ? 'العبورات الجارية' : 'العبورات في ' + dateHeading);
     if (now.length) h += '<h2 class="nt-sec">' + esc(listTitle) + '</h2>' + cardList(listTitle) + now.map(showCard).join('') + '</div>';
     if (slow.length) h += '<h2 class="nt-sec">العبورات البطيئة</h2>' + cardList('العبورات البطيئة') + slow.map(showCard).join('') + '</div>';
     if (rest.length) h += '<h2 class="nt-sec">بقية العبورات</h2>' + cardList('بقية العبورات') + rest.map(showCard).join('') + '</div>';
+    }
     if (!visible.length) h += '<p class="nt-empty">لا توجد عبورات لهذا الاختيار.</p>';
     h += '</div></div>';
     root.innerHTML = h;
@@ -801,7 +811,7 @@
   function renderSkyTransit(root, overlay) {
     refreshSkyTransitText = null;
     var q = new URLSearchParams(location.search), want = q.get('t');
-    var school = q.get('school') === 'vedic' ? 'vedic' : 'western';
+    var school = q.get('school') === 'vedic' ? 'vedic' : q.get('school') === 'western' ? 'western' : '';
     var stamp = parsedDate(q);
     if (stamp == null) stamp = skyRefreshStamp();
     if (!ITEMS.length || pickedTransitMs !== stamp) {
