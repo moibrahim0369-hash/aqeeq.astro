@@ -9,7 +9,7 @@
   var box = document.createElement('div');
   box.className = 'aq-sky-place';
   box.innerHTML = '<label for="aq-sky-place-query">ابحث عن مدينة أو دولة</label>' +
-    '<input id="aq-sky-place-query" type="search" dir="auto" placeholder="القاهرة، Paris، أو +20" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="aq-sky-place-results" aria-expanded="false">' +
+    '<input id="aq-sky-place-query" type="text" inputmode="search" enterkeyhint="search" dir="auto" placeholder="القاهرة، Paris، أو +20" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="aq-sky-place-results" aria-expanded="false">' +
     '<ul id="aq-sky-place-results" role="listbox" aria-label="الأماكن المطابقة" hidden></ul>' +
     '<p class="aq-sky-place-note" role="status"></p>' +
     '<small class="aq-sky-place-source">بيانات الأماكن: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></small>';

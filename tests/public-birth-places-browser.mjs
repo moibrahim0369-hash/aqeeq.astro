@@ -54,6 +54,35 @@ async function account(){
  }
  console.log('Synthetic account and onboarding country/city validation passed (no real account access).');
 }
+
+async function clearOnly(q,btn){
+ assert.equal(await q.getAttribute('type'),'text');
+ assert.equal(await q.getAttribute('inputmode'),'search');
+ assert.equal(await q.getAttribute('enterkeyhint'),'search');
+ await btn.waitFor({state:'visible'});
+ assert.equal(await btn.count(),1);
+ await btn.click();
+ assert.equal(await q.inputValue(),'');
+ await btn.waitFor({state:'hidden'});
+ assert.equal(await q.evaluate(el=>document.activeElement===el),true);
+}
+async function dedicatedClear(path,prefix){
+ await page.goto(BASE+path,{waitUntil:'domcontentloaded'});
+ const q=page.locator('#'+prefix+'-place');
+ await q.waitFor({state:'visible'});
+ await q.fill('الفيوم');await page.locator('#'+prefix+'-place-list button').filter({hasText:'الفيوم'}).first().waitFor({state:'visible'});
+ const row=q.locator('xpath=..');
+ await clearOnly(q,row.getByRole('button',{name:/مسح مكان الميلاد/}));
+ assert.equal(await page.locator('#'+prefix+'-place-list').isVisible(),false);
+ await q.fill('الفيوم');await page.locator('#'+prefix+'-place-list button').filter({hasText:'الفيوم'}).first().click();
+ await clearOnly(q,row.getByRole('button',{name:/مسح مكان الميلاد/}));
+ const name=page.locator('#'+prefix+'-name');await name.fill('اختبار');
+ const nameClear=name.locator('xpath=..').getByRole('button',{name:/مسح الاسم/});
+ await nameClear.waitFor({state:'visible'});assert.equal(await nameClear.count(),1);
+ await nameClear.click();assert.equal(await name.inputValue(),'');
+ await nameClear.waitFor({state:'hidden'});
+ console.log(path,'single native-free location and name clear controls passed');
+}
 const failures=[];
 async function run(label,fn){page=await browser.newPage({viewport:{width:390,height:844}});page.setDefaultTimeout(12000);try{await fn()}catch(e){failures.push(label);console.error('FAIL',label,String(e?.message||e).slice(0,2000))}finally{await page.close()}}
 try{
@@ -62,14 +91,17 @@ try{
  await run('gene-keys',()=>birthForm('/gene-keys/',['gk-f-city'],'#gk-out'));
  await run('vedic',()=>birthForm('/vedic-chart/',['eam-b-city'],'#eam-content svg.vc-svg'));
  await run('synastry',()=>birthForm('/synastry/',['cp1-city','cp2-city'],'#cp-out'));
+ await run('human-design-clear',()=>dedicatedClear('/human-design/','hd'));
+ await run('vedic-gemstones-clear',()=>dedicatedClear('/vedic-gemstones/','vg'));
  await run('today',async()=>{
  await page.goto(BASE+'/today/',{waitUntil:'domcontentloaded'});await page.locator('#td-city-btn').click();
+ const query=page.locator('#td-city-q');await query.fill('الفيوم');await clearOnly(query,query.locator('xpath=..').getByRole('button',{name:/مسح/}));
  await page.locator('#td-city-q').fill('+1');await page.locator('#td-city-list button').filter({hasText:'Canada'}).waitFor({state:'visible'});
  await page.locator('#td-city-list button').filter({hasText:/^الولايات المتحدة/}).first().waitFor({state:'visible'});
  await page.locator('#td-city-q').fill('الكيوم');await page.locator('#td-city-list').getByText(/لا توجد نتيجة/).waitFor();
  await page.locator('#td-city-q').fill('+20');await page.locator('#td-city-list button').filter({hasText:/مصر/}).first().click();await page.locator('#td-city-q').fill('Fayoum');await page.locator('#td-city-list button').filter({hasText:'الفيوم'}).first().click();assert.match(await page.locator('#td-city-btn').innerText(),/الفيوم/);
  });
- await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});await page.getByText('غيّر التاريخ أو الوقت أو المدينة',{exact:true}).first().click();const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('+20');await page.locator('#aq-sky-place-results li').filter({hasText:/مصر/}).first().click();await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
+ await run('sky',async()=>{await page.goto(BASE+'/live-sky/',{waitUntil:'domcontentloaded'});await page.getByText('غيّر التاريخ أو الوقت أو المدينة',{exact:true}).first().click();const loc=page.locator('#aq-sky-place-query');await loc.waitFor({state:'visible'});await loc.fill('الفيوم');await clearOnly(loc,loc.locator('xpath=..').getByRole('button',{name:/مسح/}));await loc.fill('+20');await page.locator('#aq-sky-place-results li').filter({hasText:/مصر/}).first().click();await loc.fill('Fayoum');await page.locator('#aq-sky-place-results li').filter({hasText:'الفيوم'}).first().click();
  assert.match(await page.locator('.aq-sky-place-note').innerText(),/الفيوم/);const selected=await page.locator('#swc-city').evaluate(sel=>({id:sel.dataset.aqGeoNameId,...window.AqeeqLiveSkyCities.list().find(v=>v.index===Number(sel.value))}));assert.equal(selected.id,'361320');assert.equal(selected.zone,'Africa/Cairo');assert.equal(selected.lat,29.30995);await loc.fill('الغيوم');await page.locator('.aq-sky-place-note').getByText(/لا توجد نتيجة/).waitFor();
  });
  if(failures.length)throw Error('Failed UI cases: '+failures.join(', '));
