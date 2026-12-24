@@ -21,16 +21,16 @@ for(const [route,prefix,proof] of specs){
     const f=document.getElementById(p+'-form');
     const set=(n,v)=>{if(n){n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));}};
     for(const n of f.querySelectorAll('input[id*="name"]'))set(n,'اختبار');
-    for(const n of f.querySelectorAll('input[type=date]'))set(n,'1999-09-25');
-    for(const n of f.querySelectorAll('input[type=time]'))set(n,'07:16');
+    for(const n of f.querySelectorAll('input[type=date]'))set(n,'1996-06-14');
+    for(const n of f.querySelectorAll('input[type=time]'))set(n,'10:15');
     for(const n of f.querySelectorAll('select'))if(n.id.endsWith('-gender'))set(n,'male');
     for(const n of f.querySelectorAll('input[type=checkbox]')){n.checked=unknown;n.dispatchEvent(new Event('change',{bubbles:true}));}
     for(const n of f.querySelectorAll('select')){
-      const desired=n.matches('.aq-ds-y,.aq-dsx-y')?'1999':n.matches('.aq-ds-m,.aq-dsx-m')?'9':n.matches('.aq-ds-d,.aq-dsx-d')?'25':null;
+      const desired=n.matches('.aq-ds-y,.aq-dsx-y')?'1996':n.matches('.aq-ds-m,.aq-dsx-m')?'6':n.matches('.aq-ds-d,.aq-dsx-d')?'14':null;
       if(desired&&[...n.options].some(o=>o.value===desired))set(n,desired);
     }
-    for(const n of f.querySelectorAll('input[id$="-date"]'))set(n,'1999-09-25');
-    for(const n of f.querySelectorAll('input[id$="-time"]'))if(!unknown)set(n,'07:16');
+    for(const n of f.querySelectorAll('input[id$="-date"]'))set(n,'1996-06-14');
+    for(const n of f.querySelectorAll('input[id$="-time"]'))if(!unknown)set(n,'10:15');
   },{p:prefix,unknown});
   await page.locator('#'+prefix+'-form button[type=submit]').click();
   const result=page.locator('#'+prefix+'-result');
@@ -41,7 +41,7 @@ for(const [route,prefix,proof] of specs){
    const txt=await result.textContent();assert.ok(txt.includes('يبقى لون المحفظة هنا مرتبطًا بعنصر سيد اليوم'));
    assert.equal(await page.evaluate(()=>window.AQ_SJ.god.length),10);
   }else if(prefix==='kg'){
-   assert.equal(await page.evaluate(()=>Object.keys(window.AQ_KG.pair).length),81);
+   assert.equal(await page.evaluate(()=>Object.keys(window.AQ_KG.pair).length),81);assert.equal(await result.locator('#kg-directory .kg-reading-body[data-aq-editorial]').count(),9);
    assert.ok(await page.evaluate(()=>Object.values(window.AQ_KG.out).every(x=>x.split(/\s+/).length>=200)));
    const txt=await result.textContent();assert.ok(txt.includes('نجمتك الأساسية'));assert.ok(txt.includes('موضع نجمتك'));
   }else{
