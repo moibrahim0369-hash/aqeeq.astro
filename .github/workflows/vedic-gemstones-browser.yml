@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'vedic-gemstones/**'
+      - 'all-pages/index.html'
+      - 'vedic-maps/index.html'
+      - 'sitemap.xml'
       - 'assets/js/vedic-gemstones-*.js'
       - 'assets/css/vedic-gemstones.css'
       - 'tests/vedic-gemstones.test.mjs'
