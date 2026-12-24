@@ -29,6 +29,9 @@ for(const s of [wide,small]){
   let expected=chart.channels.reduce((n,c)=>n+c.sources.filter(x=>x!=='none').length,0);
   assert.equal(attrs(s,'channel-half').length,expected);
   assert.ok(!/="(?:NaN|undefined|Infinity)"/.test(s));
+  assert.equal(attrs(s,'variable').length,4);
+  assert.equal((s.match(/stroke="transparent"/g)||[]).length,36);
+  for(const k of ['determination','environment','motivation','perspective'])assert.ok(s.includes('data-hd-variable="'+k+'" data-direction="'+chart.variables[k].orientation+'"'));
   for(const g of chart.gates)assert.ok(s.includes('data-hd-gate="'+g.gate+'" data-source="'+g.source+'"'));
   for(const c of chart.centers)assert.ok(s.includes('data-hd-center="'+c.id+'" data-defined="'+String(c.defined)+'"'));
   for(const c of chart.channels)assert.ok(s.includes('data-hd-channel="'+c.id+'" data-defined="'+String(c.defined)+'"'));
