@@ -15,7 +15,7 @@
   else root.AqeeqHumanDesign = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function(A){
   'use strict';
-  var VERSION = 'hd-tropical-apparent-v1';
+  var VERSION = 'hd-tropical-apparent-v2';
   var DAY = 86400000, START = 302, GATE_WIDTH = 360/64, LINE_WIDTH = GATE_WIDTH/6, DESIGN_ARC = 88;
   // Same established Rave Wheel used by the Gene Keys calculation in this repository.
   var WHEEL = Object.freeze([41,19,13,49,30,55,37,63,22,36,25,17,21,51,42,3,27,24,2,23,8,20,16,35,45,12,15,52,39,53,62,56,31,33,7,4,29,59,40,64,47,6,46,18,48,57,32,50,28,44,1,43,14,34,9,5,26,11,10,58,38,54,61,60]);
@@ -89,6 +89,39 @@
     return {gate:WHEEL[pos],line:line,lon:lng,position:pos,degreesInGate:within,
       degreesToGateBoundary:Math.min(within,GATE_WIDTH-within),
       degreesToLineBoundary:Math.min(withinLine,LINE_WIDTH-withinLine)};
+  }
+  // A gate contains 6 lines, each line 6 colors, each color 6 tones,
+  // each tone 5 bases. A base is 1/192 degree (18.75 arcseconds).
+  function substructure(lon){
+    var g=gateLine(lon), off=norm(lon-START),
+        unit=Math.floor(off*192+1e-9)%69120, fraction=off*192-Math.floor(off*192);
+    function edge(n){var t=(off*192)%n; return Math.min(t,n-t)/192;}
+    return Object.assign(g,{
+      color:Math.floor(unit/30)%6+1,tone:Math.floor(unit/5)%6+1,base:unit%5+1,
+      degreesToColorBoundary:edge(30),degreesToToneBoundary:edge(5),
+      degreesToBaseBoundary:Math.min(fraction,1-fraction)/192,
+      // Geometric sensitivity heuristic, not an ephemeris accuracy guarantee.
+      precision: 'base-approximate',
+      nearColorBoundary:edge(30)*3600<15,nearToneBoundary:edge(5)*3600<15
+    });
+  }
+  var VARIABLE_FAMILIES=Object.freeze({
+    determination:Object.freeze(['Appetite','Taste','Thirst','Touch','Sound','Light']),
+    environment:Object.freeze(['Caves','Markets','Kitchens','Mountains','Valleys','Shores']),
+    perspective:Object.freeze(['Survival','Possibility','Power','Wanting','Probability','Personal']),
+    motivation:Object.freeze(['Fear','Hope','Desire','Need','Guilt','Innocence'])
+  });
+  function variableSet(p,d){
+    function arrow(kind,a){
+      return {kind:kind,side:a.side,body:a.body,color:a.color,tone:a.tone,
+        orientation:a.tone<=3?'left':'right',family:VARIABLE_FAMILIES[kind][a.color-1],
+        nearBoundary:a.nearColorBoundary||a.nearToneBoundary};
+    }
+    var a=arrow('determination',d[0]),b=arrow('environment',d[3]),
+        c=arrow('motivation',p[0]),v=arrow('perspective',p[3]);
+    function ab(x){return x.orientation==='left'?'L':'R';}
+    return {code:'P'+ab(c)+ab(v)+' D'+ab(a)+ab(b),determination:a,
+      environment:b,motivation:c,perspective:v};
   }
   function meanNodeAt(t) {
     // Meeus/IAU conventional polynomial in TT Julian centuries from J2000.
@@ -208,7 +241,7 @@
   }
   function activationSet(ms,nodeMode,side){
     return BODIES.map(function(body){
-      var g=gateLine(longitudeAt(body,ms,nodeMode));
+      var g=substructure(longitudeAt(body,ms,nodeMode));
       g.body=body;g.side=side;g.center=CENTER_BY_GATE[g.gate];
       return g;
     });
@@ -222,7 +255,7 @@
     var angle=profile==='4/1'?'juxtaposition':p[0].line>=5?'left-angle':'right-angle';
     return Object.assign({version:VERSION,birthMs:birthMs,designMs:dMs,nodeMode:nodeMode,
       zodiac:'tropical',frame:'apparent-geocentric-ecliptic-of-date',designArc:DESIGN_ARC,
-      personality:p,design:d,profile:profile,profileLines:[p[0].line,d[0].line],
+      personality:p,design:d,variables:variableSet(p,d),profile:profile,profileLines:[p[0].line,d[0].line],
       incarnationCross:{personality:[p[0].gate,p[1].gate],design:[d[0].gate,d[1].gate],angle:angle},
       // This is a geometric edge flag, not a quantified time or ephemeris error.
       boundaryActivations:p.concat(d).filter(function(x){return x.degreesToLineBoundary<0.02;})
@@ -231,5 +264,5 @@
   }
   return Object.freeze({VERSION:VERSION,WHEEL:WHEEL,BODIES:BODIES,CENTERS:CENTERS,
     CENTER_GATES:CENTER_GATES,CENTER_BY_GATE:CENTER_BY_GATE,CHANNELS:CHANNELS,MOTORS:MOTORS,
-    gateLine:gateLine,lonOf:lonOf,designMs:designMs,buildGraph:buildGraph,compute:compute});
+    gateLine:gateLine,substructure:substructure,lonOf:lonOf,designMs:designMs,buildGraph:buildGraph,compute:compute});
 });
