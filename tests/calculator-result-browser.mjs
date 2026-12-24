@@ -228,10 +228,36 @@ async function test([route,formId,outId,title,wantsPlace]){
    for(const label of ['نجمة سنة الميلاد','نجمة شهر الميلاد','مركز العام '+values.annual,'موضع النجمة هذا العام',values.palace,'عقيق أسترو'])if(!labels.includes(label))throw Error('Missing downloaded Nine Star fact '+label);
    console.log('PASS Nine Star Ki gender-free chart, dual star, seven readings, directory, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
   }
+  if(outId==='zw-result'){
+   const chart=page.locator('svg.aq-zw-chart');
+   const actualData=await chart.evaluate(svg=>({houses:[...svg.querySelectorAll('[data-zw-house]')].map(n=>+n.dataset.zwHouse),major:svg.querySelectorAll('[data-zw-star-kind="major"]').length,minor:svg.querySelectorAll('[data-zw-star-kind="minor"]').length,hua:[...svg.querySelectorAll('[data-zw-hua]')].map(n=>n.dataset.zwHua).sort(),ming:svg.dataset.zwMing,body:svg.dataset.zwBody,bureau:svg.dataset.zwBureau,lunar:svg.dataset.zwLunar,ziwei:svg.dataset.zwZiwei}));
+   if(JSON.stringify(actualData.houses)!==JSON.stringify([5,6,7,8,4,9,3,10,2,1,0,11])||actualData.major!==14||actualData.minor!==14||actualData.hua.join('')!==['禄','权','科','忌'].sort().join(''))throw Error('Zi Wei chart geometry or star placements missing '+JSON.stringify(actualData));
+   const calc=await page.evaluate(()=>window.AqZiwei.compute({year:1996,month:6,day:14,hour:10,female:false}));
+   for(const pal of calc.palaces){const cell=chart.locator('[data-zw-house="'+pal.branch+'"]');for(const star of [...pal.major,...pal.minor])if(await cell.locator('[data-zw-star="'+star.id+'"]').count()!==1)throw Error('Incorrect palace star '+star.id)}
+   const expected=['#4e7659','#9c693b','#537c8a','#923f58'];
+   for(let i=0;i<4;i++){const pill=chart.locator('[data-zw-legend]').nth(i);if(await pill.locator('rect').getAttribute('stroke')!==expected[i])throw Error('Zi Wei legend color mismatch')}
+   for(const key of ['summary','houses','transformations','decades','year','calculation']){
+    const item=page.locator('#zw-reading-'+key),body=item.locator(':scope > .zw-reading-body');if(await body.isVisible())throw Error('Reading initially expanded '+key);
+    await item.locator(':scope > summary').click();await body.waitFor({state:'visible'});await item.locator(':scope > .zw-reading-body > .zw-close').click();await body.waitFor({state:'hidden'});
+   }
+   const second=(calc.ming+1)%12;await chart.locator('[data-zw-house="'+second+'"]').click();await page.locator('#zw-reading-house-'+second+' > .zw-reading-body').waitFor({state:'visible'});
+   await page.locator('#zw-reading-house-'+second+' > .zw-reading-body > .zw-close').click();
+   await chart.locator('[data-zw-house="'+calc.ming+'"]').focus();await page.keyboard.press('Enter');await page.locator('#zw-reading-house-'+calc.ming+' > .zw-reading-body').waitFor({state:'visible'});
+   await chart.locator('[data-zw-legend]').first().click();await page.locator('#zw-reading-transformations > .zw-reading-body').waitFor({state:'visible'});
+   await chart.locator('[data-zw-center]').click();await page.locator('#zw-reading-summary > .zw-reading-body').waitFor({state:'visible'});
+   const bbox=await chart.boundingBox();if(!bbox||bbox.width>390||bbox.height<bbox.width*1.2)throw Error('Zi Wei SVG mobile geometry wrong');
+   await page.evaluate(()=>{window.__zwExportLabels=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(txt,...args){window.__zwExportLabels.push(String(txt));return fill.call(this,txt,...args)}});
+   const d=page.waitForEvent('download',{timeout:20000});await card.locator('[data-aqrb-action=download]').click();
+   const png=await d,bytes=fs.readFileSync(await png.path());if(bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==1920||bytes.readUInt32BE(20)<3000)throw Error('Zi Wei PNG invalid');
+   const labels=await page.evaluate(()=>window.__zwExportLabels);
+   for(const label of ['ملخص زي وي دو شو','الدورة العنصرية','الميلاد القمري','بيت النفس','بيت الجسد','موقع زي وي','وقت الميلاد','عقيق أسترو'])if(!labels.includes(label))throw Error('Missing Zi Wei export '+label);
+   console.log('PASS Zi Wei twelve palaces, 28 stars, four transformations, linked readings, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
+  }
   if(['gk-out','tol-out','sj-result','kg-result','zw-result'].includes(outId)){
    await card.locator('[data-aqrb-action=edit]').first().click();
    await page.locator('#'+formId).waitFor({state:'visible',timeout:10000});
    if(await card.count())throw Error('Result card remains after edit');
+   if(outId==='zw-result'){await page.locator('#zw-notime').check();await page.evaluate(()=>document.getElementById('zw-form').requestSubmit());await page.locator('svg.aq-zw-chart[data-zw-time="فرع الفأر افتراضي"]').waitFor({state:'visible'});if(!(await page.locator('#zw-result .zw-warning').innerText()).includes('غير مؤكدة'))throw Error('Missing unknown birth-time uncertainty');console.log('PASS Zi Wei unknown time warning');}
   }
   console.log('PASS',route,actual);
  }catch(e){const err=await page.locator('#'+formId+' .ferr, #'+formId+' [role=alert]').allTextContents().catch(()=>[]);console.error('FAIL',route,String(e.message).slice(0,300),'native form alerts',err,'page errors',errors.slice(0,4));failures.push(route);}
