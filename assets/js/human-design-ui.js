@@ -53,7 +53,7 @@ const card=(id,title,content,open=false)=>'<details class="hd-card" id="'+esc(id
 const chips=(arr,kind)=>arr.map(x=>'<button class="hd-chip" type="button" data-hd-jump="'+esc(kind+':'+x)+'">'+esc(kind==='center'?C[x]:x)+'</button>').join('');
 const fact=(label,val)=>'<div><small>'+esc(label)+'</small><strong>'+esc(val)+'</strong></div>';
 function formatUtc(ms){return new Date(ms).toISOString().replace('T',' ').slice(0,16)+' UTC';}
-function jumps(key){const [kind,id]=key.split(':');let target=$(kind==='activation'?'hd-activations-'+id:'hd-'+kind+'-'+id);if(!target)return;
+function jumps(key){const [kind,id]=key.split(':');let target=$(kind==='activation'?'hd-activations-'+id:'hd-'+kind+'-'+id);if(kind==='variable')target=$('hd-variables');if(!target)return;
  let p=target;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}
  target.scrollIntoView({block:'start',behavior:'auto'});target.querySelector('summary')?.focus({preventScroll:true});}
 function table(acts,side){return '<div class="hd-table-wrap"><table class="hd-table"><thead><tr><th>الجرم</th><th>البوابة</th><th>الخط</th><th>اللون</th><th>النغمة</th><th>الأساس*</th></tr></thead><tbody>'+acts.map(a=>'<tr><td class="hd-'+(side==='design'?'d':'p')+'">'+esc(B[a.body])+'</td><td><button class="hd-chip" data-hd-jump="gate:'+a.gate+'" type="button">'+a.gate+'</button></td><td>'+a.line+'</td><td>'+a.color+(a.nearColorBoundary?'†':'')+'</td><td>'+a.tone+(a.nearToneBoundary?'†':'')+'</td><td>'+a.base+'</td></tr>').join('')+'</tbody></table></div><p>* الأساس تقديري؛ † بالقرب من أحد الحدود الدقيقة. قد تتغير هذه النتائج مع اختلاف وقت الميلاد أو محرك الحساب.</p>'}
@@ -62,8 +62,8 @@ function render(c,m){
  $('hd-chart-desktop').innerHTML=AqeeqHumanDesignSVG.render(c,{idPrefix:'hd-desktop'});
  $('hd-chart-mobile').innerHTML=AqeeqHumanDesignSVG.render(c,{idPrefix:'hd-mobile',graphOnly:true});
  for(const svg of document.querySelectorAll('.hd-chart-shell svg'))svg.setAttribute('role','group');
- for(const el of document.querySelectorAll('#hd-result svg [data-hd-gate], #hd-result svg [data-hd-center], #hd-result svg [data-hd-channel], #hd-result svg [data-hd-activation]')){
-   const kind=['gate','center','channel','activation'].find(x=>el.hasAttribute('data-hd-'+x));
+ for(const el of document.querySelectorAll('#hd-result svg [data-hd-gate], #hd-result svg [data-hd-center], #hd-result svg [data-hd-channel], #hd-result svg [data-hd-activation], #hd-result svg [data-hd-variable]')){
+   const kind=['gate','center','channel','activation','variable'].find(x=>el.hasAttribute('data-hd-'+x));
    const raw=el.getAttribute('data-hd-'+kind);const key=kind+':'+(kind==='activation'?raw.split(':')[0]:raw);
    el.setAttribute('role','button');el.setAttribute('tabindex','0');
    el.addEventListener('click',e=>{e.stopPropagation();jumps(key)});
