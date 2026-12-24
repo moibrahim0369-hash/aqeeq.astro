@@ -37,12 +37,36 @@ async function assess(route,id,width){
   assert.equal(style.color,'rgb(255, 255, 255)',route+' CTA text');
   assert.equal(style.border,'rgb(185, 155, 82)',route+' CTA thin gold edge');
   assert.equal(await form.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)',route+' white form');
-  const field=form.locator('input[type=text]:visible,input[type=search]:visible,input[type=date]:visible,input[type=time]:visible,select:visible,textarea:visible').first();
-  await field.waitFor({state:'visible'});
-  assert.equal(await field.evaluate(e=>getComputedStyle(e).borderTopColor),sage,route+' field outline');
-  await field.focus();
-  assert.equal(await field.evaluate(e=>getComputedStyle(e).borderTopColor),focus,route+' field focus edge');
-  assert.equal(await field.evaluate(e=>getComputedStyle(e).outlineColor),ring,route+' field focus ring');
+  // Native date adapters leave a 1px, offscreen ISO input in the DOM. Playwright's
+  // :visible considers those "visible"; they are not user-facing controls and
+  // deliberately retain their legacy backing-field CSS. Check every rendered
+  // name, date triplet, text/number, birthplace, time and other input instead.
+  const inputs=form.locator(':is(input,select,textarea):not([hidden],[type=hidden],[type=checkbox],[type=radio],[type=button],[type=submit],[type=file],.aq-ds-src,.aq-dsx-src,.aq-birth-legacy):visible');
+  await inputs.first().waitFor({state:'visible'});
+  await p.waitForTimeout(300);
+  let checked=0;
+  for(const field of await inputs.all()){
+   const meta=await field.evaluate(e=>({label:e.id||e.getAttribute('aria-label')||e.name||e.tagName,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,disabled:e.disabled,invalid:e.getAttribute('aria-invalid')==='true'}));
+   if(meta.width<20||meta.height<20)continue;
+   const fieldLabel=route+' '+meta.label;
+   if(meta.disabled){assert.equal(await field.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(210, 222, 211)',fieldLabel+' disabled sage outline');continue;}
+   const resting=meta.invalid?'rgb(161, 55, 75)':sage;
+   assert.equal(await field.evaluate(e=>getComputedStyle(e).borderTopColor),resting,fieldLabel+' field outline');
+   await field.focus();
+   // Existing native forms transition border-color for .2s. Wait for the settled
+   // computed color and focus ring, rather than sampling the first animation frame.
+   const wanted=meta.invalid?'rgb(161, 55, 75)':focus,wantedRing=meta.invalid?'rgb(161, 55, 75)':ring;
+   let visual;
+   for(let attempt=0;attempt<20;attempt++){
+    visual=await field.evaluate(e=>({border:getComputedStyle(e).borderTopColor,outline:getComputedStyle(e).outlineColor,focused:document.activeElement===e}));
+    if(visual.border===wanted&&visual.outline===wantedRing&&visual.focused)break;
+    await p.waitForTimeout(100);
+   }
+   assert.deepEqual(visual,{border:wanted,outline:wantedRing,focused:true},fieldLabel+' settled focus');
+   await field.evaluate(e=>e.blur());
+   checked++;
+  }
+  assert(checked>=1,route+' no actual visible editable fields checked');
   if(id.startsWith('hd-')||id.startsWith('vg-')){
    const suffix=id.slice(0,2);await p.locator('#'+suffix+'-name').fill('اختبار');
    const clear=p.locator('#'+suffix+'-clear-name');assert.equal(await clear.evaluate(e=>getComputedStyle(e).color),'rgb(103, 31, 53)',route+' burgundy clear');
