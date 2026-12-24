@@ -8,12 +8,12 @@ const kg=data('assets/js/kigaku-editorial-library.js',/window\.AQ_KG = ([\s\S]*?
 const zw=data('assets/js/ziwei-editorial-library.js',/var D=([\s\S]*?);\n  window\.AQ_ZW/);
 const unique=(values,n)=>{assert.equal(values.length,n);assert.equal(new Set(values).size,n);assert.ok(values.every(x=>typeof x==='string'&&x.length>10));};
 for(const [keys,n] of [['dm',10],['elStrong',5],['elWeak',5],['elMid',5],['animal',12],['yearEl',5],['god',10],['color',5],['wallet',5],['star',3],['starNone',3],['sumDm',10],['sumEl',5],['sumAni',12]])unique(sj[keys],n);
-unique(Object.values(sj.compat),12);
+unique(Object.values(sj.compat),12);unique(Object.values(sj.pillarDeep),4);unique(sj.trio,4);unique(sj.six,6);unique(sj.opposite,6);assert.ok(sj.dm.every(x=>x.split(/\s+/).length>=600));
 for(const key of ['out','in','work','love','need','elem','elemUse','harmony','harmonyUse','yearStar','yearPalace','directory'])unique(Object.values(kg[key]),9);
-unique(Object.values(kg.pair),81);
+unique(Object.values(kg.pair),81);unique(kg.pairOuter,9);unique(kg.pairInner,9);assert.ok(Object.values(kg.out).every(x=>x.split(/\s+/).length>=420));assert.ok(Object.values(kg.in).every(x=>x.split(/\s+/).length>=280));
 for(let p=1;p<=9;p++)for(let c=1;c<=9;c++)assert.ok(kg.pair[p+'-'+c]);
 unique(Object.values(zw.pal),12);unique(Object.values(zw.empty),12);assert.equal(Object.keys(zw.star).length,14);assert.equal(Object.keys(zw.minor).length,14);
-unique(Object.values(zw.hua),4);unique(Object.values(zw.year),12);unique(Object.values(zw.dec),12);
+unique(Object.values(zw.hua),4);for(const type of Object.keys(zw.hua)){assert.deepEqual(Object.keys(zw.huaAt[type]).sort(),Object.keys(zw.pal).sort());unique(Object.values(zw.huaAt[type]),12);}assert.ok(Object.values(zw.pal).every(x=>x.split(/\s+/).length>=380));unique(Object.values(zw.year),12);unique(Object.values(zw.dec),12);
 for(const id of Object.keys(zw.star)){assert.deepEqual(Object.keys(zw.context[id]).sort(),Object.keys(zw.pal).sort());unique(Object.values(zw.context[id]),12);}
 console.log('Static key coverage: Saju, Ki 81 pair readings and 9×9 context keys, Zi Wei 168 placements, 14 minor, 12 empty and four Hua passed.');
 
@@ -76,6 +76,11 @@ for(const [route,prefix,proof] of specs){
     const pending=page.waitForEvent('download',{timeout:30000});await download.click();const dl=await pending;assert.equal(await dl.failure(),null);console.log(route,'download',dl.suggestedFilename());
   }
   const statistics=await result.locator('details').evaluateAll(ds=>ds.map(d=>({title:d.querySelector('summary')?.textContent?.trim(),words:d.textContent.trim().split(/\s+/).length}))); console.log(route,width,unknown,'verified',statistics,failures);assert.equal(failures.length,0);
+  const words=key=>statistics.find(x=>x.title.includes(key))?.words||0;
+  if(prefix==='sj'){assert.ok(words('سيد اليوم')>=600);assert.ok(words('لون محفظتك')>=450);assert.ok(words('أبواب شخصيتك')>=600);if(!unknown)assert.ok(words('أعمدتك الأربعة')>=850);}
+  if(prefix==='kg'){assert.ok(words('نجمتك الأساسية')>=550);assert.ok(words('نجمة شخصيتك')>=450);assert.ok(words('الجمع بين النجمتين')>=270);assert.ok(words('سنتك الحالية')>=500);}
+  if(prefix==='zw'&&!unknown){const houses=statistics.filter(x=>x.title.startsWith('بيت '));assert.equal(houses.length,12);assert.ok(houses.every(x=>x.words>=500));assert.ok(words('التحولات الأربعة')>=600);}
+
   await page.close();
  }
 }
