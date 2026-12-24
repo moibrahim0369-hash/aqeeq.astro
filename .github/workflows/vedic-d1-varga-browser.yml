@@ -6,6 +6,7 @@ on:
       - 'vedic-chart/**'
       - 'vedic-d1-rashi/**'
       - 'assets/js/vedic-d1-vargas.js'
+      - 'assets/js/signs-native-forecasts.js'
       - 'assets/css/vedic-d1-vargas.css'
       - 'tests/vedic-d1-varga-browser.test.mjs'
       - '.github/workflows/vedic-d1-varga-browser.yml'
