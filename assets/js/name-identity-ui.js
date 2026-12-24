@@ -77,6 +77,23 @@ function timing(a){let t=a.timing;if(!t||!t.transits)return '<p>أضف اسم ا
 function compareRows(a,all){const o=a.names.birth,rows=all.map(p=>{const l=p.latin;return [p.original,l?value(l.expression):'—',l?value(l.soulUrge):'—',l?value(l.personality):'—',l?array(l.hiddenPassion):'—',p.abjad?.total??'—']});return table(['الاسم','التعبير','الروح','الشخصية','الشغف الخفي','الجُمّل'],rows)}
 function contrastLabel(f){return {expression:'التعبير',soulUrge:'رغبة الروح',personality:'الشخصية',balance:'التوازن'}[f.key]||f.key}
 function birthGrid(g,label){if(!g)return '';let cells=(g.layout||[]).flat();let mp=new Map((g.cells||[]).map(c=>[c.number,c.count]));return '<h3>'+h(label)+'</h3><div class="ni-grid" dir="ltr">'+cells.map(n=>'<div>'+h(n)+'<small>'+h(mp.get(n)||0)+' مرة</small></div>').join('')+'</div>'+table(['المحور','الأرقام','الحضور'],(g.axes||[]).map((a,i)=>['محور '+(i+1),a.numbers.join(' · '),a.status==='full'?'مكتمل':a.status==='empty'?'خالي':'جزئي']))+(g.planes?.length?'<p>المستويات: '+h(g.planes.map(p=>({mental:'الفكري',emotional:'العاطفي',practical:'العملي'})[p.plane]+': '+p.represented).join(' · '))+'</p>':'')}
+function readingLibrary(){
+ if(window.AqeeqIdentityReadings)return Promise.resolve(window.AqeeqIdentityReadings);
+ if(!window.__aqeeqIdentityReadingsPromise)window.__aqeeqIdentityReadingsPromise=new Promise((resolve,reject)=>{
+  const s=document.createElement('script');s.src='/assets/js/aqeeq-identity-readings.js?v=20261224';
+  s.onload=()=>window.AqeeqIdentityReadings?resolve(window.AqeeqIdentityReadings):reject(Error('reading library'));
+  s.onerror=()=>{window.__aqeeqIdentityReadingsPromise=null;s.remove();reject(Error('reading library'));};document.head.append(s);
+ });
+ return window.__aqeeqIdentityReadingsPromise;
+}
+function identityReadingHooks(data,mode){
+ acc.querySelectorAll('details.ni-acc').forEach(d=>{
+  function read(){if(!d.open||d.dataset.deepReading||!d.isConnected)return;d.dataset.deepReading='loading';
+   readingLibrary().then(r=>{if(!d.isConnected)return;const list=r.forIdentity(d.id.slice(3),data,{mode});if(list.length){const s=document.createElement('section');s.className='aq-identity-reading';s.setAttribute('aria-label','قراءة موسعة');s.innerHTML=r.html(list);d.querySelector('.ni-close').before(s);}d.dataset.deepReading='ready';}).catch(()=>{delete d.dataset.deepReading;});
+  }
+  d.addEventListener('toggle',read);read();
+ });
+}
 function render(data){
  const a=data.base,chosen=a.names.alias||a.names.current,con=a.names.alias?a.comparison.alias:a.comparison.current,b=a.birth;
  chart.innerHTML=svg(a);
@@ -89,6 +106,7 @@ function render(data){
  detail('contrast','نقاط التناغم والاختلاف العددية',con?table(['المؤشر','الميلاد','المختار','فرق الجذر'],con.fields.map(f=>[contrastLabel(f),value(f.birth),value(f.candidate),f.rootDifference??'—']))+'<p>القيم المشتركة: '+chips(con.sharedPassions)+' · قيم ظهرت في الاسم الجديد: '+chips(con.newlyRepresented)+' · قيم غائبة الآن: '+chips(con.newlyMissing)+'.</p>': '<p>أدخل اسمًا مختارًا لعرض الفروق.</p>')+
  detail('compare','مقارنة الأسماء وطرق الكتابة',compareTable+contrasts)+detail('purpose-context','الحضور الاجتماعي والمهني والإبداعي','<p>الغرض المحدد: <b>'+h(purposes[a.purpose]||purposes.personal)+'</b>. قارن طريقة كتابة الاسم ونطقه ومعناه، ثم لاحظ أرقام التعبير والرغبة والشخصية. يمكن أن تتكرر القيمة ذاتها في أسماء مختلفة؛ هذا لا يضمن النتيجة المهنية ولا يحدد مستقبل حامل الاسم.</p>')+
  detail('timing','عبور حروف اسم الميلاد والجوهر السنوي',timing(a))+detail('suggest','نماذج أسماء بديلة حسب الغرض',mode==='suggest'?compareRows(a,data.candidates.map(c=>c.profile))+'<p>هذه أمثلة لتجربة الحساب لا ترتيب نجاح أو حظ. تستطيع تعديلها أو إضافة بدائل من اختيارك.</p>':'<p>اختر خدمة «اختيار الاسم المناسب» لاختبار نماذج إضافية وفق الغرض الذي تحدده.</p>')+detail('method','قواعد الحساب والفصل بين المدارس','<p>الحروف اللاتينية A–Z وفق القيم الفيثاغورية، وحساب الجُمّل الكبير للحروف العربية مستقل. الأرقام الأصلية تبقى كما هي؛ نقارن الجذور ولا نخترع نسبة توافق. تحقق من تهجئتك قبل الحساب.</p>');
+ identityReadingHooks(data,mode);
  result.hidden=false;form.hidden=true;result.querySelector('h2').focus({preventScroll:true});result.scrollIntoView({block:'start',behavior:'smooth'});
  document.querySelectorAll('#ni-accordions .ni-close').forEach(b=>b.addEventListener('click',()=>{let d=b.closest('details');d.open=false;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:'smooth'})}));
 }
