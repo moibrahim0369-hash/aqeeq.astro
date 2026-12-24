@@ -62,9 +62,9 @@ const flashSelectors={
  'eam-result':'.aq-pcard,.eam-backbar'};
 async function flashWatch(page,outId){
  await page.evaluate(({id,selector})=>{
-  const out=document.getElementById(id);window.__aqAuditFlash=[];
+  window.__aqAuditFlash=[];
   let end=performance.now()+4500;
-  function sample(){if(performance.now()>end)return;const visible=n=>{const s=getComputedStyle(n),b=n.getBoundingClientRect();return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity!==0};
+  function sample(){if(performance.now()>end)return;const out=document.getElementById(id);const visible=n=>{if(!(n instanceof Element))return false;const s=getComputedStyle(n),b=n.getBoundingClientRect();return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity!==0};
    if(visible(out)){
      const old=[...out.querySelectorAll(selector||'[data-aqrb-legacy]')].filter(visible).map(x=>String(x.className).slice(0,100));
      const banners=[...document.querySelectorAll('.aq-result-banner[data-aqrb="'+id+'"]')].filter(visible).length;
@@ -78,7 +78,7 @@ async function flashWatch(page,outId){
 const failures=[];
 async function test([route,formId,outId,title,wantsPlace]){
  const page=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
- const errors=[];page.on('pageerror',e=>errors.push(String(e.message).slice(0,180)));
+ const errors=[];page.on('pageerror',e=>errors.push(String(audit?(e.stack||e.message):e.message).slice(0,audit?500:180)));
  try{
   await page.goto(base+'/'+route+'/',{waitUntil:'domcontentloaded',timeout:40000});
   await page.locator('#'+formId).waitFor({state:'visible',timeout:30000});
