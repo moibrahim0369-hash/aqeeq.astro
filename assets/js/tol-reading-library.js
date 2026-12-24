@@ -2,9 +2,10 @@
 (() => {
   'use strict';
   const URL = '/assets/data/tol-reading-library.v1.json?v=20261224-1';
+  const DEPTH_URL='/assets/data/tol-path-depth.v1.json?v=20261224-2';
   const names = {kether:'التاج',chokmah:'حوكما',binah:'بينا',daat:'دعت',chesed:'حسد (الرحمة)',geburah:'جبورا',tiphareth:'تفرت',netzach:'نتساح',hod:'هود',yesod:'يسود',malkuth:'ملكوت'};
   const nums = [15,16,17,18,19,20,22,24,25,26,28,29];
-  let pending;
+  let pending, depthPending;
   function getLibrary() {
     if (!pending) pending = fetch(URL, {credentials:'same-origin'}).then(r => {
       if (!r.ok) throw new Error('Reading library: '+r.status);
@@ -13,6 +14,19 @@
       pending = undefined; throw err;
     });
     return pending;
+  }
+  function getDepth() {
+    if (!depthPending) depthPending=fetch(DEPTH_URL,{credentials:'same-origin'}).then(r=>{
+      if (!r.ok) throw new Error('Path depth: '+r.status);
+      return r.json();
+    }).then(d=>{if(d.schema!==1)throw new Error('Path depth format');return d;}).catch(err=>{
+      depthPending=undefined; throw err;
+    });
+    return depthPending;
+  }
+  function depthSection(f,entry) {
+    title(f,entry.h);
+    entry.p.forEach(p=>para(f,p));
   }
   function para(fragment, text) {
     if (!text) return;
@@ -76,21 +90,29 @@
     body.dataset.tolLoading='1';
     const msg=status(body,'جاري تحميل تفاصيل القراءة…');
     try {
-      const lib=await getLibrary();
+      const wantsDepth=['pillar','sunpath','ascpath'].includes(key);
+      const [lib,depth]=await Promise.all([getLibrary(),wantsDepth?getDepth():Promise.resolve(null)]);
       if(!body.isConnected || !chart.isConnected) return;
       const f=document.createDocumentFragment();
       if (key==='pillar') {
         title(f,'كيف تقرأ الأوزان؟');
         para(f,'يجمع النموذج لكل عمود درجتين للموضع القوي، ودرجة للمحايد، ونصف درجة للتحدي وفق قواعد فلكية محددة. العمود الأوسط يضم خمسة مواضع بينما يضم كل من الجانبين ثلاثة؛ لذا هذه المجاميع غير مُوحّدة بعدد المواضع ولا تقيس شخصية الإنسان. قد تتساوى المجاميع فيختار البرنامج أول عمود في الترتيب للعلامة الظاهرة، دون أن يعني ذلك تفوقه على العمود الآخر.');
-        ['severity','balance','mercy'].forEach(k=>{title(f,lib.pillars[k].h);para(f,lib.pillars[k].p);});
+        const badges=Array.from(card.querySelectorAll('.aqm-bn')).slice(0,3).map(n=>Number(n.textContent.trim()));
+        if(badges.length===3&&badges.every(Number.isFinite)){
+          const max=Math.max(...badges), pillars=['الصرامة','الأوسط','الرحمة'];
+          const ties=pillars.filter((name,i)=>badges[i]===max);
+          if(ties.length>1)para(f,'في هذه الخريطة تتساوى أعلى المجاميع بين '+ties.join(' و')+'؛ اقرأ العمودين أو الأعمدة المتساوية معًا.');
+        }
+        ['severity','balance','mercy'].forEach(k=>{title(f,lib.pillars[k].h);para(f,lib.pillars[k].p);depthSection(f,depth.pillars[k]);});
         if(unknown()) para(f,'لأن وقت الميلاد غير معلوم، راجع هذه المجاميع عند الحصول على الوقت الصحيح.');
       } else if(key==='sunpath'||key==='ascpath') {
         const isSun=key==='sunpath', n=Number(isSun?chart.dataset.tolSunPath:chart.dataset.tolAscPath), idx=nums.indexOf(n);
         if(idx<0||!lib.paths[n]) { msg.remove(); return; }
         title(f,isSun?'الطريق بوصفه مرآة للهوية':'الطريق في طريقة دخول الحياة');
         para(f,lib.roles[isSun?'sun':'asc'][idx]);
+        para(f,depth.roles[isSun?'sun':'asc'][idx]);
         title(f,'قراءة الطريق '+n);
-        para(f,lib.paths[n]);
+        para(f,lib.paths[n]); depthSection(f,depth.paths[n]);
         if(!isSun&&unknown()) para(f,'هذا الطريق مؤقت لعدم معرفة وقت الميلاد؛ قد يتغير عند إدخال وقت صحيح.');
       } else if(lib.cores[key]) {
         const idx=getNodeSign(chart,key,lib); if(idx<0) { msg.remove(); return; }
@@ -118,8 +140,8 @@
     body.dataset.tolLoading='1';
     const msg=status(body,'جاري تحميل تفاصيل الطريق…');
     try {
-      const lib=await getLibrary(); if(!body.isConnected||!lib.paths[n]) return;
-      const f=document.createDocumentFragment(); title(f,'معنى الطريق '+n+' في الحياة'); para(f,lib.paths[n]);
+      const [lib,depth]=await Promise.all([getLibrary(),getDepth()]); if(!body.isConnected||!lib.paths[n]) return;
+      const f=document.createDocumentFragment(); title(f,'معنى الطريق '+n+' في الحياة'); para(f,lib.paths[n]); depthSection(f,depth.paths[n]);
       inject(body,f); msg.remove();
     } catch(e) { if(body.isConnected)msg.textContent='تعذر تحميل التفاصيل الإضافية الآن. القراءة الأساسية متاحة، وأعد فتح الطريق للمحاولة.'; }
     finally {delete body.dataset.tolLoading;}
