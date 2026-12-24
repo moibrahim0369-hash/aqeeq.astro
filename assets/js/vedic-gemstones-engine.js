@@ -43,7 +43,7 @@ function role(key,asc){
 function evaluate(key,longitude,asc,transitLongitude,natalMoon){
  const s=sign(longitude),h=house(s,asc),r=role(key,asc),d=dignity(key,s);
  const supported=r.type==='support'||r.type==='yoga';
- const status=r.type==='node'?'node':r.type==='mixed'||r.type==='caution'?'caution':!supported?'review':(d==='debilitated'||d==='enemy'||[6,8,12].includes(h))?'consider':(d==='own'||d==='exalted')?'noNeed':'review';
+ const status=r.type==='node'?'node':r.type==='mixed'||r.type==='caution'?'caution':!supported?'review':(d==='own'||d==='exalted')?([6,8,12].includes(h)?'review':'noNeed'):(d==='debilitated'||d==='enemy'||[6,8,12].includes(h))?'consider':'review';
  const th=house(sign(transitLongitude),sign(natalMoon));
  const gochar=!(key in FAVORABLE)?'uncertain':FAVORABLE[key].includes(th)?'favorable':key==='mars'&&th===10?'uncertain':'challenging';
  return {key,longitude: norm(longitude),sign:s,house:h,role:r,dignity:d,status,transit:{longitude:norm(transitLongitude),sign:sign(transitLongitude),house:th,gochar},conflict:(status==='consider'&&gochar==='favorable')||((status==='caution'||status==='node')&&gochar==='challenging')};
@@ -56,13 +56,26 @@ function chartPositions(Astro,utcMs){
  if(KEYS.some(k=>!Number.isFinite(values[k])))throw Error('تعذر حساب مواضع الكواكب.');
  return {values,ayanamsa,revision:sky.revision};
 }
+/* Same Vimshottari periods as AqVedic.dashas/antars in aq-native-runtime-7.min.js.
+ * Preserve the site's 365.25-day year; do not use its out-of-range last-period fallback. */
+const DASHA_KEYS=['ketu','venus','sun','moon','mars','rahu','jupiter','saturn','mercury'];
+const YRS=[7,20,6,10,7,18,16,19,17],DAY=365.25*864e5;
+function dasha(moonLon,birthMs,nowMs){
+ const seg=360/27,n=Math.floor(norm(moonLon)/seg),frac=1-norm(moonLon)%seg/seg,i=n%9;
+ let t=birthMs-YRS[i]*(1-frac)*DAY,maha=null,antara=null;
+ for(let k=0;k<9;k++){const j=(i+k)%9,e=t+YRS[j]*DAY;if(nowMs>=t&&nowMs<e)maha={lord:DASHA_KEYS[j],s:t,e,j};t=e;}
+ if(!maha||nowMs<birthMs)return null;
+ t=maha.s;const total=maha.e-maha.s;
+ for(let k=0;k<9;k++){const j=(maha.j+k)%9,e=k===8?maha.e:t+total*YRS[j]/120;if(nowMs>=t&&nowMs<e)antara={lord:DASHA_KEYS[j],s:t,e};t=e;}
+ return {maha,antara};
+}
 function compute({Astro,utcMs,lat,lon,nowMs=Date.now(),known=true}){
  if(!known)return {known:false,planets:KEYS.map(key=>({key}))};
  if(!Astro||![utcMs,lat,lon,nowMs].every(Number.isFinite)||lat<-90||lat>90||lon<-180||lon>180)throw Error('بيانات الميلاد غير مكتملة.');
  const natal=chartPositions(Astro,utcMs),transit=chartPositions(Astro,nowMs),chart=Astro.chart({utcMs,lat,lon,hs:'whole',known:true});
  if(!Number.isFinite(chart.asc))throw Error('تعذر حساب الطالع.');
  const ascLongitude=norm(chart.asc-natal.ayanamsa),asc=sign(ascLongitude);
- return {known:true,utcMs,nowMs,asc,ascLongitude,moon:sign(natal.values.moon),ayanamsa:natal.ayanamsa,revision:natal.revision,planets:KEYS.map(key=>evaluate(key,natal.values[key],asc,transit.values[key],natal.values.moon))};
+ return {known:true,utcMs,nowMs,asc,ascLongitude,moon:sign(natal.values.moon),ayanamsa:natal.ayanamsa,revision:natal.revision,dasha:dasha(natal.values.moon,utcMs,nowMs),planets:KEYS.map(key=>evaluate(key,natal.values[key],asc,transit.values[key],natal.values.moon))};
 }
 function compare(a,b){
  if(!a||!b||a.key===b.key)return {kind:'invalid'};
@@ -71,5 +84,5 @@ function compare(a,b){
  const kind=ab==='uncertain'||ba==='uncertain'?'uncertain':ab==='enemy'||ba==='enemy'?'review':!supported(a)||!supported(b)?'roleReview':ab==='friend'&&ba==='friend'?'conditional':'review';
  return {ab,ba,kind,conjunction:a.sign===b.sign,opposition:(a.sign-b.sign+12)%12===6};
 }
-return {KEYS,PLANETS,SIGNS,RULERS,RELATIONS,DIGNITY,role,dignity,evaluate,compute,compare,relation,house};
+return {KEYS,PLANETS,SIGNS,RULERS,RELATIONS,DIGNITY,role,dignity,evaluate,compute,compare,relation,house,dasha};
 });
