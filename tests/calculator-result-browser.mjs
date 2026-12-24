@@ -202,6 +202,32 @@ async function test([route,formId,outId,title,wantsPlace]){
    for(const label of ['ملخص شجرة حياتك','موضع الشمس','موضع القمر','الطالع · ملكوت','العمود الغالب','طريق الشمس','طريق الطالع','عقيق أسترو'])if(!labels.includes(label))throw Error('Missing exported detail '+label);
    console.log('PASS Tree vector, 11 placements, 22 paths, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
   }
+  if(outId==='kg-result'){
+   const chart=page.locator('svg.aq-kg-chart');
+   const values=await chart.evaluate(svg=>({order:[...svg.querySelectorAll('[data-kg-star]')].map(n=>+n.dataset.kgStar),year:svg.dataset.kgPrincipal,month:svg.dataset.kgCharacter,annual:svg.dataset.kgYear,center:svg.dataset.kgCenter,palace:svg.dataset.kgPalace}));
+   if(JSON.stringify(values.order)!==JSON.stringify([4,9,2,3,5,7,8,1,6])||values.year!=='4'||values.month!=='4')throw Error('Incorrect Nine Star Ki chart '+JSON.stringify(values));
+   if(await page.locator('#kg-form #kg-gender:visible').count())throw Error('Obsolete sex-dependent input visible');
+   if(await chart.locator('[data-kg-star="4"][data-kg-reading="pair"]').count()!==1)throw Error('Same-star dual highlight missing');
+   for(const k of ['principal','character','pair','element','harmony','annual','calculation']){
+    const item=page.locator('#kg-reading-'+k),body=item.locator(':scope > .kg-reading-body');
+    if(await body.isVisible())throw Error('Reading must start closed: '+k);
+    await item.locator(':scope > summary').click();await body.waitFor({state:'visible',timeout:5000});
+    await item.locator(':scope > .kg-reading-body > .kg-close').click();await body.waitFor({state:'hidden',timeout:5000});
+   }
+   const b=await chart.boundingBox();if(!b||b.width>390||b.height<b.width*1.3)throw Error('Nine Star Ki SVG overflows phone');
+   for(const [src,dest] of [['[data-kg-reading="principal"]','principal'],['[data-kg-reading="character"]','character'],['[data-kg-star="4"]','pair'],['[data-kg-star="6"]','star-6'],['[data-kg-reading="annual"]','annual']]){
+    await chart.locator(src).click();const item=page.locator('#kg-reading-'+dest);
+    await item.locator(':scope > .kg-reading-body').waitFor({state:'visible',timeout:5000});await item.locator(':scope > .kg-reading-body > .kg-close').click();
+   }
+   await chart.locator('[data-kg-star="9"]').focus();await page.keyboard.press('Enter');await page.locator('#kg-reading-star-9 > .kg-reading-body').waitFor({state:'visible'});
+   await page.evaluate(()=>{window.__kgExportLabels=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(txt,...args){window.__kgExportLabels.push(String(txt));return fill.call(this,txt,...args)}});
+   const d=page.waitForEvent('download',{timeout:20000});await card.locator('[data-aqrb-action=download]').click();
+   const png=await d;const bytes=fs.readFileSync(await png.path());
+   if(bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==1920||bytes.readUInt32BE(20)<3000)throw Error('Nine Star Ki PNG missing or low-resolution');
+   const labels=await page.evaluate(()=>window.__kgExportLabels);
+   for(const label of ['نجمة سنة الميلاد','نجمة شهر الميلاد','مركز العام '+values.annual,'موضع النجمة هذا العام',values.palace,'عقيق أسترو'])if(!labels.includes(label))throw Error('Missing downloaded Nine Star fact '+label);
+   console.log('PASS Nine Star Ki gender-free chart, dual star, seven readings, directory, PNG '+bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20));
+  }
   if(['gk-out','tol-out','sj-result','kg-result','zw-result'].includes(outId)){
    await card.locator('[data-aqrb-action=edit]').first().click();
    await page.locator('#'+formId).waitFor({state:'visible',timeout:10000});
