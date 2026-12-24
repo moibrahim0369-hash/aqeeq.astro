@@ -144,21 +144,21 @@ const css=`
  body.pt-reading-view,body.pt-reading-view main.aqt{background:#fff!important}
  #aq-personal-today{direction:rtl;max-width:780px;width:100%;margin:0 auto 32px;color:#282528;background:#fff;font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important;box-sizing:border-box;padding:10px 25px 36px}
  #aq-personal-today *{box-sizing:border-box}#aq-personal-today h1,#aq-personal-today h2,#aq-personal-today p,#aq-personal-today summary{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important}
- #aq-personal-today .pt-head{text-align:center;padding:25px 0 22px;margin:0;border-bottom:0}
+ #aq-personal-today .pt-head{text-align:center;padding:14px 0 12px;margin:0;border-bottom:0}#aq-personal-today .pt-brand-row{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 6px}
  #aq-personal-today .pt-kicker{font-size:11.5px;font-weight:700;color:#762940;letter-spacing:.015em}
- #aq-personal-today .pt-head h1{font-size:32px!important;font-weight:850!important;line-height:1.4!important;color:#292528!important;margin:7px 0 8px!important;text-align:center!important}
- #aq-personal-today .pt-head p{font:500 13px/1.9 Cairo,sans-serif!important;margin:0;color:#6b6663!important;text-align:center!important}
+ #aq-personal-today .pt-head h1{font-size:18px!important;font-weight:800!important;line-height:1.55!important;color:#292528!important;margin:0!important;text-align:center!important}
+ #aq-personal-today .pt-head p{font:500 12px/1.7 Cairo,sans-serif!important;margin:0;color:#6b6663!important;text-align:center!important}
  #aq-personal-today .pt-day{margin:0}
  #aq-personal-today .pt-day-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:24px 0 12px;font-weight:800;font-size:13px;color:#615c59}
  #aq-personal-today .pt-day-head small{font-size:10px;font-weight:600;color:#77726d}
- #aq-personal-today .pt-card{display:flex;flex-direction:column;position:relative;min-height:min(560px,64svh);padding:24px 0 30px;margin:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:0!important;overflow:visible;color:#282528!important}
- #aq-personal-today .pt-head .pt-brand-logo{display:block;width:47px;height:47px;object-fit:contain;margin:0 auto 9px} #aq-personal-today .pt-tone{font:700 12px/1.8 Cairo,sans-serif!important;align-self:flex-start;margin:0 0 8px}#aq-personal-today .pt-tone.support{color:#2d674b}#aq-personal-today .pt-tone.tension{color:#862b43}#aq-personal-today .pt-tone.neutral{color:#756d65}#aq-personal-today .pt-link-manage{margin:22px 0 18px;text-align:right;border:0;background:none}#aq-personal-today .pt-link-manage select{display:block;width:100%;margin:12px 0;padding:10px;border:1px solid #ddd4c5;border-radius:9px;background:white;color:#30282a;font:500 14px Cairo,sans-serif} #aq-personal-today .pt-top{display:flex;justify-content:flex-start;align-items:center;gap:10px;text-align:right;margin-bottom:7px}
+ #aq-personal-today .pt-card{display:flex;flex-direction:column;position:relative;min-height:min(530px,60svh);padding:27px 0 44px;margin:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:0!important;overflow:visible;color:#282528!important}
+ #aq-personal-today .pt-head .pt-brand-logo{display:block;width:31px;height:31px;object-fit:contain;margin:0;flex:none} #aq-personal-today .pt-tone{font:700 12px/1.8 Cairo,sans-serif!important;align-self:flex-start;margin:0 0 8px}#aq-personal-today .pt-tone.support{color:#2d674b}#aq-personal-today .pt-tone.tension{color:#862b43}#aq-personal-today .pt-tone.neutral{color:#756d65}#aq-personal-today .pt-link-manage{margin:22px 0 18px;text-align:right;border:0;background:none}#aq-personal-today .pt-link-manage select{display:block;width:100%;margin:12px 0;padding:10px;border:1px solid #ddd4c5;border-radius:9px;background:white;color:#30282a;font:500 14px Cairo,sans-serif} #aq-personal-today .pt-meta{display:flex;flex-direction:column;gap:5px;align-items:flex-start;margin:0 0 18px}#aq-personal-today .pt-top{display:flex;justify-content:flex-start;align-items:center;gap:10px;text-align:right;margin:0}#aq-personal-today .pt-gold-rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c5aa73 28%,#c5aa73 72%,transparent);opacity:.62;flex:none;margin:5px 0 4px}#aq-personal-today .pt-meta-footer{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;width:100%;gap:5px 10px}#aq-personal-today .pt-meta-footer .pt-tone{margin:0}#aq-personal-today .pt-meta-footer .pt-date{margin:0}
  #aq-personal-today .pt-label{font-size:13px;font-weight:800;color:#762940;letter-spacing:.01em}
  #aq-personal-today .pt-relationship .pt-symbol{font-size:19px!important;white-space:normal!important}#aq-personal-today .pt-symbol{font:500 25px/1.45 "Noto Sans Symbols 2","DejaVu Sans",sans-serif!important;direction:ltr;unicode-bidi:isolate;color:#2f292d;white-space:nowrap;flex:none}
- #aq-personal-today .pt-source{display:block;font:600 12.5px/1.85 Cairo,sans-serif!important;color:#77706d!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 10px!important}
- #aq-personal-today .pt-content{margin:auto 0;position:relative;padding:24px 0 25px}
+ #aq-personal-today .pt-source{display:block;font:600 12.5px/1.85 Cairo,sans-serif!important;color:#77706d!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+ #aq-personal-today .pt-content{margin:0;position:relative;padding:2px 0 10px}
  #aq-personal-today .pt-date{display:block;font-size:12px;color:#77706d;font-weight:700;margin:0 0 13px}
- #aq-personal-today .pt-card h2{font-size:clamp(26px,6.9vw,39px)!important;font-weight:850!important;color:#282528!important;line-height:1.43!important;letter-spacing:normal!important;text-align:right!important;margin:0 0 18px!important}
+ #aq-personal-today .pt-card h2{font-size:clamp(25px,6.2vw,33px)!important;font-weight:850!important;color:#282528!important;line-height:1.43!important;letter-spacing:normal!important;text-align:right!important;margin:0 0 18px!important}
  html body.pt-reading-view main.aqt #aq-personal-today#aq-personal-today .pt-body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l){font:500 16px/2 Cairo,"IBM Plex Sans Arabic",sans-serif!important;color:#343032!important;text-align:right!important;margin:0 0 20px!important;max-width:66ch}
  #aq-personal-today .pt-more{display:flex!important;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;border:0!important;border-radius:0!important;background:transparent!important;text-align:center;color:#762940!important;padding:9px 2px;font:800 14px/1.7 Cairo,sans-serif!important;text-decoration:none!important;cursor:pointer;margin:18px auto 0;min-height:42px}
  #aq-personal-today .pt-more::after{content:'‹';font-size:24px;line-height:1}
@@ -173,7 +173,7 @@ const css=`
  #aqn-today[data-pt-on="1"]{overflow-y:auto!important;align-items:stretch!important;justify-content:flex-start!important;background:white!important}
  #aqn-today[data-pt-on="1"] #aq-personal-today{flex:0 0 auto;margin-inline:auto}
  @media(max-width:360px){#aq-personal-today{padding-inline:20px}#aq-personal-today .pt-symbol{font-size:21px!important}}
- @media(min-width:850px){#aq-personal-today{padding-inline:50px}#aq-personal-today .pt-card{padding:36px 0 42px;min-height:470px}}
+ @media(min-width:850px){#aq-personal-today{padding-inline:50px}#aq-personal-today .pt-card{padding:30px 0 44px;min-height:425px}}
  `;
 const create=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const link=(txt,url,cls='pt-action')=>{const e=create('a',cls,txt);e.href=url;return e};
@@ -190,16 +190,16 @@ function mount(){
  if(!host||!host.isConnected){document.body.classList.add('pt-reading-view');host=create('section');host.id='aq-personal-today';host.setAttribute('aria-label','يومك الشخصي');if(onRoot()){target.replaceChildren(host);target.dataset.ptOn='1';target.dataset.filled='1';}else target.prepend(host);}
  return host;
 }
-function header(){const h=create('header','pt-head'),logo=create('img','pt-brand-logo');logo.src='/assets/images/brand/logo-mark-160.png';logo.alt='عقيق أسترو';logo.width=47;logo.height=47;h.append(logo,create('h1','', 'يومك مع عقيق'),create('p','', 'توقعات اليوم الشاملة من خريطتك الفلكية'));return h}
+function header(){const h=create('header','pt-head'),row=create('div','pt-brand-row'),logo=create('img','pt-brand-logo');logo.src='/assets/images/brand/logo-mark-160.png';logo.alt='عقيق أسترو';logo.width=31;logo.height=31;row.append(logo,create('h1','', 'يومك مع عقيق'));h.append(row,create('p','', 'توقعات اليوم الشاملة من خريطتك الفلكية'));return h}
 function invite(title,text,cta='انضم أو سجّل الدخول'){
  const h=mount();if(!h)return;h.replaceChildren(header());const c=create('article','pt-invite');c.append(create('h2','',title),create('p','',text),link(cta,accountUrl()),link('تقويم السماء العام',generalUrl(),'pt-action pt-secondary'));h.append(c);
 }
 function buildCard(c){
  const type=c.kind==='day'?'daycard':c.kind,el=create('article','pt-card pt-'+type);
  el.dataset.readingType=c.kind;const top=create('div','pt-top');if(c.glyph){const gl=create('span','pt-symbol',c.glyph);gl.setAttribute('aria-label',c.source||c.label);top.append(gl);}
- const content=create('div','pt-content');content.append(create('time','pt-date',c.day),create('h2','',c.title),create('p','pt-body',c.body));
+ const content=create('div','pt-content');content.append(create('h2','',c.title),create('p','pt-body',c.body));
  if(c.link)content.append(link(c.kind==='general'?'شاهد تقويم السماء العام':'اقرأ المقال',c.link,'pt-more'));else {const d=create('details');d.append(create('summary','pt-more','تعمّق أكثر'));const detail=create('div','pt-detail');if(c.deep)detail.append(create('p','',c.deep));detail.append(create('p','',c.action),create('p','',c.detail));d.append(detail);content.append(d);}
- if(c.glyph)el.append(top);if(c.source)el.append(create('span','pt-source',c.source));if(c.tone)el.append(create('span','pt-tone '+c.tone,toneText(c.tone)));el.append(content);return el;
+ const meta=create('div','pt-meta');if(c.glyph)meta.append(top);if(c.source)meta.append(create('span','pt-source',c.source));if(c.glyph||c.source){const rule=create('div','pt-gold-rule');rule.setAttribute('aria-hidden','true');meta.append(rule);}const footer=create('div','pt-meta-footer');if(c.tone)footer.append(create('span','pt-tone '+c.tone,toneText(c.tone)));footer.append(create('time','pt-date',c.day));meta.append(footer);el.append(meta,content);return el;
 }
 function linkManager(){
  const box=create('details','pt-link-manage');box.append(create('summary','pt-more',linked?'إدارة العلاقة المرتبطة':'ربط شخص من خرائط التوافق'));
