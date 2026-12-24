@@ -27,7 +27,8 @@ async function check([path,profile,key]){
  await p.waitForSelector('#aq-personal-today .pt-card',{state:'visible',timeout:60000});
  if(key!=='unknown')assert.equal(await p.locator('header .aqh-join span').first().textContent(),'أنت');
  const data=await p.evaluate(()=>({cards:document.querySelectorAll('#aq-personal-today .pt-card').length,days:[...document.querySelectorAll('#aq-personal-today .pt-day')].map(x=>x.dataset.date),sources:[...document.querySelectorAll('#aq-personal-today .pt-source')].map(x=>x.textContent),types:[...document.querySelectorAll('#aq-personal-today .pt-card')].map(x=>x.dataset.readingType),overflow:document.documentElement.scrollWidth>innerWidth,notice:document.querySelector('#aq-personal-today .pt-notice')?.textContent}));
- if(key==='rooToday')assert.match(p.url(),/\/today\/\?aq_design_preview=1/);assert.equal(data.days.length,7);assert.equal(data.overflow,false);assert.equal(new Set(data.days).size,7);
+ if(key==='rooToday')assert.match(p.url(),/\/today\/\?aq_design_preview=1/);assert.equal(data.days.length,7);
+ const visual=await p.evaluate(()=>[...document.querySelectorAll('#aq-personal-today .pt-card')].every(e=>{const s=getComputedStyle(e);return s.borderRadius==='0px'&&s.borderTopWidth==='0px'&&s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.boxShadow==='none'}));assert.equal(visual,true);assert.equal(data.overflow,false);assert.equal(new Set(data.days).size,7);
  if(key==='unknown'){assert.ok(data.types.every(x=>x==='number'));assert.match(data.notice,/استكمال البيانات/)}else{assert.ok(data.types.includes('day'));assert.ok(data.types.includes('pattern'));assert.ok(data.types.includes('article'));assert.ok(data.sources.some(x=>x.includes('البيت')));}
  const summary=p.locator('#aq-personal-today details summary').first();await summary.scrollIntoViewIfNeeded();await summary.click();assert.equal(await summary.evaluate(e=>e.parentElement.open),true);
 

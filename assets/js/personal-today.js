@@ -116,31 +116,39 @@ function compose(profile,place,now=new Date()){
 }
 root.AqPersonalToday={compose,personalDay,aspects,natalPattern};
 const css=`
- #aq-personal-today{direction:rtl;max-width:760px;width:100%;margin:0 auto 28px;color:#29282a;font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important;box-sizing:border-box;padding:12px 14px 30px}
- #aq-personal-today *{box-sizing:border-box}#aq-personal-today h1,#aq-personal-today h2,#aq-personal-today h3,#aq-personal-today p,#aq-personal-today summary{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important}
- #aq-personal-today .pt-head{text-align:right;padding:15px 7px 19px}#aq-personal-today .pt-kicker{font-size:12px;font-weight:800;color:#70263f}
- #aq-personal-today .pt-head h1{font-size:32px!important;font-weight:850!important;line-height:1.45!important;color:#28252a!important;margin:5px 0 4px!important}#aq-personal-today .pt-head p{font:500 13px/1.8 Cairo,sans-serif!important;margin:0;color:#6c625c!important}
- #aq-personal-today .pt-day{margin:16px 0 26px}#aq-personal-today .pt-day-head{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 5px;font-weight:800;font-size:13px;color:#6c625c}#aq-personal-today .pt-day-head small{font-size:10px;font-weight:600;color:#776c63}
- #aq-personal-today .pt-card{display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:min(610px,70svh);border-radius:22px;padding:23px 21px;margin:0 0 14px;border:1px solid #dfd5c5;background:#f8f4ec;isolation:isolate;box-shadow:0 5px 17px #604d2b0b}
- #aq-personal-today .pt-daycard{background:linear-gradient(150deg,#f9f4e9,#eae3d3)}#aq-personal-today .pt-transit,#aq-personal-today .pt-cycle{background:linear-gradient(155deg,#eef5ef,#c7ded0);border-color:#ccdbce}
- #aq-personal-today .pt-pattern{background:linear-gradient(150deg,#fff,#f0e8e4);border-color:#e4d8d3}#aq-personal-today .pt-number{background:linear-gradient(155deg,#f8f2dc,#e9dbb2)}
- #aq-personal-today .pt-article{color:#fff;background:radial-gradient(ellipse at 12% 2%,#c0936b38,transparent 45%),radial-gradient(ellipse at 99% 84%,#b66c4c45,transparent 48%),linear-gradient(145deg,#48182b,#752a42);border-color:#70263f}
- #aq-personal-today .pt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-align:right}#aq-personal-today .pt-label{font-size:13px;font-weight:800;letter-spacing:.01em;color:inherit}#aq-personal-today .pt-symbol{font:500 23px/1.45 "Noto Sans Symbols 2","DejaVu Sans",sans-serif!important;direction:ltr;unicode-bidi:isolate;color:#285a42;white-space:nowrap;flex:none}#aq-personal-today .pt-article .pt-symbol{color:white}
- #aq-personal-today .pt-content{margin:auto 0;position:relative;padding:34px 0 30px}#aq-personal-today .pt-date{display:block;font-size:12px;color:inherit;opacity:.75;font-weight:800;margin:0 0 10px}
- #aq-personal-today .pt-card h2{font-size:clamp(24px,6.3vw,34px)!important;font-weight:850!important;color:inherit!important;line-height:1.42!important;letter-spacing:normal!important;text-align:right!important;margin:0 0 14px!important}
- #aq-personal-today .pt-source{font:700 12px/1.9 Cairo,sans-serif!important;display:block;color:#315b45;background:#ffffffa8;padding:7px 10px;border:1px solid #d9dfd2;border-radius:9px;margin:0 0 14px}
- #aq-personal-today .pt-body{font:600 15px/1.95 Cairo,sans-serif!important;color:inherit!important;text-align:right!important;margin:0 0 15px!important}
- #aq-personal-today .pt-more{display:block;border:1px solid currentColor;border-radius:999px;text-align:center;color:inherit!important;padding:10px 16px;font:750 14px/1.7 Cairo,sans-serif!important;text-decoration:none!important;cursor:pointer;margin:15px auto 0;min-height:44px;max-width:290px}
- #aq-personal-today details>summary{list-style:none}#aq-personal-today details>summary::-webkit-details-marker{display:none}#aq-personal-today details[open] summary{margin-bottom:13px}
- #aq-personal-today .pt-detail{border-top:1px solid #b7a89466;padding-top:13px}#aq-personal-today .pt-detail p{font:500 13px/1.9 Cairo,sans-serif!important;color:inherit!important;margin:0 0 10px!important}
- #aq-personal-today .pt-invite{margin:10px 0 20px;background:white;border:1px solid #e3d6c2;border-radius:20px;padding:24px 20px}
- #aq-personal-today .pt-invite h2{font-size:24px!important;color:#34282a!important;margin:0 0 12px!important}#aq-personal-today .pt-invite p{font:500 14px/1.9 Cairo,sans-serif!important;color:#60554d!important}
- #aq-personal-today .pt-action{display:block;text-decoration:none!important;background:#28573f;color:white!important;border:1px solid #28573f;border-radius:11px;text-align:center;font:750 14px/1.7 Cairo,sans-serif!important;padding:13px;margin:10px 0}
- #aq-personal-today .pt-secondary{background:white;color:#70263f!important;border-color:#c9b68f}
- #aq-personal-today .pt-notice{background:#fff;border:1px solid #e9dfce;border-radius:12px;padding:10px 14px;color:#665947;font:500 12px/1.85 Cairo,sans-serif!important;margin-bottom:14px}
+ body.pt-reading-view,body.pt-reading-view main.aqt{background:#fff!important}
+ #aq-personal-today{direction:rtl;max-width:780px;width:100%;margin:0 auto 32px;color:#282528;background:#fff;font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important;box-sizing:border-box;padding:10px 25px 36px}
+ #aq-personal-today *{box-sizing:border-box}#aq-personal-today h1,#aq-personal-today h2,#aq-personal-today p,#aq-personal-today summary{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif!important}
+ #aq-personal-today .pt-head{text-align:center;padding:25px 0 22px;margin:0;border-bottom:1px solid #e7e3df}
+ #aq-personal-today .pt-kicker{font-size:11.5px;font-weight:700;color:#762940;letter-spacing:.015em}
+ #aq-personal-today .pt-head h1{font-size:32px!important;font-weight:850!important;line-height:1.4!important;color:#292528!important;margin:7px 0 8px!important;text-align:center!important}
+ #aq-personal-today .pt-head p{font:500 13px/1.9 Cairo,sans-serif!important;margin:0;color:#6b6663!important;text-align:center!important}
+ #aq-personal-today .pt-day{margin:0}
+ #aq-personal-today .pt-day-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:24px 0 12px;font-weight:800;font-size:13px;color:#615c59}
+ #aq-personal-today .pt-day-head small{font-size:10px;font-weight:600;color:#77726d}
+ #aq-personal-today .pt-card{display:flex;flex-direction:column;position:relative;min-height:min(610px,69svh);padding:27px 0 32px;margin:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid #e7e3df!important;overflow:visible;color:#282528!important}
+ #aq-personal-today .pt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;margin-bottom:9px}
+ #aq-personal-today .pt-label{font-size:13px;font-weight:800;color:#762940;letter-spacing:.01em}
+ #aq-personal-today .pt-symbol{font:500 25px/1.45 "Noto Sans Symbols 2","DejaVu Sans",sans-serif!important;direction:ltr;unicode-bidi:isolate;color:#2f292d;white-space:nowrap;flex:none}
+ #aq-personal-today .pt-source{display:block;font:600 12.5px/1.85 Cairo,sans-serif!important;color:#77706d!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 10px!important}
+ #aq-personal-today .pt-content{margin:auto 0;position:relative;padding:24px 0 25px}
+ #aq-personal-today .pt-date{display:block;font-size:12px;color:#77706d;font-weight:700;margin:0 0 13px}
+ #aq-personal-today .pt-card h2{font-size:clamp(26px,6.9vw,39px)!important;font-weight:850!important;color:#282528!important;line-height:1.43!important;letter-spacing:normal!important;text-align:right!important;margin:0 0 18px!important}
+ #aq-personal-today .pt-body{font:500 16px/2 Cairo,sans-serif!important;color:#343032!important;text-align:right!important;margin:0 0 20px!important;max-width:66ch}
+ #aq-personal-today .pt-more{display:flex!important;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;border:0!important;border-radius:0!important;background:transparent!important;text-align:center;color:#762940!important;padding:9px 2px;font:800 14px/1.7 Cairo,sans-serif!important;text-decoration:none!important;cursor:pointer;margin:18px auto 0;min-height:42px}
+ #aq-personal-today .pt-more::after{content:'‹';font-size:24px;line-height:1}
+ #aq-personal-today details>summary{list-style:none}#aq-personal-today details>summary::-webkit-details-marker{display:none}#aq-personal-today details[open] summary{margin-bottom:15px}#aq-personal-today details[open] summary::after{transform:rotate(-90deg)}
+ #aq-personal-today .pt-detail{border-top:1px solid #e7e3df;padding-top:14px}
+ #aq-personal-today .pt-detail p{font:500 14px/1.95 Cairo,sans-serif!important;color:#565052!important;margin:0 0 12px!important}
+ #aq-personal-today .pt-invite{margin:16px 0 24px;padding:27px 0 30px;background:transparent;border:0;border-bottom:1px solid #e7e3df;border-radius:0}
+ #aq-personal-today .pt-invite h2{font-size:27px!important;color:#292528!important;margin:0 0 12px!important}#aq-personal-today .pt-invite p{font:500 15px/1.95 Cairo,sans-serif!important;color:#605956!important}
+ #aq-personal-today .pt-action{display:block;text-decoration:none!important;background:#762940;color:white!important;border:1px solid #762940;border-radius:999px;text-align:center;font:750 14px/1.7 Cairo,sans-serif!important;padding:13px;margin:12px auto;max-width:320px}
+ #aq-personal-today .pt-secondary{background:transparent;color:#762940!important;border:0!important;text-decoration:underline!important;text-underline-offset:4px}
+ #aq-personal-today .pt-notice{background:transparent;border:0;border-radius:0;padding:14px 0;color:#756c65;font:500 12px/1.9 Cairo,sans-serif!important;margin-bottom:14px}
  #aqn-today[data-pt-on="1"]{overflow-y:auto!important;align-items:stretch!important;justify-content:flex-start!important;background:white!important}
  #aqn-today[data-pt-on="1"] #aq-personal-today{flex:0 0 auto;margin-inline:auto}
- @media(min-width:850px){#aq-personal-today .pt-card{padding:32px 38px;min-height:430px}}
+ @media(max-width:360px){#aq-personal-today{padding-inline:20px}#aq-personal-today .pt-symbol{font-size:21px!important}}
+ @media(min-width:850px){#aq-personal-today{padding-inline:50px}#aq-personal-today .pt-card{padding:36px 0 42px;min-height:470px}}
  `;
 const create=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const link=(txt,url,cls='pt-action')=>{const e=create('a',cls,txt);e.href=url;return e};
@@ -154,7 +162,7 @@ function mount(){
  const target=onRoot()?document.getElementById('aqn-today'):document.querySelector('main.aqt');
  if(!target)return null;
  if(!document.getElementById('pt-css')){const s=create('style');s.id='pt-css';s.textContent=css;document.head.append(s);}
- if(!host||!host.isConnected){host=create('section');host.id='aq-personal-today';host.setAttribute('aria-label','يومك الشخصي');if(onRoot()){target.replaceChildren(host);target.dataset.ptOn='1';target.dataset.filled='1';}else target.prepend(host);}
+ if(!host||!host.isConnected){document.body.classList.add('pt-reading-view');host=create('section');host.id='aq-personal-today';host.setAttribute('aria-label','يومك الشخصي');if(onRoot()){target.replaceChildren(host);target.dataset.ptOn='1';target.dataset.filled='1';}else target.prepend(host);}
  return host;
 }
 function header(){const h=create('header','pt-head');h.append(create('span','pt-kicker','عقيق أسترو · يومك'),create('h1','', 'حكايتك اليوم'),create('p','', 'قراءات من خريطة ميلادك والسماء، ثم قراءات الأيام السبعة الأخيرة.'));return h}
@@ -164,9 +172,9 @@ function invite(title,text,cta='انضم أو سجّل الدخول'){
 function buildCard(c){
  const type=c.kind==='day'?'daycard':c.kind,el=create('article','pt-card pt-'+type);
  el.dataset.readingType=c.kind;const top=create('div','pt-top');top.append(create('span','pt-label',c.label));if(c.glyph){const gl=create('span','pt-symbol',c.glyph);gl.setAttribute('aria-label',c.source||c.label);top.append(gl);}
- const content=create('div','pt-content');content.append(create('time','pt-date',c.day),create('h2','',c.title));if(c.source)content.append(create('span','pt-source',c.source));content.append(create('p','pt-body',c.body));
+ const content=create('div','pt-content');content.append(create('time','pt-date',c.day),create('h2','',c.title),create('p','pt-body',c.body));
  if(c.link)content.append(link('اقرأ المقال',c.link,'pt-more'));else {const d=create('details');d.append(create('summary','pt-more','تعمّق أكثر'));const detail=create('div','pt-detail');detail.append(create('p','',c.action),create('p','',c.detail));d.append(detail);content.append(d);}
- el.append(top,content);return el;
+ el.append(top);if(c.source)el.append(create('span','pt-source',c.source));el.append(content);return el;
 }
 function draw(now=new Date()){
  const h=mount();if(!h||!profile)return;
