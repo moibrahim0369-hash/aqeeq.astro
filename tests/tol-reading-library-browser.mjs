@@ -4,6 +4,11 @@ import assert from 'node:assert/strict';
 const require=createRequire('/tmp/aq-result-browser/package.json');
 const {chromium}=require('playwright');
 const lib=JSON.parse(fs.readFileSync('assets/data/tol-reading-library.v1.json','utf8'));
+const depth=JSON.parse(fs.readFileSync('assets/data/tol-path-depth.v1.json','utf8'));
+const words=t=>t.trim().split(/\s+/).length;
+for(let n=11;n<=32;n++)assert.ok(words(lib.paths[n]+' '+depth.paths[n].p.join(' '))>=575,'Thin path '+n);
+for(const role of ['sun','asc'])assert.equal(depth.roles[role].length,12);
+for(const key of ['mercy','severity','balance'])assert.ok(words(lib.pillars[key].p+' '+depth.pillars[key].p.join(' '))>=400);
 const keys=['kether','chokmah','binah','daat','chesed','geburah','tiphareth','netzach','hod','yesod','malkuth'];
 const base=process.env.AQ_RESULT_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.equal(lib.signs.length,12);
@@ -24,7 +29,7 @@ try {
  for (const width of [390,1280]) {
   const page=await browser.newPage({viewport:{width,height:844},locale:'ar-EG'});
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
-  let requests=0;page.on('request',r=>{if(r.url().includes('tol-reading-library.v1.json')) requests++;});
+  let requests=0,depthRequests=0;page.on('request',r=>{if(r.url().includes('tol-reading-library.v1.json')) requests++;if(r.url().includes('tol-path-depth.v1.json')) depthRequests++;});
   const formId='tol-form',outId='tol-out',route='tree-of-life';
   await page.goto(base+'/'+route+'/',{waitUntil:'domcontentloaded',timeout:40000});
   await page.locator('#'+formId).waitFor({state:'visible',timeout:30000});
@@ -93,13 +98,15 @@ try {
   const geometry=svg=>({viewBox:svg.getAttribute('viewBox'),sun:svg.dataset.tolSunPath,asc:svg.dataset.tolAscPath,dominant:svg.dataset.tolDominant,groups:[...svg.querySelectorAll('g[data-seph],g[data-tree-path]')].map(g=>({key:g.dataset.seph||g.dataset.treePath,position:g.dataset.tolPosition||'',text:g.textContent,shapes:[...g.querySelectorAll('circle,path,line,text')].map(el=>[el.tagName,...['d','cx','cy','r','x','y','x1','y1','x2','y2','fill','stroke'].map(a=>el.getAttribute(a))])}))});
   const before=await chart.evaluate(geometry);
   assert.equal(requests,0,'Data must stay lazy after calculation');
-  for(const key of ['pillar',...keys,'sunpath','ascpath']){
+  assert.equal(depthRequests,0,'Path depth must stay lazy after calculation');
+  for(const key of [...keys,'pillar','sunpath','ascpath']){
     const card=out.locator('#tol-acc-'+key);
     await card.locator('.aqm-acc-header').click();
     const added=card.locator('[data-tol-library]');
     await added.waitFor({state:'visible',timeout:30000});
     assert.equal(await added.count(),1);
     if(keys.includes(key)){
+     assert.equal(depthRequests,0,'Sphere reads must not fetch path depth');
      const position=await chart.locator('g[data-seph="'+key+'"]').getAttribute('data-tol-position');
      const idx=lib.signs.findIndex(s=>position.startsWith(s+' '));
      const reading=lib.placements[key][idx].split(/\n\n/)[0];
@@ -109,6 +116,13 @@ try {
      assert.ok((await added.innerText()).includes(lib.conditions[key][state]));
      assert.ok((await card.locator('.aqm-acc-body').innerText()).includes('موضع الكوكب في برجك'));
     }
+    if(key==='pillar'){ for(const p of Object.values(depth.pillars))assert.ok((await added.innerText()).includes(p.p[0])); }
+    if(key==='sunpath'||key==='ascpath'){
+      const isSun=key==='sunpath',n=Number(await chart.getAttribute(isSun?'data-tol-sun-path':'data-tol-asc-path'));
+      const idx=[15,16,17,18,19,20,22,24,25,26,28,29].indexOf(n);
+      assert.ok((await added.innerText()).includes(depth.roles[isSun?'sun':'asc'][idx]));
+      assert.ok((await added.innerText()).includes(depth.paths[n].p[0]));
+    }
     await card.locator('.tol-close-detail').click();
     await added.waitFor({state:'hidden'});
     await card.locator('.aqm-acc-header').click();
@@ -116,6 +130,7 @@ try {
     await card.locator('.tol-close-detail').click();
   }
   assert.equal(requests,1,'Exactly one library network request');
+  assert.equal(depthRequests,1,'Exactly one separate path depth request');
   await out.locator('#tol-acc-allpaths .aqm-acc-header').click();
   for(let n=11;n<=32;n++){
     const row=out.locator('[data-tol-path-row="'+n+'"] details');
@@ -123,6 +138,8 @@ try {
     const reading=row.locator('[data-tol-library]');
     await reading.waitFor({state:'visible',timeout:10000});
     assert.ok((await reading.innerText()).includes(lib.paths[n]));
+    assert.ok((await reading.innerText()).includes(depth.paths[n].p[0]));
+    assert.ok(words(await reading.innerText())>=575);
     await row.locator('summary').click();
   }
   await out.locator('#tol-acc-allpaths .tol-close-detail').click();

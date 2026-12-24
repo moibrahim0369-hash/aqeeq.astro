@@ -5,6 +5,7 @@ on:
       - 'tree-of-life/index.html'
       - 'scripts/native-tool-unified/tree-of-life.json'
       - 'assets/data/tol-reading-library.v1.json'
+      - 'assets/data/tol-path-depth.v1.json'
       - 'assets/js/tol-reading-library.js'
       - 'tests/tol-reading-library-browser.mjs'
       - '.github/workflows/tol-reading-library-browser.yml'
