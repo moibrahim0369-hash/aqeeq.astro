@@ -88,6 +88,7 @@ body[data-aq-public-reading="transit"] .aq-public-forecast-header .aq-strip a[hr
 /* aq-approved-drawer-v2 */
 /* Proposal: monochrome app-style navigation; no card stacks. */
 @layer aqDrawerStudioV2{
+  html body nav.aqh-menu[hidden]{display:none!important}
   html body nav.aqh-menu{width:min(90vw,350px)!important;background:#fff!important;border:0!important;border-inline-end:1px solid #e8e4e1!important;border-radius:12px 0 0 12px!important;box-shadow:0 15px 45px #24131e24!important;display:flex!important;flex-direction:column!important}
   html body nav.aqh-menu .aqn-dr-head{height:64px!important;min-height:64px!important;padding:9px 15px!important;border-bottom:1px solid #eee9e6!important;background:#fff!important;flex:none!important}
   html body nav.aqh-menu .dr-brand{gap:9px!important;align-items:center!important}
