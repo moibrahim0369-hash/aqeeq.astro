@@ -17,3 +17,26 @@ test('canonical Unicode glyphs and pure display outlines',()=>{
  assert.match(read('assets/js/aq-astro-glyph-loader.js'),/aq-classical-glyphs\.js\?v=sha256-/);
  assert.match(read('assets/js/aq-astro-glyph-loader.js'),/reading-glyph-headings\.js\?v=sha256-/);
 });
+
+test('planet leader reaches its own outline; degree marker and hit target stay intact',()=>{
+ const source=read('assets/js/aq-classical-glyphs.js').replace('root.AqeeqGlyphs={','root.connectPlanetForTest=connectPlanet;root.AqeeqGlyphs={');
+ const w={dispatchEvent(){}};
+ vm.runInNewContext(source,{window:w,document:{readyState:'loading',addEventListener(){}},CustomEvent:class{}});
+ const make=(attrs={})=>({attrs,style:{setProperty(k,v){this[k]=v}},getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=String(v)},hasAttribute(k){return k in this.attrs}});
+ const tick=make({x1:'0',y1:'3',x2:'10',y2:'3'}),link=make({x1:'10',y1:'3',x2:'15',y2:'3'}),ring=make(),hit=make({r:'22'}),halo=make(),glyph=make({'data-aq-classic-path':'mercury'});
+ glyph.getBBox=()=>({width:8,height:5});
+ glyph.transform={baseVal:{consolidate:()=>({matrix:{}})}};
+ glyph.getTotalLength=()=>8;
+ glyph.getPointAtLength=i=>({matrixTransform:()=>({x:20+i,y:3})});
+ const g=make();
+ g.querySelector=s=>({'.swc-hit':hit,'.swc-ring':ring,'.swc-glyph':glyph,'.swc-halo':halo}[s.replace(':scope > ','')]);
+ g.querySelectorAll=()=>[tick,link];
+ w.connectPlanetForTest(g);
+ assert.equal(link.getAttribute('x2'),'18.80');
+ assert.equal(link.getAttribute('y2'),'3.00');
+ assert.equal(tick.getAttribute('x2'),'10');
+ assert.equal(hit.getAttribute('r'),'22');
+ assert.equal(ring.style.display,'none');
+ assert.equal(glyph.style.fill,'#1B1918');
+ assert.equal(g.getAttribute('data-aq-black-connected'),'1');
+});

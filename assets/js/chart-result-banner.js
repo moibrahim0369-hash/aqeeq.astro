@@ -419,7 +419,7 @@
     if(original){
       const w=Math.min(avail,bodyH*original.naturalWidth/original.naturalHeight);ctx.drawImage(original,(W-w)/2,y,w,bodyH);
       ctx.save();ctx.translate(W/2,y+bodyH/2);ctx.rotate(-Math.PI/7);
-      ctx.globalAlpha=.085;ctx.fillStyle='#6A2038';ctx.font='700 136px Amiri,Arial';ctx.fillText('عقيق أسترو',0,0);ctx.restore();
+      ctx.globalAlpha=svg?.matches('.nd-wheel,.aq-wheel-svg,#swc-svg')||svg?.querySelector('g.swc-pl[data-k]')? .015 : .085;ctx.fillStyle='#6A2038';ctx.font='700 136px Amiri,Arial';ctx.fillText('عقيق أسترو',0,0);ctx.restore();
     }else if(relationData){
       const gap=14,tile=(avail-2*gap)/3;
       const cells=[{name:relationData.nb,n:relationData.p2,caption:'رقم المسار'},
