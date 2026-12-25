@@ -344,3 +344,6 @@
     boot();
   }
 })();
+
+/* Legacy studio does not mount the public navigation. */
+if(location.pathname.startsWith('/studio/')){(function(){if(window.__aqGlyphLoaderQueued||window.__aqGlyphLoaderStarted)return;window.__aqGlyphLoaderQueued=true;const x=document.createElement('script');x.src='/assets/js/aq-astro-glyph-loader.js?v=sha256-84643be53a2820c8';(document.head||document.documentElement).append(x);})();}

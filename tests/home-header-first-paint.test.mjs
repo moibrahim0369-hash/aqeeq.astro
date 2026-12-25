@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {test} from 'node:test';
 import './bell-notifications.test.cjs';
+import './classical-astro-glyphs.test.mjs';
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const report = fs.readFileSync(new URL('../assets/css/report-2027-landing.css', import.meta.url), 'utf8');
