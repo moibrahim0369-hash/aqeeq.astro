@@ -24,3 +24,16 @@ test('both Join button shine layers are disabled before any legacy styles load',
   assert.match(style[1], /\.aqh-join::before,html body header\.aqh-header \.aqh-join::after\{animation:none!important;content:none!important;display:none!important\}/);
   assert.ok(style.index < html.indexOf('<link rel="stylesheet"'));
 });
+
+test('approved menu keeps a plain crescent and tool shelf uses matching editorial icons',()=>{
+ const native=fs.readFileSync(new URL('../assets/js/web-navigation.js', import.meta.url),'utf8');
+ const publicHeader=fs.readFileSync(new URL('../assets/js/public-forecast-header.js', import.meta.url),'utf8');
+ for(const source of [native,publicHeader]){
+  assert.ok(source.includes('aq-approved-drawer-v2'));
+  assert.ok(!source.includes('M20 15A8 8 0 0 1 9 4a8.4 8.4 0 1 0 11 11Zm-4-8h5m-2.5-2.5v5'));
+ }
+ const section=html.match(/<section id="aq-home-tool-shortcuts"[\s\S]*?<\/section>/)?.[0];assert.ok(section);
+ const links=[...section.matchAll(/<a class="aq-tool-shelf-card"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(links,['/tree-of-life/','/gene-keys/','/saju/','/saju/','/nine-star-ki/','/zi-wei-dou-shu/','/vedic-sade-sati/','/vedic-marriage-match/','/vedic-dasha/','/vedic-nakshatra/','/vedic-d10-dashamsha/']);
+ assert.equal([...section.matchAll(/<h3 class="aq-tool-shelf-title"[^>]*>/g)].length,11);
+});
