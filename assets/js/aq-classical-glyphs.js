@@ -78,6 +78,89 @@ function connectPlanet(g){
       g.setAttribute('data-aq-black-connected','1');g.style.cursor='pointer';
   }catch(e){/* Unsupported or still-detached SVG: leave its original shape intact. */}
 }
+// Legacy/fallback wheels and the inner synastry layer use text markers
+// instead of the shared sky renderer. Apply the same exact outline here,
+// keeping their hit areas and actual chart positions. A small gold underline
+// distinguishes the second person/event without bringing back round badges.
+const plainSelector='g.aq-wheel-planet,g.nd-pl:not(.swc-pl),svg.nd-wheel-sky > g:not(.swc-pl)';
+function plainPlanet(g){
+  if(g.hasAttribute('data-aq-plain-planet'))return;
+  const legacy=g.matches('g.aq-wheel-planet'),natal=g.matches('g.nd-pl:not(.swc-pl)');
+  const t=g.querySelector(legacy?':scope > text.aq-wheel-planet-glyph':natal?':scope > text.nd-pg':':scope > text');
+  const circle=g.querySelector(legacy?':scope > circle.aq-wheel-planet-dot':natal?':scope > circle.nd-pc':':scope > circle[fill="#B8892B"]');
+  if(!t||!circle)return;
+  const symbol=(t.textContent||'').trim().replace(/[\uFE0E\uFE0F]/g,''),key=Object.keys(D.chars).find(k=>D.chars[k]===symbol&&!/^s\d+$/.test(k));
+  if(!key||!D.paths[symbol])return;
+  const cx=+circle.getAttribute('cx'),cy=+circle.getAttribute('cy'),r=+circle.getAttribute('r');
+  if(!Number.isFinite(cx+cy+r)||r<=0)return;
+  const size=natal?32:Math.min(23,r*1.95),second=!legacy&&!natal||g.matches('.person-b,.aq-wheel-marker');
+  const path=document.createElementNS(NS,'path');
+  path.setAttribute('class','aq-planet-plain-glyph');path.setAttribute('data-aq-classic-path',key);path.setAttribute('d',D.paths[symbol]);
+  path.setAttribute('transform','translate('+(cx-size/2)+' '+(cy-size/2)+') scale('+size/24+')');
+  path.setAttribute('aria-hidden','true');
+  path.style.setProperty('fill','#1B1918','important');path.style.setProperty('stroke','none','important');path.style.setProperty('pointer-events','none');
+  // Keep the text and the full original focus/tap area available to the renderer.
+  t.style.setProperty('opacity','0','important');circle.style.setProperty('fill','transparent','important');circle.style.setProperty('stroke','none','important');circle.style.setProperty('pointer-events','all','important');
+  g.insertBefore(path,t.nextSibling);
+  if(second){
+    const dash=document.createElementNS(NS,'line');dash.setAttribute('x1',cx-3);dash.setAttribute('x2',cx+3);dash.setAttribute('y1',cy+size*.45+1);dash.setAttribute('y2',cy+size*.45+1);
+    dash.setAttribute('class','aq-planet-inner-dash');dash.setAttribute('stroke','#B8892B');dash.setAttribute('stroke-width','1.4');dash.setAttribute('stroke-linecap','round');dash.setAttribute('pointer-events','none');dash.setAttribute('aria-hidden','true');g.append(dash);
+  }
+  if(natal){
+    const line=g.querySelector(':scope > line.nd-tk'),halo=g.querySelector(':scope > line.nd-tkh');
+    if(line&&halo)try{
+      const x=+line.getAttribute('x2'),y=+line.getAttribute('y2'),m=path.transform.baseVal.consolidate().matrix,total=path.getTotalLength(),samples=Math.max(2,Math.ceil(total/.35));let best=null,dist=Infinity;
+      for(let i=0;i<=samples;i++){const p=path.getPointAtLength(total*i/samples).matrixTransform(m),d=Math.hypot(p.x-x,p.y-y);if(d<dist){dist=d;best=p}}
+      if(best&&dist>1.2)for(const l of [line,halo]){l.setAttribute('x1',(best.x+(x-best.x)*1.2/dist).toFixed(2));l.setAttribute('y1',(best.y+(y-best.y)*1.2/dist).toFixed(2));}
+      line.style.setProperty('stroke','#504A47','important');line.style.setProperty('stroke-width','1.2','important');
+    }catch(e){/* Original true-position leader remains usable. */}
+  }
+  g.setAttribute('data-aq-plain-planet','1');
+  // The actual inner ring is still visibly distinct, so describe it accurately.
+  const legend=g.closest('svg')?.parentElement?.querySelector('.aq-wheel-legend');
+  if(legend)for(const n of legend.querySelectorAll('span'))for(const txt of n.childNodes)if(txt.nodeType===3){const v=txt.nodeValue.replace('الدوائر الذهبية','الرموز ذات الخط الذهبي').replace('الطرف الأول · بورجوندي','الطرف الأول · الحلقة الخارجية').replace('الطرف الثاني · ذهبي برونزي','الطرف الثاني · الرموز ذات الخط الذهبي');if(v!==txt.nodeValue)txt.nodeValue=v;}
+  const desc=g.closest('svg')?.querySelector(':scope > desc');if(desc?.textContent.includes('الشخص الأول بالذهب والشخص الثاني بالعقيق'))desc.textContent=desc.textContent.replace('الشخص الأول بالذهب والشخص الثاني بالعقيق','الشخص الأول في الحلقة الخارجية والشخص الثاني برموز ذات خط ذهبي');
+}
+// Spread only the second chart's label positions when planets are close.
+// Keep the original inner-ring anchors and aspect geometry; a short gold
+// leader makes any displaced label traceable back to its true plotted point.
+function spaceInnerPlanets(svg){
+  if(!svg||svg.hasAttribute('data-aq-inner-spaced'))return;
+  const items=[...svg.querySelectorAll(':scope > g[data-aq-plain-planet]:not(.nd-pl):not(.aq-wheel-planet)')].map(g=>{
+    const circle=g.querySelector(':scope > circle[fill="#B8892B"]'),path=g.querySelector(':scope > .aq-planet-plain-glyph'),dash=g.querySelector(':scope > .aq-planet-inner-dash');
+    if(!circle||!path||!dash)return null;
+    const x=+circle.getAttribute('cx'),y=+circle.getAttribute('cy'),r=Math.hypot(x-270,y-270),a=(Math.atan2(y-270,x-270)*180/Math.PI+360)%360;
+    return {g,circle,path,dash,x,y,r,a,disp:a,size:Math.min(23,+circle.getAttribute('r')*1.95)};
+  }).filter(Boolean).sort((a,b)=>a.a-b.a);
+  if(items.length<2)return;
+  // Cut at the largest gap, then keep the actual ordering in unwrapped
+  // angular coordinates. Signed gaps also handle tightly clustered labels.
+  let largest=-1,cut=0;
+  for(let i=0;i<items.length;i++){const gap=(items[(i+1)%items.length].a-items[i].a+360)%360;if(gap>largest){largest=gap;cut=(i+1)%items.length;}}
+  items.push(...items.splice(0,cut));
+  for(let i=1;i<items.length;i++)while(items[i].disp<items[i-1].disp)items[i].disp+=360;
+  for(let rep=0;rep<300;rep++){let moved=false;for(let i=0;i<items.length;i++){
+    const a=items[i],b=items[(i+1)%items.length],gap=b.disp-a.disp+(i===items.length-1?360:0);
+    if(gap<17-.05){const delta=(17-gap)/2+.02;a.disp-=delta;b.disp+=delta;moved=true;}
+  }if(!moved)break;}
+  for(const item of items){
+    const {g,circle,path,dash,x,y,r,disp,size}=item,a=disp*Math.PI/180,nx=270+r*Math.cos(a),ny=270+r*Math.sin(a),distance=Math.hypot(nx-x,ny-y);
+    if(distance<.5)continue;
+    g.setAttribute('data-aq-true-x',x);g.setAttribute('data-aq-true-y',y);
+    circle.setAttribute('cx',nx);circle.setAttribute('cy',ny);
+    path.setAttribute('transform','translate('+(nx-size/2)+' '+(ny-size/2)+') scale('+size/24+')');
+    dash.setAttribute('x1',nx-3);dash.setAttribute('x2',nx+3);dash.setAttribute('y1',ny+size*.45+1);dash.setAttribute('y2',ny+size*.45+1);
+    // Keep the true position visible as a small tick, only when displacing a symbol.
+    if(distance>size*.35)try{
+      const m=path.transform.baseVal.consolidate().matrix,total=path.getTotalLength(),samples=Math.max(2,Math.ceil(total/.35));let best=null,dist=Infinity;
+      for(let i=0;i<=samples;i++){const p=path.getPointAtLength(total*i/samples).matrixTransform(m),d=Math.hypot(p.x-x,p.y-y);if(d<dist){dist=d;best=p}}
+      if(best&&dist>1.2){
+        const l=document.createElementNS(NS,'line');l.setAttribute('x1',x);l.setAttribute('y1',y);l.setAttribute('x2',best.x+(x-best.x)*1.2/dist);l.setAttribute('y2',best.y+(y-best.y)*1.2/dist);l.setAttribute('stroke','#B8892B');l.setAttribute('stroke-width','.9');l.setAttribute('stroke-linecap','round');l.setAttribute('pointer-events','none');l.setAttribute('aria-hidden','true');g.insertBefore(l,circle);
+      }
+    }catch(e){/* The original aspect anchor remains unchanged. */}
+  }
+  svg.setAttribute('data-aq-inner-spaced','1');
+}
 function scan(node){if(!node)return;if(node.nodeType===3){markText(node);return;}if(node.nodeType!==1&&node.nodeType!==9&&node.nodeType!==11)return;
  if(node.nodeType===1&&node.matches(skip))return;if(node.nodeType===1&&node.localName==='path')replacePath(node);
  if(node.nodeType===1&&node.localName==='svg'&&node.closest('.nd-as,.nd-rg'))replaceAspectSVG(node);
@@ -86,6 +169,10 @@ function scan(node){if(!node)return;if(node.nodeType===3){markText(node);return;
  node.querySelectorAll?.('path[d]:not([data-aq-classic-path])').forEach(replacePath);
  if(node.nodeType===1){const group=node.closest('g.swc-pl[data-k]');if(group)connectPlanet(group);}
  node.querySelectorAll?.('g.swc-pl[data-k]:not([data-aq-black-connected])').forEach(connectPlanet);
+ if(node.nodeType===1){const group=node.closest(plainSelector);if(group)plainPlanet(group);}
+ node.querySelectorAll?.(plainSelector).forEach(plainPlanet);
+ if(node.nodeType===1){const svg=node.closest('svg.nd-wheel-sky');if(svg)spaceInnerPlanets(svg);}
+ node.querySelectorAll?.('svg.nd-wheel-sky').forEach(spaceInnerPlanets);
  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);while(walker.nextNode())markText(walker.currentNode);
 }
 let waiting=new Set(),pending=false;

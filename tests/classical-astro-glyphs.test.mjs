@@ -40,3 +40,21 @@ test('planet leader reaches its own outline; degree marker and hit target stay i
  assert.equal(glyph.style.fill,'#1B1918');
  assert.equal(g.getAttribute('data-aq-black-connected'),'1');
 });
+
+test('fallback and second-layer planets retain invisible hit targets and the same outline',()=>{
+ const source=read('assets/js/aq-classical-glyphs.js').replace('root.AqeeqGlyphs={','root.plainPlanetForTest=plainPlanet;root.AqeeqGlyphs={');
+ const make=(attrs={})=>({attrs,style:{setProperty(k,v){this[k]=v}},getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=String(v)},hasAttribute(k){return k in this.attrs}});
+ const w={dispatchEvent(){}}, created=[];
+ vm.runInNewContext(source,{window:w,document:{readyState:'loading',addEventListener(){},createElementNS(ns,type){const n=make();n.type=type;created.push(n);return n}},CustomEvent:class{}});
+ const t=make();t.textContent='☿';const circle=make({cx:'270',cy:'182',r:'10',fill:'#B8892B'});
+ const group=make();group.matches=()=>false;group.querySelector=s=>s.includes('circle')?circle:t;group.insertBefore=()=>{};group.append=()=>{};group.closest=()=>null;
+ w.plainPlanetForTest(group);
+ assert.equal(group.getAttribute('data-aq-plain-planet'),'1');
+ assert.equal(created[0].getAttribute('data-aq-classic-path'),'mercury');
+ assert.equal(created[0].style.fill,'#1B1918');
+ assert.equal(circle.style.fill,'transparent');
+ assert.equal(circle.style.stroke,'none');
+ assert.equal(circle.style['pointer-events'],'all');
+ assert.equal(t.style.opacity,'0');
+ assert.equal(created[1].getAttribute('class'),'aq-planet-inner-dash');
+});
