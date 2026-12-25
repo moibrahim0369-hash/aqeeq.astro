@@ -346,4 +346,4 @@
 })();
 
 /* Legacy studio does not mount the public navigation. */
-if(location.pathname.startsWith('/studio/')){(function(){if(window.__aqGlyphLoaderQueued||window.__aqGlyphLoaderStarted)return;window.__aqGlyphLoaderQueued=true;const x=document.createElement('script');x.src='/assets/js/aq-astro-glyph-loader.js?v=sha256-491a865f37f81862';(document.head||document.documentElement).append(x);})();}
+if(location.pathname.startsWith('/studio/')){(function(){if(window.__aqGlyphLoaderQueued||window.__aqGlyphLoaderStarted)return;window.__aqGlyphLoaderQueued=true;const x=document.createElement('script');x.src='/assets/js/aq-astro-glyph-loader.js?v=sha256-a6561cb3c34be052';(document.head||document.documentElement).append(x);})();}
