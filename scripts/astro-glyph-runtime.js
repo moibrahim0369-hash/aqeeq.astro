@@ -49,12 +49,43 @@ function replaceAspectSVG(svg){
  const path=document.createElementNS(NS,'path');path.setAttribute('d',D.paths[char(k)]);path.setAttribute('fill','currentColor');path.setAttribute('stroke','none');path.setAttribute('data-aq-classic-path',k);
  svg.setAttribute('data-aq-classic-aspect',k);svg.replaceChildren(path);
 }
+// Traditional black planet glyphs; link each true-position marker to the
+// nearest point on its own outline. Keep the invisible tap target intact.
+function connectPlanet(g){
+  if(g.hasAttribute('data-aq-black-connected'))return;
+  try{
+      const hit=g.querySelector(':scope > .swc-hit'),ring=g.querySelector(':scope > .swc-ring'),glyph=g.querySelector(':scope > .swc-glyph'),halo=g.querySelector(':scope > .swc-halo'),lines=g.querySelectorAll(':scope > line');
+      if(!hit||!ring||!glyph||!halo||lines.length!==2||!glyph.hasAttribute('data-aq-classic-path'))return;
+      const b=glyph.getBBox(),m=glyph.transform.baseVal.consolidate()?.matrix;
+      if(!m||!b.width||!b.height)return;
+      const link=lines[1],x=+link.getAttribute('x1'),y=+link.getAttribute('y1');
+      // Find the nearest actual outline, not the glyph's imaginary bounding box.
+      // Keep a tiny visible gap so the connector does not obscure the symbol.
+      const total=glyph.getTotalLength(),samples=Math.max(2,Math.ceil(total/.35));
+      let best=null,dist=Infinity;
+      for(let i=0;i<=samples;i++){
+        const p=glyph.getPointAtLength(total*i/samples).matrixTransform(m);
+        const d=Math.hypot(p.x-x,p.y-y);
+        if(d<dist){dist=d;best=p}
+      }
+      if(!best||dist<=1.2)return;
+      link.setAttribute('x2',(best.x+(x-best.x)*1.2/dist).toFixed(2));
+      link.setAttribute('y2',(best.y+(y-best.y)*1.2/dist).toFixed(2));
+      link.setAttribute('stroke','#504A47');link.setAttribute('stroke-width','1.2');link.setAttribute('stroke-opacity','.86');link.setAttribute('stroke-linecap','round');link.setAttribute('data-aq-planet-link','1');
+      glyph.setAttribute('stroke','#1B1918');glyph.style.setProperty('fill','#1B1918','important');glyph.style.setProperty('stroke','none','important');
+      halo.style.setProperty('fill','#FFFDF9','important');halo.style.setProperty('stroke','#FFFDF9','important');
+      ring.style.setProperty('display','none','important');
+      g.setAttribute('data-aq-black-connected','1');g.style.cursor='pointer';
+  }catch(e){/* Unsupported or still-detached SVG: leave its original shape intact. */}
+}
 function scan(node){if(!node)return;if(node.nodeType===3){markText(node);return;}if(node.nodeType!==1&&node.nodeType!==9&&node.nodeType!==11)return;
  if(node.nodeType===1&&node.matches(skip))return;if(node.nodeType===1&&node.localName==='path')replacePath(node);
  if(node.nodeType===1&&node.localName==='svg'&&node.closest('.nd-as,.nd-rg'))replaceAspectSVG(node);
  node.querySelectorAll?.('.nd-as svg,.nd-rg svg').forEach(replaceAspectSVG);
  // Inspect only SVG path values with known glyph geometry; no decorative artwork is rewritten.
  node.querySelectorAll?.('path[d]:not([data-aq-classic-path])').forEach(replacePath);
+ if(node.nodeType===1){const group=node.closest('g.swc-pl[data-k]');if(group)connectPlanet(group);}
+ node.querySelectorAll?.('g.swc-pl[data-k]:not([data-aq-black-connected])').forEach(connectPlanet);
  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);while(walker.nextNode())markText(walker.currentNode);
 }
 let waiting=new Set(),pending=false;
