@@ -100,3 +100,6 @@
   script.src = '/assets/js/public-guide-footer.js?v=1';
   document.head.append(script);
 })();
+
+/* Shared classical astrological symbols. */
+(function(){if(window.__aqGlyphLoaderQueued||window.__aqGlyphLoaderStarted)return;window.__aqGlyphLoaderQueued=true;const x=document.createElement('script');x.src='/assets/js/aq-astro-glyph-loader.js?v=sha256-84643be53a2820c8';x.onerror=()=>{window.__aqGlyphLoaderQueued=false;};(document.head||document.documentElement).append(x);})();
