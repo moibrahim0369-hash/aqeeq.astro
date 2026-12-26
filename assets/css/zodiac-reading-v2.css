@@ -59,3 +59,7 @@
 }
 .aq-zr-rail{scrollbar-width:none}
 .aq-zr-rail::-webkit-scrollbar{display:none}
+/* Small direct forecast entry on existing trait pages; their original content remains intact. */
+html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #dbcbb2;border-radius:9px;padding:5px 10px;margin-block:7px;color:#67243c!important;background:#fff;font:700 .86rem/1.5 Cairo,Arial,sans-serif;text-decoration:none}
+html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link:hover{background:#f5f1eb}
+html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link:focus-visible{outline:2px solid #67243c;outline-offset:2px}

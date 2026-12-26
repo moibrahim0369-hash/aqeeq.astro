@@ -42,3 +42,11 @@ test('current tropical calculations yield different house context for every sign
  context.onmessage({data:{stamp:NaN,index:6}});
  assert.ok(context.result.error);
 });
+test('native trait pages carry an explicit direct link to their own daily forecast',()=>{
+ for(const [sign] of SIGNS){
+  const html=read('signs/'+sign+'/index.html');
+  assert.ok(html.includes('class="aq-zr-traits-link" href="/signs/'+sign+'/today/"'));
+  assert.ok(html.includes('class="aq-tp-title"'));
+  assert.ok(html.includes('rel="canonical" href="https://aqeeqastro.com/signs/'+sign+'/"'));
+ }
+});
