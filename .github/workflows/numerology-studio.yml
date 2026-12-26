@@ -1,0 +1,25 @@
+name: Numerology studio checks
+on:
+  pull_request:
+    paths:
+      - 'numerology-studio/**'
+      - 'assets/js/life-path-expert.js'
+      - 'tests/numerology-studio*'
+      - '.github/workflows/numerology-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  numerology-studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/numerology-studio.test.mjs
+      - run: node tests/life-path-expert-entry.test.cjs
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/numerology-studio-browser.mjs
