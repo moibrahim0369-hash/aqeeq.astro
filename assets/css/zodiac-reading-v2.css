@@ -1,0 +1,65 @@
+/* Scoped to the 48 public Western zodiac forecast routes. */
+@layer aq-ivory-first {
+ body:has([data-aq-sign-page-v2]){background:#fff!important}
+ body:has([data-aq-sign-page-v2]) [data-aq-sign-page-v2]{color:#242424}
+ body:has([data-aq-sign-page-v2]) :is(.sgt-main,.aq-fw-related,.aq-fw-related-card,.aq-fw-siblings a,#dfx-sheet.aq-fw-modern-day .dfx-acc .dfx-ac){background:#fff!important;border-color:#e3e3e3!important}
+ body:has([data-aq-sign-page-v2]) [data-aq-sign-page-v2] .af-period-nav{background:#f5f5f5!important;border-radius:10px;padding:4px;gap:4px;margin:0}
+ body:has([data-aq-sign-page-v2]) [data-aq-sign-page-v2] .af-period-nav>a{background:transparent!important;color:#505050!important;border:1px solid transparent!important;border-radius:7px;min-height:44px;box-shadow:none}
+ body:has([data-aq-sign-page-v2]) [data-aq-sign-page-v2] .af-period-nav>a[aria-current]{background:white!important;border-color:#dfd8cd!important;color:#64273b!important;box-shadow:0 1px 5px #0000000b}
+}
+[data-aq-sign-page-v2]{width:min(100% - 28px,695px);margin:8px auto 18px;color:#252525;font-family:Cairo,system-ui,sans-serif;direction:rtl}
+.aq-zr-heading{display:grid;grid-template-columns:minmax(0,1fr) 106px;align-items:center;gap:12px;padding:10px 4px 14px;border-bottom:1px solid #e5e5e5}
+.aq-zr-heading strong{display:block;font-size:clamp(1.35rem,5.7vw,2.15rem);font-weight:800;line-height:1.5;color:#651f38}
+.aq-zr-heading time,.aq-zr-heading span{display:block;font-size:clamp(.76rem,3.2vw,.95rem);color:#555;line-height:1.7}
+.aq-zr-heading img{width:min(100%,106px);height:auto;aspect-ratio:1}
+.aq-zr-meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:13px 0 3px}
+.aq-zr-meta div{padding:3px 5px;text-align:center;border-inline-end:1px solid #e9e9e9;min-width:0}
+.aq-zr-meta div:last-child{border:0}
+.aq-zr-meta dt{font-size:clamp(.62rem,2.5vw,.82rem);line-height:1.4;color:#757575}
+.aq-zr-meta dd{font-size:clamp(.71rem,2.9vw,.93rem);font-weight:700;color:#303030;margin:3px 0 0;line-height:1.4;overflow-wrap:anywhere}
+.aq-zr-tradition{font-size:.68rem;color:#737373;margin:5px 2px 10px;line-height:1.7}
+.aq-zr-rail{display:flex;align-items:stretch;gap:6px;padding:8px 7px;margin:11px 0 17px;background:#fff;border:1px solid #e5e1dc;border-radius:15px;box-shadow:0 8px 14px -7px #4c3b2b42,0 2px 6px #3e372812;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:thin;cursor:grab}
+.aq-zr-rail a{flex:1 0 58px;min-width:58px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border-radius:9px;border:1px solid transparent;text-decoration:none;color:#555;font-size:.75rem;white-space:nowrap;padding:4px 2px;user-select:none;-webkit-user-drag:none;transition:background .2s,border-color .2s,transform .18s,color .18s}
+.aq-zr-rail a img{pointer-events:none;display:block}
+.aq-zr-rail a[aria-current]{border-color:#d2b784;background:#f9f5eb;color:#67233e;font-weight:800;box-shadow:0 2px 5px #8e755522}
+.aq-zr-rail a:hover{background:#faf8f3}
+.aq-zr-rail a:active{transform:scale(.95)}
+.aq-zr-rail a:focus-visible{outline:2px solid #7c3150;outline-offset:-3px}
+.aq-zr-rail.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.aq-zr-rail.dragging a{opacity:.85}
+.aq-zr-sky{border-top:1px solid #dedede;margin:20px 0;padding:18px 0;color:#333;background:#fff;font-family:Cairo,system-ui,sans-serif}
+.aq-zr-sky h2{font-size:clamp(1.15rem,4.4vw,1.45rem);color:#292929;margin:0 0 6px;line-height:1.6}
+.aq-zr-sky p{margin:0 0 10px;font-size:.86rem;line-height:1.9}
+.aq-zr-sky [data-aq-zr-status]{font-size:.77rem;color:#666}
+.aq-zr-sky article{border-block-start:1px solid #eee;padding:12px 0}
+.aq-zr-sky article h3{font-size:1rem;color:#68273b;margin:0 0 3px}
+.aq-zr-sky article small{display:block;color:#666;font-size:.76rem;line-height:1.8;margin-bottom:5px}
+.aq-zr-sky a,.aq-zr-sky button{font-size:.86rem;color:#68273b;font-weight:700}
+.aq-zr-sky button{min-height:44px;border:1px solid #d8c9bb;border-radius:7px;background:white;padding:6px 12px}
+.aq-zr-sky [hidden]{display:none!important}
+@media(max-width:480px){.aq-zr-heading{grid-template-columns:minmax(0,1fr) 93px;gap:8px}.aq-zr-heading img{width:93px}.aq-zr-rail{padding:7px 5px}.aq-zr-rail a{flex-basis:55px;min-width:55px}.aq-zr-rail a img{width:32px;height:32px}}
+@media(max-width:350px){.aq-zr-heading{grid-template-columns:minmax(0,1fr) 78px}.aq-zr-heading img{width:78px}.aq-zr-meta div{padding-inline:3px}}
+@media(prefers-reduced-motion:reduce){.aq-zr-rail{scroll-behavior:auto}.aq-zr-rail a{transition:none}}
+@layer aq-ivory-first {
+ body:has([data-aq-sign-page-v2]) .sgt-main>h1{background:white!important;border:0!important;border-bottom:1px solid #e4e4e4!important;border-radius:0!important;box-shadow:none!important;padding:5px 0 12px!important;font-size:clamp(1.17rem,4.3vw,1.5rem)!important;margin:5px 0 10px!important;color:#292929!important}
+ body:has([data-aq-sign-page-v2]) #signs #sg-editorial{background:white!important;border-color:#e1e1e1!important;box-shadow:none!important;border-radius:12px!important}
+ body:has([data-aq-sign-page-v2]) #dfx-sheet.aq-fw-modern-day .dfx-acc .dfx-ac{box-shadow:none!important}
+ body:has([data-aq-sign-page-v2]) .aq-fw-sheet{background:white!important}
+}
+@layer aq-ivory-first {
+ html.aq-ivory-preview:has([data-aq-sign-page-v2]){--paper:#fff;--ink:#292929;--sub:#555;--line:#e3e3e3}
+ html.aq-ivory-preview:has([data-aq-sign-page-v2]) body{background:#fff!important}
+ html.aq-ivory-preview:has([data-aq-sign-page-v2]) #dfx-sheet .dfx-s-body :is(.dfx-adv,.dfx-ac,.dfx-ac-h,.dfx-ac-b,.dfx-yes li){background:white!important;border-color:#e5e5e5!important}
+ html.aq-ivory-preview:has([data-aq-sign-page-v2]) .sgt-guide h2{font:700 clamp(1.15rem,4.6vw,1.48rem)/1.6 Cairo,Arial,sans-serif!important;color:#292929!important}
+}
+@layer aq-reader-editorial {
+ html.aq-ivory-preview:has([data-aq-sign-page-v2]) #dfx-sheet .aq-daily-heading{background:white!important;color:#292929!important;-webkit-text-fill-color:#292929!important;border:0!important;border-bottom:1px solid #e5e5e5!important;border-radius:0!important;box-shadow:none!important;align-self:stretch;text-align:start;padding:8px 0!important;font-size:clamp(1.08rem,4.5vw,1.4rem)!important}
+ html.aq-ivory-preview:has([data-aq-sign-page-v2]) #dfx-sheet .aq-daily-title-date{color:#666!important;-webkit-text-fill-color:#666!important;font-size:.78rem!important}
+ html.aq-ivory-preview:has([data-aq-sign-page-v2]) #dfx-sheet[data-reader-kind="daily"] .dfx-s-img{padding-top:8px!important}
+}
+.aq-zr-rail{scrollbar-width:none}
+.aq-zr-rail::-webkit-scrollbar{display:none}
+/* Small direct forecast entry on existing trait pages; their original content remains intact. */
+html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #dbcbb2;border-radius:9px;padding:5px 10px;margin-block:7px;color:#67243c!important;background:#fff;font:700 .86rem/1.5 Cairo,Arial,sans-serif;text-decoration:none}
+html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link:hover{background:#f5f1eb}
+html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link:focus-visible{outline:2px solid #67243c;outline-offset:2px}
