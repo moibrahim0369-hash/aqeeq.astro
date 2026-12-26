@@ -10,9 +10,9 @@
     'المهنة والمسؤوليات','الأصدقاء والمشروعات الجماعية','الراحة وما تحتاج إلى مراجعته'];
   var angles={0:'اقتران',60:'تسديس',90:'تربيع',120:'تثليث',180:'مقابلة'};
   var phaseNames=['محاق','هلال متزايد','تربيع أول','أحدب متزايد','بدر','أحدب متناقص','تربيع أخير','هلال متناقص'];
-  var fmt=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+  var fmt=new Intl.DateTimeFormat('ar-EG',{timeZone:window.AqForecastContextTimeZone,day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
   var number=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:1});
-  var dayFmt=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+  var dayFmt=new Intl.DateTimeFormat('ar-EG',{timeZone:window.AqForecastContextTimeZone,day:'numeric',month:'long',year:'numeric'});
   var norm=function(v){return (v%360+360)%360;};
   var fold=function(x,y){var d=norm(x-y);return Math.min(d,360-d);};
   var signOf=function(v){return Math.floor(norm(v)/30);};
