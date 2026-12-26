@@ -41,22 +41,10 @@ const ctx={window:root,document:doc,queueMicrotask,MutationObserver:class{observ
 vm.createContext(ctx);new vm.Script(fs.readFileSync(path.resolve(__dirname,'../assets/js/life-path-expert.js'),'utf8')).runInContext(ctx);
 const nav=out=>out.querySelector('[data-aq-life-expert-nav]'),panel=out=>out.querySelector('[data-aq-life-expert-panel]');
 (async()=>{
- await delay(15);assert.equal(nav(lp.out),null);assert.equal(requests,0);
- root.AqSession={user:{id:'admin'},isAdmin:true};doc.fire('aq:session');await delay(20);assert.equal(nav(lp.out),null);assert.equal(requests,1);
- owner=true;root.AqSession.user={id:'owner'};doc.fire('aq:session');await delay(20);assert.ok(nav(lp.out));assert.equal(nav(syn.out),null);
- // Simulate already loaded private DOM. Hash event removes it synchronously,
- // before the next owner RPC or any new result is mounted.
- panel(lp.out).append(Object.assign(doc.createElement('p'),{textContent:'private fixture'}));
- root.location.hash='#lifepath-compat';root.fire('hashchange');assert.equal(panel(lp.out),null);assert.equal(nav(lp.out),null);
- await delay(20);assert.ok(panel(syn.out));assert.equal(nav(lp.out),null);
- root.location.hash='#lifepath';root.fire('hashchange');assert.equal(panel(syn.out),null);
- await delay(20);assert.ok(panel(lp.out));assert.equal(nav(syn.out),null);
- // Same UID session refresh must erase immediately, then reauthorize.
- const oldPanel=panel(lp.out);doc.fire('aq:session');assert.equal(oldPanel.isConnected,false);await delay(20);assert.ok(panel(lp.out));
- // Pending async owner check for a prior native route cannot mount there.
- wait=45;root.location.hash='#lifepath-compat';root.fire('hashchange');await delay(5);
- root.location.hash='#lifepath';root.fire('hashchange');await delay(70);assert.ok(nav(lp.out));assert.equal(nav(syn.out),null);
- root.AqSession.user=null;root.AqSession.isAdmin=false;doc.fire('aq:session');
- assert.equal(nav(lp.out),null);assert.equal(nav(syn.out),null);
- console.log('PASS: guest/admin hidden, native hash switches both ways, old private panel erased synchronously, stale authorization checks canceled, same UID event clears, signout');
+ await delay(15);assert.ok(nav(lp.out));assert.equal(requests,0);assert.equal(nav(syn.out),null);
+ const original=panel(lp.out);doc.fire('aq:session');await delay(10);assert.equal(panel(lp.out),original);
+ root.location.hash='#lifepath-compat';root.fire('hashchange');assert.equal(panel(lp.out),null);await delay(20);assert.ok(nav(syn.out));
+ root.location.hash='#lifepath';root.fire('hashchange');assert.equal(panel(syn.out),null);await delay(20);assert.ok(nav(lp.out));
+ root.AqSession={user:null,isAdmin:false};doc.fire('aq:session');await delay(10);assert.ok(nav(lp.out));assert.equal(requests,0);
+ console.log('PASS: guest entry, native route switch, no owner RPC, auth-independent reading');
 })().catch(e=>{console.error(e);process.exitCode=1});
