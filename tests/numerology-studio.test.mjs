@@ -14,6 +14,6 @@ console.log('PASS: 12 paths, 13 chapters, dates, Arabic digits, public payload s
 
 import {readFileSync,readdirSync} from 'node:fs';
 const base=new URL('../assets/data/life-path-eg/v1/',import.meta.url);const all=new Map();let chapterCount=0;
-for(const n of paths){const {records}=JSON.parse(readFileSync(new URL('studio/'+n+'.json',base),'utf8'));assert.ok(records.every(r=>validRow(r,keys(n))));for(const row of records)all.set(row.source_version+'|'+row.reading_key,row);for(const [id] of chapters){assert.ok(selectChapter(records,n,id).length,'missing '+n+'/'+id);chapterCount++}}
+for(const n of paths){const {records}=JSON.parse(readFileSync(new URL('studio/'+n+'.json',base),'utf8'));assert.ok(records.every(r=>validRow(r,keys(n))));const coreWords=countWords(selectChapter(records,n,'core'));assert.ok(coreWords>=1500&&coreWords<=2500,'core word count '+n+': '+coreWords);for(const row of records)all.set(row.source_version+'|'+row.reading_key,row);for(const [id] of chapters){assert.ok(selectChapter(records,n,id).length,'missing '+n+'/'+id);chapterCount++}}
 for(const p of readdirSync(base,{recursive:true}).filter(p=>p.endsWith('.json')&&!p.startsWith('studio/'))){const {records}=JSON.parse(readFileSync(new URL(p,base),'utf8'));for(const row of records){assert.ok(validRow(row,[row.reading_key]));all.set(row.source_version+'|'+row.reading_key,row)}}
-assert.equal(all.size,748);assert.equal(chapterCount,156);console.log('PASS: 748 approved records, 156 nonempty chapter combinations');
+assert.equal(all.size,758);assert.equal(chapterCount,156);console.log('PASS: 758 records, 156 chapters, all 12 core chapters within word target');
