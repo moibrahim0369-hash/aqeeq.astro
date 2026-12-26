@@ -10,4 +10,10 @@ assert.equal(keys(99).length,0);
 const k='individual/studio/8/core',r={reading_key:k,source_version:newVersion,payload:{schemaVersion:1,readingKey:k,sourceVersion:newVersion,locale:'ar-EG',status:'approved',title:'اختبار',blocks:[{heading:'عنوان',paragraphs:['واحد اتنين تلاتة']}],questions:['سؤال؟']}};
 assert.ok(validRow(r,keys(8)));assert.equal(validRow(r,keys(1)),false);assert.equal(validRow({...r,payload:{...r.payload,status:'draft'}},keys(8)),false);assert.equal(selectChapter([r],8,'core').length,1);assert.equal(selectChapter([r],8,'love').length,0);assert.equal(countWords([r]),3);assert.equal(countWords([]),0);
 assert.equal(oldVersion,'life-path-editorial-v1');
-console.log('PASS: 12 paths, 13 chapters, dates, Arabic digits, private payload scope and word count');
+console.log('PASS: 12 paths, 13 chapters, dates, Arabic digits, public payload scope and word count');
+
+import {readFileSync,readdirSync} from 'node:fs';
+const base=new URL('../assets/data/life-path-eg/v1/',import.meta.url);const all=new Map();let chapterCount=0;
+for(const n of paths){const {records}=JSON.parse(readFileSync(new URL('studio/'+n+'.json',base),'utf8'));assert.ok(records.every(r=>validRow(r,keys(n))));for(const row of records)all.set(row.source_version+'|'+row.reading_key,row);for(const [id] of chapters){assert.ok(selectChapter(records,n,id).length,'missing '+n+'/'+id);chapterCount++}}
+for(const p of readdirSync(base,{recursive:true}).filter(p=>p.endsWith('.json')&&!p.startsWith('studio/'))){const {records}=JSON.parse(readFileSync(new URL(p,base),'utf8'));for(const row of records){assert.ok(validRow(row,[row.reading_key]));all.set(row.source_version+'|'+row.reading_key,row)}}
+assert.equal(all.size,748);assert.equal(chapterCount,156);console.log('PASS: 748 approved records, 156 nonempty chapter combinations');

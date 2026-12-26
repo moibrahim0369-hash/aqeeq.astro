@@ -1,7 +1,4 @@
-/* Owner-only entrance to the Life Path Egyptian expert reading.
- * This public entry module contains no private readings. No network access
- * to the private library until the explicitly-authorized owner opens it.
- */
+/* Public Egyptian reading entrance; authored public content is loaded on demand. */
 (function(root){
  'use strict';
  if(!root.document||root.AqLifeExpertEntry)return;
@@ -9,7 +6,7 @@
  const q=(r,s)=>r?.querySelector(s),qa=(r,s)=>r?[...r.querySelectorAll(s)]:[];
  const mk=(tag,cls,t)=>{const e=doc.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=String(t);return e};
  const supported=()=>/^\/(life-path|life-path-compatibility)\/?$/.test(root.location.pathname);
- const sessionId=()=>root.AqSession?.isAdmin===true?root.AqSession?.user?.id||'':'';
+ const sessionId=()=> 'public';
  const ready=out=>out?.isConnected&&!out.hidden&&out.hasAttribute('data-aq-num-ready')&&!out.hasAttribute('data-aq-num-pending')&&!out.hasAttribute('data-aq-num-resetting');
  const activeResult=()=>{
   if(!supported())return null;
@@ -94,20 +91,17 @@
    if(state.savedDisplay){const [v,p]=state.savedDisplay;if(v)state.list.style.setProperty('display',v,p);else state.list.style.removeProperty('display');state.savedDisplay=null}
   }
  }
- async function confirmOwner(uid){
-  if(!uid||sessionId()!==uid||!root.aqeeqSupabase?.rpc)return false;
-  try{const a=await root.aqeeqSupabase.rpc('is_matrix_expert_owner');return !a.error&&a.data===true&&sessionId()===uid}catch{return false}
- }
+ async function confirmOwner(){return true;}
  async function open(state){
   if(!same(state))return sync();
   selectTab(state,true);
   const epoch=++state.tabEpoch;
-  state.cleanup?.();state.cleanup=null;state.panel.replaceChildren(mk('p','aqlx-status','جارٍ التحقق من صلاحية الخبير…'));
+  state.cleanup?.();state.cleanup=null;state.panel.replaceChildren(mk('p','aqlx-status','جارٍ فتح القراءة المصرية…'));
   const alive=()=>same(state)&&state.active&&state.tabEpoch===epoch;
   try{
    if(!await confirmOwner(state.uid)||!alive()){if(alive())erase(state);return;}
    // The owner gate is checked before the lazily loaded session UI.
-   if(!moduleLoad)moduleLoad=import('/assets/js/life-path-expert-session.js?v=sha256-5fc3b4bed94eb0c1').catch(e=>{moduleLoad=null;throw e});
+   if(!moduleLoad)moduleLoad=import('/assets/js/life-path-expert-session.js?v=public-1').catch(e=>{moduleLoad=null;throw e});
    await moduleLoad;
    if(!alive())return;
    const cleanup=await root.AqLifeExpertSession.mount(state.panel,{out:state.out,list:state.list,ownerCheck:async()=>alive(),getPlan:(out,item)=>root.AqLifeEditorialPlan.collect(out,item),stillCurrent:alive});
@@ -133,13 +127,14 @@
   current=state;a.list.before(nav,studioLink,panel);
  }
  function sync(force=false){
+  addGuideLink();
   if(!supported()){if(current)erase(current);return;}
   const uid=sessionId(),a=activeResult();
   if(!uid||!a){revision++;authCheck=null;if(current)erase(current);return}
   const signature=hashSnapshot(a.list);
   if(!signature){if(current)erase(current);return;}
   if(current&&same(current)){
-   if(force){const state=current;confirmOwner(uid).then(ok=>{if(current===state&&!ok)erase(state)})}
+   if(force){/* Public content: no authentication needed. */}
    return;
   }
   if(current)erase(current);
@@ -152,8 +147,9 @@
    mountGate(a,uid,signature);
   });
  }
+ function addGuideLink(){const guide=doc.querySelector?.('.aq-life-new-guide');if(guide&&!guide.querySelector('.aqlx-studio-link')){const a=mk('a','aqlx-studio-link','دليل مسارات الحياة الكامل • استوديو اللايف');a.href='/numerology-studio/';guide.append(a)}}
  function schedule(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;sync()})}
- function sessionChanged(){revision++;authCheck=null;if(current)erase(current);sync(true)}
+ function sessionChanged(){schedule()}
  doc.addEventListener('aq:session',sessionChanged);doc.addEventListener('aq:admin',sessionChanged);
  doc.addEventListener('submit',e=>{if(['lpform','synastry-form'].includes(e.target?.id)&&current){revision++;authCheck=null;erase(current)}},true);
  root.addEventListener('hashchange',()=>{

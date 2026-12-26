@@ -1,6 +1,4 @@
-/* AQEEQ ASTRO · private Egyptian readings. This module contains no reading body.
- * A section is loaded only after a fresh owner authorization. The editorial
- * planner selects the exact records from the native Life Path result. */
+/* AQEEQ ASTRO · public Egyptian readings, loaded by exact key from static files. */
 (function(root){
  'use strict';
  const DEFAULT_VERSION='life-path-editorial-v1';
@@ -33,22 +31,19 @@
    Promise.resolve(p).then(v=>settle(resolve,v),e=>settle(reject,e));
   });
  }
- async function fetchRecords(sb,plan,signal,verify){
-  const valid=validatedPlan(plan);if(!valid)throw Error('invalid plan');
-  const unique=[...new Set(valid.records.map(r=>r.key))],result=new Map();
-  for(let i=0;i<unique.length;i+=24){
-   if(signal.aborted||!await verify())throw Error('forbidden');
-   const keys=unique.slice(i,i+24);
-   const rq=sb.from('life_path_expert_dialect').select('reading_key,source_version,payload').eq('source_version',valid.version).in('reading_key',keys);
-   const response=await timeout(typeof rq.abortSignal==='function'?rq.abortSignal(signal):rq,signal);
-   if(response?.error||!Array.isArray(response?.data))throw Error('private library unavailable');
-   for(const row of response.data){
-    const key=row?.reading_key,p=keys.includes(key)?validPayload(row,key,valid.version):null;
-    if(p&&!result.has(key))result.set(key,p);
-   }
-  }
-  if(signal.aborted||!await verify())throw Error('forbidden');
-  return result;
+ async function fetchRecords(_unused,plan,signal,verify){
+  const valid=validatedPlan(plan);if(!valid||valid.version!==DEFAULT_VERSION)throw Error('invalid plan');
+  const unique=[...new Set(valid.records.map(r=>r.key))],result=new Map(),groups=new Map();
+  for(const k of unique){const parts=k.split('/'),shard=parts.slice(0,parts[0]==='individual'?2:3).join('/');if(!groups.has(shard))groups.set(shard,[]);groups.get(shard).push(k)}
+  await Promise.all([...groups].map(async ([shard,keys])=>{
+   if(signal.aborted||!await verify())throw Error('aborted');
+   const response=await timeout(root.fetch('/assets/data/life-path-eg/v1/'+shard+'.json',{signal,credentials:'same-origin'}),signal);
+   if(!response.ok)throw Error('public library unavailable');
+   const body=await timeout(response.json(),signal);
+   if(!Array.isArray(body.records))throw Error('public library unavailable');
+   for(const row of body.records){const key=row?.reading_key,p=keys.includes(key)?validPayload(row,key,valid.version):null;if(p&&!result.has(key))result.set(key,p)}
+  }));
+  if(signal.aborted||!await verify())throw Error('aborted');return result;
  }
  function renderReading(doc,p,ref){
   const a=mk(doc,'article','aqlx-reading');
@@ -69,15 +64,11 @@
  // section on close, recalc, result replacement or authorization loss.
  async function mount(panel,{out,list,ownerCheck,getPlan,stillCurrent}={}){
   if(!panel?.isConnected||!out?.isConnected||!list?.isConnected||!panel.closest('#lpresult,#syn-result')||!['lpresult','syn-result'].includes(out.id)||typeof ownerCheck!=='function'||typeof getPlan!=='function'||typeof stillCurrent!=='function')throw Error('invalid host');
-  const sb=root.aqeeqSupabase,uid=root.AqSession?.user?.id,doc=panel.ownerDocument;
-  if(!uid||root.AqSession?.isAdmin!==true||!sb?.from||!sb?.rpc)return ()=>{};
+  const sb=null,doc=panel.ownerDocument;
   mounts.get(panel)?.cleanup?.();
   let live=true;const states=new Set(),token={};mounts.set(panel,token);
-  const alive=()=>live&&mounts.get(panel)===token&&panel.isConnected&&out.isConnected&&list.isConnected&&stillCurrent()&&root.AqSession?.user?.id===uid&&root.AqSession?.isAdmin===true;
-  async function verify(){
-   if(!alive())return false;
-   try{const a=await sb.rpc('is_matrix_expert_owner');return !a.error&&a.data===true&&await ownerCheck()===true&&alive()}catch{return false}
-  }
+  const alive=()=>live&&mounts.get(panel)===token&&panel.isConnected&&out.isConnected&&list.isConnected&&stillCurrent();
+  async function verify(){return alive()&&await ownerCheck()===true&&alive()}
   function cancel(s){s.epoch++;s.pending?.abort();s.pending=null;s.content.replaceChildren();s.status.hidden=true;s.status.textContent='';s.state='idle';}
   function cleanup(){
    if(!live)return;live=false;for(const s of states)cancel(s);states.clear();
@@ -88,10 +79,10 @@
   // Remove private DOM before any asynchronous reauthorization.
   function sessionChanged(){cleanup();}
   token.cleanup=cleanup;
-  doc.addEventListener('aq:session',sessionChanged);doc.addEventListener('aq:admin',sessionChanged);
+
   if(!await verify()){cleanup();return cleanup;}
-  const h=mk(doc,'header','aqlx-intro');h.append(mk(doc,'h3','','وضع الخبير · القراءة المصرية'),mk(doc,'p','','القراءة الخاصة بجلساتك. افتح القسم اللي محتاجه؛ الأرقام هي نفسها اللي حسبتها خريطة مسار الحياة.'));
-  const host=mk(doc,'div','aqlx-list');host.setAttribute('aria-label','أقسام قراءة الخبير الخاصة');
+  const h=mk(doc,'header','aqlx-intro');h.append(mk(doc,'h3','','وضع الخبير · القراءة المصرية'),mk(doc,'p','','قراءة مصرية متاحة للجميع. افتح القسم اللي محتاجه؛ الأرقام هي نفسها اللي حسبتها خريطة مسار الحياة.'));
+  const host=mk(doc,'div','aqlx-list');host.setAttribute('aria-label','أقسام قراءة الخبير');
   let total=0;
   for(const item of [...list.querySelectorAll(':scope > .aqm-acc-item[data-aq-life-key]')]){
    const rawPlan=getPlan(out,item),initial=validatedPlan(rawPlan);
@@ -137,7 +128,7 @@
      content.replaceChildren(frag);setStatus('ready',initial.notices.length?'القراءات المتاحة المطابقة للبيانات الحالية.':'القراءة المصرية المطابقة.');
     }catch{
      if(!current())return;
-     content.replaceChildren();setStatus('error','تعذّر فتح القراءة الخاصة حاليًا. جرّب مرة تانية.');
+     content.replaceChildren();setStatus('error','تعذّر فتح القراءة حاليًا. جرّب مرة تانية.');
      const retry=mk(doc,'button','aqlx-close','إعادة المحاولة');retry.type='button';retry.addEventListener('click',()=>{cancel(s);load()});content.append(retry);
     }finally{if(s.epoch===e)s.pending=null;}
    }

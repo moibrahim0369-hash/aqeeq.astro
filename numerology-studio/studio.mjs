@@ -1,21 +1,22 @@
 import {paths,meta,chapters,keys,oldVersion,newVersion,parseNumber,selectChapter,validRow,countWords} from './model.mjs';
-import {supabase as sb} from '/supabase-client.js';
 const $=id=>document.getElementById(id), make=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x};
-let uid='',until=0,epoch=0,n=1,chapter='core',size=20,cache=new Map(),notes=new Map(),checks=new Map(),inflight=new Map(),current=[];
-const core=globalThis.AqeqLifePathCore; const lease=5*60*1000;
-function reset(message='تم قفل الاستوديو. سجّل الدخول بحساب المالك وأعد التحقق.'){
- epoch++;uid='';until=0;cache.clear();notes.clear();checks.clear();inflight.clear();current=[];$('studio').hidden=true;$('gate').hidden=false;$('gateMessage').textContent=message;$('gate').querySelector('h2').textContent='دخول المالك فقط';$('reading').replaceChildren();$('questions').replaceChildren();$('notes').value='';$('birth').value='';$('direct').value='';$('calcStatus').textContent='';document.body.classList.remove('live');$('live').textContent='وضع اللايف';
+let n=1,chapter='core',size=20,cache=new Map(),notes=new Map(),checks=new Map(),inflight=new Map(),current=[];
+const core=globalThis.AqeqLifePathCore;
+const authorized=()=>true;
+async function fetchNumber(num){
+ if(cache.has(num))return cache.get(num);
+ if(inflight.has(num))return inflight.get(num);
+ const p=(async()=>{const res=await fetch('/assets/data/life-path-eg/v1/studio/'+num+'.json',{credentials:'same-origin'});
+ if(!res.ok)throw Error('load');const body=await res.json();if(!Array.isArray(body.records))throw Error('load');
+ const allowed=keys(num),rows=body.records.filter(r=>validRow(r,allowed));cache.set(num,rows);return rows})();
+ inflight.set(num,p);try{return await p}finally{if(inflight.get(num)===p)inflight.delete(num)}
 }
-async function verify(){const e=epoch;try{const {data:s,error}=await sb.auth.getSession();if(e!==epoch)return false;const id=s?.session?.user?.id;if(error||!id){reset();return false}if(uid&&id!==uid){reset();return false}
-const a=await sb.rpc('is_matrix_expert_owner');if(e!==epoch)return false;if(a.error){if(uid===id&&Date.now()<until){$('status').textContent='الاتصال ضعيف؛ القراءة المحمّلة متاحة مؤقتًا داخل الجلسة.';return false}reset('تعذّر التحقق من الصلاحية. حاول تاني.');return false}if(a.data!==true){reset('الحساب ده مش مخوّل بفتح الاستوديو.');return false}uid=id;until=Date.now()+lease;return true}catch{if(e===epoch&&(!uid||Date.now()>=until))reset('الاتصال غير متاح للتحقق.');return false}}
-const authorized=()=>!!uid&&Date.now()<until;
-async function fetchNumber(num){if(cache.has(num)&&authorized())return cache.get(num);if(inflight.has(num))return inflight.get(num);const e=epoch;const p=(async()=>{if(!await verify()||e!==epoch)throw Error('authorization');const allowed=keys(num);const {data,error}=await sb.from('life_path_expert_dialect').select('reading_key,source_version,payload').in('reading_key',allowed).in('source_version',[oldVersion,newVersion]);if(error||!Array.isArray(data))throw Error('load');if(e!==epoch||!authorized())throw Error('expired');const rows=data.filter(r=>validRow(r,allowed));cache.set(num,rows);return rows})();inflight.set(num,p);try{return await p}finally{if(inflight.get(num)===p)inflight.delete(num)}}
 function updateButtons(){for(const b of $('numbers').children)b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n));for(const b of $('chapters').children)b.setAttribute('aria-pressed',String(b.dataset.id===chapter));const m=meta[paths.indexOf(n)];$('pathNumber').textContent=n;$('pathTitle').textContent=m[0];$('pathMeta').textContent='الحاكم العددي: '+m[1]+' | الأقرب نفسيًا: '+m[2]}
 const key=()=>n+'/'+chapter;
 function render(rows){current=selectChapter(rows,n,chapter);let c=chapters.find(x=>x[0]===chapter);$('chapterTitle').textContent=c[1];$('subtopics').textContent='محاور التوسعة المستهدفة: '+c[2].join(' • ');$('reading').replaceChildren();$('questions').replaceChildren();$('notes').value=notes.get(key())||'';const words=countWords(current);$('status').textContent=words?(words.toLocaleString('ar-EG')+' كلمة متاحة • '+(words<1500?'محتوى أولي، التوسعة لم تكتمل':'بلغ الحد الأدنى المستهدف؛ يحتاج مراجعة تحريرية')):'الفصل لسه محتاج كتابة؛ مفيش نص بديل مكرر.';$('copy').disabled=!words;
 for(const r of current){const p=r.payload;const section=make('section');section.append(make('h3',p.title),make('small',r.source_version===oldVersion?'من مكتبة الخبير الحالية':'إضافة خاصة بالاستوديو'));for(const b of p.blocks){const d=make('details');d.open=true;d.append(make('summary',b.heading));for(const t of b.paragraphs)d.append(make('p',t));section.append(d)}$('reading').append(section)}
 if(current.length){$('questions').append(make('h3','أسئلة اللايف'));const q=[...new Set(current.flatMap(r=>r.payload.questions))];q.forEach((t,i)=>{const label=make('label');label.className='question';const cb=make('input');cb.type='checkbox';const k=key()+'/'+i;cb.checked=!!checks.get(k);cb.addEventListener('change',()=>checks.set(k,cb.checked));label.append(cb,make('span',t));$('questions').append(label)})}}
-let seq=0;async function show(){if(!authorized()){reset();return}updateButtons();const s=++seq,num=n;current=[];$('reading').replaceChildren();$('questions').replaceChildren();$('notes').value=notes.get(key())||'';$('copy').disabled=true;$('chapterTitle').textContent=chapters.find(x=>x[0]===chapter)[1];$('subtopics').textContent='';$('status').textContent='جاري تحميل النص…';try{const rows=await fetchNumber(num);if(s===seq&&authorized()&&num===n)render(rows)}catch{if(s===seq&&authorized())$('status').textContent='تعذّر تحميل النص. جرّب تاني أو اختار رقم تم تحميله.'}}
+let seq=0;async function show(){updateButtons();const s=++seq,num=n;current=[];$('reading').replaceChildren();$('questions').replaceChildren();$('notes').value=notes.get(key())||'';$('copy').disabled=true;$('chapterTitle').textContent=chapters.find(x=>x[0]===chapter)[1];$('subtopics').textContent='';$('status').textContent='جاري تحميل النص…';try{const rows=await fetchNumber(num);if(s===seq&&authorized()&&num===n)render(rows)}catch{if(s===seq&&authorized())$('status').textContent='تعذّر تحميل النص. جرّب تاني أو اختار رقم تم تحميله.'}}
 function choose(num){if(!paths.includes(num)){$('calcStatus').textContent='اكتب رقم صحيح أكبر من صفر أو تاريخ ميلاد صالح.';return}n=num;show()}
 for(const x of paths){const b=make('button',x);b.dataset.n=x;b.onclick=()=>{choose(x);$('direct').value=x;$('calcStatus').textContent='تم اختيار المسار '+x};$('numbers').append(b)}
 for(const [id,title] of chapters){const b=make('button',title);b.dataset.id=id;b.onclick=()=>{chapter=id;show()};$('chapters').append(b)}
@@ -25,8 +26,5 @@ $('notes').oninput=()=>{if(authorized())notes.set(key(),$('notes').value.slice(0
 $('live').onclick=()=>{const on=document.body.classList.toggle('live');$('live').textContent=on?'خروج من وضع اللايف':'وضع اللايف';if(on)$('readingPanel').scrollIntoView({block:'start'})};
 function font(d){size=Math.max(16,Math.min(38,size+d));document.documentElement.style.setProperty('--reading-size',size+'px')}$('smaller').onclick=()=>font(-2);$('bigger').onclick=()=>font(2);
 $('copy').onclick=async()=>{if(!authorized()||!current.length)return;const body=current.map(r=>r.payload.title+'\n'+r.payload.blocks.map(b=>b.heading+'\n'+b.paragraphs.join('\n\n')).join('\n\n')+'\n'+r.payload.questions.join('\n')).join('\n\n');try{await navigator.clipboard.writeText(body);$('status').textContent='تم النسخ. النص أصبح في حافظة جهازك.'}catch{$('status').textContent='النسخ غير متاح؛ تقدر تحدد النص وتنسخه يدويًا.'}};
-$('preload').onclick=()=>{show();if(cache.has(n))$('status').textContent='فصول الرقم المحفوظة حاليا متاحة داخل الجلسة فقط.'};$('lock').onclick=()=>reset();
-async function open(){if(await verify()){$('gate').hidden=true;$('studio').hidden=false;show()}}$('retry').onclick=open;
-sb.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'||(uid&&s?.user?.id!==uid)){reset()}else if(event==='TOKEN_REFRESHED'&&uid){setTimeout(async()=>{if(uid)await verify()},0)}});
-setInterval(()=>{if(!uid)return;if(!authorized()){reset('انتهت مدة التحقق المؤقت. افتح الاستوديو تاني.');return}verify()},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&uid)verify()});window.addEventListener('pagehide',()=>reset());open();
+$('preload').onclick=()=>{show();if(cache.has(n))$('status').textContent='فصول الرقم المحفوظة حاليا متاحة داخل الجلسة فقط.'};
+$('lock').onclick=()=>{notes.clear();checks.clear();$('birth').value='';$('direct').value='';$('calcStatus').textContent='';n=1;chapter='core';show()};show();
