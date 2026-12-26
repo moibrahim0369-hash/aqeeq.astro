@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {paths,chapters,keys,parseNumber,selectChapter,validRow,countWords,newVersion,oldVersion} from '../numerology-studio/model.mjs';
+const require=createRequire(import.meta.url),core=require('../assets/js/aqeeq-lifepath-core.js');
+assert.equal(paths.length,12);assert.equal(chapters.length,13);
+assert.equal(core.fromISO('1999-09-25'),8);assert.equal(core.fromISO('2023-02-29'),null);assert.equal(core.fromISO('2000-02-29'),6);
+assert.equal(parseNumber('١٥',core),6);assert.equal(parseNumber('۲۲',core),22);assert.equal(parseNumber('33',core),33);assert.equal(parseNumber('0',core),null);assert.equal(parseNumber('2e2',core),null);
+assert.ok(!keys(1).some(k=>/karmic_debt|birthday|pinnacle|name_|challenge/.test(k)));
+assert.equal(keys(99).length,0);
+const k='individual/studio/8/core',r={reading_key:k,source_version:newVersion,payload:{schemaVersion:1,readingKey:k,sourceVersion:newVersion,locale:'ar-EG',status:'approved',title:'اختبار',blocks:[{heading:'عنوان',paragraphs:['واحد اتنين تلاتة']}],questions:['سؤال؟']}};
+assert.ok(validRow(r,keys(8)));assert.equal(validRow(r,keys(1)),false);assert.equal(validRow({...r,payload:{...r.payload,status:'draft'}},keys(8)),false);assert.equal(selectChapter([r],8,'core').length,1);assert.equal(selectChapter([r],8,'love').length,0);assert.equal(countWords([r]),3);assert.equal(countWords([]),0);
+assert.equal(oldVersion,'life-path-editorial-v1');
+console.log('PASS: 12 paths, 13 chapters, dates, Arabic digits, private payload scope and word count');

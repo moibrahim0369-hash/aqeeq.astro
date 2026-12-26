@@ -72,7 +72,7 @@
   if(!state)return;
   state.tabEpoch++;
   state.cleanup?.();state.cleanup=null;state.panel?.replaceChildren();
-  state.nav?.remove();state.panel?.remove();
+  state.nav?.remove();state.panel?.remove();state.studioLink?.remove();
   if(state.savedDisplay&&state.list?.isConnected){
    const [v,p]=state.savedDisplay;
    if(v)state.list.style.setProperty('display',v,p);else state.list.style.removeProperty('display');
@@ -129,7 +129,8 @@
   }
   panel.setAttribute('aria-labelledby',expertTab.id);
   pubTab.addEventListener('click',()=>selectTab(state,false));expertTab.addEventListener('click',()=>{if(!state.active)open(state)});
-  current=state;a.list.before(nav,panel);
+  const studioLink=mk('a','aqlx-studio-link','افتح استوديو علم الأعداد • وضع اللايف');studioLink.href='/numerology-studio/';studioLink.setAttribute('style','display:block;text-align:center;margin:10px auto;padding:10px;color:#68243b;font-weight:bold;border:1px solid #d8bf8e;border-radius:10px;max-width:680px;background:#faf7f0');state.studioLink=studioLink;
+  current=state;a.list.before(nav,studioLink,panel);
  }
  function sync(force=false){
   if(!supported()){if(current)erase(current);return;}
@@ -170,3 +171,4 @@
  root.addEventListener('pageshow',schedule);
  root.AqLifeExpertEntry=Object.freeze({refresh:schedule});
 })(window);
+
