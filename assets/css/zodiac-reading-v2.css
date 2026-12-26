@@ -63,3 +63,9 @@
 html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #dbcbb2;border-radius:9px;padding:5px 10px;margin-block:7px;color:#67243c!important;background:#fff;font:700 .86rem/1.5 Cairo,Arial,sans-serif;text-decoration:none}
 html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link:hover{background:#f5f1eb}
 html:has(meta[name="aq-traits-sign"]) .aq-zr-traits-link:focus-visible{outline:2px solid #67243c;outline-offset:2px}
+
+/* Fast way to the live context, without moving or duplicating the forecast text. */
+[data-aq-sign-page-v2] .aq-zr-sky-jump{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px solid #e2d9ce;border-radius:8px;color:#68273b;font-size:.84rem;font-weight:750;text-decoration:none;background:#fff}
+[data-aq-sign-page-v2] .aq-zr-sky-jump:hover{background:#faf7f2}
+[data-aq-sign-page-v2] .aq-zr-sky-jump:focus-visible{outline:2px solid #67243c;outline-offset:2px}
+#aq-zr-sky-title{scroll-margin-top:140px}

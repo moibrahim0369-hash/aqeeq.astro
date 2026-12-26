@@ -11,6 +11,9 @@
  const at=params.get('at')||'',historical=way.dataset.wayPeriod==='today'&&/^\d{13}$/.test(at)&&+at>=Date.UTC(2001,8,9)&&+at<Date.UTC(2101,0,1)?+at:null;
  function renderDate(){const ms=historical||Date.now();date.textContent=(way.dataset.wayPeriod==='today'?'':'بتاريخ ') +fmt.format(ms);date.dateTime=new Date(ms).toISOString();}
  renderDate();
+ const jump=document.createElement('a');
+ jump.className='aq-zr-sky-jump';jump.href='#aq-zr-sky-title';jump.textContent='العبورات والزوايا الحالية ↓';
+ way.append(jump);
  const rail=way.querySelector('.aq-zr-rail'),selected=rail.querySelector('[aria-current]');
  if(selected)requestAnimationFrame(()=>{const r=rail.getBoundingClientRect(),s=selected.getBoundingClientRect();rail.scrollLeft+=(s.left+s.width/2)-(r.left+r.width/2);});
  let start=null,dragged=false,suppress=false;

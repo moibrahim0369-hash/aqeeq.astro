@@ -50,3 +50,9 @@ test('native trait pages carry an explicit direct link to their own daily foreca
   assert.ok(html.includes('rel="canonical" href="https://aqeeqastro.com/signs/'+sign+'/"'));
  }
 });
+
+test('every forecast has a direct live-sky shortcut target and its shared runtime creates the link',()=>{
+ const code=read('assets/js/zodiac-reading-v2.js');
+ assert.ok(code.includes("jump.href='#aq-zr-sky-title'"));
+ for(const [sign] of SIGNS)for(const [period] of PERIODS)assert.ok(read('signs/'+sign+'/'+period+'/index.html').includes('id="aq-zr-sky-title"'));
+});
