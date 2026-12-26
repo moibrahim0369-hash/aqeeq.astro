@@ -1,7 +1,14 @@
 /* Use the existing ephemeris and Home's exact context calculations off the UI thread. */
 self.window=self;
-self.AqForecastContextTimeZone='Africa/Cairo';
-importScripts('/astronomy.min.js?v=20261222-sky-responsive','/assets/js/astro-engine.js?v=20261222-sky-responsive','/assets/js/home-forecast-context.js?v=20261226-zodiac');
+importScripts('/astronomy.min.js?v=20261222-sky-responsive','/assets/js/astro-engine.js?v=20261222-sky-responsive');
+// The existing Home context creates its two DateTimeFormat instances at import.
+// Apply Cairo only during this dedicated worker's synchronous import; the shared
+// Home file, browser timezone behavior and the ephemeris remain unchanged.
+const Format=Intl.DateTimeFormat;
+try {
+ Intl.DateTimeFormat=class extends Format {constructor(locale,options){super(locale,{...options,timeZone:'Africa/Cairo'});}};
+ importScripts('/assets/js/home-forecast-context.js?v=20261216');
+} finally {Intl.DateTimeFormat=Format;}
 const keys=['moon','sun','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
 const names=['القمر','الشمس','عطارد','الزهرة','المريخ','المشتري','زحل','أورانوس','نبتون','بلوتو'];
 const signs=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
