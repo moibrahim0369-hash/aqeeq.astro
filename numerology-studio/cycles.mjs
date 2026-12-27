@@ -19,29 +19,70 @@ async function dataset(kind){if(!datasets.has(kind)){datasets.set(kind,fetch('/a
 const periods=['year','month','day'];
 const sectorLabels=['الشغل والمهنة','المال والإدارة','الحب والعلاقات','تنبيه وخطوة عملية'];
 const labels={year:'السنة الشخصية',month:'الشهر الشخصي',day:'اليوم الشخصي'};
-let following=true,last='',seq=0;
+let following=true,last='',seq=0,activePeriod='day';
+const displayNumber=n=>n===11?'11/2':n===22?'22/4':String(n);
+const periodDate=(kind,year,month,date)=>kind==='year'?String(year):kind==='month'?month+' '+year:date;
+function fold(title,paragraphs){const d=node('details');d.append(node('summary',title));for(const p of paragraphs)d.append(node('p',p));return d}
+function appendFormula(box,text){const p=node('p',text);p.className='cycle-formula';box.append(p)}
+const periodIntro={"year":{"1":"سنة تأسيس اتجاه جديد: ابدأ بخطوة محددة، وراجع اللي محتاج تنهيه عشان توفر وقت ومجهود للبداية.","2":"سنة بناء التفاهم والصبر: جهّز الأساس وخلّي الاتفاقات واضحة بدل استعجال نتائج تحتاج تعاونًا.","3":"سنة التعبير والظهور: ركّز على فكرة أو مهارة تستحق الانتشار، مع استكمال ما تعد به.","4":"سنة البناء: الأنظمة والجدول والمهارة المتراكمة أهم من القفزة السريعة. اختار أساسًا واحدًا تقويه.","5":"سنة التغيير: اختبر فرصًا جديدة بحجم محسوب. المرونة مفيدة ما دامت مصحوبة بمسؤولية.","6":"سنة الالتزامات والبيت: راجع توزيع المسؤوليات، واطلب احتياجك قبل أن يتحول العطاء إلى استنزاف.","7":"سنة المراجعة والتعلم: اترك وقتًا للفهم والبحث، وفرّق بين التوقف المفيد والتجنب.","8":"سنة النتائج والإدارة: المقابل والحقوق والموارد موضوعات تستحق المراجعة، من غير استعجال مكسب.","9":"سنة الإكمال: اقفل المهام المفتوحة وراجع الأدوار التي تغيرت. النهاية مش بالضرورة خسارة."},"month":{"1":"الشهر ده اختار خطوة تبدأها وتقدر تتابعها، بدل محاولة تغيير كل مجالات حياتك.","2":"الشهر ده التفاهم والمتابعة أهم من الضغط. فرصة محتاجة رد أو تعاون تستحق صبرًا نشيطًا.","3":"شهر عرض الأفكار والتواصل. خليك واضح في اللي عايز تقوله ومتخليش المواعيد تضيع بسبب التشتيت.","4":"شهر ترتيب المهام والحسابات والاتفاقات. ابدأ بتقوية الجزء اللي كان بيتعطل كل شوية.","5":"الشهر ممكن يشجعك على تغيير روتين أو تجربة أسلوب جديد. ابدأ بتجربة بسيطة قبل قرار كبير.","6":"شهر رعاية العلاقات والواجبات. اسأل مين بيشيل إيه، واتفق على مساحة راحة مناسبة.","7":"شهر تعلم ومراجعة. ممكن تفضل وقت هادي عشان تاخد قرار بعد معرفة التفاصيل بدل التخمين.","8":"الشهر ده راجع عائد مجهودك والحقوق والالتزامات. التنظيم والتفاوض أوضح من مطاردة وعد بمكسب.","9":"شهر إكمال وتسليم القديم. اسأل إيه اللي لسه محتاج مجهود وإيه اللي محتاج وداعًا منظمًا.","11":"شهر الانتباه للأفكار والمشاعر. سجل الإلهام واختبره تدريجيًا بدل تحويله لتوقع مؤكد.","22":"شهر تحويل فكرة واسعة لخطة قابلة للتنفيذ. اختار جزءًا صغيرًا وابنِ عليه."},"day":{"1":"النهارده ممكن يساعدك تبدأ كلام أو مهمة كنت بتأجلها. اختار خطوة قابلة للرجوع لو احتجت.","2":"النهارده الأولوية للصبر والاستماع ومتابعة الأمور المشتركة. متفسرش التأخير قبل ما تعرف سببه.","3":"النهارده مساحة للتعبير والتواصل. رتّب فكرة أو رسالة واضحة من غير ما تحول كل كلام لمشروع جديد.","4":"النهارده ركّز على ترتيب مهامك، مراجعة موعد أو ورقة ناقصة، وإنهاء جزئية واقفة بدل التوسع.","5":"النهارده جرب طريق مختلف في حاجة بسيطة. لو ظهر عرض جديد خده كفرصة للدراسة مش أمر بالتغيير.","6":"النهارده راجع احتياجات البيت والشغل والناس القريبة. ساعد من غير ما تلغي أسئلتك وراحتك.","7":"النهارده خذ وقت للمراجعة قبل الرد، واقرأ التفاصيل اللي فاتتك. العزلة القصيرة خيار لو محتاج هدوء.","8":"النهارده راجع اتفاق أو حساب أو مجهودك مقابل نتيجته. اختار تفاوض هادي بدل صراع قوة.","9":"النهارده اقفل موضوع مؤجل أو رتب تسليمه، وسيب وقت للهضم بدل قرار نهائي تحت ضغط لحظي.","11":"النهارده الإلهام والانتباه ممكن يبقوا موضوعك. لو فكرة شدتك اكتبها، ولو موقف ضايقك تحقق قبل ما تفسره.","22":"النهارده اختار خطوة صغيرة تخدم هدف أكبر: تجهيز نموذج، ترتيب مهمة، أو الاتفاق على مسؤولية محددة."}};
+const generalSector={1:['ابدأ مهمة واحدة واضحة أو اعرض فكرة محددة؛ بلاش تبدأ معارك جديدة عشان تثبت إنك قادر.','اطلب احتياجك بوضوح وسيب مساحة للرد.'],2:['راجع الاتفاقات والرسائل اللي مستنية رد، واعمل خطوة متابعة بدل الضغط.','استمع قبل ما تفسر نبرة الكلام كرفض.'],3:['اعرض شغلك أو رتّب فكرة قبل نشرها؛ ما تشتتش وقتك بين عشر محادثات.','الكلام الخفيف ممكن يفتح باب، والصراحة أهم من الاستعراض.'],4:['راجع جدولك، الفواتير أو المهمة المتأخرة. لو عندك مشروع، خلّي الأولوية لإنهاء جزئية محددة.','الاتفاق الواضح والمواعيد الملتزم بيها أحسن من وعود كبيرة.'],5:['جرّب طريقة جديدة على نطاق صغير قبل تغيير خطة كاملة؛ احسب تكلفة التجربة.','غيّر الروتين من غير ما تهرب من كلام محتاج يتقال.'],6:['وازن التزامات الشغل والبيت؛ ماتوافقش على مسؤولية مش قادر عليها.','اسأل قبل ما تساعد، وعبّر عن احتياجك زي ما بتسمع غيرك.'],7:['خصص وقت للمراجعة والبحث بدل سرعة الرد. افصل المعلومة عن التخمين.','لو محتاج هدوء، وضّح ده بدل الاختفاء أو اختبار الطرف التاني.'],8:['راجع الحقوق والتزاماتك ومقابل مجهودك، وخلي التفاوض مبني على أرقام.','متخلّيش الاختلاف يتحول لمسابقة مين له الكلمة الأخيرة.'],9:['اقفل مهمة جاهزة أو رتّب تسليمها، وراجع القديم قبل بداية جديدة.','فك ارتباطك بعتاب متكرر من غير قرارات قطيعة متسرعة.']};
 async function render(){if(!$('cycleDate'))return;const today=cairoISO(),date=$('cycleDate').value,birth=$('cycleBirth').value,root=$('cycleResults');const t=++seq;root.replaceChildren();
  const a=parts(date),all=universal(date);$('cycleNotice').textContent='';
  if(!a||!all){$('cycleNotice').textContent='اختار تاريخ قراءة صحيح.';return}
  const month=new Intl.DateTimeFormat('ar-EG',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2024,a.m-1,1)));
  $('cycleWindow').textContent='اليوم: '+date+' • من 00:00 لحد منتصف الليل التالي بتوقيت القاهرة. الشهر '+month+' '+a.y+'؛ السنة من 1 يناير حتى نهاية ديسمبر.';
- const card=node('article');card.className='cycle-card';card.append(node('h3','اليوم العام '+all.day+' • '+themes[all.day][1]),node('p',universalNotes[all.day]),node('small','السنة العامة '+all.year+' • الشهر العام '+all.month+' • قراءة مشتركة لجميع الناس، مش تفسير شخصي.'));root.append(card);
- if(!birth){$('cycleNotice').textContent='اكتب تاريخ ميلادك علشان يظهر رقم السنة والشهر واليوم الشخصي؛ رقم مسار الحياة لوحده مش كفاية.';return}
- if(birth>today||!parts(birth)){ $('cycleNotice').textContent='اكتب تاريخ ميلاد صالح غير مستقبلي.';return }
- const result=personal(birth,date,globalThis.AqeqNameReadings);if(!result){$('cycleNotice').textContent='تاريخ القراءة لازم يكون في يوم الميلاد أو بعده.';return}
- const path=globalThis.AqeqLifePathCore?.fromISO(birth);const upcoming=+today.slice(0,4)+1;const next=personal(birth,String(upcoming)+'-01-01',globalThis.AqeqNameReadings);
- const quick=node('article');quick.className='cycle-card cycle-summary';quick.append(node('h3','ملخص القراءة الشخصية'),node('p','مسار الحياة: '+path+' • السنة '+a.y+': '+result.year.value+' • الشهر: '+result.month.value+' • اليوم: '+result.day.value+(next&&upcoming!==a.y?' • السنة القادمة '+upcoming+': '+next.year.value:'')));const jump=node('button','افتح تفسير مسار الحياة '+path);jump.onclick=()=>document.dispatchEvent(new CustomEvent('aq:cycle-path',{detail:path}));quick.append(jump);root.append(quick);
- const specs=periods.map(kind=>({kind,info:result[kind],year:a.y,preview:false}));if(next&&upcoming!==a.y)specs.splice(1,0,{kind:'year',info:next.year,year:upcoming,preview:true});
- const cards=specs.map(({kind,info,year,preview})=>{const box=node('article');box.className='cycle-card';const name=themes[info.value];box.append(node('h3',(preview?'السنة الشخصية '+year+' (القادمة)':labels[kind])+' '+info.value+' • '+name[0]),node('p',kind==='year'?'المحور العام خلال سنة '+year:kind==='month'?'المحور خلال '+month+' '+a.y:'المحور خلال '+date));const infoEl=node('p','جاري تحميل القراءة…');box.append(infoEl);root.append(box);const sections=cycleGuide[kind]?.[info.value];if(sections){for(let i=0;i<sections.length;i++){const d=node('details');d.open=true;d.append(node('summary',sectorLabels[i]),node('p',sections[i]));box.append(d)}}return {kind,info,box,infoEl}});
- await Promise.all(cards.map(async ({kind,info,box,infoEl})=>{try{const rows=await dataset(kind);if(t!==seq)return;const k='individual/personal_'+kind+'/'+info.value,r=rows.find(x=>x.reading_key===k&&x.source_version==='life-path-editorial-v1'&&x.payload?.status==='approved'&&x.payload?.readingKey===k);if(!r)throw Error('missing');infoEl.remove();for(const b of r.payload.blocks){const d=node('details');d.open=true;d.append(node('summary',b.heading));for(const p of b.paragraphs)d.append(node('p',p));box.append(d)}if(r.payload.questions?.length){const q=node('details');q.append(node('summary','أسئلة للتأمل واللايف'));for(const x of r.payload.questions)q.append(node('p',x));box.append(q)}}catch{if(t===seq)infoEl.textContent='القراءة النصية غير متاحة الآن؛ الرقم المحسوب ظاهر فوق.'}}));
+
+ const summary=node('article');summary.className='cycle-summary';
+ const general=node('p','اليوم العام (لكل الناس): '+all.day+' • '+themes[all.day][0]+' | '+date);general.className='cycle-global';summary.append(general);
+ const goodBirth=!!birth&&birth<=today&&!!parts(birth);
+ const result=goodBirth?personal(birth,date,globalThis.AqeqNameReadings):null;
+ if(birth&&!goodBirth)$('cycleNotice').textContent='اكتب تاريخ ميلاد صالح غير مستقبلي.';
+ else if(birth&&!result)$('cycleNotice').textContent='تاريخ القراءة لازم يكون في يوم الميلاد أو بعده.';
+ else if(!result)$('cycleNotice').textContent='الرقم العام من تاريخ النهارده. عشان تعرف رقمك الشخصي لازم تدخل تاريخ ميلادك.';
+ const upcoming=+today.slice(0,4)+1,next=result?personal(birth,String(upcoming)+'-01-01',globalThis.AqeqNameReadings):null;
+ const path=result?globalThis.AqeqLifePathCore?.fromISO(birth):null;
+ if(result){summary.prepend(node('h3','قراءة مسار الحياة '+path),node('p','اليوم الشخصي: '+displayNumber(result.day.value)+' • الشهر الشخصي: '+displayNumber(result.month.value)+' • السنة الشخصية '+a.y+': '+displayNumber(result.year.value)+(next&&upcoming!==a.y?' • سنة '+upcoming+': '+displayNumber(next.year.value):'')));const jump=node('button','افتح تفسير مسار الحياة '+path);jump.onclick=()=>document.dispatchEvent(new CustomEvent('aq:cycle-path',{detail:path}));summary.append(jump)}
+ root.append(summary);
+ const nav=node('nav');nav.className='cycle-nav';nav.setAttribute('aria-label','اختار الفترة');root.append(nav);
+ const specs=[];
+ if(result){for(const kind of ['day','month','year'])specs.push({id:kind,kind,info:result[kind],year:a.y,preview:false});if(next&&upcoming!==a.y)specs.push({id:'next',kind:'year',info:next.year,year:upcoming,preview:true})}
+ specs.push({id:'general',kind:'general',info:{value:all.day},year:a.y,preview:false});
+ const panels=new Map();
+ if(!specs.some(s=>s.id===activePeriod))activePeriod=result?'day':'general';
+ function activate(id){activePeriod=id;for(const [key,panel] of panels){panel.hidden=key!==id;}for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.id===id))}
+ const cards=specs.map(({id,kind,info,year,preview})=>{
+  const value=info.value,box=node('article');box.className='cycle-card';box.dataset.period=id;panels.set(id,box);
+  const title=kind==='general'?'اليوم العام (لكل الناس)':preview?'السنة الشخصية '+year+' (القادمة)':labels[kind];
+  const btn=node('button');btn.dataset.id=id;btn.append(node('span',title),node('strong',displayNumber(value)+' • '+themes[value][0]));btn.onclick=()=>activate(id);nav.append(btn);
+  box.append(node('h3',title+' '+displayNumber(value)+' • '+themes[value][0]));
+  if(kind==='general'){
+   const raw=digits(a.y)+digits(a.m)+digits(a.d);
+   appendFormula(box,'حساب اليوم العام: '+date+' ← مجموع خانات التاريخ = '+raw+' ← '+all.day+' | من غير تاريخ ميلاد.');
+   box.append(node('p',universalNotes[value]),node('p','السنة العامة '+all.year+' • الشهر العام '+all.month+' • اليوم العام '+all.day+'. ده مش اليوم الشخصي لأي شخص.'));
+   box.append(fold('الشغل والمال', [generalSector[value][0]]),fold('العلاقات والتصرفات', [generalSector[value][1]]),fold('إزاي تستخدم القراءة؟',['اسأل نفسك إيه الموضوع اللي تقدر تشتغل عليه النهارده. لو عايز تفسير ملائم لتاريخ ميلادك، اختار اليوم الشخصي. اختلاف الرقمين طبيعي؛ الرقم العام خلفية مشتركة، والشخصي دورة مختلفة.']));
+   root.append(box);return null;
+  }
+  const b=parts(birth);
+  let formula=kind==='year'?'يوم الميلاد '+b.d+' + شهر الميلاد '+b.m+' + مجموع أرقام سنة '+year+' ('+digits(year)+') = '+info.rawTotal+' ← '+value:
+   kind==='month'?'السنة الشخصية '+result.year.value+' + رقم الشهر '+a.m+' = '+info.rawTotal+' ← '+displayNumber(value):
+   'الشهر الشخصي '+result.month.value+' + يوم الشهر '+a.d+' = '+info.rawTotal+' ← '+displayNumber(value);
+  box.append(node('p',periodDate(kind,year,month,date)));appendFormula(box,formula+(value===11||value===22?' • العدد الرئيسي محفوظ؛ جذره '+single(value)+'.':''));
+  box.append(node('p',periodIntro[kind]?.[value]||''));
+  const sections=cycleGuide[kind]?.[value];if(sections)for(let i=0;i<sections.length;i++)box.append(fold(sectorLabels[i],[sections[i]]));
+  const infoEl=node('p','جاري تحميل باقي القراءة…');box.append(infoEl);root.append(box);
+  return {kind,info,box,infoEl};
+ }).filter(Boolean);
+ activate(activePeriod);
+ await Promise.all(cards.map(async ({kind,info,box,infoEl})=>{try{const rows=await dataset(kind);if(t!==seq)return;const k='individual/personal_'+kind+'/'+info.value,r=rows.find(x=>x.reading_key===k&&x.source_version==='life-path-editorial-v1'&&x.payload?.status==='approved'&&x.payload?.readingKey===k);if(!r)throw Error('missing');infoEl.remove();for(const b of r.payload.blocks)box.append(fold(b.heading,b.paragraphs));if(r.payload.questions?.length)box.append(fold('أسئلة للتأمل واللايف',r.payload.questions))}catch{if(t===seq)infoEl.textContent='باقي القراءة غير متاح الآن؛ الرقم والتفسير الأساسي ظاهرين.'}}));
 }
+
 export function bindCycles(){const date=$('cycleDate'),birth=$('cycleBirth'),panel=$('cyclesPanel');date.value=cairoISO();birth.max=cairoISO();last=cairoISO();
- $('cycleToday').onclick=()=>{following=true;date.value=cairoISO();render()};
- $('cycleNext').onclick=()=>{following=false;date.value=String(+cairoISO().slice(0,4)+1)+'-01-01';render()};
- date.onchange=()=>{following=date.value===cairoISO();render()};birth.onchange=render;
- $('cycleCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('cycleWindow').textContent+'\n'+$('cycleResults').textContent);$('cycleCopyStatus').textContent='تم نسخ القراءة.'}catch{$('cycleCopyStatus').textContent='تقدر تحدد النص وتنسخه يدويًا.'}};
- $('cycleOpen').onclick=()=>{panel.open=true;render();panel.scrollIntoView({block:'start'})};panel.addEventListener('toggle',()=>{if(panel.open)render()});
- const tick=()=>{const today=cairoISO();if(today===last)return;last=today;birth.max=today;$('cycleNext').textContent='السنة الجديدة '+(+today.slice(0,4)+1);if(following)date.value=today;if(panel.open)render()};$('cycleNext').textContent='السنة الجديدة '+(+last.slice(0,4)+1);setInterval(tick,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+ $('cycleToday').onclick=()=>{following=true;date.value=cairoISO();activePeriod='day';render()};
+ $('cycleNext').onclick=()=>{following=true;date.value=cairoISO();activePeriod='next';render()};
+ date.onchange=()=>{following=date.value===cairoISO();render()};birth.onchange=()=>{activePeriod='day';document.dispatchEvent(new CustomEvent('aq:cycle-birth',{detail:birth.value}));render()};
+ $('cycleCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('cycleWindow').textContent+'\n'+Array.from($('cycleResults').querySelectorAll('h3,p,summary')).map(e=>e.textContent).join('\n'));$('cycleCopyStatus').textContent='تم نسخ القراءة.'}catch{$('cycleCopyStatus').textContent='تقدر تحدد النص وتنسخه يدويًا.'}};
+ document.addEventListener('aq:cycles-show',()=>{if(!birth.value)activePeriod='general';else if(activePeriod==='general')activePeriod='day';render()});
+ const tick=()=>{const today=cairoISO();if(today===last)return;last=today;birth.max=today;$('cycleNext').textContent='السنة الجديدة '+(+today.slice(0,4)+1);if(following)date.value=today;if(!panel.hidden)render()};$('cycleNext').textContent='السنة الجديدة '+(+last.slice(0,4)+1);setInterval(tick,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 }
-export function setCycleBirth(value){if(!$('cycleBirth'))return;$('cycleBirth').value=value||'';if($('cyclesPanel').open)render()}
+export function setCycleBirth(value){if(!$('cycleBirth'))return;$('cycleBirth').value=value||'';activePeriod=value?'day':'general';following=true;$('cycleDate').value=cairoISO();if(!$('cyclesPanel').hidden)render()}
 export async function preloadCycles(){return Promise.all(periods.map(dataset))}
