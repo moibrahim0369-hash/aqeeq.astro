@@ -1,5 +1,5 @@
 /* AQEEQ ASTRO - personal calendar adapter. Calculation is delegated to the native life-path engine. */
-import {cycleGuide} from './cycles-guide.mjs?v=6';
+import {cycleGuide} from './cycles-guide.mjs?v=8';
 export const CAIRO='Africa/Cairo';
 const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:CAIRO,year:'numeric',month:'2-digit',day:'2-digit'});
 export function cairoISO(now=new Date()){const a=Object.fromEntries(formatter.formatToParts(now).map(x=>[x.type,x.value]));return a.year+'-'+a.month+'-'+a.day}

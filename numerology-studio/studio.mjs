@@ -1,5 +1,5 @@
 import '/name_readings.js';
-import {bindCycles,setCycleBirth,preloadCycles,cairoISO,parseBirthInput,formatBirthInput} from './cycles.mjs?v=6';
+import {bindCycles,setCycleBirth,preloadCycles,cairoISO,parseBirthInput,formatBirthInput} from './cycles.mjs?v=8';
 import {paths,meta,chapters,keys,parseNumber,selectChapter,validRow,countWords} from './direct-model.mjs?v=6';
 const $=id=>document.getElementById(id), make=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x};
 let confirmedBirth='',n=1,chapter='core',size=20,cache=new Map(),notes=new Map(),checks=new Map(),inflight=new Map(),current=[];
@@ -9,7 +9,7 @@ $('expandReading').onclick=()=>{for(const d of $('reading').querySelectorAll('de
 async function fetchNumber(num){
  if(cache.has(num))return cache.get(num);
  if(inflight.has(num))return inflight.get(num);
- const p=(async()=>{const res=await fetch('/numerology-studio/readings/'+num+'.json?v=direct-7',{credentials:'same-origin'});
+ const p=(async()=>{const res=await fetch('/numerology-studio/readings/'+num+'.json?v=direct-8',{credentials:'same-origin'});
  if(!res.ok)throw Error('load');const body=await res.json();if(!Array.isArray(body.records))throw Error('load');
  const allowed=keys(num),rows=body.records.filter(r=>validRow(r,allowed));cache.set(num,rows);return rows})();
  inflight.set(num,p);try{return await p}finally{if(inflight.get(num)===p)inflight.delete(num)}
