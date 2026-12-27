@@ -18,7 +18,7 @@ for(const n of paths){const {records}=JSON.parse(readFileSync(new URL('studio/'+
 for(const p of readdirSync(base,{recursive:true}).filter(p=>p.endsWith('.json')&&!p.startsWith('studio/'))){const {records}=JSON.parse(readFileSync(new URL(p,base),'utf8'));for(const row of records){assert.ok(validRow(row,[row.reading_key]));all.set(row.source_version+'|'+row.reading_key,row)}}
 assert.equal(all.size,759);assert.equal(chapterCount,156);console.log('PASS: 759 records, 156 chapters, all 12 core chapters within word target');
 
-import {cairoISO,parts,personal,universal} from '../numerology-studio/cycles.mjs';
+import {cairoISO,parts,personal,universal,parseBirthInput,formatBirthInput} from '../numerology-studio/cycles.mjs';
 import vm from 'node:vm';
 const sandbox={window:{}};vm.runInNewContext(readFileSync(new URL('../name_readings.js',import.meta.url),'utf8'),sandbox);const native=sandbox.window.AqeqNameReadings;
 assert.equal(cairoISO(new Date('2026-12-27T21:59:59Z')),'2026-12-27');assert.equal(cairoISO(new Date('2026-12-27T22:00:00Z')),'2026-12-28');assert.equal(cairoISO(new Date('2027-07-01T21:00:00Z')),'2027-07-02');assert.equal(parts('2026-02-29'),null);
@@ -28,3 +28,5 @@ console.log('PASS: native personal cycles, dates, Cairo midnight winter and summ
 
 import {cycleGuide} from '../numerology-studio/cycles-guide.mjs';
 assert.equal(Object.keys(cycleGuide.year).length,9);assert.equal(Object.keys(cycleGuide.month).length,11);assert.equal(Object.keys(cycleGuide.day).length,11);for(const group of Object.values(cycleGuide))for(const v of Object.values(group))assert.equal(v.length,4);
+
+assert.equal(parseBirthInput('٢٥٠٩١٩٩٩'),'1999-09-25');assert.equal(parseBirthInput('1/2/2000'),'2000-02-01');assert.equal(parseBirthInput('25-09-1999'),'1999-09-25');assert.equal(parseBirthInput('1999-09-25'),'1999-09-25');assert.equal(parseBirthInput('29/02/2000'),'2000-02-29');assert.equal(parseBirthInput('29/02/2023'),null);assert.equal(parseBirthInput('31/04/2000'),null);assert.equal(parseBirthInput('250999'),null);assert.equal(formatBirthInput('1999-09-25'),'25/09/1999');
