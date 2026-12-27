@@ -24,7 +24,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),{spa
   await page.locator('#division').selectOption('1');assert.equal(await page.locator('#chart-summary').innerText(),a);
   await page.locator('[data-explore=nak]').click();assert.match(await page.locator('#explore').innerText(),/القدم/);
   if(process.env.LAB_SCREENSHOT)await page.screenshot({path:process.env.LAB_SCREENSHOT,fullPage:true});
-  for(const width of [320,390,1280]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'horizontal overflow at '+width)}
+  for(const width of [320,390,1280]){await page.setViewportSize({width,height:900});const overflow=await page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,out:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left<-1||r.right>innerWidth+1)&&!e.closest('.tablewrap')}).slice(0,12).map(e=>[e.tagName,e.id,String(e.className),Math.round(e.getBoundingClientRect().left),Math.round(e.getBoundingClientRect().right)])}));assert.ok(overflow.scroll<=width+1,'horizontal overflow at '+width+': '+JSON.stringify(overflow))}
   await page.locator('[data-mode=manual]').click();await page.locator('#copy-real').click();assert.equal(await page.locator('#positions tr[data-key]').count(),9);
   assert.deepEqual(errors,[]);console.log('PASS: browser modes, atlas fixture, live engine, D1/D9, three drawings, aspects, quiz, and responsive widths');
  }finally{if(browser)await browser.close();server.kill()}
