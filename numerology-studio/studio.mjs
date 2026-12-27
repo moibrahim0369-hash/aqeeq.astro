@@ -1,6 +1,6 @@
 import '/name_readings.js';
-import {bindCycles,setCycleBirth,preloadCycles,cairoISO,parseBirthInput,formatBirthInput} from './cycles.mjs?v=5';
-import {paths,meta,chapters,keys,oldVersion,newVersion,parseNumber,selectChapter,validRow,countWords} from './model.mjs';
+import {bindCycles,setCycleBirth,preloadCycles,cairoISO,parseBirthInput,formatBirthInput} from './cycles.mjs?v=6';
+import {paths,meta,chapters,keys,parseNumber,selectChapter,validRow,countWords} from './direct-model.mjs?v=6';
 const $=id=>document.getElementById(id), make=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x};
 let confirmedBirth='',n=1,chapter='core',size=20,cache=new Map(),notes=new Map(),checks=new Map(),inflight=new Map(),current=[];
 const core=globalThis.AqeqLifePathCore;
@@ -9,14 +9,14 @@ $('expandReading').onclick=()=>{for(const d of $('reading').querySelectorAll('de
 async function fetchNumber(num){
  if(cache.has(num))return cache.get(num);
  if(inflight.has(num))return inflight.get(num);
- const p=(async()=>{const res=await fetch('/assets/data/life-path-eg/v1/studio/'+num+'.json?v=reading-4',{credentials:'same-origin'});
+ const p=(async()=>{const res=await fetch('/numerology-studio/readings/'+num+'.json?v=direct-6',{credentials:'same-origin'});
  if(!res.ok)throw Error('load');const body=await res.json();if(!Array.isArray(body.records))throw Error('load');
  const allowed=keys(num),rows=body.records.filter(r=>validRow(r,allowed));cache.set(num,rows);return rows})();
  inflight.set(num,p);try{return await p}finally{if(inflight.get(num)===p)inflight.delete(num)}
 }
 function updateButtons(){$('liveNumber').value=String(n);$('liveChapter').value=chapter;for(const b of $('numbers').children)b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n));for(const b of $('chapters').children)b.setAttribute('aria-pressed',String(b.dataset.id===chapter));const m=meta[paths.indexOf(n)];$('pathNumber').textContent=n;$('pathTitle').textContent=m[0];$('pathMeta').textContent='الحاكم العددي: '+m[1]+' | الأقرب نفسيًا: '+m[2]}
 const key=()=>n+'/'+chapter;
-function render(rows){current=selectChapter(rows,n,chapter);let c=chapters.find(x=>x[0]===chapter);$('chapterTitle').textContent=c[1];$('subtopics').textContent='محاور التوسعة المستهدفة: '+c[2].join(' • ');$('reading').replaceChildren();$('questions').replaceChildren();$('notes').value=notes.get(key())||'';const words=countWords(current);$('questions').closest('details').open=false;$('status').textContent=words?(words.toLocaleString('ar-EG')+' كلمة متاحة • '+(words<1500?'محتوى أولي، التوسعة لم تكتمل':'بلغ الحد الأدنى المستهدف؛ يحتاج مراجعة تحريرية')):'الفصل لسه محتاج كتابة؛ مفيش نص بديل مكرر.';$('copy').disabled=!words;
+function render(rows){current=selectChapter(rows,n,chapter);let c=chapters.find(x=>x[0]===chapter);$('chapterTitle').textContent=c[1];$('subtopics').textContent='محاور الفصل: '+c[2].join(' • ');$('reading').replaceChildren();$('questions').replaceChildren();$('notes').value=notes.get(key())||'';const words=countWords(current);$('questions').closest('details').open=false;$('status').textContent=words?(words.toLocaleString('ar-EG')+' كلمة متاحة • '+(words<1500?'نسخة مباشرة أولى • لسه تحت التوسعة':'قراءة موسعة • بلغ الحد الأدنى المستهدف')):'الفصل لسه محتاج كتابة؛ مفيش نص بديل مكرر.';$('copy').disabled=!words;
 for(const r of current){const p=r.payload;const section=make('section');if(current.length>1)section.append(make('h3',p.title));for(const b of p.blocks){const d=make('details');d.append(make('summary',b.heading));for(const t of b.paragraphs)d.append(make('p',t));section.append(d)}$('reading').append(section)}
 if(current.length){const q=[...new Set(current.flatMap(r=>r.payload.questions))];q.forEach((t,i)=>{const label=make('label');label.className='question';const cb=make('input');cb.type='checkbox';const k=key()+'/'+i;cb.checked=!!checks.get(k);cb.addEventListener('change',()=>checks.set(k,cb.checked));label.append(cb,make('span',t));$('questions').append(label)})}}
 let seq=0;async function show(){updateButtons();const s=++seq,num=n;const forecast=chapter==='forecast';$('chapterContent').hidden=forecast;$('cyclesPanel').hidden=!forecast;$('copy').hidden=forecast;if(forecast){current=[];document.dispatchEvent(new Event('aq:cycles-show'));return}current=[];$('reading').replaceChildren();$('questions').replaceChildren();$('notes').value=notes.get(key())||'';$('copy').disabled=true;$('chapterTitle').textContent=chapters.find(x=>x[0]===chapter)[1];$('subtopics').textContent='';$('status').textContent='جاري تحميل النص…';try{const rows=await fetchNumber(num);if(s===seq&&authorized()&&num===n)render(rows)}catch{if(s===seq&&authorized())$('status').textContent='تعذّر تحميل النص. جرّب تاني أو اختار رقم تم تحميله.'}}
