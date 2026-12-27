@@ -133,7 +133,7 @@ test('native and direct Vedic routes load versioned shared scripts without stale
  }
  for(const f of ['vedic-compat-core','vedic-compat-data','vedic-compat-ui','vedic-match','vedic-match-texts'])assert.ok(allowed.has('assets/js/'+f+'.js'));
  assert.ok(allowed.has('assets/dist/aq-bundle-js2-bdeaca2ae4.js'));
- const dirs=fs.readdirSync(path.join(__dirname,'..'),{withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&p!=='vedic-gemstones/index.html'&&fs.existsSync(path.join(__dirname,'..',p)));
+ const dirs=fs.readdirSync(path.join(__dirname,'..'),{withFileTypes:true}).filter(d=>d.isDirectory()&&(/^(vedic-|synastry$|natal-chart$)/.test(d.name))).map(d=>path.join(d.name,'index.html')).filter(p=>p!=='vedic-maps/index.html'&&p!=='vedic-gemstones/index.html'&&p!=='vedic-lab/index.html'&&fs.existsSync(path.join(__dirname,'..',p)));
  assert.ok(dirs.length>=30);
  for(const f of [legacy,...dirs.map(read)]){
    const matches=[...f.matchAll(re)];assert.ok(matches.length>0,'missing native runtime');
@@ -160,6 +160,24 @@ test('native and direct Vedic routes load versioned shared scripts without stale
  const dependencies=['/assets/js/public-birth-places.js','/astronomy.min.js','/assets/js/astro-engine.js','/assets/js/vedic-gemstones-engine.js','/assets/js/vedic-gemstones-ui.js'];
  const positions=dependencies.map(d=>gem.indexOf('src="'+d));
  assert.ok(positions.every((p,i)=>p>=0&&(i===0||p>positions[i-1])),'gemstone dependency order');
+
+ // The Jyotish Lab is also a standalone educational route. Verify exact
+ // shared and lab-specific files rather than requiring the native shell.
+ const lab=read('vedic-lab/index.html');
+ const labShared=[...lab.matchAll(re)];
+ assert.equal(labShared.length,1,'Lab must not load the native rendering bundle');
+ assert.equal(labShared[0][1],'assets/js/astro-engine.js');
+ verify(labShared[0][1],labShared[0][2],'Jyotish Lab standalone');
+ const labDeps=['astronomy.min.js','assets/js/astro-engine.js','assets/js/vedic-extras.js','assets/js/vedic-chart.js','assets/js/public-birth-places.js','vedic-lab/core.js','vedic-lab/lab.js'];
+ let prev=-1;
+ for(const file of labDeps){
+   const url=file.startsWith('vedic-lab/')?'./'+file.split('/').pop():'/'+file;
+   const marker='src="'+url+'?v=sha256-',i=lab.indexOf(marker);
+   assert.ok(i>prev,'missing or out-of-order Lab dependency '+file);
+   assert.equal(lab.indexOf(marker,i+1),-1,'duplicate Lab dependency '+file);
+   verify(file,'sha256-'+lab.slice(i+marker.length,i+marker.length+16),'Jyotish Lab standalone');
+   prev=i;
+ }
  const loadCalls=[...loader.matchAll(re)].filter(m=>m[2]);
  assert.equal(loadCalls.length,2,'fallback must load exactly the core and runtime');
  assert.match(loadCalls[0][1],/aq-bundle-js2/);assert.match(loadCalls[1][1],/aq-bundle-7/);

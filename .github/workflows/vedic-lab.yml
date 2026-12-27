@@ -1,0 +1,45 @@
+name: Vedic Lab regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'vedic-lab/**'
+      - 'vedic-maps/index.html'
+      - 'assets/js/astro-engine.js'
+      - 'assets/js/vedic-extras.js'
+      - 'assets/js/vedic-chart.js'
+      - 'assets/js/public-birth-places.js'
+      - 'astronomy.min.js'
+      - 'tests/vedic-lab*'
+      - '.github/workflows/vedic-lab.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The historical index-lock checks pre-bundle filenames that no longer appear
+      # on main. For this isolated addition, enforce byte-identical home, assets
+      # and engine versus the PR base, instead of changing that legacy lock.
+      - name: Preserve existing home and engine
+        if: github.head_ref == 'feature/vedic-jyotish-lab'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --exit-code "$BASE_SHA" HEAD -- index.html index.src.html assets astronomy.min.js supabase engine.js
+      - name: Calculation and existing precision regressions
+        run: node --test tests/vedic-lab.test.js tests/vedic-precision-v2.test.js
+      - name: Install test browser
+        run: |
+          npm install --prefix /tmp/aq-lab-browser playwright@1.51.1
+          /tmp/aq-lab-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser smoke tests
+        env:
+          NODE_PATH: /tmp/aq-lab-browser/node_modules
+        run: node tests/vedic-lab.browser.test.cjs
