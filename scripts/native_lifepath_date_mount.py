@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mount active date controls on supported canonical date-only routes.
+"""Mount active date controls on supported canonical calculator routes.
 
 The shared historical bundle contains byte-identical copies of date-selects.js.
 Install a mechanically derived route-local module immediately before that bundle;
@@ -11,7 +11,7 @@ from pathlib import Path
 import hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='life-path'; NAME='native-lifepath-date-selects.js'
-ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js'}
+ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js'}
 
 def module_bytes(slug=SLUG):
     if slug not in ROUTES:raise ValueError('Unsupported date module route')
@@ -39,6 +39,8 @@ def module_bytes(slug=SLUG):
             b=b.replace('Life Path needs one date picker','Matrix compatibility needs two date pickers').replace('lifePathScope','matrixCompatScope').replace('life-path','destiny-matrix-compatibility').replace('#lifepath','#matrix-compat').replace("scope.id === 'lifepath'","scope.id === 'matrix-compat'")
         if slug=='destiny-matrix-child':
             b=b.replace('Life Path','Matrix child').replace('lifePathScope','matrixChildScope').replace('life-path','destiny-matrix-child').replace('#lifepath','#matrix-child').replace("scope.id === 'lifepath'","scope.id === 'matrix-child'")
+        if slug=='natal-chart':
+            b=b.replace('Life Path needs one date picker','Western natal chart needs its date and time pickers').replace('lifePathScope','natalScope').replace('life-path','natal-chart').replace('#lifepath','#chart').replace("scope.id === 'lifepath'","scope.id === 'chart'")
         if src.count(a)!=1:raise ValueError('Date selector anchor changed')
         src=src.replace(a,b,1)
     return src.encode()
