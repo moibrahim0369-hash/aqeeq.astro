@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mount only Life Path's date controls on initial canonical entry.
+"""Mount active date controls on supported canonical date-only routes.
 
 The shared historical bundle contains byte-identical copies of date-selects.js.
 Install a mechanically derived route-local module immediately before that bundle;
@@ -11,8 +11,10 @@ from pathlib import Path
 import hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='life-path'; NAME='native-lifepath-date-selects.js'
+ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js'}
 
-def module_bytes():
+def module_bytes(slug=SLUG):
+    if slug not in ROUTES:raise ValueError('Unsupported date module route')
     src=(ROOT/'assets/js/date-selects.js').read_text()
     bundle=(ROOT/'assets/js/aq-bundle-7-7c0095ea3d.js').read_text()
     if bundle.count(src)!=2: raise ValueError('Date selector source no longer matches both shared copies')
@@ -31,25 +33,30 @@ def module_bytes():
       return !sec || sec.id === 'home';'''),('''  setTimeout(runAll, 1200);''','''  if(lifePathScope){window.addEventListener('hashchange',runAll,true);window.addEventListener('popstate',runAll,true);}
   setTimeout(runAll, 1200);''')]
     for a,b in swaps:
+        if slug=='destiny-matrix':
+            b=b.replace('Life Path','Matrix').replace('lifePathScope','matrixScope').replace('life-path','destiny-matrix').replace('#lifepath','#matrix').replace("scope.id === 'lifepath'","scope.id === 'matrix'")
         if src.count(a)!=1:raise ValueError('Date selector anchor changed')
         src=src.replace(a,b,1)
     return src.encode()
 
-def stage_lifepath_dates(page,slug):
-    if slug!=SLUG:return page
-    tag='<script defer src="/assets/js/'+NAME+'?v=sha256-'+hashlib.sha256(module_bytes()).hexdigest()[:16]+'"></script>'
-    page=re.sub(r'<script defer src="/assets/js/'+re.escape(NAME)+r'(?:\?[^"]*)?"></script>','',page)
+def stage_route_dates(page,slug):
+    if slug not in ROUTES:return page
+    name=ROUTES[slug]
+    tag='<script defer src="/assets/js/'+name+'?v=sha256-'+hashlib.sha256(module_bytes(slug)).hexdigest()[:16]+'"></script>'
+    page=re.sub(r'<script defer src="/assets/js/'+re.escape(name)+r'(?:\?[^"]*)?"></script>','',page)
     page,n=re.subn(r'<script\b[^>]+src="[^"]*aq-native-runtime-7\.min\.js(?:\?[^"]*)?"[^>]*></script>',lambda m:tag+m.group(),page,count=1)
     if n!=1:raise ValueError('Missing native runtime 7 date module anchor')
     return page
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');args=p.parse_args()
-    dest=ROOT/'assets/js'/NAME;path=ROOT/SLUG/'index.html';old=path.read_text();new=stage_lifepath_dates(old,SLUG)
-    if args.check:
-        assert dest.read_bytes()==module_bytes(),dest
-        assert new==old,path
-        assert all(NAME not in (ROOT/slug/'index.html').read_text() for slug in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path-compatibility','natal-chart','vedic-chart'])
-    else:dest.write_bytes(module_bytes());path.write_text(new)
-    print('Life Path route-local date module matches historical source; no native form removed')
+    for slug,name in ROUTES.items():
+        dest=ROOT/'assets/js'/name;path=ROOT/slug/'index.html';old=path.read_text();new=stage_route_dates(old,slug)
+        if args.check:
+            assert dest.read_bytes()==module_bytes(slug),dest
+            assert new==old,path
+            assert all(name not in (ROOT/other/'index.html').read_text() for other in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path','life-path-compatibility','natal-chart','vedic-chart'] if other!=slug)
+        else:dest.write_bytes(module_bytes(slug));path.write_text(new)
+        print(slug+' route-local date module matches historical source; no native form removed')
+
 if __name__=='__main__':main()
