@@ -1,0 +1,36 @@
+/* Owner-approved public Western natal readings (reviewed entries only).
+ * Serve public static data before the legacy astro-content/auth fetch. No chart,
+ * birthday, account, expert, or payment data is sent to the static endpoints.
+ * Other content families and unfinished Western files retain their old route. */
+(function(){
+  'use strict';
+  if(window.__aqNatalPublicLoader||!window.fetch)return;
+  window.__aqNatalPublicLoader=true;
+  var original=window.fetch.bind(window), pending=new Map(), manifest=null;
+  var BASE='/assets/data/natal-public/';
+  var PATH=/^\/(?:assets\/)?data\/interpretations\/([a-z_]+)\.json$/;
+  function localBody(path){try{var u=new URL(String(path||''),document.baseURI);return u.origin===location.origin&&PATH.test(u.pathname)?u.pathname.match(PATH)[1]:null;}catch(e){return null;}}
+  function readManifest(){
+    if(!manifest)manifest=original(BASE+'manifest.json?v='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('natal manifest');return r.json();}).then(function(m){if(!m||m.schema!==1||!m.bodies||typeof m.bodies!=='object')throw Error('natal manifest schema');return m;}).catch(function(){manifest=null;return null;});
+    return manifest;
+  }
+  function lookup(body){
+    if(pending.has(body))return pending.get(body);
+    var p=readManifest().then(function(m){
+      if(!m||!Object.hasOwn(m.bodies,body))return null;
+      var spec=m.bodies[body];
+      if(!spec||!Number.isInteger(spec.count)||spec.count<1||!/^[a-f0-9]{64}$/.test(spec.sha256))return null;
+      return original(BASE+body+'.json?v='+spec.sha256.slice(0,20),{credentials:'omit'}).then(function(r){if(!r.ok)throw Error('natal public '+body);return r.json();}).then(function(rows){
+        if(!Array.isArray(rows)||rows.length!==spec.count||rows.some(function(e){return !e||e.status!=='approved'||typeof e.text!=='string'||!e.text.trim()||typeof e.id!=='string'||!(e.id.indexOf('natal.core.'+body+'.')===0||e.id.indexOf('natal.sign_only.'+body+'.')===0);}))throw Error('natal public integrity '+body);
+        return rows;
+      });
+    }).catch(function(){pending.delete(body);return null;});
+    pending.set(body,p);return p;
+  }
+  window.fetch=function(input,init){
+    var method=(init&&init.method)||(input&&input.method)||'GET';
+    var body=String(method).toUpperCase()==='GET'?localBody(typeof input==='string'?input:input&&input.url):null;
+    if(!body)return original(input,init);
+    return lookup(body).then(function(rows){return rows?new Response(JSON.stringify(rows),{status:200,headers:{'Content-Type':'application/json; charset=utf-8','X-Aqeeq-Natal-Source':'public-review'}}):original(input,init);});
+  };
+})();
