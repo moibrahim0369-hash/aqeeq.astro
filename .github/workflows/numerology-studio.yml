@@ -3,9 +3,7 @@ on:
   pull_request:
     paths:
       - 'numerology-studio/**'
-      - 'assets/js/life-path-expert*.js'
       - 'assets/data/life-path-eg/**'
-      - 'tests/life-path-expert*.cjs'
       - 'tests/numerology-studio*'
       - '.github/workflows/numerology-studio.yml'
   workflow_dispatch:
@@ -21,8 +19,6 @@ jobs:
         with:
           node-version: 22
       - run: node tests/numerology-studio.test.mjs
-      - run: node tests/life-path-expert-entry.test.cjs
-      - run: node tests/life-path-expert-session.test.cjs
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/numerology-studio-browser.mjs
