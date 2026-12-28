@@ -7,6 +7,7 @@ on:
       - 'scripts/native_lifepath_date_mount.py'
       - 'assets/js/native-lifepath-date-selects.js'
       - 'assets/js/native-matrix-date-selects.js'
+      - 'assets/js/native-matrix-compat-date-selects.js'
       - 'tests/native-lifepath-date-mount.e2e.cjs'
       - 'scripts/build-symbol-native-opening.mjs'
       - 'assets/js/unified-calculator-hero.js'
