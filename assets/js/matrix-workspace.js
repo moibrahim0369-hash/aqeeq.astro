@@ -22,7 +22,7 @@
   ancestral_center:'مركز الأجداد',common_center:'المركز المشترك'
  };
  const states=new WeakMap();
- const tabs=[['read','التفسيرات'],['chak','الشاكرات'],['lines','الخطوط'],['fc','التوقعات'],['code','الشفرة'],['expert','وضع الخبير']];
+ const tabs=[['read','التفسيرات'],['chak','الشاكرات'],['lines','الخطوط'],['fc','التوقعات'],['code','الشفرة']];
  const originals={read:'#aqm-readings',chak:'#aqm-chakras',lines:'.aqm-lines',fc:'#aqm-forecast'};
  function arcana(n){try{return (window.AqeeqMatrixMethodAdapter||window.MatrixMethodAdapter)?.getArcanaInfo(n)?.name||''}catch{return ''}}
  function chartPositions(out){
@@ -106,50 +106,6 @@
    d.addEventListener('toggle',()=>{if(d.open)load()});d.append(body);panel.append(d);
   }
  }
- let studioLoad;
- function expertVisible(state){
-  const button=state.buttons.get('expert'),panel=state.panels.get('expert');
-  if(!button||!panel)return;
-  const user=window.AqSession?.user?.id, admin=window.AqSession?.isAdmin===true&&!!user;
-  const generation=(state.expertVisibilityGeneration||0)+1;state.expertVisibilityGeneration=generation;
-  function hide(){
-   button.hidden=true;
-   panel.__aqExpertCleanup?.();panel.__aqExpertCleanup=null;
-   panel.replaceChildren();delete panel.dataset.aqWorkspaceBuilt;
-   if(state.active==='expert')setTab(state,'read');
-  }
-  if(!admin){hide();return}
-  if(state.expertUid!==user)hide();
-  Promise.resolve(window.aqeeqSupabase?.rpc('is_matrix_expert_owner')).then(res=>{
-   if(state.expertVisibilityGeneration!==generation||!button.isConnected||window.AqSession?.user?.id!==user)return;
-   if(!res?.error&&res?.data===true){state.expertUid=user;button.hidden=false;}
-   else {state.expertUid=null;hide();}
-  }).catch(()=>{if(state.expertVisibilityGeneration===generation)hide()});
- }
- async function expertPanel(state,panel){
-  panel.replaceChildren(note('جارٍ التحقق من صلاحية الخبير…'));
-  const sessionUser=window.AqSession?.user?.id;
-  if(!sessionUser||window.AqSession?.isAdmin!==true)return;
-  try{
-   const sb=window.aqeeqSupabase;
-   const result=await sb.rpc('is_matrix_expert_owner');
-   if(result.error||result.data!==true||window.AqSession?.user?.id!==sessionUser)throw Error('forbidden');
-   if(!panel.isConnected)return;
-   if(!studioLoad)studioLoad=Promise.all([
-    import('/assets/js/matrix-expert-report.js?v=studio-v1'),
-    import('/assets/js/matrix-expert-studio.js?v=studio-v1'),
-    import('/assets/js/matrix-expert-session.js?v=session-v1')
-   ]).catch(e=>{studioLoad=null;throw e;});
-   await studioLoad;
-   if(!panel.isConnected||window.AqSession?.user?.id!==sessionUser||!window.AqSession?.isAdmin)return;
-   panel.__aqExpertCleanup=await window.AqMatrixExpertSession.mount(panel,{out:state.out});
-  }catch{
-   if(panel.isConnected&&window.AqSession?.user?.id===sessionUser){
-    panel.replaceChildren(note('تعذّر فتح مكتب الخبير الآن. يمكنك المحاولة مرة أخرى.'));
-    panel.append(btn('إعادة المحاولة',()=>expertPanel(state,panel)));
-   }
-  }
- }
  function maintainSelection(state){
   for(const [k,tab] of state.buttons){const active=k===state.active;
    if(tab.classList.contains('is-active')!==active)tab.classList.toggle('is-active',active);
@@ -166,9 +122,9 @@
   const activeTab=state.buttons.get(key),a=activeTab.getBoundingClientRect(),r=state.row.getBoundingClientRect();
   if(a.left<r.left)state.row.scrollBy({left:a.left-r.left-5,behavior:'instant'});else if(a.right>r.right)state.row.scrollBy({left:a.right-r.right+5,behavior:'instant'});
   const panel=state.panels.get(key);
-  if(!panel.dataset.aqWorkspaceBuilt&&['code','expert'].includes(key)){
+  if(!panel.dataset.aqWorkspaceBuilt&&key==='code'){
    panel.dataset.aqWorkspaceBuilt='true';
-   ({code:codePanel,expert:expertPanel})[key](state,panel);
+   codePanel(state,panel);
   }
  }
  function prepare(out){
@@ -192,13 +148,9 @@
    let tab=qa(row,'.aqm-tab').find(n=>clean(n.textContent)===label||(key==='lines'&&clean(n.textContent)==='الخريطة'));
    if(!tab){tab=mk('button','aqm-tab',label);tab.type='button'}else tab.textContent=label;
    tab.id='aqm-workspace-tab-'+key;tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panel.id);tab.dataset.aqWorkspaceTab=key;
-   panel.setAttribute('aria-labelledby',tab.id);if(key==='expert')tab.hidden=true;state.buttons.set(key,tab);state.panels.set(key,panel);row.append(tab);
+   panel.setAttribute('aria-labelledby',tab.id);state.buttons.set(key,tab);state.panels.set(key,panel);row.append(tab);
   }
   if(!q(out,'.aqm-cue')){const cue=btn('قراءتك بالأسفل',()=>scrollBelowHeader(row),'aqm-cue');cue.setAttribute('aria-label','انتقل إلى القراءة');cue.append(mk('span','','⌄'));row.before(cue)}
-  expertVisible(state);
-  const syncExpert=()=>{if(!row.isConnected){document.removeEventListener('aq:session',syncExpert);document.removeEventListener('aq:admin',syncExpert);return;}expertVisible(state);};
-  document.addEventListener('aq:session',syncExpert);
-  document.addEventListener('aq:admin',syncExpert);
   setTab(state,'read');
   // The legacy IntersectionObserver still highlights old anchor tabs during
   // scroll. Keep selection owned by this panel controller, before paint.
@@ -223,7 +175,6 @@
  html body #mresult#mresult[data-aq-workspace] .aqm-tabs[data-aq-workspace-tabs]{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px!important;overflow-x:auto!important;scrollbar-width:thin!important;border-radius:16px!important;background:#fffdf9!important;border:1px solid #e4d7c2!important;box-shadow:inset 0 1px 5px #5e243014!important;max-width:100%!important;min-width:0!important;scroll-behavior:auto!important;scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))!important;top:128px!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab {flex:1 0 auto!important;min-width:44px!important;min-height:44px!important;height:auto!important;display:grid!important;place-items:center!important;padding:6px 3px!important;font:800 clamp(.69rem,2.8vw,.94rem)/1.35 Cairo,sans-serif!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-align:center!important;letter-spacing:normal!important;text-decoration:none!important;color:#684c49!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important;transform:none!important;animation:none!important;transition:none!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[hidden] {display:none!important}
- html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[data-aq-workspace-tab=expert] {white-space:normal!important;flex-basis:50px!important;max-width:90px!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab[data-aq-workspace-active] {color:#fff!important;background:#70263f!important;border-color:#c5a15e!important;box-shadow:0 2px 6px #6d26331a!important}
  html body #mresult#mresult .aqm-tabs[data-aq-workspace-tabs] .aqm-tab:not([data-aq-workspace-active]) {color:#684c49!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
  html body #mresult#mresult[data-aq-workspace] [data-aq-workspace-panel][hidden]{display:none!important}
