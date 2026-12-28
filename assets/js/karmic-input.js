@@ -33,3 +33,21 @@ var sv=t.querySelector('[data-kt-save]');sv.onclick=function(){var P=window.Aqee
 function watch2(){var r=el('kt-result');if(!r)return;banner();new MutationObserver(banner).observe(r,{attributes:true,attributeFilter:['hidden'],childList:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch2);else watch2();
 })();
+
+/* Original client report is now free. Disable only old karmic checkout drafts
+ * and adopt the calculator's synchronous result before the legacy gated
+ * MutationObserver can show the purchase prompt. */
+(function(){
+'use strict';
+var booting=null, scriptUrl='/assets/js/karmic-public-report.js?v=sha256-d9f89ae81f7e3a14';
+function ensure(){if(window.AqKarmicPublic){window.AqKarmicPublic.boot();return;}if(booting)return;booting=document.createElement('script');booting.src=scriptUrl;booting.defer=true;booting.onerror=function(){booting.remove();booting=null;var x=document.querySelector('#kt-result .kt-public-anchor');if(x){x.hidden=false;x.style.removeProperty('display');x.textContent='تعذر تحميل التقرير المجاني. أعد فتح الصفحة للمحاولة.';}};document.head.appendChild(booting);}
+function adopt(){var out=document.getElementById('kt-result');if(!out||out.hidden)return;var lock=out.querySelector('.kt-lock');if(lock){lock.classList.remove('kt-lock');lock.classList.add('kt-public-anchor');lock.hidden=true;lock.style.setProperty('display','none','important');}ensure();}
+function cleanOldCheckout(){try{var old=sessionStorage.getItem('aq-karmic-checkout'),other=sessionStorage.getItem('aq-year2027-checkout');sessionStorage.removeItem('aq-karmic-checkout');sessionStorage.removeItem('aq-karmic-auth-return');if(old&&!other&&location.hash==='#pay')location.replace('/karmic-tail/');}catch(e){}}
+function labels(){[].forEach.call(document.querySelectorAll('.r27-shelf-copy'),function(x){if(x.querySelector('a[href$="#karmic"],a[href$="/karmic-tail/"]')){var l=x.querySelector('.r27-shelf-label');if(l)l.textContent='تقرير مجاني · مصفوفة القدر';}});}
+cleanOldCheckout();
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='kt-form')adopt();});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#kt-result .b3-acts a')){e.preventDefault();e.stopImmediatePropagation();adopt();}},true);
+function start(){labels();adopt();if(document.getElementById('kt-form'))ensure();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+window.addEventListener('hashchange',start);
+})();
