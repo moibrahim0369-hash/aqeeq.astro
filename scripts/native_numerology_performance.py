@@ -32,6 +32,16 @@ def apply_numerology_featured_demand(page,slug):
     pat=r'(?<=/)(?:'+re.escape(RUNTIME_SOURCE)+'|'+re.escape(RUNTIME_TARGET)+r')(?:\?[^"\s<>]*)?(?=")'
     page,n=re.subn(pat,RUNTIME_TARGET+'?v=sha256-'+version,page,count=1)
     if n!=1: raise ValueError('Missing legacy forecast bundle: '+slug)
+    # The common location chooser is still the authoritative implementation.
+    # Native date-only routes explicitly load its fingerprinted deferred tag
+    # before the navigation loader, which recognizes the exact filename and
+    # skips the duplicate unversioned dynamically injected script.
+    place_name='public-birth-places.js'
+    place_hash=hashlib.sha256((ROOT/'assets/js'/place_name).read_bytes()).hexdigest()[:16]
+    page=re.sub(r'<script defer src="/assets/js/public-birth-places\.js(?:\?[^"]*)?"></script>', '',page)
+    place_tag='<script defer src="/assets/js/'+place_name+'?v=sha256-'+place_hash+'"></script>'
+    page,n=re.subn(r'<script src="[^"]*web-navigation\.js(?:\?[^"]*)?"></script>',lambda m:place_tag+m.group(),page,count=1)
+    if n!=1: raise ValueError('Missing navigation location loader: '+slug)
     return page
 
 if __name__=='__main__':
