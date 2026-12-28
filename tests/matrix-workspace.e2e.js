@@ -16,7 +16,7 @@ const base=process.env.BASE||'http://127.0.0.1:8816';
   await pick.nth(0).selectOption('6');await pick.nth(1).selectOption('5');await pick.nth(2).selectOption('1999');
   await p.locator('#mform button[type=submit]').click();
   await p.locator('#mresult[data-aq-num-ready]').waitFor({state:'visible',timeout:30000});
-  const row=p.locator('#mresult [data-aq-workspace-tabs]');assert.equal(await row.locator('[role=tab]').count(),6);
+  const row=p.locator('#mresult [data-aq-workspace-tabs]');assert.equal(await row.locator('[role=tab]').count(),5);
   async function tab(k){
    await row.locator('[data-aq-workspace-tab='+k+']').click();
    const panel=p.locator('[data-aq-workspace-panel='+k+']');
@@ -44,9 +44,9 @@ const base=process.env.BASE||'http://127.0.0.1:8816';
   });
   const repeated=await code.locator('details summary small').allTextContents();
   assert.deepEqual(repeated.map(x=>x==='موضعان'?2:Number(x.split(' ')[0])),actual);
-  // Studio is private; no public visitor can open the owner panel.
-  assert.equal(await row.locator('[data-aq-workspace-tab=expert]').isVisible(),false);
-  assert.equal(await p.locator('[data-aq-workspace-panel=expert]').textContent(),'');
+  // The retired expert mode is no longer constructed, even as a hidden tab.
+  assert.equal(await row.locator('[data-aq-workspace-tab=expert]').count(),0);
+  assert.equal(await p.locator('[data-aq-workspace-panel=expert]').count(),0);
   // A cue/scroll target stays below the actual sticky site navigation.
   await p.locator('#mresult .aqm-cue').evaluate(n=>n.click());await p.waitForTimeout(150);
   const clearance=await p.evaluate(()=>document.querySelector('[data-aq-workspace-tabs]').getBoundingClientRect().top-document.querySelector('body > header.aqh-header').getBoundingClientRect().bottom);
