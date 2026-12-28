@@ -48,7 +48,7 @@
       // Injecting them again redeclares global constants and repeats handlers.
       document.addEventListener('DOMContentLoaded', () => document.dispatchEvent(new Event('aqeeq:vedic-runtime-ready')), {once:true});
     } else loadScript('/assets/dist/aq-bundle-js2-bdeaca2ae4.js?v=20261221-birth-validation', () => {
-      loadScript('/assets/js/aq-bundle-7-7c0095ea3d.js?v=20261221-library-mount', () => {
+      loadScript('/assets/js/aq-bundle-7-7c0095ea3d.js?v=sha256-8f692b9291605441', () => {
         document.dispatchEvent(new Event('aqeeq:vedic-runtime-ready'));
       });
     });
