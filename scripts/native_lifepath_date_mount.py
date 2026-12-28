@@ -11,7 +11,7 @@ from pathlib import Path
 import hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='life-path'; NAME='native-lifepath-date-selects.js'
-ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js'}
+ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js','vedic-chart':'native-vedic-chart-date-selects.js'}
 
 def module_bytes(slug=SLUG):
     if slug not in ROUTES:raise ValueError('Unsupported date module route')
@@ -41,6 +41,8 @@ def module_bytes(slug=SLUG):
             b=b.replace('Life Path','Matrix child').replace('lifePathScope','matrixChildScope').replace('life-path','destiny-matrix-child').replace('#lifepath','#matrix-child').replace("scope.id === 'lifepath'","scope.id === 'matrix-child'")
         if slug=='natal-chart':
             b=b.replace('Life Path needs one date picker','Western natal chart needs its date and time pickers').replace('lifePathScope','natalScope').replace('life-path','natal-chart').replace('#lifepath','#chart').replace("scope.id === 'lifepath'","scope.id === 'chart'")
+        if slug=='vedic-chart':
+            b=b.replace('Life Path needs one date picker','Vedic natal chart needs its date and time pickers').replace('lifePathScope','vedicScope').replace('life-path','vedic-chart').replace('#lifepath',r'#astro-maps\/sidereal').replace("scope.id === 'lifepath'","scope.id === 'astro-maps'")
         if src.count(a)!=1:raise ValueError('Date selector anchor changed')
         src=src.replace(a,b,1)
     return src.encode()

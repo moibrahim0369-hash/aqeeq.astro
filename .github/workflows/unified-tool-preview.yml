@@ -10,6 +10,7 @@ on:
       - 'assets/js/native-matrix-compat-date-selects.js'
       - 'assets/js/native-matrix-child-date-selects.js'
       - 'assets/js/native-natal-chart-date-selects.js'
+      - 'assets/js/native-vedic-chart-date-selects.js'
       - 'tests/native-lifepath-date-mount.e2e.cjs'
       - 'scripts/build-symbol-native-opening.mjs'
       - 'assets/js/unified-calculator-hero.js'
