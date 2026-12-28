@@ -19,6 +19,7 @@ from native_sky_performance import optimize_native_sky
 from native_shared_performance import apply_native_shared_runtime
 from native_numerology_performance import apply_numerology_featured_demand
 from native_matrix_stage_guides import stage_matrix_guides
+from native_lifepath_date_mount import stage_lifepath_dates
 from home_runtime_shell import restore_native_shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -324,6 +325,7 @@ def main():
 
         content = apply_unified_overlay(project(shell, slug, item, guide_html), slug, root)
         content = stage_matrix_guides(content, slug)
+        content = stage_lifepath_dates(content, slug)
         if args.check:
             if not dest.is_file() or dest.read_text() != content:
                 parser.error(f"{dest} is stale; re-run build-native-tool-pages.py")
