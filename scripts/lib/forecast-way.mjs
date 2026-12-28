@@ -5,6 +5,18 @@ const css='<link rel="stylesheet" href="/assets/css/forecast-way.css?v=1">';
 const script='<script defer src="/assets/js/forecast-way.js?v=1"></script>';
 const v2css='<link rel="stylesheet" href="/assets/css/zodiac-reading-v2.css?v=1">';
 const v2script='<script defer src="/assets/js/zodiac-reading-v2.js?v=1"></script>';
+
+// Keep the initial daily-reader placeholder tall enough that the following
+// static guide stays below the viewport before the calculated reader replaces
+// it. Without JS the mount is never renamed, so the original noscript reading
+// remains in normal flow. The final calculated reader has a different ID.
+export const dailyReaderReservation='<style id="aq-zr-daily-reserve">html.aq-reading-page:has([data-aq-sign-page-v2][data-way-period="today"]) #dfx-standalone{min-block-size:max(300px,60svh);display:grid;align-content:start} html.aq-reading-page:has([data-aq-sign-page-v2][data-way-period="today"]) #dfx-standalone #dfx-reading-status{min-height:44px;margin:12px auto;color:#666;text-align:center}</style>';
+function reserveDailyReader(html,period){
+ if(period!=='today'||html.includes('id="aq-zr-daily-reserve"'))return html;
+ if(!html.includes('id="dfx-daily-mount"')||!html.includes('</head>'))throw Error('Missing daily reader placeholder');
+ return html.replace('</head>',dailyReaderReservation+'\n</head>');
+}
+
 const META=[
  ['21 مارس – 19 أبريل','ناري','أساسي','المريخ','الماس','الحديد'],
  ['20 أبريل – 20 مايو','ترابي','ثابت','الزهرة','الزمرد','النحاس'],
@@ -57,8 +69,8 @@ export function withForecastWay(html,relative) {
   const i=SIGNS.findIndex(s=>s[0]===slug);
   if(i<0)throw new Error('Unknown forecast sign: '+slug);
   const name=SIGNS[i][1], periodName=PERIODS.find(p=>p[0]===period)[1];
-  if(html.includes('data-aq-sign-page-v2'))return addTaurusPairPreview(html,relative);
-  if(html.includes('data-aq-forecast-way'))return addTaurusPairPreview(upgradeWay(html,slug,period,i,name),relative);
+  if(html.includes('data-aq-sign-page-v2'))return addTaurusPairPreview(reserveDailyReader(html,period),relative);
+  if(html.includes('data-aq-forecast-way'))return addTaurusPairPreview(reserveDailyReader(upgradeWay(html,slug,period,i,name),period),relative);
   const periods={'today':'اليومية','week':'الأسبوعية','month':'الشهرية','year':'السنوية'};
   const items=SIGNS.map(([key,label],j)=>`<a href="/signs/${key}/${period}/"${key===slug?' aria-current="page"':''} data-aq-fw-sign><img src="/assets/images/report-2027/zodiac/${j+1}.svg" loading="lazy" decoding="async" width="29" height="29" alt=""><span>${label}</span></a>`).join('');
   const art=`<img class="aq-fw-sign-art" src="/assets/images/report-2027/zodiac/${i+1}.svg" width="58" height="58" alt="">`;
@@ -70,5 +82,5 @@ ${forecastNav(slug,period)}</div>`;
   const withWay=html.replace('</head>',css+'\n'+script+'\n</head>')
     .replace('<!-- aq-public-shell:end -->',m=>m+'\n'+navigation)
     .replace('<p class="sgt-foot">',ends+'\n<p class="sgt-foot">');
-  return addTaurusPairPreview(upgradeWay(withWay,slug,period,i,name),relative);
+  return addTaurusPairPreview(reserveDailyReader(upgradeWay(withWay,slug,period,i,name),period),relative);
 }
