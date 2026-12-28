@@ -2589,7 +2589,6 @@
     dasha: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
     sade: '<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-20 12 12)"/>',
     lunar: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-    expert: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
     year: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
     star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>',
     event: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 14.500l2 2 4-4"/>'
@@ -2606,7 +2605,6 @@
     ['sade', 'اختبار زحل', 'أين زحل من قمرك الآن', 'زحل · ساتي ساتي'],
     ['lunar', 'المنزل القمري', 'منزلك وحاكمه', 'القمر · نكشاترا'],
     ['year', 'قراءة السنة', 'ما تعيشه الآن'],
-    ['expert', 'وضع الخبير', 'ملاحظات خاصة بك وحدك'],
     ['adv', 'الخرائط المتقدمة', 'فارشافالا وشادبالا وأشتاكافارغا وبراتيانتر داشا', 'أدوات حساب متقدمة']
   ];
   var ADV = ['varshaphala', 'shadbala', 'ashtakavarga', 'pratyantar'];
@@ -2645,7 +2643,7 @@
   };
   function chName(k) { var c = CH[k]; return c[0] + ' (' + c[1] + ' · ' + c[2] + ')'; }
   var CHG = [['الأساس', ['1', 'moon', 'sun']], ['الحياة اليومية', ['2', '3', '4', '5', '6', '7']], ['المسار والعمق', ['8', '9', '10', '11', '12']], ['التخصص الدقيق', ['16', '20', '24', '27', '30', '40', '45', '60']]];
-  var TIMET = ['dasha', 'pratyantar', 'ashtakavarga', 'shadbala', 'varshaphala', 'sade', 'lunar', 'year', 'expert'];
+  var TIMET = ['dasha', 'pratyantar', 'ashtakavarga', 'shadbala', 'varshaphala', 'sade', 'lunar', 'year'];
   var ALIAS = { birth: 'c:1', vargas: 'c:1', moonsun: 'c:moon' };
   function tileOf(id) { return TILES.filter(function (t) { return t[0] === id; })[0]; }
   function desktopTilesHTML(admin) {
@@ -2655,9 +2653,9 @@
       }).join('') + '</div></section>';
     }).join('');
     h += '<section class="vh-sec" data-vhs="adv"><h5 class="vh-gh">المتقدمة</h5><div class="vh-cg"><button type="button" class="vh-tile vh-tile-m vh-ph vh-ph-open" data-g="adv"><span class="vh-ph-img"><img src="assets/images/vedic/adv.jpg" alt="صورة توضيحية" loading="lazy"><span class="vh-ph-band"></span><span class="vh-ph-txt"><span class="vh-t">الخرائط المتقدمة</span><span class="vh-v">٤ أدوات حساب</span></span></span><span class="vh-ph-b">' + sdesc(TQ.adv) + '<span class="vh-ph-cta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>افتح</span></span></button></div></section>';
-    h += '<section class="vh-sec" data-vhs="time"><h5 class="vh-gh">الأزمنة والتنبؤ</h5><div class="vh-cg">' + TIMET.filter(function (id) { return (id !== 'expert' || admin) && ADV.indexOf(id) < 0; }).map(function (id) {
+    h += '<section class="vh-sec" data-vhs="time"><h5 class="vh-gh">الأزمنة والتنبؤ</h5><div class="vh-cg">' + TIMET.filter(function (id) { return ADV.indexOf(id) < 0; }).map(function (id) {
       var t = tileOf(id);
-      return '<button type="button" class="vh-tile vh-tile-m vh-ph" data-g="' + id + '"' + (id === 'expert' ? ' data-admin="1"' : '') + '><span class="vh-ph-img"><img src="assets/images/vedic/' + id + '.jpg" alt="صورة توضيحية" loading="lazy"><span class="vh-ph-band"></span><span class="vh-ph-txt"><span class="vh-t">' + t[1] + '</span>' + (t[3] ? '<span class="vh-v">' + t[3] + '</span>' : '') + '</span></span><span class="vh-ph-b">' + sdesc(TQ[id], t[2]) + '<span class="vh-ph-cta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>احسب ' + t[1] + '</span></span></button>';
+      return '<button type="button" class="vh-tile vh-tile-m vh-ph" data-g="' + id + '"' + '><span class="vh-ph-img"><img src="assets/images/vedic/' + id + '.jpg" alt="صورة توضيحية" loading="lazy"><span class="vh-ph-band"></span><span class="vh-ph-txt"><span class="vh-t">' + t[1] + '</span>' + (t[3] ? '<span class="vh-v">' + t[3] + '</span>' : '') + '</span></span><span class="vh-ph-b">' + sdesc(TQ[id], t[2]) + '<span class="vh-ph-cta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>احسب ' + t[1] + '</span></span></button>';
     }).join('') + '</div></section>';
     var tabs = '<div class="vh-tabs" role="group" aria-label="أقسام الخرائط">' + [['all', 'الكل']].concat(CHG.map(function (g, gi) { return [String(gi), g[0]]; })).concat([['time', 'الأزمنة والتنبؤ'], ['adv', 'المتقدمة']]).map(function (t) {
       return '<button type="button" class="vh-tab' + (t[0] === VHTAB ? ' on' : '') + '" data-vht="' + t[0] + '" aria-pressed="' + (t[0] === VHTAB) + '">' + t[1] + '</button>';
@@ -2672,7 +2670,7 @@
     }
     function tool(id) {
       var t = tileOf(id), image = ADV.indexOf(id) >= 0 ? 'adv' : id;
-      return '<button type="button" class="vh-tile vh-tile-m vh-ph" data-g="' + id + '"' + (id === 'expert' ? ' data-admin="1"' : '') + '><span class="vh-ph-img"><img src="assets/images/vedic/' + image + '.jpg" alt="صورة توضيحية" loading="lazy"><span class="vh-ph-band"></span><span class="vh-ph-txt"><span class="vh-t">' + t[1] + '</span>' + (t[3] ? '<span class="vh-v">' + t[3] + '</span>' : '') + '</span></span><span class="vh-ph-b">' + sdesc(TQ[id], t[2]) + '<span class="vh-ph-cta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>احسب</span></span></button>';
+      return '<button type="button" class="vh-tile vh-tile-m vh-ph" data-g="' + id + '"' + '><span class="vh-ph-img"><img src="assets/images/vedic/' + image + '.jpg" alt="صورة توضيحية" loading="lazy"><span class="vh-ph-band"></span><span class="vh-ph-txt"><span class="vh-t">' + t[1] + '</span>' + (t[3] ? '<span class="vh-v">' + t[3] + '</span>' : '') + '</span></span><span class="vh-ph-b">' + sdesc(TQ[id], t[2]) + '<span class="vh-ph-cta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>احسب</span></span></button>';
     }
     var groups = [
       ['basic', 'الأساس', ['1', 'moon', 'sun'], ['lunar']],
@@ -2681,7 +2679,6 @@
       ['advanced', 'المتقدمة', ['16', '20', '24', '27', '30', '40', '45', '60'], ['shadbala', 'ashtakavarga']]
     ];
     var h = groups.map(function(g) { return '<section class="vh-sec" data-vhs="' + g[0] + '"><h5 class="vh-gh">' + g[1] + '</h5><div class="vh-cg">' + g[2].map(chart).join('') + g[3].map(tool).join('') + '</div></section>'; }).join('');
-    if (admin) h += '<section class="vh-sec" data-vhs="expert"><h5 class="vh-gh">خاص بك</h5><div class="vh-cg">' + tool('expert') + '</div></section>';
     var tabs = '<div class="vh-tabs" role="group" aria-label="أقسام الخرائط">' + [['all', 'الكل']].concat(groups.map(function(g) { return [g[0],g[1]]; })).map(function(t) { return '<button type="button" class="vh-tab' + (t[0] === VHTAB ? ' on' : '') + '" data-vht="' + t[0] + '" aria-pressed="' + (t[0] === VHTAB) + '">' + t[1] + '</button>'; }).join('') + '</div>';
     var hd = '<div class="vh-hd"><div class="vh-hd-t" role="heading" aria-level="3">الخرائط الفيدية</div><p class="vh-hd-p">خرائط من التقليد الهندي (جيوتيش) تقرأ مواضع الكواكب بالبروج النجمية.</p></div>';
     return hd + tabs + '<div class="vh-secs" data-vhtab="' + VHTAB + '">' + h + '</div>';
@@ -2707,76 +2704,17 @@
     if (/فترة|الفترات/.test(t)) return 'dasha';
     return null;
   }
-  var LK = ['ketu', 'venus', 'sun', 'moon', 'mars', 'node', 'jupiter', 'saturn', 'mercury'], __notes = null;
-  function loadNotes(cb) {
-    var sb = window.aqeeqSupabase; if (!sb || !isAdmin()) return;
-    if (__notes) { cb(__notes); return; }
-    sb.from('expert_notes').select('chart,planet,house,note').then(function (r) {
-      if (r.error) return; var n = {};
-      (r.data || []).forEach(function (x) { ((n[x.chart] = n[x.chart] || {})[x.planet] = n[x.chart][x.planet] || {})[x.house] = x.note; });
-      __notes = n; cb(n);
-    }, function () {});
-  }
-  function fillSlots(root) {
-    var slots = root.querySelectorAll('.vh-ex-slot'); if (!slots.length || !isAdmin()) return;
-    loadNotes(function (n) {
-      Array.prototype.forEach.call(slots, function (el) {
-        var h = '';
-        if (el.dataset.sade) { var t = n.sade && n.sade.saturn && n.sade.saturn[el.dataset.sade]; if (t) h = '<b>ملاحظة الخبير على المرحلة</b>' + nt(t) + ''; }
-        if (el.dataset.dl) el.dataset.dl.split(',').forEach(function (q) {
-          var a = q.split(':'), t = n.d1 && n.d1[a[1]] && n.d1[a[1]][+a[2] + 1];
-          if (t) h += '<b>' + esc(a[0]) + ' في بيتك ' + (+a[2] + 1) + '</b>' + nt(t) + '';
-        });
-        if (h) { el.innerHTML = h; el.hidden = false; }
-      });
-    });
-  }
   function sadeCard(result) {
     var SS = window.AqVedic && window.AqVedic.T && window.AqVedic.T.SS, cur = '';
     result.querySelectorAll('.eam-acc-body p').forEach(function (p) { if (/ساتي ساتي/.test(p.textContent) && !cur) { cur = p.textContent; p.setAttribute('data-vh-sade', '1'); } });
     if (!cur) return null;
     var d = document.createElement('section'); d.className = 'vh-sade';
     var inside = SS && SS.indexOf(cur) >= 0;
-    d.innerHTML = (inside ? '' : '<p class="vh-sade-now">' + cur.replace(/</g, '&lt;') + '</p>') + (SS ? '<h5>' + (inside ? 'المراحل الثلاث، وأنت الآن في المرحلة المظللة' : 'المراحل الثلاث') + '</h5>' : '') + (SS ? '<ol class="vh-steps">' + SS.map(function (t) { return '<li' + (t === cur ? ' class="on"' : '') + '>' + t.replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol>' : '') +
-      (inside ? '<div class="vh-ex-slot" data-sade="' + (SS.indexOf(cur) + 1) + '" hidden></div>' : '');
-    fillSlots(d);
-    return d;
-  }
-  function isAdmin() { return !!(window.AqSession && window.AqSession.isAdmin) || document.documentElement.getAttribute('data-admin') === '1'; }
-  var EXPERT_N = { d1: 1, d2: 2, d4: 4, d6: 6, d7: 7, d8: 8, d9: 9, d10: 10, d11: 11, d27: 27, d30: 30 };
-  function expertCard() {
-    var d = document.createElement('section'); d.className = 'vh-expert'; d.dataset.vhG = 'expert';
-    d.innerHTML = '<p class="vh-ex-lead">هذا القسم لك وحدك، ويُفتح بحسابك المسجَّل. الأكواد الصغيرة تظهر الآن جنب الكواكب في صفحة الخرائط المقسمة.</p><div class="vh-ex-out" aria-live="polite"></div>';
-    d.__load = function () {
-      var out = d.querySelector('.vh-ex-out'); out.textContent = 'جارٍ فتح ملاحظاتك…';
-      var sb = window.aqeeqSupabase;
-      if (!sb || !isAdmin()) { out.textContent = 'سجّل الدخول بحساب الأدمن لتظهر ملاحظاتك.'; return; }
-      sb.from('expert_notes').select('chart,planet,house,note').then(function (r) {
-        if (r.error) { out.textContent = 'جدول ملاحظات الخبير غير مُجهَّز بعد.'; return; }
-        var notes = {}; (r.data || []).forEach(function (x) { ((notes[x.chart] = notes[x.chart] || {})[x.planet] = notes[x.chart][x.planet] || {})[x.house] = x.note; });
-        var L = window.AqVedic && window.AqVedic.last, VC = window.AqVedicChart, html = '', found = 0;
-        if (!L || !VC) { out.textContent = 'احسب الخريطة أولًا.'; return; }
-        Object.keys(EXPERT_N).forEach(function (k) {
-          var tbl = notes[k]; if (!tbl) return;
-          var n = EXPERT_N[k], v = VC.VARGAS.filter(function (x) { return x[0] === n; })[0], map = VC.build(L.ch, n), rows = '';
-          map.items.forEach(function (it) {
-            var t = tbl[it.key] && tbl[it.key][it.house + 1];
-            if (t) { found++; var cs = VC.codesFor(map, it).map(function (c) { return '<em class="vc-code">[' + c + ']</em>'; }).join(''); rows += '<li><div class="vh-ex-h"><b>' + esc(it.name) + '</b><i>البيت ' + (it.house + 1) + '</i>' + cs + '</div>' + nt(t) + '</li>'; }
-          });
-          if (rows) html += '<details class="vh-ex-acc"' + (html ? '' : ' open') + '><summary><span>' + esc(v ? v[1] + ' · ' + v[2] : k) + '</span><em>' + map.items.filter(function (it) { return tbl[it.key] && tbl[it.key][it.house + 1]; }).length + '</em></summary><ul class="vh-ex-list">' + rows + '</ul></details>';
-        });
-        out.innerHTML = found ? html : '<p>لا توجد ملاحظات تنطبق على هذه الخريطة بعد.</p>';
-      }, function () { out.textContent = 'تعذر فتح الملاحظات الآن.'; });
-    };
+    d.innerHTML = (inside ? '' : '<p class="vh-sade-now">' + cur.replace(/</g, '&lt;') + '</p>') + (SS ? '<h5>' + (inside ? 'المراحل الثلاث، وأنت الآن في المرحلة المظللة' : 'المراحل الثلاث') + '</h5>' : '') + (SS ? '<ol class="vh-steps">' + SS.map(function (t) { return '<li' + (t === cur ? ' class="on"' : '') + '>' + t.replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol>' : '');
     return d;
   }
   /* آلة الزمن: الداشا النشطة (كبرى/صغرى/دقيقة) والعبورات الفيدية في أي تاريخ فوق خريطته */
   var MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-  function nt(t) {
-    t = String(t == null ? '' : t); var s = t.split(' وفي الجلسة: '), a = s[0].split(' للخبير: '), o = '';
-    function row(c, x) { return x ? '<span class="vh-nt vh-nt-' + c + '"><i>' + ({ m: 'الدلالة', e: 'للخبير', q: 'في الجلسة' }[c]) + '</i><em>' + esc(x.trim()) + '</em></span>' : ''; }
-    return '<div class="vh-nts">' + row('m', a[0]) + row('e', a[1]) + row('q', s[1]) + '</div>';
-  }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fdt(ms) { return new Date(ms).toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' }); }
   function timeCard() {
@@ -2793,7 +2731,7 @@
       var out = d.querySelector('.vh-tm-out'), dd = +d.querySelector('.vh-tm-d').value, mm = +d.querySelector('.vh-tm-m').value, yy = +d.querySelector('.vh-tm-y').value;
       var ms = Date.UTC(yy, mm - 1, dd, 12), chk = new Date(ms);
       if (chk.getUTCDate() !== dd) { out.innerHTML = '<p class="vh-tm-err">هذا التاريخ غير موجود في الشهر المختار.</p>'; return; }
-      try { out.innerHTML = timeHTML(ms); fillSlots(out); } catch (e) { console.warn(e); out.innerHTML = '<p class="vh-tm-err">تعذر حساب هذا التاريخ.</p>'; }
+      try { out.innerHTML = timeHTML(ms); } catch (e) { console.warn(e); out.innerHTML = '<p class="vh-tm-err">تعذر حساب هذا التاريخ.</p>'; }
     });
     return d;
   }
@@ -2814,13 +2752,6 @@
       '<li><span>الصغرى</span><b>' + T.LORDS[ant.lord] + '</b><i>' + fdt(ant.s) + ' إلى ' + fdt(ant.e) + '</i></li>' +
       '<li><span>الدقيقة</span><b>' + T.LORDS[pra.lord] + '</b><i>' + fdt(pra.s) + ' إلى ' + fdt(pra.e) + '</i></li></ul>';
     h += '<p class="vh-tm-txt">' + esc(T.LT[ant.lord]) + '</p>';
-    if (isAdmin()) {
-      var d1 = VC.build(ch, 1).items, dl = [[maha, 'الكبرى'], [ant, 'الصغرى']].map(function (z) {
-        var key = LK[z[0].lord], it = d1.filter(function (x) { return x.key === key; })[0];
-        return it ? z[1] + ' ' + T.LORDS[z[0].lord] + ':' + key + ':' + it.house : '';
-      }).filter(Boolean).join(',');
-      if (dl) h += '<div class="vh-ex-slot" data-dl="' + esc(dl) + '" hidden></div>';
-    }
     var keys = [['sun', 'الشمس'], ['moon', 'القمر'], ['mars', 'المريخ'], ['mercury', 'عطارد'], ['jupiter', 'المشتري'], ['venus', 'الزهرة'], ['saturn', 'زحل'], ['node', 'راهو'], ['ketu', 'كيتو']], rows = '', sat = null, moonT = null, moonSign = Math.floor(moonB.lon / 30);
     keys.forEach(function (k) {
       var lon = null, retro = false, list = tch.bodies || [], j, kk;
@@ -2914,7 +2845,7 @@
         } else {
         now1 = '<p class="vh-sade-now">أنت الآن داخل ساتي ساتي، في المرحلة ' + ['الأولى', 'الثانية', 'الثالثة'][k] + ' (' + PH[k][0] + '): ' + PH[k][1] + ' (' + SG[D.targets[k]] + ').</p>' +
           '<ul class="vh-sade-facts"><li><span>بدأت المرحلة</span><b>' + fdt(p.s) + '</b></li><li><span>تنتهي</span><b>' + fdt(p.e) + '</b></li><li><span>مضى منها</span><b>' + span(now - p.s) + '</b></li><li><span>المتبقي</span><b>' + span(p.e - now) + '</b></li></ul>' +
-          '<p class="vh-sade-cyc">الدورة كلها ' + rng(c) + '، أي نحو ' + span(c.e - c.s) + '.</p><div class="vh-ex-slot" data-sade="' + (k + 1) + '" hidden></div>';
+          '<p class="vh-sade-cyc">الدورة كلها ' + rng(c) + '، أي نحو ' + span(c.e - c.s) + '.</p>';
         }
       } else {
         now1 = '<p class="vh-sade-now">أنت الآن خارج ساتي ساتي.' + (nxt ? ' تبدأ الدورة القادمة في ' + fdt(nxt.s) + '، بعد ' + span(nxt.s - now) + '.' : '') + (prv ? ' وانتهت آخر دورة في ' + fdt(prv.e) + '.' : '') + '</p>';
@@ -2928,7 +2859,7 @@
       var cyc = D.cl.map(function (z) { return '<li' + (z === c ? ' class="on"' : '') + '>' + rng(z) + (z === c ? ' (الحالية)' : z.s > now ? ' (قادمة)' : ' (سابقة)') + '</li>'; }).join('');
       if (cyc) out.push(accEl('دورات زحل السابقة والقادمة', 'event', '<ol class="vh-steps">' + cyc + '</ol><p class="vh-tm-note">كل دورة تتكرر كل نحو ثلاثين سنة، وتُحسب من دخول زحل البرج الذي قبل قمرك حتى خروجه من البرج الذي بعده.</p>', false, 'sade'));
     } catch (e) { console.warn(e); out = [accEl('ساتي ساتي', 'sade', '<p class="vh-tm-err">تعذر حساب الدورات الآن.</p>', true, 'sade')]; }
-    out.forEach(function (d) { result.appendChild(d); fillSlots(d); });
+    out.forEach(function (d) { result.appendChild(d); });
   }
   function d1Card() {
     var VC = window.AqVedicChart, L = window.AqVedic && window.AqVedic.last; if (!VC || !L) return null;
@@ -3047,7 +2978,7 @@
     });
     var sade = true;
     var grid = document.createElement('nav'); grid.className = 'vh-hub'; grid.dataset.vhG = 'hub'; grid.setAttribute('aria-label', 'أقسام الفلك الفيدي');
-    grid.innerHTML = tilesHTML(isAdmin());
+    grid.innerHTML = tilesHTML();
     var bar = document.createElement('div'); bar.className = 'vh-bar'; bar.dataset.vhG = 'bar';
     bar.innerHTML = '<button type="button" class="vh-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>كل الأقسام</span></button><b class="vh-cur"></b>';
     var head = result.querySelector('.eam-result-head');
@@ -3073,32 +3004,19 @@
       var pdw = accEl('الفترات الدقيقة · براتيانتر داشا', 'pratyantar', '', true, 'pratyantar');
       pdw.classList.add('vh-inline'); pdw.querySelector('.eam-acc-body').appendChild(window.AqPratyantar.createCard()); result.appendChild(pdw);
     }
-    if (isAdmin()) { var exC = expertCard(), exw = accEl('ملاحظات الخبير', 'expert', '', true, 'expert'); exw.querySelector('.eam-acc-body').appendChild(exC); exC.dataset.vhG = ''; result.appendChild(exw); result.__ex = exC; }
     function ensureChart(k) {
       if (result.__ch && result.__ch[k]) return;
       (result.__ch = result.__ch || {})[k] = 1;
       var L = window.AqVedic && window.AqVedic.last, VC = window.AqVedicChart; if (!L || !VC) return;
       var key = isNaN(+k) ? k : +k, c = CH[k], g = 'c:' + k;
-      if (isAdmin()) window.AqVedicExpert = { on: true };
       var d = accEl(CH[k][0], 'birth', '', true, g); d.classList.add('vh-inline', 'vc-detail-flat');
       var host = document.createElement('section'); host.className = 'eam-card vx vc-card'; d.querySelector('.eam-acc-body').appendChild(host);
       var fb = k === '1' ? result.querySelector('details.eam-acc[data-vh-g="c:1"]') : null;
       result.insertBefore(d, fb || null); VC.mount(host, L.ch, L.natal, key);
-      if (isAdmin() && /^\d+$/.test(k)) {
-        var ex = accEl('ملاحظات الخبير · ' + c[0], 'expert', '<p class="vh-tm-note">جارٍ فتح الملاحظات…</p>', false, g);
-        result.insertBefore(ex, fb || null);
-        loadNotes(function (n) {
-          var tbl = n['d' + k], map = VC.build(L.ch, +k), rows = '';
-          if (tbl) map.items.forEach(function (it) {
-            var t = tbl[it.key] && tbl[it.key][it.house + 1];
-            if (t) rows += '<li><div class="vh-ex-h"><b>' + esc(it.name) + '</b><i>البيت ' + (it.house + 1) + '</i></div>' + nt(t) + '</li>';
-          });
-          ex.querySelector('.eam-acc-body').innerHTML = rows ? '<ul class="vh-ex-list">' + rows + '</ul>' : '<p class="vh-tm-note">لا توجد ملاحظات لهذه الخريطة بعد.</p>';
-        });
-      }
     }
     function show(g, chart) {
       g = ALIAS[g] || g;
+      if (g === 'expert') g = 'hub';
       if (ADV.indexOf(g) >= 0 && result.dataset.vh === 'adv') result.__fromAdv = 1; else if (g === 'hub' || g === 'adv') result.__fromAdv = 0;
       if (g !== 'hub' && (result.dataset.vh === 'hub' || (result.dataset.vh === 'adv' && ADV.indexOf(g) >= 0))) { try { history.pushState({ vh: 1 }, ''); PUSHED++; } catch (e) { } }
       if (g.indexOf('c:') === 0 && !CH[g.slice(2)]) g = 'hub';
@@ -3114,7 +3032,6 @@
       bar.querySelector('.vh-cur').textContent = g === 'hub' ? '' : name;
       bar.style.display = g === 'hub' ? 'none' : '';
       Array.prototype.forEach.call(result.querySelectorAll('details.eam-acc'), function (d) { if (!d.classList.contains('vh-inline')) d.open = false; });
-      if (g === 'expert' && result.__ex) { result.__ex.__load(); }
       setTimeout(function () { try { result.scrollIntoView({ block: 'start' }); } catch (e) { } }, 30);
       setTimeout(function () { try { result.scrollIntoView({ block: 'start' }); } catch (e) { } }, 380);
     }
@@ -3124,7 +3041,7 @@
     result.__show = show;
     show('hub');
     try { history.pushState({ vhr: 1 }, ''); PUSHED++; } catch (e) { }
-    if (TARGET && (TARGET !== 'expert' || isAdmin())) { var tg = TARGET; TARGET = null; show(tg); } else TARGET = null;
+    if (TARGET && TARGET !== 'expert') { var tg = TARGET; TARGET = null; show(tg); } else TARGET = null;
     sec.classList.add('vh-on');
     result.classList.add('vh-ready');
   }

@@ -262,3 +262,10 @@ test('Vedic sidereal chart refuses fallback and verifies original unrounded long
  const previous=sb.Astronomy;try{sb.Astronomy=undefined;assert.throws(()=>sidereal({utcMs,ch}),/تعذر حساب/);}finally{sb.Astronomy=previous;}
  assert.ok(read('assets/js/vedic-match.js').includes('window.Astro.vedicSky(utcMs);'));
 });
+
+test('Retired public Vedic expert mode has no active launchers, private notes requests or setter',()=>{
+ for(const asset of ['assets/js/vedic-hub.js','assets/js/aq-bundle-7-3abbe1f5c1.js','assets/js/aq-bundle-7-edea3c8785.js','assets/js/aq-bundle-7-c47ce79e01.js','assets/js/aq-bundle-7-7c0095ea3d.js','assets/js/aq-year27-native-core-3e98bfda6b.js','assets/dist/aq-bundle-defer-ed6c262044-fc6.js','assets/js/aq-native-runtime-7.min.js']){
+  const body=read(asset);
+  assert.doesNotMatch(body,/expert_notes|expertCard|vh-ex-slot|AqVedicExpert\s*=(?!=)/,asset);
+ }
+});

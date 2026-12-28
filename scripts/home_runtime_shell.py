@@ -34,7 +34,7 @@ def restore_native_shell(shell):
         'aq-home-final-css-demand':'<link href="home-final-embedded.css?v=202612121416" rel="stylesheet"/>',
 
         'aq-home-sign-library-demand':'<script src="assets/js/aq-bundle-3-9423aecddd.js" defer></script>',
-        'aq-home-runtime-demand-0':'<script src="assets/js/aq-bundle-7-7c0095ea3d.js?v=20261222-home-pagespeed" defer></script>',
+        'aq-home-runtime-demand-0':'<script src="assets/js/aq-bundle-7-7c0095ea3d.js?v=sha256-8f692b9291605441" defer></script>',
         'aq-home-runtime-demand-1':'<script src="assets/js/aq-bundle-8-5c747a668f.js" defer></script>',
         'aq-home-lite-demand':'<script defer src="assets/js/aq-lite.js?v=202612091150"></script>',
         'aq-home-clearance-demand':'<script defer src="assets/js/aq-header-clearance.js?v=sha256-792fb07c366340a6"></script>',
