@@ -32,8 +32,13 @@ jobs:
           node scripts/build-symbol-native-opening.mjs --check
           node --test tests/article-prerender.test.mjs tests/vedic-ui-idempotence.test.mjs
           node --test tests/home-demand-loading.test.mjs tests/home-header-first-paint.test.mjs tests/home-pagespeed-regression.test.mjs tests/static-cache-freshness.test.mjs tests/home-forecast-exact-cache.test.mjs
+      - name: Public source integrity
+        run: python3 tests/public-source-integrity.test.py
       - name: Native route-only panel gates
-        run: python3 scripts/build-native-route-gates.py --check
+        run: |
+          python3 scripts/build-native-route-gates.py --check
+          python3 scripts/native_numerology_performance.py --check
+          node --test tests/native-numerology-demand.test.cjs
       - name: Reader history startup restoration
         run: node --test tests/reader-position-startup.test.mjs tests/public-reader-navigation.test.mjs tests/legacy-library-route.test.mjs
       - name: Native forecast worker contract
