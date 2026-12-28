@@ -4,7 +4,7 @@ const {createHash}=require('node:crypto');
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
 const vm=require('node:vm');
-const source=readFileSync('assets/js/public-birth-places.js','utf8');
+const source=readFileSync('assets/js/numeric/public-birth-places.js','utf8');
 const start=source.indexOf('function numberRoute()'),end=source.indexOf('function scan()',start);
 assert.ok(start>0&&end>start);
 const scopeSource=source.slice(start,end);
@@ -24,7 +24,8 @@ test('only the 5 date-only native routes limit city and clear-control scans; all
 });
 test('numeric route loads the same authoritative chooser once and fingerprints it ahead of the navigation loader',()=>{
  const fp=createHash('sha256').update(source).digest('hex').slice(0,16);
- for(const [route] of routes){const html=readFileSync(route+'/index.html','utf8');const tag='<script defer src="/assets/js/public-birth-places.js?v=sha256-'+fp+'"></script>';assert.equal(html.split(tag).length-1,1,route);assert.ok(html.indexOf(tag)<html.indexOf('web-navigation.js'),route);}
+ for(const [route] of routes){const html=readFileSync(route+'/index.html','utf8');const tag='<script defer src="/assets/js/numeric/public-birth-places.js?v=sha256-'+fp+'"></script>';assert.equal(html.split(tag).length-1,1,route);assert.ok(html.indexOf(tag)<html.indexOf('web-navigation.js'),route);}
  assert.ok(source.includes("if(numberRoute())window.addEventListener('hashchange',schedule)"));
+ assert.ok(!readFileSync('assets/js/public-birth-places.js','utf8').includes('function numberRoot()')); 
  assert.ok(source.includes('root.AqBirthAtlas.selectSaved=')&&source.includes('function validate(container)')&&source.includes('function enforce()'));
 });
