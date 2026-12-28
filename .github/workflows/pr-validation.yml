@@ -38,7 +38,8 @@ jobs:
         run: |
           python3 scripts/build-native-route-gates.py --check
           python3 scripts/native_numerology_performance.py --check
-          node --test tests/native-numerology-demand.test.cjs tests/native-numeric-place-scope.test.cjs
+          python3 scripts/native_matrix_stage_guides.py --check
+          node --test tests/native-numerology-demand.test.cjs tests/native-numeric-place-scope.test.cjs tests/native-matrix-stage-guides.test.cjs
           node tests/public-birth-places.test.cjs
       - name: Reader history startup restoration
         run: node --test tests/reader-position-startup.test.mjs tests/public-reader-navigation.test.mjs tests/legacy-library-route.test.mjs
