@@ -39,7 +39,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  * MutationObserver can show the purchase prompt. */
 (function(){
 'use strict';
-var booting=null, scriptUrl='/assets/js/karmic-public-report.js?v=aqeeq-eg-20261228a';
+var booting=null, scriptUrl='/assets/js/karmic-public-report.js?v=sha256-0b60a24026b7e50a';
 function ensure(){if(window.AqKarmicPublic){window.AqKarmicPublic.boot();return;}if(booting)return;booting=document.createElement('script');booting.src=scriptUrl;booting.defer=true;booting.onerror=function(){booting.remove();booting=null;var x=document.querySelector('#kt-result .kt-public-anchor');if(x){x.hidden=false;x.style.removeProperty('display');x.textContent='تعذر تحميل التقرير المجاني. أعد فتح الصفحة للمحاولة.';}};document.head.appendChild(booting);}
 function adopt(){var out=document.getElementById('kt-result');if(!out||out.hidden)return;var lock=out.querySelector('.kt-lock');if(lock){lock.classList.remove('kt-lock');lock.classList.add('kt-public-anchor');lock.hidden=true;lock.style.setProperty('display','none','important');}ensure();}
 function cleanOldCheckout(){try{var old=sessionStorage.getItem('aq-karmic-checkout'),other=sessionStorage.getItem('aq-year2027-checkout');sessionStorage.removeItem('aq-karmic-checkout');sessionStorage.removeItem('aq-karmic-auth-return');if(old&&!other&&location.hash==='#pay')location.replace('/karmic-tail/');}catch(e){}}
