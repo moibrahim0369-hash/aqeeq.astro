@@ -11,7 +11,7 @@ from pathlib import Path
 import hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='life-path'; NAME='native-lifepath-date-selects.js'
-ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js'}
+ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js'}
 
 def module_bytes(slug=SLUG):
     if slug not in ROUTES:raise ValueError('Unsupported date module route')
@@ -35,6 +35,8 @@ def module_bytes(slug=SLUG):
     for a,b in swaps:
         if slug=='destiny-matrix':
             b=b.replace('Life Path','Matrix').replace('lifePathScope','matrixScope').replace('life-path','destiny-matrix').replace('#lifepath','#matrix').replace("scope.id === 'lifepath'","scope.id === 'matrix'")
+        if slug=='destiny-matrix-compatibility':
+            b=b.replace('Life Path needs one date picker','Matrix compatibility needs two date pickers').replace('lifePathScope','matrixCompatScope').replace('life-path','destiny-matrix-compatibility').replace('#lifepath','#matrix-compat').replace("scope.id === 'lifepath'","scope.id === 'matrix-compat'")
         if src.count(a)!=1:raise ValueError('Date selector anchor changed')
         src=src.replace(a,b,1)
     return src.encode()
