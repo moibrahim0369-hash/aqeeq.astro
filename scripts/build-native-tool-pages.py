@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_seo_entry import isolate_indexable_entry
 from native_sky_performance import optimize_native_sky
 from native_shared_performance import apply_native_shared_runtime
+from native_numerology_performance import apply_numerology_featured_demand
 from home_runtime_shell import restore_native_shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -248,7 +249,7 @@ def project(shell, slug, item, guide_html=""):
         page = page.replace('<html dir="rtl" lang="ar">','<html dir="rtl" lang="ar" data-aq-native-performance>',1)
         return isolate_indexable_entry(page,target)
     page=isolate_indexable_entry(page, target, True) if slug == "vedic-varga-charts" else page
-    return numerology_first_paint(apply_native_shared_runtime(page), slug)
+    return apply_numerology_featured_demand(numerology_first_paint(apply_native_shared_runtime(page), slug), slug)
 
 def apply_unified_overlay(page, slug, root):
     """Reapply explicitly reviewed route-local editorial changes after generation.
