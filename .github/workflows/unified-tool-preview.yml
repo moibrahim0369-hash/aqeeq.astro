@@ -20,6 +20,9 @@ on:
       - 'saju/index.html'
       - 'assets/js/native-saju-date-selects.js'
       - 'tests/saju-route-regression.cjs'
+      - 'tree-of-life/index.html'
+      - 'assets/js/native-tol-date-selects.js'
+      - 'tests/tol-route-regression.mjs'
       - 'gene-keys/index.html'
       - 'assets/js/native-gk-date-selects.js'
       - 'tests/gene-keys-route-regression.mjs'
@@ -59,3 +62,5 @@ jobs:
         run: node tests/ziwei-route-regression.cjs
       - name: Verify Gene Keys actual chart, full readings and edit/recalculation
         run: node tests/gene-keys-route-regression.mjs
+      - name: Verify Tree of Life actual chart, full readings and edit/recalculation
+        run: node tests/tol-route-regression.mjs
