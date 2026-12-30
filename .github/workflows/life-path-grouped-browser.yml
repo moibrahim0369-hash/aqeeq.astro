@@ -27,5 +27,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Compare old and new individual reading text and layout
         run: |
-          git show HEAD^:assets/js/life-path-editorial.js > /tmp/lp-editorial-baseline.js
+          git fetch --depth=1 origin 2465a00518faccb822bdfb1f50cde1940de31def
+          git show 2465a00518faccb822bdfb1f50cde1940de31def:assets/js/life-path-editorial.js > /tmp/lp-editorial-baseline.js
           LP_EDITORIAL_BASELINE=/tmp/lp-editorial-baseline.js node tests/life-path-grouped-browser.cjs

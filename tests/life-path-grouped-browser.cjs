@@ -50,13 +50,13 @@ const selectors='#lpresult [data-aq-life-inline] > .aqm-acc-item[data-aq-life-ke
  const sorted=[...points].sort(),summary={kind,width,count,per,unique:sorted.length,sha:sha(sorted),nativeResult};
  console.log('LP_GROUP_RESULT '+JSON.stringify({...summary,nativeResult:{...nativeResult,tree:sha(nativeResult.tree)}}));results.push({summary,sorted});
  if(kind==='candidate'){
-  await p.locator('#lpresult [data-aqrb-action="new"]:visible').click();await p.locator('#lpform').waitFor({state:'visible'});assert.ok(!await p.locator('#lpresult').isVisible());
+  await p.locator('[data-aqrb="lpresult"] [data-aqrb-action="new"]:visible').click();await p.locator('#lpform').waitFor({state:'visible'});assert.ok(!await p.locator('#lpresult').isVisible());
   await fill(14,5,1990,'');await run(L.lifePath(14,5,1990));assert.equal(await p.locator(selectors).count(),11);
   const name=p.locator('#lpresult [data-aq-life-key="t:name"]');await name.locator('.aqm-acc-header').click();const w=name.locator('.aq-life-public-content[aria-busy=false]');await w.waitFor({state:'visible'});assert.match(await w.innerText(),/أضف اسمك/);await name.locator('[data-aq-matrix-close]').click();
   assert.deepEqual(errors,[]);
  }
  await context.close();
  }
- for(const x of results.slice(1)){const lost=results[0].sorted.filter(v=>!x.sorted.includes(v)),added=x.sorted.filter(v=>!results[0].sorted.includes(v));console.log('LP_GROUP_PARITY '+JSON.stringify({width:x.summary.width,lost:lost.map(v=>({len:v.length,first:v.slice(0,90)})),added:added.map(v=>({len:v.length,first:v.slice(0,90)}))}));assert.deepEqual(lost,[],'original paragraphs must remain');assert.deepEqual(added,[],'grouping must not invent or duplicate readings');assert.deepEqual(x.summary.nativeResult.stages,results[0].summary.nativeResult.stages);assert.equal(x.summary.nativeResult.number,results[0].summary.nativeResult.number);}
+ for(const x of results.slice(1)){const lost=results[0].sorted.filter(v=>!x.sorted.includes(v)),added=x.sorted.filter(v=>!results[0].sorted.includes(v));console.log('LP_GROUP_PARITY '+JSON.stringify({width:x.summary.width,lost:lost.map(v=>({len:v.length,first:v.slice(0,90)})),added:added.map(v=>({len:v.length,first:v.slice(0,90)}))}));assert.deepEqual(lost,[],'original paragraphs must remain');assert.deepEqual(added,[],'grouping must not invent or duplicate readings');assert.deepEqual(x.summary.nativeResult.stages,results[0].summary.nativeResult.stages);assert.equal(x.summary.nativeResult.number,results[0].summary.nativeResult.number);assert.equal(x.summary.nativeResult.tree,results[0].summary.nativeResult.tree,'original SVG tree must match exactly');}
  console.log('PASS grouped Life Path exact original paragraph union, numeric tiers, 390/1280, close/reset and no-name');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
