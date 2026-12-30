@@ -39,3 +39,5 @@ jobs:
         run: node tests/native-lifepath-date-mount.e2e.cjs
       - name: Verify Karmic Tail free report result, next, close, edit and catalog
         run: node tests/karmic-route-regression.cjs
+      - name: Diagnostic-only offline Nine Star Ki A/B experiment
+        run: node tests/kigaku-route-perf-experiment.cjs
