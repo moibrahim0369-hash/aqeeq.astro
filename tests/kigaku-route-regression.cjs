@@ -9,7 +9,17 @@ const expected={known:'cae6faf70e3314225085f70e5d5400ef4414b09e888f87197a7e9706e
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,serviceWorkers:'block'});
  const p=await context.newPage(),errors=[],blocked=[];p.on('pageerror',e=>errors.push(String(e)));
  // Fix the current year-board clock to the diagnostic date, not the birth date.
- await p.clock.setFixedTime(new Date('2026-12-30T03:12:00Z'));
+ // Freeze Date only: Playwright's clock replaces PerformanceNavigationTiming,
+ // which makes real navigation entries unavailable to this startup check.
+ await p.addInitScript(({now})=>{
+   const NativeDate=Date;
+   const fixed=new Proxy(NativeDate,{
+     apply(){return new NativeDate(now).toString();},
+     construct(target,args,newTarget){return Reflect.construct(target,args.length?args:[now],newTarget);},
+     get(target,key,receiver){return key==='now'?()=>now:Reflect.get(target,key,receiver);}
+   });
+   window.Date=fixed;
+ },{now:Date.parse('2026-12-30T03:12:00Z')});
  await p.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==base||r.request().method()!=='GET'){blocked.push(u.origin);return r.abort();}let f=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep))return r.abort();try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.statSync(f).isFile())return r.fulfill({status:404,body:'fixture missing'});return r.fulfill({path:f});}catch{return r.fulfill({status:404,body:'fixture missing'});}});
  await p.goto(base+'/nine-star-ki/',{waitUntil:'load',timeout:60000});
  const d=p.locator('#kg-date + .aq-dsx-date'),tm=p.locator('#kg-time + .aq-dsx-time'),form=p.locator('#kg-form'),btn=form.locator('button[type=submit]'),out=p.locator('#kg-result');
