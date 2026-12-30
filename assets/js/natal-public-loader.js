@@ -14,6 +14,16 @@
     if(!manifest)manifest=original(BASE+'manifest.json?v='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('natal manifest');return r.json();}).then(function(m){if(!m||m.schema!==1||!m.bodies||typeof m.bodies!=='object')throw Error('natal manifest schema');return m;}).catch(function(){manifest=null;return null;});
     return manifest;
   }
+  var ANGLE=/^(asc|dsc|mc|ic)$/;
+  var SIGN=/^(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/;
+  function allowedId(body,id){
+    if(typeof id!=='string')return false;
+    if(ANGLE.test(body)){
+      var parts=id.split('.');
+      return parts.length===4&&parts[0]==='natal'&&parts[1]==='angle'&&parts[2]===body&&SIGN.test(parts[3]);
+    }
+    return id.indexOf('natal.core.'+body+'.')===0||id.indexOf('natal.sign_only.'+body+'.')===0;
+  }
   function lookup(body){
     if(pending.has(body))return pending.get(body);
     var p=readManifest().then(function(m){
@@ -21,7 +31,7 @@
       var spec=m.bodies[body];
       if(!spec||!Number.isInteger(spec.count)||spec.count<1||!/^[a-f0-9]{64}$/.test(spec.sha256))return null;
       return original(BASE+body+'.json?v='+spec.sha256.slice(0,20),{credentials:'omit'}).then(function(r){if(!r.ok)throw Error('natal public '+body);return r.json();}).then(function(rows){
-        if(!Array.isArray(rows)||rows.length!==spec.count||rows.some(function(e){return !e||e.status!=='approved'||typeof e.text!=='string'||!e.text.trim()||typeof e.id!=='string'||!(e.id.indexOf('natal.core.'+body+'.')===0||e.id.indexOf('natal.sign_only.'+body+'.')===0);}))throw Error('natal public integrity '+body);
+        if(!Array.isArray(rows)||rows.length!==spec.count||rows.some(function(e){return !e||e.status!=='approved'||typeof e.text!=='string'||!e.text.trim()||!allowedId(body,e.id)||(ANGLE.test(body)&&Object.keys(e).sort().join(',')!=='id,status,summary,text,title,version');}))throw Error('natal public integrity '+body);
         return rows;
       });
     }).catch(function(){pending.delete(body);return null;});
