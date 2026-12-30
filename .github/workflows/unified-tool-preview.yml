@@ -17,6 +17,9 @@ on:
       - 'nine-star-ki/index.html'
       - 'assets/js/native-kigaku-date-selects.js'
       - 'tests/kigaku-route-regression.cjs'
+      - 'saju/index.html'
+      - 'assets/js/native-saju-date-selects.js'
+      - 'tests/saju-route-regression.cjs'
       - 'tests/native-lifepath-date-mount.e2e.cjs'
       - 'scripts/build-symbol-native-opening.mjs'
       - 'assets/js/unified-calculator-hero.js'
@@ -44,3 +47,5 @@ jobs:
         run: node tests/karmic-route-regression.cjs
       - name: Verify Nine Star Ki actual date/time, readings and edit/recalculation
         run: node tests/kigaku-route-regression.cjs
+      - name: Verify Saju actual date/time, readings and edit/recalculation
+        run: node tests/saju-route-regression.cjs
