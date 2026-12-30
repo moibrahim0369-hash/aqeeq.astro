@@ -11,7 +11,7 @@ from pathlib import Path
 import hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='life-path'; NAME='native-lifepath-date-selects.js'
-ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js','vedic-chart':'native-vedic-chart-date-selects.js','karmic-tail':'native-karmic-date-selects.js','nine-star-ki':'native-kigaku-date-selects.js','saju':'native-saju-date-selects.js','zi-wei-dou-shu':'native-ziwei-date-selects.js'}
+ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js','vedic-chart':'native-vedic-chart-date-selects.js','karmic-tail':'native-karmic-date-selects.js','nine-star-ki':'native-kigaku-date-selects.js','saju':'native-saju-date-selects.js','zi-wei-dou-shu':'native-ziwei-date-selects.js','gene-keys':'native-gk-date-selects.js'}
 
 def module_bytes(slug=SLUG):
     if slug not in ROUTES:raise ValueError('Unsupported date module route')
@@ -51,6 +51,8 @@ def module_bytes(slug=SLUG):
             b=b.replace('Life Path needs one date picker','Saju needs its date and time pickers').replace('lifePathScope','sajuScope').replace('life-path','saju').replace('#lifepath','#saju').replace("scope.id === 'lifepath'","scope.id === 'saju'")
         if slug=='zi-wei-dou-shu':
             b=b.replace('Life Path needs one date picker','Zi Wei needs its date and time pickers').replace('lifePathScope','ziweiScope').replace('life-path','zi-wei-dou-shu').replace('#lifepath','#ziwei').replace("scope.id === 'lifepath'","scope.id === 'ziwei'")
+        if slug=='gene-keys':
+            b=b.replace('Life Path needs one date picker','Gene Keys needs its date and time pickers').replace('lifePathScope','gkScope').replace('life-path','gene-keys').replace('#lifepath','#gk').replace("scope.id === 'lifepath'","scope.id === 'gk'")
         if src.count(a)!=1:raise ValueError('Date selector anchor changed')
         src=src.replace(a,b,1)
     return src.encode()
@@ -71,7 +73,7 @@ def main():
         if args.check:
             assert dest.read_bytes()==module_bytes(slug),dest
             assert new==old,path
-            assert all(name not in (ROOT/other/'index.html').read_text() for other in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path','life-path-compatibility','natal-chart','vedic-chart','karmic-tail','nine-star-ki','saju','zi-wei-dou-shu'] if other!=slug)
+            assert all(name not in (ROOT/other/'index.html').read_text() for other in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path','life-path-compatibility','natal-chart','vedic-chart','karmic-tail','nine-star-ki','saju','zi-wei-dou-shu','gene-keys'] if other!=slug)
         else:dest.write_bytes(module_bytes(slug));path.write_text(new)
         print(slug+' route-local date module matches historical source; no native form removed')
 
