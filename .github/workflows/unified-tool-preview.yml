@@ -20,6 +20,9 @@ on:
       - 'saju/index.html'
       - 'assets/js/native-saju-date-selects.js'
       - 'tests/saju-route-regression.cjs'
+      - 'zi-wei-dou-shu/index.html'
+      - 'assets/js/native-ziwei-date-selects.js'
+      - 'tests/ziwei-route-regression.cjs'
       - 'tests/native-lifepath-date-mount.e2e.cjs'
       - 'scripts/build-symbol-native-opening.mjs'
       - 'assets/js/unified-calculator-hero.js'
@@ -49,3 +52,5 @@ jobs:
         run: node tests/kigaku-route-regression.cjs
       - name: Verify Saju actual date/time, readings and edit/recalculation
         run: node tests/saju-route-regression.cjs
+      - name: Verify Zi Wei actual date/time, chart, readings and edit/recalculation
+        run: node tests/ziwei-route-regression.cjs
