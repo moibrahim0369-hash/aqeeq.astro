@@ -1,7 +1,7 @@
 /* Result-only Life Path profile. The Karmic Tail report's white/gold data
    card is the visual reference; the existing chart, modal and export stay
    owned by their original handlers. No opening/form or compatibility styles. */
-html body #lifepath .aq-result-banner[data-aqrb="lpresult"].aqrb-lp-report {
+html body #lifepath .aq-result-banner[data-aqrb="lpresult"].aqrb-lp-report.aqrb-matrix-compact {
   display:block!important;box-sizing:border-box;width:min(100%,620px)!important;max-width:100%!important;
   margin:12px auto 14px!important;padding:16px 12px 14px!important;text-align:center!important;
   border:1px solid #e3cd9f!important;border-radius:24px!important;background:#fff!important;
