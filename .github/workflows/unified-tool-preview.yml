@@ -20,6 +20,9 @@ on:
       - 'saju/index.html'
       - 'assets/js/native-saju-date-selects.js'
       - 'tests/saju-route-regression.cjs'
+      - 'gene-keys/index.html'
+      - 'assets/js/native-gk-date-selects.js'
+      - 'tests/gene-keys-route-regression.mjs'
       - 'zi-wei-dou-shu/index.html'
       - 'assets/js/native-ziwei-date-selects.js'
       - 'tests/ziwei-route-regression.cjs'
@@ -54,3 +57,5 @@ jobs:
         run: node tests/saju-route-regression.cjs
       - name: Verify Zi Wei actual date/time, chart, readings and edit/recalculation
         run: node tests/ziwei-route-regression.cjs
+      - name: Verify Gene Keys actual chart, full readings and edit/recalculation
+        run: node tests/gene-keys-route-regression.mjs
