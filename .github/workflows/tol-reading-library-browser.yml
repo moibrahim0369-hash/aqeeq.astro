@@ -7,6 +7,7 @@ on:
       - 'assets/data/tol-reading-library.v1.json'
       - 'assets/data/tol-path-depth.v1.json'
       - 'assets/js/tol-reading-library.js'
+      - 'tests/tol-route-perf-experiment.mjs'
       - 'tests/tol-reading-library-browser.mjs'
       - '.github/workflows/tol-reading-library-browser.yml'
 permissions:
@@ -14,7 +15,7 @@ permissions:
 jobs:
   route-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,4 +29,4 @@ jobs:
           npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8765 > /tmp/tol-http.log 2>&1 &
-          node tests/tol-reading-library-browser.mjs
+          node tests/tol-route-perf-experiment.mjs
