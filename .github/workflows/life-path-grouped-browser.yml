@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'assets/js/life-path-editorial.js'
+      - 'assets/js/chart-result-banner-life-path.js'
+      - 'assets/css/life-path-result-profile.css'
+      - 'tests/life-path-result-profile-browser.cjs'
       - 'life-path/index.html'
       - 'life-path-compatibility/index.html'
       - 'tests/life-path-grouped-browser.cjs'
@@ -30,3 +33,5 @@ jobs:
           git fetch --depth=1 origin 2465a00518faccb822bdfb1f50cde1940de31def
           git show 2465a00518faccb822bdfb1f50cde1940de31def:assets/js/life-path-editorial.js > /tmp/lp-editorial-baseline.js
           LP_EDITORIAL_BASELINE=/tmp/lp-editorial-baseline.js node tests/life-path-grouped-browser.cjs
+      - name: Verify result profile against Karmic Tail, edit, new and export
+        run: node tests/life-path-result-profile-browser.cjs
