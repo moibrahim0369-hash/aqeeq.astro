@@ -905,6 +905,37 @@
       try{await exportCard(c,out,model);status.textContent='تم تنزيل البطاقة.'}catch(e){status.textContent=e.message||'تعذّر تنزيل البطاقة.'}
       finally{btn.disabled=false}
     });
+    // Match the Karmic Tail result's full-width facts and explicit tools,
+    // only on the individual Life Path canonical route. Reuse the exact
+    // existing modal/edit, reset and native PNG action handlers above.
+    if(c.out==='lpresult'&&/^\/life-path(?:\/(?:index\.html)?)?$/.test(location.pathname)){
+      card.classList.add('aqrb-matrix-compact','aqrb-lp-report');
+      heading.textContent='خريطة مسار حياتك';heading.dir='rtl';
+      const intro=el('p','aqrb-matrix-intro','تعرّف على رقم مسارك ومراحله، واستكشف معاني القمم والتحديات في الأقسام التالية.');
+      const facts=el('dl','aqrb-report-facts aqrb-lp-facts');
+      function row(label,value,latin=false){
+        const r=el('div'),dd=el('dd');
+        const v=el(latin?'bdi':'span','',value);v.dir=latin?'ltr':'auto';
+        dd.append(v);r.append(el('dt','',label),dd);facts.append(r);
+      }
+      row('الاسم',val('lp-name',true)||'بدون اسم');
+      row('تاريخ الميلاد',date('lp-date').split('-').reverse().join('-')||'—',true);
+      const num=text(qs(out,'.numbadge'));
+      if(num)row('رقم مسار الحياة',num);
+      ctrl.classList.add('aqrb-lp-report-tools');
+      function pill(button,label,path){
+        button.textContent='';
+        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+        svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+        const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);svg.append(line);
+        button.append(svg,el('span','',label));button.setAttribute('aria-label',label);
+      }
+      pill(editAction,'تعديل البيانات','M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4');
+      pill(qs(ctrl,'[data-aqrb-action="new"]'),'خريطة جديدة','M12 5v14M5 12h14');
+      pill(btn,'حفظ الخريطة','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
+      card.append(intro,facts,ctrl,status);
+      return card;
+    }
     const natalCompact=c.form==='cform'&&c.out==='result';
     if(compactNumerology(c)||natalCompact){
       // Compact result presentation; natal keeps its native form and calculation. Keep the existing action handlers and
