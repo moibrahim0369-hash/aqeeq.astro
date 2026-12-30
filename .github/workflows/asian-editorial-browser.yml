@@ -26,10 +26,6 @@ jobs:
         run: |
           npm install --prefix /tmp/aq-result-browser playwright@1.51.1
           /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
-      - name: Assess actual Asian tool entry points
+      - name: Isolated Zi Wei performance experiment (diagnostic only)
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/aq-result-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break || sleep 1; done
-          node tests/asian-editorial-browser.test.mjs
+          NODE_PATH=/tmp/aq-result-browser/node_modules node tests/ziwei-route-perf-experiment.cjs
