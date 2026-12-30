@@ -4,6 +4,7 @@
 (function(root){
   'use strict';
   const plan=root.AqLifeEditorialPlan;if(!plan)return;
+  const groupedLists=new WeakMap();
   const doc=root.document,selector='#lpresult,#syn-result',states=new WeakMap(),shards=new Map();
   const q=(n,s)=>n?.querySelector(s),qa=(n,s)=>n?[...n.querySelectorAll(s)]:[];
   const node=(tag,cls,txt)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
@@ -123,9 +124,9 @@
       return rows;
     }
     const rows=p.records.map((r,index)=>({index,...recordLegacy(out,r)}));
-    if(p.section==='reflection'){
-      const a=extract(q(out,'.lpj-bottom .lpj-reflect'));
-      if(rows.length)rows[0].blocks.push(...a);
+    if(p.section==='reflection'||p.section==='main'){
+      const a=extract(q(out,'.lpj-bottom .lpj-reflect'),p.section==='main'?'سؤال للتأمل في مرحلتك الحالية':undefined);
+      if(rows.length)rows[p.section==='main'?rows.length-1:0].blocks.push(...a);
     }
     return rows;
   }
@@ -159,6 +160,7 @@
     Promise.all([Promise.all(p.records.map(r=>load(r.key))),fetchLegacy(p)]).then(([readings])=>{
       if(!valid())return;
       w.replaceChildren();token.done=true;w.setAttribute('aria-busy','false');
+      if(p.method)w.append(node('p','aq-life-reading-notice',p.method));
       for(let i=0;i<readings.length;i++)appendReading(w,p.records[i],readings[i]);
       const out=item.closest(selector);if(out)applyLegacy(out,item,p,token)
       for(const notice of p.notices||[])w.append(node('p','aq-life-reading-notice',notice));
@@ -168,23 +170,100 @@
       w.setAttribute('aria-busy','false');const b=node('button','aqm-inline-close aq-life-retry','إعادة المحاولة');b.type='button';b.addEventListener('click',()=>paint(item,area,p,signature),{once:true});w.append(b);
     });
   }
+  // Canonical individual results only. Group navigation, never regenerate
+  // calculation values or shorten any authored/legacy source paragraphs.
+  const METHODS={pinnacle:['جمع الجذر العددي لشهر الميلاد ويومه، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.','جمع جذر يوم الميلاد وجذر سنة الميلاد، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.','جمع جذري القمتين الأولى والثانية، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.','جمع جذر شهر الميلاد وجذر سنة الميلاد، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.'],challenge:['الفرق المطلق بين جذر الشهر وجذر اليوم.','الفرق المطلق بين جذر اليوم وجذر السنة.','الفرق المطلق بين رقمي التحديين الأول والثاني.','الفرق المطلق بين جذر الشهر وجذر السنة.']};
+  const ORD=['الأولى','الثانية','الثالثة','الرابعة'];
+  const CE=['الأول','الثاني','الثالث','الرابع'];
+  const groupKey=item=>item.getAttribute('data-aq-life-group');
+  function nativePlan(out,key,title=''){
+    return plan.collect(out,{getAttribute:k=>k==='data-aq-life-key'?key:k==='data-aq-life-native-title'?title:null,querySelector:()=>null});
+  }
+  function groupedPlan(out,item,group){
+    if(!group)return plan.collect(out,item);
+    const k=groupKey(item);
+    if(k==='main'){
+      const plans=group.sources.map(x=>nativePlan(out,x.key,x.title)).filter(Boolean);
+      const records=[],notices=[],seen=new Set();
+      for(const p of plans){
+        for(const r of p.records)if(!(p.section==='reflection'&&r.key.startsWith('individual/pinnacle/'))&&!seen.has(r.key)){seen.add(r.key);records.push(r);}
+        for(const n of p.notices||[])if(!notices.includes(n))notices.push(n);
+      }
+      const number=plan.num(q(out,'.numbadge')?.textContent);
+      return {section:'main',title:'مسار الحياة رقم '+number+' · القراءة الشاملة',records,notices,method:'المنهج الفيثاغوري الحديث المعتمد في عقيق أسترو: جمع أرقام تاريخ الميلاد كله ثم الاختزال مع حفظ 11 و22 و33 عند ظهورها وفق طريقة الحاسبة. هذه قراءة للتأمل وليست حكمًا حتميًا على حياتك.',version};
+    }
+    const match=/^(pinnacle|challenge):(\d)$/.exec(k||'');
+    if(!match)return plan.collect(out,item);
+    const kind=match[1],i=Number(match[2]),p=nativePlan(out,kind==='pinnacle'?'t:peaks':'t:chal'),r=p?.records[i];
+    if(!r)return null;
+    const label=kind==='pinnacle'?'القمة '+ORD[i]:'التحدي '+CE[i];
+    const counterpart=nativePlan(out,kind==='pinnacle'?'t:chal':'t:peaks')?.records[i];
+    const link=counterpart?' '+(kind==='pinnacle'?'التحدي '+CE[i]:'القمة '+ORD[i])+' المقابل'+(kind==='challenge'?'ة':'')+': رقم '+counterpart.value+'. اقرأه في قسمه المستقل لاستكشاف العلاقة بين الفرصة والمهارة المطلوبة.':'';
+    return {section:kind,title:label+' · رقم '+r.value,records:[{...r,label:r.label.replace(/^القمة \d+|^التحدي \d+/,label)}],notices:[],method:'طريقة الحساب: '+METHODS[kind][i]+link,version};
+  }
+  function setText(el,value){if(el&&el.textContent!==value)el.textContent=value}
+  function groupIndividual(out,list){
+    if(out.id!=='lpresult'||!/^\/life-path(?:\/(?:index\.html)?)?$/.test(root.location.pathname))return null;
+    if(groupedLists.has(list))return groupedLists.get(list);
+    const items=qa(list,':scope > .aqm-acc-item[data-aq-life-key]'),by=k=>items.find(x=>x.dataset.aqLifeKey===k);
+    const peak=by('t:peaks'),chal=by('t:chal'),stage=by('t:stages'),name=by('t:name'),extra=by('t:extra');
+    if(!peak||!chal||!stage||!name||!extra)return null;
+    if(nativePlan(out,'t:peaks')?.records.length!==4||nativePlan(out,'t:chal')?.records.length!==4)return null;
+    const sources=items.filter(x=>/^d:\d+$/.test(x.dataset.aqLifeKey)).map(x=>({item:x,key:x.dataset.aqLifeKey,title:x.getAttribute('data-aq-life-native-title')||q(x,'.aqm-acc-title')?.textContent||''})).filter(x=>nativePlan(out,x.key,x.title)?.records.length);
+    const main=sources.find(x=>nativePlan(out,x.key,x.title)?.section==='core')?.item;
+    if(!main)return null;
+    const group={sources:sources.map(({key,title})=>({key,title}))};
+    if(by('q'))group.sources.push({key:'q',title:'سؤال للتأمل'});
+    groupedLists.set(list,group);
+    main.dataset.aqLifeGroup='main';
+    main.dataset.aqLifeKey='group:main';
+    const groupHead=q(main,'.aqm-acc-header');groupHead?.removeAttribute('data-lpg');
+    for(const x of qa(groupHead,'.aqm-acc-subtitle,.lpg-chip'))x.remove();
+    q(groupHead,'.aqm-acc-title-group')?.append(node('small','aqm-acc-subtitle','الصفات والنور والظل والحب والمال والأسرة والتوازن'));
+    q(groupHead,'.aqm-acc-badges')?.remove();main.classList.remove('b3-ai-g','b3-ai-s');groupHead?.classList.remove('b3-ai-g','b3-ai-s');
+    const section=(title,sub)=>{const h=node('h4','lpg-h',title);h.append(node('small','',sub));return h};
+    const cloneStage=(source,kind,i)=>{
+      const item=source.cloneNode(true),key=kind+':'+i;
+      item.dataset.aqLifeGroup=key;item.dataset.aqLifeKey='group:'+key;item.removeAttribute('data-aq-life-native-title');item.classList.remove('open');
+      const head=q(item,'.aqm-acc-header'),body=q(item,'.aqm-acc-body');
+      head.removeAttribute('data-lpg');head.setAttribute('aria-expanded','false');body.id='lpresult-group-'+kind+'-'+i;head.setAttribute('aria-controls',body.id);
+      for(const x of qa(head,'.aqm-acc-subtitle'))x.remove();
+      q(head,'.aqm-acc-title-group').append(node('small','aqm-acc-subtitle',''));
+      q(head,'.aqm-acc-badges')?.remove();q(item,'.aqm-life-sample').replaceChildren();
+      return item;
+    };
+    const hint=q(list,'.lpg-hint,.aqm-inline-hint');
+    const consumed=new Set([...sources.map(x=>x.item),peak,chal,stage,name,extra,by('q')]);
+    const rest=items.filter(x=>!consumed.has(x));
+    const fragment=doc.createDocumentFragment();
+    if(hint)fragment.append(hint);
+    fragment.append(section('أساس شخصيتك','قراءة الرقم كاملة'),main,name,extra,...rest,section('القمم الأربع','كل قمة ومرحلتها الزمنية'));
+    for(let i=0;i<4;i++)fragment.append(cloneStage(peak,'pinnacle',i));
+    fragment.append(section('التحديات الأربعة','كل تحدٍ ومرحلتُه الزمنية'));
+    for(let i=0;i<4;i++)fragment.append(cloneStage(chal,'challenge',i));
+    list.replaceChildren(fragment);
+    return group;
+  }
+
   function scan(out){
     if(!out||out.hidden)return;
     const list=q(out,'[data-aq-life-inline]');if(!list)return;
+    const group=groupIndividual(out,list);
     const hint=q(list,'.lpg-hint span,.aqm-inline-hint');const wording=out.id==='lpresult'?'اضغط على أي قسم لقراءة تفسير مسار حياتك.':'اضغط على أي قسم لقراءة تفسير توافق مساريكما.';
     if(hint&&hint.textContent!==wording)hint.textContent=wording;
     for(const item of qa(list,'.aqm-acc-item[data-aq-life-key]')){
       const title=q(item,'.aqm-acc-title');if(!title)continue;
       if(!item.hasAttribute('data-aq-life-native-title'))item.setAttribute('data-aq-life-native-title',title.textContent.trim());
-      const p=plan.collect(out,item);if(!p)continue;
-      if(title.textContent!==p.title)title.textContent=p.title;
+      const p=groupedPlan(out,item,group);if(!p)continue;
+      setText(title,p.title);
+      if(groupKey(item)&&p.section!=='main')setText(q(item,'.aqm-acc-subtitle'),p.records[0]?.label.split(' · ').slice(1).join(' · ')||'');
       if(out.id==='syn-result'){
         const captions={attraction:'بداية التقارب من منظور كل طرف',dynamics:'الدوافع والاحتياجات المتبادلة',clash:'المحفزات التي تثير الخلاف',fix:'خطوات صغيرة تعزز التفاهم',master:'إمكانات الأرقام الرئيسية داخل العلاقة',karmic:'أنماط متكررة وطرق التعامل معها'};
         const caption=q(item,'.aqm-acc-subtitle');if(caption&&captions[p.section]&&caption.textContent!==captions[p.section])caption.textContent=captions[p.section];
       }
       if(!item.classList.contains('open')){if(!states.get(item)?.done)states.delete(item);continue;}
       const area=q(item,'.aqm-life-sample');if(!area)continue;
-      const signature=JSON.stringify([p.section,p.records,p.notices,p.title]);const prior=states.get(item);
+      const signature=JSON.stringify([p.section,p.records,p.notices,p.title,p.method]);const prior=states.get(item);
       if(prior?.signature===signature&&prior.w.isConnected&&area.contains(prior.w)){if(prior.done)applyLegacy(out,item,p,prior);continue;}
       paint(item,area,p,signature);
     }

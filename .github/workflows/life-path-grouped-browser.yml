@@ -1,0 +1,32 @@
+name: Life Path grouped readings
+on:
+  pull_request:
+    paths:
+      - 'assets/js/life-path-editorial.js'
+      - 'life-path/index.html'
+      - 'life-path-compatibility/index.html'
+      - 'tests/life-path-grouped-browser.cjs'
+      - '.github/workflows/life-path-grouped-browser.yml'
+jobs:
+  grouped:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify all 12 paths and compatibility plans
+        run: node tests/life-path-editorial-plan.test.cjs
+      - name: Install local browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Compare old and new individual reading text and layout
+        run: |
+          git fetch --depth=1 origin 2465a00518faccb822bdfb1f50cde1940de31def
+          git show 2465a00518faccb822bdfb1f50cde1940de31def:assets/js/life-path-editorial.js > /tmp/lp-editorial-baseline.js
+          LP_EDITORIAL_BASELINE=/tmp/lp-editorial-baseline.js node tests/life-path-grouped-browser.cjs
