@@ -27,6 +27,9 @@ const expected={known:'0120a744e86ef71f9c924d45e5560f8ccba56494afae6e486196a10bc
  await edit.click();await form.waitFor({state:'visible'});await out.waitFor({state:'hidden'});await assertKnownFields();assert.equal(await p.locator('#sj-tz').inputValue(),'9');
  await p.locator('#sj-notime').check();assert.equal(await p.locator('#sj-notime').isChecked(),true);const unknown=await submit(true);
  await edit.click();await form.waitFor({state:'visible'});await out.waitFor({state:'hidden'});await p.locator('#sj-notime').uncheck();await fillKnown();await assertKnownFields();const again=await submit(false,known);assert.deepEqual(again,known);
+ // Repeat the full toggle/edit cycle to guard against asynchronous re-render drift.
+ await edit.click();await form.waitFor({state:'visible'});await out.waitFor({state:'hidden'});await assertKnownFields();await p.locator('#sj-notime').check();const unknownAgain=await submit(true,unknown);assert.deepEqual(unknownAgain,unknown);
+ await edit.click();await form.waitFor({state:'visible'});await out.waitFor({state:'hidden'});await p.locator('#sj-notime').uncheck();await fillKnown();await assertKnownFields();const knownAgain=await submit(false,known);assert.deepEqual(knownAgain,known);
  await fresh.waitFor({state:'visible'});await fresh.click();await form.waitFor({state:'visible'});await out.waitFor({state:'hidden'});await p.waitForFunction(()=>!document.querySelector('#sj-date').value&&!document.querySelector('#sj-time').value&&!document.querySelector('#sj-name').value);assert.equal(await p.locator('#sj-notime').isChecked(),false);assert.equal(await out.locator('.aq-saju-profile').count(),0);
  assert.deepEqual(errors,[]);console.log('SAJU_ROUTE_REGRESSION '+JSON.stringify({startup,first,knownDigest:sha(known),unknownDigest:sha(unknown),readings:11,errors,blockedCount:blocked.length}));await context.close();
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
