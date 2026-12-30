@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict'),path=require('path');
 const root=path.resolve(__dirname,'..'),base='http://127.0.0.1:8765';
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
-const normalize=s=>s.replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n)).replace(/\s+/g,' ').trim();
+const normalize=s=>s.replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n)).replace(/\s+/g,' ').replace(/([\u0621-\u064a]) +(?=[0-9])/g,'$1').trim(); // exact Arabic numeral display inserts a space (e.g. و8 → و 8); ignore only that separator.
 const codes=['8-5-15','17-5-6','9-9-18'];
 const hashes=['7c51d57f3497cb11c8845ba18d7b08a5e56f28e00e2f7658d4bb45e458a11601','aa3237e77112f6f4e2c60f4be6101c5518dbebef9a4e3f3979520ce911bf7b2b','f96a763f7e0a21ffc624891fd348fb14c08a2e5d81d9cc4c55944e2092a9bef9'];
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
