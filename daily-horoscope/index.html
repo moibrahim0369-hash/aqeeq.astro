@@ -75,7 +75,43 @@ html body header.aqh-header .aq-strip :is(a,button):focus-visible{outline:2px so
   #signs[data-aq-horoscope-page] .aq-signs-directory-link {display:none!important}
   #signs[data-aq-horoscope-page] #panel > .sgq-sp:first-child {height:15px!important}
 }
-</style><base href="/"><script id="aq-native-route">(function(){var route="#signs";window.AqNativeRoute=Object.freeze({hash:route,params:Object.freeze({})});if(!location.hash) location.replace(location.pathname+location.search+route);var title="توقعات الأبراج اليوم وحظك اليوم | عقيق أسترو", fallback="عقيق أسترو | الخريطة الفلكية ومصفوفة الأقدار وتحليل الترانزيت";function match(){return location.hash===route;}function preserve(){if(match()&&document.title!==title)document.title=title;}document.addEventListener("DOMContentLoaded",function(){var node=document.querySelector("head title");if(node)new MutationObserver(preserve).observe(node,{childList:true,characterData:true,subtree:true});preserve();},{once:true});addEventListener("hashchange",function(){if(match())preserve();else if(document.title===title)document.title=fallback;});})();</script><script id="aq-release-boot">
+</style><base href="/"><script id="aq-native-route">(function(){var route="#signs";window.AqNativeRoute=Object.freeze({hash:route,params:Object.freeze({})});if(!location.hash) location.replace(location.pathname+location.search+route);var title="توقعات الأبراج اليوم وحظك اليوم | عقيق أسترو", fallback="عقيق أسترو | الخريطة الفلكية ومصفوفة الأقدار وتحليل الترانزيت";function match(){return location.hash===route;}function preserve(){if(match()&&document.title!==title)document.title=title;}document.addEventListener("DOMContentLoaded",function(){var node=document.querySelector("head title");if(node)new MutationObserver(preserve).observe(node,{childList:true,characterData:true,subtree:true});preserve();},{once:true});addEventListener("hashchange",function(){if(match())preserve();else if(document.title===title)document.title=fallback;});})();</script><script id="aq-forecast-route-navigation">/* Native Forecast opens the canonical page for other tools. This matches the
+ * isolated Sky reader: no partially loaded calculator is exposed on a legacy
+ * hash, and opening another tab preserves the browser's normal behavior. */
+(function(){
+  'use strict';
+  if(!/^\/daily-horoscope\/?$/.test(location.pathname))return;
+  const direct={home:'/',sky:'/live-sky/',world:'/live-sky/','sign-traits':'/zodiac-traits/',chart:'/natal-chart/',matrix:'/destiny-matrix/',lifepath:'/life-path/',saju:'/saju/',karmic:'/karmic-tail/','vedic-match':'/vedic-marriage-match/','lifepath-compat':'/life-path-compatibility/',year2027:'/vedic-year-2027/'};
+  const known=new Set(['account','home','sky','world','sign-traits','chart','matrix','matrix-child','matrix-compat','lifepath','lifepath-compat','saju','compat','individual','astro-maps','featured-content','for-you','invest','year2027','karmic','vedic-match','tarot-chamber','gk','tol','quick','kigaku','ziwei']);
+  function destination(hash){
+    const id=String(hash||'').slice(1).split(/[/?]/)[0];
+    if(!id||id==='signs')return null;
+    const section=document.getElementById(id);
+    if(!known.has(id)&&!(section&&section.matches('main > section')))return null;
+    if(Object.hasOwn(direct,id)) {
+      // Preserve legacy subroute/query state where the native route has
+      // the same panel root; home/world/traits use their canonical URL.
+      return direct[id]+(hash!=='#'+id&&!['home','world','sign-traits'].includes(id)?hash:'');
+    }
+    return '/'+hash;
+  }
+  function redirect(){
+    const to=destination(location.hash);
+    if(to)location.replace(to);
+  }
+  document.addEventListener('click',event=>{
+    const a=event.target.closest?.('a[href^="#"]');
+    if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
+    const to=destination(a.getAttribute('href'));if(!to)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if(a.hasAttribute('data-aqn-signup'))try{sessionStorage.setItem('aq-native-signup','1');}catch(_){}
+    location.assign(to);
+  },true);
+  addEventListener('hashchange',redirect,true);
+  redirect();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',redirect,{once:true});
+})();
+</script><script id="aq-release-boot">
 (function(){
   var release="202612121416", busy=false, dirty=false, started=0, timer=0, dismiss=0, updating=false;
   window.AQ_RELEASE=release;
@@ -783,7 +819,7 @@ html body input.aq-dsx-src,html body input.aq-ds-src{position:absolute!important
 
 <script>/* ملف بيانات المصفوفة (306KB) يتحمّل بعد اكتمال الصفحة، ومايبطّأش أول ظهور */
 (function(){function l(){var s=document.createElement("script");s.src="assets/js/destiny-matrix-data.js?v=202612091150";document.body.appendChild(s)}if(document.readyState==="complete")setTimeout(l,0);else window.addEventListener("load",function(){setTimeout(l,0)})})();</script>
-<script src="assets/js/aq-native-runtime-7.min.js?v=sha256-8aff6adf3c2ea601" defer></script><script src="auth.js?v=202612091150" type="module"></script><script>setTimeout(function(){if(window.__aqAuthOk)return;var p=document.getElementById("acct-fallback");if(p){p.textContent="\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0645\u0634 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a. \u062d\u062f\u0651\u062b \u0627\u0644\u0635\u0641\u062d\u0629 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.";p.hidden=false}},6000)</script>
+<script src="/assets/js/aq-native-forecast-runtime.js?v=sha256-69bd97e2759a81ff" defer></script><script src="auth.js?v=202612091150" type="module"></script><script>setTimeout(function(){if(window.__aqAuthOk)return;var p=document.getElementById("acct-fallback");if(p){p.textContent="\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0645\u0634 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a. \u062d\u062f\u0651\u062b \u0627\u0644\u0635\u0641\u062d\u0629 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.";p.hidden=false}},6000)</script>
 
 
 
