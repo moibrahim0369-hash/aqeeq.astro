@@ -26,6 +26,17 @@ try{
    await page.locator('.aq-hrs-foot-close').click();
   }
   await page.route('**/assets/images/report-2027/zodiac/*.svg',route=>route.abort());
+  const offRouteRequests=[];
+  const network=await page.context().newCDPSession(page);
+  await network.send('Network.enable');
+  network.on('Network.requestWillBeSent',event=>{
+   if(new URL(event.request.url).pathname.endsWith('/featured-content.json'))
+    console.log('catalog initiator',JSON.stringify(event.initiator.stack?.callFrames?.slice(0,6)||[]));
+  });
+  page.on('request',req=>{
+   const pathname=new URL(req.url()).pathname;
+   if(/\/(?:featured-content\.json|destiny-matrix-data\.js)$/.test(pathname))offRouteRequests.push(pathname);
+  });
   await page.goto('http://127.0.0.1:8765/daily-horoscope/#signs',{waitUntil:'domcontentloaded'});
   await page.locator('#sgf-day-tab').waitFor({state:'visible',timeout:90000});
   const consent=page.getByRole('button',{name:'رفض',exact:true});
@@ -310,6 +321,14 @@ try{
     await close.click();
     await page.locator("#sgs-sheet [role=dialog]").waitFor({state:"hidden",timeout:30000});
    }
+  }
+  // Guests reading forecasts must not fetch hidden article/matrix data.
+  assert.deepEqual(offRouteRequests,[], 'forecast tabs should not request unrelated catalogs');
+  if(width===390){
+   const catalog=page.waitForRequest(req=>new URL(req.url()).pathname.endsWith('/featured-content.json'),{timeout:30000});
+   await page.locator('[data-aqh-search]').evaluate(btn=>btn.click());
+   await catalog;
+   await page.locator('#aqh-q').waitFor({state:'visible',timeout:30000});
   }
   await page.close();
  }

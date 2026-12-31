@@ -70,6 +70,8 @@ test('forecast runtime is reproducible and syntax-valid; calculator routes keep 
  const manifest=generateForecastRuntime(root,true);
  const html=read('daily-horoscope/index.html');
  assert.ok(html.includes('/'+manifest.output+'?v=sha256-'+manifest.sha256.slice(0,16)));
+ assert.ok(html.includes('/'+manifest.runtime9.output+'?v=sha256-'+manifest.runtime9.sha256.slice(0,16)));
+ assert.doesNotMatch(html,/<script[^>]+src="\/?assets\/js\/aq-native-runtime-9\.js/);
  assert.doesNotMatch(html,/<script[^>]+src="\/?assets\/js\/aq-native-runtime-7\.min\.js/);
  assert.equal((html.match(/id="aq-forecast-route-navigation"/g)||[]).length,1);
  assert.ok(read('natal-chart/index.html').includes('aq-native-runtime-7.min.js')||read('natal-chart/index.html').includes('aq-bundle-7-7c0095ea3d.js'));
@@ -92,4 +94,11 @@ test('forecast legacy navigation keeps its own tabs and opens the complete calcu
  assert.deepEqual(run('#sky').messages,['/live-sky/']);
  assert.deepEqual(run('#matrix').messages,['/destiny-matrix/']);
  assert.deepEqual(run('#astro-maps/sidereal').messages,['/#astro-maps/sidereal']);
+});
+
+test('forecast shell no longer eagerly loads the unrelated matrix dataset or home hero',()=>{
+ const html=read('daily-horoscope/index.html');
+ assert.doesNotMatch(html,/destiny-matrix-data\.js\?v=202612091150/);
+ assert.match(html,/<img[^>]+class="hs-plate"[^>]+loading="lazy"[^>]+fetchpriority="low"/);
+ assert.match(read('index.html'),/destiny-matrix-data\.js\?v=202612091150/);
 });
