@@ -13,6 +13,12 @@ const candidate=scoped+"\n/* Name-only legacy insert race guard: both the tree a
 assert.ok(candidate.includes(String.raw`\/name-numerology\/`)&&candidate.includes("scope.id === 'lifepath'"));
 const patched=html.replace(anchor,'<script defer src="/__name-experiment-date.js"></script>'+anchor);
 const series=['baseline','candidate','candidate','baseline','candidate','baseline','baseline','candidate'];
+// Recorded full byte digests from independent run 52881822625; subsequent run
+// 52882667565 established that the unmodified legacy baseline itself produced
+// both orders. Candidate must match the original tree-first baseline EXACTLY.
+// No text sorting, filtering, markup normalization, or permissive comparison.
+const expected={named:'989de597dec063d75b7e85eb0c85dba92a29285b13d9ff39e957f208070a8346',arabic:'c95fdacda3ff53a600f6924894c730e1f691628856a4969a6dd9239db42a902d'};
+const reversed={named:'d874d0e4352e646a9c181e99291a54392b69849d8924b718659c1a8d0695bf69',arabic:'f4617a7f1be654327b4fd8b01858d2cc7e0664ee335c0c5a8b99ea64d65b2542'};
 const records=[],ref={};
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
@@ -37,8 +43,11 @@ try{
    const before=await settle();assert.equal(before.grid,18);assert.equal(before.axes,16);
    let first=0;const ids=await ext.locator('[data-lpi-section]').evaluateAll(n=>n.map(x=>x.dataset.lpiSection));for(const [i,id] of ids.entries()){const n=ext.locator('[data-lpi-section="'+id+'"]'),h=n.locator('.aq-lpi-header'),body=n.locator('.aq-lpi-body');assert.equal(await body.isVisible(),false);const t=Date.now();if(!i)await h.click();else await h.evaluate(e=>e.click());await body.waitFor({state:'visible'});await p.waitForFunction(id=>document.querySelector('#aq-lpi-results [data-lpi-section="'+id+'"]').dataset.deepReading==='ready',id,{timeout:15000});if(!i)first=Date.now()-t;assert((await body.textContent()).trim().length>40);await n.locator('.aq-lpi-close').evaluate(e=>e.click());await body.waitFor({state:'hidden'});}
    const result=await settle();assert.equal(result.readings.length,10);assert.deepEqual(result.svg,before.svg);if(latin)assert.ok(result.readings.filter(r=>r.deep).length>=8);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));if(!ref[key]){assert.equal(kind,'baseline');ref[key]=result;}
-   const equal=JSON.stringify(result)===JSON.stringify(ref[key]);if(!equal)for(const k of Object.keys(result)){const a=JSON.stringify(ref[key][k]),b=JSON.stringify(result[k]);if(a===b)continue;let i=0;while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;console.log('NAME_DIFF '+JSON.stringify({kind,index,key,field:k,firstDifference:i,oldLen:a.length,newLen:b.length,before:a.slice(Math.max(0,i-80),i+200),after:b.slice(Math.max(0,i-80),i+200)}));}
-   const digest=sha(result),summary={kind,index,key,digest,equal,hashes:Object.fromEntries(Object.keys(result).map(k=>[k,sha(result[k])])),readings:result.readings.length,deep:result.readings.filter(r=>r.deep).length,native:result.native.length,svg:result.svg.length,ready,first};console.log('NAME_RESULT '+JSON.stringify(summary));return summary;
+   const digest=sha(result),equal=kind==='candidate'?digest===expected[key]:[expected[key],reversed[key]].includes(digest);
+   const order=await p.evaluate(()=>{const o=document.querySelector('#lpresult'),t=o.querySelector(':scope > .lptree-root'),m=o.querySelector(':scope > .lpg');if(!t||!m)throw Error('missing tree/menu');const a=t.getBoundingClientRect(),b=m.getBoundingClientRect();return {treeFirst:!!(t.compareDocumentPosition(m)&Node.DOCUMENT_POSITION_FOLLOWING),treeTop:a.top,menuTop:b.top,treeHeight:a.height,menuHeight:b.height,treeOrder:getComputedStyle(t).order,menuOrder:getComputedStyle(m).order};});
+   if(kind==='candidate'){assert.ok(order.treeFirst,'tree not before menu in DOM');assert.ok(order.treeHeight>0&&order.menuHeight>0&&order.treeTop<order.menuTop,'visual tree not before menu: '+JSON.stringify(order));}
+   if(kind==='baseline')assert.equal(order.treeFirst,digest===expected[key],'demonstrated legacy order does not explain digest');if(!equal)for(const k of Object.keys(result)){const a=JSON.stringify(ref[key][k]),b=JSON.stringify(result[k]);if(a===b)continue;let i=0;while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;console.log('NAME_DIFF '+JSON.stringify({kind,index,key,field:k,firstDifference:i,oldLen:a.length,newLen:b.length,before:a.slice(Math.max(0,i-80),i+200),after:b.slice(Math.max(0,i-80),i+200)}));}
+   const summary={kind,index,key,digest,equal,order,hashes:Object.fromEntries(Object.keys(result).map(k=>[k,sha(result[k])])),readings:result.readings.length,deep:result.readings.filter(r=>r.deep).length,native:result.native.length,svg:result.svg.length,ready,first};console.log('NAME_RESULT '+JSON.stringify(summary));return summary;
   }
   await fill('أحمد علي حسن','1996','6','14');const named=await submit('named','AHMAD ALI HASAN');
   await card.locator('[data-aqrb-action="edit"]').click();await form.waitFor({state:'visible'});await out.waitFor({state:'hidden'});assert.equal(await p.locator('#lp-date').evaluate(el=>el.value),'1996-06-14');assert.equal(await p.locator('#lp-date').inputValue(),'١٤/٠٦/١٩٩٦');assert.equal(await p.locator('#lp-name').inputValue(),'أحمد علي حسن');
