@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_seo_entry import isolate_indexable_entry
 from native_sky_performance import optimize_native_sky
 from native_shared_performance import apply_native_shared_runtime
+from native_public_fast_open import apply_public_fast_open
 from native_numerology_performance import apply_numerology_featured_demand
 from native_matrix_stage_guides import stage_matrix_guides
 from native_lifepath_date_mount import stage_route_dates
@@ -334,6 +335,7 @@ def main():
             if n != 1:
                 raise ValueError("Missing D9 native runtime anchor")
         content = stage_route_dates(content, slug)
+        content = apply_public_fast_open(content, slug, root)
         if args.check:
             if not dest.is_file() or dest.read_text() != content:
                 parser.error(f"{dest} is stale; re-run build-native-tool-pages.py")
