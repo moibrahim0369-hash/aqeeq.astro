@@ -48,3 +48,17 @@ test('native public variants are reproducible, retain fallbacks, and target only
  assert.ok(read('index.html').includes('home-final-embedded.css'));
  assert.ok(!read('index.html').includes('data-aq-public-full-css='));
 });
+
+test('native reading preload priorities exclude the home-only blocking script and image',()=>{
+ for(const route of ['daily-horoscope','live-sky']){
+  const html=read(route+'/index.html');
+  assert.doesNotMatch(html,/<script[^>]+src="\/?assets\/js\/home-light-fetch\.js/);
+ }
+ const forecast=read('daily-horoscope/index.html');
+ assert.doesNotMatch(forecast,/<link[^>]+rel="preload"[^>]+href="\/?assets\/images\/home\/hero-plate\.jpg/);
+ assert.equal((forecast.match(/<link rel="preload" href="\/assets\/fonts\/Cairo-800\.woff" as="font" type="font\/woff" crossorigin>/g)||[]).length,1);
+ assert.ok(fs.existsSync(path.join(root,'assets/fonts/Cairo-800.woff')));
+ // The current home build inlines the guard instead of requesting the file.
+ assert.ok(read('assets/js/home-light-fetch.js').includes('if(!/^\\/(?:index\\.html)?$/.test(location.pathname))return;'));
+ assert.match(read('index.html'),/<link[^>]+rel="preload"[^>]+href="assets\/images\/home\/hero-exact-/);
+});

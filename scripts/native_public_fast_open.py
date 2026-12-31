@@ -65,7 +65,7 @@ def apply_public_fast_open(page, slug, root):
         if tag.lower().startswith("<script"):
             return TAG.sub(transform, tag, count=1)
         return transform(m)
-    return apply_public_route_css(protected.sub(visit, page), slug, root)
+    return apply_public_route_css(apply_public_priorities(protected.sub(visit, page), slug, root), slug, root)
 
 
 def apply_public_route_css(page, slug, root):
@@ -112,4 +112,23 @@ def apply_public_route_css(page, slug, root):
     if 'id="aq-public-route-css-fallback"' not in page:
         fallback = (root / "assets/js/public-route-css-fallback.js").read_text()
         page = page.replace("</head>", '<script id="aq-public-route-css-fallback">' + fallback + "</script></head>", 1)
+    return page
+
+def apply_public_priorities(page, slug, root):
+    """Stop the home-only no-op from blocking public route parsing.
+    Preload the actual forecast header font instead of the hidden home hero.
+    """
+    page = re.sub(r'<script\b(?=[^>]*\bsrc="/?assets/js/home-light-fetch\.js(?:\?[^"]*)?")[^>]*>\s*</script>', '', page, flags=re.I)
+    if slug != "daily-horoscope":
+        return page
+    page = re.sub(r'<link\b(?=[^>]*\brel="preload")(?=[^>]*\bhref="/?assets/images/home/hero-plate\.jpg(?:\?[^"]*)?")[^>]*>', '', page, flags=re.I)
+    font = '/assets/fonts/Cairo-800.woff'
+    if not (root / font.lstrip('/')).is_file():
+        raise ValueError(f"Missing forecast header font: {font}")
+    preload = '<link rel="preload" href="' + font + '" as="font" type="font/woff" crossorigin>'
+    if preload not in page:
+        first_font = re.search(r'<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="font")[^>]*>', page, flags=re.I)
+        if not first_font:
+            raise ValueError("Missing native font preload insertion point")
+        page = page[:first_font.start()] + preload + page[first_font.start():]
     return page
