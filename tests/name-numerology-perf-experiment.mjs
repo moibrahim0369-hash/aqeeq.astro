@@ -16,8 +16,8 @@ const records=[],ref={};
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
  for(const [index,kind] of series.entries()){
-  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ar-EG',deviceScaleFactor:1,serviceWorkers:'block'}),p=await context.newPage(),errors=[],blocked=[];
-  p.on('pageerror',e=>errors.push(String(e)));await p.clock.setFixedTime(new Date('2026-12-31T11:00:00Z'));
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ar-EG',timezoneId:'Africa/Cairo',deviceScaleFactor:1,serviceWorkers:'block'}),p=await context.newPage(),errors=[],blocked=[];
+  p.on('pageerror',e=>errors.push(String(e)));
   await p.addInitScript(()=>{try{window.__aqLongTasks=[];new PerformanceObserver(ls=>{for(const e of ls.getEntries())window.__aqLongTasks.push(e.duration)}).observe({type:'longtask',buffered:true})}catch{}});
   await p.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==base||r.request().method()!=='GET'){blocked.push(u.origin);return r.abort();}if(u.pathname==='/__name-experiment-date.js')return r.fulfill({body:candidate,contentType:'application/javascript'});if(u.pathname==='/name-numerology/'||u.pathname==='/name-numerology/index.html')return r.fulfill({body:kind==='candidate'?patched:html,contentType:'text/html; charset=utf-8'});let f=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep))return r.abort();try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.statSync(f).isFile())return r.fulfill({status:404,body:'fixture missing'});return r.fulfill({path:f});}catch{return r.fulfill({status:404,body:'fixture missing'});}});
   await p.goto(base+'/name-numerology/',{waitUntil:'load',timeout:60000});
