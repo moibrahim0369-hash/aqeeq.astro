@@ -75,7 +75,64 @@ html body header.aqh-header .aq-strip :is(a,button):focus-visible{outline:2px so
   #signs[data-aq-horoscope-page] .aq-signs-directory-link {display:none!important}
   #signs[data-aq-horoscope-page] #panel > .sgq-sp:first-child {height:15px!important}
 }
-</style><base href="/"><script id="aq-native-route">(function(){var route="#signs";window.AqNativeRoute=Object.freeze({hash:route,params:Object.freeze({})});if(!location.hash) location.replace(location.pathname+location.search+route);var title="توقعات الأبراج اليوم وحظك اليوم | عقيق أسترو", fallback="عقيق أسترو | الخريطة الفلكية ومصفوفة الأقدار وتحليل الترانزيت";function match(){return location.hash===route;}function preserve(){if(match()&&document.title!==title)document.title=title;}document.addEventListener("DOMContentLoaded",function(){var node=document.querySelector("head title");if(node)new MutationObserver(preserve).observe(node,{childList:true,characterData:true,subtree:true});preserve();},{once:true});addEventListener("hashchange",function(){if(match())preserve();else if(document.title===title)document.title=fallback;});})();</script><script id="aq-release-boot">
+</style><base href="/"><script id="aq-native-route">(function(){var route="#signs";window.AqNativeRoute=Object.freeze({hash:route,params:Object.freeze({})});if(!location.hash) location.replace(location.pathname+location.search+route);var title="توقعات الأبراج اليوم وحظك اليوم | عقيق أسترو", fallback="عقيق أسترو | الخريطة الفلكية ومصفوفة الأقدار وتحليل الترانزيت";function match(){return location.hash===route;}function preserve(){if(match()&&document.title!==title)document.title=title;}document.addEventListener("DOMContentLoaded",function(){var node=document.querySelector("head title");if(node)new MutationObserver(preserve).observe(node,{childList:true,characterData:true,subtree:true});preserve();},{once:true});addEventListener("hashchange",function(){if(match())preserve();else if(document.title===title)document.title=fallback;});})();</script><script id="aq-forecast-native-navigation">/* The public forecast route only mounts forecast controls. Links to the
+ * isolated calculators must open the original, fully featured calculator. */
+(function(){
+  'use strict';
+  if(!/^\/daily-horoscope\/?$/.test(location.pathname))return;
+  const paths=Object.freeze({
+    'karmic':'/karmic-tail/',
+    'compat':'/synastry/',
+    'vedic-match':'/vedic-marriage-match/',
+    'lifepath':'/life-path/',
+    'lifepath-compat':'/life-path-compatibility/',
+    'year2027':'/vedic-year-2027/',
+    'astro-maps':'/'
+  });
+  function target(hash){
+    if(!/^#[a-z][a-z0-9-]*(?:$|[/?])/.test(hash||''))return null;
+    const id=hash.slice(1).split(/[/?]/)[0];
+    return Object.hasOwn(paths,id)?paths[id]+hash:null;
+  }
+  function redirect(){
+    const to=target(location.hash);
+    if(to)location.replace(to);
+  }
+  redirect();
+  addEventListener('hashchange',redirect,true);
+  document.addEventListener('click',event=>{
+    const a=event.target.closest?.('a[href^="#"]');
+    if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
+    const to=target(a.getAttribute('href'));
+    if(!to)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    location.assign(to);
+  },true);
+
+  // A tab can replace content above the row while leaving scrollTop
+  // unchanged. Keep the visual anchor stable through the next two paints.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest?.('#panel .sgday-tab-row button[role="tab"]');
+    const page=document.getElementById('signs');
+    if(!button||!page||button.hidden||button.getAttribute('aria-selected')==='true'||(page.scrollTop<=0&&window.scrollY<=0))return;
+    const row=button.closest('.sgday-tab-row');
+    const top=row.getBoundingClientRect().top;
+    const adjust=()=>{
+      if(location.hash!=='#signs')return;
+      const current=document.querySelector('#panel .sgday-tab-row');
+      if(!current||!current.isConnected)return;
+      const delta=current.getBoundingClientRect().top-top;
+      if(Math.abs(delta)<1)return;
+      // Use the reader's actual scrolling surface, never scroll the whole
+      // site if the forecast panel itself has room to compensate.
+      if(page.scrollHeight>page.clientHeight+1)page.scrollTo({top:page.scrollTop+delta,behavior:'instant'});
+      else window.scrollTo({top:window.scrollY+delta,behavior:'instant'});
+    };
+    requestAnimationFrame(()=>{adjust();requestAnimationFrame(adjust);});
+  },true);
+})();
+</script><script id="aq-release-boot">
 (function(){
   var release="202612121416", busy=false, dirty=false, started=0, timer=0, dismiss=0, updating=false;
   window.AQ_RELEASE=release;
@@ -215,7 +272,7 @@ html body section.sec#astro-maps[data-eam-page="sidereal"]:has(.vh-pre:not([hidd
 </style>
 <link rel="stylesheet" href="assets/css/aq-bundle-3-5e3b81ca14.css">
 <link href="home-final-embedded.css?v=202612091150" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/css/aq-bundle-4-187d4d53aa.css?v=sha256-187d4d53aae1fca1"><link rel="stylesheet" href="assets/css/aq-bundle-5-b28f25659e.css?v=sha256-b28f25659ee118d9"><link rel="stylesheet" href="assets/css/aq-bundle-6-d95326a938.css?v=sha256-d95326a9385ff0b0"><script src="assets/js/karmic-input.js?v=202612091150" defer></script><link rel="stylesheet" href="assets/css/aq-bundle-7-7796054c05.css?v=sha256-7796054c05c458ba"><script src="assets/js/aq-bundle-3-9423aecddd.js?v=sha256-9423aecddd41d1de" defer></script><link rel="stylesheet" href="assets/css/aq-bundle-8-340e2ae0ba.css?v=sha256-340e2ae0ba687c3c"><style id="aq-read-hide-css">.aq-read-hidden{display:none!important}</style><link rel="stylesheet" href="assets/css/aq-bundle-9-44d263bd63.css?v=202612120005"><style id="aq-hero-lock">/* Hero safety lock: the home hero must never depend on one 170KB stylesheet arriving. Geometry mirrors the live hero (v22b/v23), so nothing changes when home-final-embedded.css loads; if it fails, the hero still renders at the right size instead of a stretched 160px strip. */
+<link rel="stylesheet" href="assets/css/aq-bundle-4-187d4d53aa.css?v=sha256-187d4d53aae1fca1"><link rel="stylesheet" href="assets/css/aq-bundle-5-b28f25659e.css?v=sha256-b28f25659ee118d9"><link rel="stylesheet" href="assets/css/aq-bundle-6-d95326a938.css?v=sha256-d95326a9385ff0b0"><link rel="stylesheet" href="assets/css/aq-bundle-7-7796054c05.css?v=sha256-7796054c05c458ba"><script src="assets/js/aq-bundle-3-9423aecddd.js?v=sha256-9423aecddd41d1de" defer></script><link rel="stylesheet" href="assets/css/aq-bundle-8-340e2ae0ba.css?v=sha256-340e2ae0ba687c3c"><style id="aq-read-hide-css">.aq-read-hidden{display:none!important}</style><link rel="stylesheet" href="assets/css/aq-bundle-9-44d263bd63.css?v=202612120005"><style id="aq-hero-lock">/* Hero safety lock: the home hero must never depend on one 170KB stylesheet arriving. Geometry mirrors the live hero (v22b/v23), so nothing changes when home-final-embedded.css loads; if it fails, the hero still renders at the right size instead of a stretched 160px strip. */
 html[data-aqr="home"] #aq-fr{display:none!important}
 html[data-aqr="home"] body #home.aqh .aqh-hero .aqh-hero-band.hs-band:not(#_a):not(#_b):not(#_c){position:relative!important;height:auto!important;min-height:0!important;overflow:visible!important;background:none!important}
 html[data-aqr="home"] body #home.aqh .aqh-hero-band:not(#_z1):not(#_z2):not(#_z3){height:auto!important;min-height:0!important;background-image:none!important;overflow:visible!important}
@@ -767,7 +824,7 @@ html body input.aq-dsx-src,html body input.aq-ds-src{position:absolute!important
 <script src="account-profile.js?v=sha256-c0ea4573ed1c3f6d" type="module"></script>
 <script src="assets/js/aq-bundle-8-5c747a668f.js" defer></script><script id="aq-read-hide">(function(){var ex=document.getElementById("eam-explain");if(!ex)return;function f(){ex.querySelectorAll(":scope > h3").forEach(function(h){var hide=/^\s*\u0643\u064a\u0641 \u062a\u0642\u0631\u0623/.test(h.textContent);h.style.display=hide?"none":"";var n=h.nextElementSibling;while(n&&n.classList.contains("y27-ex")){n.style.display=hide?"none":"";n=n.nextElementSibling}})}new MutationObserver(f).observe(ex,{childList:true});f()})();</script>
 
-<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script src="assets/js/aq-native-runtime-9.js?v=sha256-1fb66d32139e05e3" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-a568bf5f1e.js?v=202612120005" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-native-runtime-11.js?v=sha256-e58eef28e8706a3e" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1" data-aq-public-noncritical media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"></noscript><link rel="stylesheet" href="assets/css/vedic-match.css?v=20261211vm1" data-aq-public-noncritical media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/vedic-match.css?v=20261211vm1"></noscript><script src="assets/js/vedic-compat-core.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-data.js?v=20261211vc1" defer></script><script src="assets/js/vedic-compat-ui.js?v=20261211vc1" defer></script><script src="assets/js/vedic-kaalsarp-types.js?v=20261211vc1" defer></script><script src="assets/js/vedic-match-texts.js?v=20261211vm1" defer></script><script src="assets/js/vedic-match.js?v=20261211vm1" defer></script><script defer src="lifepath-tree.js?v=202612100134"></script>
-<script defer src="assets/js/year2027-map.js?v=202612112352"></script><script defer src="assets/js/year2027-calendar-corrections.js?v=202612120017"></script><script defer src="assets/js/year2027-export.js?v=202612120017"></script><script defer src="assets/js/year2027-detail.js?v=202612112352"></script><script defer src="assets/js/year2027-paid-layout.js?v=202612120017"></script><script defer src="assets/js/home-zodiac-picker.js?v=202612120038"></script>
+<script defer src="/assets/js/forecast-day-highlights.js?v=20261215-home-focus"></script><script src="assets/js/aq-native-runtime-9.js?v=sha256-1fb66d32139e05e3" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f50f2d00a5594746b7747ec25f1e1fe9"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/aq-bundle-10-a568bf5f1e.js?v=202612120005" defer></script><script src="notifications.js?v=202612091150" type="module"></script><script src="assets/js/aq-native-runtime-11.js?v=sha256-e58eef28e8706a3e" defer></script><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1" data-aq-public-noncritical media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/vedic-compat.css?v=20261211vc1"></noscript><link rel="stylesheet" href="assets/css/vedic-match.css?v=20261211vm1" data-aq-public-noncritical media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/vedic-match.css?v=20261211vm1"></noscript>
+<script defer src="assets/js/home-zodiac-picker.js?v=202612120038"></script>
 <script defer src="/assets/js/forecast-event-editorial.js?v=3"></script><script defer src="/assets/js/home-forecast-context.js?v=20261216"></script><script defer src="/assets/js/forecast-event-routes-data.js?v=20261216"></script><script defer src="/assets/js/forecast-event-route.js?v=20261216"></script><script defer src="/assets/js/signs-native-forecasts.js?v=sha256-3aa55ae6d1afea3a"></script><script defer src="/assets/js/sign-banner-glass.js?v=20261215-zodiac-glass"></script><script defer src="/assets/js/horoscope-sign-art.js?v=20261221-sign-rail"></script>
 </body></html>
