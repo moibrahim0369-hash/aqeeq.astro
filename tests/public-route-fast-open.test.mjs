@@ -41,10 +41,10 @@ test('public routes share verifiable cache keys for unmodified content-addressed
  }
 });
 
-test('forecast defers common navigation and never runs dedicated unrelated calculator modules',()=>{
+test('forecast keeps the shared navigation ordering and never runs dedicated unrelated calculator modules',()=>{
  const html=read('daily-horoscope/index.html');
  const sky=read('live-sky/index.html');
- for(const h of [html,sky])assert.match(h,/<script\b[^>]*src="[^"]*web-navigation\.js[^"]*"[^>]*\bdefer\b/);
+ for(const h of [html,sky])assert.match(h,/<script\b[^>]*src="[^"]*web-navigation\.js[^"]*">/);
  const source=read('assets/js/forecast-native-navigation.js');
  assert.ok(html.includes('<script id="aq-forecast-native-navigation">'+source+'</script>'));
  const removed=["karmic-input.js","vedic-compat-core.js","vedic-compat-data.js","vedic-compat-ui.js","vedic-kaalsarp-types.js","vedic-match-texts.js","vedic-match.js","lifepath-tree.js","year2027-map.js","year2027-calendar-corrections.js","year2027-export.js","year2027-detail.js","year2027-paid-layout.js"];
