@@ -57,8 +57,9 @@ test('forecast links preserve their calculator destination, hash, and modified-c
  const src=read('assets/js/forecast-native-navigation.js');
  function boot(hash,path='/daily-horoscope/'){
   const calls=[],events={};
+  const bind=(k,fn)=>{const prev=events[k];events[k]=prev?(e=>{prev(e);fn(e)}):fn};
   const location={pathname:path,hash,replace:u=>calls.push(['replace',u]),assign:u=>calls.push(['assign',u])};
-  const c={location,addEventListener:(k,fn)=>events[k]=fn,document:{addEventListener:(k,fn)=>events[k]=fn}};
+  const c={location,addEventListener:bind,document:{addEventListener:bind,getElementById:()=>null}};
   vm.runInNewContext(src,c);
   return {calls,events,location};
  }
@@ -72,4 +73,23 @@ test('forecast links preserve their calculator destination, hash, and modified-c
  f.events.click(event('#lifepath',{ctrlKey:true}));assert.deepEqual(f.calls,[]);
  f.events.click(event('#lifepath'));assert.deepEqual(f.calls,[['assign','/life-path/#lifepath']]);
  f.location.hash='#year2027';f.events.hashchange();assert.deepEqual(f.calls[1],['replace','/vedic-year-2027/#year2027']);
+});
+
+test('forecast tab replaces above-row content without losing the visible scroll anchor',()=>{
+ const callbacks=[],clicks=[];let top=522;
+ const page={scrollTop:334,scrollHeight:3000,clientHeight:800,scrollTo({top:next}){top-=next-this.scrollTop;this.scrollTop=next;}};
+ const row={isConnected:true,getBoundingClientRect:()=>({top})};
+ const button={hidden:false,getAttribute:()=> 'false',closest:()=>row};
+ const location={pathname:'/daily-horoscope/',hash:'#signs'};
+ vm.runInNewContext(read('assets/js/forecast-native-navigation.js'),{
+  location,window:{scrollY:0},
+  addEventListener:()=>{},
+  document:{addEventListener:(k,f)=>{if(k==='click')clicks.push(f);},getElementById:()=>page,querySelector:()=>row},
+  requestAnimationFrame:f=>callbacks.push(f)
+ });
+ const e={target:{closest:s=>s.includes('button')?button:null},button:0};
+ for(const f of clicks)f(e);
+ top+=115;callbacks.shift()();
+ assert.equal(top,522);assert.equal(page.scrollTop,449);
+ top+=4;callbacks.shift()();assert.equal(top,522);assert.equal(page.scrollTop,453);
 });
