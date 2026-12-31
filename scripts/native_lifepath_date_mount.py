@@ -11,7 +11,7 @@ from pathlib import Path
 import hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='life-path'; NAME='native-lifepath-date-selects.js'
-ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js','vedic-chart':'native-vedic-chart-date-selects.js','karmic-tail':'native-karmic-date-selects.js','nine-star-ki':'native-kigaku-date-selects.js','saju':'native-saju-date-selects.js','zi-wei-dou-shu':'native-ziwei-date-selects.js','gene-keys':'native-gk-date-selects.js','tree-of-life':'native-tol-date-selects.js'}
+ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js','vedic-chart':'native-vedic-chart-date-selects.js','karmic-tail':'native-karmic-date-selects.js','nine-star-ki':'native-kigaku-date-selects.js','saju':'native-saju-date-selects.js','zi-wei-dou-shu':'native-ziwei-date-selects.js','gene-keys':'native-gk-date-selects.js','tree-of-life':'native-tol-date-selects.js','name-numerology':'native-name-numerology-date-selects.js'}
 
 def module_bytes(slug=SLUG):
     if slug not in ROUTES:raise ValueError('Unsupported date module route')
@@ -55,8 +55,12 @@ def module_bytes(slug=SLUG):
             b=b.replace('Life Path needs one date picker','Gene Keys needs its date and time pickers').replace('lifePathScope','gkScope').replace('life-path','gene-keys').replace('#lifepath','#gk').replace("scope.id === 'lifepath'","scope.id === 'gk'")
         if slug=='tree-of-life':
             b=b.replace('Life Path needs one date picker','Tree of Life needs its date and time pickers').replace('lifePathScope','tolScope').replace('life-path','tree-of-life').replace('#lifepath','#tol').replace("scope.id === 'lifepath'","scope.id === 'tol'")
+        if slug=='name-numerology':
+            b=b.replace('Canonical Life Path','Canonical Name Numerology').replace('lifePathScope','nameNumerologyScope').replace('life-path','name-numerology')
         if src.count(a)!=1:raise ValueError('Date selector anchor changed')
         src=src.replace(a,b,1)
+    if slug=='name-numerology':
+        src+="\n/* Name-only legacy insert race guard: both the tree and the menu historically\n   append after the same summary node. Keep the established tree-before-menu\n   document order, irrespective of which asynchronous renderer completes first.\n   This does not affect /life-path/, other routes or any reading calculation. */\n(function(){\n  if(!/^\\/name-numerology\\/(?:index\\.html)?$/.test(location.pathname)||\n      window.AqNativeRoute?.hash!=='#lifepath'||!/^(#lifepath)?$/.test(location.hash)||\n      ['legacy','print','pdf','embed','download','checkout','payment','result'].some(k=>new URLSearchParams(location.search).has(k)))return;\n  function run(){\n    const host=document.getElementById('lpresult');if(!host)return;\n    const sync=()=>{\n      if(!/^(#lifepath)?$/.test(location.hash)){ob.disconnect();return;}\n      const tree=host.querySelector(':scope > .lptree-root'),menu=host.querySelector(':scope > .lpg');\n      if(tree&&menu&&(menu.compareDocumentPosition(tree)&Node.DOCUMENT_POSITION_FOLLOWING))host.insertBefore(tree,menu);\n    };\n    const ob=new MutationObserver(sync);ob.observe(host,{childList:true});\n    window.addEventListener('hashchange',sync,true);sync();\n  }\n  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();\n})();\n"
     return src.encode()
 
 def stage_route_dates(page,slug):
@@ -75,7 +79,7 @@ def main():
         if args.check:
             assert dest.read_bytes()==module_bytes(slug),dest
             assert new==old,path
-            assert all(name not in (ROOT/other/'index.html').read_text() for other in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path','life-path-compatibility','natal-chart','vedic-chart','karmic-tail','nine-star-ki','saju','zi-wei-dou-shu','gene-keys','tree-of-life'] if other!=slug)
+            assert all(name not in (ROOT/other/'index.html').read_text() for other in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path','life-path-compatibility','natal-chart','vedic-chart','karmic-tail','nine-star-ki','saju','zi-wei-dou-shu','gene-keys','tree-of-life','name-numerology'] if other!=slug)
         else:dest.write_bytes(module_bytes(slug));path.write_text(new)
         print(slug+' route-local date module matches historical source; no native form removed')
 
