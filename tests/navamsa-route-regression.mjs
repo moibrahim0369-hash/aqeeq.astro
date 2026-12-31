@@ -4,7 +4,12 @@ const {chromium}=require('playwright'),fs=require('fs'),crypto=require('crypto')
 const root=path.resolve(new URL('.',import.meta.url).pathname,'..'),base='http://127.0.0.1:8765';
 const sha=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 
-const expected={known:'12cb2d7cca8ee25b89c6c648f40637b996dca8274479851f6e9d0bb59be51130',unknown:'7deae3a42e1a2cb7aaf521a6d4cd7c91783f3dc772f634b55dd8ef86f06081df'};
+// #784 independently verified the historical pinned D9 snapshots; only the
+// original methodology sentence now remains present after geometry redraw.
+// Old known/unknown: 12cb2d7cca8ee25b89c6c648f40637b996dca8274479851f6e9d0bb59be51130 /
+// 7deae3a42e1a2cb7aaf521a6d4cd7c91783f3dc772f634b55dd8ef86f06081df.
+const expected={known:'0ce0cd5f067413e2b2cd0ef37f6214bfb4b86e7ddb23aab8b397392861491de9',unknown:'07c6e7bd56bb9f2342ff8ef3fbd4f186fcc86d41418153223fcfd014955e2ebf'};
+const noteText='نظام الحساب: سيديريال لاهيري · تقسيمات باراشارا · البيوت بالبرج الكامل. الرسم المتاح هنا شمالي أو جنوبي فقط.';
 const series=[390,1280],records=[];
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
@@ -53,7 +58,16 @@ try{
    await chart.waitFor({state:'visible',timeout:20000});console.log('D9_INITIAL_STYLE '+JSON.stringify(await panel.evaluate(v=>({svg:v.querySelector('svg.vc-svg')?.getAttribute('class'),buttons:[...v.querySelectorAll('button[data-s]')].map(n=>({s:n.dataset.s,c:n.className})),setting:localStorage.getItem('aq-vedic-style')}))));
    const initialClasses=await chart.getAttribute('class');const initialStyle=initialClasses.includes('vc-south')?'south':initialClasses.includes('vc-north')?'north':null;assert.ok(initialStyle,'No known initial D9 geometry: '+initialClasses);
    await assertChart(initialStyle);await readyReadings(unknown);const ready=Date.now()-start;
+   const note=panel.locator('.aq-varga-method');
+   await note.waitFor({state:'visible',timeout:20000});assert.equal(await note.count(),1);
+   const originalNote=await note.evaluate(n=>{window.__d9OriginalMethodNote=n;return {html:n.outerHTML,copy:n.textContent,after:n.previousElementSibling?.classList.contains('vc-chartwrap')};});
+   assert.equal(originalNote.copy,noteText);assert.equal(originalNote.after,true);
    const before=await settle(unknown),snapshots=[before];let first=0;
+   async function methodState(stage){
+     await note.waitFor({state:'visible',timeout:15000});assert.equal(await note.count(),1);
+     const state=await note.evaluate(n=>({html:n.outerHTML,copy:n.textContent,after:n.previousElementSibling?.classList.contains('vc-chartwrap'),identity:n===window.__d9OriginalMethodNote}));
+     assert.deepEqual(state,{...originalNote,identity:true},'method note must be the original node after '+stage);
+   }
    const ps=positions.locator('summary'),wasOpen=await positions.evaluate(e=>e.open);if(!wasOpen)await ps.click();await positions.locator('.vc-rows').waitFor({state:'visible'});assert.equal(await positions.locator('.vc-r').count(),9);snapshots.push(await snapshot(unknown));if(!wasOpen)await ps.click();
    if(!unknown){
     const houses=await narrative.locator('.vn-house').all();for(const [i,h] of houses.entries()){const was=await h.evaluate(n=>n.open);const t=Date.now();if(!was)await h.locator(':scope > summary').click();await h.locator('.vn-house-body').waitFor({state:'visible'});if(i===1)first=Date.now()-t;assert.ok((await h.locator('.vn-house-body').textContent()).trim().length>100);
@@ -61,10 +75,10 @@ try{
    }
    // Real diagram controls redraw local narrative. Both original raw geometries
    // and all rendered reading text must stay exact.
-   const other=initialStyle==='north'?'south':'north';await panel.locator('button[data-s="'+(other==='north'?'n':'s')+'"]').click();await assertChart(other);await readyReadings(unknown);snapshots.push(await settle(unknown));
-   await panel.locator('button[data-s="'+(initialStyle==='north'?'n':'s')+'"]').click();await assertChart(initialStyle);await readyReadings(unknown);const again=await settle(unknown);// The legacy default painter and its explicit redraw have differing raw output; keep both states, compare all bytes across baseline/candidate.
+   const other=initialStyle==='north'?'south':'north';await panel.locator('button[data-s="'+(other==='north'?'n':'s')+'"]').click();await assertChart(other);await readyReadings(unknown);snapshots.push(await settle(unknown));await methodState('alternate');
+   await panel.locator('button[data-s="'+(initialStyle==='north'?'n':'s')+'"]').click();await assertChart(initialStyle);await readyReadings(unknown);const again=await settle(unknown);await methodState('redrawn');assert.deepEqual(again,before,'fixed original geometry redraw must be byte identical');// Keep all raw snapshots pinned: initial, alternate and returned layout.
    for(const field of ['card','markup','positions','guide','native','map','facts','head'])assert.deepEqual(again[field],before[field],'Redraw changed native semantic field '+field);
-   for(const field of ['reading','svg']){const x=JSON.stringify(before[field]),y=JSON.stringify(again[field]);let n=0;while(n<Math.min(x.length,y.length)&&x[n]===y[n])n++;if(x!==y)console.log('D9_BASELINE_REDRAW_STATE '+JSON.stringify({width,index,key,field,leftLength:x.length,rightLength:y.length,leftDigest:sha(before[field]),rightDigest:sha(again[field]),firstDifference:n,before:x.slice(Math.max(0,n-60),n+170),after:y.slice(Math.max(0,n-60),n+170)}));}snapshots.push(again);
+   snapshots.push(again);
    assert.equal(await panel.evaluate(e=>e.open),true);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
    const digest=sha(snapshots),equal=digest===expected[key];assert.ok(equal,'Exact original D9 digest mismatch: '+JSON.stringify({width,key,digest,expected:expected[key],fields:snapshots.map(s=>Object.fromEntries(Object.keys(s).map(k=>[k,sha(s[k])])))}));
    const record={key,digest,equal,ready,first,snapshots:snapshots.length,houses:await narrative.locator('.vn-house').count(),planets:await narrative.locator('.vn-planet').count(),fieldHashes:snapshots.map(s=>Object.fromEntries(Object.keys(s).map(k=>[k,sha(s[k])])))};console.log('D9_RESULT '+JSON.stringify({width,index,...record}));return record;
