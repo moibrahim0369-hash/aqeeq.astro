@@ -49,12 +49,6 @@ def apply_public_fast_open(page, slug, root):
         asset = ASSET.search(tag)
         if not asset:
             return tag
-        if (tag.lower().startswith("<script") and
-                asset.group(1).endswith("/web-navigation.js") and
-                not re.search(r"\bdefer\b", tag)):
-            # On these reading routes the calculator document.write branch
-            # is inactive. Let the body parse while the shared CSS downloads.
-            tag = tag[:-1] + " defer>"
         path = asset.group(1).lstrip("/")
         filename = Path(path).name
         # The digest-bearing filename is itself an additional invariant.
