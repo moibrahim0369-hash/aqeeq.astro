@@ -313,4 +313,10 @@ try{
   }
   await page.close();
  }
+ const navigation=await browser.newPage({viewport:{width:390,height:844}});
+ try{
+  await navigation.goto('http://127.0.0.1:8765/daily-horoscope/#chart',{waitUntil:'domcontentloaded'});
+  await navigation.waitForURL(/\/natal-chart\/(?:#.*)?$/,{timeout:30000});
+  assert.equal(new URL(navigation.url()).pathname,'/natal-chart/');
+ }finally{await navigation.close();}
 } finally{await browser.close()}
