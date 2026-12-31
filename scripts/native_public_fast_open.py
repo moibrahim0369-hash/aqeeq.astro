@@ -9,6 +9,21 @@ import hashlib
 import re
 
 ROUTES = {"live-sky", "daily-horoscope"}
+FORECAST_ONLY_SKIP = {
+    "karmic-input.js",
+    "vedic-compat-core.js",
+    "vedic-compat-data.js",
+    "vedic-compat-ui.js",
+    "vedic-kaalsarp-types.js",
+    "vedic-match-texts.js",
+    "vedic-match.js",
+    "lifepath-tree.js",
+    "year2027-map.js",
+    "year2027-calendar-corrections.js",
+    "year2027-export.js",
+    "year2027-detail.js",
+    "year2027-paid-layout.js",
+}
 LATE_STYLES = {
     "matrix-interpretations-scroll.css",
     "report-2027-landing.css",
@@ -34,6 +49,12 @@ def apply_public_fast_open(page, slug, root):
         asset = ASSET.search(tag)
         if not asset:
             return tag
+        if (tag.lower().startswith("<script") and
+                asset.group(1).endswith("/web-navigation.js") and
+                not re.search(r"\bdefer\b", tag)):
+            # On these reading routes the calculator document.write branch
+            # is inactive. Let the body parse while the shared CSS downloads.
+            tag = tag[:-1] + " defer>"
         path = asset.group(1).lstrip("/")
         filename = Path(path).name
         # The digest-bearing filename is itself an additional invariant.
@@ -62,6 +83,16 @@ def apply_public_fast_open(page, slug, root):
         if tag.lower().startswith("<noscript"):
             return tag
         if tag.lower().startswith("<script"):
+            src = re.search(r'\bsrc="([^"]+)"', tag.split(">", 1)[0])
+            if slug == "daily-horoscope" and src and Path(src.group(1).split("?")[0]).name in FORECAST_ONLY_SKIP:
+                return ""
             return TAG.sub(transform, tag, count=1)
         return transform(m)
-    return protected.sub(visit, page)
+    page = protected.sub(visit, page)
+    if slug == "daily-horoscope" and 'id="aq-forecast-native-navigation"' not in page:
+        navigation = (root / "assets/js/forecast-native-navigation.js").read_text()
+        boot = '<script id="aq-forecast-native-navigation">' + navigation + "</script>"
+        page, count = re.subn(r'(<script id="aq-native-route">.*?</script>)', lambda m: m.group() + boot, page, count=1, flags=re.S)
+        if count != 1:
+            raise ValueError("Missing native forecast route bootstrap")
+    return page
