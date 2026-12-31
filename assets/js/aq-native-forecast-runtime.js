@@ -3523,7 +3523,7 @@
 
   /* --- زر عرض الكل تحت المعرض + شارة جديد مكانه --- */
   function articles() {
-    if(document.documentElement.hasAttribute('data-aq-native-performance') && location.hash!=='#home')return;
+    if(location.hash!=='#home')return;
     var head = $('#aqh-articles .aqh-articles-head'), all = $('#aqh-all-articles'), sec = $('#aqh-articles');
     if (!head || !all || !sec || sec.getAttribute('data-hn')) return;
     sec.setAttribute('data-hn', '1');
@@ -3829,7 +3829,7 @@
     document.addEventListener('click', function () { if (!panel.hidden) togglePanel(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) togglePanel(false); });
     window.addEventListener('hashchange', function () { if (!panel.hidden) togglePanel(false); });
-    if (!document.documentElement.matches('[data-aq-native-performance]') || user) loadBellArticles();
+    if (user) loadBellArticles();
   }
   var bellLoading;
   function loadBellArticles() {
@@ -5504,7 +5504,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     /* --- فتح المحتوى: صفحة القراءة الداخلية (featured-content.js) --- */
     function openArticle(slug) { location.hash = '#featured-content/' + slug; }
     window.AqhArticles = { all: function () { return ARTICLES; }, open: openArticle };
-    if (stableHome || document.documentElement.hasAttribute('data-aq-native-performance')) {
+    if (stableHome || window.AqNativeRoute || document.documentElement.hasAttribute('data-aq-native-performance')) {
       state('ready'); update();
       var loaded = false;
       var prepare = function () {
@@ -5516,7 +5516,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
         }).catch(function () { loaded = false; });
       };
       var idle = function () { if (window.requestIdleCallback) requestIdleCallback(prepare, { timeout:2000 }); else setTimeout(prepare, 250); };
-      if (!document.documentElement.hasAttribute('data-aq-native-performance')) document.addEventListener('aq:home-forecast-ready', idle, { once:true });
+      if (!window.AqNativeRoute && !document.documentElement.hasAttribute('data-aq-native-performance')) document.addEventListener('aq:home-forecast-ready', idle, { once:true });
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-aqh-search]')) prepare(); }, true);
     } else load();
   })();
@@ -6244,7 +6244,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     route();
     if (loadState === 'idle' && /^#featured-content(?:\/|$)/.test(location.hash)) load();
   }
-  if (document.documentElement.matches('[data-aq-native-performance]')) {
+  if (window.AqNativeRoute || document.documentElement.matches('[data-aq-native-performance]')) {
     window.addEventListener('hashchange', wakeFeatured);
     wakeFeatured();
   } else {
@@ -9408,7 +9408,7 @@ var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function icons(){document.querySelectorAll('.fc-chip[data-cat]').forEach(function(b){if(b.querySelector('.fc-chip-i'))return;var span=document.createElement('span');span.className='fc-chip-i';span.setAttribute('aria-hidden','true');span.innerHTML=TICO[b.getAttribute('data-cat')]||TICO['الفلك'];b.insertBefore(span,b.firstChild)})}
 function start(){
  var t=document.getElementById('aqh-track'),two=document.getElementById('aqh-track2');
- if(!document.documentElement.hasAttribute('data-aq-native-performance')&&!document.documentElement.hasAttribute('data-aq-home-stable')&&t&&two&&document.getElementById('aqh-row2'))window.AQ_FC().then(function(j){
+ if(!window.AqNativeRoute&&!document.documentElement.hasAttribute('data-aq-native-performance')&&!document.documentElement.hasAttribute('data-aq-home-stable')&&t&&two&&document.getElementById('aqh-row2'))window.AQ_FC().then(function(j){
  var all=(j.articles||[]).map(function(a,n){return {a:{id:a.id,slug:a.slug,category:a.category,title:a.title,date:a.publishedAt,readMinutes:a.readingTime,image:a.coverImage,imageAlt:a.coverAlt,intro:a.excerpt,hook:a.hook},n:n}}).sort(function(x,y){return String(y.a.date).localeCompare(String(x.a.date))||y.n-x.n}).map(function(x){return x.a});
  var top=all.slice(0,4),rest=['sade-sati','saturn-over-moon','saturn-hermetic-path','symbol-and-reading'].map(function(s){return all.find(function(a){return a.slug===s})}).filter(function(a){return a&&!top.some(function(x){return x.slug===a.slug})});
  if(top.length!==4||rest.length!==4||top.concat(rest).some(function(a){return !a.slug||!a.title||!a.image}))return;
@@ -9817,7 +9817,7 @@ function build(list){
  two.onclick=function(e){var c=e.target.closest('.aqh-article');if(!c)return;var l=c.querySelector('.aqh-article-link');if(l&&!e.target.closest('a')){e.preventDefault();location.hash='#featured-content/'+l.getAttribute('data-slug')}};
  return true}
 function run(){
- if(document.documentElement.hasAttribute('data-aq-native-performance')&&location.hash!=='#home')return;
+ if(location.hash!=='#home')return;
  var t=document.getElementById('aqh-track');if(!t||!t.querySelector('.aqh-article'))return;
  if(t.getAttribute('data-v2')==='1')return;
  var all=window.AqhArticles&&window.AqhArticles.all&&window.AqhArticles.all();
