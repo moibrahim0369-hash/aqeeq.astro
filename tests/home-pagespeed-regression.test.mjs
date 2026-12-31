@@ -47,3 +47,5 @@ test('home transit list uses the validated worker while retaining its synchronou
     assert.ok(s.includes("finish(build(at))"));
   }
 });
+
+import './public-route-css.test.mjs';

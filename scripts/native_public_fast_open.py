@@ -6,6 +6,7 @@ The live chart, forecast, navigation, and modal styles remain blocking.
 """
 from pathlib import Path
 import hashlib
+import json
 import re
 
 ROUTES = {"live-sky", "daily-horoscope"}
@@ -64,4 +65,51 @@ def apply_public_fast_open(page, slug, root):
         if tag.lower().startswith("<script"):
             return TAG.sub(transform, tag, count=1)
         return transform(m)
-    return protected.sub(visit, page)
+    return apply_public_route_css(protected.sub(visit, page), slug, root)
+
+
+def apply_public_route_css(page, slug, root):
+    """Use a smaller exact-slice cascade on the native public route.
+
+    The untouched original remains the no-JavaScript and legacy-hash fallback.
+    Refuse to generate against stale source/variant bytes.
+    """
+    manifest = json.loads((root / "assets/data/public-route-css-manifest.json").read_text())
+    entries = manifest["routes"][slug]
+    by_source = {item["source"]: item for item in entries}
+    for item in entries:
+        for path, digest in ((item["source"], item["sourceSha256"]), (item["output"], item["sha256"])):
+            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"{path} stale; run node scripts/build-public-route-css.mjs")
+
+    def rewrite(match):
+        tag = match.group()
+        if not tag.lower().startswith("<link") or 'rel="stylesheet"' not in tag:
+            return tag
+        if 'data-aq-public-full-css' in tag:
+            return tag
+        attr = re.search(r'\bhref="([^"]+)"', tag)
+        if not attr:
+            return tag
+        original = attr.group(1)
+        item = by_source.get(original.split("?")[0].lstrip("/"))
+        if not item:
+            return tag
+        if re.search(r'\bmedia\s*=', tag):
+            raise ValueError(f"Unexpected media condition on public CSS: {original}")
+        url = "/" + item["output"] + "?v=sha256-" + item["sha256"][:16]
+        light = tag[:attr.start(1)] + url + tag[attr.end(1):]
+        closing = "/>" if light.endswith("/>") else ">"
+        light = light[:-len(closing)].rstrip() + ' data-aq-public-full-css="' + original + '"' + closing
+        return light + "<noscript>" + tag + "</noscript>"
+
+    protected = re.compile(r'<noscript\b[^>]*>.*?</noscript\s*>|<script\b[^>]*>.*?</script\s*>|<link\b[^>]*>', re.I | re.S)
+    page = protected.sub(rewrite, page)
+    for item in entries:
+        marker = "/" + item["output"] + "?v=sha256-" + item["sha256"][:16]
+        if page.count(marker) != 1:
+            raise ValueError(f"Missing/duplicate public route variant for {slug}: {marker}")
+    if 'id="aq-public-route-css-fallback"' not in page:
+        fallback = (root / "assets/js/public-route-css-fallback.js").read_text()
+        page = page.replace("</head>", '<script id="aq-public-route-css-fallback">' + fallback + "</script></head>", 1)
+    return page

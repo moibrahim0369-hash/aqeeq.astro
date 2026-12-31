@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "routes": {
+    "daily-horoscope": [
+      {
+        "source": "assets/css/aq-bundle-1-37dac89bcd.css",
+        "output": "assets/css/aq-bundle-1-37dac89bcd-forecast-route.css",
+        "sourceSha256": "a017e32f89ccd1a194727aaff62d3666bfdf6be9683a987196a5294e840b6274",
+        "sha256": "865cd04100b83a5811f8598d526e9ae5d53f1008f6a9cbf6c5101f506a8bf530"
+      },
+      {
+        "source": "assets/css/aq-bundle-2-eeba0065cc.css",
+        "output": "assets/css/aq-bundle-2-eeba0065cc-forecast-route.css",
+        "sourceSha256": "fd794acabe7db3b752df80fe16b73e0fc01d9425e7b626acbd508ca90c680cc8",
+        "sha256": "426cf0f10951305ed4474743f616f2c69faa39758b522f4f5d71d99feb4abb45"
+      },
+      {
+        "source": "assets/css/aq-bundle-3-5e3b81ca14.css",
+        "output": "assets/css/aq-bundle-3-5e3b81ca14-forecast-route.css",
+        "sourceSha256": "2e5a9e5c3e0e142d3a71e954a78136ad1374b2e0fb63e851a8ce90850b696526",
+        "sha256": "c8136390ab880b304e53dc7812e3e449ceb3699e66c471050cffb7b15c95c4a0"
+      },
+      {
+        "source": "assets/css/aq-bundle-4-187d4d53aa.css",
+        "output": "assets/css/aq-bundle-4-187d4d53aa-forecast-route.css",
+        "sourceSha256": "187d4d53aae1fca1ce3826d668d97cf512bf98d25e37b386f9e07d22fdcb48dd",
+        "sha256": "92c4b767c762190919d3697f559213a3e98f18ff5f19d187f6a17a4e0434ac00"
+      },
+      {
+        "source": "home-final-embedded.css",
+        "output": "home-final-public-route.css",
+        "sourceSha256": "64f992df1e1e55094c4a06a2711410bebde6e2217f62f034418ee980f18c0fbf",
+        "sha256": "a1b88c2b6e95864fbddad18c98a02b0cd8f75f6c059c9000c6c9db731a1ab5ef"
+      }
+    ],
+    "live-sky": [
+      {
+        "source": "home-final-embedded.css",
+        "output": "home-final-public-route.css",
+        "sourceSha256": "64f992df1e1e55094c4a06a2711410bebde6e2217f62f034418ee980f18c0fbf",
+        "sha256": "a1b88c2b6e95864fbddad18c98a02b0cd8f75f6c059c9000c6c9db731a1ab5ef"
+      }
+    ]
+  }
+}
