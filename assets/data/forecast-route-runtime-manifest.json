@@ -3,5 +3,11 @@
   "source": "assets/js/aq-bundle-7-7c0095ea3d.js",
   "output": "assets/js/aq-native-forecast-runtime.js",
   "sourceSha256": "8f692b92916054414b756663e84dce5019c59a42037b28704a4c5291709662e3",
-  "sha256": "700b4977a88999512a2652755d56be5e96f668dbfad61262c8548514c7cd4886"
+  "sha256": "700b4977a88999512a2652755d56be5e96f668dbfad61262c8548514c7cd4886",
+  "runtime9": {
+    "source": "assets/js/aq-native-runtime-9.js",
+    "output": "assets/js/aq-native-forecast-runtime-9.js",
+    "sourceSha256": "1fb66d32139e05e3046757af1b46e8ecd496ea0cf38f1a068d2c29fe07b219dd",
+    "sha256": "46066de681186e1a094e37a5308f82d9e437ed265919555579b3dd22a9b16d4b"
+  }
 }
