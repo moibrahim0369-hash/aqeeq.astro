@@ -149,6 +149,14 @@ def apply_forecast_runtime(page, root):
     page = re.sub(r'(\bsrc=")(?:/?assets/js/aq-native-runtime-7\.min\.js)(?:\?[^"]*)?(")', lambda m: m[1]+new_url+m[2], page)
     if page.count(new_url) != 1:
         raise ValueError("Missing or duplicated forecast-only runtime")
+    runtime9 = item["runtime9"]
+    for name, digest in ((runtime9["source"], runtime9["sourceSha256"]), (runtime9["output"], runtime9["sha256"])):
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{name} stale; run node scripts/build-forecast-route-runtime.mjs")
+    url9 = "/" + runtime9["output"] + "?v=sha256-" + runtime9["sha256"][:16]
+    page = re.sub(r'(\bsrc=")(?:/?assets/js/aq-native-runtime-9\.js)(?:\?[^"]*)?(")', lambda m: m[1]+url9+m[2], page)
+    if page.count(url9) != 1:
+        raise ValueError("Missing or duplicated forecast-only runtime9")
     if 'id="aq-forecast-route-navigation"' not in page:
         navigation = (root / "assets/js/forecast-route-navigation.js").read_text()
         boot = '<script id="aq-forecast-route-navigation">' + navigation + '</script>'
