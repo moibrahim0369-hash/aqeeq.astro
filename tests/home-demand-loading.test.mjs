@@ -262,3 +262,23 @@ test('Home numerology metadata excludes long result texts without replacing nati
  assert.match(dataOriginal,/global\.AqeeqLifePathData = Object\.freeze\(lifePathData\)/);
  assert.match(nameLight,/calculatePersonalYear/);assert.match(nameLight,/renderPinnaclesChallenges/);
 });
+
+test('homepage editorial drawer forecast links open the canonical gateway without changing legacy hashes',()=>{
+ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const code=html.match(/<script id="aq-home-nav-demand">([\s\S]*?)<\/script>/)[1];
+ const cases=[['/','','',true],['/','#home','',true],['/index.html','','',true],['/','#signs','',false],['/','','?legacy=1',false],['/live-sky/','','',false],['/life-path/','','',false]];
+ for(const [pathname,hash,search,isHome] of cases){
+  const writes=[],listeners=[],queries=[],changes=[],marks=[];
+  const links=[{scope:'.dr-quick',href:'#signs'},{scope:'#dr-sky',href:'/#signs'},{scope:'.dr-quick',href:'#individual'},{scope:'#dr-sky',href:'/live-sky/'},{scope:'#dr-sky',href:'#for-you'},{scope:'#legacy',href:'#signs'}];
+  const drawer={querySelectorAll(sel){queries.push(sel);return links.filter(l=>sel.split(',').includes(l.scope+' a[href="'+l.href+'"]')).map(l=>({setAttribute(k,v){assert.equal(k,'href');changes.push([l.scope,l.href,v]);l.href=v;}}));}};
+  const document={write:s=>writes.push(s),documentElement:{setAttribute:s=>marks.push(s)},addEventListener:(name,fn,options)=>listeners.push({name,fn,options}),querySelector:sel=>{assert.equal(sel,'nav.aqh-menu .aqn-dr-body');return drawer;}};
+  vm.runInNewContext(code,{location:{pathname,hash,search},URLSearchParams,window:{},navigator:{standalone:false},document});
+  assert.equal(writes.length,1);assert.match(writes[0],/assets\/js\/web-navigation\.js\?v=sha256-/);
+  assert.equal(writes[0].includes(' defer'),isHome);
+  assert.equal(listeners.length,isHome?1:0);
+  if(isHome){assert.equal(listeners[0].name,'DOMContentLoaded');assert.equal(listeners[0].options.once,true);listeners[0].fn();assert.equal(queries.length,1);assert.deepEqual(changes,[['.dr-quick','#signs','/daily-horoscope/'],['#dr-sky','/#signs','/daily-horoscope/']]);}
+  else assert.deepEqual(changes,[]);
+  assert.deepEqual(links.slice(2).map(l=>l.href),['#individual','/live-sky/','#for-you','#signs']);
+  assert.deepEqual(marks,[]);
+ }
+});
