@@ -30,4 +30,7 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break || sleep 1; done
-          node tests/calculator-result-browser.mjs
+          node tests/vedic-reference.test.js
+          node tests/vedic-chart-design.test.js
+          node tests/vedic-narratives.test.js
+          node tests/d9-route-perf-experiment.mjs
