@@ -32,4 +32,26 @@
     event.stopImmediatePropagation();
     location.assign(to);
   },true);
+
+  // A tab can replace content above the row while leaving scrollTop
+  // unchanged. Keep the visual anchor stable through the next two paints.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest?.('#panel .sgday-tab-row button[role="tab"]');
+    const page=document.getElementById('signs');
+    if(!button||!page||button.hidden||button.getAttribute('aria-selected')==='true'||(page.scrollTop<=0&&window.scrollY<=0))return;
+    const row=button.closest('.sgday-tab-row');
+    const top=row.getBoundingClientRect().top;
+    const adjust=()=>{
+      if(location.hash!=='#signs')return;
+      const current=document.querySelector('#panel .sgday-tab-row');
+      if(!current||!current.isConnected)return;
+      const delta=current.getBoundingClientRect().top-top;
+      if(Math.abs(delta)<1)return;
+      // Use the reader's actual scrolling surface, never scroll the whole
+      // site if the forecast panel itself has room to compensate.
+      if(page.scrollHeight>page.clientHeight+1)page.scrollTo({top:page.scrollTop+delta,behavior:'instant'});
+      else window.scrollTo({top:window.scrollY+delta,behavior:'instant'});
+    };
+    requestAnimationFrame(()=>{adjust();requestAnimationFrame(adjust);});
+  },true);
 })();
