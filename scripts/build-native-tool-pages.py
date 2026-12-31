@@ -325,7 +325,6 @@ def main():
 
         content = apply_unified_overlay(project(shell, slug, item, guide_html), slug, root)
         content = stage_matrix_guides(content, slug)
-        content = stage_route_dates(content, slug)
         if slug == "vedic-d9-navamsa":
             # Scoped presentation-only repair; no other native route receives it.
             note = "native-navamsa-method-note.js"
@@ -334,6 +333,7 @@ def main():
             content, n = re.subn(r'<script\b[^>]+src="[^"]*aq-native-runtime-7\.min\.js(?:\?[^"]*)?"[^>]*></script>',lambda m: tag + m.group(),content,count=1)
             if n != 1:
                 raise ValueError("Missing D9 native runtime anchor")
+        content = stage_route_dates(content, slug)
         if args.check:
             if not dest.is_file() or dest.read_text() != content:
                 parser.error(f"{dest} is stale; re-run build-native-tool-pages.py")
