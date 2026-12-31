@@ -47,3 +47,6 @@ test('home transit list uses the validated worker while retaining its synchronou
     assert.ok(s.includes("finish(build(at))"));
   }
 });
+
+// Public route first-paint/cache and scoped navigation regression checks.
+import './public-route-fast-open.test.mjs';
