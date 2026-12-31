@@ -58,5 +58,7 @@ test('native reading preload priorities exclude the home-only blocking script an
  assert.doesNotMatch(forecast,/<link[^>]+rel="preload"[^>]+href="\/?assets\/images\/home\/hero-plate\.jpg/);
  assert.equal((forecast.match(/<link rel="preload" href="\/assets\/fonts\/Cairo-800\.woff" as="font" type="font\/woff" crossorigin>/g)||[]).length,1);
  assert.ok(fs.existsSync(path.join(root,'assets/fonts/Cairo-800.woff')));
- assert.match(read('index.html'),/home-light-fetch\.js/);
+ // The current home build inlines the guard instead of requesting the file.
+ assert.ok(read('assets/js/home-light-fetch.js').includes('if(!/^\\/(?:index\\.html)?$/.test(location.pathname))return;'));
+ assert.match(read('index.html'),/<link[^>]+rel="preload"[^>]+href="assets\/images\/home\/hero-exact-/);
 });
