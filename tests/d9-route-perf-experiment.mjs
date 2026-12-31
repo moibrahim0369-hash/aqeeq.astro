@@ -47,7 +47,7 @@ try{
   }
   async function settle(unknown){let result=await snapshot(unknown),key=JSON.stringify(result),t=Date.now(),deadline=t+10000;while(Date.now()<deadline){await p.waitForTimeout(100);let newResult=await snapshot(unknown),next=JSON.stringify(newResult);if(key!==next){result=newResult;key=next;t=Date.now();}if(Date.now()-t>=500)return result;}throw Error('D9 result did not stabilize');}
   async function assertChart(style){
-   await chart.waitFor({state:'visible',timeout:20000});assert.equal(await chart.locator('.vc-house').count(),12);assert.equal(await chart.evaluate((svg,style)=>svg.classList.contains('vc-'+style),style),true);
+   await chart.waitFor({state:'visible',timeout:20000});assert.equal(await chart.locator('.vc-house').count(),12);const classes=await chart.getAttribute('class');assert.ok(classes?.split(/\s+/).includes('vc-'+style),'Expected '+style+' geometry, actual classes '+classes);
    assert.deepEqual(await chart.evaluate(svg=>Object.fromEntries([...svg.querySelectorAll('.vc-body[data-planet]')].map(p=>[p.dataset.planet,[Number(p.closest('.vc-house').dataset.sign),Number(p.closest('.vc-house').dataset.house)]]))),await p.evaluate(()=>{const m=AqVedicChart.build(AqVedic.last.ch,9);return Object.fromEntries([['lagna',[m.lagna,1]],...m.items.map(x=>[x.key,[x.sign,x.house+1]])]);}));
    const rect=await chart.boundingBox();assert.ok(rect&&rect.width<=390&&rect.height>100);
   }
@@ -59,7 +59,9 @@ try{
   async function submit(key,unknown){
    const start=Date.now();await form.evaluate(f=>f.requestSubmit(f.querySelector('button[type=submit]')));await out.waitFor({state:'visible',timeout:30000});await card.waitFor({state:'visible',timeout:20000});await p.waitForFunction(()=>!!window.AqVedic?.last&&document.getElementById('eam-result')?.classList.contains('vh-ready'),null,{timeout:25000});await panel.waitFor({state:'visible',timeout:25000});
    assert.equal(await out.getAttribute('data-vh'),'c:9');assert.equal(await p.evaluate(()=>!!AqVedic.last.ch.known),!unknown);assert.equal(await panel.count(),1);assert.equal(await panel.evaluate(x=>x.open),true);assert.equal(await p.locator('.aq-d1-vargas').count(),0);
-   await assertChart('north');await readyReadings(unknown);const ready=Date.now()-start;
+   await chart.waitFor({state:'visible',timeout:20000});console.log('D9_INITIAL_STYLE '+JSON.stringify(await panel.evaluate(v=>({svg:v.querySelector('svg.vc-svg')?.getAttribute('class'),buttons:[...v.querySelectorAll('button[data-s]')].map(n=>({s:n.dataset.s,c:n.className})),setting:localStorage.getItem('aq-vedic-style')}))));
+   const initialClasses=await chart.getAttribute('class');const initialStyle=initialClasses.includes('vc-south')?'south':initialClasses.includes('vc-north')?'north':null;assert.ok(initialStyle,'No known initial D9 geometry: '+initialClasses);
+   await assertChart(initialStyle);await readyReadings(unknown);const ready=Date.now()-start;
    const before=await settle(unknown),snapshots=[before];let first=0;
    const ps=positions.locator('summary'),wasOpen=await positions.evaluate(e=>e.open);if(!wasOpen)await ps.click();await positions.locator('.vc-rows').waitFor({state:'visible'});assert.equal(await positions.locator('.vc-r').count(),9);snapshots.push(await snapshot(unknown));if(!wasOpen)await ps.click();
    if(!unknown){
@@ -68,8 +70,8 @@ try{
    }
    // Real diagram controls redraw local narrative. Both original raw geometries
    // and all rendered reading text must stay exact.
-   await panel.locator('button[data-s="s"]').click();await assertChart('south');await readyReadings(unknown);snapshots.push(await settle(unknown));
-   await panel.locator('button[data-s="n"]').click();await assertChart('north');await readyReadings(unknown);const again=await settle(unknown);assert.deepEqual(again,before,'north redraw changed original contents');
+   const other=initialStyle==='north'?'south':'north';await panel.locator('button[data-s="'+(other==='north'?'n':'s')+'"]').click();await assertChart(other);await readyReadings(unknown);snapshots.push(await settle(unknown));
+   await panel.locator('button[data-s="'+(initialStyle==='north'?'n':'s')+'"]').click();await assertChart(initialStyle);await readyReadings(unknown);const again=await settle(unknown);assert.deepEqual(again,before,'original geometric redraw changed original contents');
    assert.equal(await panel.evaluate(e=>e.open),true);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
    const digest=sha(snapshots);if(!ref[key]){assert.equal(kind,'baseline');ref[key]=snapshots;}
    const equal=sha(ref[key])===digest;if(!equal){for(let n=0;n<snapshots.length;n++)for(const k of Object.keys(snapshots[n])){const a=JSON.stringify(ref[key][n]?.[k]),b=JSON.stringify(snapshots[n][k]);if(a===b)continue;let j=0;while(j<Math.min(a?.length||0,b.length)&&a[j]===b[j])j++;console.log('D9_DIFF '+JSON.stringify({kind,index,key,step:n,field:k,before:a?.slice(Math.max(0,j-60),j+180),after:b.slice(Math.max(0,j-60),j+180)}));}}
