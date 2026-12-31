@@ -728,6 +728,739 @@
   function telHTML(c) { return tel('il', 'الإضاءة', Math.round(c.il * 100) + '%') + tel('age', 'عمر القمر', c.age.toFixed(1).replace('.', '٫') + ' يوم') + tel('sign', 'البرج', c.sign + ' ' + c.deg + '°') + tel('dist', 'المسافة عن الأرض', num(c.dist) + ' كم'); }
   function signHTML(c) { var si = SIGNS.indexOf(c.sign), d = ''; for (var i = 0; i < 12; i++) d += '<i class="' + (i === si ? 'is-on' : '') + '"></i>'; return '<div class="mn-sign" id="mn-sign"><b>القمر في ' + c.sign + ' ' + c.deg + '°</b><span class="mn-dots" aria-hidden="true">' + d + '</span></div>'; }
   var skyMoon = document.body && document.body.classList.contains('aq-live-sky-tabs'), moonFollowNow = true, moonZone;
+/* البيانات التراثية: القزويني، عجائب المخلوقات، فصل منازل القمر بنصيه (https://mizanalarab.com/bab/2000025 و https://mizanalarab.com/bab/2000026)؛ ترتيب الأسماء وأقسام الدائرة: الرسالة المعينية II.3، https://ismi.mpiwg-berlin.mpg.de/static/resources/Muiniyya_2020_vol2/010-Muiniyya-vol2-book-2-ch3_EN.pdf. التوقيت التاريخي: Samsó (2008) Lunar Mansions and Timekeeping in Western Islam، https://www.ub.edu/arab/suhayl/volums/volum8/paper%204.pdf. التطبيقات المعاصرة صياغة جديدة وليست ادعاءات سببية. الرسوم تخطيطية من وصف العدد والشكل العام، لا خرائط نجوم دقيقة. */
+var MNM_DATA = [
+  [
+    "الشرطان",
+    "علامتا البداية",
+    "نجمان يمثلان قرني الحمل في التصوير القديم؛ يربط القزويني بهما بداية العدّ وموسم انعقاد الثمار وحصاد الشعير.",
+    "تظهر البداية عندما تستطيع تحديد علامتين واضحتين: أين تقف وما الخطوة التي ستنقلك. لا يكفي أن تعلن تغييرًا؛ ما يحتاجه اليوم قرار صغير يمكن الرجوع إلى نتيجته لاحقًا.",
+    "ابدأ مهمة واحدة محددة، واكتب معيارًا بسيطًا لاكتمالها.",
+    "أن تفتح ملفات كثيرة لمجرد أن حماس البداية مرتفع.",
+    "هل تبدأ كي تغيّر واقعك، أم كي تشعر فقط بأنك بدأت؟",
+    [
+      [
+        23,
+        28
+      ],
+      [
+        78,
+        69
+      ]
+    ]
+  ],
+  [
+    "البطين",
+    "العمل الخفي",
+    "ثلاث نجوم خافتة في بطن الحمل على هيئة مثلث؛ وصف القزويني موسمها بإتمام حصاد الشعير وبداية حصاد الحنطة.",
+    "قد تكون الخطوة الأهم هي ترتيب ما لا يراه الآخرون: ميزانية، مسودة، أو وعد قطعته لنفسك. الصبر هنا لا يعني إخفاء كل شيء، بل منح الجهد وقتًا ليظهر.",
+    "أنه الجزء الداخلي من عمل قديم، واكتب ما أنفقته فعلاً.",
+    "استعجال الإعلان أو تحميل مشروعك مسؤوليات لا يحتملها.",
+    "ما التفصيلة الصغيرة التي تمنع عملك من النضج؟",
+    [
+      [
+        24,
+        66
+      ],
+      [
+        48,
+        23
+      ],
+      [
+        76,
+        71
+      ]
+    ]
+  ],
+  [
+    "الثريا",
+    "جمع المتفرق",
+    "مجموعة نجمية معروفة في الثور، تُرى منها ست أو سبع نجوم بوضوح. وثّق القزويني ارتباط نوئها تاريخيًا بالمطر ومواسم الفاكهة والمرعى.",
+    "الثريا في هذه القراءة تذكير بقيمة التراكم. فكرة مفيدة وحدك تصبح أوسع حين تشاركها مع شخص مسؤول أو تربطها بتجربة واقعية. اختر من يساعدك بوضوح لا من يزيد ضجيجك.",
+    "اجمع خبرات متناثرة في خطة واحدة، أو اطلب رأيًا محددًا من شخص موثوق.",
+    "التشتت وسط وعود كثيرة أو إعطاء التأييد الجماعي قيمة أكبر من الواقع.",
+    "أي جزء من معرفتك يحتاج إلى تنظيم لا إلى معلومة جديدة؟",
+    [
+      [
+        25,
+        39
+      ],
+      [
+        41,
+        27
+      ],
+      [
+        47,
+        48
+      ],
+      [
+        59,
+        32
+      ],
+      [
+        72,
+        54
+      ],
+      [
+        48,
+        70
+      ],
+      [
+        35,
+        58
+      ]
+    ]
+  ],
+  [
+    "الدبران",
+    "التمييز والمثابرة",
+    "نجم الدبران الأحمر الذي يبدو تابعًا للثريا في سير النجوم، وارتبط طلوعه في أخبار الأنواء بحر الصيف وجفاف الغدران.",
+    "قد تمضي وراء هدف لأن الآخرين سبقوك إليه لا لأنك تريده فعلًا. راجع دوافعك قبل زيادة سرعتك، وميّز بين الالتزام الواعي والمنافسة التي تستنزفك.",
+    "راجع نتيجة عمل بدأته بالفعل؛ اختبر فرضية واحدة قبل التوسع.",
+    "أن تجعل مقارنة نفسك بغيرك أساس اختيارك، أو تتجاهل كلفة قرار كبير.",
+    "لو اختفى منافسوك، هل ستظل ترغب في الهدف نفسه؟",
+    [
+      [
+        49,
+        38,
+        4.7
+      ]
+    ]
+  ],
+  [
+    "الهقعة",
+    "التثبيت والعودة",
+    "ثلاث نجوم متقاربة قرب رأس الجبار؛ تذكر كتب الأنواء عودة الناس من طلب المرعى عند طلوعها، في سياق موسم الحر.",
+    "ليس كل تقدم انتقالًا إلى مكان أبعد. أحيانًا يفيد أن تعود إلى قاعدة تعرفها وتكتشف لماذا اختل نظامك بدل أن تبدأ من الصفر. الإتقان يُبنى من تصحيح التفاصيل الصغيرة.",
+    "رتب جدولك وأدواتك، وأنهِ إصلاحًا مؤجلًا في بيتك أو عملك.",
+    "إعادة اختراع طريقة كانت ناجحة قبل أن تحدد سبب تعطلها.",
+    "ما الذي يمكنك استعادته بدل البحث عن بديل جديد؟",
+    [
+      [
+        45,
+        26
+      ],
+      [
+        25,
+        60
+      ],
+      [
+        73,
+        69
+      ]
+    ]
+  ],
+  [
+    "الهنعة",
+    "ربط الأطراف",
+    "نجمان من جهة الجوزاء ومعهما نجوم صغيرة في وصف القزويني؛ ذكر مع طلوعها مرحلة من نضج الرطب والتين وتبدل أحوال المياه.",
+    "قد تكون المشكلة ليست نقص الجهد بل نقص الاتصال بين شخصين أو مهمتين. الحديث القصير الذي يحدد المطلوب أفضل من التوقع بأن يفهم الآخرون ما في ذهنك.",
+    "حدد مسؤولية كل طرف في اتفاق واحد، وأرسل ملخصًا واضحًا.",
+    "الاسترسال في نقاش لا يخرج بموعد أو خطوة متفق عليها.",
+    "أي علاقة تحتاج إلى سؤال صريح بدل التخمين؟",
+    [
+      [
+        14,
+        57
+      ],
+      [
+        34,
+        52
+      ],
+      [
+        55,
+        48
+      ],
+      [
+        77,
+        42
+      ],
+      [
+        58,
+        71
+      ]
+    ]
+  ],
+  [
+    "الذراع",
+    "الامتداد والمساندة",
+    "في التصوير العربي القديم ذراع الأسد المقبوضة؛ ربط القزويني موسمها بظهور بعض الثمار، ووصَف مكانتها في تقويم الأنواء.",
+    "حين تمد يدك لمهمة أو شخص، حدّد أولًا أين ينتهي دورك. يمكنك أن تقدّم المساعدة دون أن تتحول إلى المسؤول الوحيد عن النتائج التي يختارها الآخرون.",
+    "اطلب المساندة أو قدمها في مهمة ذات نطاق واضح.",
+    "تحمل التزامات ليست لك لإثبات أنك محل ثقة.",
+    "هل تساعد الآخر أم تخشى أن تخسر مكانتك إن قلت لا؟",
+    [
+      [
+        16,
+        63
+      ],
+      [
+        76,
+        25
+      ]
+    ]
+  ],
+  [
+    "النثرة",
+    "تنظيم الدقة",
+    "مجموعة صغيرة قريبة من برج السرطان؛ في الصورة العربية لأنف الأسد، وذكر القزويني اقتران مواسمها باحمرار البسر ونقل الفسائل.",
+    "تفاصيل متفرقة قد تبدو بلا أهمية حتى تتراكم. أنظر إلى خطوات اليوم التي تتكرر: طريقة حفظ الملاحظات أو تسليم مهمة أو التعامل مع النقد.",
+    "أصلح عادة صغيرة عالية التكرار، واجمع المعلومات قبل الحكم.",
+    "التوسع في عمل لم تستقر تفاصيله، أو تجاهل الإشارات الواقعية الصغيرة.",
+    "ما الخطأ الذي يمكن أن تمنع تكراره بنظام أبسط؟",
+    [
+      [
+        44,
+        34
+      ],
+      [
+        39,
+        62
+      ],
+      [
+        63,
+        54
+      ]
+    ]
+  ],
+  [
+    "الطرفة",
+    "الملاحظة قبل الرد",
+    "نجمان صغيران في التصوير القديم لطرف الأسد؛ وصف القزويني موسمها بقطاف أهل مصر والرطب والعنب.",
+    "الفارق بين الملاحظة والتأويل قد يغيّر قرارًا كاملاً. حين ترى ردًا مقتضبًا أو اختلافًا في سلوك شخص، اسأل عن الواقع قبل أن تكتب قصة في ذهنك.",
+    "تحقق من معلومة، واجعل السؤال فضوليًا ومحترمًا.",
+    "تفسير الصمت كرفض، أو اتخاذ خطوة دفاعية قبل معرفة الحقيقة.",
+    "ما الذي رأيته فعلًا، وما الذي أضفته بتخمينك؟",
+    [
+      [
+        25,
+        38
+      ],
+      [
+        73,
+        57
+      ]
+    ]
+  ],
+  [
+    "الجبهة",
+    "الحضور والمسؤولية",
+    "أربع نجوم من الأسد بينها قلب الأسد عند المنجمين؛ ارتبط سقوطها في أخبار الأنواء بتغير الشتاء وظهور النبات.",
+    "تأخذ الجبهة معنى المواجهة الواضحة: قد تحتاج أن تقول رأيك أمام مجموعة أو تحدد معيارًا لعمل تتولاه. الحضور لا يقتضي إحراج من يختلف معك.",
+    "تولّ مسؤولية تستطيع تنفيذها وقدّم ملاحظتك باحترام.",
+    "تحويل النقاش إلى منافسة على الظهور أو تجاهل جهد الفريق.",
+    "هل تريد أن تُسمَع فكرتك أم أن تنتصر على صاحب الفكرة الأخرى؟",
+    [
+      [
+        18,
+        23
+      ],
+      [
+        39,
+        41
+      ],
+      [
+        55,
+        58
+      ],
+      [
+        76,
+        75
+      ]
+    ]
+  ],
+  [
+    "الزبرة",
+    "القوة الهادئة",
+    "نجمان في كاهل الأسد، ويربط القزويني موسم طلوعهما ببرودة الليل على الرغم من حرارة النهار.",
+    "ليس كل موقف يحتاج إلى أن ترفع صوتك. يمكنك حماية وقتك ومجهودك بحدود واضحة، مع إبقاء الباب مفتوحًا لمشاركة مناسبة.",
+    "ضع حدًا عمليًا في عملك أو صحح توقعًا غير متفق عليه.",
+    "تجميل مشكلة حتى لا يغضب أحد، أو استعمال القسوة بدل الوضوح.",
+    "كيف تقول ما تحتاجه بطريقة لا تنتقص من غيرك؟",
+    [
+      [
+        24,
+        68
+      ],
+      [
+        72,
+        29
+      ]
+    ]
+  ],
+  [
+    "الصرفة",
+    "تغيير الاتجاه",
+    "نجم لامع في الأسد، سُميت الصرفة في التراث لانصراف حر أو برد عند تغير ظهوره في السنة.",
+    "قد تدرك أن خطة لم تعد تخدمك؛ التعديل الذي يستند إلى نتيجة ليس فشلًا. لا تتخلى عن جهدك كله إذا كان جزء صغير يحتاج إلى تغيير.",
+    "أغلق إجراءً زائدًا واضبط خطة قائمة بحسب نتائجها.",
+    "الاستمرار في شيء بسبب الوقت الذي أنفقته عليه فقط، أو الهدم المتسرع.",
+    "لو بدأت اليوم من جديد، ماذا ستبقي وماذا ستبدّل؟",
+    [
+      [
+        46,
+        37,
+        4.3
+      ]
+    ]
+  ],
+  [
+    "العواء",
+    "الإصغاء للمحيط",
+    "مجموعة من نجوم العذراء ذات انحناء في الوصف القديم؛ ربط القزويني طلوعها بتبدل الطقس واقتراب الخريف.",
+    "تكثر الأصوات حين يتغير محيطك؛ لا يلزم أن يحمل كل صوت رسالة لك. اختر ما يدعم اتجاهك وما يحتاج تحققًا بدل أن تصبح ساحتك الداخلية نسخة من ضجيج الناس.",
+    "اطلب ملاحظة واحدة عن عمل محدد، وحدد وقتًا لإغلاق الإشعارات.",
+    "أن تُدخل كل رأي في قراراتك أو تعزل نفسك عن النقد المفيد.",
+    "من يستحق أن تسمع له الآن، ولماذا؟",
+    [
+      [
+        19,
+        28
+      ],
+      [
+        33,
+        55
+      ],
+      [
+        52,
+        71
+      ],
+      [
+        70,
+        54
+      ],
+      [
+        84,
+        28
+      ]
+    ]
+  ],
+  [
+    "السماك الأعزل",
+    "الوضوح بلا خصومة",
+    "السماك الأعزل هو النجم المعروف باسم سبيكا في العذراء؛ ميّزته كتب التراث عن السماك الرامح، وذكرت فيه موسم صرام النخل وقطف العنب.",
+    "يمكن أن تكون واضحًا من غير سلاح لفظي. قد يكون وقتًا لمراجعة فكرة بعقل بارد، أو إجراء حوار يحفظ الحق دون إهانة، أو تقديم نتيجة تتحدث عن نفسها.",
+    "اكتب الطلب أو الملاحظة بلغة مباشرة واحذف الاتهامات.",
+    "اتخاذ موقف من شخص بسبب اختلافه معك في نتيجة أو رأي.",
+    "ما الفكرة التي تستطيع حمايتها من غير أن تجرح أحدًا؟",
+    [
+      [
+        53,
+        48,
+        5
+      ]
+    ]
+  ],
+  [
+    "الغفر",
+    "الحماية والفراغ",
+    "ثلاث نجوم خافتة في العذراء؛ وصف القزويني الاسم بستر نضارة الأرض عند تغير الموسم، وذكر أعمالًا زراعية مثل تأبير النخل.",
+    "قد تحتاج الآن إلى حماية مساحة لا تزال تتشكل: فكرة غير جاهزة، شعور يحتاج وقتًا أو موعد راحة. الخصوصية ليست كذبًا، والسكوت ليس دائمًا عجزًا.",
+    "ضع وقتًا لتجهيز أمر قبل عرضه، واحفظ البيانات الخاصة بأمان.",
+    "أن تجعل الانغلاق وسيلة للتهرب من وعد واضح أو حوار ضروري.",
+    "ما الذي يحتاج إلى حماية مؤقتة، وما الذي يحتاج إلى مواجهة؟",
+    [
+      [
+        19,
+        61
+      ],
+      [
+        50,
+        40
+      ],
+      [
+        80,
+        49
+      ]
+    ]
+  ],
+  [
+    "الزبانا",
+    "الميزان بين طرفين",
+    "نجمان من الميزان عُرفا قديمًا بقرني العقرب. تذكر أخبار القزويني استعداد الأسر للبرد في موسم طلوعهما.",
+    "بين حقك وحق غيرك مساحة تحتاج إلى اتفاق يراعي الطرفين. لا تعالج الخلاف باختيار من يصمت أكثر؛ حدد المطلوب وما يمكن التفاوض عليه.",
+    "راجع اتفاقًا مشتركًا ووازن بين التكلفة والفائدة والإنصاف.",
+    "التنازل المستمر لإرضاء الآخرين، أو جعل الغلبة غاية الحوار.",
+    "أين تدافع عن حقك وأين تحتاج أن تسمع الحق الآخر؟",
+    [
+      [
+        13,
+        27
+      ],
+      [
+        84,
+        73
+      ]
+    ]
+  ],
+  [
+    "الإكليل",
+    "الموقع والهيكل",
+    "ثلاث نجوم في رأس العقرب، يظهر ترتيبها كإكليل؛ ربط القزويني نوءها تاريخيًا بالمطر وذكر أخبار السيول.",
+    "عندما تجتمع صلاحيات كثيرة في يد شخص واحد، يصبح التنظيم والمسؤولية أمرين لا ينفصلان. ضع قواعد تجعل نتائج العمل قابلة للمراجعة حتى حين تكون أنت صاحب القرار.",
+    "راجع مهمة قيادية وحدد من يقرر ومن ينفذ وكيف تُراجَع النتيجة.",
+    "الاحتفاظ بالمعلومات لمجرد إبقاء الآخرين معتمدين عليك.",
+    "ما الذي ستبنيه بحيث يعمل حتى في غيابك؟",
+    [
+      [
+        23,
+        25
+      ],
+      [
+        50,
+        14
+      ],
+      [
+        77,
+        27
+      ]
+    ]
+  ],
+  [
+    "قلب العقرب",
+    "النية في قلب الحدث",
+    "نجم أحمر ساطع يُعرف بأنتاريس، بين نجمين في وصف القزويني. ارتبط طلوعه في تقويم الأنواء بموسم البرد وبالحذر في السفر.",
+    "عند شدة الرغبة أو الغضب، قد يبدو كل موقف اختبارًا للولاء. امنح المشاعر اسمًا قبل أن تتحول إلى قرار. ليس المطلوب أن تخفي الحقيقة، بل أن تعرف أي جزء منها يمكن التحقق منه.",
+    "دوّن ما أزعجك واستوضح الحقيقة ثم اختر ردًا متزنًا.",
+    "المراقبة والاختبارات الخفية أو القرارات الانتقامية.",
+    "هل تسعى لتوضيح موقف أم لإجبار شخص على إثبات ولائه؟",
+    [
+      [
+        16,
+        56
+      ],
+      [
+        48,
+        44,
+        5.2
+      ],
+      [
+        82,
+        31
+      ]
+    ]
+  ],
+  [
+    "الشولة",
+    "الحدود والحسم",
+    "نجمان قرب طرف العقرب؛ يتصل الاسم بارتفاع ذنبه في هيئة الكوكبة. وصف القزويني موسمها بتساقط الورق وتغير أحوال الرعاة.",
+    "حين يصبح نمط ما مستنزفًا، يمكن أن تضع له نهاية صغيرة واقعية. الحسم ليس جرحًا للطرف الآخر؛ إنه تحديد ما تستطيع أن تلتزم به وما لا تستطيع.",
+    "أنه مهمة أو اتفاقًا غير نافع بالطريقة المتفق عليها، وأبلغ من يتأثر.",
+    "إنهاء كل شيء في لحظة غضب، أو تأجيل حد واضح إلى أجل مجهول.",
+    "أي نهاية ستكون أكثر احترامًا إذا صغتها بوضوح؟",
+    [
+      [
+        25,
+        75
+      ],
+      [
+        73,
+        26
+      ]
+    ]
+  ],
+  [
+    "النعائم",
+    "الموارد والمرور",
+    "ثمان نجوم من القوس في مجموعتين؛ شبّهها العرب بواردة على الماء وصادرة عنه. ذكر القزويني طلوعها في سياق الشتاء وحياة الماشية.",
+    "المورد الذي يدخل حياتك يحتاج إلى اتجاه، والذي يخرج يحتاج إلى حساب. فكّر في الإنفاق كدورة لا كدليل على القيمة الشخصية؛ يمكن أن تكون كريمًا وتحافظ على احتياجاتك.",
+    "راجع الاشتراكات والمواعيد والطاقة التي تستثمرها في الناس والعمل.",
+    "الإسراف لتعويض الضغط أو الحرمان الكامل بلا خطة.",
+    "ما الذي يدخل يومك وما الذي يأخذ منه أكثر مما يعطيه؟",
+    [
+      [
+        18,
+        22
+      ],
+      [
+        40,
+        24
+      ],
+      [
+        18,
+        42
+      ],
+      [
+        44,
+        43
+      ],
+      [
+        60,
+        56
+      ],
+      [
+        82,
+        55
+      ],
+      [
+        60,
+        80
+      ],
+      [
+        82,
+        79
+      ]
+    ]
+  ],
+  [
+    "البلدة",
+    "مساحة لا تحتاج ملئًا",
+    "منطقة شبه خالية من النجوم الواضحة بين النعائم وسعد الذابح؛ ذكر القزويني في موسمها تنظيف البساتين والاستعداد للبرد.",
+    "ليست كل مساحة فارغة خسارة. حين تقل المواعيد أو يهدأ التواصل، يمكنك أن تتبين رغباتك بعيدًا عن الضغط. من الجيد ترك بعض الوقت دون هدف إنتاجي.",
+    "احذف التزامًا غير ضروري أو نظّم مساحتك واترك وقتًا للراحة.",
+    "ملء الفراغ بأعمال لمجرد التخلص من القلق، أو اعتبار الهدوء فشلًا.",
+    "ماذا تسمع من نفسك حين لا يطلب منك أحد شيئًا؟",
+    []
+  ],
+  [
+    "سعد الذابح",
+    "حسم الضروري",
+    "نجمان من الجدي، أحدهما أعلى من الآخر في الوصف القديم؛ ذكر القزويني موسمها مع بدء حركة الماء إلى فروع الأشجار وترقب المطر.",
+    "اسم المنزلة التاريخي ليس دعوة إلى فعل مؤذٍ. نستعير منه اليوم معنى التفريق بين ما يحتاج فعلًا إلى استمرار وما استنفد فائدته، ثم اتخاذ قرار متناسب.",
+    "اختصر مصروفًا غير لازم أو أزل خطوة مكررة من سير عملك.",
+    "قطع العلاقات أو اتخاذ قرارات غير قابلة للتراجع بسبب قراءة عامة.",
+    "أي جزء يمكن تقليله بلا ضرر للناس أو للنتيجة؟",
+    [
+      [
+        32,
+        76
+      ],
+      [
+        63,
+        19
+      ]
+    ]
+  ],
+  [
+    "سعد بلع",
+    "امتصاص الخبرة",
+    "نجمان يُرى أحدهما أخفت؛ شبّه الاسم في التراث السطوع الأكبر بإخفاء الأصغر. يذكر القزويني موسمها مع المطر والطيور.",
+    "قد تستقبل آراء أو معلومات أكثر مما تستطيع استعماله. تعلّم أن تتوقف بعد الاكتشاف وتختبر ما تعرفه بدل أن تنتقل إلى مصدر جديد كل دقيقة.",
+    "حوّل معلومة واحدة إلى تمرين عملي، واكتب نتيجة اختبارها.",
+    "تجاهل صوت خافت داخل فريق لمجرد أن متحدثًا آخر أعلى حضورًا.",
+    "أي معرفة تستطيع استعمالها اليوم بدل إضافتها إلى القائمة؟",
+    [
+      [
+        43,
+        42,
+        5
+      ],
+      [
+        58,
+        54,
+        2.3
+      ]
+    ]
+  ],
+  [
+    "سعد السعود",
+    "الانتفاع بالنمو",
+    "ثلاث نجوم إحداها أشد لمعانًا، منها نجم سعد السعود في الدلو. ربط القزويني غالبًا موسمها بتورق الشجر وتحسن المرعى.",
+    "الفرصة تصبح نافعة حين يكون لديك استعداد لاستقبالها. بدل انتظار الحظ، ضع نفسك في وضع يجعل الاستفادة ممكنة: عمل سابق مكتمل، مهارة قابلة للتقديم، وحدود توافق قدرتك.",
+    "تابع اقتراحًا فعليًا أو قدم نموذجًا من عملك لمن يحتاجه.",
+    "ربط النجاح بمؤشر فلكي أو مخاطرة مالية لا تستطيع تحمل خسارتها.",
+    "ما الذي يمكنك أن تتهيأ له بدل أن تنتظره؟",
+    [
+      [
+        17,
+        67
+      ],
+      [
+        50,
+        22,
+        4.8
+      ],
+      [
+        81,
+        63
+      ]
+    ]
+  ],
+  [
+    "سعد الأخبية",
+    "كشف المخزون",
+    "أربعة نجوم من الدلو على هيئة تشبه القدم ذات الفروع؛ ارتبط اسمها في خبر القزويني بخروج ما كان مستترًا في الأرض عند تغير الموسم.",
+    "قد تجد قيمة فيما تركته بعيدًا عن نظرك: مسودة قديمة أو مهارة لم تمارسها منذ فترة. لا تستخرج كل شيء دفعة واحدة؛ اختر ما يناسب احتياجاتك الآن.",
+    "راجع أرشيف عملك واختر مشروعًا واحدًا لإعادة استخدام مادة نافعة.",
+    "نشر خصوصيات غيرك أو اعتبار كل ما ظهر دليلًا على نية خفية.",
+    "ما الشيء القابل للعودة إلى الحياة على نحو مسؤول؟",
+    [
+      [
+        50,
+        24
+      ],
+      [
+        50,
+        48
+      ],
+      [
+        20,
+        70
+      ],
+      [
+        80,
+        70
+      ]
+    ]
+  ],
+  [
+    "الفرغ المقدم",
+    "فتح مسار",
+    "زوج من نجوم مربع الفرس الأعظم؛ ربط العرب المربع بشكل الدلو، وذكر القزويني موسم الفرغ الأول في سياق انعقاد بعض الفواكه.",
+    "عند فتح باب جديد، ما يهم ليس اتساعه بل اتجاهه. حدد أين ستكون بعد الخطوة الأولى وما المعلومات التي تحتاجها قبل مواصلة السير.",
+    "اختبر نسخة صغيرة من فكرة أو افتح مسار تعاون بموعد مراجعة واضح.",
+    "الالتزام بفكرة كاملة قبل معرفة ما يطلبه الواقع.",
+    "ما أول خطوة يمكن عكسها إذا ظهر لك أنها ليست مناسبة؟",
+    [
+      [
+        20,
+        30
+      ],
+      [
+        78,
+        29
+      ]
+    ]
+  ],
+  [
+    "الفرغ المؤخر",
+    "إكمال المسار",
+    "الزوج الآخر من مربع الفرس الأعظم، في الصورة القديمة فوهة الدلو الثانية. ذكر القزويني موسمها مع أواخر أمطار الشتاء وبعض أعمال الحصاد.",
+    "حين تقترب نهاية مشروع قد يتسلل إليك حماس البداية التالية. امنح ما أنجزته حقه: أرسل النسخة، وثق ما اكتمل، وتأكد أن من يعتمد عليه يعرف استعماله.",
+    "أغلق المهمة الأخيرة وأعد الأدوات أو المال أو الملفات لأصحابها.",
+    "ترك ثغرة في التسليم لأنك تفكر بالفعل في شيء أحدث.",
+    "ما الذي يحتاج لمسة إنهاء لا رحلة تطوير جديدة؟",
+    [
+      [
+        20,
+        73
+      ],
+      [
+        80,
+        73
+      ]
+    ]
+  ],
+  [
+    "الرشاء (بطن الحوت)",
+    "اكتمال الدورة",
+    "آخر المنازل، ويعرف أيضًا ببطن الحوت؛ وصفه القزويني في صورة حلقة من النجوم، ثم يأتي بعده الشرطان في تتابع السنة.",
+    "نهاية الدورة لا تمحو ما حدث. اختر خبرة تنقلها معك وأمرًا تتوقف عن حمله؛ ليس مطلوبًا أن تبدأ غدًا من الصورة التي بدأت بها اليوم.",
+    "اكتب ما اكتمل وما تحتاج أن تتعلمه، ثم اترك مساحة للراحة.",
+    "مطالبة نفسك بحل كل أثر قديم قبل اتخاذ أي خطوة جديدة.",
+    "ما الذي تعلّمته ولا تريد أن تعيد اكتشافه بالطريقة الصعبة؟",
+    [
+      [
+        19,
+        47
+      ],
+      [
+        25,
+        27
+      ],
+      [
+        49,
+        17
+      ],
+      [
+        75,
+        30
+      ],
+      [
+        80,
+        51
+      ],
+      [
+        58,
+        73
+      ],
+      [
+        33,
+        70
+      ],
+      [
+        12,
+        86
+      ]
+    ]
+  ]
+];
+
+
+/* Native Sky-only Moon explorer additions. Runs inside original moon-sheet closure. */
+  var MNM_STEP = 360 / 28, MNM_MS = 86400000, mansionPick = null, lastMoonTab = null, moonRefreshTimer = 0, mnmDateChanged=false;
+  var mnmCache = new Map();
+  function mansionIndex(lon) { return Math.min(27, Math.floor(mod(lon) / MNM_STEP)); }
+  function moonNextMansion(Z, ms, lon) {
+    var start = mod(lon), target = (mansionIndex(start) + 1) * MNM_STEP - start;
+    // Scan forward using unwrapped angular distance from the selected instant.
+    // Lunar geocentric longitude increases monotonically over this short window.
+    var f = function(t){return mod(Z.EclipticGeoMoon(new Date(t)).lon - start);}, lo = ms, hi = ms + 3 * 36e5;
+    while (hi - ms <= 3 * MNM_MS && f(hi) < target) { lo = hi; hi += 3 * 36e5; }
+    if (hi - ms > 3 * MNM_MS) return null;
+    while (hi - lo > 1000) { var mid = Math.floor((hi+lo)/2); if(f(mid)>=target)hi=mid;else lo=mid; }
+    return new Date(hi);
+  }
+  function mnmState(c) {
+    if (mnmCache.has(c.ms)) return mnmCache.get(c.ms);
+    var Z=A(), lon=Z.EclipticGeoMoon(c.d).lon, index=mansionIndex(lon), nextM=null,nextP=null;
+    try { nextM=moonNextMansion(Z,c.ms,lon); } catch(e) {}
+    try { var found=Z.SearchMoonPhase(STARTS[(c.ph+1)%8]%360,c.d,40); if(found&&found.date>c.d)nextP=found.date; } catch(e) {}
+    var value={index:index,lon:mod(lon),nextM:nextM,nextP:nextP,phase:c.ph};
+    if(mnmCache.size>=32)mnmCache.delete(mnmCache.keys().next().value);
+    mnmCache.set(c.ms,value);return value;
+  }
+  function mnmFmt(d){if(!d)return 'الوقت غير متاح';try{return new Intl.DateTimeFormat('ar-EG-u-ca-gregory-nu-latn',{timeZone:moonZone,day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short',hour12:false}).format(d);}catch(e){return d.toISOString();}}
+  function mnmRemaining(d,c){if(!d)return 'المدة غير متاحة';var mins=Math.max(0,Math.ceil((d.getTime()-c.ms)/60000)),days=Math.floor(mins/1440),hours=Math.floor(mins%1440/60),parts=[];if(days)parts.push(days+' يوم');if(hours)parts.push(hours+' ساعة');if(mins%60||!parts.length)parts.push(mins%60+' دقيقة');return 'نحو '+parts.join(' و');}
+  function mnmArt(index,frame){
+    var pts=MNM_DATA[index][7], shape='';
+    if(pts.length>1){var lines=pts.map(function(p){return p[0]+','+p[1];}).join(' ');shape+='<polyline points="'+lines+'" fill="none" stroke="#a07a3a" stroke-width=".65" stroke-opacity=".43" stroke-dasharray="2 2"/>';}
+    if(!pts.length)shape+='<path d="M15 73 Q50 7 85 73" stroke="#a07a3a" stroke-opacity=".65" stroke-width=".9" stroke-dasharray="3 3" fill="none"/>';
+    pts.forEach(function(p){var x=p[0],y=p[1],r=p[2]||2.2;shape+='<circle cx="'+x+'" cy="'+y+'" r="'+(r*2.1)+'" fill="#d7ac67" opacity=".14"/><path d="M'+x+' '+(y-r*1.6)+' L'+(x+r*.45)+' '+(y-r*.45)+' '+(x+r*1.6)+' '+y+' '+(x+r*.45)+' '+(y+r*.45)+' '+x+' '+(y+r*1.6)+' '+(x-r*.45)+' '+(y+r*.45)+' '+(x-r*1.6)+' '+y+' '+(x-r*.45)+' '+(y-r*.45)+' Z" fill="#9b733d"/>';});
+    if(frame)return '<svg class="mnm-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+shape+'</svg>';
+    return shape;
+  }
+  function mnmStatus(c) {
+    var st=mnmState(c),row=MNM_DATA[st.index], next=MNM_DATA[(st.index+1)%28];
+    return '<div class="mnm-status" data-mnm-index="'+st.index+'" data-mnm-phase="'+c.ph+'" aria-live="polite"><div class="mnm-at"><strong>منزلة '+row[0]+'</strong><span>المنزلة '+(st.index+1)+' من 28 · '+row[1]+'</span><small>عند وقت الرصد: <time datetime="'+c.d.toISOString()+'">'+mnmFmt(c.d)+'</time></small></div><div class="mnm-timing"><span><b>ينتقل إلى '+PH[(c.ph+1)%8][0]+'</b><small>بعد '+mnmRemaining(st.nextP,c)+'</small>'+(st.nextP?'<time datetime="'+st.nextP.toISOString()+'">'+mnmFmt(st.nextP)+'</time>':'')+'</span><span><b>ينتقل إلى '+next[0]+'</b><small>بعد '+mnmRemaining(st.nextM,c)+'</small>'+(st.nextM?'<time datetime="'+st.nextM.toISOString()+'">'+mnmFmt(st.nextM)+'</time>':'')+'</span></div><small class="mnm-note">الأطوار وفق نطاقات البوصلة الحالية؛ لحظة التربيع والبدر والمحاق الدقيقة تختلف عن بداية نطاق الطور. المنازل تقسيم تقويمي متساوٍ (12°51′26″ تقريبًا) يبدأ من 0° الحمل وفق البروج الاستوائية، وليس اقترانًا حرفيًا بنجوم المنزلة. الأزمنة من لحظة الرصد المختارة.</small></div>';
+  }
+  function moonNav(c){
+    return '<div class="mn-date mnx-date"><button type="button" data-mn-step="-1" aria-label="اليوم السابق">السابق</button><span aria-live="polite">'+moonDate(c)+'</span><button type="button" data-mn-step="1" aria-label="اليوم التالي">التالي</button></div><input class="mn-range" id="mn-range" type="range" min="-45" max="45" step="1" value="'+off+'" aria-label="اختيار يوم رصد القمر"><p class="mnx-hint">حرّك الشريط للتنقل بين الأيام</p><button type="button" class="mn-now" data-mn-now'+(off===0&&moonFollowNow?' hidden':'')+'>العودة إلى الآن</button>';
+  }
+  function mnmPhases(c, selected){
+    var out='<section class="mnm-phases"><h4 class="mn-lt">قراءات الأطوار الثمانية</h4>';
+    PH.forEach(function(p,i){out+='<details class="mn-acc" data-mnm-acc="phase-'+i+'"'+(selected===i?' open':'')+'><summary>'+p[0]+(i===c.ph?' <span class="mnm-current">في وقت الرصد</span>':'')+'</summary>'+phBody(p,{label:'ماذا يعني هذا الطور لك',title:p[0]})+(i!==c.ph?'<button type="button" class="mn-go" data-mn-go="'+i+'">اعرض أقرب موعد لهذا الطور</button>':'')+'</details>';});
+    return out+'</section>';
+  }
+  function mnmExplorer(c) {
+    var st=mnmState(c),chosen=mansionPick==null?st.index:mansionPick,row=MNM_DATA[chosen],out='<section class="mnm-explorer"><h4 class="mn-lt">منازل القمر الـ28</h4><p class="mn-intro">حرّك الشريط لتستكشف المنازل. اختيار اسم يفتح قراءته فقط؛ لا يغيّر وقت الرصد.</p><div class="mnm-rail" aria-label="اختيار منزلة للقراءة">';
+    MNM_DATA.forEach(function(v,i){out+='<button type="button" data-mnm-pick="'+i+'" aria-pressed="'+(chosen===i?'true':'false')+'"'+(i===st.index?' aria-current="true"':'')+'><span class="mnm-chip-art">'+mnmArt(i,true)+'</span><small>'+(i+1)+(i===st.index?' · في وقت الرصد':'')+'</small><b>'+v[0]+'</b></button>';});
+    var historical=chosen<14?'https://mizanalarab.com/bab/2000025':'https://mizanalarab.com/bab/2000026';
+    return out+'</div><details class="mn-acc mnm-reading" data-mnm-acc="mansion" open><summary>منزلة '+row[0]+' · '+row[1]+'</summary><section class="mn-ed"><header class="mn-sh">'+mi('ed')+'<div><small>المنزلة '+(chosen+1)+' من 28'+(chosen===st.index?' · في وقت الرصد':' · قراءة مستكشفة')+'</small><h4>'+row[0]+'</h4></div></header><div class="mnm-reading-art">'+mnmArt(chosen,true)+'<small>رسم تراثي تقريبي، لا خريطة رصد للنجوم</small></div><b class="mn-sub">في التراث العربي</b><p class="mn-lead">'+row[2]+'</p><p class="mnm-note">من أخبار الأنواء والمواسم بحسب <a href="'+historical+'" target="_blank" rel="noopener noreferrer">القزويني، عجائب المخلوقات: فصل منازل القمر</a>. هذه الروايات موسمية وتاريخية لا تعطي توقيت الطقس اليوم ولا تتنبأ بأحداث شخصية.</p></section><section class="mn-rd mn-rd-in"><header class="mn-sh">'+mi('rd')+'<b>ماذا تعني في حياتنا اليوم؟</b></header><p>'+row[3]+'</p></section><section class="mn-act"><div class="mn-act-y"><header class="mn-sh">'+mi('yes')+'<b>تناسبك</b></header><p>'+row[4]+'</p></div><div class="mn-act-n"><header class="mn-sh">'+mi('no')+'<b>تجنّب</b></header><p>'+row[5]+'</p></div></section><section class="mn-q"><ul><li>'+row[6]+'</li></ul></section></details><details class="mn-acc" data-mnm-acc="method"><summary>كيف تُحسب منازل القمر؟</summary><section class="mn-ed"><p>تُستخرج من الطول الكسوفي الجغرافي المركزي للقمر بواسطة نفس محرك الفلك المستخدم في الموقع. نقسم دائرة البروج الاستوائية إلى 28 قسمًا متساويًا، ونحفظ ترتيب الأسماء العربية التاريخية. كانت المنازل المرئية نجومًا أو مجموعات غير متساوية قرب مسار القمر؛ نتيجة التقسيم التقويمي لا تعني أن القمر يقترن بتلك النجوم الآن. ولا نستخدم تقسيم الناكشاترا الهندي إلى 27 منزلة.</p><p>دورة القمر أمام النجوم نحو 27.3 يومًا، أما دورة الإضاءة من محاق إلى محاق فنحو 29.5 يومًا. زمن العبور يحسب بالبحث العددي في حركة القمر، وليس بفرض مدة ثابتة لكل منزلة. الرسم مستلهم من أوصاف النجوم، لا مقياسًا لمواضعها.</p><p>المراجع: <a href="https://ismi.mpiwg-berlin.mpg.de/static/resources/Muiniyya_2020_vol2/010-Muiniyya-vol2-book-2-ch3_EN.pdf" target="_blank" rel="noopener noreferrer">الرسالة المعينية، II.3، ترتيب المنازل</a> · <a href="https://www.ub.edu/arab/suhayl/volums/volum8/paper%204.pdf" target="_blank" rel="noopener noreferrer">دراسة استعمال المنازل في التوقيت، Julio Samsó</a>.</p><p>القراءات المعاصرة مقترحات للتأمل وتنظيم الحياة وليست أسبابًا مثبتة لمشاعرك أو قراراتك.</p></section></details></section>';
+  }
+  function mnmStyles(){if(document.getElementById('mnm-style'))return;
+    var style=document.createElement('style');style.id='mnm-style';
+    style.textContent='@layer aqSkyMoonExplorer{.mn-sheet .mnx-glass .mn-stage{position:relative}.mn-sheet .mnx-glass .mn-stage>.mnm-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.64}.mn-sheet .mnx-glass .mn-stage>.mn-moon{position:relative;z-index:1}.mn-sheet .mnm-status{margin:8px 0 12px;text-align:center;font:650 .78rem/1.6 Cairo,sans-serif;color:#523b31}.mn-sheet .mnm-at{display:grid;gap:2px;margin:0 0 6px}.mn-sheet .mnm-at strong{color:#561e35;font-size:1rem}.mn-sheet .mnm-at small{font-size:.71rem}.mn-sheet .mnm-timing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:start}.mn-sheet .mnm-timing>span{display:grid;gap:2px;padding:7px 8px;background:#fff9;border:1px solid #e7d7b8;border-radius:10px;min-width:0}.mn-sheet .mnm-timing b{font-size:.77rem;color:#61213a;overflow-wrap:anywhere}.mn-sheet .mnm-timing small,.mn-sheet .mnm-timing time{font-size:.7rem}.mn-sheet .mnm-note{display:block;margin:8px 0;color:#695448;font:600 .72rem/1.6 Cairo,sans-serif;text-align:start}.mn-sheet .mnm-phases,.mn-sheet .mnm-explorer{margin-block:13px}.mn-sheet .mnm-current{font-size:.66rem;color:#78582e;font-weight:700;margin-inline-start:5px}.mn-sheet .mnm-rail{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-inline:contain;padding:3px 2px 9px;scroll-snap-type:x proximity;scrollbar-width:thin}.mn-sheet .mnm-rail button{display:grid;align-content:center;justify-items:center;gap:2px;flex:0 0 105px;min-height:91px;white-space:normal;scroll-snap-align:center;border:1px solid #decaa4;background:#fffdf8;color:#61213a;border-radius:11px;padding:5px;font:750 .78rem/1.4 Cairo,sans-serif;text-align:center}.mn-sheet .mnm-rail button[aria-pressed=true]{border-color:#642139;box-shadow:inset 0 0 0 1px #642139;background:#f8edd5}.mn-sheet .mnm-rail small{font-size:.61rem;color:#78582e}.mn-sheet .mnm-chip-art{width:48px;height:33px;display:block}.mn-sheet .mnm-chip-art svg{width:100%;height:100%;display:block}.mn-sheet .mnm-reading-art{max-width:180px;text-align:center;margin:0 auto 7px}.mn-sheet .mnm-reading-art svg{width:100%;height:92px;display:block}.mn-sheet .mnm-reading-art small{font-size:.64rem;color:#78582e}.mn-sheet .mnm-rail button:focus-visible{outline:2px solid #67213b;outline-offset:1px}.mn-sheet .mnm-compass-nav{padding:8px 10px}.mn-sheet .mnm-compass-nav .mn-stage{display:none}.mn-sheet .mnm-compass-nav .mn-range{height:30px!important}.mn-sheet .mnm-compass-nav .mn-now{margin:4px auto 0}.mn-sheet .mnm-circle-name{font-size:9.2px}.mn-sheet .mnm-circle-mid{font-size:9.5px;font-weight:800}.mn-sheet .mnm-explorer a{color:#67213b;text-decoration:underline}@media(max-width:340px){.mn-sheet .mnm-timing{grid-template-columns:1fr}.mn-sheet .mnm-rail button{flex-basis:96px}}}';
+    document.head.appendChild(style);
+  }
+  function mnmFocusRail(s, scroll) {
+    var rail=$('.mnm-rail',s),btn=rail&&$('[aria-pressed="true"]',rail);if(!rail||!btn)return;
+    if(scroll!=null)rail.scrollLeft=scroll;
+    else rail.scrollLeft+=(btn.getBoundingClientRect().left+btn.offsetWidth/2)-(rail.getBoundingClientRect().left+rail.clientWidth/2);
+  }
+  function mnmUpdatePartial(c){
+    var stage=$('.mnx-glass .mn-stage'),art=stage&&$('.mnm-art',stage);if(art)art.outerHTML=mnmArt(mnmState(c).index,true);
+    var status=$('.mnm-status');if(status)status.outerHTML=mnmStatus(c);
+    var date=$('.mn-date span');if(date)date.innerHTML=moonDate(c);
+    var nowBtn=$('[data-mn-now]');if(nowBtn)nowBtn.hidden=off===0&&moonFollowNow;
+    var title=$('.aqm-sheet-sub',sheet);if(title)title.textContent=PH[c.ph][0]+' · '+Math.round(c.il*100)+'% · '+MNM_DATA[mnmState(c).index][0];
+    var foot=$('[data-mn-next] b',sheet);if(foot)foot.textContent=PH[(c.ph+1)%8][0];
+  }
+  function resetMnmPick(){pick=null;mansionPick=null;mnmDateChanged=true;}
+  // Expose calculation for a small regression harness without altering the active chart.
+  if(skyMoon)window.AqeeqMoonMansionAt=function(ms){var d=new Date(ms),el=mod(A().MoonPhase(d)),c={ms:ms,d:d,ph:phIdx(el)};return mnmState(c);};
+
+
   function moonDate(c) {
     var label = c.d.toLocaleDateString('ar-EG-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:moonZone});
     return '<time datetime="' + c.d.toISOString() + '">' + label + (off===0 && moonFollowNow ? ' · الآن' : '') + '</time>';
@@ -736,11 +1469,10 @@
     var item = window.AqMoonSigns && window.AqMoonSigns[SIGNS.indexOf(c.sign)];
     var read = item && item.t ? '<section class="mnx-sign"><h4>القمر في ' + c.sign + '</h4><p>' + item.t + '</p>' + (item.q ? '<p>' + item.q + '</p>' : '') + '</section>' : '';
     return '<div class="mnx-glass"><a class="mnx-photo-source" href="/assets/images/live-sky/golden-lunar-surface.html" target="_blank" rel="noopener noreferrer" aria-label="مصدر صورة القمر وترخيصها" title="مصدر صورة القمر"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></a><span class="mnx-kicker">رصد القمر</span><h4 class="mnx-phase">' + p[0] + '</h4><div class="mn-bs">' + badges(c) + '</div>' +
-      '<div class="mn-stage' + flags + '"><div class="mn-halo" style="--mnh:' + Math.max(0,(c.il-.6)/.4).toFixed(2) + '"></div><div id="mn-moon" class="mn-moon" tabindex="0" aria-label="اسحب أفقيًا أو استخدم مفاتيح الأسهم لتغيير اليوم">' + moonSvg(c,212,true) + '</div></div>' +
+      '<div class="mn-stage' + flags + '"><div class="mn-halo" style="--mnh:' + Math.max(0,(c.il-.6)/.4).toFixed(2) + '"></div>' + mnmArt(mnmState(c).index,true) + '<div id="mn-moon" class="mn-moon" tabindex="0" aria-label="اسحب أفقيًا أو استخدم مفاتيح الأسهم لتغيير اليوم">' + moonSvg(c,212,true) + '</div></div>' +
       '<div class="mnx-facts"><span>إضاءة <b>' + Math.round(c.il*100) + '%</b></span><span>القمر في <b>' + c.sign + '</b></span></div>' +
-      '<div class="mn-date mnx-date"><button type="button" data-mn-step="-1" aria-label="اليوم السابق">السابق</button><span aria-live="polite">' + moonDate(c) + '</span><button type="button" data-mn-step="1" aria-label="اليوم التالي">التالي</button></div>' +
-      '<input class="mn-range" id="mn-range" type="range" min="-45" max="45" step="1" value="' + off + '" aria-label="اختيار يوم رصد القمر"><p class="mnx-hint">اسحب القمر أفقيًا للتنقّل بين الأيام</p><button type="button" class="mn-now" data-mn-now' + (off===0 && moonFollowNow ? ' hidden' : '') + '>العودة إلى الآن</button></div>' +
-      '<details class="mn-acc" open><summary>قراءة القمر في هذا اليوم</summary>' + read + phBody(p,{label:'ماذا يعني هذا الطور لك'}) + '</details>' +
+      mnmStatus(c) + moonNav(c) + '</div>' +
+      '<details class="mn-acc" data-mnm-acc="general" open><summary>قراءة القمر في هذا اليوم</summary>' + read + phBody(p,{label:'ماذا يعني هذا الطور لك'}) + '</details>' + mnmExplorer(c) + mnmPhases(c,pick) +
       '<details class="mn-acc" open><summary>حركة القمر</summary><div class="mn-tel">' + telHTML(c) + '</div></details>' +
       '<details class="mn-acc" open><summary>متى يتحرك</summary><div class="mn-facts">' + nextEv(c) + '</div></details>';
   }
@@ -767,46 +1499,48 @@
     for (i = 0; i < 8; i++) {
       var a = (i * 45 - 90) * Math.PI / 180, x = C + R * Math.cos(a), y = C + R * Math.sin(a), el = i * 45;
       var act = (pick == null ? cur : pick) === i;
-      nodes += '<g class="mn-node' + (act ? ' is-on' : '') + (i === cur ? ' is-cur' : '') + '" data-mn-ph="' + i + '" role="button" tabindex="0" aria-label="' + PH[i][0] + '" transform="translate(' + (x - 25).toFixed(1) + ' ' + (y - 25).toFixed(1) + ') scale(.4167)"><circle cx="60" cy="60" r="62" fill="url(#mnGlw)" opacity="' + (.2 + .8 * (1 - Math.cos(el * Math.PI / 180)) / 2).toFixed(2) + '"/><circle cx="60" cy="60" r="50" fill="#0b0a12"/>' + (act ? '<circle cx="60" cy="60" r="62" fill="none" stroke="#6A2038" stroke-width="3"/>' : '') + mInner(el) + '<circle cx="60" cy="60" r="50" fill="url(#mnRim)"/></g>' +
+      nodes += '<g class="mn-node' + (act ? ' is-on' : '') + (i === cur ? ' is-cur' : '') + '" data-mn-ph="' + i + '" role="button" tabindex="0" aria-pressed="'+(act?'true':'false')+'" aria-label="' + PH[i][0] + '" transform="translate(' + (x - 25).toFixed(1) + ' ' + (y - 25).toFixed(1) + ') scale(.4167)"><circle cx="60" cy="60" r="62" fill="url(#mnGlw)" opacity="' + (.2 + .8 * (1 - Math.cos(el * Math.PI / 180)) / 2).toFixed(2) + '"/><circle cx="60" cy="60" r="50" fill="#0b0a12"/>' + (act ? '<circle cx="60" cy="60" r="62" fill="none" stroke="#6A2038" stroke-width="3"/>' : '') + mInner(el) + '<circle cx="60" cy="60" r="50" fill="url(#mnRim)"/></g>' +
         '<circle cx="' + (x + 20).toFixed(1) + '" cy="' + (y - 20).toFixed(1) + '" r="8" fill="#6A2038"/><text x="' + (x + 20).toFixed(1) + '" y="' + (y - 16.5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">' + (i + 1) + '</text>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (y + 40).toFixed(1) + '" text-anchor="middle" class="mn-nl">' + PH[i][1] + '</text>';
+        '<text x="' + x.toFixed(1) + '" y="' + (y + 40).toFixed(1) + '" text-anchor="middle" class="mn-nl">' + (skyMoon?'<tspan x="'+x.toFixed(1)+'" class="mnm-circle-name">'+PH[i][0].split(' ')[0]+'</tspan>'+ (PH[i][0].includes(' ')?'<tspan x="'+x.toFixed(1)+'" dy="10" class="mnm-circle-name">'+PH[i][0].split(' ').slice(1).join(' ')+'</tspan>':''):PH[i][1]) + '</text>';
     }
-    var mid = '<g transform="translate(' + (C - 40) + ' ' + (C - 40) + ') scale(.667)"><circle cx="60" cy="60" r="50" fill="#0b0a12"/>' + mInner(c.el) + '</g>' +
-      '<text x="' + C + '" y="' + (C + 58) + '" text-anchor="middle" class="mn-nl" style="font-size:11px">اليوم ' + num(Math.max(1, Math.round(c.age))) + ' من 30</text>';
+    var mid = (skyMoon?'<g transform="translate(116 116) scale(1.08)" aria-hidden="true">'+mnmArt(mnmState(c).index,false)+'</g>':'') + '<g transform="translate(' + (C - 40) + ' ' + (C - 40) + ') scale(.667)"><circle cx="60" cy="60" r="50" fill="#0b0a12"/>' + mInner(c.el) + '</g>' +
+      '<text x="' + C + '" y="' + (C + 58) + '" text-anchor="middle" class="mn-nl" style="font-size:10px">' + (skyMoon?'<tspan x="'+C+'" dy="-12" class="mnm-circle-mid">'+PH[cur][0]+'</tspan><tspan x="'+C+'" dy="11" class="mnm-circle-mid">'+MNM_DATA[mnmState(c).index][0]+'</tspan>':'اليوم '+num(Math.max(1,Math.round(c.age)))+' من 30') + '</text>';
     var sel = pick == null ? cur : pick, p = PH[sel];
     var list = '<h4 class="mn-lt">الأطوار الثمانية بالترتيب</h4><ol class="mn-leg">';
-    for (i = 0; i < 8; i++) list += '<li><button type="button" data-mn-ph="' + i + '" class="' + (i === cur ? 'is-cur' : '') + (i === sel ? ' is-on' : '') + '"><b>' + (i + 1) + '</b><span><strong>' + PH[i][0] + '</strong><small>' + PH[i][1] + ' · حوالي اليوم ' + num(DAYS[i] + 1) + '</small></span>' + (i === cur ? '<em>الآن</em>' : '') + '</button></li>';
+    for (i = 0; i < 8; i++) list += '<li><button type="button" data-mn-ph="' + i + '" class="' + (i === cur ? 'is-cur' : '') + (i === sel ? ' is-on' : '') + '"><b>' + (i + 1) + '</b><span><strong>' + PH[i][0] + '</strong><small>' + PH[i][1] + ' · حوالي اليوم ' + num(DAYS[i] + 1) + '</small></span>' + (i === cur ? '<em>'+(skyMoon?'وقت الرصد':'الآن')+'</em>' : '') + '</button></li>';
     list += '</ol>';
     return '<p class="mn-intro">دورة القمر نحو 29 يومًا، ولكل طور طاقة مختلفة. اضغط أي طور لتقرأ معناه.</p>' +
       '<svg class="mn-wheel" viewBox="0 0 ' + S + ' ' + S + '" role="group" aria-label="بوصلة أطوار القمر"><defs><radialGradient id="mnGlw" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#FFE3A6" stop-opacity=".6"/><stop offset=".78" stop-color="#FFD58A" stop-opacity=".18"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient><radialGradient id="mnRim" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></radialGradient></defs>' + ring + mid + nodes + '</svg>' +
       '<p class="mn-hint">اضغط أي طور لتقرأ معناه</p>' +
-      phBody(p, { label: (sel === cur ? 'الطور الحالي' : 'طور القمر'), title: p[0] }) + (sel !== cur ? '<button type="button" class="mn-go" data-mn-go="' + sel + '">اعرض أقرب موعد لهذا الطور</button>' : '') + list;
+      (skyMoon?'<div class="mnx-glass mnm-compass-nav">'+mnmStatus(c)+moonNav(c)+'</div>'+mnmExplorer(c)+mnmPhases(c,sel):phBody(p,{label:(sel===cur?'الطور الحالي':'طور القمر'),title:p[0]})+(sel!==cur?'<button type="button" class="mn-go" data-mn-go="'+sel+'">اعرض أقرب موعد لهذا الطور</button>':'')+list);
   }
   function render() {
     var s = ensure(), b = $('.aqm-sheet-body', s), st = b.scrollTop;
     var Z = A(); if (!Z) { b.innerHTML = '<p class="mn-hint">تعذر تحميل بيانات القمر حاليًا.</p>'; return; }
-    var states = skyMoon ? Array.from(b.querySelectorAll('.mn-acc'), function(d){return d.open;}) : [];
+    var states = skyMoon && lastMoonTab===tab ? Array.from(b.querySelectorAll('.mn-acc'),function(d,i){return [d.getAttribute('data-mnm-acc')||('original-'+i),d.open];}) : []; var stateMap=new Map(states), rail=$('.mnm-rail',b), railOffset=rail?rail.scrollLeft:null; lastMoonTab=tab;
     var lastFocus = document.activeElement, focusId = b.contains(lastFocus) && lastFocus.id;
     var step = b.contains(lastFocus) && lastFocus.getAttribute('data-mn-step');
     b.innerHTML = '<div class="mn-tabs" role="tablist"><button type="button" role="tab" data-mn-tab="moon" class="' + (tab === 'moon' ? 'is-on' : '') + '">القمر</button><button type="button" role="tab" data-mn-tab="compass" class="' + (tab === 'compass' ? 'is-on' : '') + '">بوصلة الأطوار</button></div><div class="mn-pane">' + (tab === 'moon' ? moonView() : compassView()) + '</div>';
     if (skyMoon) {
-      Array.from(b.querySelectorAll('.mn-acc')).forEach(function(d,i){if(i<states.length)d.open=states[i];});
+      Array.from(b.querySelectorAll('.mn-acc')).forEach(function(d,i){var key=d.getAttribute('data-mnm-acc')||('original-'+i);if(stateMap.has(key)&&!(mnmDateChanged&&(key==='mansion'||key.indexOf('phase-')===0)))d.open=stateMap.get(key);if(key==='phase-'+pick||key==='mansion'&&mansionPick!=null)d.open=true;});
       var target=focusId&&document.getElementById(focusId) || (step && b.querySelector('[data-mn-step="'+step+'"]'));
       if (target) target.focus({preventScroll:true});
     }
     b.scrollTop = st;
-    var c = calc(base + off * 864e5); $('.aqm-sheet-sub', s).textContent = PH[c.ph][0] + ' · ' + Math.round(c.il * 100) + '%';
+    if(skyMoon){mnmFocusRail(s,mnmDateChanged?null:railOffset);mnmDateChanged=false;}
+    var c = calc(base + off * 864e5); $('.aqm-sheet-sub', s).textContent = PH[c.ph][0] + ' · ' + Math.round(c.il * 100) + '%'+(skyMoon?' · '+MNM_DATA[mnmState(c).index][0]:'');
     var nb = $('[data-mn-next] b', s); if (nb) nb.textContent = PH[((tab === 'compass' && pick != null ? pick : c.ph) + 1) % 8][0];
     bind();
   }
   function nextPhase() {
     var c = calc(base + off * 864e5);
+    if (skyMoon) {var state=mnmState(c);if(state.nextP){base=state.nextP.getTime()+120000;off=0;moonFollowNow=false;resetMnmPick();render();}return;}
     if (tab === 'compass') { pick = ((pick == null ? c.ph : pick) + 1) % 8; return render(); }
     try { var d = A().SearchMoonPhase(STARTS[(c.ph + 1) % 8] % 360 + .4, new Date(base + off * 864e5), 40).date; off = Math.min(45, Math.max(off + 1, Math.ceil((d - base) / 864e5))); } catch (x) { off = Math.min(45, off + 3); }
     render();
   }
   var dragging = false;
-  function setOff(v) { v = Math.max(-45, Math.min(45, v)); if (v === off) return; off = v; render(); }
+  function setOff(v) { v = Math.max(-45, Math.min(45, v)); if (v === off) return; off = v; if(skyMoon)resetMnmPick(); render(); if(skyMoon)mnmFocusRail(sheet,null); }
   function bind() {
     var m = $('#mn-moon');
     if (m && skyMoon) {
@@ -825,13 +1559,15 @@
       m.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') setOff(off + 1); if (e.key === 'ArrowRight') setOff(off - 1); });
     }
     var r = $('#mn-range'); if (r) {
-      r.addEventListener('input',function(){off=+r.value;if(!moonInputFrame)moonInputFrame=requestAnimationFrame(function(){moonInputFrame=0;softUpdate();});});
-      r.addEventListener('change',function(){if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}render();});
+      r.addEventListener('input',function(){off=+r.value;if(skyMoon)resetMnmPick();if(!moonInputFrame)moonInputFrame=requestAnimationFrame(function(){moonInputFrame=0;softUpdate();});});
+      r.addEventListener('change',function(){if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}render();if(skyMoon)mnmFocusRail(sheet,null);});
     }
   }
   /* تحديث خفيف أثناء السحب: القمر والاسم والتاريخ فقط */
   function softUpdate() {
-    var c = calc(base + off * 864e5), m = $('#mn-moon'); if (!m) return;
+    var c = calc(base + off * 864e5), m = $('#mn-moon');
+    if(skyMoon && tab==='compass'){var temp=document.createElement('div');temp.innerHTML=compassView();var wheel=$('.mn-wheel',temp),oldWheel=$('.mn-wheel',sheet);if(wheel&&oldWheel)oldWheel.replaceWith(wheel);mnmUpdatePartial(c);return;}
+    if (!m) return;
     m.innerHTML = moonSvg(c, 232, skyMoon);
     var st = $('.mn-stage'); if (st) { st.className = 'mn-stage' + (c.full ? ' is-full' : '') + (c.lunar ? ' is-lunar' : c.solar ? ' is-solar' : '') + (c.supr ? ' is-super' : ''); $('.mn-halo', st).style.setProperty('--mnh', Math.max(0, (c.il - .6) / .4).toFixed(2)); }
     var h = $('.mn-title h4'); if (h) h.textContent = PH[c.ph][0]; var bs = $('.mn-bs'); if (bs) bs.innerHTML = badges(c);
@@ -840,7 +1576,7 @@
       else ds.textContent=fmtD(c.d)+(off===0?' · الآن':'');
     }
     var r = $('#mn-range'); if (r) r.value = off;
-    var sg = $('#mn-sign'); if (sg) sg.outerHTML = signHTML(c); var tl = $('.mn-tel'); if (tl) tl.innerHTML = telHTML(c);
+    var sg = $('#mn-sign'); if (sg) sg.outerHTML = signHTML(c); var tl = $('.mn-tel'); if (tl) tl.innerHTML = telHTML(c); if(skyMoon)mnmUpdatePartial(c);
   }
   function ensure() {
     if (sheet) return sheet;
@@ -855,15 +1591,16 @@
       if (e.target.closest('[data-mn-next]')) return nextPhase();
       var t = e.target.closest('[data-mn-tab]'); if (t) { tab = t.getAttribute('data-mn-tab'); return render(); }
       var s = e.target.closest('[data-mn-step]'); if (s) return setOff(off + (+s.getAttribute('data-mn-step')));
-      if (e.target.closest('[data-mn-now]')) { if(skyMoon){base=Date.now();moonFollowNow=true;} off = 0; return render(); }
-      var p = e.target.closest('[data-mn-ph]'); if (p) { pick = +p.getAttribute('data-mn-ph'); return render(); }
-      var g = e.target.closest('[data-mn-go]'); if (g) { var i = +g.getAttribute('data-mn-go'); try { var d = A().SearchMoonPhase(i * 45, new Date(base), 40).date; off = Math.max(-45, Math.min(45, Math.round((d - base) / 864e5))); } catch (x) {} tab = 'moon'; pick = null; return render(); }
+      if (e.target.closest('[data-mn-now]')) { if(skyMoon){base=Date.now();moonFollowNow=true;} off = 0; resetMnmPick(); return render(); }
+      var mn=e.target.closest('[data-mnm-pick]');if(mn&&skyMoon){mansionPick=+mn.getAttribute('data-mnm-pick');render();mnmFocusRail(sheet,null);return;}
+      var p = e.target.closest('[data-mn-ph]'); if (p) { pick = +p.getAttribute('data-mn-ph'); render(); if(skyMoon){var acc=$('[data-mnm-acc="phase-'+pick+'"]',sheet);if(acc)acc.open=true;} return; }
+      var g = e.target.closest('[data-mn-go]'); if (g) { var i = +g.getAttribute('data-mn-go'); if(skyMoon){try{var found=A().SearchMoonPhase(i*45,new Date(base+off*864e5),40);if(found){base=found.date.getTime();off=0;moonFollowNow=false;resetMnmPick();tab='moon';render();mnmFocusRail(sheet,null);}}catch(ex){}return;} try { var d = A().SearchMoonPhase(i * 45, new Date(base), 40).date; off = Math.max(-45, Math.min(45, Math.round((d - base) / 864e5))); } catch (x) {} tab = 'moon'; pick = null; return render(); }
     });
     sheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); var p = e.target.closest && e.target.closest('[data-mn-ph]'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick = +p.getAttribute('data-mn-ph'); render(); } });
     return sheet;
   }
-  function open(t) { clearTimeout(moonCloseTimer); moonCloseTimer = 0; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}  var moment=skyMoon && typeof window.AqeeqSkyMoonMoment==='function' && window.AqeeqSkyMoonMoment(); moonFollowNow=!moment||moment.live; moonZone=moment&&moment.zone||undefined; base=moment&&!moment.live ? moment.utcMs : Date.now(); off = 0; pick = null; tab = t || 'moon'; var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); }
-  function close() { if (!sheet || sheet.hidden || moonCloseTimer) return; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;} sheet.classList.add('is-closing'); var s = sheet; moonCloseTimer=setTimeout(function () { moonCloseTimer=0; s.hidden = true; s.classList.remove('is-closing'); root.classList.remove('aqm-sheet-open'); }, 230); }
+  function open(t) { clearTimeout(moonCloseTimer); moonCloseTimer = 0; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;}  var moment=skyMoon && typeof window.AqeeqSkyMoonMoment==='function' && window.AqeeqSkyMoonMoment(); moonFollowNow=!moment||moment.live; moonZone=moment&&moment.zone||undefined; base=moment&&Number.isFinite(moment.utcMs) ? moment.utcMs : Date.now(); off = 0; resetMnmPick(); lastMoonTab=null; tab = t || 'moon'; if(skyMoon)mnmStyles(); clearInterval(moonRefreshTimer); if(skyMoon)moonRefreshTimer=setInterval(function(){if(sheet&&!sheet.hidden&&moonFollowNow&&off===0){var old=calc(base);base=Date.now();var next=calc(base);if(old.ph!==next.ph||mnmState(old).index!==mnmState(next).index){resetMnmPick();render();}else softUpdate();}},60000); var s = ensure(); render(); s.classList.remove('is-closing'); s.hidden = false; root.classList.add('aqm-sheet-open'); if(skyMoon)mnmFocusRail(s,null); }
+  function close() { clearInterval(moonRefreshTimer); if (!sheet || sheet.hidden || moonCloseTimer) return; if(moonInputFrame){cancelAnimationFrame(moonInputFrame);moonInputFrame=0;} sheet.classList.add('is-closing'); var s = sheet; moonCloseTimer=setTimeout(function () { moonCloseTimer=0; s.hidden = true; s.classList.remove('is-closing'); root.classList.remove('aqm-sheet-open'); }, 230); }
   window.AqeeqMoonSheet = { open: open, close: close };
 
   /* زر الفتح: داخل بطاقة القمر في صفحة السماء، وعلى القمر نفسه */

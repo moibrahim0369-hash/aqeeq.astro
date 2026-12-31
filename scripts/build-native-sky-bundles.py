@@ -10,6 +10,7 @@ import re,sys,gzip
 import tinycss2 as css
 from home_route_css import selector_groups,NEST
 from native_sky_performance import SKY_PAGES,apply_sky_variants
+from sky_moon_mansions import patch_moon
 ROOT=Path(__file__).resolve().parents[1]
 JS='aq-bundle-7-7c0095ea3d.js'
 SKIP={'age-map','matrix-authored-completion','matrix-additions','matrix-loader','matrix-report-map','matrix-method-adapter','numerology-matrix','matrix-modes','matrix-sheet','lifepath-sheet','chart-sheet','vedic-pratyantar','vedic-ashtakavarga','vedic-shadbala','vedic-varshaphala','vedic-hub','astro-result-view','year2027-core','year2027-checkout','year2027-reading-model','year2027-export','year2027','natal-view','natal-dashboard','interpretation-library','life-path-view','lp-accordion','lifepath-chapters','compat-polish','compat-ui','matrix-ui','lp-knowledge','lifepath-modes'}
@@ -75,6 +76,7 @@ def trim_js(s):
   if key in SKIP:seen.add(key)
   else:
    part=s[m.start():end]
+   if key=='moon-sheet':part=patch_moon(part)
    if key=='sky-world-chart':
     # Native Sky renders only the selected tab. Chart, planetary cards and
     # Moon remain immediately available, and houses also supply the planet-row labels.
