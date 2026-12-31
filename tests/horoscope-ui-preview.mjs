@@ -27,6 +27,12 @@ try{
   }
   await page.route('**/assets/images/report-2027/zodiac/*.svg',route=>route.abort());
   const offRouteRequests=[];
+  const network=await page.context().newCDPSession(page);
+  await network.send('Network.enable');
+  network.on('Network.requestWillBeSent',event=>{
+   if(new URL(event.request.url).pathname.endsWith('/featured-content.json'))
+    console.log('catalog initiator',JSON.stringify(event.initiator.stack?.callFrames?.slice(0,6)||[]));
+  });
   page.on('request',req=>{
    const pathname=new URL(req.url()).pathname;
    if(/\/(?:featured-content\.json|destiny-matrix-data\.js)$/.test(pathname))offRouteRequests.push(pathname);
