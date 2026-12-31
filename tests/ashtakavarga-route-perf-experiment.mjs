@@ -45,7 +45,11 @@ try{
    return {card:b.textContent,reading:pane.textContent,select:v.querySelector('select')?.value||null,markup:v.outerHTML,svg:[...pane.querySelectorAll('svg')].map(n=>n.outerHTML),native:{known:c.known,asc:c.asc,mc:c.mc,bodies:c.bodies},computed:unknown?null:AqAshtakavarga.calculate(c),head:pane.querySelector('summary')?.textContent||null};},unknown);
   }
   async function submit(key,unknown){
-   const start=Date.now();await form.evaluate(f=>f.requestSubmit(f.querySelector('button[type=submit]')));await out.waitFor({state:'visible',timeout:30000});await card.waitFor({state:'visible',timeout:20000});await p.waitForFunction(()=>!!window.AqVedic?.last&&document.getElementById('eam-result')?.classList.contains('vh-ready'),null,{timeout:25000});await panel.waitFor({state:'visible',timeout:25000});const ready=Date.now()-start;
+   const start=Date.now();await form.evaluate(f=>f.requestSubmit(f.querySelector('button[type=submit]')));await out.waitFor({state:'visible',timeout:30000});await card.waitFor({state:'visible',timeout:20000});await p.waitForFunction(()=>!!window.AqVedic?.last&&document.getElementById('eam-result')?.classList.contains('vh-ready'),null,{timeout:25000});await panel.waitFor({state:'attached',timeout:25000});
+   console.log('ASHTA_STATE '+JSON.stringify(await panel.evaluate(v=>({hash:location.hash,route:window.AqNativeRoute,active:document.querySelector('#eam-result').dataset.vh,ancestors:(()=>{const a=[];for(let n=v;n;n=n.parentElement)a.push({tag:n.tagName,id:n.id,cl:n.className,display:getComputedStyle(n).display,visibility:getComputedStyle(n).visibility,hidden:n.hidden,open:n.tagName==='DETAILS'?n.open:null,rect:n.getBoundingClientRect().height});return a;})()}))));
+   assert.equal(await out.getAttribute('data-vh'),'ashtakavarga','canonical route did not open the requested result');
+   const box=out.locator('details[data-vh-g="ashtakavarga"]');if(!(await box.evaluate(x=>x.open))&&await box.locator('summary').isVisible())await box.locator('summary').click();
+   await panel.waitFor({state:'visible',timeout:25000});const ready=Date.now()-start;
    assert.equal(await p.evaluate(()=>!!AqVedic.last.ch.known),!unknown);assert.equal(await panel.count(),1);
    const snapshots=[];let first=0;
    if(unknown){assert.match(await panel.locator('.vad-warning').textContent(),/وقت ميلاد معلوم/);assert.equal(await panel.locator('select,table,.vad-signs').count(),0);snapshots.push(await snapshot(true));}
