@@ -47,7 +47,7 @@ try{
   }
   async function settle(unknown){let result=await snapshot(unknown),key=JSON.stringify(result),t=Date.now(),deadline=t+10000;while(Date.now()<deadline){await p.waitForTimeout(100);let newResult=await snapshot(unknown),next=JSON.stringify(newResult);if(key!==next){result=newResult;key=next;t=Date.now();}if(Date.now()-t>=500)return result;}throw Error('D9 result did not stabilize');}
   async function assertChart(style){
-   await chart.waitFor({state:'visible',timeout:20000});assert.equal(await chart.locator('.vc-house').count(),12);assert.equal(await chart.evaluate(svg=>svg.classList.contains('vc-'+style)),true);
+   await chart.waitFor({state:'visible',timeout:20000});assert.equal(await chart.locator('.vc-house').count(),12);assert.equal(await chart.evaluate((svg,style)=>svg.classList.contains('vc-'+style),style),true);
    assert.deepEqual(await chart.evaluate(svg=>Object.fromEntries([...svg.querySelectorAll('.vc-body[data-planet]')].map(p=>[p.dataset.planet,[Number(p.closest('.vc-house').dataset.sign),Number(p.closest('.vc-house').dataset.house)]]))),await p.evaluate(()=>{const m=AqVedicChart.build(AqVedic.last.ch,9);return Object.fromEntries([['lagna',[m.lagna,1]],...m.items.map(x=>[x.key,[x.sign,x.house+1]])]);}));
    const rect=await chart.boundingBox();assert.ok(rect&&rect.width<=390&&rect.height>100);
   }
