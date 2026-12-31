@@ -44,15 +44,46 @@ const cases=[
  ['destiny-matrix-child','mxk-form','mxk-result','مصفوفة طفلك',false],
  ['destiny-matrix-compatibility','mxc-form','mxc-result','مصفوفة توافقكما',false]
 ];
+const audit=process.env.AQ_RESULT_AUDIT_NONVEDIC==='1';
+const selectedCases=audit?cases.filter(([route])=>!route.startsWith('vedic-')):cases;
 const browser=await chromium.launch({headless:true});
+const auditIssues=[];
+async function viewportAudit(page,route,phase,width){
+ await page.setViewportSize({width,height:844});
+ await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+ const info=await page.evaluate(()=>{const w=innerWidth,scroll=document.documentElement.scrollWidth;const offenders=[...document.querySelectorAll('main *,section.sec *')].filter(n=>{const b=n.getBoundingClientRect(),style=getComputedStyle(n);return b.width>0&&b.height>0&&style.visibility!=='hidden'&&style.display!=='none'&&(b.right>w+3||b.left< -3)}).slice(0,7).map(n=>({tag:n.tagName,id:n.id,cls:n.getAttribute('class')?.slice(0,100),rect:[Math.round(n.getBoundingClientRect().left),Math.round(n.getBoundingClientRect().right)]}));return {w,scroll,offenders};});
+ if(info.scroll>width+3){console.error('AUDIT OVERFLOW',route,phase,width,JSON.stringify(info));auditIssues.push(route+' '+phase+' '+width+' scrollWidth '+info.scroll);}
+}
+const flashSelectors={
+ 'gk-out':'.aqm-header,.aq-reading-action-bar,.aqm-page-title','tol-out':'.aqm-header,.aq-reading-action-bar,.aqm-page-title',
+ 'sj-result':'.sj-header,.sj-name,.sj-tools,.aq-reading-action-bar,.aqm-header','kg-result':'.aqm-header,.sj-name,.aq-reading-action-bar','zw-result':'.aqm-header,.sj-name,.aq-reading-action-bar',
+ 'mresult':'.aqm-header,.aq-reading-action-bar','mxk-result':'.mxc-head','mxc-result':'.mxc-head','lpresult':'.lpr-head,.chart-summary-card,.lpa-navbar,.aq-reading-action-bar','syn-result':'.cph,.mxc-head,.syn-result-header,.syn-headline',
+ 'result':'.nr-result-card,.aq-pcard,.nd-chips,.nd-title','cp-out':'.cp-result-head,.cp-out-head,.cp-result-top,.chart-summary-card,.aq-pcard,.result-top-bar',
+ 'eam-result':'.aq-pcard,.eam-backbar'};
+async function flashWatch(page,outId){
+ await page.evaluate(({id,selector})=>{
+  window.__aqAuditFlash=[];
+  let end=performance.now()+4500;
+  function sample(){if(performance.now()>end)return;const out=document.getElementById(id);const visible=n=>{if(!(n instanceof Element))return false;const s=getComputedStyle(n),b=n.getBoundingClientRect();return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity!==0};
+   if(visible(out)){
+     const old=[...out.querySelectorAll(selector||'[data-aqrb-legacy]')].filter(visible).map(x=>String(x.className).slice(0,100));
+     const banners=[...document.querySelectorAll('.aq-result-banner[data-aqrb="'+id+'"]')].filter(visible).length;
+     if(old.length||banners>1)window.__aqAuditFlash.push({old,banners});
+   }
+   requestAnimationFrame(()=>setTimeout(sample,0));
+  }requestAnimationFrame(()=>setTimeout(sample,0));
+ },{id:outId,selector:flashSelectors[outId]});
+}
+
 const failures=[];
 async function test([route,formId,outId,title,wantsPlace]){
  const page=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
- const errors=[];page.on('pageerror',e=>errors.push(String(e.message).slice(0,180)));
+ const errors=[];page.on('pageerror',e=>errors.push(String(audit?(e.stack||e.message):e.message).slice(0,audit?500:180)));
  try{
   await page.goto(base+'/'+route+'/',{waitUntil:'domcontentloaded',timeout:40000});
   await page.locator('#'+formId).waitFor({state:'visible',timeout:30000});
   await page.waitForFunction(id=>{const b=document.querySelector('#'+id+' button[type=submit]');return !!b&&!b.disabled;},formId,{timeout:30000});
+  if(audit){await viewportAudit(page,route,'form',320);await viewportAudit(page,route,'form',390);}
   const info=await page.evaluate(id=>{
    const form=document.getElementById(id),dispatch=(n)=>{n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));};
    const set=(n,v)=>{if(n){n.value=v;dispatch(n);}};
@@ -106,6 +137,7 @@ async function test([route,formId,outId,title,wantsPlace]){
    }
   }
   if(['lpresult','syn-result'].includes(outId)){const link=page.locator('nav.lpm-modes:visible [data-name-identity-nav]').first();await link.waitFor({state:'visible',timeout:10000});if(await link.getAttribute('href')!=='/name-identity/')throw Error('Identity sibling route incorrect');}
+  if(audit)await flashWatch(page,outId);
   await page.locator('#'+formId).evaluate(f=>f.requestSubmit(f.querySelector('button[type=submit]')));
   await page.locator('#'+outId+':not([hidden])').waitFor({state:'visible',timeout:25000});
   const card=page.locator('.aq-result-banner[data-aqrb="'+outId+'"]');
@@ -120,6 +152,11 @@ async function test([route,formId,outId,title,wantsPlace]){
   for(const action of ['edit','new','download'])if(!await card.locator('[data-aqrb-action="'+action+'"]').first().isVisible())throw Error('Missing action '+action);
   const visibleLegacy=await page.locator('#'+outId+' [data-aqrb-legacy]').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).length);
   if(visibleLegacy)throw Error('Legacy summary still visible: '+visibleLegacy);
+  if(audit){
+   if(await page.locator('#'+outId).count()!==1)throw Error('Duplicate result IDs');
+   const flashes=await page.evaluate(()=>window.__aqAuditFlash||[]);if(flashes.length){console.error('AUDIT FLASH',route,JSON.stringify(flashes.slice(0,3)));auditIssues.push(route+' transient legacy result flash');}
+   await viewportAudit(page,route,'result',320);await viewportAudit(page,route,'result',1280);await viewportAudit(page,route,'result',390);
+  }
   // Confirm genuine rendered reading, not merely the new summary.
   const real=await page.locator('#'+outId).evaluate(n=>!!n.querySelector('svg,.aqm-shell,.sj-board,.kg-grid,.zw-grid,.nd-root,.lpt-svg,article,h2,h3'));
   if(!real)throw Error('No rendered native chart/reading');
@@ -287,12 +324,13 @@ async function test([route,formId,outId,title,wantsPlace]){
    if(await card.count())throw Error('Result card remains after edit');
    if(outId==='zw-result'){await page.locator('#zw-notime').check();await page.evaluate(()=>document.getElementById('zw-form').requestSubmit());await page.locator('svg.aq-zw-chart[data-zw-time="فرع الفأر افتراضي"]').waitFor({state:'visible'});if(!(await page.locator('#zw-result .zw-warning').innerText()).includes('غير مؤكدة'))throw Error('Missing unknown birth-time uncertainty');console.log('PASS Zi Wei unknown time warning');}
   }
+  if(audit&&errors.length){console.error('AUDIT PAGEERROR',route,errors.slice(0,6));auditIssues.push(route+' runtime errors '+errors.length);}
   console.log('PASS',route,actual);
  }catch(e){const err=await page.locator('#'+formId+' .ferr, #'+formId+' [role=alert]').allTextContents().catch(()=>[]);console.error('FAIL',route,String(e.message).slice(0,300),'native form alerts',err,'page errors',errors.slice(0,4));failures.push(route);}
  finally{await page.close();}
 }
 // Independent pages; limit concurrent browser contexts to keep the engine responsive.
-for(let i=0;i<cases.length;i+=3)await Promise.all(cases.slice(i,i+3).map(test));
+for(let i=0;i<selectedCases.length;i+=3)await Promise.all(selectedCases.slice(i,i+3).map(test));
 // Report landing owns its native save/edit buttons; calculate only the
 // public karmic preview, never enter checkout or call a payment endpoint.
 const karmic=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG'});
@@ -309,3 +347,4 @@ try{
 finally{await karmic.close();}
 await browser.close();
 if(failures.length){console.error('Unverified:',failures.join(', '));process.exitCode=1;}
+if(audit){console.log('Audit tested '+selectedCases.length+' non-Vedic native route cases; findings:',JSON.stringify(auditIssues));if(auditIssues.length)process.exitCode=1;}
