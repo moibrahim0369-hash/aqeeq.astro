@@ -35,10 +35,13 @@
   function init() {
     const box = document.createElement('aside');
     box.dir = 'rtl';
-    box.setAttribute('aria-label','اختيار إحصاءات الزيارات');
+    box.setAttribute('aria-labelledby','aq-ga-title');
     box.className = 'aq-ga-box';
+    const heading = document.createElement('strong');
+    heading.id = 'aq-ga-title';
+    heading.textContent = 'ملفات تعريف الارتباط (الكوكيز)';
     const note = document.createElement('span');
-    note.textContent = 'هل توافق على استخدام Google Analytics لقياس الزيارات؟ يمكنك تغيير اختيارك من سياسة الخصوصية.';
+    note.textContent = 'بموافقتك، نستخدم كوكيز Google Analytics لفهم استخدام الموقع. يمكنك الرفض ومواصلة التصفح كالمعتاد.';
     const buttons = document.createElement('div');
     const button = (label, action) => {
       const b = document.createElement('button');
@@ -47,7 +50,7 @@
       return b;
     };
     let openedFromPrivacy = false;
-    const settings = button('تغيير اختيارات الكوكيز', () => {
+    const settings = button('إعدادات الكوكيز', () => {
       openedFromPrivacy = true;
       box.hidden = false;
       accept.focus();
@@ -66,7 +69,7 @@
     const accept = button('موافق', () => set('yes'));
     const refuse = button('رفض', () => set('no'));
     buttons.append(accept, refuse);
-    box.append(note, buttons);
+    box.append(heading, note, buttons);
     box.hidden = choice === 'yes' || choice === 'no';
     const addPrivacySettings = () => {
       const article = document.querySelector('#privacy .sp-body');
@@ -74,9 +77,9 @@
       const block = document.createElement('section');
       block.className = 'aq-ga-privacy';
       const title = document.createElement('h2');
-      title.textContent = 'قياس الزيارات والكوكيز';
+      title.textContent = 'ملفات تعريف الارتباط (الكوكيز)';
       const text = document.createElement('p');
-      text.textContent = 'قياس الزيارات اختياري. يمكنك الموافقة عليه أو رفضه في أي وقت من هنا.';
+      text.textContent = 'كوكيز إحصاءات الزيارات اختيارية. يمكنك تغيير اختيارك هنا في أي وقت.';
       block.append(title, text, settings);
       article.append(block);
       return true;
@@ -88,7 +91,7 @@
     }
     window.addEventListener('hashchange', () => { if (location.hash === '#privacy') addPrivacySettings(); });
     const style = document.createElement('style');
-    style.textContent = '.aq-ga-box[hidden]{display:none!important}.aq-ga-box{position:fixed;z-index:1100;bottom:max(1rem,env(safe-area-inset-bottom));right:1rem;left:1rem;max-width:27rem;margin-inline:auto;padding:.75rem 1rem;border:1px solid #d5bd85;border-radius:1rem;background:#fffaf0;color:#3b2330;box-shadow:0 6px 24px #32132226;font:normal .88rem/1.6 system-ui;text-align:right}.aq-ga-box div{display:flex;gap:.45rem;margin-top:.45rem}.aq-ga-box button,.aq-ga-privacy-button{font:inherit;cursor:pointer;background:#fffaf0;color:#612336;border:1px solid #bca572;border-radius:.65rem;padding:.38rem .8rem}.aq-ga-box button{min-height:44px;flex:1}.aq-ga-box button:hover,.aq-ga-privacy-button:hover{background:#f4e7ca}.aq-ga-box button:focus-visible,.aq-ga-privacy-button:focus-visible{outline:2px solid #612336;outline-offset:2px}';
+    style.textContent = '.aq-ga-box[hidden]{display:none!important}.aq-ga-box{position:fixed;z-index:1100;bottom:max(1rem,env(safe-area-inset-bottom));right:1rem;left:1rem;max-width:27rem;margin-inline:auto;padding:.75rem 1rem;border:1px solid #d5bd85;border-radius:1rem;background:#fffaf0;color:#3b2330;box-shadow:0 6px 24px #32132226;font:normal .88rem/1.6 system-ui;text-align:right}.aq-ga-box strong{display:block;font-size:1rem;margin-bottom:.2rem}.aq-ga-box div{display:flex;gap:.45rem;margin-top:.45rem}.aq-ga-box button,.aq-ga-privacy-button{font:inherit;cursor:pointer;background:#fffaf0;color:#612336;border:1px solid #bca572;border-radius:.65rem;padding:.38rem .8rem}.aq-ga-box button{min-height:44px;flex:1}.aq-ga-box button:hover,.aq-ga-privacy-button:hover{background:#f4e7ca}.aq-ga-box button:focus-visible,.aq-ga-privacy-button:focus-visible{outline:2px solid #612336;outline-offset:2px}';
     document.head.append(style);
     document.body.append(box);
     if (choice === 'yes') start();
