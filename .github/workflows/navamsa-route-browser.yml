@@ -1,0 +1,42 @@
+name: D9 Navamsa route exact regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'vedic-d9-navamsa/index.html'
+      - 'assets/js/native-navamsa-date-selects.js'
+      - 'assets/js/vedic-chart.js'
+      - 'assets/js/vedic-narratives.js'
+      - 'assets/data/vedic/chart-readings.json'
+      - 'tests/vedic-reference.test.js'
+      - 'tests/vedic-chart-design.test.js'
+      - 'tests/vedic-narratives.test.js'
+      - 'tests/navamsa-route-regression.mjs'
+      - '.github/workflows/navamsa-route-browser.yml'
+permissions:
+  contents: read
+jobs:
+  navamsa-route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium test runner
+        run: |
+          npm install --prefix /tmp/aq-result-browser playwright@1.51.1
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify original D9 native diagrams, full narratives, unknown gate and edit/reset
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/aq-d9-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break || sleep 1; done
+          node tests/vedic-reference.test.js
+          node tests/vedic-chart-design.test.js
+          node tests/vedic-narratives.test.js
+          node tests/navamsa-route-regression.mjs

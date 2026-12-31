@@ -11,7 +11,7 @@ from pathlib import Path
 import hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='life-path'; NAME='native-lifepath-date-selects.js'
-ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js','vedic-chart':'native-vedic-chart-date-selects.js','karmic-tail':'native-karmic-date-selects.js','nine-star-ki':'native-kigaku-date-selects.js','saju':'native-saju-date-selects.js','zi-wei-dou-shu':'native-ziwei-date-selects.js','gene-keys':'native-gk-date-selects.js','tree-of-life':'native-tol-date-selects.js','name-numerology':'native-name-numerology-date-selects.js','vedic-ashtakavarga':'native-ashtakavarga-date-selects.js'}
+ROUTES={'life-path':NAME,'destiny-matrix':'native-matrix-date-selects.js','destiny-matrix-compatibility':'native-matrix-compat-date-selects.js','destiny-matrix-child':'native-matrix-child-date-selects.js','natal-chart':'native-natal-chart-date-selects.js','vedic-chart':'native-vedic-chart-date-selects.js','karmic-tail':'native-karmic-date-selects.js','nine-star-ki':'native-kigaku-date-selects.js','saju':'native-saju-date-selects.js','zi-wei-dou-shu':'native-ziwei-date-selects.js','gene-keys':'native-gk-date-selects.js','tree-of-life':'native-tol-date-selects.js','name-numerology':'native-name-numerology-date-selects.js','vedic-ashtakavarga':'native-ashtakavarga-date-selects.js','vedic-d9-navamsa':'native-navamsa-date-selects.js'}
 
 def module_bytes(slug=SLUG):
     if slug not in ROUTES:raise ValueError('Unsupported date module route')
@@ -46,6 +46,9 @@ def module_bytes(slug=SLUG):
         if slug=='vedic-ashtakavarga':
             b=b.replace('Life Path needs one date picker','Vedic natal chart needs its date and time pickers').replace('lifePathScope','ashtaScope').replace('life-path','vedic-ashtakavarga').replace('#lifepath',r'#astro-maps\/sidereal').replace("scope.id === 'lifepath'","scope.id === 'astro-maps'")
             b=b.replace(r"window.AqNativeRoute.hash === '#astro-maps\/sidereal' &&",r"window.AqNativeRoute.hash === '#astro-maps\/sidereal' && window.AqNativeRoute.params?.vedic==='ashtakavarga' && !new URLSearchParams(location.search).has('vedic') &&")
+        if slug=='vedic-d9-navamsa':
+            b=b.replace('Life Path needs one date picker','Vedic natal chart needs its date and time pickers').replace('lifePathScope','navamsaScope').replace('life-path','vedic-d9-navamsa').replace('#lifepath',r'#astro-maps\/sidereal').replace("scope.id === 'lifepath'","scope.id === 'astro-maps'")
+            b=b.replace(r"window.AqNativeRoute.hash === '#astro-maps\/sidereal' &&",r"window.AqNativeRoute.hash === '#astro-maps\/sidereal' && window.AqNativeRoute.params?.vedic==='c:9' && !new URLSearchParams(location.search).has('vedic') &&")
         if slug=='karmic-tail':
             b=b.replace('Life Path','Karmic Tail').replace('lifePathScope','karmicScope').replace('life-path','karmic-tail').replace('#lifepath','#karmic').replace("scope.id === 'lifepath'","scope.id === 'karmic'")
         if slug=='nine-star-ki':
@@ -82,7 +85,7 @@ def main():
         if args.check:
             assert dest.read_bytes()==module_bytes(slug),dest
             assert new==old,path
-            assert all(name not in (ROOT/other/'index.html').read_text() for other in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path','life-path-compatibility','natal-chart','vedic-chart','karmic-tail','nine-star-ki','saju','zi-wei-dou-shu','gene-keys','tree-of-life','name-numerology','vedic-ashtakavarga'] if other!=slug)
+            assert all(name not in (ROOT/other/'index.html').read_text() for other in ['destiny-matrix','destiny-matrix-child','destiny-matrix-compatibility','life-path','life-path-compatibility','natal-chart','vedic-chart','karmic-tail','nine-star-ki','saju','zi-wei-dou-shu','gene-keys','tree-of-life','name-numerology','vedic-ashtakavarga','vedic-d9-navamsa'] if other!=slug)
         else:dest.write_bytes(module_bytes(slug));path.write_text(new)
         print(slug+' route-local date module matches historical source; no native form removed')
 
