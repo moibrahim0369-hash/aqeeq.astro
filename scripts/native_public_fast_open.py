@@ -65,7 +65,10 @@ def apply_public_fast_open(page, slug, root):
         if tag.lower().startswith("<script"):
             return TAG.sub(transform, tag, count=1)
         return transform(m)
-    return apply_public_route_css(apply_public_priorities(protected.sub(visit, page), slug, root), slug, root)
+    page = apply_public_priorities(protected.sub(visit, page), slug, root)
+    if slug == "daily-horoscope":
+        page = apply_forecast_runtime(page, root)
+    return apply_public_route_css(page, slug, root)
 
 
 def apply_public_route_css(page, slug, root):
@@ -131,4 +134,24 @@ def apply_public_priorities(page, slug, root):
         if not first_font:
             raise ValueError("Missing native font preload insertion point")
         page = page[:first_font.start()] + preload + page[first_font.start():]
+    return page
+
+def apply_forecast_runtime(page, root):
+    """Load only the tested forecast runtime modules on this route.
+    Other panels open their canonical documents with the complete runtime.
+    """
+    item = json.loads((root / "assets/data/forecast-route-runtime-manifest.json").read_text())
+    for name, digest in ((item["source"], item["sourceSha256"]), (item["output"], item["sha256"])):
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{name} stale; run node scripts/build-forecast-route-runtime.mjs")
+    new_url = "/" + item["output"] + "?v=sha256-" + item["sha256"][:16]
+    page = re.sub(r'(\bsrc=")(?:/?assets/js/aq-native-runtime-7\.min\.js)(?:\?[^"]*)?(")', lambda m: m[1]+new_url+m[2], page)
+    if page.count(new_url) != 1:
+        raise ValueError("Missing or duplicated forecast-only runtime")
+    if 'id="aq-forecast-route-navigation"' not in page:
+        navigation = (root / "assets/js/forecast-route-navigation.js").read_text()
+        boot = '<script id="aq-forecast-route-navigation">' + navigation + '</script>'
+        page, count = re.subn(r'(<script id="aq-native-route">.*?</script>)', lambda m: m[1]+boot, page, count=1, flags=re.S)
+        if count != 1:
+            raise ValueError("Missing native forecast bootstrap")
     return page
