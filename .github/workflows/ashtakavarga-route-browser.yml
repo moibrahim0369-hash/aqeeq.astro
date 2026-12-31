@@ -1,0 +1,36 @@
+name: Ashtakavarga route exact regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'vedic-ashtakavarga/index.html'
+      - 'assets/js/native-ashtakavarga-date-selects.js'
+      - 'assets/js/vedic-ashtakavarga.js'
+      - 'tests/vedic-ashtakavarga.test.js'
+      - 'tests/ashtakavarga-route-regression.mjs'
+      - '.github/workflows/ashtakavarga-route-browser.yml'
+permissions:
+  contents: read
+jobs:
+  ashtakavarga-route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium test runner
+        run: |
+          npm install --prefix /tmp/aq-result-browser playwright@1.51.1
+          /tmp/aq-result-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify Parashari arithmetic, all native tables, unknown gate and edit/reset on mobile and desktop
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/aq-ashta-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break || sleep 1; done
+          node tests/vedic-ashtakavarga.test.js
+          node tests/ashtakavarga-route-regression.mjs
