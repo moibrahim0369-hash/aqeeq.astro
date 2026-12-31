@@ -93,3 +93,10 @@ test('forecast legacy navigation keeps its own tabs and opens the complete calcu
  assert.deepEqual(run('#matrix').messages,['/destiny-matrix/']);
  assert.deepEqual(run('#astro-maps/sidereal').messages,['/#astro-maps/sidereal']);
 });
+
+test('forecast shell no longer eagerly loads the unrelated matrix dataset or home hero',()=>{
+ const html=read('daily-horoscope/index.html');
+ assert.doesNotMatch(html,/destiny-matrix-data\.js\?v=202612091150/);
+ assert.match(html,/<img[^>]+class="hs-plate"[^>]+loading="lazy"[^>]+fetchpriority="low"/);
+ assert.match(read('index.html'),/destiny-matrix-data\.js\?v=202612091150/);
+});
