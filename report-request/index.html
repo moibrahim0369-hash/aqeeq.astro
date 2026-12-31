@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="same-origin">
+<title>طلب تقرير شخصي | عقيق أسترو</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/css/fonts-local.css">
+<link rel="stylesheet" href="/assets/css/report-request.css?v=1">
+<script src="/assets/js/vendor/supabase-umd.js" defer></script>
+<script type="module" src="/assets/js/report-request.mjs?v=1"></script>
+</head><body>
+<header class="rq-header"><a href="/">عقيق أسترو</a><a href="/#account">حسابي</a></header>
+<main class="rq">
+  <div class="rq-intro"><p class="rq-kicker">التقارير الشخصية</p><h1>اطلب التقرير واعرف السعر</h1>
+  <p>اختر التقرير، وسنراجع طلبك ونوضح لك السعر وطريقة التحويل قبل أن تدفع.</p></div>
+  <p id="rq-status" role="status" aria-live="polite">نتحقق من حسابك…</p>
+  <section id="rq-guest" class="rq-card" hidden>
+    <h2>سجّل الدخول أولًا</h2><p>سيبقى رقم الطلب وتفاصيله في حسابك وحدك.</p>
+    <a class="rq-action" href="/#account">انتقل إلى حسابي</a>
+    <button id="rq-reload" type="button" class="rq-secondary">سجّلت الدخول، أعد التحقق</button>
+  </section>
+  <section id="rq-signed" hidden>
+    <form id="rq-form" class="rq-card">
+      <label for="rq-product">التقرير المطلوب</label>
+      <select id="rq-product" name="product" required>
+        <option value="">اختر تقريرًا</option>
+        <option value="year-2027">تقرير 2027 بالفلك الفيدي</option>
+        <option value="karmic-tail">تقرير الذيل الكرمي</option>
+        <option value="life-path">تقرير مسار الحياة</option>
+      </select>
+      <button class="rq-action" type="submit" disabled>إرسال الطلب</button>
+      <p class="rq-note">إرسال الطلب لا يخصم أي مبلغ ولا يفتح التقرير.</p>
+    </form>
+    <section class="rq-orders" aria-labelledby="rq-list-title"><h2 id="rq-list-title">طلباتي</h2><div id="rq-list"></div></section>
+  </section>
+  <noscript>فعّل جافاسكريبت لفتح حسابك ومتابعة طلباتك.</noscript>
+</main><footer class="rq-footer"><a href="/">عقيق أسترو</a></footer>
+</body></html>

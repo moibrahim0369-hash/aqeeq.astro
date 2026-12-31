@@ -1,0 +1,23 @@
+:root{color-scheme:light;--ink:#342327;--muted:#6e5559;--wine:#65182f;--line:#d9c49b;--paper:#fffdf9}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#faf7f0;color:var(--ink);font:16px/1.7 'Cairo',system-ui,sans-serif}
+.rq-header,.rq-footer{background:var(--paper);padding:14px max(16px,calc((100% - 720px)/2));border-block-end:1px solid var(--line)}
+.rq-header{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
+.rq-header a:first-child{font-weight:800}
+a{color:var(--wine)}
+.rq{width:min(720px,calc(100% - 32px));margin:34px auto 48px}
+.rq-intro{border-block-end:1px solid var(--line);margin-block-end:18px;padding-block-end:15px}
+.rq-kicker{color:#755421;font-weight:700;margin:0}
+h1,h2,h3{color:var(--wine);line-height:1.4;margin:0 0 9px}h1{font-size:clamp(1.65rem,5vw,2.25rem)}h2{font-size:1.25rem}h3{font-size:1.1rem}
+.rq-card{display:grid;gap:12px;background:var(--paper);padding:clamp(16px,4vw,26px);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 22px #5c38120a;margin:10px 0 16px}
+.rq-card p{margin:0}.rq-note,#rq-status{color:var(--muted)}
+label{font-weight:800}input,select,button{font:inherit}
+input,select{min-height:46px;width:100%;border:1px solid #9f8977;color:var(--ink);background:white;border-radius:10px;padding:8px 12px}
+.rq-action,.rq-secondary{min-height:46px;align-self:start;justify-self:start;text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--wine);border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
+.rq-action{color:white;background:var(--wine)}.rq-secondary{background:transparent;color:var(--wine)}button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid #9a6819;outline-offset:3px}
+.rq-ref{font-family:ui-monospace,monospace;overflow-wrap:anywhere;unicode-bidi:isolate}
+.rq-order-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.rq-badge{color:var(--wine);background:#f2e7e9;border-radius:999px;padding:3px 10px;font-weight:700}
+.rq-quote{white-space:pre-line;overflow-wrap:anywhere}.rq-footer{text-align:center;border-block-start:1px solid var(--line)}
