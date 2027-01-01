@@ -9,6 +9,8 @@ on:
       - 'life-path/index.html'
       - 'life-path-compatibility/index.html'
       - 'tests/life-path-grouped-browser.cjs'
+      - 'tests/life-path-egyptian-browser.cjs'
+      - 'numerology-studio/readings/**'
       - '.github/workflows/life-path-grouped-browser.yml'
 jobs:
   grouped:
@@ -35,3 +37,6 @@ jobs:
           LP_EDITORIAL_BASELINE=/tmp/lp-editorial-baseline.js node tests/life-path-grouped-browser.cjs
       - name: Verify result profile against Karmic Tail, edit, new and export
         run: node tests/life-path-result-profile-browser.cjs
+
+      - name: Verify the full Egyptian layer for every Life Path
+        run: node tests/life-path-egyptian-browser.cjs

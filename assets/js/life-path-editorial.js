@@ -153,6 +153,73 @@
     }
   }
 
+  // The seven original, complete Egyptian chapters already exist as approved
+  // public per-number shards. Load only the calculated number, and only when
+  // its single comprehensive accordion is opened. Never touch compatibility,
+  // calculations, profile data, or the existing authored and legacy readings.
+  const egyptianPaths=new Set([1,2,3,4,5,6,7,8,9,11,22,33]);
+  const egyptianChapters=['core','love','money','body','karma','spirit','growth'];
+  const egyptianCache=new Map();
+  function loadEgyptian(n){
+    if(!egyptianPaths.has(n))return Promise.reject(Error('invalid life path'));
+    if(!egyptianCache.has(n)){
+      const version='numerology-studio-direct-v2';
+      egyptianCache.set(n,fetch('/numerology-studio/readings/'+n+'.json',{credentials:'same-origin'}).then(r=>{
+        if(!r.ok)throw Error('Egyptian reading unavailable');return r.json();
+      }).then(data=>{
+        if(!Array.isArray(data.records)||data.records.length!==egyptianChapters.length)throw Error('Egyptian reading incomplete');
+        return egyptianChapters.map(chapter=>{
+          const key='individual/studio-direct/'+n+'/'+chapter;
+          const matches=data.records.filter(r=>r.reading_key===key),r=matches[0],x=r?.payload;
+          if(matches.length!==1||r.source_version!==version||x?.schemaVersion!==1||x.locale!=='ar-EG'||x.status!=='approved'||x.readingKey!==key||x.sourceVersion!==version||typeof x.title!=='string'||!Array.isArray(x.blocks)||x.blocks.length<3||!x.blocks.every(b=>typeof b.heading==='string'&&Array.isArray(b.paragraphs)&&b.paragraphs.every(t=>typeof t==='string'&&t.trim()))||!Array.isArray(x.questions)||!x.questions.every(t=>typeof t==='string'))throw Error('invalid Egyptian chapter '+key);
+          return {chapter,...x};
+        });
+      }).catch(e=>{egyptianCache.delete(n);throw e}));
+    }
+    return egyptianCache.get(n);
+  }
+  function attachEgyptian(item,p,token){
+    if(p.section!=='main'||item.closest(selector)?.id!=='lpresult')return;
+    const out=item.closest(selector),n=plan.num(q(out,'.numbadge')?.textContent);
+    if(!egyptianPaths.has(n))return;
+    const valid=()=>states.get(item)===token&&token.w.isConnected&&plan.num(q(item.closest(selector),'.numbadge')?.textContent)===n;
+    const section=node('section','aq-life-eg-reading');section.dataset.lifePathEgyptian=String(n);
+    const heading=node('h3','aqm-g-h2','التشريح العميق بالعامية المصرية');heading.tabIndex=-1;heading.style.scrollMarginTop='160px';
+    const jump=node('button','aqm-inline-close','التشريح المصري ↓');jump.type='button';
+    jump.addEventListener('click',()=>{heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});});
+    const note=node('p','aq-life-reading-notice','قراءة تطبيقية لمسار حياتك تساعدك تفهم الأنماط والاختيارات، من غير أحكام ثابتة على حياتك.');
+    token.w.prepend(jump);token.w.append(section);
+    const render=()=>{
+      section.setAttribute('aria-busy','true');section.replaceChildren(heading,note,node('p','aq-life-reading-loading','جاري تحميل التشريح المصري…'));
+      loadEgyptian(n).then(chapters=>{
+        if(!valid())return;
+        section.replaceChildren(heading,note);
+        const norm=t=>String(t).replace(/\s+/g,' ').trim();
+        const seen=new Set(qa(token.w,'.aq-life-reading-block p:not(.aq-life-reading-label),.aq-life-reading-block li').map(t=>norm(t.textContent)));
+        for(const x of chapters){
+          const card=node('section','aq-life-reading-part');card.dataset.lifePathEgyptianChapter=x.chapter;
+          card.append(node('h4','aqm-slot-title',x.title));
+          for(const b of x.blocks){
+            const part=node('section','aq-life-reading-part');
+            if(b.heading)part.append(node('h5','aqm-g-h2',b.heading));
+            let count=0;
+            for(const t of b.paragraphs){const k=norm(t);if(!k||seen.has(k))continue;seen.add(k);part.append(node('p','aqm-g-p',t));count++}
+            if(count)card.append(part);
+          }
+          const questions=x.questions.filter(t=>{const k=norm(t);if(!k||seen.has(k))return false;seen.add(k);return true});
+          if(questions.length){const box=node('section','aq-life-reading-questions');box.append(node('h5','aqm-g-h2','أسئلة تراجع بيها نفسك'));const ul=node('ul','aq-life-question-list');for(const t of questions)ul.append(node('li','aqm-g-li',t));box.append(ul);card.append(box)}
+          section.append(card);
+        }
+        section.setAttribute('aria-busy','false');
+      }).catch(()=>{
+        if(!valid())return;
+        section.replaceChildren(heading,note,node('p','aq-life-reading-notice','تعذر تحميل التشريح المصري. القراءة الأساسية متاحة بالأعلى.'));
+        const retry=node('button','aqm-inline-close','إعادة تحميل التشريح المصري');retry.type='button';retry.addEventListener('click',render,{once:true});section.append(retry);section.setAttribute('aria-busy','false');
+      });
+    };
+    render();
+  }
+
   function paint(item,area,p,signature){
     const w=wrapper(area),token={signature,w,done:false};states.set(item,token);
     w.setAttribute('aria-busy','true');w.append(node('p','aq-life-reading-loading','جاري تحميل القراءة…'));
@@ -165,6 +232,7 @@
       const out=item.closest(selector);if(out)applyLegacy(out,item,p,token)
       for(const notice of p.notices||[])w.append(node('p','aq-life-reading-notice',notice));
       if(!w.children.length)w.append(node('p','aq-life-reading-notice','لا توجد قيمة محسوبة لهذا الموضع في خريطتك.'));
+      attachEgyptian(item,p,token);
     }).catch(()=>{
       if(!valid())return;token.done=true;w.replaceChildren(node('p','aq-life-reading-notice','تعذّر تحميل هذه القراءة. يمكنك إعادة المحاولة.'));
       w.setAttribute('aria-busy','false');const b=node('button','aqm-inline-close aq-life-retry','إعادة المحاولة');b.type='button';b.addEventListener('click',()=>paint(item,area,p,signature),{once:true});w.append(b);
