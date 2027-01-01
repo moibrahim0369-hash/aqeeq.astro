@@ -292,12 +292,14 @@
     const lifePathRoot = MASTER_NUMBERS.has(suppliedLifePath)
       ? MASTER_ROOTS[suppliedLifePath]
       : reduceNumber(suppliedLifePath, false).value;
+    // Transition ages are completed birthdays, not inclusive terminal ages.
+    // endAge remains the last completed integer age for existing renderers.
     const firstPeakEnd = 36 - lifePathRoot;
     const periods = [
-      { startAge: 0, endAge: firstPeakEnd, label: "من الميلاد حتى سن " + firstPeakEnd },
-      { startAge: firstPeakEnd + 1, endAge: firstPeakEnd + 9, label: "من سن " + (firstPeakEnd + 1) + " إلى " + (firstPeakEnd + 9) },
-      { startAge: firstPeakEnd + 10, endAge: firstPeakEnd + 18, label: "من سن " + (firstPeakEnd + 10) + " إلى " + (firstPeakEnd + 18) },
-      { startAge: firstPeakEnd + 19, endAge: null, label: "من سن " + (firstPeakEnd + 19) + " فصاعدًا" }
+      { startAge: 0, endAge: firstPeakEnd - 1, endAgeExclusive: firstPeakEnd, label: "من الميلاد حتى إتمام سن " + firstPeakEnd },
+      { startAge: firstPeakEnd, endAge: firstPeakEnd + 8, endAgeExclusive: firstPeakEnd + 9, label: "من سن " + firstPeakEnd + " إلى " + (firstPeakEnd + 8) },
+      { startAge: firstPeakEnd + 9, endAge: firstPeakEnd + 17, endAgeExclusive: firstPeakEnd + 18, label: "من سن " + (firstPeakEnd + 9) + " إلى " + (firstPeakEnd + 17) },
+      { startAge: firstPeakEnd + 18, endAge: null, endAgeExclusive: null, label: "من سن " + (firstPeakEnd + 18) + " فصاعدًا" }
     ];
 
     const pinnacleValues = [p1, p2, p3, p4];
@@ -340,7 +342,7 @@
       methodNotes: [
         "القيم الشهرية واليومية والسنوية تُختزل أولًا إلى رقم واحد.",
         "تُحفظ الأرقام الرئيسية 11 و22 و33 في عرض القمم، بينما تُستخدم جذورها في حساب العمر 36 − مسار الحياة، وفي القمة الثالثة (تُجمع جذور القمتين الأولى والثانية).",
-        "الفترات معروضة بأعمار صحيحة شاملة دون تداخل: القمة الأولى حتى نهاية العمر المحدد، ثم تبدأ القمة التالية في العمر الذي يليه."
+        "تبدأ القمة التالية عند إتمام عمر الانتقال (36 − جذر مسار الحياة)، ثم بعد 9 و18 سنة. تُعرض التحديات بجوار القمم كتقسيم عملي تقريبي؛ وقد تتداخل دلالاتها، والتحدي الثالث (الرئيسي) قد يمتد طوال الحياة."
       ]
     };
   }
