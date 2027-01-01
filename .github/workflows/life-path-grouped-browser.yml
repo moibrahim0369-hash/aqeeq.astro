@@ -43,8 +43,8 @@ jobs:
       - name: Verify result profile against Karmic Tail, edit, new and export
         run: node tests/life-path-result-profile-browser.cjs
 
-      - name: Verify the full Egyptian layer for every Life Path
-        run: node tests/life-path-egyptian-browser.cjs
-
       - name: Verify completed birthday transition in all four stages
         run: node tests/life-path-birthday-boundary-browser.cjs
+
+      - name: Verify the full Egyptian layer for every Life Path
+        run: node tests/life-path-egyptian-browser.cjs
