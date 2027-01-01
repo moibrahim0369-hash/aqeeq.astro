@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'assets/js/life-path-editorial.js'
+      - 'pinnacles_challenges.js'
+      - 'tests/life-path-birthday-boundary.test.cjs'
+      - 'tests/life-path-birthday-boundary-browser.cjs'
       - 'assets/js/chart-result-banner-life-path.js'
       - 'assets/css/life-path-result-profile.css'
       - 'tests/life-path-result-profile-browser.cjs'
@@ -25,7 +28,9 @@ jobs:
         with:
           node-version: '22'
       - name: Verify all 12 paths and compatibility plans
-        run: node tests/life-path-editorial-plan.test.cjs
+        run: |
+          node tests/life-path-editorial-plan.test.cjs
+          node --test tests/life-path-birthday-boundary.test.cjs
       - name: Install local browser
         run: |
           npm install --no-save playwright
@@ -37,6 +42,9 @@ jobs:
           LP_EDITORIAL_BASELINE=/tmp/lp-editorial-baseline.js node tests/life-path-grouped-browser.cjs
       - name: Verify result profile against Karmic Tail, edit, new and export
         run: node tests/life-path-result-profile-browser.cjs
+
+      - name: Verify completed birthday transition in all four stages
+        run: node tests/life-path-birthday-boundary-browser.cjs
 
       - name: Verify the full Egyptian layer for every Life Path
         run: node tests/life-path-egyptian-browser.cjs
