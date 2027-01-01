@@ -18,6 +18,9 @@ try{
  assert.deepEqual(result.stages.map(s=>s.map(x=>x.n)),[[5,9,5,11],[2,3,1,5]]);
  for(const s of result.stages){assert.equal(s.findIndex(x=>x.status==='current'),expected);assert.equal(s.filter(x=>x.status==='current').length,1);assert.deepEqual(s.map(x=>x.period),['من الميلاد حتى إتمام سن 28','من سن 28 إلى 36','من سن 37 إلى 45','من سن 46 فصاعدًا']);}
  for(const kind of ['pinnacle','challenge']){const c=p.locator('#lpresult [data-aq-life-group="'+kind+':'+expected+'"]');assert.ok(await c.count());assert.ok((await c.locator('.aqm-acc-subtitle').textContent()).includes(result.stages[0][expected].period));}
+ await p.locator('#lpresult .lptree-root svg.lpt-svg').waitFor({state:'visible'});
+ assert.deepEqual(await p.locator('#lpresult .lptree-root .lpt-p .lpt-lb').allTextContents(),['0–27','28–36','37–45','46+']);
+ assert.deepEqual(await p.locator('#lpresult .lptree-root .lpt-c .lpt-lb').allTextContents(),['0–27','28–36','37–45','46+']);
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
  console.log('PASS',date,'stage',expected+1,'width',width);await context.close();
  }

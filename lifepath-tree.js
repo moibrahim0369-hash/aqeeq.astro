@@ -31,7 +31,7 @@
     var nums = s.match(/\d+/g) || [];
     if (!nums.length) return '';
     if (/فصاعد|فصاعدًا|فما فوق|more/.test(s)) return nums[0] + '+';
-    if (/الميلاد|الولادة|birth/i.test(s)) return '0–' + nums[0];
+    if (/الميلاد|الولادة|birth/i.test(s)) return '0–' + (s.includes('إتمام') ? Math.max(0, Number(nums[0]) - 1) : nums[0]);
     return nums.length > 1 ? nums[0] + '–' + nums[1] : nums[0] + '';
   }
 
