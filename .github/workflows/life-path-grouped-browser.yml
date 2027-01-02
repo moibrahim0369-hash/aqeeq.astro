@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'assets/js/life-path-editorial.js'
+      - 'assets/js/aqeeq-identity-lifepath.js'
+      - 'tests/life-path-timeline-browser.cjs'
       - 'pinnacles_challenges.js'
       - 'tests/life-path-birthday-boundary.test.cjs'
       - 'tests/life-path-birthday-boundary-browser.cjs'
@@ -48,3 +50,6 @@ jobs:
 
       - name: Verify the full Egyptian layer for every Life Path
         run: node tests/life-path-egyptian-browser.cjs
+
+      - name: Check chronological timeline inside native date cycles
+        run: node tests/life-path-timeline-browser.cjs
