@@ -5,7 +5,8 @@
   const natalRoute = /^\/vedic-(?:chart|d1-rashi)\/?$/.test(location.pathname);
   if (!natalRoute) return;
   const groups = [
-    {title:'الخرائط المقسّمة الأساسية', note:'الخمسة عشر تقسيمًا المكملة لراشي ضمن مجموعة الخرائط الست عشرة.', keys:[2,3,4,7,9,10,12,16,20,24,27,30,40,45,60]},
+    {title:'ابدأ بسؤال', note:'اختر خريطة حسب الموضوع اللي يهمك، واقرأها جنب راشي D1.', keys:[9,10,2,12]},
+    {title:'الخرائط المقسّمة الأساسية', note:'افتح التقسيم المناسب بعد ما تراجع الكوكب والبيت المرتبطين بسؤالك في D1.', keys:[3,4,7,16,20,24,27,30,40,45,60]},
     {title:'تقسيمات إضافية', note:'عدسات إضافية معتمدة في محرك الموقع؛ تقاليد حسابها ليست موحدة بين المدارس.', keys:[5,6,8,11]}
   ];
   const names = {
@@ -54,7 +55,7 @@
         if (!details.open || slot.dataset.mounted==='1') return;
         slot.dataset.mounted='1';
         slot.replaceChildren();
-        if (!ch.known) {
+        if (!ch.known || !Number.isFinite(ch.asc)) {
           const note = make('p','aq-d1-varga-limit','هذه الخريطة تحتاج وقت ميلاد معلومًا لتحديد طالع التقسيم وبيوته. عدّل بيانات الميلاد إذا عرفت الوقت؛ نترك المواضع الشخصية غير محسوبة بدل إسنادها إلى ساعة مفترضة.');
           note.setAttribute('role','status');
           slot.append(note);
@@ -91,7 +92,7 @@
       box.dir='rtl';
       box.setAttribute('aria-label','الخرائط الفيدية المقسّمة');
       box.append(make('h3','aq-d1-vargas-title','خرائطك الفيدية المقسّمة'),make('p','aq-d1-vargas-lead','من بيانات الميلاد نفسها ونظام لاهيري والبيوت الكاملة. افتح أي تقسيم لتظهر خريطته ومواضعها وقراءتها هنا، دون إعادة إدخال البيانات. تبقى راشي D1 هي المرجع الأساسي.'));
-      if (!ch.known) box.append(make('p','aq-d1-varga-limit','وقت الميلاد غير معروف؛ يمكنك معرفة وظيفة كل تقسيم، لكن الرسم والبيوت المخصصة يحتاجان وقتًا معلومًا.'));
+      if (!ch.known || !Number.isFinite(ch.asc)) box.append(make('p','aq-d1-varga-limit','وقت الميلاد غير معروف؛ يمكنك معرفة وظيفة كل تقسيم، لكن الرسم والبيوت المخصصة يحتاجان وقتًا معلومًا.'));
       for (const g of groups) {
         const group=make('section','aq-d1-varga-group');
         group.append(make('h4','',g.title),make('p','aq-d1-varga-group-note',g.note));

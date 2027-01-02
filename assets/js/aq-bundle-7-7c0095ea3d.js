@@ -5227,7 +5227,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     /* راهو وكيتو بالعقدة المتوسطة (المعيار الكلاسيكي)؛ الحقيقية احتياط فقط لو المتوسطة غير موجودة */
     if (k === 'node') return body(ch, 'truenode'); return null; }
   function div(lon, n) {
-    var sg = Math.floor(norm(lon) / 30), pos = norm(lon) % 30, part = Math.min(n - 1, Math.floor(pos / (30 / n)));
+    var sg = Math.floor(norm(lon) / 30), pos = norm(lon) % 30, part = Math.min(n - 1, Math.floor(pos * n / 30 + 1e-11));
     var start;
     if (n === 1) return sg;                                   // D1 راشي: البرج نفسه
     if (n === 2) return ((sg % 2 === 0) === (part === 0)) ? 4 : 3; // D2 هورا: الفردي يبدأ بالأسد (الشمس) والزوجي بالسرطان (القمر)
@@ -5728,8 +5728,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function mount(host, ch, natal, only) {
     if (!host || !window.AqVedic) return;
-    var cur = only === undefined ? 1 : only, style = 's';
-    try { style = localStorage.getItem('aq-vedic-style') === 'n' ? 'n' : 's'; } catch (e) {}
+    var cur = only === undefined ? 1 : only, style = 'n';
+    try { style = localStorage.getItem('aq-vedic-style') === 's' ? 's' : 'n'; } catch (e) {}
     function draw() {
       var v = VARGAS.filter(function (x) { return x[0] === cur; })[0], map = build(ch, cur), title = 'مخطط ' + v[1] + ' · ' + v[2];
       var sig = v[4] ? map.items.filter(function (x) { return x.key === v[4]; })[0] : null;
@@ -6330,7 +6330,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function chName(k) { var c = CH[k]; return c[0] + ' (' + c[1] + ' · ' + c[2] + ')'; }
   var CHG = [['الأساس', ['1', 'moon', 'sun']], ['الحياة اليومية', ['2', '3', '4', '5', '6', '7']], ['المسار والعمق', ['8', '9', '10', '11', '12']], ['التخصص الدقيق', ['16', '20', '24', '27', '30', '40', '45', '60']]];
   var TIMET = ['dasha', 'pratyantar', 'ashtakavarga', 'shadbala', 'varshaphala', 'sade', 'lunar', 'year'];
-  var ALIAS = { birth: 'c:1', vargas: 'c:1', moonsun: 'c:moon' };
+  var ALIAS = { nak:'lunar', birth: 'c:1', vargas: 'c:1', moonsun: 'c:moon' };
   function tileOf(id) { return TILES.filter(function (t) { return t[0] === id; })[0]; }
   function desktopTilesHTML(admin) {
     var h = CHG.map(function (g, gi) {
@@ -6656,7 +6656,13 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       Array.prototype.slice.call(w.children).forEach(function (c) { result.insertBefore(c, w); });
       w.style.display = 'none'; w.dataset.vhG = 'misc';
     });
-    var kids = Array.prototype.slice.call(result.children);
+    result.__ch={};result.__sade=0;
+    result.querySelectorAll(':scope > section.eam-card:not(.vc-card)').forEach(function(card){
+      var title=card.querySelector('h4');if(!title)return;
+      var name=title.textContent,category=groupOf(name)||'c:1';
+      var fold=accEl(name,category==='dasha'?'dasha':'birth','',false,category);
+      title.remove();card.before(fold);fold.querySelector('.eam-acc-body').appendChild(card);
+    });var kids = Array.prototype.slice.call(result.children);
     kids.forEach(function (c) {
       if (c.classList.contains('eam-result-head')) c.dataset.vhG = 'hub c:1';
       else if (c.classList.contains('vx-top')) c.dataset.vhG = 'c:1';

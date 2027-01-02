@@ -80,8 +80,9 @@
   function body(ch, k) { var l = ch.bodies || []; for (var i = 0; i < l.length; i++) if (String(l[i].key).toLowerCase() === k) return l[i];
     /* راهو وكيتو بالعقدة المتوسطة (المعيار الكلاسيكي)؛ الحقيقية احتياط فقط لو المتوسطة غير موجودة */
     if (k === 'node') return body(ch, 'truenode'); return null; }
+  function lunarUnits(x){var u=norm(x)*3/10;return Math.min(108-1e-12,Math.abs(u-Math.round(u))<1e-12?Math.round(u):u)}
   function div(lon, n) {
-    var sg = Math.floor(norm(lon) / 30), pos = norm(lon) % 30, part = Math.min(n - 1, Math.floor(pos / (30 / n)));
+    var sg = Math.floor(norm(lon) / 30), pos = norm(lon) % 30, part = Math.min(n - 1, Math.floor(pos * n / 30 + 1e-11));
     var start;
     if (n === 1) return sg;                                   // D1 راشي: البرج نفسه
     if (n === 2) return ((sg % 2 === 0) === (part === 0)) ? 4 : 3; // D2 هورا: الفردي يبدأ بالأسد (الشمس) والزوجي بالسرطان (القمر)
@@ -117,7 +118,7 @@
   function dashas(moonLon, birthMs) {
     if (!Number.isFinite(moonLon) || !Number.isFinite(birthMs)) throw new RangeError("Invalid birth data");
     moonLon=((moonLon%360)+360)%360;
-    var seg = 360 / 27, n = Math.floor(moonLon / seg), frac = 1 - (moonLon % seg) / seg, i = n % 9;
+    var unit = lunarUnits(moonLon)/4, n = Math.floor(unit), frac = 1 - (unit - n), i = n % 9;
     var list = [], t = birthMs - YRS[i] * (1 - frac) * DAY;
     for (var k = 0; k < 9; k++) { var j = (i + k) % 9, len = YRS[j] * DAY; list.push({ lord: j, s: t, e: t + len }); t += len; }
     return list;
@@ -133,7 +134,7 @@
     var moon = body(ch, 'moon'); if (!moon) return;
     window.AqVedic.last = { ch: ch, natal: natal };
     var now = Date.now(), birthMs = (natal && isFinite(natal.utcMs)) ? natal.utcMs : (ch.jde - 2440587.5) * 864e5;
-    var n = Math.floor(moon.lon / (360 / 27)), pada = Math.floor((moon.lon % (360 / 27)) / (360 / 108)) + 1, nk = NK[n];
+    var u = Math.floor(lunarUnits(moon.lon)), n = Math.floor(u/4), pada = u%4 + 1, nk = NK[n];
     var h = '';
     h += '<section class="eam-card vx"><h4>منزلك القمري</h4><p><b>' + nk[0] + '</b> · القدم ' + pada + ' · قمرك في برج ' + SG[Math.floor(moon.lon / 30)] + ' · حاكم المنزل ' + LORDS[n % 9] + '</p><p>' + nk[1] + '</p></section>';
     var ds = dashas(moon.lon, birthMs), cm = cur(ds, now), ca = cur(antars(cm), now), tz = natal && natal.timeZone;

@@ -39,12 +39,11 @@
   var YONI_ENEMIES = [[0,8],[1,13],[2,11],[3,12],[4,10],[5,6],[7,9]];
   var LORD_ENEMIES = [['sun','venus'],['sun','saturn'],['moon','mercury'],['moon','venus'],['moon','saturn'],['mars','mercury'],['mars','saturn'],['jupiter','mercury'],['jupiter','venus']];
   function unorderedPair(pairs,a,b){return pairs.some(function(p){return (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a);});}
-  var MANGLIK_H = [1,2,4,7,8,12];
-  var MARS_OWN = [0,7];
   function norm(x){ return ((x % 360) + 360) % 360; }
   function sgn(l){ return Math.floor(norm(l)/30); }
-  function nak(l){ return Math.floor(norm(l)/(360/27)); }
-  function pada(l){ return Math.floor((norm(l)%(360/27))/(360/108)) + 1; }
+  function quarter(l){return Math.min(107,Math.floor(norm(l)*3/10+1e-12));}
+  function nak(l){return Math.floor(quarter(l)/4);}
+  function pada(l){return quarter(l)%4+1;}
   function h(x){ return Math.round(x*2)/2; }
   function has(a,v){ return a.indexOf(v) >= 0; }
   function dist(a,b){ return ((b-a)%12+12)%12 + 1; }
@@ -64,23 +63,39 @@
     p.manglik = manglik(p);
     return p;
   }
-  function manglik(p) {
-    var out = { present: false, level: 'none', from: [], cancel: [], house: p.marsHouse, fromMoon: p.marsFromMoon, signName: (p.marsSign == null ? null : SG[p.marsSign]) };
-    out.complete = p.marsHouse != null && p.marsFromMoon != null;
-    var a = has(MANGLIK_H, p.marsHouse), b = p.marsFromMoon != null && has(MANGLIK_H, p.marsFromMoon);
-    if (!a && !b) return out;
-    out.present = true;
-    if (a) out.from.push('المريخ في البيت ' + p.marsHouse + ' من الطالع');
-    if (b) out.from.push('المريخ في البيت ' + p.marsFromMoon + ' من القمر');
-    if (has(MARS_OWN, p.marsSign)) out.cancel.push('المريخ في برج حكمه (' + SG[p.marsSign] + ')');
-    if (p.marsSign === 9) out.cancel.push('المريخ في برج شرفه (الجدي)');
-    if (p.jupiterSign != null) {
-      var d = ((p.marsSign - p.jupiterSign + 12) % 12) + 1;
-      if (d === 1 || d === 5 || d === 7 || d === 9) out.cancel.push('المشتري ينظر إلى المريخ من ' + SG[p.jupiterSign]);
+  // Shared Lahiri whole-sign rule. Mirrored in both standalone builds and checked for parity.
+  function marsRule(sign, house, moonHouse, jupiter) {
+    var houses = [1,2,4,7,8,12], special = {1:[0],2:[2,5],4:[0,7],7:[3,9],8:[8,11],12:[1,6]};
+    var from = [], lines = [], cancel = [], refs = [];
+    var valid = Number.isInteger(sign) && sign >= 0 && sign < 12;
+    var complete = valid && house != null && moonHouse != null;
+    if (valid) {
+      lines.push('المريخ في ' + SG[sign] + '.');
+      [[house,'الطالع'],[moonHouse,'القمر']].forEach(function(pair){
+        var h=pair[0], ref=pair[1];
+        if (h == null) { lines.push('تعذّر العدّ من ' + ref + (ref==='الطالع' ? ' لغياب وقت ميلاد دقيق.' : '.')); return; }
+        var hit = houses.indexOf(h)!==-1;
+        lines.push('من ' + ref + ' · البيت ' + h + (hit ? ' ضمن بيوت الفحص.' : ' خارج بيوت الفحص.'));
+        if(hit){refs.push(ref);from.push('المريخ في البيت '+h+' من '+ref);}
+      });
+    } else lines.push('موضع المريخ غير متاح لهذا الحساب.');
+    if (refs.length) {
+      if (sign===0 || sign===7) cancel.push('المريخ في برج حكمه، '+SG[sign]+'.');
+      if (sign===9) cancel.push('المريخ في الجدي، برج شرفه.');
+      if ((special[house]||[]).indexOf(sign)!==-1) cancel.push('تأخذ هذه القراءة باستثناء المريخ في '+SG[sign]+' في البيت '+house+' من الطالع. يختلف هذا الاستثناء بين المدارس.');
+      if(jupiter!=null){
+        var d = (sign-jupiter+12)%12+1;
+        if(d===1) cancel.push('المشتري والمريخ في البرج نفسه، '+SG[sign]+'.');
+        if([5,7,9].indexOf(d)!==-1) cancel.push('ينظر المشتري من '+SG[jupiter]+' إلى المريخ بالنظرة '+({5:'الخامسة',7:'السابعة',9:'التاسعة'})[d]+'.');
+      }
     }
-    out.level = out.cancel.length ? 'soft' : (a && b ? 'full' : 'partial');
-    return out;
+    var level = !refs.length ? 'none' : cancel.length ? 'soft' : refs.length===2 ? 'full' : 'partial';
+    var label = !complete ? (refs.length ? 'مؤشر أولي من القمر' : 'الفحص غير مكتمل') :
+      ({none:'لم يظهر المؤشر',soft:'ظهر مع عامل تخفيف',full:'ظهر من الطالع والقمر',partial:'ظهر من '+refs[0]+' فقط'})[level];
+    return {present:refs.length>0,level:level,from:from,refs:refs,lines:lines,cancel:cancel,house:house,fromMoon:moonHouse,
+      signName:valid?SG[sign]:null,complete:complete,label:label};
   }
+  function manglik(p) { return marsRule(p.marsSign,p.marsHouse,p.marsFromMoon,p.jupiterSign); }
   function tara(a, b) {
     var c1 = count(a.nak, b.nak), c2 = count(b.nak, a.nak);
     var t1 = ((c1 - 1) % 9) + 1, t2 = ((c2 - 1) % 9) + 1;

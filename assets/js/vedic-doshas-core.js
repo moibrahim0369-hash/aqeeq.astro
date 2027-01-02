@@ -21,8 +21,9 @@
   }
   function setup(ch) {
     var P = {}, keys = ['sun','moon','mars','mercury','jupiter','venus','saturn','rahu','ketu'], i;
-    for (i = 0; i < keys.length; i++) { var l = bodyLon(ch, keys[i]); if (l != null) P[keys[i]] = { key: keys[i], lon: norm(l), sign: sgn(l), deg: norm(l) % 30 }; }
-    var known = !!ch.known && ch.asc != null, lag = known ? sgn(ch.asc) : null;
+    for (i = 0; i < keys.length; i++) { var l = bodyLon(ch, keys[i]); if (Number.isFinite(l)) P[keys[i]] = { key: keys[i], lon: norm(l), sign: sgn(l), deg: norm(l) % 30 }; }
+    if (!P.moon) return {P:P,known:false,lag:null};
+    var known = !!ch.known && Number.isFinite(ch.asc), lag = known ? sgn(ch.asc) : null;
     keys.forEach(function (k) { if (P[k]) { P[k].house = known ? (P[k].sign - lag + 12) % 12 + 1 : null; P[k].fromMoon = (P[k].sign - P.moon.sign + 12) % 12 + 1; } });
     return { P: P, known: known, lag: lag };
   }
@@ -37,20 +38,44 @@
   function inSigns(k, arr, S) { return arr.indexOf(S.P[k].sign) >= 0; }
   function res(present, lines, cancel, extra) { var o = { present: present, lines: lines || [], cancel: cancel || [] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
 
+  // Shared Lahiri whole-sign rule. Mirrored in both standalone builds and checked for parity.
+  function marsRule(sign, house, moonHouse, jupiter) {
+    var houses = [1,2,4,7,8,12], special = {1:[0],2:[2,5],4:[0,7],7:[3,9],8:[8,11],12:[1,6]};
+    var from = [], lines = [], cancel = [], refs = [];
+    var valid = Number.isInteger(sign) && sign >= 0 && sign < 12;
+    var complete = valid && house != null && moonHouse != null;
+    if (valid) {
+      lines.push('المريخ في ' + SG[sign] + '.');
+      [[house,'الطالع'],[moonHouse,'القمر']].forEach(function(pair){
+        var h=pair[0], ref=pair[1];
+        if (h == null) { lines.push('تعذّر العدّ من ' + ref + (ref==='الطالع' ? ' لغياب وقت ميلاد دقيق.' : '.')); return; }
+        var hit = houses.indexOf(h)!==-1;
+        lines.push('من ' + ref + ' · البيت ' + h + (hit ? ' ضمن بيوت الفحص.' : ' خارج بيوت الفحص.'));
+        if(hit){refs.push(ref);from.push('المريخ في البيت '+h+' من '+ref);}
+      });
+    } else lines.push('موضع المريخ غير متاح لهذا الحساب.');
+    if (refs.length) {
+      if (sign===0 || sign===7) cancel.push('المريخ في برج حكمه، '+SG[sign]+'.');
+      if (sign===9) cancel.push('المريخ في الجدي، برج شرفه.');
+      if ((special[house]||[]).indexOf(sign)!==-1) cancel.push('تأخذ هذه القراءة باستثناء المريخ في '+SG[sign]+' في البيت '+house+' من الطالع. يختلف هذا الاستثناء بين المدارس.');
+      if(jupiter!=null){
+        var d = (sign-jupiter+12)%12+1;
+        if(d===1) cancel.push('المشتري والمريخ في البرج نفسه، '+SG[sign]+'.');
+        if([5,7,9].indexOf(d)!==-1) cancel.push('ينظر المشتري من '+SG[jupiter]+' إلى المريخ بالنظرة '+({5:'الخامسة',7:'السابعة',9:'التاسعة'})[d]+'.');
+      }
+    }
+    var level = !refs.length ? 'none' : cancel.length ? 'soft' : refs.length===2 ? 'full' : 'partial';
+    var label = !complete ? (refs.length ? 'مؤشر أولي من القمر' : 'الفحص غير مكتمل') :
+      ({none:'لم يظهر المؤشر',soft:'ظهر مع عامل تخفيف',full:'ظهر من الطالع والقمر',partial:'ظهر من '+refs[0]+' فقط'})[level];
+    return {present:refs.length>0,level:level,from:from,refs:refs,lines:lines,cancel:cancel,house:house,fromMoon:moonHouse,
+      signName:valid?SG[sign]:null,complete:complete,label:label};
+  }
   function manglik(S) {
-    var BAD = [1,2,4,7,8,12], EXC = { 1:[0], 2:[2,5], 4:[0,7], 7:[3,9], 8:[8,11], 12:[1,6] };
-    var m = S.P.mars, lines = [], cancel = [], from = [];
-    var hl = S.known ? m.house : null, hm = m.fromMoon;
-    if (hl && BAD.indexOf(hl) >= 0) { from.push('الطالع'); lines.push('المريخ في البيت ' + hl + ' من طالعك (برج ' + SG[m.sign] + ').'); }
-    if (BAD.indexOf(hm) >= 0) { from.push('القمر'); lines.push('المريخ في البيت ' + hm + ' من قمرك (قمرك في ' + SG[S.P.moon.sign] + ').'); }
-    if (!from.length) return res(false, [S.known ? 'المريخ في البيت ' + hl + ' من الطالع وفي البيت ' + hm + ' من القمر، وكلاهما خارج البيوت الستة المعروفة.' : 'المريخ في البيت ' + hm + ' من قمرك، خارج البيوت المعروفة. (وقت الميلاد غير معروف فلم يُحسب من الطالع.)']);
-    if (inSigns('mars', [0,7,9], S)) cancel.push('المريخ في برج حكمه أو شرفه (' + SG[m.sign] + ')، وهذا من أشهر الأسباب التي تُخفف بها التقاليد الدوشا.');
-    if (hl && EXC[hl] && EXC[hl].indexOf(m.sign) >= 0) cancel.push('موضع المريخ في برج ' + SG[m.sign] + ' بهذا البيت من الاستثناءات المذكورة في الكتب.');
-    if (conj(S, 'jupiter', 'mars') || aspects(S, 'jupiter', 'mars')) cancel.push('المشتري يقترن بالمريخ أو ينظر إليه، وتعدّه الكتب موازنة للدوشا.');
-    if (conj(S, 'moon', 'mars') && false) cancel.push('');
-    var strength = from.length === 2 ? 'قوية' : 'خفيفة';
-    var present = cancel.length >= 2 ? 'partial' : (cancel.length === 1 && from.length === 1 ? 'partial' : true);
-    return res(present, lines, cancel, { strength: strength, from: from });
+    var mars=S.P.mars, r=marsRule(mars.sign,mars.house,mars.fromMoon,S.P.jupiter.sign);
+    r.from=r.refs;
+    r.strength=r.level==='soft'?'مخففة':r.level==='full'?'من مرجعين':r.present?'من مرجع واحد':'';
+    if(r.level==='soft') r.present='partial';
+    return r;
   }
   function kaalsarp(S) {
     var R = S.P.rahu.lon, ks = ['sun','moon','mars','mercury','jupiter','venus','saturn'], inside = 0, out = [];
@@ -133,8 +158,10 @@
     }
     if (conj(S, 'ketu', 'jupiter')) { L.push('كيتو مع المشتري في برج ' + SG[S.P.ketu.sign] + '.'); pts += 2; }
     if (conj(S, 'ketu', 'moon')) { L.push('كيتو مع القمر.'); }
-    var ak = ['sun','moon','mars','mercury','jupiter','venus','saturn'].sort(function (a, b) { return (S.P[b].deg) - (S.P[a].deg); })[0];
-    L.push('كوكب الروح (أتماكاراكا) هو ' + nm(ak) + ' بأعلى درجة داخل برجه (' + S.P[ak].deg.toFixed(1) + '°)، في برج ' + SG[S.P[ak].sign] + '.');
+    var ranks = ['sun','moon','mars','mercury','jupiter','venus','saturn'].sort(function (a, b) { return (S.P[b].deg) - (S.P[a].deg); });
+    var ak=ranks[0];
+    if(Math.abs(S.P[ak].deg-S.P[ranks[1]].deg)<1e-10){ak=null;L.push('تساوت أعلى درجتين، لذلك لم نرجّح أتماكاراكا.');}
+    else L.push('كوكب الروح (أتماكاراكا) هو ' + nm(ak) + ' بأعلى درجة داخل برجه (' + (Math.floor(S.P[ak].deg*100)/100).toFixed(2) + '°)، في برج ' + SG[S.P[ak].sign] + '.');
     return res(true, L, [], { score: pts, ak: ak });
   }
   /* اليوغا */
@@ -174,7 +201,7 @@
     return out;
   }
   function compute(ch) {
-    var S = setup(ch); if (!S.P.moon || !S.P.rahu || !S.P.sun) return null;
+    var S = setup(ch); if (Object.keys(S.P).length !== 9) return null;
     return { known: S.known, doshas: { manglik: manglik(S), kaalsarp: kaalsarp(S), pitru: pitru(S), guruchandal: guruchandal(S), grahan: grahan(S), shrapit: shrapit(S), kemadruma: kemadruma(S) }, moksha: moksha(S), yogas: yogas(S) };
   }
   var API = { compute: compute, setup: setup, SG: SG, NM: NM };

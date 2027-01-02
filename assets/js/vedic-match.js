@@ -140,15 +140,16 @@
       return '<li><b>' + mark + ' ' + esc(t.name) + '</b> · ' + esc(state) + '<br>' + esc(txt) + '</li>';
     }).join('') + '</ul>';
   }
-  function marsBody(r, A, B) {
-    var where = function (m) { return m.present ? m.from.join('، ') + ' · ' + (m.signName || '') : m.complete ? 'مفيش موضع ارتباط للمريخ.' : 'النتيجة من القمر فقط، والطالع غير محسوب.'; };
-    var h = '<p class="aqm-slot-p"><b>' + esc(A.name) + ':</b> ' + esc(where(r.manglik.a)) + '</p>' +
-      '<p class="aqm-slot-p"><b>' + esc(B.name) + ':</b> ' + esc(where(r.manglik.b)) + '</p>' +
-      '<p class="aqm-slot-p">' + esc(T.mars[r.manglik.pair]) + '</p>';
-    if (r.manglik.a.present) h += '<p class="aqm-slot-p">' + esc(A.name) + ': ' + esc(T.mars[r.manglik.a.level]) + '</p>';
-    if (r.manglik.b.present) h += '<p class="aqm-slot-p">' + esc(B.name) + ': ' + esc(T.mars[r.manglik.b.level]) + '</p>';
-    if (!A.known || !B.known) h += '<p class="aqm-slot-p">وقت الميلاد مش معروف لطرف، فالمريخ اتحسب من برج القمر.</p>';
-    return h;
+  function marsReport(m,name) {
+    return '<div class="aq-mars-person"><b>'+esc(name)+' · '+esc(m.label)+'</b><p>'+esc(m.lines.join(' '))+'</p>'+
+      (m.cancel.length?'<p><b>عوامل التخفيف</b> '+esc(m.cancel.join(' '))+'</p>':m.present?'<p>لم يظهر عامل تخفيف ضمن القواعد المستخدمة.</p>':'')+'</div>';
+  }
+  function marsBody(r,A,B) {
+    var m=r.manglik;
+    return '<p>البيوت التي نفحصها هي ١ و٢ و٤ و٧ و٨ و١٢، بالعدّ من الطالع ومن القمر في خريطة الميلاد. بعض المدارس تضيف الزهرة، ولا تدخل هنا في الحساب.</p>'+
+      marsReport(m.a,A.name)+marsReport(m.b,B.name)+
+      '<p>'+esc(m.a.complete&&m.b.complete?T.mars[m.pair]:'بيانات أحد الطرفين غير مكتملة. لا يمكن المقارنة بين المؤشرين.')+'</p>'+
+      '<p>التخفيف لا يلغي الموضع. راجعا البيت السابع وحاكمه والزهرة ونافامشا قبل استنتاج ما يعنيه للعلاقة.</p>';
   }
   function render(A, B) {
     var r = C.compute(A, B);
