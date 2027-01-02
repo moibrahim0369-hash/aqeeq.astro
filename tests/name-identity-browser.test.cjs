@@ -76,6 +76,14 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  // Native Life Path: the ten prior topics now live as sections in two existing accordions.
  await page.goto(base+'/life-path/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#lpform');
+ const modes=page.locator('#lifepath nav[data-aq-num-nav]');
+ for(const width of [320,390,1280]){
+  await page.setViewportSize({width,height:900});await modes.waitFor({state:'visible'});
+  assert.equal(await modes.locator('.lpm-mode').count(),6);assert.equal(await modes.locator('.lpm-mode.is-on').count(),1);
+  assert.match(await modes.locator('.lpm-mode.is-on').innerText(),/الفيثاغورسي/);
+  for(const href of ['/vedic-numerology/','/numerology-place/','/numerology-business/','/name-identity/'])assert.equal(await modes.locator('a[href="'+href+'"]').count(),1);
+  assert(await modes.evaluate(n=>{const r=n.getBoundingClientRect(),f=document.getElementById('lpform').getBoundingClientRect();return r.bottom<=f.top+3&&n.scrollWidth<=n.clientWidth+2;}),'Native modes above form without overflow');
+ }
  await page.evaluate(()=>{const form=document.getElementById('lpform'),n=document.getElementById('lp-name'),d=document.getElementById('lp-date');n.value='اختبار';d.value='1996-06-14';for(const el of [n,d]){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}form.requestSubmit(form.querySelector('button[type=submit]'));});
  const lp=page.locator('#aq-lpi-results'),date=page.locator('#aq-lpi-date-results');
  await lp.waitFor({state:'attached',timeout:25000});await date.waitFor({state:'attached'});
