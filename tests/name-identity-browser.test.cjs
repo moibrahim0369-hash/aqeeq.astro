@@ -80,6 +80,7 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  for(const width of [320,390,1280]){
   await page.setViewportSize({width,height:900});await modes.waitFor({state:'visible'});
   assert.equal(await modes.locator('.lpm-mode').count(),6);assert.equal(await modes.locator('.lpm-mode.is-on').count(),1);
+  assert.equal(await modes.evaluate(n=>getComputedStyle(n).gridTemplateColumns.trim().split(/\s+/).length),width<=600?2:3);
   assert.match(await modes.locator('.lpm-mode.is-on').innerText(),/الفيثاغورسي/);
   for(const href of ['/vedic-numerology/','/numerology-place/','/numerology-business/','/name-identity/','/life-path-compatibility/'])assert.equal(await modes.locator('a[href="'+href+'"]').count(),1);
   assert(await modes.evaluate(n=>{const r=n.getBoundingClientRect(),f=document.getElementById('lpform').getBoundingClientRect();return r.bottom<=f.top+3&&n.scrollWidth<=n.clientWidth+2;}),'Native modes above form without overflow');
