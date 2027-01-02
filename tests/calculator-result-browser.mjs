@@ -113,8 +113,15 @@ async function test([route,formId,outId,title,wantsPlace]){
   const actual=await card.locator('h2').first().innerText();
   if(/^(رجوع|عودة|الخلف)$/.test(actual)||title&&!actual.includes(title))throw Error('Unexpected title: '+actual);
   if(await card.count()!==1)throw Error('Duplicate result banners');
-  if(await card.locator('.aqrb-matrix-profile').count()!==1)throw Error('Missing compact profile');
-  const summary=await card.locator('.aqrb-matrix-details').innerText();
+  // Life Path uses the dedicated, previously approved Karmic-Tail-style
+  // report profile instead of the generic Matrix profile since its redesign.
+  const personalProfile=route==='life-path'?card.locator('.aqrb-lp-facts'):card.locator('.aqrb-matrix-profile');
+  if(await personalProfile.count()!==1)throw Error('Missing compact profile');
+  if(route==='life-path'){
+   if(await personalProfile.locator(':scope > div').count()!==3||!await card.evaluate(n=>n.classList.contains('aqrb-lp-report')))throw Error('Life Path result lost its three full-width personal facts');
+   if(!(await personalProfile.innerText()).includes('رقم مسار الحياة'))throw Error('Life Path result lost its calculated number');
+  }
+  const summary=await (route==='life-path'?personalProfile:card.locator('.aqrb-matrix-details')).innerText();
   if(!summary.includes('تاريخ الميلاد')||!summary.includes('1996'))throw Error('Birth date missing: '+summary);
   if(wantsPlace&&outId!=='result'&&!summary.includes('مكان الميلاد'))throw Error('Selected place missing: '+JSON.stringify(info));
   for(const action of ['edit','new','download'])if(!await card.locator('[data-aqrb-action="'+action+'"]').first().isVisible())throw Error('Missing action '+action);
