@@ -5226,6 +5226,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   function body(ch, k) { var l = ch.bodies || []; for (var i = 0; i < l.length; i++) if (String(l[i].key).toLowerCase() === k) return l[i];
     /* راهو وكيتو بالعقدة المتوسطة (المعيار الكلاسيكي)؛ الحقيقية احتياط فقط لو المتوسطة غير موجودة */
     if (k === 'node') return body(ch, 'truenode'); return null; }
+  function lunarUnits(x){var u=norm(x)*3/10;return Math.min(108-1e-12,Math.abs(u-Math.round(u))<1e-12?Math.round(u):u)}
   function div(lon, n) {
     var sg = Math.floor(norm(lon) / 30), pos = norm(lon) % 30, part = Math.min(n - 1, Math.floor(pos * n / 30 + 1e-11));
     var start;
@@ -5255,12 +5256,15 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     return (start + part) % 12;
   }
   function dt(ms, timeZone) { var options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }; if (timeZone) options.timeZone = timeZone; try { return new Intl.DateTimeFormat('ar-EG', options).format(new Date(ms)); } catch (e) { return new Date(ms).toLocaleString('ar-EG', options); } }
-  function dashas(moonLon, birthMs) {
+  function dashas(moonLon, birthMs, through) {
     if (!Number.isFinite(moonLon) || !Number.isFinite(birthMs)) throw new RangeError("Invalid birth data");
     moonLon=((moonLon%360)+360)%360;
-    var seg = 360 / 27, n = Math.floor(moonLon / seg), frac = 1 - (moonLon % seg) / seg, i = n % 9;
+    var unit = lunarUnits(moonLon)/4, n = Math.floor(unit), frac = 1 - (unit - n), i = n % 9;
     var list = [], t = birthMs - YRS[i] * (1 - frac) * DAY;
-    for (var k = 0; k < 9; k++) { var j = (i + k) % 9, len = YRS[j] * DAY; list.push({ lord: j, s: t, e: t + len }); t += len; }
+    // The first maha starts before birth. Include the next cycle if the requested date needs it.
+    var count = Number.isFinite(through) ? 9 * Math.max(1, Math.floor((through-t)/(120*DAY))+1) : 9;
+    if (count > 9000) throw new RangeError("Invalid date");
+    for (var k = 0; k < count; k++) { var j = (i + k) % 9, len = YRS[j] * DAY; list.push({ lord: j, s: t, e: t + len }); t += len; }
     return list;
   }
   function antars(m) {
@@ -5274,16 +5278,16 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var moon = body(ch, 'moon'); if (!moon) return;
     window.AqVedic.last = { ch: ch, natal: natal };
     var now = Date.now(), birthMs = (natal && isFinite(natal.utcMs)) ? natal.utcMs : (ch.jde - 2440587.5) * 864e5;
-    var n = Math.floor(moon.lon / (360 / 27)), pada = Math.floor((moon.lon % (360 / 27)) / (360 / 108)) + 1, nk = NK[n];
+    var u = Math.floor(lunarUnits(moon.lon)), n = Math.floor(u/4), pada = u%4 + 1, nk = NK[n];
     var h = '';
     h += '<section class="eam-card vx"><h4>منزلك القمري</h4><p><b>' + nk[0] + '</b> · القدم ' + pada + ' · قمرك في برج ' + SG[Math.floor(moon.lon / 30)] + ' · حاكم المنزل ' + LORDS[n % 9] + '</p><p>' + nk[1] + '</p></section>';
-    var ds = dashas(moon.lon, birthMs), cm = cur(ds, now), ca = cur(antars(cm), now), tz = natal && natal.timeZone;
+    var ref = Math.max(now,birthMs), ds = dashas(moon.lon, birthMs,ref), cm = cur(ds, ref), ca = cur(antars(cm), ref), tz = natal && natal.timeZone;
     var asc = ch.known ? Math.floor(ch.asc / 30) : null;
     var hs = function (b) { return asc === null || !b ? null : ((Math.floor(b.lon / 30) - asc + 12) % 12); };
     var lordKey = ['node', 'venus', 'sun', 'moon', 'mars', 'node', 'jupiter', 'saturn', 'mercury'][ca.lord];
     var lb = body(ch, lordKey); if (lb && ca.lord === 0) lb = { lon: norm(lb.lon + 180) };
     var lh = hs(lb);
-    var yr = '<p>أنت الآن في فترة ' + LORDS[cm.lord] + ' الكبرى، وفي داخلها فترة ' + LORDS[ca.lord] + ' الصغرى، من ' + dt(ca.s, tz) + ' إلى ' + dt(ca.e, tz) + '.</p><p>' + LT[ca.lord] + '</p>';
+    var yr = (now<birthMs?'<p>عند الميلاد تبدأ القراءة بفترة ':'<p>أنت الآن في فترة ') + LORDS[cm.lord] + ' الكبرى، وفي داخلها فترة ' + LORDS[ca.lord] + ' الصغرى، من ' + dt(ca.s, tz) + ' إلى ' + dt(ca.e, tz) + '.</p><p>' + LT[ca.lord] + '</p>';
     if (lh !== null) {
       yr += '<p>' + (ca.lord === 0 ? 'كيتو' : ca.lord === 5 ? 'راهو' : LORDS[ca.lord]) + ' في بيتك ' + (lh + 1) + ': ' + HT[lh] + '</p>';
     } else yr += '<p class="eam-note">وقت الميلاد غير معروف، لذلك لا نقدر نحدد البيت الذي تعمل فيه هذه الفترة.</p>';
@@ -5303,7 +5307,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     if (window.AqVedicChart) window.AqVedicChart.mount(top.querySelector('#vx-vargas'), ch, natal);
     if (window.AqeeqGender) window.AqeeqGender.apply(box, natal && natal.gender);
   }
-  window.AqVedic = { T: { NK: NK, LT: LT, HT: HT, SS: SS, LORDS: LORDS, SG: SG }, render: render, div: div, dashas: dashas, antars: antars, current: cur };
+  window.AqVedic = { T: { NK: NK, LT: LT, HT: HT, SS: SS, LORDS: LORDS, SG: SG }, render: render, div: div, lunarUnits: lunarUnits, dashas: dashas, antars: antars, current: cur };
 })();
 
 ;
@@ -5694,7 +5698,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var parts = [], dg = dignity(x), T = window.AqVedic && window.AqVedic.T, d1 = map.n === 1 || map.n === 'moon' || map.n === 'sun';
     if (d1 && x.lon != null) {
       parts.push('<i class="vc-dg">' + degTxt(x.lon) + '</i>');
-      var u = 360 / 27, ni = Math.floor(x.lon / u) % 27, pd = Math.floor((x.lon % u) / (u / 4)) + 1;
+      var u = Math.floor(window.AqVedic.lunarUnits(x.lon)), ni = Math.floor(u/4), pd = u%4 + 1;
       if (T && T.NK && T.NK[ni]) parts.push('<i class="vc-nk">' + T.NK[ni][0] + ' · ' + pd + '</i>');
     }
     if (d1 && x.lon != null && COMB[x.key]) {
@@ -5728,8 +5732,8 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
   }
   function mount(host, ch, natal, only) {
     if (!host || !window.AqVedic) return;
-    var cur = only === undefined ? 1 : only, style = 'n';
-    try { style = localStorage.getItem('aq-vedic-style') === 's' ? 's' : 'n'; } catch (e) {}
+    var cur = only === undefined ? 1 : only, style = 's';
+    try { style = localStorage.getItem('aq-vedic-style') === 'n' ? 'n' : 's'; } catch (e) {}
     function draw() {
       var v = VARGAS.filter(function (x) { return x[0] === cur; })[0], map = build(ch, cur), title = 'مخطط ' + v[1] + ' · ' + v[2];
       var sig = v[4] ? map.items.filter(function (x) { return x.key === v[4]; })[0] : null;
@@ -5821,7 +5825,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var moon = (L.ch.bodies || []).filter(function (b) { return b.key === 'moon'; })[0];
     var birth = L.natal && Number.isFinite(L.natal.utcMs) ? L.natal.utcMs : (L.ch.jde - 2440587.5) * 864e5;
     if (!moon || !Number.isFinite(birth)) { box.textContent = 'تعذر حساب الفترات من بيانات الميلاد.'; return box; }
-    var ds = V.dashas(moon.lon, birth), names = V.T.LORDS, mi = 0, ai = 0;
+    var ds = V.dashas(moon.lon, birth, Date.now()), names = V.T.LORDS, mi = 0, ai = 0;
     var local = 'UTC'; try { local = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { }
     var zone = local;
     box.innerHTML = '<p class="vpd-lead">الفترة الكبرى، وداخلها الصغرى، ثم الفترات الدقيقة التسع. اختر أي فترة لتتصفح توقيتها كاملًا.</p>' +
@@ -6428,7 +6432,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
     var ch = L.ch, natal = L.natal, T = V.T, moonB = (ch.bodies || []).filter(function (b) { return String(b.key).toLowerCase() === 'moon'; })[0];
     var birthMs = natal && isFinite(natal.utcMs) ? natal.utcMs : (ch.jde - 2440587.5) * 864e5;
     if (ms < birthMs) return '<p class="vh-tm-err">هذا التاريخ قبل ميلادك، اختر تاريخًا بعده.</p>';
-    var ds = V.dashas(moonB.lon, birthMs), maha = pick(ds, ms);
+    var ds = V.dashas(moonB.lon, birthMs, ms), maha = pick(ds, ms);
     if (!maha) return '<p class="vh-tm-err">هذا التاريخ خارج دورة الفترات المحسوبة (120 سنة).</p>';
     var an = V.antars(maha), ant = pick(an, ms), pr = V.pratyantars(ant), pra = pick(pr, ms);
     var tch = E.engineChart(ms, natal), off = E.ayanamsa(tch.jde), norm = E.norm;
@@ -6656,7 +6660,7 @@ return{validate:validate,get:get,fields:FIELDS,keys:KEYS};
       Array.prototype.slice.call(w.children).forEach(function (c) { result.insertBefore(c, w); });
       w.style.display = 'none'; w.dataset.vhG = 'misc';
     });
-    result.__ch={};result.__sade=0;
+    result.__ch={};result.__sade=0;result.__fillSade=fillSade;
     result.querySelectorAll(':scope > section.eam-card:not(.vc-card)').forEach(function(card){
       var title=card.querySelector('h4');if(!title)return;
       var name=title.textContent,category=groupOf(name)||'c:1';

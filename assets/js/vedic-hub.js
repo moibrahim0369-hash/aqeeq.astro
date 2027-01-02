@@ -193,7 +193,7 @@
     var ch = L.ch, natal = L.natal, T = V.T, moonB = (ch.bodies || []).filter(function (b) { return String(b.key).toLowerCase() === 'moon'; })[0];
     var birthMs = natal && isFinite(natal.utcMs) ? natal.utcMs : (ch.jde - 2440587.5) * 864e5;
     if (ms < birthMs) return '<p class="vh-tm-err">هذا التاريخ قبل ميلادك، اختر تاريخًا بعده.</p>';
-    var ds = V.dashas(moonB.lon, birthMs), maha = pick(ds, ms);
+    var ds = V.dashas(moonB.lon, birthMs, ms), maha = pick(ds, ms);
     if (!maha) return '<p class="vh-tm-err">هذا التاريخ خارج دورة الفترات المحسوبة (120 سنة).</p>';
     var an = V.antars(maha), ant = pick(an, ms), pr = V.pratyantars(ant), pra = pick(pr, ms);
     var tch = E.engineChart(ms, natal), off = E.ayanamsa(tch.jde), norm = E.norm;
@@ -417,7 +417,7 @@
       Array.prototype.slice.call(w.children).forEach(function (c) { result.insertBefore(c, w); });
       w.style.display = 'none'; w.dataset.vhG = 'misc';
     });
-    result.__ch={};result.__sade=0;
+    result.__ch={};result.__sade=0;result.__fillSade=fillSade;
     result.querySelectorAll(':scope > section.eam-card:not(.vc-card)').forEach(function(card){
       var title=card.querySelector('h4');if(!title)return;
       var name=title.textContent,category=groupOf(name)||'c:1';

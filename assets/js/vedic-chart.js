@@ -212,7 +212,7 @@
     var parts = [], dg = dignity(x), T = window.AqVedic && window.AqVedic.T, d1 = map.n === 1 || map.n === 'moon' || map.n === 'sun';
     if (d1 && x.lon != null) {
       parts.push('<i class="vc-dg">' + degTxt(x.lon) + '</i>');
-      var u = 360 / 27, ni = Math.floor(x.lon / u) % 27, pd = Math.floor((x.lon % u) / (u / 4)) + 1;
+      var u = Math.floor(window.AqVedic.lunarUnits(x.lon)), ni = Math.floor(u/4), pd = u%4 + 1;
       if (T && T.NK && T.NK[ni]) parts.push('<i class="vc-nk">' + T.NK[ni][0] + ' · ' + pd + '</i>');
     }
     if (d1 && x.lon != null && COMB[x.key]) {
@@ -246,8 +246,8 @@
   }
   function mount(host, ch, natal, only) {
     if (!host || !window.AqVedic) return;
-    var cur = only === undefined ? 1 : only, style = 'n';
-    try { style = localStorage.getItem('aq-vedic-style') === 's' ? 's' : 'n'; } catch (e) {}
+    var cur = only === undefined ? 1 : only, style = 's';
+    try { style = localStorage.getItem('aq-vedic-style') === 'n' ? 'n' : 's'; } catch (e) {}
     function draw() {
       var v = VARGAS.filter(function (x) { return x[0] === cur; })[0], map = build(ch, cur), title = 'مخطط ' + v[1] + ' · ' + v[2];
       var sig = v[4] ? map.items.filter(function (x) { return x.key === v[4]; })[0] : null;

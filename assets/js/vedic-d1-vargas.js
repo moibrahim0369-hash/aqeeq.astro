@@ -5,8 +5,7 @@
   const natalRoute = /^\/vedic-(?:chart|d1-rashi)\/?$/.test(location.pathname);
   if (!natalRoute) return;
   const groups = [
-    {title:'ابدأ بسؤال', note:'اختر خريطة حسب الموضوع اللي يهمك، واقرأها جنب راشي D1.', keys:[9,10,2,12]},
-    {title:'الخرائط المقسّمة الأساسية', note:'افتح التقسيم المناسب بعد ما تراجع الكوكب والبيت المرتبطين بسؤالك في D1.', keys:[3,4,7,16,20,24,27,30,40,45,60]},
+    {title:'الخرائط المقسّمة الأساسية', note:'الخمسة عشر تقسيمًا المكملة لراشي ضمن مجموعة الخرائط الست عشرة.', keys:[2,3,4,7,9,10,12,16,20,24,27,30,40,45,60]},
     {title:'تقسيمات إضافية', note:'عدسات إضافية معتمدة في محرك الموقع؛ تقاليد حسابها ليست موحدة بين المدارس.', keys:[5,6,8,11]}
   ];
   const names = {
@@ -55,7 +54,7 @@
         if (!details.open || slot.dataset.mounted==='1') return;
         slot.dataset.mounted='1';
         slot.replaceChildren();
-        if (!ch.known || !Number.isFinite(ch.asc)) {
+        if (!ch.known) {
           const note = make('p','aq-d1-varga-limit','هذه الخريطة تحتاج وقت ميلاد معلومًا لتحديد طالع التقسيم وبيوته. عدّل بيانات الميلاد إذا عرفت الوقت؛ نترك المواضع الشخصية غير محسوبة بدل إسنادها إلى ساعة مفترضة.');
           note.setAttribute('role','status');
           slot.append(note);
@@ -64,6 +63,7 @@
         if (precision.has(n)) {
           slot.append(make('p','aq-d1-varga-limit','الرسم من وقت الميلاد المدخل. القراءة الدقيقة مشروطة بفحص الاستقرار داخل هامش الدقة، من قسم القراءة أدناه.'));
         }
+        boundary(slot,ch,n);
         const inner = make('section','eam-card vx vc-card aq-d1-varga-chart');
         slot.append(inner);
         try {
@@ -86,13 +86,171 @@
       details.addEventListener('toggle',open);
       return details;
     }
+    function boundary(box,ch,n) {
+      const map=engine.build(ch,n), div=window.AqVedic.div;
+      const items=map.items.slice();
+      if (map.basis==='asc') items.unshift({name:'الطالع',lon:ch.asc});
+      const near=items.filter(x=>Number.isFinite(x.lon)&&div(x.lon-15/3600,n)!==div(x.lon+15/3600,n));
+      if (near.length) box.append(make('p','aq-d1-varga-limit','قريب من حدّ التقسيم بفارق ١٥ ثانية قوسية أو أقل · '+near.map(x=>x.name).join('، ')+'. راجع دقة وقت الميلاد، ففرق صغير في الدرجة قد يغيّر البرج هنا.'));
+    }
+    function workspace(stage,ch,natal,box) {
+      const root=stage.closest('#eam-result'), primary=stage.querySelector(':scope > .vc-card');
+      if (!root||!primary) return;
+      const V=window.AqVedic, map=engine.build(ch,1), moon=map.items.find(x=>x.key==='moon');
+      if (!moon) return;
+      const known=map.basis==='asc', birth=natal?.utcMs, now=Date.now(), ref=Math.max(now,birth);
+      const heading=make('header','aq-v-entry');
+      const nav=make('nav','aq-v-nav');
+      nav.setAttribute('aria-label','أقسام خريطتك الفيدية');
+      const facts=make('dl','aq-v-facts');
+      const fact=(name,value)=>{
+        const cell=make('div');cell.append(make('dt','',name),make('dd','',value));facts.append(cell);
+      };
+      const quarter=Math.floor(V.lunarUnits(moon.lon));
+      fact('الطالع',known?V.T.SG[map.lagna]:'الوقت مطلوب');
+      fact('برج القمر',V.T.SG[moon.sign]);
+      fact('المنزل القمري',V.T.NK[Math.floor(quarter/4)][0]+' · '+(quarter%4+1));
+      heading.append(facts,nav);
+      const tip=make('p','aq-v-intro');
+      heading.append(tip);
+      if(!known)heading.append(make('p','aq-d1-varga-limit','الوقت غير معروف. نبدأ الرسم من القمر، وتبقى فتراته تقديرية. يلزم وقت الميلاد لحساب الطالع وبيوت التقسيمات.'));
+      const extra=make('section','aq-v-more'), periods=make('section','aq-v-periods'), patterns=make('section','aq-v-patterns');
+      const extrasTitle=make('h3','','تفاصيل إضافية');
+      extra.append(extrasTitle);
+      const near=make('div','aq-v-edge');
+      boundary(near,ch,1);
+      stage.prepend(heading,near);
+      stage.append(extra,periods,patterns);
+      const options=[
+        ['birth','خريطة الميلاد','ابدأ بالطالع والقمر، ثم افتح مواضع الكواكب تحت الرسم. الشمالي يثبّت البيوت والجنوبي يثبّت الأبراج، والحساب واحد.'],
+        ['vargas','التقسيمات','اختر موضوعًا أو افتح أي تقسيم من القائمة. يمكنك الرجوع إلى خريطة الميلاد في أي وقت.'],
+        ['periods','الفترات','الداشا تبدأ من منزل القمر وقت الميلاد. سادي ساتي تتبع حركة زحل حول برج قمر الميلاد.'],
+        ['patterns','الكارما والدوشا','هذه مؤشرات في خريطة الميلاد. افتح كل مؤشر لتعرف سبب النتيجة وعوامل التخفيف. تواريخ العبور والداشا في تبويب الفترات.']
+      ];
+      function select(id){
+        stage.dataset.view=id;
+        for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.view===id));
+        tip.textContent=options.find(x=>x[0]===id)[2];
+        near.hidden=primary.hidden=extra.hidden=id!=='birth';
+        box.hidden=id!=='birth'&&id!=='vargas';
+        periods.hidden=id!=='periods';
+        patterns.hidden=id!=='patterns';
+      }
+      for (const [id,label] of options){
+        const b=make('button','',label);
+        b.type='button';b.dataset.view=id;
+        b.addEventListener('click',()=>select(id));nav.append(b);
+      }
+      const current=make('section','aq-v-now');
+      current.append(make('h3','',birth>now?'الداشا عند الميلاد':'الداشا الحالية'));
+      if(Number.isFinite(ref)) {
+        const find=arr=>arr.find(p=>p.s<=ref&&ref<p.e);
+        const m=find(V.dashas(moon.lon,birth,ref)), a=m&&find(V.antars(m)), p=a&&find(V.antars(a));
+        if(p){
+          const zone=natal.timeZone||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+          const fmt=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:zone});
+          const list=make('ol','aq-v-track');
+          [m,a,p].forEach((part,i)=>{
+            const row=make('li');
+            row.append(make('span','',['الكبرى · ماها','الفرعية · أنتر','الدقيقة · براتيانتر'][i]),make('b','',V.T.LORDS[part.lord]));
+            const date=make('small');
+            for(const [key,label] of [['s','من '],['e','حتى ']]){
+              const time=make('time','',label+fmt.format(part[key]));
+              time.dateTime=new Date(part[key]).toISOString();date.append(time);
+            }
+            row.append(date);list.append(row);
+          });
+          current.append(list,make('p','aq-v-note','بتوقيت '+zone+' · تبدأ كل فترة داخل الفترة الأكبر منها. قد تسبق بداية الفترة الأولى يوم ميلادك.'));
+        }else current.append(make('p','aq-d1-varga-limit','تعذّر تحديد الفترة النشطة لهذا التاريخ.'));
+      }
+      periods.append(current);
+      const sade=make('details','aq-v-sade');
+      const sadeLabel=make('summary');
+      sadeLabel.append(make('strong','','سادي ساتي · عبور زحل'));
+      try{
+        const sat=window.AqEam.siderealLongitudeAt('saturn',now);
+        if(Number.isFinite(sat)){
+          const phase=[11,0,1].indexOf((V.div(sat,1)-moon.sign+12)%12);
+          sadeLabel.append(make('span','',phase<0?'خارج الفترة الآن':['المرحلة الأولى','المرحلة الثانية','المرحلة الثالثة'][phase]));
+        }
+      }catch(_){}
+      sade.append(sadeLabel,make('p','aq-v-note','ندرس مرور زحل بالبرج السابق لبرج قمرك، ثم برج القمر، ثم البرج التالي. قد يقطع التراجع إحدى المراحل ويعيدها.'));
+      periods.append(sade);
+      const take=(target,d,title)=>{
+        const summary=d.querySelector(':scope > summary');
+        if(!summary)return;
+        const fold=make('details','aq-v-fold');
+        fold.append(make('summary','',title||summary.querySelector('.eam-acc-t')?.textContent||summary.textContent));
+        const body=d.querySelector(':scope > .eam-acc-body');
+        if(body) fold.append(body);
+        else for(const child of [...d.children])if(child!==summary)fold.append(child);
+        d.remove();target.append(fold);
+        return fold;
+      };
+      sade.addEventListener('toggle',()=>{
+        if(!sade.open||sade.dataset.ready)return;
+        const slot=make('div','aq-v-cycles');
+        const msg=make('p','aq-v-note','جارٍ حساب عبور زحل…');
+        sade.append(msg);sade.dataset.ready='1';
+        requestAnimationFrame(()=>setTimeout(()=>{
+          if(!stage.isConnected||V.last?.ch!==ch){msg.remove();delete sade.dataset.ready;return;}
+          try{
+            root.__fillSade(slot);
+            const rows=[...slot.children];
+            if(!rows.length||slot.querySelector('.vh-tm-err'))throw new Error();
+            for(const [i,d] of rows.entries()){
+              const fold=take(sade,d);
+              if(fold&&i===0)fold.open=true;
+            }
+            msg.remove();
+          }catch(_){msg.textContent='تعذّر حساب العبور. أغلق القسم وافتحه للمحاولة من جديد.';delete sade.dataset.ready;sade.addEventListener('toggle',()=>msg.remove(),{once:true});}
+        },15));
+      });
+      periods.append(make('h3','','كل فترات الداشا'));
+      patterns.append(make('h3','','مؤشرات الميلاد'));
+      const tools=make('section','aq-v-tools');
+      tools.append(make('h3','','أدوات متقدمة'));
+      for(const el of [...root.querySelectorAll(':scope > details.eam-acc')]){
+        const group=el.dataset.vhG, title=el.querySelector('.eam-acc-t')?.textContent||'';
+        if(group==='dasha'||group==='pratyantar')take(periods,el);
+        else if(group==='dasha year')take(periods,el,'اختر تاريخًا لمعرفة الداشا والعبور');
+        else if(group==='year')take(periods,el);
+        else if(['varshaphala','ashtakavarga','shadbala'].includes(group))take(tools,el);
+        else if(el.querySelector('section.dq .dq-gh')){
+          const dq=el.querySelector('section.dq');
+          const first=dq.querySelector('.dq-gh');
+          if(first)first.textContent='الدوشا · مانجليك وكال سارب وبيتري وغيرها';
+          patterns.append(dq);el.remove();
+        }else if(/كال سارب|الدوشا|كارما/.test(title))take(patterns,el);
+        else if(group==='lunar'||group==='c:1')take(extra,el);
+      }
+      if(tools.children.length>1)extra.append(tools);
+      if(patterns.children.length===1)patterns.append(make('p','aq-d1-varga-limit','لا تتوفر مواضع كافية لفحص الدوشا في هذه الخريطة.'));
+      const roots=make('button','aq-v-jump','العائلة والجذور · افتح D12');
+      roots.type='button';roots.addEventListener('click',()=>{select('vargas');jump(12);});patterns.append(roots);
+      function jump(n){
+        const card=box.querySelector('[data-division="'+n+'"]');
+        if(!card)return;
+        card.open=true;
+        card.querySelector('summary').focus({preventScroll:true});
+        card.scrollIntoView({block:'start'});
+      }
+      const quick=make('nav','aq-v-quick');
+      quick.setAttribute('aria-label','افتح تقسيمًا حسب الموضوع');
+      for(const [n,topic] of [[2,'المال'],[9,'الارتباط'],[10,'المهنة'],[12,'الجذور']]){
+        const b=make('button','aq-v-jump',topic+' · D'+n);b.type='button';b.dataset.jump=n;
+        b.addEventListener('click',()=>jump(n));quick.append(b);
+      }
+      box.querySelector('.aq-d1-vargas-lead').after(quick);
+      select('birth');
+    }
     function section(stage, ch, natal) {
       if (stage.querySelector(':scope > .aq-d1-vargas')) return;
       const box = make('section','aq-d1-vargas');
       box.dir='rtl';
       box.setAttribute('aria-label','الخرائط الفيدية المقسّمة');
       box.append(make('h3','aq-d1-vargas-title','خرائطك الفيدية المقسّمة'),make('p','aq-d1-vargas-lead','من بيانات الميلاد نفسها ونظام لاهيري والبيوت الكاملة. افتح أي تقسيم لتظهر خريطته ومواضعها وقراءتها هنا، دون إعادة إدخال البيانات. تبقى راشي D1 هي المرجع الأساسي.'));
-      if (!ch.known || !Number.isFinite(ch.asc)) box.append(make('p','aq-d1-varga-limit','وقت الميلاد غير معروف؛ يمكنك معرفة وظيفة كل تقسيم، لكن الرسم والبيوت المخصصة يحتاجان وقتًا معلومًا.'));
+      if (!ch.known) box.append(make('p','aq-d1-varga-limit','وقت الميلاد غير معروف؛ يمكنك معرفة وظيفة كل تقسيم، لكن الرسم والبيوت المخصصة يحتاجان وقتًا معلومًا.'));
       for (const g of groups) {
         const group=make('section','aq-d1-varga-group');
         group.append(make('h4','',g.title),make('p','aq-d1-varga-group-note',g.note));
@@ -103,6 +261,7 @@
         box.append(group);
       }
       stage.append(box);
+      workspace(stage,ch,natal,box);
     }
     engine.mount = function(host,ch,natal,only) {
       const value=mount.apply(this,arguments);

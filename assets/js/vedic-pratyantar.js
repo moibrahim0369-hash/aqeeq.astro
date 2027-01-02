@@ -22,7 +22,7 @@
     var moon = (L.ch.bodies || []).filter(function (b) { return b.key === 'moon'; })[0];
     var birth = L.natal && Number.isFinite(L.natal.utcMs) ? L.natal.utcMs : (L.ch.jde - 2440587.5) * 864e5;
     if (!moon || !Number.isFinite(birth)) { box.textContent = 'تعذر حساب الفترات من بيانات الميلاد.'; return box; }
-    var ds = V.dashas(moon.lon, birth), names = V.T.LORDS, mi = 0, ai = 0;
+    var ds = V.dashas(moon.lon, birth, Date.now()), names = V.T.LORDS, mi = 0, ai = 0;
     var local = 'UTC'; try { local = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { }
     var zone = local;
     box.innerHTML = '<p class="vpd-lead">الفترة الكبرى، وداخلها الصغرى، ثم الفترات الدقيقة التسع. اختر أي فترة لتتصفح توقيتها كاملًا.</p>' +
