@@ -60,3 +60,15 @@ test('Kua year-only formulas and substitutions, experimental digits, no fake ide
  assert(male5&&female5);assert.throws(()=>N.kua(0));
  const x=N.digitString('١٥٢٤');assert.deepEqual(x.sum.chain,[12,3]);assert.equal(x.pairs.length,3);assert.throws(()=>N.digitString('123456789'));assert.throws(()=>N.digitString('0000'));
 });
+
+test('calendar year, month, day roots and Indian graha mapping at Gregorian boundaries',()=>{
+ const p=N.birth('1988-08-14');
+ const d=N.timing(p,'2026-08-14');assert.deepEqual(d.personalYear.chain,[23,5]);assert.deepEqual(d.personalMonth.chain,[13,4]);assert.deepEqual(d.personalDay.chain,[18,9]);
+ assert.deepEqual([d.personalYear.planet,d.personalMonth.planet,d.personalDay.planet],['عطارد','راهو','المريخ']);
+ const root=n=>1+(n-1)%9; for(const dt of ['2026-12-31','2027-01-01','2027-01-31','2027-02-01','2028-02-28','2028-02-29','2028-03-01','2028-12-31','2029-01-01']){
+  const [y,m,d]=dt.split('-').map(Number),x=N.timing(p,dt),Y=root(14+8+y),M=root(Y+m),D=root(M+d);
+  assert.deepEqual([x.calendarYear,x.calendarMonth,x.calendarDay],[y,m,d]);assert.deepEqual([x.personalYear.root,x.personalMonth.root,x.personalDay.root],[Y,M,D]);
+  for(const field of ['personalYear','personalMonth','personalDay'])assert.equal(x[field].planet,N.PLANETS[x[field].root]);
+ }
+ for(let i=1;i<=9;i++){const x=N.timing(N.birth('2001-01-0'+i),'2026-01-01');assert.equal(x.personalYear.planet,N.PLANETS[x.personalYear.root]);}
+});

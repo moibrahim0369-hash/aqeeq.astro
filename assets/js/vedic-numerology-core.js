@@ -72,7 +72,9 @@ function timing(birthProfile,selected){
  // Site extension: distribute actual birthday-to-birthday days proportionately, exact coverage even on leap years.
  const days=(yearEnd-yearStart)/DAY,subOrder=NUMS.map((_,i)=>(antar.root-1+i)%9+1);
  let cum=0;const pratyantar=subOrder.map(number=>{const start=Math.round(days*cum/45);cum+=number;const end=Math.round(days*cum/45);return {number,days:end-start,start:iso(yearStart+start*DAY),endExclusive:iso(yearStart+end*DAY),active:a.stamp>=yearStart+start*DAY&&a.stamp<yearStart+end*DAY};});
- return {age,selected:a.iso,personalYear:personalYear(b,a.year),calendarYear:a.year,cycle:Math.floor(age/45)+1,periods,firstCycle:timeline(0),active,antar:{...antar,year:startYear,weekday,start:iso(yearStart),endExclusive:iso(yearEnd)},pratyantar};
+ // Calendar cycles are an imported modern numerology convention; distinct from birthday-based Antar.
+ const yearNumber=personalYear(b,a.year),monthNumber=reduce(yearNumber.root+a.month),dayNumber=reduce(monthNumber.root+a.day);
+ return {age,selected:a.iso,personalYear:yearNumber,personalMonth:monthNumber,personalDay:dayNumber,calendarYear:a.year,calendarMonth:a.month,calendarDay:a.day,cycle:Math.floor(age/45)+1,periods,firstCycle:timeline(0),active,antar:{...antar,year:startYear,weekday,start:iso(yearStart),endExclusive:iso(yearEnd)},pratyantar};
 }
 function indicators(p,name){
  const groups=[['يوم الميلاد',p.moolank],['تاريخ الميلاد',p.bhagyank],...(name?[['الاسم الكلداني',name.namank]]:[])];
