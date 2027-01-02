@@ -5,6 +5,12 @@ on:
       - 'life-path-compatibility/index.html'
       - 'assets/js/numerology-name-compatibility.js'
       - 'tests/numerology-related-tools-browser.cjs'
+      - 'tests/lifepath-compat-date-demand-browser.cjs'
+      - 'assets/js/native-lifepath-compat-date-selects.js'
+      - 'scripts/native_lifepath_compat_date_mount.py'
+      - 'assets/js/aq-numerology-navigation-warm.js'
+      - 'assets/css/aq-numerology-native-layout.css'
+      - 'tests/numerology-navigation-warm.test.cjs'
       - '.github/workflows/numerology-related-tools-browser.yml'
   workflow_dispatch:
 jobs:
@@ -18,4 +24,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
+      - run: node --test tests/numerology-navigation-warm.test.cjs
+      - run: python3 scripts/native_lifepath_compat_date_mount.py --check
+      - run: node tests/lifepath-compat-date-demand-browser.cjs
       - run: node tests/numerology-related-tools-browser.cjs
