@@ -12,7 +12,7 @@ try{
  const pick=p.locator('#lp-date + .aq-ds');await pick.waitFor({state:'visible'});
  await pick.locator('.aq-ds-y').selectOption('2001');await pick.locator('.aq-ds-m').selectOption('8');await pick.locator('.aq-ds-d').selectOption('24');
  await p.locator('#lpform button[type=submit]').first().click();await p.locator('#lpresult [data-aq-life-group="main"]').waitFor({state:'visible',timeout:30000});
- await p.waitForFunction(()=>document.querySelectorAll('#lpresult [data-aq-life-inline] > .aqm-acc-item').length===11);
+ await p.waitForFunction(()=>document.querySelectorAll('#lpresult [data-aq-life-inline] > .aqm-acc-item').length===14);
  const result=await p.evaluate(()=>{const o=document.getElementById('lpresult');return {n:AqLifeEditorialPlan.num(o.querySelector('.numbadge').textContent),stages:['.lpj-card:not(.ch)','.lpj-card.ch'].map(sel=>[...o.querySelectorAll('#lpj-pc '+sel+' .lpj-row')].map(r=>({n:AqLifeEditorialPlan.num(r.querySelector('.v').textContent),period:r.querySelector('.tx > span').textContent,status:r.dataset.status}))) }});
  assert.equal(result.n,8);
  assert.deepEqual(result.stages.map(s=>s.map(x=>x.n)),[[5,9,5,11],[2,3,1,5]]);

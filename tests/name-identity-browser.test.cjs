@@ -88,10 +88,10 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  await modes.locator('a[href="/life-path-compatibility/"]').click();await page.waitForURL('**/life-path-compatibility/**');await page.locator('#synastry-form').waitFor({state:'visible'});
  await page.goto(base+'/life-path/',{waitUntil:'domcontentloaded'});await page.waitForSelector('#lpform');
  await page.evaluate(()=>{const form=document.getElementById('lpform'),n=document.getElementById('lp-name'),d=document.getElementById('lp-date');n.value='اختبار';d.value='1996-06-14';for(const el of [n,d]){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}form.requestSubmit(form.querySelector('button[type=submit]'));});
- const lp=page.locator('#aq-lpi-results'),date=page.locator('#aq-lpi-date-results');
+ const lp=page.locator('#aq-lpi-results'),date=page.locator('#aq-lpi-date-results'),cycles=page.locator('#aq-lpi-cycle-results'),grid=page.locator('#aq-lpi-grid-results');
  await lp.waitFor({state:'attached',timeout:25000});await date.waitFor({state:'attached'});
- const nameCard=page.locator('#lpresult [data-aq-life-key="t:name"]'),extraCard=page.locator('#lpresult [data-aq-life-key="t:extra"]');
- assert.equal(await page.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),11);
+ const nameCard=page.locator('#lpresult [data-aq-life-key="t:name"]'),extraCard=page.locator('#lpresult [data-aq-life-group="date:basic"]'),cycleCard=page.locator('#lpresult [data-aq-life-group="date:cycles"]'),gridCard=page.locator('#lpresult [data-aq-life-group="date:grid"]');
+ assert.equal(await page.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),14);
  assert.equal(await page.locator('#lpresult .aq-lpi [data-lpi-section]').count(),10);
  assert.equal(await lp.isVisible(),false);assert.equal(await date.isVisible(),false);
  for(const width of [1280,390]){
@@ -108,12 +108,14 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
   assert.equal(await core.locator('h4').count(),4);assert.match(await core.innerText(),/التعبير اللاتيني · 11/);assert.match(await core.innerText(),/الشخصية باللاتينية · 33/);
   await nameCard.locator('[data-aq-matrix-close]').click();
   await extraCard.locator('.aqm-acc-header').click();await date.waitFor({state:'visible'});
-  assert.equal(await date.locator('[data-lpi-section]').count(),3);
-  await date.locator('[data-lpi-section="periods"] .aq-identity-reading').waitFor({state:'visible'});
+  assert.equal(await date.locator('[data-lpi-section]').count(),1);
+  await date.locator('[data-lpi-section="attitude"] .aq-identity-reading').waitFor({state:'visible'});
   await extraCard.locator('[data-aq-matrix-close]').click();
+  await cycleCard.locator('.aqm-acc-header').click();await cycles.locator('[data-lpi-section="periods"] .aq-identity-reading').waitFor({state:'visible'});assert.equal(await cycles.locator('[data-lpi-section]').count(),1);await cycleCard.locator('[data-aq-matrix-close]').click();
+  await gridCard.locator('.aqm-acc-header').click();await grid.locator('[data-lpi-section="grid"] .aq-identity-reading').waitFor({state:'visible'});assert.equal(await grid.locator('[data-lpi-section]').count(),1);assert.equal(await grid.locator('[data-lpi-cross-frequency] .aq-lpi-axis').count(),9);await gridCard.locator('[data-aq-matrix-close]').click();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  }
- console.log('PASS ten original topics in the existing two Life Path accordions, explicit Latin spelling, new fields and original readings.');
+ console.log('PASS ten original topics assigned to distinct Life Path families, explicit Latin spelling, new fields and original readings.');
  assert.deepEqual(errors,[]);
  console.log('PASS identity native routes, 5 services, original vs alias, actual Pythagorean and Abjad, candidate suggestions, interactive accordions, correct PNG, edit/reset, future birth rejected.');
  }finally{await browser?.close();server.kill()}})().catch(err=>{console.error(err);process.exitCode=1});
