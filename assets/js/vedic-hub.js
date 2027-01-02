@@ -95,7 +95,7 @@
   function chName(k) { var c = CH[k]; return c[0] + ' (' + c[1] + ' · ' + c[2] + ')'; }
   var CHG = [['الأساس', ['1', 'moon', 'sun']], ['الحياة اليومية', ['2', '3', '4', '5', '6', '7']], ['المسار والعمق', ['8', '9', '10', '11', '12']], ['التخصص الدقيق', ['16', '20', '24', '27', '30', '40', '45', '60']]];
   var TIMET = ['dasha', 'pratyantar', 'ashtakavarga', 'shadbala', 'varshaphala', 'sade', 'lunar', 'year'];
-  var ALIAS = { birth: 'c:1', vargas: 'c:1', moonsun: 'c:moon' };
+  var ALIAS = { nak:'lunar', birth: 'c:1', vargas: 'c:1', moonsun: 'c:moon' };
   function tileOf(id) { return TILES.filter(function (t) { return t[0] === id; })[0]; }
   function desktopTilesHTML(admin) {
     var h = CHG.map(function (g, gi) {
@@ -193,7 +193,7 @@
     var ch = L.ch, natal = L.natal, T = V.T, moonB = (ch.bodies || []).filter(function (b) { return String(b.key).toLowerCase() === 'moon'; })[0];
     var birthMs = natal && isFinite(natal.utcMs) ? natal.utcMs : (ch.jde - 2440587.5) * 864e5;
     if (ms < birthMs) return '<p class="vh-tm-err">هذا التاريخ قبل ميلادك، اختر تاريخًا بعده.</p>';
-    var ds = V.dashas(moonB.lon, birthMs), maha = pick(ds, ms);
+    var ds = V.dashas(moonB.lon, birthMs, ms), maha = pick(ds, ms);
     if (!maha) return '<p class="vh-tm-err">هذا التاريخ خارج دورة الفترات المحسوبة (120 سنة).</p>';
     var an = V.antars(maha), ant = pick(an, ms), pr = V.pratyantars(ant), pra = pick(pr, ms);
     var tch = E.engineChart(ms, natal), off = E.ayanamsa(tch.jde), norm = E.norm;
@@ -417,7 +417,13 @@
       Array.prototype.slice.call(w.children).forEach(function (c) { result.insertBefore(c, w); });
       w.style.display = 'none'; w.dataset.vhG = 'misc';
     });
-    var kids = Array.prototype.slice.call(result.children);
+    result.__ch={};result.__sade=0;result.__fillSade=fillSade;
+    result.querySelectorAll(':scope > section.eam-card:not(.vc-card)').forEach(function(card){
+      var title=card.querySelector('h4');if(!title)return;
+      var name=title.textContent,category=groupOf(name)||'c:1';
+      var fold=accEl(name,category==='dasha'?'dasha':'birth','',false,category);
+      title.remove();card.before(fold);fold.querySelector('.eam-acc-body').appendChild(card);
+    });var kids = Array.prototype.slice.call(result.children);
     kids.forEach(function (c) {
       if (c.classList.contains('eam-result-head')) c.dataset.vhG = 'hub c:1';
       else if (c.classList.contains('vx-top')) c.dataset.vhG = 'c:1';

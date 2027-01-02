@@ -3,12 +3,16 @@ const YRS=[7,20,6,10,7,18,16,19,17], DAY=365.25*864e5;
 function ayanamsa(jde){
     return Astro.lahiriAyanamsa(jde);
   }
-function dashas(moonLon, birthMs) {
+function lunarUnits(x){var u=((x%360)+360)%360*3/10;return Math.min(108-1e-12,Math.abs(u-Math.round(u))<1e-12?Math.round(u):u)}
+function dashas(moonLon, birthMs, through) {
     if (!Number.isFinite(moonLon) || !Number.isFinite(birthMs)) throw new RangeError("Invalid birth data");
     moonLon=((moonLon%360)+360)%360;
-    var seg = 360 / 27, n = Math.floor(moonLon / seg), frac = 1 - (moonLon % seg) / seg, i = n % 9;
+    var unit = lunarUnits(moonLon)/4, n = Math.floor(unit), frac = 1 - (unit - n), i = n % 9;
     var list = [], t = birthMs - YRS[i] * (1 - frac) * DAY;
-    for (var k = 0; k < 9; k++) { var j = (i + k) % 9, len = YRS[j] * DAY; list.push({ lord: j, s: t, e: t + len }); t += len; }
+    // The first maha starts before birth. Include the next cycle if the requested date needs it.
+    var count = Number.isFinite(through) ? 9 * Math.max(1, Math.floor((through-t)/(120*DAY))+1) : 9;
+    if (count > 9000) throw new RangeError("Invalid date");
+    for (var k = 0; k < count; k++) { var j = (i + k) % 9, len = YRS[j] * DAY; list.push({ lord: j, s: t, e: t + len }); t += len; }
     return list;
   }
 function antars(m) {

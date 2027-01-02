@@ -399,9 +399,13 @@ function chartPositions(Astro,utcMs){
 const DASHA_KEYS=['ketu','venus','sun','moon','mars','rahu','jupiter','saturn','mercury'];
 const YRS=[7,20,6,10,7,18,16,19,17],DAY=365.25*864e5;
 function dasha(moonLon,birthMs,nowMs){
- const seg=360/27,n=Math.floor(norm(moonLon)/seg),frac=1-norm(moonLon)%seg/seg,i=n%9;
+ if(![moonLon,birthMs,nowMs].every(Number.isFinite)||nowMs<birthMs)return null;
+ const u=norm(moonLon)*3/10,units=Math.min(108-1e-12,Math.abs(u-Math.round(u))<1e-12?Math.round(u):u)/4;
+ const n=Math.floor(units),frac=1-(units-n),i=n%9;
  let t=birthMs-YRS[i]*(1-frac)*DAY,maha=null,antara=null;
- for(let k=0;k<9;k++){const j=(i+k)%9,e=t+YRS[j]*DAY;if(nowMs>=t&&nowMs<e)maha={lord:DASHA_KEYS[j],s:t,e,j};t=e;}
+ const count=9*Math.max(1,Math.floor((nowMs-t)/(120*DAY))+1);
+ if(count>9000)return null;
+ for(let k=0;k<count;k++){const j=(i+k)%9,e=t+YRS[j]*DAY;if(nowMs>=t&&nowMs<e)maha={lord:DASHA_KEYS[j],s:t,e,j};t=e;}
  if(!maha||nowMs<birthMs)return null;
  t=maha.s;const total=maha.e-maha.s;
  for(let k=0;k<9;k++){const j=(maha.j+k)%9,e=k===8?maha.e:t+total*YRS[j]/120;if(nowMs>=t&&nowMs<e)antara={lord:DASHA_KEYS[j],s:t,e};t=e;}

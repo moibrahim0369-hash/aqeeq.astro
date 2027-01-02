@@ -57,16 +57,13 @@
     var txt = r.ok === 'yes' ? t.yes : (r.ok === 'mid' ? (t.mid || t.yes) : t.no);
     return '<li class="vc-d vc-' + r.ok + '"><b>' + mark + ' ' + esc(t.name) + '</b><span>' + esc(t.tag) + '</span><p>' + esc(txt) + '</p></li>';
   }
-  function manglikBlock(m, A, B) {
-    var t = T.manglik, out = '';
-    out += '<p>' + esc(t.what) + '</p>';
-    out += '<div class="vc-mg"><article><b>' + esc(A.name || 'الأول') + '</b><span>' + (m.a.present ? esc(m.a.from.join(' · ')) : 'غير مانجليك') + '</span>' + (m.a.cancel && m.a.cancel.length ? '<em>' + esc(m.a.cancel.join(' · ')) + '</em>' : '') + '</article>';
-    out += '<article><b>' + esc(B.name || 'الثاني') + '</b><span>' + (m.b.present ? esc(m.b.from.join(' · ')) : 'غير مانجليك') + '</span>' + (m.b.cancel && m.b.cancel.length ? '<em>' + esc(m.b.cancel.join(' · ')) + '</em>' : '') + '</article></div>';
-    out += '<p><b>الخلاصة</b> ' + esc(t[m.pair]) + '</p>';
-    if (m.a.present) out += '<p class="vc-note">' + esc(A.name || 'الأول') + ': ' + esc(t.levels[m.a.level]) + '</p>';
-    if (m.b.present) out += '<p class="vc-note">' + esc(B.name || 'الثاني') + ': ' + esc(t.levels[m.b.level]) + '</p>';
-    if (!A.known || !B.known) out += '<p class="vc-note">وقت الميلاد غير معروف لطرف، فحُسبت المانجليك من القمر فقط.</p>';
-    return out;
+  function marsReport(m,name) {
+    return '<div class="aq-mars-person"><b>'+esc(name)+' · '+esc(m.label)+'</b><p>'+esc(m.lines.join(' '))+'</p>'+
+      (m.cancel.length?'<p><b>عوامل التخفيف</b> '+esc(m.cancel.join(' '))+'</p>':m.present?'<p>لم يظهر عامل تخفيف ضمن القواعد المستخدمة.</p>':'')+'</div>';
+  }
+  function manglikBlock(m,A,B) {
+    return '<p>'+esc(T.manglik.what)+'</p>'+marsReport(m.a,A.name||'الأول')+marsReport(m.b,B.name||'الثاني')+
+      '<p>'+esc(m.a.complete&&m.b.complete?T.manglik[m.pair]:'الفحص غير مكتمل لأحد الطرفين.')+'</p>';
   }
   function card(d) {
     var A = side(d.first), B = side(d.second);
