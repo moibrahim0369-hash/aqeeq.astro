@@ -1,8 +1,9 @@
-/* Embedded Varga charts on the two dedicated D1 natal routes only.
+/* Embedded Varga charts on D1 and the dedicated Varga route.
    The existing chart engine, narratives, and their time-precision gates are reused unchanged. */
 (() => {
   'use strict';
-  const natalRoute = /^\/vedic-(?:chart|d1-rashi)\/?$/.test(location.pathname);
+  const divisionsFirst=/^\/vedic-varga-charts\/(?:index\.html)?$/.test(location.pathname);
+  const natalRoute = divisionsFirst||/^\/vedic-(?:chart|d1-rashi)\/(?:index\.html)?$/.test(location.pathname);
   if (!natalRoute) return;
   const groups = [
     {title:'الخرائط المقسّمة الأساسية', note:'الخمسة عشر تقسيمًا المكملة لراشي ضمن مجموعة الخرائط الست عشرة.', keys:[2,3,4,7,9,10,12,16,20,24,27,30,40,45,60]},
@@ -247,29 +248,14 @@
         b.addEventListener('click',()=>jump(n));quick.append(b);
       }
       box.querySelector('.aq-d1-vargas-lead').after(quick);
-      // The global result adapter can add a second wheel/table after mount.
-      // Keep its table accessible under additional details without an empty wheel.
-      function collectTables(){
-        for(const el of root.querySelectorAll(':scope > details.eam-acc')){
-          if(!el.querySelector('.eam-table-wrap,.eam-wheel'))continue;
-          if(el.querySelector('.eam-wheel'))el.hidden=true;
-          else take(extra,el,'جدول درجات الميلاد');
-        }
-      }
-      collectTables();
-      const watcher=new MutationObserver(()=>{
-        if(!root.contains(stage)){watcher.disconnect();return;}
-        collectTables();
-      });
-      watcher.observe(root,{childList:true});
-      select('birth');
+      select(divisionsFirst?'vargas':'birth');
     }
     function section(stage, ch, natal) {
       if (stage.querySelector(':scope > .aq-d1-vargas')) return;
       const box = make('section','aq-d1-vargas');
       box.dir='rtl';
       box.setAttribute('aria-label','الخرائط الفيدية المقسّمة');
-      box.append(make('h3','aq-d1-vargas-title','خرائطك الفيدية المقسّمة'),make('p','aq-d1-vargas-lead','من بيانات الميلاد نفسها ونظام لاهيري والبيوت الكاملة. افتح أي تقسيم لتظهر خريطته ومواضعها وقراءتها هنا، دون إعادة إدخال البيانات. تبقى راشي D1 هي المرجع الأساسي.'));
+      box.append(make('h3','aq-d1-vargas-title','خرائطك الفيدية المقسّمة'),make('p','aq-d1-vargas-lead','اختر موضوعًا للانتقال السريع، أو افتح خريطة من القائمة. كل التقسيمات محسوبة من بيانات الميلاد نفسها بنظام لاهيري والبيوت الكاملة.'));
       if (!ch.known) box.append(make('p','aq-d1-varga-limit','وقت الميلاد غير معروف؛ يمكنك معرفة وظيفة كل تقسيم، لكن الرسم والبيوت المخصصة يحتاجان وقتًا معلومًا.'));
       for (const g of groups) {
         const group=make('section','aq-d1-varga-group');

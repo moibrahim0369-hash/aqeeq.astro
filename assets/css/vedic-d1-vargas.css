@@ -1,4 +1,4 @@
-/* D1-only inline Varga charts. All sizing and chrome remain scoped to these new cards. */
+/* D1 and inline Varga charts. All sizing and chrome remain scoped to these new cards. */
 #astro-maps .aq-d1-vargas{max-width:100%;min-width:0;margin:26px 0 10px;color:#332025;font-family:AqCairo,Cairo,"IBM Plex Sans Arabic",sans-serif}
 #astro-maps .aq-d1-vargas-title{margin:0 0 8px;font-size:clamp(1.25rem,4.5vw,1.8rem);font-weight:850;color:#5a2033;text-align:start}
 #astro-maps .aq-d1-vargas-lead,#astro-maps .aq-d1-varga-group-note{margin:0 0 12px;color:#62554b;line-height:1.9;font-size:.92rem;text-align:start}
@@ -30,7 +30,7 @@
 #astro-maps .aq-d1-varga-close{display:block;margin:14px auto 0;min-height:44px;padding:8px 22px;border:1px solid #c9aa71;border-radius:12px;background:#fdf7eb;color:#64283a;font:750 .9rem/1.5 AqCairo,Cairo,sans-serif;cursor:pointer}
 @media(max-width:380px){#astro-maps .aq-d1-varga-summary{padding:11px;gap:7px;grid-template-columns:38px minmax(0,1fr) auto}#astro-maps .aq-d1-varga-code{width:36px;height:40px;font-size:12px}#astro-maps .aq-d1-varga-label strong{font-size:.9rem}#astro-maps .aq-d1-varga-label small{font-size:.77rem}#astro-maps .aq-d1-varga-action{font-size:.67rem;gap:3px}#astro-maps .aq-d1-varga-body{padding:10px 8px 14px}}
 
-/* Keep all birth-chart controls local to the two D1 pages. */
+/* Keep all birth-chart controls local to the D1 and Varga pages. */
 #astro-maps .vh-d1-stage[data-view] {
   --wine:#622238;--ink:#372c2c;--muted:#65564c;--edge:#e7d8bd;--linen:#fcf8ef;
   color:var(--ink);text-align:start;line-height:1.85;min-width:0;overflow-wrap:anywhere;
@@ -83,3 +83,8 @@
 #astro-maps :is(.aq-v-entry,.vh-d1-stage[data-view] .aq-d1-varga){scroll-margin-top:calc(var(--aq-hdr,110px) + 12px)}
 #astro-maps .aq-v-patterns .dq{padding:0;background:transparent;border:none;box-shadow:none}
 #astro-maps .aq-v-patterns .dq .dq-gh{margin:18px 0 12px;color:#622238}
+
+/* The legacy wheel and second planetary table are inserted after the hub
+   selects its result. They have no group and duplicate the chart's positions. */
+#astro-maps #eam-result.vh-ready>details.eam-acc:not([data-vh-g]):has(.eam-wheel,.eam-table-wrap),
+#astro-maps #eam-result.vh-ready>details.eam-acc:not(:has(>summary)){display:none!important}

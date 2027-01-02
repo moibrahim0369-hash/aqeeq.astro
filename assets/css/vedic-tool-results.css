@@ -1,0 +1,7 @@
+/* Keep the selected tool first. The generic result adapter can insert an
+   empty wheel and a second planetary table after the Vedic hub renders. */
+#astro-maps #eam-result.vh-ready>details.eam-acc:not([data-vh-g]):has(.eam-wheel,.eam-table-wrap),
+#astro-maps #eam-result.vh-ready>details.eam-acc:not(:has(>summary)){display:none!important}
+#astro-maps #eam-result.vh-ready .eam-acc>summary{min-height:48px;line-height:1.7}
+#astro-maps #eam-result.vh-ready .eam-acc-t{overflow-wrap:anywhere}
+#astro-maps .vh-sheet .eam-table-wrap{max-width:100%;overflow-x:auto}

@@ -294,6 +294,37 @@ def apply_unified_overlay(page, slug, root):
     return page
 
 
+def stage_vedic_results(page, slug, root):
+    """Match the existing public D1, Varga and dedicated timing entry points."""
+    charts = {"vedic-chart", "vedic-d1-rashi", "vedic-varga-charts"}
+    tools = {"vedic-dasha", "vedic-pratyantar", "vedic-nakshatra", "vedic-sade-sati",
+             "vedic-shadbala", "vedic-varshaphala", "vedic-ashtakavarga"}
+    if slug not in charts | tools:
+        return page
+
+    def url(asset):
+        version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+        return "/" + asset + "?v=sha256-" + version
+
+    if slug in tools:
+        style = '<link rel="stylesheet" href="' + url('assets/css/vedic-tool-results.css') + '">'
+        if style not in page:
+            page = page.replace('<head>', '<head>' + style, 1)
+        return page
+    # An overlay can already carry the D1 assets. Avoid loading a second
+    # presentation controller from a restored legacy Home shell.
+    if "vedic-d1-vargas.js" in page:
+        page = re.sub(r'<script\b[^>]*src="[^"]*vedic-d1-result\.js[^"]*"[^>]*></script>', "", page)
+        page = re.sub(r'<link\b[^>]*href="[^"]*vedic-d1-result\.css[^"]*"[^>]*>', "", page)
+    for ext in ('css', 'js'):
+        src = url(f'assets/{ext}/vedic-d1-vargas.{ext}')
+        pattern = rf'/?assets/{ext}/vedic-d1-(?:result|vargas)\.{ext}(?:\?[^"\s<>]*)?(?=")'
+        page, n = re.subn(pattern, lambda _: src, page)
+        if n != 1:
+            raise ValueError(f"Expected a single D1 {ext} asset on {slug}")
+    return page
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -352,6 +383,7 @@ def main():
                 content = content.replace("</head>", tag + "</head>", 1)
         content = stage_route_dates(content, slug)
         content = apply_public_fast_open(content, slug, root)
+        content = stage_vedic_results(content, slug, root)
         if args.check:
             if not dest.is_file() or dest.read_text() != content:
                 parser.error(f"{dest} is stale; re-run build-native-tool-pages.py")
