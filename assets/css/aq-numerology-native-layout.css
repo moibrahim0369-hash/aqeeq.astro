@@ -126,6 +126,7 @@ body.aq-num-native{margin:0;background:#fbfaf7;color:#252528;font-family:AqNumPl
  .aq-num-native .aq-num-header .aqh-join{min-width:64px!important}
  .aq-num-native .aq-num-result-nav a{font-size:.84rem}
 }
+@media(min-width:601px){.aq-num-native .lpm-modes{width:min(100%,660px);grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.aq-num-native .lpx-wrap{padding-inline:10px}.aq-num-native .lpm-mode{font-size:.77rem;padding:4px 4px;gap:4px}.aq-num-native .lpm-mic{flex-basis:17px}.aq-num-native .lpm-mic svg{width:17px;height:17px}.aq-num-native .aqm-acc-header{padding:10px 9px;gap:6px}.aq-num-native .aqm-acc-icon{width:36px;height:36px;flex-basis:36px}.aq-num-native .aqm-inline-details{font-size:.69rem;padding:6px}.aq-num-native .aqrb-report-facts>div{gap:10px}.aq-num-native .aq-num-header .aqh-brand .aqh-brand-wordmark [lang=ar]{font-size:14px!important}}
 @media print{.aq-num-native header.aq-num-header,.aq-num-native .lpm-modes,.aq-num-native .aqrb-actions,.aq-num-native .aq-num-acc-actions,.aq-num-native .aq-num-result-nav,.aq-num-native footer{display:none!important}}
 
