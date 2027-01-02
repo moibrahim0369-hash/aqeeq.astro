@@ -29,6 +29,8 @@ const DAY=86400000;
 const digits=n=>[...String(n)].map(Number);
 const sum=arr=>arr.reduce((a,b)=>a+b,0);
 function reduce(n){if(!Number.isSafeInteger(n)||n<1)throw new RangeError('positive integer required');const chain=[n];while(n>9){n=sum(digits(n));chain.push(n);}return {raw:chain[0],root:n,chain,planet:PLANETS[n]};}
+// Vedic Square: digital roots of the multiplication table (not Lo Shu).
+function vedicSquare(){return NUMS.map(row=>NUMS.map(col=>reduce(row*col).root));}
 function parseDate(iso,maxYear=2201){
  if(typeof iso!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(iso))throw new RangeError('أدخل تاريخًا ميلاديًا صحيحًا.');
  const [year,month,day]=iso.split('-').map(Number),date=new Date(Date.UTC(year,month-1,day));
@@ -83,5 +85,5 @@ function indicators(p,name){
 function compare(a,b,nameA=null,nameB=null){const ca=a.loShu.counts,cb=b.loShu.counts,combined=ca.map((n,i)=>n+cb[i]);return {psychic:friendship(a.moolank.root,b.moolank.root),destiny:friendship(a.bhagyank.root,b.bhagyank.root),name:nameA&&nameB?friendship(nameA.namank.root,nameB.namank.root):null,firstMissingFilled:a.loShu.missing.filter(n=>cb[n]>0),secondMissingFilled:b.loShu.missing.filter(n=>ca[n]>0),sharedMissing:NUMS.filter(n=>!combined[n]),overlay:gridFromCounts(combined)};}
 function kua(solarYear){if(!Number.isInteger(solarYear)||solarYear<1899||solarYear>2100)throw new RangeError('السنة الشمسية غير صحيحة.');const root=reduce(solarYear).root;let male=reduce(11-root).root,female=reduce(root+4).root;male=male===5?2:male;female=female===5?8:female;const group=n=>[1,3,4,9].includes(n)?'شرق':'غرب';return {solarYear,male,female,maleGroup:group(male),femaleGroup:group(female)};}
 function digitString(input){const text=String(input).trim().replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));if(!/^\d{1,8}$/.test(text)||!/[1-9]/.test(text))throw new RangeError('أدخل سلسلة تجريبية من 1–8 أرقام، لا رقم حساب أو بطاقة أو هاتف شخصي.');const ds=digits(text);return {sum:reduce(sum(ds)),lastFour:ds.length>=4&&sum(ds.slice(-4))?reduce(sum(ds.slice(-4))):null,pairs:ds.slice(0,-1).map((x,i)=>({pair:text.slice(i,i+2),root:x+ds[i+1]?reduce(x+ds[i+1]).root:null}))};}
-return Object.freeze({NUMS,PLANETS,LETTER_ROWS,LETTERS,GRID,LINES,LINE_NAMES,FRIENDSHIP,reduce,parseDate,birth,chaldeanName,friendship,personalYear,timing,indicators,compare,kua,digitString});
+return Object.freeze({NUMS,PLANETS,LETTER_ROWS,LETTERS,GRID,LINES,LINE_NAMES,FRIENDSHIP,reduce,vedicSquare,parseDate,birth,chaldeanName,friendship,personalYear,timing,indicators,compare,kua,digitString});
 });
