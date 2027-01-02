@@ -40,3 +40,15 @@
 .aq-vedic-numerology .vn-title-icon{font-size:1.2rem}
 .aq-vedic-numerology #vn-result-title:focus{outline:none}
 @media(max-width:380px){.aq-vedic-numerology .aqm-inline-details{gap:3px}.aq-vedic-numerology .vn-card{padding:9px 5px}}
+
+/* 9×9 Vedic multiplication roots: compact, native palette, distinct from Lo Shu. */
+.aq-vedic-numerology .vn-vedic-square-scroll{width:100%;max-width:440px;margin:14px auto}
+.aq-vedic-numerology .vn-vedic-square-table{width:100%;table-layout:fixed;border-spacing:2px;direction:ltr;font-variant-numeric:tabular-nums;font-size:clamp(.74rem,3vw,1.02rem);line-height:1.5;text-align:center}
+.aq-vedic-numerology .vn-vedic-square-table th,.aq-vedic-numerology .vn-vedic-square-table td{border:1px solid #e1d3b8;border-radius:4px;background:#fff;padding:3px 0;height:25px;font-weight:650;color:#59452a}
+.aq-vedic-numerology .vn-vedic-square-table th{background:#faf5e9;color:#67263c;font-weight:750;border-color:#d6bf91}
+.aq-vedic-numerology .vn-vedic-square-table [data-axis="true"],.aq-vedic-numerology .vn-vs-axis{background:#f5e5bd;border-color:#b99b60}
+.aq-vedic-numerology .vn-vedic-square-table [data-match="true"],.aq-vedic-numerology .vn-vs-match{background:#67263c;border-color:#67263c;color:#fff;font-weight:800}
+.aq-vedic-numerology .vn-vedic-square-key{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;font-size:.8rem;color:#695840}
+.aq-vedic-numerology .vn-vedic-square-key span{display:inline-flex;align-items:center;gap:6px}
+.aq-vedic-numerology .vn-vedic-square-key i{display:inline-block;width:13px;height:13px;border:1px solid #b99b60;border-radius:3px}
+@media(max-width:380px){.aq-vedic-numerology .vn-vedic-square-table{border-spacing:1px}.aq-vedic-numerology .vn-vedic-square-table th,.aq-vedic-numerology .vn-vedic-square-table td{font-size:.76rem;height:22px;padding:2px 0}}
