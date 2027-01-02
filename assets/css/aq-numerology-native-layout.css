@@ -1,0 +1,131 @@
+/* Standalone numerology tools: native Life Path opening/result component parity.
+ * Values and class structure taken from /life-path/ and /karmic-tail/ (2027-01-02).
+ * The public drawer, account link, search dialog and bell remain site-owned.
+ * Scoped to the three independent numerology routes, not the native app shell. */
+@font-face{font-family:AqNumPlex;src:url('/assets/fonts/IBMPlexSansArabic-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:AqNumPlex;src:url('/assets/fonts/IBMPlexSansArabic-Medium.woff2') format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:AqNumPlex;src:url('/assets/fonts/IBMPlexSansArabic-Bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:AqNumTitle;src:url('/assets/fonts/Cairo-var-arabic.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:AqNumAmiri;src:url('/assets/fonts/Amiri-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+body.aq-num-native{margin:0;background:#fbfaf7;color:#252528;font-family:AqNumPlex,'IBM Plex Sans Arabic',Cairo,Tahoma,sans-serif;font-size:16px}
+.aq-num-native *{box-sizing:border-box}
+.aq-num-native [hidden]{display:none!important}
+.aq-num-native a{color:inherit}
+.aq-num-native header.aq-num-header{position:sticky;top:0;display:flex!important;flex-direction:column!important;box-sizing:border-box;width:100%;max-width:none;padding:4px 36px 5px!important;border-radius:0 0 22px 22px!important;background:#fffdfa!important;border-bottom:1px solid #d5c1ad!important;box-shadow:0 3px 12px rgba(80,48,31,.08)!important;z-index:70}
+.aq-num-native .aq-num-header .aqh-header-in{max-width:none!important;width:100%!important;height:55px!important;min-height:55px!important;padding:0!important;gap:20px!important}
+.aq-num-native .aq-num-header .aqh-brand-wordmark [lang=ar]{font-family:AqNumPlex,'IBM Plex Sans Arabic',Cairo,sans-serif!important;font-size:19px!important;font-weight:800!important}
+.aq-num-native .aq-num-header .aqh-emblem{width:42px;height:42px}
+.aq-num-native .aq-num-header .aqh-nav{margin:0 auto 0 0;display:flex;gap:clamp(20px,3vw,42px);align-items:center}
+.aq-num-native .aq-num-header .aqh-nav :is(a,summary){font:700 14px/1.5 AqNumPlex,'IBM Plex Sans Arabic',sans-serif;color:#29252a;text-decoration:none;cursor:pointer;white-space:nowrap;list-style:none}
+.aq-num-native .aq-num-header .aqh-nav summary::-webkit-details-marker{display:none}
+.aq-num-native .aq-num-header .aq-num-discover{position:relative}
+.aq-num-native .aq-num-header .aq-num-discover summary{padding:14px 0;border-bottom:1px solid #bba16b;color:#67263c}
+.aq-num-native .aq-num-header .aq-num-discover nav{position:absolute;top:100%;right:0;min-width:220px;background:#fffdfa;border:1px solid #d5c1ad;border-radius:12px;box-shadow:0 6px 22px #452e2422;padding:8px;display:grid;z-index:95}
+.aq-num-native .aq-num-header .aq-num-discover nav a{display:block;white-space:normal;padding:9px 10px}
+.aq-num-native .aq-num-header .aq-num-discover nav a:hover{background:#f8f1e5;border-radius:8px;color:#67263c}
+.aq-num-native .aq-num-header .aqh-tools{gap:10px!important}
+.aq-num-native .aq-num-header .aqh-join{min-width:84px;min-height:36px;padding:0 12px!important;box-shadow:0 2px 5px #8f6b2530!important}
+.aq-num-native .aq-num-header .aq-public-bell summary{border:none;color:#29252a}
+.aq-num-native .aq-num-header .aq-num-header-action{color:#29252a;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer;text-decoration:none}
+.aq-num-native .aq-num-header .aq-num-header-action svg{width:22px;height:22px}
+.aq-num-native .aq-num-header .aq-strip-shell{height:auto!important;margin:0!important}
+.aq-num-native .aq-num-header .aq-strip{width:min(100%,1160px)!important;gap:clamp(12px,2vw,24px)!important;justify-content:safe center;padding:3px 0!important}
+.aq-num-native .aq-num-header .aq-strip a,.aq-num-native .aq-num-header .aq-strip button{font-family:AqNumPlex,'IBM Plex Sans Arabic',Cairo,sans-serif!important;font-weight:750!important;font-size:14px!important}
+.aq-num-native .aq-num-header .aq-strip-search{background:#f1e7d6!important}
+.aq-num-native .aq-num-main{background:#fbfaf7;padding:9px 0 42px;min-width:0}
+.aq-num-native .lpx-wrap{width:min(100%,1000px);display:flex;flex-direction:column;min-width:0;margin:0 auto;padding:0 18px 30px}
+.aq-num-native .lpx-head{max-width:760px;width:100%;margin:0 auto 32px;padding:25px 8px 0;text-align:center}
+.aq-num-native .aqhero-kicker{color:#74664b;font:750 .92rem/1.6 AqNumPlex,sans-serif;margin:0 0 12px}
+.aq-num-native .aqhero-title{color:#202024!important;font:800 clamp(1.35rem,6.93vw,2.4rem)/1.5 AqNumTitle,Cairo,AqNumPlex,sans-serif!important;text-align:center!important;margin:7px 0 15px!important;padding:0!important}
+.aq-num-native .aqhero-hook{font:750 clamp(1.02rem,3.9vw,1.42rem)/1.55 AqNumPlex,'IBM Plex Sans Arabic',sans-serif!important;color:#30282c;margin:0 auto 10px;max-width:690px;white-space:pre-line}
+.aq-num-native .aqhero-rule{height:1px;display:block;background:linear-gradient(90deg,transparent,#bba16b 7%,#bba16b 93%,transparent);width:96%;margin:9px auto 14px}
+.aq-num-native .aqhero-lead{font:500 clamp(.93rem,3.7vw,1.08rem)/1.83 AqNumPlex,'IBM Plex Sans Arabic',sans-serif!important;color:#3e3532;margin:0 auto!important;max-width:650px}
+.aq-num-native .lpm-modes{width:min(100%,440px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px auto 14px;gap:8px}
+.aq-num-native .lpm-mode{display:flex;gap:8px;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:4px 8px;border:1px solid #cfb57b;border-radius:14px;background:#fff;color:#46313c;text-decoration:none;text-align:center;font:750 .875rem/1.3 AqNumPlex,'IBM Plex Sans Arabic',sans-serif;box-shadow:0 2px 8px #be964624}
+.aq-num-native .lpm-mode.is-on,.aq-num-native .lpm-mode[aria-current=page]{background:linear-gradient(#fbf0d3,#f1deae);border-color:#dcc48c;color:#4a3a1a}
+.aq-num-native .lpm-mic{display:grid;place-items:center;color:#6a263d;flex:0 0 20px}
+.aq-num-native .lpm-mode.is-on .lpm-mic{color:#4a3a1a}
+.aq-num-native .lpm-mic svg{width:19px;height:19px}
+.aq-num-native .lpm-mode:focus-visible,.aq-num-native button:focus-visible,.aq-num-native .aq-num-metric:focus-visible{outline:2px solid #652a40;outline-offset:2px}
+.aq-num-native .cform.lpx-card.aq-num-form{position:relative;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;width:min(100%,830px);margin:0 auto;padding:clamp(15px,3vw,30px);border:1px solid #e0d2b5;border-radius:24px;background:#fff;color:#51454b;box-shadow:0 7px 24px rgba(66,46,24,.075),0 1px 0 #fff inset}
+.aq-num-native .aq-life-data-title{text-align:start;color:#442f32;font:750 clamp(1.05rem,4.2vw,1.25rem)/1.55 AqNumPlex,sans-serif;margin:0 0 15px}
+.aq-num-native .aq-num-form .field{position:relative;display:flex;flex-direction:column;gap:5px;margin:0 0 6px;padding:0;min-width:0}
+.aq-num-native .aq-num-form label{display:block;color:#302721;font:700 13px/1.55 AqNumPlex,sans-serif;margin:0 0 3px}
+.aq-num-native .aq-num-form label span{font-weight:500}
+.aq-num-native .aq-num-form .field :is(input,select){box-sizing:border-box;min-width:0;min-height:46px;width:100%;padding:9px 12px;border:1px solid #b89a5d;border-radius:13px;background:#fff;color:#302721;font:600 13px/1.55 AqNumPlex,sans-serif;box-shadow:inset 0 1px 3px rgba(69,46,24,.07),0 2px 7px rgba(81,48,21,.043)}
+.aq-num-native .aq-num-form .field :is(input,select):focus-visible{outline:2px solid #d3bb89;outline-offset:2px}
+.aq-num-native .aq-num-form .field small,.aq-num-native .aq-num-caption{color:#766959;font:500 .82rem/1.65 AqNumPlex,sans-serif}
+.aq-num-native .aq-num-form .aq-num-option{margin:5px 0;padding:12px;min-width:0;border:1px solid #e5d8bd;border-radius:15px;background: #fdfbf7}
+.aq-num-native .aq-num-form .aq-num-option summary,.aq-num-native .aq-num-form legend{color:#5f263b;font:750 .92rem/1.5 AqNumPlex,sans-serif;cursor:pointer}
+.aq-num-native .aq-num-form .aq-num-date-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+.aq-num-native .aq-num-form .aq-num-date-row select{padding:7px 6px;text-align:center}
+.aq-num-native .aq-num-form .aq-num-date-source[hidden]{display:none!important}
+.aq-num-native .aq-num-submit{width:100%;min-height:48px;display:flex;gap:8px;align-items:center;justify-content:center;margin:2px 0 0;padding:12px;border:1px solid #b99b52;border-radius:15px;color:white;background:radial-gradient(at 24% -55%,rgba(163,211,179,.25),transparent 65%),linear-gradient(157deg,#367854 0%,#286448 30%,#1b4c36 66%,#153b2c 100%);box-shadow:inset 0 1px 1px rgba(157,207,175,.24),inset 0 -1px 1px rgba(12,38,22,.38),0 6px 13px rgba(29,67,46,.18);font:800 15px/1.55 AqNumPlex,Cairo,sans-serif;cursor:pointer}
+.aq-num-native .aq-num-submit svg{width:22px;height:22px}
+.aq-num-native .ferr{padding:9px 12px;color:#80263a;background:#fff1f3;border:1px solid #e7bac6;border-radius:11px;overflow-wrap:anywhere;font-size:.85rem}
+.aq-num-native .aq-num-caption{text-align:center;margin:1px 0 0}
+.aq-num-native .aq-num-main[data-result=true]{background:#fff;padding:24px 0 35px}
+.aq-num-native .aq-num-main[data-result=true] .lpx-head,.aq-num-native .aq-num-main[data-result=true] .lpm-modes,.aq-num-native .aq-num-main[data-result=true] .aq-num-guide{display:none}
+.aq-num-native .aq-num-result{width:min(100%,680px);margin:0 auto;min-width:0;scroll-margin-top:140px}
+.aq-num-native .aq-num-result-profile{width:min(100%,620px);margin:0 auto 26px;padding:12px;border:1px solid #e1d3b4;border-radius:24px;background:#fff;box-shadow:0 7px 18px #4f382c13,0 2px 4px #4f382c08;text-align:center}
+.aq-num-native .aq-num-result-profile h2{color:#602238!important;font:700 clamp(1.55rem,5.6vw,1.95rem)/1.6 AqNumAmiri,Amiri,AqNumPlex,sans-serif!important;margin:0 0 8px}
+.aq-num-native .aqrb-matrix-intro{font:600 .9rem/1.75 AqNumPlex,sans-serif;color:#64554a;margin:0 auto 10px}
+.aq-num-native .aqrb-report-facts{display:grid;gap:6px;margin:10px 0 12px}
+.aq-num-native .aqrb-report-facts>div{display:flex;align-items:center;justify-content:flex-start;gap:24px;min-height:40px;padding:8px 10px;border:1px solid #e8deca;border-radius:11px;font:700 .91rem/1.5 AqNumPlex,sans-serif;color:#46332f;text-align:start;overflow-wrap:anywhere}
+.aq-num-native .aqrb-report-facts dt{flex:none}
+.aq-num-native .aqrb-report-facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.aq-num-native .aqrb-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto}
+.aq-num-native .aqrb-action,.aq-num-native .aqm-inline-close,.aq-num-native .aq-num-next{display:flex;align-items:center;justify-content:center;gap:6px;background:#fffdf6;color:#614b27;border:1px solid #cdb88a;border-radius:999px;padding:8px 14px;min-height:40px;font:750 .86rem/1.5 AqNumPlex,sans-serif;cursor:pointer;text-align:center;box-shadow:0 2px 6px #876c3412}
+.aq-num-native .aqrb-action svg{width:18px;height:18px;flex:none}
+.aq-num-native .aq-num-chart{margin:0 0 20px;min-width:0}
+.aq-num-native .aq-num-chart-heading{color:#602238;font:700 1.5rem/1.5 AqNumAmiri,Amiri,AqNumPlex,sans-serif;text-align:start;margin:0 0 9px}
+.aq-num-native .aq-num-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.aq-num-native .aq-num-metric{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:0;padding:12px 8px;border:1px solid #ded0b2;background:#faf7ef;border-radius:13px;color:#5e263a;text-decoration:none;text-align:center}
+.aq-num-native .aq-num-metric b{font:800 1.42rem/1.4 AqNumPlex,sans-serif}
+.aq-num-native .aq-num-metric span{font:650 .89rem/1.45 AqNumPlex,sans-serif;color:#4a382f}
+.aq-num-native .aq-num-metric small{font:500 .75rem/1.5 AqNumPlex,sans-serif;color:#776754}
+.aq-num-native .aq-num-accordions{display:grid;gap:clamp(13px,3.8vw,19px);width:100%;margin:14px auto 0;min-width:0}
+.aq-num-native .aqm-acc-item{margin:0;padding:0;min-width:0;background:#fff;border:1px solid #c7a56d;border-radius:16px;box-shadow:0 8px 15px -7px #5a283267,inset 0 1px 0 #fff;overflow:hidden}
+.aq-num-native .aqm-acc-header{display:flex;align-items:center;gap:10px;padding:11px 13px;width:100%;min-height:84px;margin:0;border:0;background:#fff;box-shadow:none;text-align:start;color:#612639;cursor:pointer;font:750 clamp(.97rem,3.5vw,1.11rem)/1.5 AqNumPlex,sans-serif;list-style:none}
+.aq-num-native summary.aqm-acc-header::-webkit-details-marker{display:none}
+.aq-num-native .aqm-acc-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid #dbbd86;border-radius:12px;background:#fbf6e9;color:#6e502b;font-size:1.3rem;font-weight:700}
+.aq-num-native .aqm-acc-icon svg{width:24px;height:24px}
+.aq-num-native .aqm-acc-title-group{flex:1;min-width:0}
+.aq-num-native .aqm-inline-details{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:6px 8px;background:#f7f0f2;border:1px solid #ddc9ce;border-radius:11px;color:#66263c;white-space:nowrap;font:750 .79rem/1.5 AqNumPlex,sans-serif}
+.aq-num-native .aqm-inline-arrow{width:8px;height:8px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin-block-start:-3px}
+.aq-num-native .aqm-acc-item:where([open],.open) .aqm-inline-arrow{transform:rotate(225deg);margin-block-start:3px}
+.aq-num-native .aqm-acc-item .aq-num-open-text,.aq-num-native .aqm-acc-item:where([open],.open) .aq-num-close-text{display:inline}
+.aq-num-native .aqm-acc-item .aq-num-close-text,.aq-num-native .aqm-acc-item:where([open],.open) .aq-num-open-text{display:none}
+.aq-num-native .aqm-acc-body{padding:17px 14px;color:#3c3029;line-height:1.9;background:#fff;border-top:1px solid #e7ddce;overflow-wrap:anywhere}
+.aq-num-native .aqm-acc-body h3,.aq-num-native .aqm-acc-body h4{font:750 1.09rem/1.5 AqNumPlex,sans-serif;color:#64263b;margin:18px 0 7px}
+.aq-num-native .aqm-acc-body p{font:500 1rem/1.9 AqNumPlex,sans-serif;margin:8px 0}
+.aq-num-native .aq-num-acc-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.aq-num-native .aqm-inline-close,.aq-num-native .aq-num-next{width:100%;min-height:44px;border-radius:11px}
+.aq-num-native .aq-num-equation{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;background:#fbf7ef;padding:11px;border:1px solid #e5d6b9;border-radius:11px;text-align:left}
+.aq-num-native .aq-num-guide{width:min(100%,830px);margin:30px auto 0;background:#fff;padding:clamp(15px,3vw,26px);border:1px solid #e3d7bf;border-radius:20px;color:#3f362e}
+.aq-num-native .aq-num-guide h2{font:800 clamp(1.18rem,4.9vw,1.55rem)/1.6 AqNumPlex,sans-serif;color:#3f5743;margin:0 0 14px}
+.aq-num-native .aq-num-guide h3{font:750 1.05rem/1.55 AqNumPlex,sans-serif;color:#61263b;margin:24px 0 7px}
+.aq-num-native .aq-num-guide p{font:500 1rem/1.95 AqNumPlex,sans-serif;margin:0 0 13px}
+.aq-num-native .aq-num-guide a{color:#67263c;text-decoration:underline}
+.aq-num-native .aq-num-result-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto 0}
+.aq-num-native .aq-num-result-nav a{color:#67263c;font:700 .88rem/1.5 AqNumPlex,sans-serif;text-decoration:underline}
+@media(max-width:1100px){.aq-num-native .aq-num-header .aqh-nav{gap:16px}.aq-num-native .aq-num-header .aq-num-header-action{width:34px}.aq-num-native .aq-num-header .aqh-tools{gap:4px!important}.aq-num-native header.aq-num-header{padding-inline:18px!important}}
+@media(max-width:850px){
+ .aq-num-native header.aq-num-header{padding:2px 10px 4px!important}
+ .aq-num-native .aq-num-header .aqh-nav,.aq-num-native .aq-num-header .aq-num-header-action{display:none!important}
+ .aq-num-native .aq-num-header .aqh-header-in{height:58px!important;min-height:58px!important}
+ .aq-num-native .aq-num-header .aqh-brand-wordmark [lang=ar]{font-size:16px!important}
+ .aq-num-native .aq-num-header .aq-strip{justify-content:flex-start;padding-inline:0!important}
+ .aq-num-native .aq-num-main{padding:9px 0 35px}
+ .aq-num-native .lpx-wrap{padding:0 13px 26px}
+ .aq-num-native .lpx-head{margin-bottom:22px;padding:18px 4px 0}
+ .aq-num-native .aqhero-kicker{font-size:.85rem;margin-bottom:8px}
+ .aq-num-native .aqhero-title{margin:5px 0 9px!important}
+ .aq-num-native .aqhero-rule{margin:7px auto 12px}
+ .aq-num-native .lpm-mode{min-height:44px;font-size:.83rem}
+ .aq-num-native .aq-num-header .aqh-join{min-width:64px!important}
+ .aq-num-native .aq-num-result-nav a{font-size:.84rem}
+}
+@media(max-width:380px){.aq-num-native .lpx-wrap{padding-inline:10px}.aq-num-native .lpm-mode{font-size:.77rem;padding:4px 4px;gap:4px}.aq-num-native .lpm-mic{flex-basis:17px}.aq-num-native .lpm-mic svg{width:17px;height:17px}.aq-num-native .aqm-acc-header{padding:10px 9px;gap:6px}.aq-num-native .aqm-acc-icon{width:36px;height:36px;flex-basis:36px}.aq-num-native .aqm-inline-details{font-size:.69rem;padding:6px}.aq-num-native .aqrb-report-facts>div{gap:10px}.aq-num-native .aq-num-header .aqh-brand .aqh-brand-wordmark [lang=ar]{font-size:14px!important}}
+@media print{.aq-num-native header.aq-num-header,.aq-num-native .lpm-modes,.aq-num-native .aqrb-actions,.aq-num-native .aq-num-acc-actions,.aq-num-native .aq-num-result-nav,.aq-num-native footer{display:none!important}}
+
