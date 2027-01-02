@@ -334,6 +334,19 @@ def main():
             content, n = re.subn(r'<script\b[^>]+src="[^"]*aq-native-runtime-7\.min\.js(?:\?[^"]*)?"[^>]*></script>',lambda m: tag + m.group(),content,count=1)
             if n != 1:
                 raise ValueError("Missing D9 native runtime anchor")
+        if slug == "life-path-compatibility":
+            # Independent utilities, not part of the two-person result.
+            anchor = '<div class="lpx-compat" id="lpcompat">'
+            related = '<nav id="aq-numerology-related-tools" aria-label="أدوات فيثاغورس المستقلة" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 14px"><a class="aq-section-pill" href="/numerology-place/">طاقة المكان والعنوان</a><a class="aq-section-pill" href="/numerology-business/">طاقة العمل والعلامة التجارية</a><a class="aq-section-pill" href="/vedic-numerology/">علم الأرقام الهندي (الفيدي)</a></nav>'
+            if content.count(anchor) != 1:
+                raise ValueError("Missing Life Path compatibility form anchor")
+            if 'id="aq-numerology-related-tools"' not in content:
+                content = content.replace(anchor, related + anchor, 1)
+            script = "numerology-name-compatibility.js"
+            version = hashlib.sha256((root / "assets" / "js" / script).read_bytes()).hexdigest()[:16]
+            tag = '<script defer src="/assets/js/' + script + '?v=sha256-' + version + '"></script>'
+            if tag not in content:
+                content = content.replace("</head>", tag + "</head>", 1)
         content = stage_route_dates(content, slug)
         content = apply_public_fast_open(content, slug, root)
         if args.check:
