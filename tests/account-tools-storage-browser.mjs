@@ -18,7 +18,7 @@ try{
 await p.goto('http://127.0.0.1:8765/name-identity/',{waitUntil:'domcontentloaded',timeout:70000});
 await p.waitForFunction(()=>document.getElementById('ni-date').value==='2001-04-18',{},{timeout:35000});
 await p.locator('#ni-birth-name').fill('سارة الاختبار');
-await p.locator('#ni-date').fill('1999-09-25');
+const date=p.locator('#ni-date + .aq-num-date-row select');assert.equal(await date.count(),3);assert.equal(await date.nth(0).inputValue(),'18');assert.equal(await date.nth(1).inputValue(),'4');assert.equal(await date.nth(2).inputValue(),'2001');await date.nth(0).selectOption('25');await date.nth(1).selectOption('9');await date.nth(2).selectOption('1999');assert.equal(await p.locator('#ni-date').inputValue(),'1999-09-25');
 await p.locator('#ni-submit').click();await p.waitForSelector('#ni-result:not([hidden])',{timeout:35000});
 await p.waitForSelector('#ni-result [data-aq-account-save]',{timeout:35000});
 assert.equal(await p.evaluate(()=>sessionStorage.getItem('synthetic-saved')),null);
