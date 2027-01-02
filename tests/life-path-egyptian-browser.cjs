@@ -20,8 +20,8 @@ for(let y=1980;y<=2005;y++)for(let m=1;m<=12;m++)for(let d=1;d<=28;d++){const n=
  await p.locator('#lpform button[type=submit]').first().click();await p.locator('#lpresult[data-aq-num-ready]').waitFor({state:'visible',timeout:30000});
  const main=p.locator('#lpresult [data-aq-life-group="main"]');await main.waitFor({state:'visible'});
  assert.equal(await p.locator('#lpresult .numbadge').first().evaluate(n=>AqLifeEditorialPlan.num(n.textContent)),n);
- await p.waitForFunction(()=>document.querySelectorAll('#lpresult [data-aq-life-inline] > .aqm-acc-item').length===11);
- assert.equal(await p.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),11);assert.equal(requests.filter(u=>u.startsWith('/numerology-studio/readings/')).length,before,'no eager Egyptian shard');
+ await p.waitForFunction(()=>document.querySelectorAll('#lpresult [data-aq-life-inline] > .aqm-acc-item').length===14);
+ assert.equal(await p.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),14);assert.equal(requests.filter(u=>u.startsWith('/numerology-studio/readings/')).length,before,'no eager Egyptian shard');
  await main.locator('.aqm-acc-header').click();const section=main.locator('[data-life-path-egyptian="'+n+'"][aria-busy=false]');await section.waitFor({state:'visible',timeout:30000});
  if(width===320&&n===7){assert.equal(await section.locator('[data-life-path-egyptian-chapter]').count(),0);assert.ok(await main.locator('.aq-life-reading-block').count()>=12,'original reading survives failure');await section.getByRole('button',{name:'إعادة تحميل التشريح المصري'}).click();await section.locator('[data-life-path-egyptian-chapter]').first().waitFor({state:'visible',timeout:30000});}
  const actual=await section.locator('[data-life-path-egyptian-chapter]').evaluateAll(els=>els.map(e=>({chapter:e.dataset.lifePathEgyptianChapter,title:e.querySelector('h4').textContent,items:[...e.querySelectorAll('p,li')].map(e=>e.textContent)})));
@@ -32,13 +32,13 @@ for(let y=1980;y<=2005;y++)for(let m=1;m<=12;m++)for(let d=1;d<=28;d++){const n=
  assert.ok(await main.locator('.aq-life-reading-block').count()>=12);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no overflow');
  await main.getByRole('button',{name:'التشريح المصري ↓',exact:true}).click();
  assert.equal(await section.locator('h3').evaluate(e=>e===document.activeElement),true);
- assert.equal(await p.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),11);
+ assert.equal(await p.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),14);
  await main.locator('[data-aq-matrix-close]').click();await main.locator('.aqm-acc-body').waitFor({state:'hidden'});
  await main.locator('.aqm-acc-header').click();await section.waitFor({state:'visible'});assert.equal(await section.locator('[data-life-path-egyptian-chapter]').count(),7,'no duplicate render');
  await main.locator('[data-aq-matrix-close]').click();await main.locator('.aqm-acc-body').waitFor({state:'hidden'});
  assert.equal(requests.filter(u=>u.startsWith('/numerology-studio/readings/')).length-before,width===320?2:1,'loads only one selected shard, retry once');
  await p.locator('[data-aqrb="lpresult"] [data-aqrb-action="new"]:visible').click();await p.locator('#lpform').waitFor({state:'visible'});
- console.log('PASS Egyptian '+n+' width '+width+' — exact 7 chapters, lazy selected file, 11 accordions, close/reopen/new');
+ console.log('PASS Egyptian '+n+' width '+width+' — exact 7 chapters, lazy selected file, 14 accordions, close/reopen/new');
  }
  assert.deepEqual(errors,[]);await ctx.close();
  }

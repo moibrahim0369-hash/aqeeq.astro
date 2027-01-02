@@ -21,7 +21,7 @@ for(const width of [320,390,1280]){
  const br=await facts.boundingBox(),er=await edit.boundingBox(),fr=await fresh.boundingBox(),sr=await save.boundingBox();assert.ok([er,fr,sr].every(r=>r.y>=br.y+br.height-1),'tools must sit below personal facts');
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal layout overflow');
  for(const x of await p.locator('#lpresult :is([data-aq-life-group^="pinnacle:"],[data-aq-life-group^="challenge:"]) .aqm-acc-subtitle').all()){assert(await x.isVisible(),'stage age should be visible');assert.match(await x.textContent(),/سن|الميلاد/);}
- assert.equal(await p.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),11);return {rows,number:num,cardStyle:await style(card),buttonStyle:await style(edit)};}
+ assert.equal(await p.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),14);return {rows,number:num,cardStyle:await style(card),buttonStyle:await style(edit)};}
  await submit(24,8,2001,'اختبار محلي');const a=await check(24,8,2001,'اختبار محلي');console.log('LP_PROFILE '+JSON.stringify({width,...a}));
  assert.equal(a.cardStyle.background,'rgb(255, 255, 255)');assert.equal(a.cardStyle.radius,'24px');assert.equal(a.cardStyle.border,'rgb(227, 205, 159)');assert.equal(a.buttonStyle.radius,'999px');assert.equal(a.buttonStyle.background,'rgb(255, 253, 246)');assert.equal(a.buttonStyle.border,'rgb(211, 179, 116)');
  if(refCard&&refBtn){

@@ -134,13 +134,14 @@ async function test([route,formId,outId,title,wantsPlace]){
    const extended=page.locator('#aq-lpi-results');
    await extended.waitFor({state:route==='life-path'?'attached':'visible',timeout:20000});
    const dateSections=route==='life-path'?page.locator('#aq-lpi-date-results'):extended;
-   const nameCard=page.locator('#lpresult [data-aq-life-key="t:name"]'),extraCard=page.locator('#lpresult [data-aq-life-key="t:extra"]');
-   await dateSections.waitFor({state:'attached'});
+   const nameCard=page.locator('#lpresult [data-aq-life-key="t:name"]'),extraCard=page.locator('#lpresult [data-aq-life-group="date:basic"]');
+   const cycleSections=route==='life-path'?page.locator('#aq-lpi-cycle-results'):extended,gridSections=route==='life-path'?page.locator('#aq-lpi-grid-results'):extended;
+   await dateSections.waitFor({state:'attached'});await cycleSections.waitFor({state:'attached'});await gridSections.waitFor({state:'attached'});
    const total=await page.locator('#lpresult .aq-lpi [data-lpi-section]').count();
    if(await extended.count()!==1||total!==10)throw Error('Missing or duplicated extended Life Path sections');
    if(await dateSections.locator('[data-lpi-section="attitude"] .aq-lpi-header small').textContent()!=='2')throw Error('Life Path attitude incorrect');
-   if(await dateSections.locator('[data-lpi-section="periods"] [data-period]').count()!==3)throw Error('Three periods missing');
-   if(await dateSections.locator('[data-lpi-section="grid"] .aq-lpi-square').count()!==18||await dateSections.locator('[data-lpi-section="grid"] [data-axis]').count()!==16)throw Error('Birth grids or axes missing');
+   if(await cycleSections.locator('[data-lpi-section="periods"] [data-period]').count()!==3)throw Error('Three periods missing');
+   if(await gridSections.locator('[data-lpi-section="grid"] .aq-lpi-square').count()!==18||await gridSections.locator('[data-lpi-section="grid"] [data-axis]').count()!==16)throw Error('Birth grids or axes missing');
    if(route==='life-path'){
     if(await extended.isVisible()||await dateSections.isVisible())throw Error('Grouped reading starts open');
     await extraCard.locator('.aqm-acc-header').click();await dateSections.waitFor({state:'visible'});

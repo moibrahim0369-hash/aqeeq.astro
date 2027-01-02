@@ -227,7 +227,8 @@
     Promise.all([Promise.all(p.records.map(r=>load(r.key))),fetchLegacy(p)]).then(([readings])=>{
       if(!valid())return;
       w.replaceChildren();token.done=true;w.setAttribute('aria-busy','false');
-      if(item.closest(selector)?.id==='lpresult'&&WHAT[p.section]){const intro=node('aside','aq-life-reading-definition aqm-g-p');intro.dataset.aqLpDefinition=p.section;intro.append(node('strong','','ماذا يعني هذا القسم؟'),node('p','',WHAT[p.section]));if(p.section==='name'||p.section==='extra'){const jump=node('button','aqm-inline-close',p.section==='name'?'إدخال الاسم اللاتيني والأرقام المكملة ↓':'مؤشرات التاريخ المكملة ↓');jump.type='button';jump.addEventListener('click',()=>q(item,p.section==='name'?'#aq-lpi-results':'#aq-lpi-date-results')?.scrollIntoView({block:'start'}));intro.append(jump);}w.append(intro);}
+      if(item.closest(selector)?.id==='lpresult'&&WHAT[p.section]){const intro=node('aside','aq-life-reading-definition aqm-g-p');intro.dataset.aqLpDefinition=p.section;intro.append(node('strong','','ببساطة: ماذا يعني هذا القسم؟'),node('p','',WHAT[p.section]));
+      if(p.section==='name'||p.section==='date-basic'){const jump=node('button','aqm-inline-close',p.section==='name'?'إدخال الاسم اللاتيني والأرقام المكملة ↓':'رقم الموقف وتفاصيل يوم الميلاد ↓');jump.type='button';jump.addEventListener('click',()=>q(item,p.section==='name'?'#aq-lpi-results':'#aq-lpi-date-results')?.scrollIntoView({block:'start'}));intro.append(jump);}w.append(intro);}
       if(p.method)w.append(node('p','aq-life-reading-notice',p.method));
       for(let i=0;i<readings.length;i++)appendReading(w,p.records[i],readings[i]);
       const out=item.closest(selector);if(out)applyLegacy(out,item,p,token)
@@ -242,9 +243,13 @@
   // Canonical individual results only. Group navigation, never regenerate
   // calculation values or shorten any authored/legacy source paragraphs.
   const WHAT={
-    main:'مسار الحياة هو الرقم الرئيسي المستخرج من تاريخ ميلادك بالكامل. يصف في هذا المنهج اتجاه الرحلة والدروس التي تستكشفها، لا مهارة منفردة أو مصيرًا ثابتًا.',
-    name:'بصمة الاسم مجموعة مؤشرات مستقلة من الاسم الكامل عند الميلاد. رقم التعبير (المصير) هو مجموع الحروف كلها ويُقرأ كطريقة استخدام الإمكانات؛ رغبة الروح من الحروف المتحركة وتتناول الدوافع الداخلية؛ الشخصية الظاهرة من الحروف الساكنة وتتناول الانطباع الأول. الجدول الفيثاغوري القياسي للحروف A–Z؛ القراءة العربية السابقة إن ظهرت فهي من جدول عقيق الدوري وليست تحويلًا فيثاغوريًا أو حساب الجُمّل. يمكنك إدخال تهجئتك اللاتينية بنفسك أدناه.',
-    extra:'رقم يوم الميلاد هو اليوم الأصلي من 1 إلى 31 مع اختزاله للقراءة العددية هنا، ويُستخدم لتأمل موهبة محددة. رقم النضج يجمع مسار الحياة والتعبير، ويتناول تكامل الإمكانات مع الخبرة. السنة الشخصية تُحسب من يوم وشهر الميلاد والسنة التقويمية؛ الشهر واليوم يبنيان عليها، ولا يُخلطان مع جوهر الاسم أو القمم.',
+    main:'مسار الحياة هو الرقم الرئيسي المستخرج من تاريخ ميلادك بالكامل. يصف في هذا المنهج اتجاه الرحلة والدروس التي تستكشفها، لا مهارة منفردة أو مصيرًا ثابتًا. الأعداد المركبة التي تسمى ديونًا في هذه المدرسة (13/4 و14/5 و16/7 و19/1) لا تضيف مسارات جديدة، وتُذكر عند تحققها حسابيًا؛ ليست القيم المفقودة من الاسم.',
+    name:'بصمة الاسم مجموعة مؤشرات مستقلة من الاسم الكامل عند الميلاد. رقم التعبير (المصير) هو مجموع الحروف كلها ويُقرأ كطريقة استخدام الإمكانات؛ رغبة الروح من المتحركة وتتناول الدوافع الداخلية؛ الشخصية الظاهرة من الساكنة وتتناول الانطباع الأول. رقم النضج يجمع مسار الحياة والتعبير ويضيف سؤال تكامل الإمكانات مع الخبرة. اسمك المتداول يحسب بصورة ثانوية ولا يغيّر اسم الميلاد. الفيثاغوري يستخدم A–Z؛ القراءة العربية السابقة من جدول عقيق الدوري، لا تحويلًا فيثاغوريًا ولا حساب الجُمّل. أدخل تهجئتك اللاتينية بنفسك أدناه.',
+    'date-basic':'رقم يوم الميلاد هو اليوم الأصلي من 1 إلى 31، ويُعرض مسار اختزاله مع الجذر لتأمل موهبة محددة. رقم الموقف (التوجه) من جمع اليوم والشهر إلى جذر مفرد، ويخص طريقة بدء المواقف. كلاهما ثابت من التاريخ فقط، لا من الاسم أو السنة الحالية.',
+    'date-personal':'السنة الشخصية تضع موضوعًا للتأمل في السنة التقويمية: يوم الميلاد + شهر الميلاد + أرقام السنة التقويمية الحالية، ثم الاختزال إلى 1–9. الشهر الشخصي = السنة الشخصية + رقم الشهر التقويمي؛ اليوم الشخصي = الشهر الشخصي + يوم الشهر؛ يحتفظ الحساب الحالي بـ 11 و22 في الشهر واليوم. كلمة «الرقم الشخصي» عامة؛ هنا لكل من السنة والشهر واليوم تعريفه المحدد. لا تختلط هذه الدورات مع القمم أو جوهر الاسم.',
+    'date-cycles':'دورات الحياة الثلاث أدوار عمرية ممتدة: الأولى من شهر الميلاد، والثانية من يوم الميلاد، والثالثة من سنة الميلاد، وكل قيمة تختزل وفق القاعدة المعتمدة. الأولى من الميلاد إلى بلوغ 36 ناقص الجذر المفرد لمسار الحياة، ثم 27 عامًا للدورة الثانية، والثالثة تستمر لبقية العمر. هذه ثلاث دورات مستقلة، وليست القمم الأربع أو التحديات.',
+    'date-grid':'الشبكة العددية تحصي وجود أرقام 1 إلى 9 وتكرارها في تاريخ الميلاد دون الأصفار. تُعرض شبكة فيليبس وشكل لو شو الصيني بوصفهما نظامين هندسيين مستقلين، لا مدرسة واحدة. غياب رقم من تاريخ الميلاد ليس الدرس الكرمي المشتق من حروف الاسم، ولا هو عدد الدين المركب 13 أو 14 أو 16 أو 19 قبل الاختزال؛ ولكل منها طريقة مختلفة.',
+    extra:'رقم يوم الميلاد من تاريخ الميلاد وحده، ورقم النضج يجمع مسار الحياة والتعبير. السنة والشهر واليوم الشخصي دورات تقويمية مستقلة.',
     pinnacle:'القمة مرحلة عمرية تصف موضوع الفرص والنمو في ذلك الفصل وفق المدرسة الفيثاغورية الحديثة. الأولى من الميلاد إلى بلوغ 36 ناقص الجذر المفرد للمسار، ثم مرحلتان كل منهما 9 سنوات، والأخيرة تستمر بعدها.',
     challenge:'التحدي رقم مستخرج بالطرح، ويُستخدم لتأمل مهارة أو نمط يحتاج إلى الانتباه. تقترن فتراته بالقمم هنا للتنظيم، مع أن التحديات قد تتداخل، والثالث يوصف عادةً بالتحدي الرئيسي.'
   };
@@ -268,6 +273,21 @@
       const number=plan.num(q(out,'.numbadge')?.textContent);
       return {section:'main',title:'مسار الحياة رقم '+number+' · القراءة الشاملة',records,notices,method:'المنهج الفيثاغوري الحديث المعتمد في عقيق أسترو: جمع أرقام تاريخ الميلاد كله ثم الاختزال مع حفظ 11 و22 و33 عند ظهورها وفق طريقة الحاسبة. هذه قراءة للتأمل وليست حكمًا حتميًا على حياتك.',version};
     }
+    const extraPlan=()=>nativePlan(out,'t:extra');
+    const kinds=r=>r.key.split('/')[1];
+    if(item.dataset.aqLifeKey==='t:name'){
+      const original=nativePlan(out,'t:name'),extra=extraPlan();
+      const maturity=(extra?.records||[]).filter(r=>kinds(r)==='maturity');
+      const notices=[...(original?.notices||[])];if(!maturity.length&&!notices.length)notices.push('إضافة اسم الميلاد تتيح حساب رقم النضج.');
+      return {section:'name',title:'بصمة الاسم ورقم النضج',subtitle:'الدوافع والتعبير والشخصية ومؤشرات الاسم',records:[...(original?.records||[]),...maturity],notices,version};
+    }
+    const dateKinds={
+      'date:basic':{section:'date-basic',title:'يوم الميلاد ورقم الموقف',subtitle:'مؤشرات ثابتة من اليوم والشهر',keys:['birthday']},
+      'date:personal':{section:'date-personal',title:'الدورات الشخصية · السنة والشهر واليوم',subtitle:'التوقيت التقويمي الحالي',keys:['personal_year','personal_month','personal_day']},
+      'date:cycles':{section:'date-cycles',title:'دورات الحياة الثلاث',subtitle:'التكوين والنضج والحصاد',keys:[]},
+      'date:grid':{section:'date-grid',title:'الشبكة العددية والتكرارات',subtitle:'توزيع الأرقام في تاريخ الميلاد',keys:[]}
+    };
+    if(k in dateKinds){const d=dateKinds[k],extra=extraPlan(),records=(extra?.records||[]).filter(r=>d.keys.includes(kinds(r)));return {section:d.section,title:d.title,subtitle:d.subtitle,records,notices:[],version};}
     const match=/^(pinnacle|challenge):(\d)$/.exec(k||'');
     if(!match)return plan.collect(out,item);
     const kind=match[1],i=Number(match[2]),p=nativePlan(out,kind==='pinnacle'?'t:peaks':'t:chal'),r=p?.records[i];
@@ -313,7 +333,9 @@
     const rest=items.filter(x=>!consumed.has(x));
     const fragment=doc.createDocumentFragment();
     if(hint)fragment.append(hint);
-    fragment.append(section('أساس شخصيتك','قراءة الرقم كاملة'),main,name,extra,...rest,section('القمم الأربع','كل قمة ومرحلتها الزمنية'));
+    fragment.append(section('أساس شخصيتك','قراءة الرقم كاملة'),main,name,...rest,section('الأرقام من تاريخ الميلاد','الموهبة والتوقيت والدورات والشبكة'));
+    for(const family of ['basic','personal','cycles','grid'])fragment.append(cloneStage(extra,'date',family));
+    fragment.append(section('القمم الأربع','كل قمة ومرحلتها الزمنية'));
     for(let i=0;i<4;i++)fragment.append(cloneStage(peak,'pinnacle',i));
     fragment.append(section('التحديات الأربعة','كل تحدٍ ومرحلتُه الزمنية'));
     for(let i=0;i<4;i++)fragment.append(cloneStage(chal,'challenge',i));
@@ -321,6 +343,16 @@
     return group;
   }
 
+  function wireNext(list){
+    const cards=qa(list,':scope > .aqm-acc-item[data-aq-life-key]');
+    for(let i=0;i<cards.length-1;i++){
+      const item=cards[i],next=cards[i+1],head=q(next,'.aqm-acc-header'),close=q(item,'[data-aq-matrix-close]'),footer=close?.parentElement;
+      if(!footer||!head)continue;
+      let button=q(footer,'[data-aq-life-next]');
+      if(!button){button=node('button','aqm-inline-close');button.type='button';button.dataset.aqLifeNext='';button.addEventListener('click',()=>{close.click();requestAnimationFrame(()=>{if(!head.isConnected)return;if(!next.classList.contains('open'))head.click();head.focus({preventScroll:true});head.scrollIntoView({block:'start'});});});footer.append(button);}
+      setText(button,'التالي: '+(q(next,'.aqm-acc-title')?.textContent||'القسم التالي'));
+    }
+  }
   function scan(out){
     if(!out||out.hidden)return;
     const list=q(out,'[data-aq-life-inline]');if(!list)return;
@@ -332,7 +364,7 @@
       if(!item.hasAttribute('data-aq-life-native-title'))item.setAttribute('data-aq-life-native-title',title.textContent.trim());
       const p=groupedPlan(out,item,group);if(!p)continue;
       setText(title,p.title);
-      if(groupKey(item)&&p.section!=='main')setText(q(item,'.aqm-acc-subtitle'),p.records[0]?.label.split(' · ').slice(1).join(' · ')||'');
+      if((groupKey(item)||p.subtitle)&&p.section!=='main')setText(q(item,'.aqm-acc-subtitle'),p.subtitle||p.records[0]?.label.split(' · ').slice(1).join(' · ')||'');
       if(out.id==='syn-result'){
         const captions={attraction:'بداية التقارب من منظور كل طرف',dynamics:'الدوافع والاحتياجات المتبادلة',clash:'المحفزات التي تثير الخلاف',fix:'خطوات صغيرة تعزز التفاهم',master:'إمكانات الأرقام الرئيسية داخل العلاقة',karmic:'أنماط متكررة وطرق التعامل معها'};
         const caption=q(item,'.aqm-acc-subtitle');if(caption&&captions[p.section]&&caption.textContent!==captions[p.section])caption.textContent=captions[p.section];
@@ -343,6 +375,7 @@
       if(prior?.signature===signature&&prior.w.isConnected&&area.contains(prior.w)){if(prior.done)applyLegacy(out,item,p,prior);continue;}
       paint(item,area,p,signature);
     }
+    if(group)wireNext(list);
   }
   function init(){
     if(!/\/life-path(?:-compatibility)?\/?$/.test(root.location.pathname))return;

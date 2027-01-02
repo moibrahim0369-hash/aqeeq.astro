@@ -25,7 +25,7 @@ const selectors='#lpresult [data-aq-life-inline] > .aqm-acc-item[data-aq-life-ke
  assert.deepEqual(nativeResult.stages[0].map(x=>x.n),expected.pinnacles.map(x=>x.value));
  assert.deepEqual(nativeResult.stages[1].map(x=>x.n),expected.challenges.map(x=>x.value));
  const cards=p.locator(selectors),count=await cards.count(),titles=await cards.locator('.aqm-acc-title').allTextContents();
- if(kind==='candidate'){assert.equal(await p.locator('#lpresult [data-aq-life-group="main"]').count(),1);assert.equal(await p.locator('#lpresult [data-aq-life-group^="pinnacle:"]').count(),4);assert.equal(await p.locator('#lpresult [data-aq-life-group^="challenge:"]').count(),4);assert.equal(count,11,titles.join('|'));assert.equal(await p.locator('#lpresult [data-aq-life-key="t:stages"]').count(),0);assert.equal(await p.locator('#lpresult [data-aq-life-key^="d:"]').count(),0);}
+ if(kind==='candidate'){assert.equal(await p.locator('#lpresult [data-aq-life-group="main"]').count(),1);assert.equal(await p.locator('#lpresult [data-aq-life-group^="pinnacle:"]').count(),4);assert.equal(await p.locator('#lpresult [data-aq-life-group^="challenge:"]').count(),4);assert.equal(count,14,titles.join('|'));assert.equal(await p.locator('#lpresult [data-aq-life-group^="date:"]').count(),4);assert.equal(await p.locator('#lpresult [data-aq-life-next]').count(),13);assert.equal(await p.locator('#lpresult [data-aq-life-key="t:stages"]').count(),0);assert.equal(await p.locator('#lpresult [data-aq-life-key^="d:"]').count(),0);}
  // All readings start closed; no eager entry-shard reads just to build the menu.
  assert.equal(await p.locator(selectors+'.open').count(),0);
  assert.ok(!requests.some(x=>x.startsWith('/assets/data/life-path-editorial/v1/individual/')),'readings loaded before opening');
@@ -35,15 +35,34 @@ const selectors='#lpresult [data-aq-life-inline] > .aqm-acc-item[data-aq-life-ke
   const w=c.locator('.aq-life-public-content[aria-busy=false]');await w.waitFor({state:'visible',timeout:30000});
   let prev='',stable=Date.now(),deadline=Date.now()+12000,arr=[];
   while(Date.now()-stable<800){assert(Date.now()<deadline,'did not settle '+title);arr=(await w.locator('.aq-life-reading-block p:not(.aq-life-reading-label),.aq-life-reading-block li').allTextContents()).map(clean).filter(Boolean);const next=JSON.stringify(arr);if(next!==prev){prev=next;stable=Date.now()}await p.waitForTimeout(100);}
-  assert.ok(await w.locator('.aq-life-reading-block').count()>0,title+' no reading');
-  assert.ok(arr.length>0,title+' no paragraphs');for(const a of arr)points.add(a);
-  const key=await c.getAttribute('data-aq-life-group');if(key?.startsWith('pinnacle:')||key?.startsWith('challenge:')){
+  const key=await c.getAttribute('data-aq-life-group');
+  if(kind==='candidate'&&['date:cycles','date:grid'].includes(key)){
+   // These native families now host the already-authored supplementary
+   // library instead of inventing an extra editorial record. Check actual prose.
+   await c.locator('.aq-lpi .aq-identity-reading').waitFor({state:'visible',timeout:20000});
+   assert.ok((await c.locator('.aq-lpi .aq-identity-reading p').count())>0,title+' no identity reading');
+   assert.equal(arr.length,0,title+' must not duplicate native reading');
+  }else{
+   assert.ok(await w.locator('.aq-life-reading-block').count()>0,title+' no reading');
+   assert.ok(arr.length>0,title+' no paragraphs');
+  }
+  for(const a of arr)points.add(a);
+  if(key?.startsWith('pinnacle:')||key?.startsWith('challenge:')){
    assert.equal(await w.locator('.aq-life-reading-block').count(),1);
    const [k,j]=key.split(':'),r=nativeResult.stages[k==='pinnacle'?0:1][Number(j)];
    assert.equal(await w.locator('.aq-life-reading-number').textContent(),String(r.n));
    assert.ok(clean(await c.locator('.aqm-acc-subtitle').textContent()).includes(clean(r.period)),title+' missing actual period');
    assert.ok((await w.locator('.aq-life-reading-notice').first().textContent()).includes('رقم '+nativeResult.stages[k==='pinnacle'?1:0][Number(j)].n),title+' missing counterpart');
   }else if(key==='main')assert.ok(await w.locator('.aq-life-reading-block').count()>=12);
+  else if(kind==='candidate'&&key==='date:basic'){
+   assert.equal(await w.locator('.aq-life-reading-block').count(),1);assert.match(await w.innerText(),/يوم الميلاد/);
+   await c.locator('[data-lpi-section="attitude"] .aq-identity-reading').waitFor({state:'visible'});
+  }else if(kind==='candidate'&&key==='date:personal'){
+   assert.equal(await w.locator('.aq-life-reading-block').count(),3);
+   for(const word of ['السنة الشخصية','الشهر الشخصي','اليوم الشخصي'])assert.ok((await w.locator('.aq-life-reading-label').allTextContents()).some(t=>t.includes(word)),word);
+  }else if(kind==='candidate'&&(await c.getAttribute('data-aq-life-key'))==='t:name'){
+   assert.ok((await w.locator('.aq-life-reading-label').allTextContents()).some(t=>t.includes('رقم النضج')),'original maturity now belongs to name');
+  }
   per.push({title,n:arr.length,blocks:await w.locator('.aq-life-reading-block').count()});
   await c.locator('[data-aq-matrix-close]').click();await c.locator('.aqm-acc-body').waitFor({state:'hidden'});
  }
@@ -51,8 +70,14 @@ const selectors='#lpresult [data-aq-life-inline] > .aqm-acc-item[data-aq-life-ke
  const sorted=[...points].sort(),summary={kind,width,count,per,unique:sorted.length,sha:sha(sorted),nativeResult};
  console.log('LP_GROUP_RESULT '+JSON.stringify({...summary,nativeResult:{...nativeResult,tree:sha(nativeResult.tree)}}));results.push({summary,sorted});
  if(kind==='candidate'){
+  const main=cards.first(),nextName=cards.nth(1);
+  await main.locator('.aqm-acc-header').click();
+  await main.locator('[data-aq-life-next]').click();
+  await main.locator('.aqm-acc-body').waitFor({state:'hidden'});
+  await nextName.locator('.aqm-acc-body').waitFor({state:'visible'});
+  await nextName.locator('[data-aq-matrix-close]').click();
   await p.locator('[data-aqrb="lpresult"] [data-aqrb-action="new"]:visible').click();await p.locator('#lpform').waitFor({state:'visible'});assert.ok(!await p.locator('#lpresult').isVisible());
-  await fill(14,5,1990,'');await run(L.lifePath(14,5,1990));assert.equal(await p.locator(selectors).count(),11);
+  await fill(14,5,1990,'');await run(L.lifePath(14,5,1990));assert.equal(await p.locator(selectors).count(),14);
   const name=p.locator('#lpresult [data-aq-life-key="t:name"]');await name.locator('.aqm-acc-header').click();const w=name.locator('.aq-life-public-content[aria-busy=false]');await w.waitFor({state:'visible'});assert.match(await w.innerText(),/أضف اسمك/);await name.locator('[data-aq-matrix-close]').click();
   assert.deepEqual(errors,[]);
  }
