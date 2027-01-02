@@ -77,3 +77,18 @@ test('personal cycles exactly match the pre-existing Aqeeq year/month/day master
   }
  }
 });
+
+test('additional letter and plane calculations retain raw totals and no fabricated vowels',()=>{
+ const a=E.analyze({birthDate:'2000-02-14',birthName:'RYAN ZOE FOX',yVowels:[1]});
+ const p=a.names.birth.latin;
+ assert.equal(p.specialLetters.cornerstone.letter,'R');assert.equal(p.specialLetters.capstone.letter,'N');assert.equal(p.specialLetters.firstVowel.letter,'Y');
+ assert.equal(p.familyName.rawTotal,6+6+6);assert.equal(p.firstNameTotal,9+7+1+5);
+ assert.equal(a.rationalThought.value,9);
+ assert.equal(Object.values(p.planes).reduce((s,r)=>s+r.letterCount,0),p.letters.length);
+ assert.equal(Object.values(p.planes).reduce((s,r)=>s+r.rawTotal,0),p.expression.rawTotal);
+ const letters=E.latinProfile('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+ assert.deepEqual(Object.fromEntries(Object.entries(letters.planes).map(([k,r])=>[k,r.letters.map(x=>x.letter).join('')])),{physical:'DEMW',mental:'AGHJLNP',emotional:'BIORSTXZ',intuitive:'CFKQUVY'});
+ assert.equal(E.latinProfile('BRR').specialLetters.firstVowel,null);assert.equal(E.latinProfile('BRR').familyName,null);
+ assert.equal(E.analyze({birthDate:'2000-02-14',birthName:'أحمد'}).rationalThought,null);
+ assert.deepEqual(E.analyze({birthName:'MME'}).latinKarmicDebts,[{field:'expression',debt:13}]);
+});

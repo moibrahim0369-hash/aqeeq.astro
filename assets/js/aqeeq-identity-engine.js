@@ -9,10 +9,12 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(N,L,P){
   'use strict';
   if(!N||!L||!P)throw Error('AqeeqIdentityEngine requires original name, life path and pinnacles modules first.');
-  const VERSION='1.0.0', DIGITS=[1,2,3,4,5,6,7,8,9], MASTERS=[11,22,33];
+  const VERSION='1.1.0', DIGITS=[1,2,3,4,5,6,7,8,9], MASTERS=[11,22,33];
   const ABJAD_VALUES=Object.freeze(Object.fromEntries([... 'ابجدهوزحطيكلمنسعفصقرشتثخذضظغ'].map((ch,i)=>[ch,[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,200,300,400,500,600,700,800,900,1000][i]])));
   const AR_NORM={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ئ':'ي','ؤ':'و','ة':'ه'};
   const VOWELS=new Set(['A','E','I','O','U']);
+  // Four-row letter classification from Decoz's published chart, not from digit roots.
+  const EXPRESSION_PLANES=Object.freeze({physical:'EWDM',mental:'AHJNPGL',emotional:'IORZBSTX',intuitive:'KFQUYCV'});
   const LO_SHU=[[4,9,2],[3,5,7],[8,1,6]], PHILLIPS=[[3,6,9],[2,5,8],[1,4,7]];
   const CONVENTIONS=Object.freeze({
     lifePath:'aqeeq-existing-all-date-digits-master-preserved',
@@ -32,6 +34,9 @@
     latinSpelling:'user-supplied Latin name or original Latin input; no inferred transliteration; diacritics removed from equivalent A-Z only',
     yVowels:'default Y consonant (legacy); explicit zero-based index within normalized letter array overrides individual Y',
     abjadNormalization:'أ/إ/آ/ٱ→ا; ى/ئ→ي; ؤ→و; ة→ه; standalone ء ignored; written diacritics and tatweel omitted',
+    specialLetters:'first, last and first spoken vowel of the first birth-name component; surname subtotal from final component, not a hereditary diagnosis',
+    expressionPlanes:'Decoz four-row letter classification; sum each plane and retain 11/22/33; absence is zero, not inability',
+    rationalThought:'sum first birth-name letters and actual birth day, reduce to single digit per Decoz calculation guide; no masters for this field',
     forecast:'Aqeeq existing calendar year (1–9), month and day (retain 11/22); independent of birthday-based essence',
   });
   function digitsum(n){return String(n).split('').reduce((s,d)=>s+Number(d),0);}
@@ -90,7 +95,11 @@
     const referenceGrouped={system:'decoz-reduce-each-written-name-before-summing',expression:grouped(letters),soulUrge:grouped(letters.filter(l=>l.isVowel)),personality:grouped(letters.filter(l=>!l.isVowel))};
     const frequency=Object.fromEntries(DIGITS.map(n=>[n,letters.filter(l=>l.value===n).length])),max=Math.max(...Object.values(frequency));
     const hiddenPassion=DIGITS.filter(n=>frequency[n]===max),karmicLessons=DIGITS.filter(n=>frequency[n]===0),initials=letters.filter(l=>l.initial);
-    return {system:'pythagorean-latin-aqeeq',spelling,parts,transitParts:namePartsFor(parts,options.nameParts),letters,expression:summary(letters),soulUrge:summary(letters.filter(l=>l.isVowel)),personality:summary(letters.filter(l=>!l.isVowel)),hiddenPassion,karmicLessons,balance:{...reduced(initials.reduce((s,l)=>s+l.value,0),false),initials},subconsciousSelf:9-karmicLessons.length,frequency,yVowels:[...selected],referenceGrouped};
+    const transitParts=namePartsFor(parts,options.nameParts),firstLetters=letters.slice(0,transitParts.first.length);
+    const specialLetters={cornerstone:firstLetters[0],capstone:firstLetters.at(-1),firstVowel:firstLetters.find(l=>l.isVowel)||null};
+    const planes=Object.fromEntries(Object.entries(EXPRESSION_PLANES).map(([k,allowed])=>{const ls=letters.filter(l=>allowed.includes(l.letter));return [k,{...reduced(ls.reduce((sum,l)=>sum+l.value,0)),letters:ls,letterCount:ls.length}];}));
+    const familyName=transitParts.last?summary(letters.slice(-transitParts.last.length)):null;
+    return {system:'pythagorean-latin-aqeeq',spelling,parts,transitParts,letters,specialLetters,planes,familyName,firstNameTotal:firstLetters.reduce((sum,l)=>sum+l.value,0),expression:summary(letters),soulUrge:summary(letters.filter(l=>l.isVowel)),personality:summary(letters.filter(l=>!l.isVowel)),hiddenPassion,karmicLessons,balance:{...reduced(initials.reduce((s,l)=>s+l.value,0),false),initials},subconsciousSelf:9-karmicLessons.length,frequency,yVowels:[...selected],referenceGrouped};
   }
   function nameProfile(options={}){
     let {name,latinName,yVowels,nameParts}=options;if(typeof name!=='string'||!name.trim()){if(typeof latinName==='string'&&latinName.trim())name=latinName;else return null;}
@@ -138,7 +147,9 @@
     const bridges={lifePathExpression:birth&&original?bridge(birth.lifePath,original.expression):null,soulPersonality:original?bridge(original.soulUrge,original.personality):null};
     const maturities={original:maturity(birth,legacy),latinBirth:maturity(birth,original),current:maturity(birth,names.current&&names.current.latin),alias:maturity(birth,names.alias&&names.alias.latin),currentLegacy:maturity(birth,names.current&&names.current.legacy),aliasLegacy:maturity(birth,names.alias&&names.alias.legacy)};
     let karmicDebts=null;if(birth){const b=isoParts(birth.birthDate);karmicDebts=P.collectKarmicDebts(b.day,b.month,b.year,birth.lifePath.value,legacy);}
-    return {version:VERSION,purpose:options.purpose||null,birth,names,bridges,maturity:maturities,karmicDebts,timing:timingFor(birth,names.birth),comparison:{current:nameContrast(names.birth,names.current,birth,options.purpose),alias:nameContrast(names.birth,names.alias,birth,options.purpose)},flags:{birthDateMissing:!birth,birthNameMissing:!names.birth,currentNameMissing:!names.current,aliasMissing:!names.alias,latinBirthNameMissing:!original},conventions:CONVENTIONS};
+    const rationalThought=birth&&original?reduced(birth.birthday.day+original.firstNameTotal,false):null;
+    const latinKarmicDebts=original?['expression','soulUrge','personality'].flatMap(field=>{return (original[field].compoundTotals||[]).filter(v=>[13,14,16,19].includes(v)).map(debt=>({field,debt}));}):[];
+    return {version:VERSION,purpose:options.purpose||null,birth,names,bridges,maturity:maturities,karmicDebts,rationalThought,latinKarmicDebts,timing:timingFor(birth,names.birth),comparison:{current:nameContrast(names.birth,names.current,birth,options.purpose),alias:nameContrast(names.birth,names.alias,birth,options.purpose)},flags:{birthDateMissing:!birth,birthNameMissing:!names.birth,currentNameMissing:!names.current,aliasMissing:!names.alias,latinBirthNameMissing:!original},conventions:CONVENTIONS};
   }
   function compare(options={}){
     const base=analyze(options);

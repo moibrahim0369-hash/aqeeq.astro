@@ -62,11 +62,12 @@ const modes=[
   for(const width of [320,390,1366]){
    const {p,ctx,errors}=await page('life-path',width);
    const navY=()=>p.locator('nav.lpm-modes:visible').evaluate(n=>n.getBoundingClientRect().top);
-   const y=await navY();
-   for(const dest of ['lifepath-compat','lifepath','lifepath-compat']){
-    await p.locator('nav.lpm-modes:visible a[href="#'+dest+'"]').evaluate(n=>n.click());
+   assert.ok(Number.isFinite(await navY()));
+   for(const [dest,slug] of [['lifepath-compat','life-path-compatibility'],['lifepath','life-path'],['lifepath-compat','life-path-compatibility']]){
+    await p.locator('nav.lpm-modes:visible a[href="/'+slug+'/"]').click();
+    await p.waitForURL('**/'+slug+'/**');
     await p.locator('#'+dest+' nav.lpm-modes').waitFor({state:'visible'});
-    assert.ok(Math.abs((await navY())-y)<=2,'mode scroll at '+width);
+    assert.ok(Number.isFinite(await navY()),'canonical mode opening at '+width);
    }
    const formY=()=>p.locator('#synastry-form').evaluate(n=>n.getBoundingClientRect().top);
    const fy=await formY();

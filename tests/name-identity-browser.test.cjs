@@ -13,7 +13,7 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
  assert.equal((sitemap.match(/<loc>https:\/\/aqeeqastro\.com\/human-design\/<\/loc>/g)||[]).length,1,'preserve Human Design canonical');
  assert(route.includes('<link rel="canonical" href="https://aqeeqastro.com/name-identity/">'));
  console.log('PASS single direct identity directory link and canonical sitemap; Human Design preserved');
- await waitServer();browser=await chromium.launch({headless:true});
+ await waitServer();browser=await chromium.launch({headless:true,...(process.env.AQ_TEST_CHROMIUM?{executablePath:process.env.AQ_TEST_CHROMIUM,args:['--no-sandbox']}: {})});
  const page=await browser.newPage({viewport:{width:390,height:844},locale:'ar-EG',acceptDownloads:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/all-pages/',{waitUntil:'domcontentloaded'});await page.locator('a[href="/name-identity/"]').click();await page.waitForURL('**/name-identity/');
@@ -73,17 +73,47 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await page.locator('#ni-new').click();await page.locator('#ni-form').waitFor({state:'visible'});
  }
- // Native Life Path entry and the ten additive indicators, with explicit Latin spelling.
+ // Native Life Path: the ten prior topics now live as sections in two existing accordions.
  await page.goto(base+'/life-path/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#lpform');
+ const modes=page.locator('#lifepath nav[data-aq-num-nav]');
+ for(const width of [320,390,1280]){
+  await page.setViewportSize({width,height:900});await modes.waitFor({state:'visible'});
+  assert.equal(await modes.locator('.lpm-mode').count(),6);assert.equal(await modes.locator('.lpm-mode.is-on').count(),1);
+  assert.equal(await modes.evaluate(n=>getComputedStyle(n).gridTemplateColumns.trim().split(/\s+/).length),width<=600?2:3);
+  assert.match(await modes.locator('.lpm-mode.is-on').innerText(),/الفيثاغورسي/);
+  for(const href of ['/vedic-numerology/','/numerology-place/','/numerology-business/','/name-identity/','/life-path-compatibility/'])assert.equal(await modes.locator('a[href="'+href+'"]').count(),1);
+  assert(await modes.evaluate(n=>{const r=n.getBoundingClientRect(),f=document.getElementById('lpform').getBoundingClientRect();return r.bottom<=f.top+3&&n.scrollWidth<=n.clientWidth+2;}),'Native modes above form without overflow');
+ }
+ await modes.locator('a[href="/life-path-compatibility/"]').click();await page.waitForURL('**/life-path-compatibility/**');await page.locator('#synastry-form').waitFor({state:'visible'});
+ await page.goto(base+'/life-path/',{waitUntil:'domcontentloaded'});await page.waitForSelector('#lpform');
  await page.evaluate(()=>{const form=document.getElementById('lpform'),n=document.getElementById('lp-name'),d=document.getElementById('lp-date');n.value='اختبار';d.value='1996-06-14';for(const el of [n,d]){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}form.requestSubmit(form.querySelector('button[type=submit]'));});
- const lp=page.locator('#aq-lpi-results');await lp.waitFor({state:'visible',timeout:25000});
- await lp.locator('#aq-lpi-latin-result').fill('AHMAD ALI HASAN');
- await lp.locator('[data-lpi-latin-apply]').click();
- await page.waitForFunction(()=>document.querySelector('#aq-lpi-results [data-lpi-section="passion"] .aq-lpi-header small').textContent!=='غير متاح');
- assert.equal(await lp.locator('[data-lpi-section]').count(),10);
- for(const width of [1280,390]){await page.setViewportSize({width,height:900});for(const item of await lp.locator('[data-lpi-section]').all()){await item.locator('.aq-lpi-header').click();await item.locator('.aq-identity-reading').waitFor({state:'visible'});await item.locator('.aq-lpi-close').click();}assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));}
- console.log('PASS all five services at desktop width and ten native Life Path extended readings at desktop/mobile widths.');
+ const lp=page.locator('#aq-lpi-results'),date=page.locator('#aq-lpi-date-results');
+ await lp.waitFor({state:'attached',timeout:25000});await date.waitFor({state:'attached'});
+ const nameCard=page.locator('#lpresult [data-aq-life-key="t:name"]'),extraCard=page.locator('#lpresult [data-aq-life-key="t:extra"]');
+ assert.equal(await page.locator('#lpresult [data-aq-life-inline] > .aqm-acc-item').count(),11);
+ assert.equal(await page.locator('#lpresult .aq-lpi [data-lpi-section]').count(),10);
+ assert.equal(await lp.isVisible(),false);assert.equal(await date.isVisible(),false);
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await nameCard.locator('.aqm-acc-header').click();await lp.waitFor({state:'visible'});
+  await lp.locator('#aq-lpi-latin-result').fill('AHMAD ALI HASAN');
+  await lp.locator('[data-lpi-latin-apply]').click();
+  await page.waitForFunction(()=>document.querySelector('#aq-lpi-results [data-lpi-section="passion"] .aq-lpi-header small').textContent!=='غير متاح');
+  assert.equal(await lp.locator('[data-lpi-section]').count(),7);
+  await lp.locator('[data-lpi-section="passion"] .aq-identity-reading').waitFor({state:'visible'});
+  assert.match(await lp.innerText(),/مستويات التعبير الأربعة/);
+  assert.match(await lp.innerText(),/رقم التفكير المنطقي/);
+  const core=lp.locator('[data-lpi-core] > .aq-identity-reading');await core.waitFor({state:'visible'});
+  assert.equal(await core.locator('h4').count(),4);assert.match(await core.innerText(),/التعبير اللاتيني · 11/);assert.match(await core.innerText(),/الشخصية باللاتينية · 33/);
+  await nameCard.locator('[data-aq-matrix-close]').click();
+  await extraCard.locator('.aqm-acc-header').click();await date.waitFor({state:'visible'});
+  assert.equal(await date.locator('[data-lpi-section]').count(),3);
+  await date.locator('[data-lpi-section="periods"] .aq-identity-reading').waitFor({state:'visible'});
+  await extraCard.locator('[data-aq-matrix-close]').click();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ }
+ console.log('PASS ten original topics in the existing two Life Path accordions, explicit Latin spelling, new fields and original readings.');
  assert.deepEqual(errors,[]);
  console.log('PASS identity native routes, 5 services, original vs alias, actual Pythagorean and Abjad, candidate suggestions, interactive accordions, correct PNG, edit/reset, future birth rejected.');
  }finally{await browser?.close();server.kill()}})().catch(err=>{console.error(err);process.exitCode=1});
