@@ -65,12 +65,61 @@
  #lpresult .aq-lpi-period{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee5d7;padding:6px;font-size:13px}
  #lpresult .aq-lpi-period b{display:inline-block;border:1px solid #d6bf91;background:#fbf4e7;min-width:38px;padding:3px 5px;border-radius:7px;text-align:center;color:#63253b;font-size:18px}
  #lpresult .aq-lpi-period.is-current{border-radius:8px;background:#eff7ee}
+ #lpresult .aq-lpi-chronology{border:1px solid #e4d8be;border-radius:14px;padding:12px;background:#fffdf8;margin:12px 0;max-width:100%;box-sizing:border-box}
+ #lpresult .aq-lpi-chronology h4{font-size:17px;line-height:1.5;color:#63253b;margin:0 0 4px}
+ #lpresult .aq-lpi-chronology .aq-lpi-timeline-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:10px 0}
+ #lpresult .aq-lpi-chronology .aq-lpi-timeline-input label{display:block;font-weight:700;color:#63253b;font-size:13px}
+ #lpresult .aq-lpi-chronology .aq-lpi-timeline-input input{font:inherit;box-sizing:border-box;display:block;direction:ltr;width:100%;min-width:0;background:white;color:#382f2a;border:1px solid #cdb481;border-radius:10px;padding:9px 5px}
+ #lpresult .aq-lpi-chronology .aq-lpi-timeline-input .aq-lpi-apply{margin:0;white-space:normal;text-align:center;padding:10px 8px}
+ #lpresult .aq-lpi-chronology .aq-lpi-timeline-reset{font:inherit;font-size:13px;color:#63253b;border:0;background:none;padding:3px 0;text-decoration:underline;cursor:pointer}
+ #lpresult .aq-lpi-timeline-bands{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+ #lpresult .aq-lpi-timeline-band{background:white;border:1px solid #e4d8be;border-radius:10px;padding:8px;min-width:0;font-size:12px;line-height:1.7}
+ #lpresult .aq-lpi-timeline-band[aria-current=step]{border:2px solid #52866a;background:#eff7ee}
+ #lpresult .aq-lpi-timeline-band strong{color:#63253b;font-size:14px}
+ #lpresult .aq-lpi-timeline-band .aq-lpi-timeline-date{display:block;font-size:12px;color:#65594d}
+ #lpresult .aq-lpi-timeline-band .aq-lpi-timeline-current{color:#356a4e;font-weight:800;font-size:12px}
+ #lpresult .aq-lpi-timeline-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0 0}
+ #lpresult .aq-lpi-timeline-values .aq-lpi-tile{padding:5px 3px;min-width:0}
+ #lpresult .aq-lpi-timeline-values .aq-lpi-tile b{font-size:17px}
+ #lpresult .aq-lpi-timeline-name{border-top:1px solid #e4d8be;margin-top:12px;padding-top:8px}
+ @media(max-width:380px){#lpresult .aq-lpi-chronology{padding:8px} #lpresult .aq-lpi-timeline-band{padding:6px} #lpresult .aq-lpi-timeline-values .aq-lpi-tile{font-size:11px}}
  #lpresult .aq-lpi-link{color:#63253b;font-weight:700;display:inline-block;margin:10px 0}
  #lpresult .aq-lpi-warning{color:#7c2842;background:#fff8e9;border:1px solid #e9d4a8;padding:9px;border-radius:8px;font-size:13px}
  @media(max-width:380px){#lpresult .aq-lpi-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
  `;document.head.append(x);}
  const tile=(label,value,sub='')=>'<div class="aq-lpi-tile"><b>'+esc(value)+'</b><span>'+esc(label)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>';
  const tiles=(...rows)=>'<div class="aq-lpi-grid">'+rows.map(r=>tile(...r)).join('')+'</div>';
+ // The chronology is presentation only: compose existing profile intervals without
+ // calculating new numerology values. Calendar dates follow the identity engine's
+ // Feb-29→Feb-28 rule for an anniversary in a non-leap year.
+ function chronology(a){
+  const b=a.birth,pc=b.personalCycles,time=a.timing;
+  const [birthYear,month,day]=b.birthDate.split('-').map(Number);
+  const birthdayAt=age=>{const y=birthYear+age,d=month===2&&day===29&&!(y%4===0&&(y%100!==0||y%400===0))?28:day;return String(y).padStart(4,'0')+'-'+String(month).padStart(2,'0')+'-'+String(d).padStart(2,'0');};
+  const inside=(age,start,end)=>age>=start&&(end===null||age<end);
+  const at=(items,age,interval)=>items.find(item=>{const t=interval(item);return inside(age,t.startAge,t.endAgeExclusive)});
+  const boundaries=[...new Set([...b.pinnacles.map(p=>p.period.startAge),...b.challenges.map(c=>c.period.startAge),...b.periodCycles.map(p=>p.startAge)])].sort((x,y)=>x-y);
+  const ordinal=['','الأولى','الثانية','الثالثة','الرابعة'];
+  const summary='<div class="aq-lpi-timeline-values" data-timeline-personal>'+tile('السنة الشخصية',pc.year.value,pc.year.year)+tile('الشهر الشخصي',pc.month.value,pc.month.calendarMonth+'/'+pc.month.year)+tile('اليوم الشخصي',pc.day.value,pc.day.calendarDay+'/'+pc.month.calendarMonth)+'</div>';
+  const rows=boundaries.map((start,i)=>{
+   const end=boundaries[i+1]??null,p=at(b.pinnacles,start,x=>x.period),c=at(b.challenges,start,x=>x.period),period=at(b.periodCycles,start,x=>x);
+   if(!p||!c||!period)return '';
+   const current=b.age!==null&&inside(b.age,start,end),from=birthdayAt(start),to=end===null?null:birthdayAt(end);
+   const range=start===0?'من الميلاد إلى ما قبل إتمام '+end+' عامًا':end===null?'من إتمام '+start+' عامًا فصاعدًا':'من إتمام '+start+' إلى ما قبل إتمام '+end+' عامًا';
+   return '<li class="aq-lpi-timeline-band" data-start-age="'+start+'" data-end-exclusive="'+(end??'')+'" data-start-date="'+esc(from)+'" data-end-date="'+esc(to??'')+'" data-pinnacle="'+p.value+'" data-challenge="'+c.value+'" data-period-cycle="'+period.value+'"'+(current?' aria-current="step"':'')+'><strong>'+esc(range)+'</strong>'+(current?' <span class="aq-lpi-timeline-current">· المرحلة عند التاريخ المختار</span>':'')+'<span class="aq-lpi-timeline-date">'+date(from)+(to?' — إلى ما قبل '+date(to):' — بقية الحياة')+'</span><div class="aq-lpi-timeline-values">'+tile('القمة '+ordinal[p.index],p.value)+tile('التحدي '+ordinal[c.index],c.value)+tile('الدورة '+ordinal[period.index],period.value)+'</div></li>';
+  }).join('');
+  let name='<p>يمكنك إدخال تهجئة اسم الميلاد اللاتينية في تبويب بصمة الاسم لإظهار الحروف السارية وجوهر الفترة هنا. لا نُقدّرها من الاسم العربي.</p>';
+  if(time?.transits){
+   const t=Object.entries(time.transits).filter(([,v])=>v);
+   name='<p>عبور الاسم عند هذا العمر '+(time.essence?'· رقم الجوهر '+number(time.essence):'· الجوهر غير مكتمل')+'</p>'+tiles(...t.map(([k,v])=>[captions[k],v.letter+' · '+v.value]));
+   if(time.mentalSpiritualShared)name+='<p>لعدم وجود اسم أوسط، يعرض الاسم الأخير المحورين الذهني والداخلي.</p>';
+   if(time.dates)name+='<p>فترة عيد الميلاد: '+date(time.dates.startDate)+' إلى ما قبل '+date(time.dates.endDateExclusive)+'</p>';
+  }
+  const panel=document.createElement('section');panel.className='aq-lpi-chronology';panel.dataset.timelineDate=b.asOf;
+  const ageText=b.age===null?'التاريخ يسبق الميلاد':'العمر المكتمل: '+b.age+' عامًا';
+  panel.innerHTML='<h4>الخط الزمني الموحد لمسار الحياة</h4><p>القمة والتحدي ودورة الحياة في كل مرحلة من الميلاد، مع إبراز المرحلة عند تاريخ الاستكشاف. لا تغيّر هذه الخلاصة حسابات الأرقام أو قراءاتها.</p><div class="aq-lpi-timeline-input"><label for="aq-lpi-timeline-asof">تاريخ الاستكشاف<input id="aq-lpi-timeline-asof" type="date" required min="'+esc(b.birthDate)+'" max="2100-12-31" value="'+esc(b.asOf)+'"></label><button type="button" class="aq-lpi-apply" data-lpi-timeline-apply>اعرض الفترة</button></div><button type="button" class="aq-lpi-timeline-reset" data-lpi-timeline-today>العودة إلى اليوم</button><p><strong>'+esc(ageText)+'</strong> · '+date(b.asOf)+'</p>'+summary+'<p>الأرقام الشخصية تتبع التاريخ التقويمي المختار. أما القمم والتحديات والدورات فتتغير عند إتمام عمر الانتقال.</p><ol class="aq-lpi-timeline-bands" aria-label="المراحل العمرية المرتبة">'+rows+'</ol><p>يُعرض التحدي بجوار القمة للتنظيم، وقد يمتد أثر التحدي الثالث (الرئيسي) خارج مرحلته. تاريخ 29 فبراير يُعامل كـ28 فبراير في غير السنة الكبيسة.</p><div class="aq-lpi-timeline-name" data-timeline-name><h4>عبور حروف الاسم عند التاريخ المختار</h4>'+name+'</div>';
+  return panel;
+ }
  function card(id,title,val,body){if(grouped)return '<section class="aq-lpi-reading" data-lpi-section="'+id+'"><h4 class="aq-lpi-header"><span class="aq-lpi-sum">'+esc(title)+'<small>'+esc(val)+'</small></span></h4><div class="aq-lpi-body"><p>'+esc(desc[id])+'</p>'+body+'</div></section>';return '<section class="aq-lpi-reading" data-lpi-section="'+id+'" data-open="false"><button type="button" class="aq-lpi-header" aria-expanded="false" aria-controls="aq-lpi-body-'+id+'"><span class="aq-lpi-sum">'+esc(title)+'<small>'+esc(val)+'</small></span><span class="aq-lpi-show">عرض التفاصيل <i aria-hidden="true">⌄</i></span></button><div class="aq-lpi-body" id="aq-lpi-body-'+id+'" hidden><p>'+esc(desc[id])+'</p>'+body+'<button type="button" class="aq-lpi-close">إغلاق التبويب</button></div></section>';}
  const unavailable='<p class="aq-lpi-warning">تحتاج هذه القراءة إلى تهجئة اسم الميلاد باللاتينية. لا نُخمّنها من الكتابة العربية.</p>';
  function grid(x,label){return '<h4>'+esc(label)+'</h4><div class="aq-lpi-squares" role="group" aria-label="'+esc(label)+'">'+x.cells.map(c=>'<div class="aq-lpi-square" data-count="'+c.count+'" data-number="'+c.number+'"><b>'+c.number+'</b><small>'+ (c.count?c.count+' مرة':'فارغة')+'</small></div>').join('')+'</div><p>المحاور:</p>'+x.axes.map(a=>'<div class="aq-lpi-axis" data-axis="'+a.id+'"><bdi dir="ltr">'+a.numbers.join(' · ')+'</bdi><span>'+({full:'مكتمل',empty:'فارغ',partial:'جزئي'}[a.status])+' · '+a.represented+'/3</span></div>').join('');}
@@ -156,6 +205,8 @@ function readingLibrary(){
    if(b.matches('[data-lpi-latin-apply]')){formSpell=$('#aq-lpi-latin-result',section).value.trim();selectedY=qsa('.aq-lpi-y input:checked',section).map(x=>Number(x.value));lastKey='';schedule();}
    if(b.matches('[data-lpi-current-apply]')){currentSpell=$('#aq-lpi-current-name',section).value.trim();lastKey='';schedule();}
    if(b.matches('[data-lpi-timing-apply]')){asOf=$('#aq-lpi-asof',section).value||'';lastKey='';schedule();}
+   if(b.matches('[data-lpi-timeline-apply]')){const input=$('#aq-lpi-timeline-asof',section);if(!input||!input.reportValidity())return;asOf=input.value;lastKey='';schedule();}
+   if(b.matches('[data-lpi-timeline-today]')){asOf='';lastKey='';schedule();}
   });
  }
  function quick(a){const b=a.birth,foot=$('.lpt-foot',host);if(!foot)return;let old=$('.aq-lpi-quick',foot);const key=b.birthDate;if(old?.dataset.key===key)return;
@@ -181,6 +232,7 @@ function readingLibrary(){
      const birthday=a.birth.birthday;
      function datePart(id,topic){const el=document.createElement('section');el.id=id;el.className='aq-lpi is-grouped';el.__aqIdentityProfile=a;const part=qsa('[data-lpi-section]',section).find(x=>x.dataset.lpiSection===topic);if(part)el.append(part);return el;}
      const dateSection=datePart('aq-lpi-date-results','attitude'),cycleSection=datePart('aq-lpi-cycle-results','periods'),gridSection=datePart('aq-lpi-grid-results','grid');
+     cycleSection.prepend(chronology(a));
      const raw=document.createElement('p');raw.className='aq-lpi-panel';raw.textContent='يوم الميلاد الأصلي: '+birthday.day+' (من 1 إلى 31) · الاختزال: '+birthday.steps.join(' ← ')+' · الجذر '+birthday.root+'. يظل اليوم الأصلي محفوظًا حتى عند اشتراك يومين في جذر واحد.';dateSection.prepend(raw);
      const cross=$('[data-lpi-cross-frequency]',section);
      if(cross)gridSection.append(cross);else{const note=document.createElement('p');note.textContent='أدخل اسم الميلاد باللاتينية في بصمة الاسم لعرض تقاطع تكرار الاسم والتاريخ بجوار شبكة التاريخ.';gridSection.append(note);}
