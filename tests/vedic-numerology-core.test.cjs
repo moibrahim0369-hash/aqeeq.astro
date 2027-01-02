@@ -72,3 +72,11 @@ test('calendar year, month, day roots and Indian graha mapping at Gregorian boun
  }
  for(let i=1;i<=9;i++){const x=N.timing(N.birth('2001-01-0'+i),'2026-01-01');assert.equal(x.personalYear.planet,N.PLANETS[x.personalYear.root]);}
 });
+
+test('Vedic square matches all 81 multiplication digital roots independently of Lo Shu',()=>{
+ const square=N.vedicSquare();assert.equal(square.length,9);assert(square.every(row=>row.length===9));
+ for(let i=1;i<=9;i++)for(let j=1;j<=9;j++){assert.equal(square[i-1][j-1],1+(i*j-1)%9);assert.equal(square[i-1][j-1],square[j-1][i-1]);}
+ assert.deepEqual(square[2],[3,6,9,3,6,9,3,6,9]);assert.deepEqual(square[8],Array(9).fill(9));assert.equal(square[7][6],2);
+ const p=N.birth('1988-08-14');assert.equal(square[p.moolank.root-1][p.bhagyank.root-1],6);
+ square[0][0]=0;assert.equal(N.vedicSquare()[0][0],1);
+});
