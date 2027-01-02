@@ -124,7 +124,7 @@
       const options=[
         ['birth','خريطة الميلاد','ابدأ بالطالع والقمر، ثم افتح مواضع الكواكب تحت الرسم. الشمالي يثبّت البيوت والجنوبي يثبّت الأبراج، والحساب واحد.'],
         ['vargas','التقسيمات','اختر موضوعًا أو افتح أي تقسيم من القائمة. يمكنك الرجوع إلى خريطة الميلاد في أي وقت.'],
-        ['periods','الفترات','الداشا تبدأ من منزل القمر وقت الميلاد. سادي ساتي تتبع حركة زحل حول برج قمر الميلاد.'],
+        ['periods','الفترات','الداشا تبدأ من منزل القمر وقت الميلاد. سادي ساتي تتبع عبور زحل حول برج قمر الميلاد. مواعيد العبور بتوقيت جهازك.'],
         ['patterns','الكارما والدوشا','هذه مؤشرات في خريطة الميلاد. افتح كل مؤشر لتعرف سبب النتيجة وعوامل التخفيف. تواريخ العبور والداشا في تبويب الفترات.']
       ];
       function select(id){
@@ -147,7 +147,8 @@
         const find=arr=>arr.find(p=>p.s<=ref&&ref<p.e);
         const m=find(V.dashas(moon.lon,birth,ref)), a=m&&find(V.antars(m)), p=a&&find(V.antars(a));
         if(p){
-          const zone=natal.timeZone||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+          let zone=natal.timeZone||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+          try{new Intl.DateTimeFormat('ar-EG',{timeZone:zone});}catch(_){zone='UTC';}
           const fmt=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:zone});
           const list=make('ol','aq-v-track');
           [m,a,p].forEach((part,i)=>{
@@ -211,6 +212,7 @@
       const tools=make('section','aq-v-tools');
       tools.append(make('h3','','أدوات متقدمة'));
       for(const el of [...root.querySelectorAll(':scope > details.eam-acc')]){
+        el.querySelectorAll('.dq[hidden]').forEach(node=>{node.hidden=false;});
         const group=el.dataset.vhG, title=el.querySelector('.eam-acc-t')?.textContent||'';
         if(group==='dasha'||group==='pratyantar')take(periods,el);
         else if(group==='dasha year')take(periods,el,'اختر تاريخًا لمعرفة الداشا والعبور');
@@ -220,6 +222,9 @@
           const dq=el.querySelector('section.dq');
           const first=dq.querySelector('.dq-gh');
           if(first)first.textContent='الدوشا · مانجليك وكال سارب وبيتري وغيرها';
+          // The older route hides these cards while rendering a short selection.
+          // In D1 the dedicated panel owns the full result, including negative checks.
+          dq.hidden=false;
           patterns.append(dq);el.remove();
         }else if(/كال سارب|الدوشا|كارما/.test(title))take(patterns,el);
         else if(group==='lunar'||group==='c:1')take(extra,el);
@@ -242,6 +247,21 @@
         b.addEventListener('click',()=>jump(n));quick.append(b);
       }
       box.querySelector('.aq-d1-vargas-lead').after(quick);
+      // The global result adapter can add a second wheel/table after mount.
+      // Keep its table accessible under additional details without an empty wheel.
+      function collectTables(){
+        for(const el of root.querySelectorAll(':scope > details.eam-acc')){
+          if(!el.querySelector('.eam-table-wrap,.eam-wheel'))continue;
+          if(el.querySelector('.eam-wheel'))el.hidden=true;
+          else take(extra,el,'جدول درجات الميلاد');
+        }
+      }
+      collectTables();
+      const watcher=new MutationObserver(()=>{
+        if(!root.contains(stage)){watcher.disconnect();return;}
+        collectTables();
+      });
+      watcher.observe(root,{childList:true});
       select('birth');
     }
     function section(stage, ch, natal) {

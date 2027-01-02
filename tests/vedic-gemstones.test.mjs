@@ -13,10 +13,22 @@ const canonical=fs.readFileSync(new URL('../vedic-gemstones/index.html',import.m
 assert.deepEqual(Object.keys(G.DETAILS).sort(),G.KEYS.slice().sort());assert.deepEqual(Object.keys(G.EDITORIAL_DEPTH).sort(),G.KEYS.slice().sort());const editorialTexts=new Set();
 for(const k of G.KEYS){const detail=G.DETAILS[k];assert.ok(detail.body.length>=4);const expanded=G.EDITORIAL_DEPTH[k];assert.equal(expanded.length,4);assert.ok([...detail.body,...expanded.map(x=>x.text)].join(' ').trim().split(/\s+/).length>=500,k+' lacks substantial editorial coverage');assert.equal(detail.steps.length,3);for(const p of [...detail.body,...detail.steps,...expanded.map(x=>x.text)]){assert.ok(!editorialTexts.has(p),k+' repeated editorial copy');editorialTexts.add(p);}}
 const native=fs.readFileSync(new URL('../assets/js/aq-native-runtime-7.min.js',import.meta.url),'utf8');
-const raw=native.slice(native.indexOf('function dashas(moonLon,birthMs)'),native.indexOf('function table(head,rows)',native.indexOf('function dashas(moonLon,birthMs)')));
+const lunar=native.indexOf('function lunarUnits('),start=native.lastIndexOf('function norm(x)',lunar),end=native.indexOf('function table(head,rows)',lunar);
+assert.ok(start>=0&&lunar>start&&end>lunar);
+const raw=native.slice(start,end);
+assert.ok(raw.includes('function dashas(')&&raw.includes('function antars('));
 const core=new Function('var YRS=[7,20,6,10,7,18,16,19,17],DAY=365.25*864e5;'+raw+';return {dashas,antars,current:cur};')(),keys=['ketu','venus','sun','moon','mars','rahu','jupiter','saturn','mercury'];
 const birth=Date.UTC(1999,8,25),now=Date.UTC(2026,11,24);
 for(let longitude=0;longitude<360;longitude+=3.1){let a=G.dasha(longitude,birth,now),m=core.current(core.dashas(longitude,birth),now),t=core.current(core.antars(m),now);assert.equal(a.maha.lord,keys[m.lord]);assert.equal(a.antara.lord,keys[t.lord]);assert.equal(a.antara.e,t.e);}
+for(let i=0;i<=108;i++){
+ const lon=i*360/108;
+ for(const instant of [birth,birth+121*365.25*86400000]){
+  const g=G.dasha(lon,birth,instant),m=core.dashas(lon,birth,instant).find(x=>x.s<=instant&&instant<x.e);
+  if(instant===birth)assert.equal(g.maha.lord,keys[Math.floor(i/4)%9]);
+  assert.equal(g.maha.s,m.s);assert.equal(g.maha.e,m.e);
+  assert.equal(g.antara.e,core.current(core.antars(m),instant).e);
+ }
+}
 assert.equal(G.evaluate('sun',0,5,0,0).status,'caution');
 assert.equal(G.evaluate('jupiter',90,8,0,0).status,'review');
 const browser=await chromium.launch({headless:true}),base='http://127.0.0.1:8765';

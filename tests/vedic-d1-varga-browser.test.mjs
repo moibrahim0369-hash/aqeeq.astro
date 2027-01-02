@@ -133,6 +133,27 @@ async function d1(page,route,opts={}){
  assert.equal(await root.locator('.aq-d1-vargas').count(),1);
  assert.equal(await section.locator('details[data-division]').count(),19);
  await root.locator(':scope > .vc-card button[data-s="n"]').click();
+ // Check the actual visible result, including cards previously hidden by the legacy summary.
+ const select=async id=>root.locator('.aq-v-nav button[data-view="'+id+'"]').click();
+ assert.equal(await root.locator('.aq-v-nav button').count(),4);
+ await select('periods');
+ assert.equal(await root.locator('.aq-v-track time:visible').count(),6);
+ if(!opts.unknown){
+  await root.locator('.aq-v-sade > summary').click();
+  await root.locator('.aq-v-sade .vh-sade-now').first().waitFor({state:'visible',timeout:30000});
+  assert.ok(await root.locator('.aq-v-sade .aq-v-fold').count()>=2);
+ }
+ await select('patterns');
+ const mars=root.locator('.aq-v-patterns .dq-it').first();
+ await mars.locator('summary').click();
+ await mars.locator('.dq-b').waitFor({state:'visible'});
+ assert.match(await mars.innerText(),/المريخ/);
+ await select('vargas');
+ await root.locator('[data-jump="9"]').click();
+ await section.locator('[data-division="9"][open]').waitFor({state:'visible'});
+ await select('birth');
+ assert.equal(page.url(),originalUrl);
+ assert.deepEqual(await actual(page,'#eam-result .vh-d1-stage > .vc-card svg.vc-svg'),mainSignature);
  console.log('PASS',route,opts.unknown?'unknown time':divisions.length+' divisions',page.viewportSize().width);
  return signatures;
 }

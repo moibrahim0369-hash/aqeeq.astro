@@ -80,3 +80,6 @@
   #astro-maps .aq-v-patterns .dq-it>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
   #astro-maps .aq-v-patterns .dq-it .dq-t{grid-row:2;grid-column:1/-1}
 }
+#astro-maps :is(.aq-v-entry,.vh-d1-stage[data-view] .aq-d1-varga){scroll-margin-top:calc(var(--aq-hdr,110px) + 12px)}
+#astro-maps .aq-v-patterns .dq{padding:0;background:transparent;border:none;box-shadow:none}
+#astro-maps .aq-v-patterns .dq .dq-gh{margin:18px 0 12px;color:#622238}
