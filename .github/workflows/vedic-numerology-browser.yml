@@ -1,0 +1,42 @@
+name: Indian numerology native layout
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'vedic-numerology/**'
+      - 'assets/js/vedic-numerology-*.js'
+      - 'assets/css/vedic-numerology.css'
+      - 'assets/css/aq-numerology-native-layout.css'
+      - 'assets/js/aq-numerology-native-layout.js'
+      - 'docs/vedic-numerology-method.md'
+      - 'tests/vedic-numerology-*.cjs'
+      - '.github/workflows/vedic-numerology-browser.yml'
+permissions:
+  contents: read
+jobs:
+  calculate-and-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/vedic-numerology-core.test.cjs
+      - name: Install Chromium runner
+        run: |
+          npm install --prefix /tmp/aq-indian-browser playwright@1.51.1
+          /tmp/aq-indian-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify actual route form and eight result sections at mobile and desktop widths
+        env:
+          NODE_PATH: /tmp/aq-indian-browser/node_modules
+        run: node tests/vedic-numerology-browser.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indian-numerology-mobile
+          path: artifacts/vedic-numerology/*.png
+          if-no-files-found: ignore
+          retention-days: 2
