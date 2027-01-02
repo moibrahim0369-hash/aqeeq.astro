@@ -227,6 +227,7 @@
     Promise.all([Promise.all(p.records.map(r=>load(r.key))),fetchLegacy(p)]).then(([readings])=>{
       if(!valid())return;
       w.replaceChildren();token.done=true;w.setAttribute('aria-busy','false');
+      if(item.closest(selector)?.id==='lpresult'&&WHAT[p.section]){const intro=node('aside','aq-life-reading-definition aqm-g-p');intro.dataset.aqLpDefinition=p.section;intro.append(node('strong','','ماذا يعني هذا القسم؟'),node('p','',WHAT[p.section]));if(p.section==='name'||p.section==='extra'){const jump=node('button','aqm-inline-close',p.section==='name'?'إدخال الاسم اللاتيني والأرقام المكملة ↓':'مؤشرات التاريخ المكملة ↓');jump.type='button';jump.addEventListener('click',()=>q(item,p.section==='name'?'#aq-lpi-results':'#aq-lpi-date-results')?.scrollIntoView({block:'start'}));intro.append(jump);}w.append(intro);}
       if(p.method)w.append(node('p','aq-life-reading-notice',p.method));
       for(let i=0;i<readings.length;i++)appendReading(w,p.records[i],readings[i]);
       const out=item.closest(selector);if(out)applyLegacy(out,item,p,token)
@@ -240,6 +241,13 @@
   }
   // Canonical individual results only. Group navigation, never regenerate
   // calculation values or shorten any authored/legacy source paragraphs.
+  const WHAT={
+    main:'مسار الحياة هو الرقم الرئيسي المستخرج من تاريخ ميلادك بالكامل. يصف في هذا المنهج اتجاه الرحلة والدروس التي تستكشفها، لا مهارة منفردة أو مصيرًا ثابتًا.',
+    name:'بصمة الاسم مجموعة مؤشرات مستقلة من الاسم الكامل عند الميلاد. رقم التعبير (المصير) هو مجموع الحروف كلها ويُقرأ كطريقة استخدام الإمكانات؛ رغبة الروح من الحروف المتحركة وتتناول الدوافع الداخلية؛ الشخصية الظاهرة من الحروف الساكنة وتتناول الانطباع الأول. الجدول الفيثاغوري القياسي للحروف A–Z؛ القراءة العربية السابقة إن ظهرت فهي من جدول عقيق الدوري وليست تحويلًا فيثاغوريًا أو حساب الجُمّل. يمكنك إدخال تهجئتك اللاتينية بنفسك أدناه.',
+    extra:'رقم يوم الميلاد هو اليوم الأصلي من 1 إلى 31 مع اختزاله للقراءة العددية هنا، ويُستخدم لتأمل موهبة محددة. رقم النضج يجمع مسار الحياة والتعبير، ويتناول تكامل الإمكانات مع الخبرة. السنة الشخصية تُحسب من يوم وشهر الميلاد والسنة التقويمية؛ الشهر واليوم يبنيان عليها، ولا يُخلطان مع جوهر الاسم أو القمم.',
+    pinnacle:'القمة مرحلة عمرية تصف موضوع الفرص والنمو في ذلك الفصل وفق المدرسة الفيثاغورية الحديثة. الأولى من الميلاد إلى بلوغ 36 ناقص الجذر المفرد للمسار، ثم مرحلتان كل منهما 9 سنوات، والأخيرة تستمر بعدها.',
+    challenge:'التحدي رقم مستخرج بالطرح، ويُستخدم لتأمل مهارة أو نمط يحتاج إلى الانتباه. تقترن فتراته بالقمم هنا للتنظيم، مع أن التحديات قد تتداخل، والثالث يوصف عادةً بالتحدي الرئيسي.'
+  };
   const METHODS={pinnacle:['جمع الجذر العددي لشهر الميلاد ويومه، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.','جمع جذر يوم الميلاد وجذر سنة الميلاد، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.','جمع جذري القمتين الأولى والثانية، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.','جمع جذر شهر الميلاد وجذر سنة الميلاد، ثم الاختزال مع إبقاء الأرقام الرئيسية المعتمدة.'],challenge:['الفرق المطلق بين جذر الشهر وجذر اليوم.','الفرق المطلق بين جذر اليوم وجذر السنة.','الفرق المطلق بين رقمي التحديين الأول والثاني.','الفرق المطلق بين جذر الشهر وجذر السنة.']};
   const ORD=['الأولى','الثانية','الثالثة','الرابعة'];
   const CE=['الأول','الثاني','الثالث','الرابع'];

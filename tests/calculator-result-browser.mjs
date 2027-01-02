@@ -125,13 +125,20 @@ async function test([route,formId,outId,title,wantsPlace]){
   if(!real)throw Error('No rendered native chart/reading');
   if(outId==='lpresult'){
    const extended=page.locator('#aq-lpi-results');
-   await extended.waitFor({state:'visible',timeout:20000});
-   if(await extended.count()!==1||await extended.locator('[data-lpi-section]').count()!==10)throw Error('Missing or duplicated extended Life Path sections');
-   if(await extended.locator('[data-lpi-section="attitude"] .aq-lpi-header small').innerText()!=='2')throw Error('Life Path attitude incorrect');
-   if(await extended.locator('[data-lpi-section="periods"] [data-period]').count()!==3)throw Error('Three periods missing');
-   if(await extended.locator('[data-lpi-section="grid"] .aq-lpi-square').count()!==18||await extended.locator('[data-lpi-section="grid"] [data-axis]').count()!==16)throw Error('Birth grids or axes missing');
+   await extended.waitFor({state:route==='life-path'?'attached':'visible',timeout:20000});
+   const dateSections=route==='life-path'?page.locator('#aq-lpi-date-results'):extended;
+   const nameCard=page.locator('#lpresult [data-aq-life-key="t:name"]'),extraCard=page.locator('#lpresult [data-aq-life-key="t:extra"]');
+   await dateSections.waitFor({state:'attached'});
+   const total=await page.locator('#lpresult .aq-lpi [data-lpi-section]').count();
+   if(await extended.count()!==1||total!==10)throw Error('Missing or duplicated extended Life Path sections');
+   if(await dateSections.locator('[data-lpi-section="attitude"] .aq-lpi-header small').textContent()!=='2')throw Error('Life Path attitude incorrect');
+   if(await dateSections.locator('[data-lpi-section="periods"] [data-period]').count()!==3)throw Error('Three periods missing');
+   if(await dateSections.locator('[data-lpi-section="grid"] .aq-lpi-square').count()!==18||await dateSections.locator('[data-lpi-section="grid"] [data-axis]').count()!==16)throw Error('Birth grids or axes missing');
    if(route==='life-path'){
-    for(const item of await extended.locator('[data-lpi-section]').all()){const body=item.locator(':scope > .aq-lpi-body');if(await body.isVisible())throw Error('Extended reading starts open');await item.locator(':scope > .aq-lpi-header').click();try{await body.waitFor({state:'visible',timeout:5000});}catch(e){throw Error('Extended accordion '+await item.getAttribute('data-lpi-section')+' open='+await item.getAttribute('data-open')+' '+e.message)}await item.locator('.aq-lpi-close').click();await body.waitFor({state:'hidden',timeout:5000});}
+    if(await extended.isVisible()||await dateSections.isVisible())throw Error('Grouped reading starts open');
+    await extraCard.locator('.aqm-acc-header').click();await dateSections.waitFor({state:'visible'});
+    await extraCard.locator('[data-aq-matrix-close]').click();await dateSections.waitFor({state:'hidden'});
+    await nameCard.locator('.aqm-acc-header').click();await extended.waitFor({state:'visible'});
     if(!(await extended.locator('[data-lpi-section="passion"] .aq-lpi-header small').innerText()).includes('غير متاح'))throw Error('Arabic name invented Latin profile');
     await extended.locator('#aq-lpi-latin-result').fill('IKHTIBAR');await extended.locator('[data-lpi-latin-apply]').click();
     await page.waitForFunction(()=>document.querySelector('#aq-lpi-results [data-lpi-section="passion"] .aq-lpi-header small').textContent!=='غير متاح');
@@ -144,9 +151,9 @@ async function test([route,formId,outId,title,wantsPlace]){
     await card.locator('[data-aqrb-action="new"]').click();await page.locator('#lpform').waitFor({state:'visible',timeout:10000});
     await extended.waitFor({state:'hidden',timeout:10000});
     await page.evaluate(()=>{const form=document.getElementById('lpform'),n=document.getElementById('lp-name'),d=document.getElementById('lp-date');n.value='';d.value='1996-06-14';for(const el of [n,d]){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}form.requestSubmit(form.querySelector('button[type=submit]'));});
-    await extended.waitFor({state:'visible',timeout:25000});
+    await extended.waitFor({state:'attached',timeout:25000});await nameCard.locator('.aqm-acc-header').click();await extended.waitFor({state:'visible'});
     if(await extended.locator('#aq-lpi-latin-result').count()!==0||!(await extended.locator('[data-lpi-section="passion"] .aq-lpi-header small').innerText()).includes('غير متاح'))throw Error('Blank-name result inherited earlier spelling');
-    if(await extended.locator('[data-lpi-section="attitude"] .aq-lpi-header small').innerText()!=='2')throw Error('Date-only reading unavailable');
+    if(await dateSections.locator('[data-lpi-section="attitude"] .aq-lpi-header small').textContent()!=='2')throw Error('Date-only reading unavailable');
     console.log('PASS Life Path shared ten additions, grid/axes, editable Latin, cancel/new, name optional');
    }
   }

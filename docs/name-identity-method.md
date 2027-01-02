@@ -46,3 +46,12 @@ Load original name engine, life path core and Pinnacles/Challenges first, then `
 - `analyze({birthDate,birthName,latinBirthName,currentName,latinCurrentName,aliasName,latinAliasName,asOf,purpose,yVowels,birthNameParts,currentYVowels,aliasYVowels,currentNameParts,aliasNameParts})`.
 - `compare({...analyzeOptions,candidates:[{name,latinName,yVowels,nameParts}]})`
 - Return indicators with `rawTotal,value,root,isMaster` or null when unavailable, frequency arrays and counts, `flags`, purpose and convention metadata; no browser storage or network. Optional name or DOB allows partial result. Use explicit as-of date in reproducible tests.
+
+## Additional Pythagorean fields (January 2027)
+
+- Cornerstone / Capstone are first and last letters of the first birth-name component; First Vowel is its first pronounced vowel as encoded by the explicit Y policy. Family Name is just a final-component subtotal, not a claim of inheritance.
+- Rational Thought follows the calculation guide’s explicitly single-root convention: sum the first-name letter values with actual day of birth, then reduce without master numbers. The separate article discusses master cases; these are not silently mixed into this convention.
+- Planes of Expression uses the four rows in Hans Decoz’s published letter chart: physical E,W,D,M; mental A,H,J,N,P,G,L; emotional I,O,R,Z,B,S,T,X; intuitive K,F,Q,U,Y,C,V. Count actual letters and reduce their sums; an empty plane remains 0, not a personality deficit. The four raw sums recover exactly the Expression total.
+- Core comparison preserves existing master roots and actual bridge differences; no invented compatibility scores. Raw compound sums are shown. The conventional master set remains 11/22/33. No unsupported number of luck, color, or other school’s invented formula.
+- Source: https://www.worldnumerology.com/numerology-articles/planes-of-expression.html (chart https://www.worldnumerology.com/assets/img/planes-of-expression-chart.png), https://www.worldnumerology.com/numerology-articles/numerology-special-letters.html and https://www.worldnumerology.com/do-your-own-reading/.
+- The 10 existing extended reading topics now display under the two existing Life Path accordions (3 date topics + 7 name/timing topics) as clearly titled subsections; all prior readings remain available and lazily load on opening the parent. Name-numerology’s native independently triggered accordions remain unchanged.
