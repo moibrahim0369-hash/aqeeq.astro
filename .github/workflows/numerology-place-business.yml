@@ -1,0 +1,42 @@
+name: Independent place and business numerology
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'numerology-place/**'
+      - 'numerology-business/**'
+      - 'assets/js/aqeeq-place-business*.js'
+      - 'assets/css/aqeeq-place-business.css'
+      - 'assets/js/aqeeq-identity-engine.js'
+      - 'tests/numerology-place-business*'
+      - '.github/workflows/numerology-place-business.yml'
+permissions:
+  contents: read
+jobs:
+  calculator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/numerology-place-business.test.cjs
+      - name: Install Chromium test runner
+        run: |
+          npm install --prefix /tmp/aq-pb-browser playwright@1.51.1
+          /tmp/aq-pb-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Mobile and desktop tool checks
+        env:
+          NODE_PATH: /tmp/aq-pb-browser/node_modules
+        run: node tests/numerology-place-business-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: place-business-preview
+          path: artifacts/place-business/*.png
+          if-no-files-found: ignore
+          retention-days: 2
+

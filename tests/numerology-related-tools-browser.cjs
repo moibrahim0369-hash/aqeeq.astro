@@ -9,9 +9,9 @@ for(const width of [320,390,1280]){
  await p.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==base||r.request().method()!=='GET')return r.abort();let f=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep))return r.abort();try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.statSync(f).isFile())return r.fulfill({status:404,body:'fixture missing'});return r.fulfill({path:f})}catch{return r.fulfill({status:404,body:'fixture missing'})}});
  await p.goto(base+'/life-path-compatibility/',{waitUntil:'load',timeout:60000});
  const reject=p.getByRole('button',{name:'رفض',exact:true});if(await reject.count()&&await reject.first().isVisible())await reject.first().click();
- const n=p.locator('#lifepath-compat #aq-numerology-related-tools');await n.waitFor({state:'visible',timeout:20000});
- assert.equal(await n.count(),1);assert.deepEqual(await n.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['/numerology-place/','/numerology-business/','/vedic-numerology/']);
- assert(await p.locator('#synastry-form').isVisible());assert(await n.evaluate(n=>!n.closest('form,#syn-result')&&n.nextElementSibling.id==='lpcompat'));assert(await n.evaluate(n=>[...n.querySelectorAll('a')].every(a=>a.getBoundingClientRect().width>0)));
+ const n=p.locator('#lifepath-compat nav[data-aq-num-nav]');await n.waitFor({state:'visible',timeout:20000});
+ assert.equal(await n.count(),1);assert.deepEqual(await n.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['/life-path/','/vedic-numerology/','#lifepath-compat','/name-identity/','/numerology-place/','/numerology-business/']);
+ assert(await p.locator('#synastry-form').isVisible());assert(await n.evaluate(n=>!n.closest('form,#syn-result')&&n.nextElementSibling.id==='lpcompat'));assert.equal(await n.locator('.is-on').getAttribute('href'),'#lifepath-compat');assert.equal(await p.locator('#lifepath-compat nav.lpm-modes').count(),1);assert.equal(await n.evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),width<=600?2:3);assert(await n.evaluate(n=>[...n.querySelectorAll('a')].every(a=>a.getBoundingClientRect().width>0)));
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
  const opt=p.locator('#aq-name-compat');assert.equal(await opt.isVisible(),false);
  for(const [i,side] of ['a','b'].entries()){
@@ -33,8 +33,8 @@ for(const width of [320,390,1280]){
  await p.locator('[data-aqrb-action=new]:visible').click();await p.locator('#synastry-form').waitFor({state:'visible'});assert.equal(await opt.isVisible(),false);assert.equal(await opt.locator('#aq-name-compat-a').inputValue(),'');
  assert.deepEqual(errors,[]);
  if(fs.existsSync(path.join(root,'numerology-place/index.html'))&&fs.existsSync(path.join(root,'numerology-business/index.html'))&&fs.existsSync(path.join(root,'vedic-numerology/index.html'))){
- for(const route of ['/numerology-place/','/numerology-business/','/vedic-numerology/']){
-  await n.locator('a[href="'+route+'"]').click();await p.waitForURL(base+route);assert(await p.locator('h1').first().isVisible());await p.goBack();await n.waitFor({state:'visible'});}
+ for(const route of ['/life-path/','/name-identity/','/numerology-place/','/numerology-business/','/vedic-numerology/']){
+  await n.locator('a[href="'+route+'"]').click();await p.waitForURL(url=>url.pathname===route);if(route==='/life-path/')await p.locator('#lpform').waitFor({state:'visible'});else await p.locator('h1:visible').first().waitFor({state:'visible'});await p.goBack();await n.waitFor({state:'visible'});}
  }
  console.log('PASS compatibility related links',width);await c.close();
 }

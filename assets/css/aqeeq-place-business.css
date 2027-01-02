@@ -1,0 +1,19 @@
+/* Only independent address/brand calculator routes. */
+.aq-place-business{background:#fff}
+.aq-place-business #ni-main{max-width:880px}
+.aq-place-business #ni-main .ni-form{background:#fff}
+.aq-place-business .pb-submit{width:100%;margin-top:16px;min-height:48px;padding:12px;font-family:inherit;font-weight:800;border:none;border-radius:12px;cursor:pointer;color:#fff;background:#38604a;font-size:1rem}
+.aq-place-business #pb-error{color:#85263f;background:#fff0f2;border:1px solid #e6bac4;padding:10px;border-radius:10px;overflow-wrap:anywhere}
+.aq-place-business .pb-number{text-decoration:none;display:block;color:inherit;cursor:pointer}
+.aq-place-business .pb-number:focus-visible{outline:2px solid #67263c;outline-offset:2px}
+.aq-place-business .pb-chart-label{font-weight:750;color:#38604a;overflow-wrap:anywhere}
+.aq-place-business #pb-chart{background:#fff;border:1px solid #ddc69d;border-radius:16px;padding:16px;min-width:0}
+.aq-place-business .pb-equation{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;background:#fbf7f0;padding:12px;border-radius:8px;border:1px solid #dec8a3;text-align:left}
+.aq-place-business .pb-actions{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin-top:15px}
+.aq-place-business .pb-actions button{flex:1 1 130px;margin:0;white-space:normal}
+.aq-place-business .pb-next{font-size:.83rem}
+.aq-place-business #ni-result{scroll-margin-top:150px}
+.aq-place-business #pb-form{scroll-margin-top:150px}
+.aq-place-business .ni-guide{margin-top:24px}
+@media(max-width:400px){.aq-place-business .ni-main-tabs a{flex-basis:calc(50% - 6px)}.aq-place-business #pb-chart{padding:10px}}
+
