@@ -22,3 +22,15 @@ test('second editorial pass adds substantive native readings across all actual v
  assert(length(R.forIdentity('original',d))>=2000);
  assert(length(R.forIdentity('purpose-context',d))>=130);
 });
+
+test('Life Path Latin core returns only distinct authored role readings, never duplicate or an Abjad substitute',()=>{
+ const different=E.analyze({birthDate:'1996-06-14',birthName:'اختبار',latinBirthName:'AHMAD ALI HASAN'});
+ const rows=R.forLifePath('latinCore',different);
+ validate(rows);assert.equal(rows.length,4);
+ assert.match(rows[0].title,/التعبير اللاتيني · 11/);
+ assert.match(rows[1].title,/رغبة الروح باللاتينية · 5/);
+ assert.match(rows[2].title,/الشخصية باللاتينية · 33/);
+ assert.match(rows[3].title,/النضج باللاتينية · 2/);
+ assert.equal(R.forLifePath('latinCore',E.analyze({birthDate:'1996-06-14',birthName:'AHMAD ALI HASAN'})).length,0);
+ assert.equal(R.forLifePath('latinCore',E.analyze({birthDate:'1996-06-14',birthName:'اختبار'})).length,0);
+});

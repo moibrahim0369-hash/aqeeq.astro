@@ -103,6 +103,8 @@ async function waitServer(){for(let i=0;i<40;i++){try{let r=await fetch(base+'/n
   await lp.locator('[data-lpi-section="passion"] .aq-identity-reading').waitFor({state:'visible'});
   assert.match(await lp.innerText(),/مستويات التعبير الأربعة/);
   assert.match(await lp.innerText(),/رقم التفكير المنطقي/);
+  const core=lp.locator('[data-lpi-core] > .aq-identity-reading');await core.waitFor({state:'visible'});
+  assert.equal(await core.locator('h4').count(),4);assert.match(await core.innerText(),/التعبير اللاتيني · 11/);assert.match(await core.innerText(),/الشخصية باللاتينية · 33/);
   await nameCard.locator('[data-aq-matrix-close]').click();
   await extraCard.locator('.aqm-acc-header').click();await date.waitFor({state:'visible'});
   assert.equal(await date.locator('[data-lpi-section]').count(),3);

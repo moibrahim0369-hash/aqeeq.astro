@@ -77,7 +77,7 @@
 function readingLibrary(){
  if(window.AqeeqIdentityReadings)return Promise.resolve(window.AqeeqIdentityReadings);
  if(!window.__aqeeqIdentityReadingsPromise)window.__aqeeqIdentityReadingsPromise=new Promise((resolve,reject)=>{
-  const s=document.createElement('script');s.src='/assets/js/aqeeq-identity-readings.js?v=20261224-depth2';
+  const s=document.createElement('script');s.src='/assets/js/aqeeq-identity-readings.js?v='+(grouped?'20270102-latin-core':'20261224-depth2');
   s.onload=()=>window.AqeeqIdentityReadings?resolve(window.AqeeqIdentityReadings):reject(Error('reading library'));
   s.onerror=()=>{window.__aqeeqIdentityReadingsPromise=null;s.remove();reject(Error('reading library'));};document.head.append(s);
  });
@@ -85,7 +85,7 @@ function readingLibrary(){
 }
  function readLifePath(item){
   const section=item.closest('.aq-lpi');if(!section?.__aqIdentityProfile||!item.isConnected||item.dataset.deepReading)return;
-  item.dataset.deepReading='loading';readingLibrary().then(r=>{if(!item.isConnected)return;const list=r.forLifePath(item.dataset.lpiSection,section.__aqIdentityProfile);if(list.length){const s=document.createElement('section');s.className='aq-identity-reading';s.setAttribute('aria-label','قراءة موسعة');s.innerHTML=r.html(list);const close=item.querySelector('.aq-lpi-close');if(close)close.before(s);else item.querySelector('.aq-lpi-body')?.append(s);}item.dataset.deepReading='ready';}).catch(()=>{delete item.dataset.deepReading;});
+  item.dataset.deepReading='loading';readingLibrary().then(r=>{if(!item.isConnected)return;const list=r.forLifePath(item.dataset.lpiSection||'latinCore',section.__aqIdentityProfile);if(list.length){const s=document.createElement('section');s.className='aq-identity-reading';s.setAttribute('aria-label','قراءة موسعة');s.innerHTML=r.html(list);const close=item.querySelector('.aq-lpi-close');if(close)close.before(s);else (item.querySelector('.aq-lpi-body')||item).append(s);}item.dataset.deepReading='ready';}).catch(()=>{delete item.dataset.deepReading;});
  }
  function mk(a,err='',opened=[]){
   const b=a.birth,profile=a.names.birth,n=profile&&profile.latin,time=a.timing,bridge=a.bridges,period=b.periodCycles,cur=period.find(x=>x.isCurrent),asof=b.asOf;
@@ -104,11 +104,12 @@ function readingLibrary(){
     const l=n.specialLetters||{},famil=n.familyName,rt=a.rationalThought;
     const topics={physical:'التعامل مع العمل والتنفيذ والعالم الملموس.',mental:'التفكير والمعلومات وصياغة الأفكار.',emotional:'الاستجابات الشعورية والتواصل معها.',intuitive:'التخيل والانطباعات التي تحتاج إلى مراجعة.'};
     const titles={physical:'المستوى العملي',mental:'المستوى الذهني',emotional:'المستوى العاطفي',intuitive:'المستوى الحدسي'};
-    out+='<section class="aq-lpi-core-name"><h4>طريقة الحساب والأرقام الأساسية</h4><p>جدول الحروف: A J S = 1، B K T = 2، C L U = 3، D M V = 4، E N W = 5، F O X = 6، G P Y = 7، H Q Z = 8، I R = 9. نحفظ الأعداد 11 و22 و33 للأرقام الأساسية عند ظهورها أثناء الاختزال. لا نعامل 44–99 كأعداد سيدة في هذا المنهج.</p>';
+    out+='<section class="aq-lpi-core-name" data-lpi-core><h4>طريقة الحساب والأرقام الأساسية</h4><p>جدول الحروف: A J S = 1، B K T = 2، C L U = 3، D M V = 4، E N W = 5، F O X = 6، G P Y = 7، H Q Z = 8، I R = 9. نحفظ الأعداد 11 و22 و33 للأرقام الأساسية عند ظهورها أثناء الاختزال. لا نعامل 44–99 كأعداد سيدة في هذا المنهج.</p>';
     out+=numberInfo('رقم التعبير (المصير)',n.expression,'مجموع جميع حروف الاسم الكامل؛ يُقرأ كإمكانات وأسلوب توظيفها.');
     out+=numberInfo('رقم رغبة الروح',n.soulUrge,'مجموع الحروف المتحركة؛ يُقرأ كدوافعك واحتياجاتك الداخلية.');
     out+=numberInfo('رقم الشخصية الظاهرة',n.personality,'مجموع الحروف الساكنة؛ يُقرأ كانطباع أول لا حكم على حقيقتك.');
     out+=numberInfo('رقم النضج بالتهجئة اللاتينية',a.maturity.latinBirth,'مسار الحياة + التعبير؛ يُقرأ كمحور للتكامل مع الخبرة، ولا يبدأ في تاريخ ثابت.');
+    out+='<p>عند اختلاف القيمة اللاتينية عن الرقم المحسوب سابقًا، يظهر تفسيرها المخصص بالأسفل. إذا تساوت القيمة لا نكرر تفسير الرقم.</p>';
     out+='<p>توضح الأسهم المجموع قبل الاختزال ومساره؛ الأعداد المركبة تعرض أصل الحساب، وليس فرقًا مثبتًا في مصير شخصين لهما الرقم نفسه.</p>';
     if(a.latinKarmicDebts?.length){const names={expression:'التعبير',soulUrge:'رغبة الروح',personality:'الشخصية'};out+='<p>مرّ اختزال الاسم بالأعداد التي تسمّيها المدرسة ديونًا كرمية: '+a.latinKarmicDebts.map(d=>esc(names[d.field]+' '+d.debt)).join('، ')+'. هذا وصف لتسلسل حسابي، مختلف عن القيم المفقودة.</p>';}
     out+='<h4>بصمة الحروف وطريقة اتخاذ القرار</h4><p>في الاسم الأول، الحرف الأول يصف مدخلًا لتأمل البدايات، والحرف الأخير طريقة إتمام ما بدأته، وأول حرف متحرك جانبًا داخليًا من التفاعل. ليست هذه قياسات للمواهب.</p>'+tiles(['حجر البداية',l.cornerstone?l.cornerstone.letter+' · '+l.cornerstone.value:'—'],['حجر الختام',l.capstone?l.capstone.letter+' · '+l.capstone.value:'—'],['أول حرف متحرك',l.firstVowel?l.firstVowel.letter+' · '+l.firstVowel.value:'—'],['رقم التفكير المنطقي',number(rt),rt?'مجموع الاسم الأول '+n.firstNameTotal+' + يوم الميلاد '+b.birthday.day:'غير متاح']);
@@ -149,7 +150,7 @@ function readingLibrary(){
  }
  function yChoices(section){const input=$('#aq-lpi-latin-result',section),target=$('.aq-lpi-y',section);if(!input||!target)return;const chars=input.value.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z]/g,'').split('');target.replaceChildren();chars.forEach((ch,i)=>{if(ch!=='Y')return;const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=i;c.checked=selectedY.includes(i);l.append(c,document.createTextNode('Y في الحرف '+(i+1)+' متحرك'));target.append(l);});}
  function setOpen(item,open){item.dataset.open=String(open);item.querySelector('.aq-lpi-header').setAttribute('aria-expanded',String(open));item.querySelector('.aq-lpi-body').hidden=!open;if(open)readLifePath(item);}
- function readGrouped(){if(!grouped)return;for(const x of qsa('.aq-lpi.is-grouped',host)){if(x.closest('.aqm-acc-item')?.classList.contains('open'))qsa('[data-lpi-section]',x).forEach(readLifePath);}}
+ function readGrouped(){if(!grouped)return;for(const x of qsa('.aq-lpi.is-grouped',host)){if(x.closest('.aqm-acc-item')?.classList.contains('open'))qsa('[data-lpi-section],[data-lpi-core]',x).forEach(readLifePath);}}
  function wire(section){if(!grouped)qsa('[data-lpi-section][data-open="true"]',section).forEach(readLifePath);yChoices(section);const input=$('#aq-lpi-latin-result',section);if(input)input.addEventListener('input',()=>{selectedY=[];yChoices(section)});
   section.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.matches('.aq-lpi-close')){const d=b.closest('[data-lpi-section]');setOpen(d,false);d.querySelector('.aq-lpi-header').focus({preventScroll:true});return;}
    if(b.matches('[data-lpi-latin-apply]')){formSpell=$('#aq-lpi-latin-result',section).value.trim();selectedY=qsa('.aq-lpi-y input:checked',section).map(x=>Number(x.value));lastKey='';schedule();}
